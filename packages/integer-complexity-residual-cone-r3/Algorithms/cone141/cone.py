@@ -39,7 +39,9 @@ class Tables:
             if v==1:g=max(g,z)
             else:g=max(g,min(INF,bisect_right(self.p3,n**3)+3,z+self.core.get(v,INF)))
         for m,T in self.res.items():
-            a=T[k][n%m];g=max(g,bisect_left(a,n,g))
+            if g>K:break
+            a=T[k][n%m]
+            if a[g]<n:g=bisect_left(a,n,g+1)
         return g
     @cache
     def width(self,n,t):

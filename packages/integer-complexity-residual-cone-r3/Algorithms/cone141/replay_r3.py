@@ -153,13 +153,32 @@ def main():
                 stats['atom_checks']+=1;need(c+lb(n//f)>=h,('open atom',n,h,f,c,lb(n//f)))
             if m=='heavy':
                 ds=sorted(math.prod(x) for x in product(*(tuple(p**j for j in range(e+1)) for p,e in Counter(fs).items())))
-                def heavybound(x):
-                    f=bisect_right(p3,x**3)-1+4
-                    if x<len(C) and C[x]<f:return K+1
-                    return max([f,lb(x),adone.get(x,0)]+[bisect_left(R[x%m],x) for m,R in ares.items()])
                 for a in ds[1:]:
                     if a*a>n:break
-                    b=n//a;stats['heavy_checks']+=1;need(heavybound(a)+heavybound(b)>=h,('open heavy pair',n,h,a,b))
+                    b=n//a
+                    stats['heavy_checks']+=1
+                    # A heavy atom has strict defect > 3 and is optimal.
+                    # Exact small costs below that floor exclude it altogether.
+                    left=bisect_right(p3,a**3)+3
+                    if a<len(C):
+                        if C[a]<left:continue
+                        left=C[a]
+                    right=bisect_right(p3,b**3)+3
+                    if b<len(C):
+                        if C[b]<right:continue
+                        right=C[b]
+                    left=max(left,adone.get(a,0))
+                    right=max(right,adone.get(b,0))
+                    # Intersect the feasible cost interval with each additive
+                    # residue constraint before consulting unrestricted bounds.
+                    for m,R in ares.items():
+                        if left+right>=h:break
+                        ra,rb=R[a%m],R[b%m]
+                        if ra[left]<a:left=bisect_left(ra,a,left+1)
+                        if rb[right]<b:right=bisect_left(rb,b,right+1)
+                    if left+right>=h:continue
+                    stats['heavy_full_checks']+=1
+                    need(max(left,lb(a))+max(right,lb(b))>=h,('open heavy pair',n,h,a,b))
         done[n]=h;stats['expanded']+=1
     targets=[(Q-2,271),(Q-1,270)] if len(sys.argv)<5 else [(int(sys.argv[3]),int(sys.argv[4]))]
     for n,h in targets:need(lb(n)>=h,('unproved target',n,h));print('VERIFIED unrestricted C(n)>=',h,'n=',n,'bound',lb(n),flush=True)

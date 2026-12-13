@@ -42,3 +42,59 @@ for k in 80 96; do
     python3 replay_r3.py "$stem.json" "$stem.lucas" "$(python3 -c "print(2**$k)")" "$((2*k))"
 done
 ```
+
+## Quotient descent in R3Heavy
+
+Suppose the parent target is N with budget T. The scanner requires a
+candidate (d,k) to satisfy d dividing N, 2d ≤ N, k ≤ T−2 and
+
+    3^(2k) / d^6 ≤ 3^T / N^3.
+
+After selecting the atom (f,c), write n = N/f and t = T−c. The growth
+theorem gives f³ ≤ 3^c. Consequently
+
+    3^t / n³ = (3^T / N³) (f³ / 3^c) ≤ 3^T / N³.
+
+Every eligible child atom passes all four parent tests. Filtering the
+complete parent list therefore gives the exact child list, including ties
+and repeated factors. This argument applies along paid atom divisions.
+Additive descent and general product splits start new scans. The proof
+format is unchanged and replay still computes its own incidence lists.
+
+## Heavy pairs
+
+Under the existing defect-nine guard, once light atoms are excluded, a
+surviving optimal proper product has exactly two heavy additive atoms.
+Three would have total defect strictly above nine. Each heavy factor x
+must cost at least floor(log₃(x³)) + 4. The strict inequality matters at
+powers of three. A cheaper exact table entry rules out that factor, since
+a subtree of an optimal expression is optimal.
+
+For a pair (a,b) with current floors L and R, a saving requires
+L + R ≤ h−1. The additive residue maximum for a at budget h−1−R must
+reach a in every modulus, and likewise for b at budget h−1−L. Search
+tests these endpoints directly. Replay independently raises the floors
+by inverting the monotone residue tables, then checks unrestricted bounds
+only if the interval remains nonempty. Conditional heavy floors never
+become unconditional complexity claims.
+
+Run `python3 test_quotient_bounds.py` after preparing the tables. It checks
+2,773 quotient cases against complete small scans and 5,000 heavy pairs
+against the original lower-bound rule.
+
+### Search measurements
+
+The K=282 fresh search used the defect scanner, 300,000 states, a
+100-second solver limit and no inherited anchors. Counts exclude replay.
+
+| k | Fresh scans | Reused scans | Heavy pairs screened / total |
+|---|---:|---:|---:|
+| 96 | 22,141 | 17,865 | 77,982 / 92,904 |
+| 100 | 45,244 | 47,543 | 128,693 / 187,343 |
+
+At k=96 the original search issued 40,006 scans. The proof JSON matched
+the original byte for byte (SHA-256
+`16570fe49bb82c9c03358fa907c77ac8b0e9da217e957bbd27ca541649bfc2d2`).
+Local single-run search times were 14.89 s before and 7.20 s after.
+Machine load varied and some verification work overlapped the runs.
+Use the scan counts for a reproducible comparison.
