@@ -7,10 +7,14 @@
 | Prime minimum-multiple values and witness allocations | Three-prime minimum-multiple enumeration and four-prime hypergraph checker completed. The latter checked 6,561 allocation profiles and equal demands 1 through 12. |
 | Two intersection formulas | Exact comparisons at 729 depth profiles and independent graph enumeration through six leaves for moduli 1, 2, 3, 5. General proofs are in the Markdown notes. |
 
+The cycle checker compares exact walk counts to independent binary Gaussian elimination through 10 variables, to the Wilson formula through 64 variables for degrees 1–34, and to direct paired multiplication through five symplectic pairs. The Betti checker enumerates 1,254 optimal profiles at values 2–256 and checks the rational threshold comparisons for the first-failure bounds.
+
 Run from the repository root with Python 3 and Node. The v30 checker also needs a C++17 compiler and GMP.
 
 ```sh
 python intersections/check.py
+python intersections/check_boolean_cycle.py
+python intersections/check_dyadic_betti.py
 python code/prime_fractional_gap_check.py
 python code/prime_hypergraph_certificate.py
 node code/IC-141-R14-replay-2026-12-13.js

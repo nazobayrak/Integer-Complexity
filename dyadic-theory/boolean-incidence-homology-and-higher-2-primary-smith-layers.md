@@ -14,15 +14,11 @@ On degree d to d+r, multiplication by e_r is the inclusion matrix. Complement an
 
 R_r(n)=sum_{d=0}^{n-r} sum_{i=0}^{min(d,n-d-r)} w_i [((min(d,n-d-r)-i) AND r)=0].
 
-Thus the homology of every divided-power differential is explicitly computable by finite binomial sums. For fixed r, let rho=2^(-popcount(r)). Then R_r(n)=rho*2^n+O_r(2^n/sqrt(n)). Proof: group the sum by i. Put l=n-2i. The coefficient of w_i is F_r(l-r), where F_r(m)=0 for m<0 and, otherwise, F_r(m)=2 sum_{0<=x<=floor(m/2)}[x AND r=0]-[m even and (m/2) AND r=0]. The bitmask indicator is periodic with mean rho, so F_r(l-r)=rho(l+1)+O_r(1) uniformly l>=0. The identities sum w_i(l+1)=2^n and sum w_i=binom(n,floor(n/2)), over i<=floor(n/2), finish the proof. In particular powers of two are exactly the degrees r whose normalized homology tends to zero.
+For fixed r the normalized rank tends to 2^(-popcount(r)) exponentially. The [cycle formula](../intersections/boolean-cycle-spectrum.md) gives an exact walk kernel for every r and proves the error bound by Fourier diagonalization. In particular the normalized homology tends to zero exactly at binary-power degrees.
 
-2. Exponential homology decay for binary powers
+2. Leading term for a binary-power degree
 
-For r a power of two, define the 4r-periodic even function g_r(l) to be 1 if distance(l,4r Z)<r, 0 at distance r, and -1 otherwise. Then
-
-H_r(n)=sum_{i=0}^n binom(n,i) g_r(n-2i).
-
-Proof: in the previous grouped sum set h(l)=l+1-2F_r(l-r). For l>=0 it is periodic of period 4r, since the bitmask indicator is one on the first r residues modulo 2r and zero on the next r. On residues 0,...,4r-1 the sequence is 1,2,...,r,r-1,...,0,-1,-2,...,-r,-r+1,...,0. It satisfies h(-l-2)=-h(l), and (h(l)-h(l-2))/2=g_r(l). Pair w_i with w_(n-i+1)=-w_i in the weighted sum, extend to all i=0,...,n+1, then telescope against binom(n,i). This proves the formula, including n<r.
+For r a power of two the cycle has length 4r. The homology kernel g=1−2K equals 1 at distance less than r from zero, 0 at distance r, and −1 otherwise. Hence H_r(n)=sum_i binom(n,i)g(n−2i).
 
 The Fourier coefficients of g on Z/(4r) vanish at even frequencies because g(l+2r)=-g(l). For odd j they equal a_j=(-1)^((j-1)/2) cot(pi*j/(4r))/(2r), by a geometric-series sum over the central interval. Hence H_r(n)=sum_{j odd, 1<=j<4r} a_j (2 cos(pi*j/(2r)))^n. For fixed r>=2 a power of two, with alpha=pi/(4r), the four extreme frequencies give
 

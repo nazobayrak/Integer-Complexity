@@ -14,6 +14,9 @@ $C(n)$ is the least number of literal ones in a positive formula for $n$ using a
 
 ## Deductions across proofs
 
+- [First-failure Betti bound](intersections/dyadic-betti-degree.md) uses the binary degree and gate budget to force a large independence-complex Betti number at a least dyadic counterexample.
+- [Boolean incidence homology on a cycle](intersections/boolean-cycle-spectrum.md) gives an exact Fourier formula for every inclusion degree and a lazy-walk formula for divided-power Smith multiplicities.
+
 - [Prime depth prices](intersections/prime-depth-price.md) computes exactly how much fractional prime prices improve the strongest integral price at any three depths.
 - [Residue and face envelope](intersections/residue-face-envelope.md) gives an exact dynamic program for attainable maxima at fixed leaf count, multiplication count, maximal independent set size and residue.
 - [Mixed saving budget](intersections/mixed-saving-budget.md) shows that a saving optimum with $1\le a\le4096$ can contain at most $a-24$ normalized binary atoms.
