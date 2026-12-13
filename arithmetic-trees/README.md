@@ -1,0 +1,14 @@
+# Arithmetic trees and the influence of primes
+
+Replace each literal one by a distinct variable. At a product the monomial supports are Cartesian products, and at a sum they are disjoint alternatives. For a leaf subset $I$, let $c_T(I)$ count the expanded monomials that contain it. A prime $p$ can divide the value $c_T(\varnothing)$ while some higher incidence count is a unit modulo $p$. The least degree of such a unit measures robustness. Ordinary valuation, heterogeneous weighted depth, uniform robustness, and the cost of dividing an integer each have their own hypotheses.
+
+| Question | Theorem and proof |
+|---|---|
+| How are orders, weights, and witness networks defined? | [Tree incidence and recursive arithmetic geometry](recursive-arithmetic-geometry-xvii.md) |
+| Which prime pressures can share a leaf budget? | [Joint robustness and finite cores](joint-prime-robustness-and-finite-core-audit.md) and [fractional compatibility for 2, 23 and 41](prime-fractional-compatibility.md) |
+| When does a squarefree transfer determine the exact minimum cost? | [Squarefree transfer and hypergraph allocation](prime-hypergraph-transfer.md), including $G(k\mathbf{1})=\lceil104k/3\rceil$ for the specified four-prime model |
+| Which precision demands can be realized integrally? | [Precision holes](precision-nonnormality.md) and [six-prime matching](six-prime-matching-normalization.md) |
+| When can division by several primes simultaneously become expensive? | [Division premiums and phase rigidity](prime-division-premium-hierarchy-and-integer-phase-rigidity.md) and [finite optimization of the last pair](division-hierarchy-finite-optimization-and-last-pair.md) |
+| How do the formula's gates interact with its graph faces? | [Joint gate and face growth](general-arithmetic-theory-joint-gate-and-maximal-face-growth.md) |
+
+[Full proof list](index.md) · [Prime price corollary](../intersections/prime-depth-price.md)

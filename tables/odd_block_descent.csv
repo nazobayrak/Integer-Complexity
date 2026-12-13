@@ -1,0 +1,10 @@
+a,splits,scalar_certificates,grouped_certificates,exact_half,strict_positive_bound_improvements
+3,4,4,4,4,0
+4,8,7,7,8,0
+5,16,12,13,16,3
+6,32,16,18,31,8
+7,64,21,28,64,23
+8,128,29,45,123,65
+9,256,35,61,255,157
+10,512,44,88,498,358
+

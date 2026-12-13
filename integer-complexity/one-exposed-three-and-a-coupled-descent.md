@@ -1,0 +1,13 @@
+# One exposed three and a coupled descent
+
+Assume \(N=A+3R\) is divisible by four, with odd positive operands and a displayed ternary block. Work on the centered relative sign cut from the corrected paste. Let \(S_0\) be the integral 2-adic sign algebra outside the block's two intrinsic signs, \(D_0\) its rank, and \(K_0\) the kernel dimension of multiplication by \(d_0=1+\bar A/\bar R\) on \(S_0/2S_0\). The odd augmentation of \(R\) makes \(\bar R\) a unit; \(d_0^2=0\) since squaring an element of this group algebra gives its augmentation modulo two.
+
+Among the \(D_0\) outside signs let \(z_0\) count \(A_\sigma=R_\sigma\) and \(z_1\) count \(A_\sigma=-3R_\sigma\). They are disjoint since \(R_\sigma\) is odd. The centered ternary block takes \(-1\) three times and \(3\) once, so the plus sheet has \(3z_0+z_1\) zeros. Its integral multiplication kernel is saturated and has rank equal to that zero count by character evaluation over \(\mathbb Q_2\). The minus sheet has no zeros by the centered modulo-four condition.
+
+Write \(u=x-1,v=y-1\). On the overlap the block is \(1+uv\), with \(u^2=v^2=0\). After dividing by the unit \(\bar R\), the overlap multiplier is \(d_0+uv\). An element \(p+qu+rv+suv\) lies in its kernel precisely when \(q,r\in\ker d_0,\ p=d_0s\), with \(s\) arbitrary. Its kernel dimension is \(D_0+2K_0\). Mayer–Vietoris therefore gives exactly
+\[
+ \dim\operatorname{im}\partial=(D_0-z_0-z_1)+2(K_0-z_0).
+\]
+Both terms are nonnegative. For the second, the integral kernel for \(A-R\) is saturated of rank \(z_0\), so its reduction injects into the mod-two kernel of \(A-R\), which has dimension \(K_0\). If \(A\ne R\) the ordinary sign belongs to neither zero set. Thus one exposed three suffices for nonzero gluing. If \(A=R>1\), rewriting \(A+3A=4A\) strictly improves its displayed cost since \(C(A)>1\); \(A=R=1\) gives the ordinary construction of four.
+
+For an actual leaf exclusion suppose instead \(N=A+9R\) is a least saving smooth endpoint divisible by eight, \(N/8>1\), and \(R>1\). The displayed nine costs six ones, exactly the benchmark reduction under division by eight. The positive construction \(N/8=R+(A+R)/8\) therefore requires \(C((A+R)/8)\ge C(A)+e\), where \(e\ge1\) is the original saving. If \(A=S+8X\) is displayed at cost \(C(S)+6+C(X)\) and \(R=7S+8Y\) numerically, with positive \(S,X,Y\), the correction is \(S+X+Y\). Consequently \(C(Y)\ge6+e\). This excludes every such display with \(C(Y)\le6\). A zero \(Y\) can also be omitted and rules the display out immediately. The gluing result alone supplies no cheap positive edit. [Corrected paste](</workspace/attachments/eea82e33-b6fa-4459-b3f4-252595c189e4/Pasted text.txt>)

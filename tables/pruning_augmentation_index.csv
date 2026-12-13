@@ -1,0 +1,10 @@
+a,splits,carrier_certificate,positive_index_certificate,exact_half,strict_full_index_improvement,new_index_certificate,both_certificates
+3,4,4,4,4,0,0,4
+4,8,7,7,8,2,0,7
+5,16,12,12,16,9,0,12
+6,32,15,16,31,22,1,15
+7,64,19,21,64,56,2,19
+8,128,25,29,123,118,4,25
+9,256,29,35,255,247,6,29
+10,512,34,44,498,503,10,34
+

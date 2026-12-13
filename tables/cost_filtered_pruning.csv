@@ -1,0 +1,10 @@
+a,splits,exact_half_saves_2,exact_repair_saves_2,window_exact,window_repair,window_gain_over_window_exact,window_repair_without_any_half_saving_2
+3,4,4,4,4,4,0,0
+4,8,8,8,8,8,0,0
+5,16,16,16,16,16,0,0
+6,32,31,31,31,31,0,0
+7,64,64,64,63,64,1,0
+8,128,123,128,118,123,5,1
+9,256,255,256,236,253,17,0
+10,512,498,512,463,499,36,8
+

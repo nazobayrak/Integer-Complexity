@@ -1,0 +1,9 @@
+# Three filtrations and inherited results
+
+Use C(n) for the minimum number of ones in a read-once +, × expression. Put c(1)=0 for multiplicative bookkeeping and c(n)=C(n) otherwise. Keep three filtrations separate: (i) ordinary 2-adic Bockstein filtration on multiplication by a sign-algebra element, whose differential lengths are its positive Smith valuations; (ii) augmentation filtration m=(2,x₁−1,…,x_d−1), which measures endpoint precision lifts; (iii) factorization-cost filtration on the proper-divisor complex, giving a bar/Tor spectral sequence for the complexity Rees algebra. These are not automatically equivalent spectral sequences.
+
+For R=Z₂\[(C₂)^d\], let Ω=F₂^d, L=ev(R)⊂Z₂^Ω. The lattice is self-dual for 2^(−d) times the ordinary dot product. A normalized degree-q lift is h∈Z₂^Ω with 2^q h∈L; its Boolean multilinear coefficients c_J satisfy v₂(c_J)≥max(\|J\|−q,0). This follows from the Walsh expansion or the basis ∏(x_i−1). Thus the leading reduction modulo 2 has Boolean degree ≤q. The conductor is 2^d Z₂^Ω⊂L.
+
+For odd–odd additive roots F=P+xQ, define Lg(U)=½ log(U²), H=Lg(P)−Lg(Q), G=(P²−Q²)/2. The prior notes prove H and G differ by a unit, m_F∼I⊕2m_H, and independent top product factors linearize into tensor sums. If P(0)+Q(0)=2^a, a≥2, sign centering makes v₂(H(b))=v₂(P(b)+Q(b)) off the zero locus; the endpoint is the unique finite valuation a. The signed unit-magnitude loci of odd read-once factors affinely span their intrinsic sign cubes. The saturated-image inverse pairing is B_H(u,v)=2^(−d) Σ\_{b∉Z} u_b v_b/H(b), with Z={H=0} and S=L∩Q₂^{Ω\Z}. The least nonnegative exponent making B_H integral on S×S is the largest finite Smith valuation λ. Prior notes also give μ_a+κ≥d and λ≥a+d−2κ.
+
+Source notes: Spectral sequences and counterexample duality; Recursive arithmetic and spectral theory; Structural integer complexity overview; Smooth phase cohomology and Smith obstructions. Links are collected in Section 8.

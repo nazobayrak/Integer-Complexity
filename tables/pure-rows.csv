@@ -1,0 +1,142 @@
+k,lower_bound,upper_bound,maximum_saving,justification
+1,2,2,0,base 127 and padding
+2,4,4,0,base 127 and padding
+3,6,6,0,base 127 and padding
+4,8,8,0,base 127 and padding
+5,10,10,0,base 127 and padding
+6,12,12,0,base 127 and padding
+7,14,14,0,base 127 and padding
+8,16,16,0,base 127 and padding
+9,18,18,0,base 127 and padding
+10,20,20,0,base 127 and padding
+11,22,22,0,base 127 and padding
+12,24,24,0,base 127 and padding
+13,26,26,0,base 127 and padding
+14,28,28,0,base 127 and padding
+15,30,30,0,base 127 and padding
+16,32,32,0,base 127 and padding
+17,34,34,0,base 127 and padding
+18,36,36,0,base 127 and padding
+19,38,38,0,base 127 and padding
+20,40,40,0,base 127 and padding
+21,42,42,0,base 127 and padding
+22,44,44,0,base 127 and padding
+23,46,46,0,base 127 and padding
+24,48,48,0,base 127 and padding
+25,50,50,0,base 127 and padding
+26,52,52,0,base 127 and padding
+27,54,54,0,base 127 and padding
+28,56,56,0,base 127 and padding
+29,58,58,0,base 127 and padding
+30,60,60,0,base 127 and padding
+31,62,62,0,base 127 and padding
+32,64,64,0,base 127 and padding
+33,66,66,0,base 127 and padding
+34,68,68,0,base 127 and padding
+35,70,70,0,base 127 and padding
+36,72,72,0,base 127 and padding
+37,74,74,0,base 127 and padding
+38,76,76,0,base 127 and padding
+39,78,78,0,base 127 and padding
+40,80,80,0,base 127 and padding
+41,82,82,0,base 127 and padding
+42,84,84,0,base 127 and padding
+43,86,86,0,base 127 and padding
+44,88,88,0,base 127 and padding
+45,90,90,0,base 127 and padding
+46,92,92,0,base 127 and padding
+47,94,94,0,base 127 and padding
+48,96,96,0,base 127 and padding
+49,98,98,0,base 127 and padding
+50,100,100,0,base 127 and padding
+51,102,102,0,base 127 and padding
+52,104,104,0,base 127 and padding
+53,106,106,0,base 127 and padding
+54,108,108,0,base 127 and padding
+55,110,110,0,base 127 and padding
+56,112,112,0,base 127 and padding
+57,114,114,0,base 127 and padding
+58,116,116,0,base 127 and padding
+59,118,118,0,base 127 and padding
+60,120,120,0,base 127 and padding
+61,122,122,0,base 127 and padding
+62,124,124,0,base 127 and padding
+63,126,126,0,base 127 and padding
+64,128,128,0,base 127 and padding
+65,130,130,0,base 127 and padding
+66,132,132,0,base 127 and padding
+67,134,134,0,base 127 and padding
+68,136,136,0,base 127 and padding
+69,138,138,0,base 127 and padding
+70,140,140,0,base 127 and padding
+71,142,142,0,base 127 and padding
+72,144,144,0,base 127 and padding
+73,146,146,0,base 127 and padding
+74,148,148,0,base 127 and padding
+75,150,150,0,base 127 and padding
+76,152,152,0,base 127 and padding
+77,154,154,0,base 127 and padding
+78,156,156,0,base 127 and padding
+79,158,158,0,base 127 and padding
+80,160,160,0,base 127 and padding
+81,162,162,0,base 127 and padding
+82,164,164,0,base 127 and padding
+83,166,166,0,base 127 and padding
+84,168,168,0,base 127 and padding
+85,170,170,0,base 127 and padding
+86,172,172,0,base 127 and padding
+87,174,174,0,base 127 and padding
+88,176,176,0,base 127 and padding
+89,178,178,0,base 127 and padding
+90,180,180,0,base 127 and padding
+91,182,182,0,base 127 and padding
+92,184,184,0,base 127 and padding
+93,186,186,0,base 127 and padding
+94,188,188,0,base 127 and padding
+95,190,190,0,base 127 and padding
+96,192,192,0,base 127 and padding
+97,194,194,0,base 127 and padding
+98,196,196,0,base 127 and padding
+99,198,198,0,base 127 and padding
+100,200,200,0,base 127 and padding
+101,202,202,0,base 127 and padding
+102,204,204,0,base 127 and padding
+103,206,206,0,base 127 and padding
+104,208,208,0,base 127 and padding
+105,210,210,0,base 127 and padding
+106,212,212,0,base 127 and padding
+107,214,214,0,base 127 and padding
+108,216,216,0,base 127 and padding
+109,218,218,0,base 127 and padding
+110,220,220,0,base 127 and padding
+111,222,222,0,base 127 and padding
+112,224,224,0,base 127 and padding
+113,226,226,0,base 127 and padding
+114,228,228,0,base 127 and padding
+115,230,230,0,base 127 and padding
+116,232,232,0,base 127 and padding
+117,234,234,0,base 127 and padding
+118,236,236,0,base 127 and padding
+119,238,238,0,base 127 and padding
+120,240,240,0,base 127 and padding
+121,242,242,0,base 127 and padding
+122,244,244,0,base 127 and padding
+123,246,246,0,base 127 and padding
+124,248,248,0,base 127 and padding
+125,250,250,0,base 127 and padding
+126,252,252,0,base 127 and padding
+127,254,254,0,base 127 and padding
+128,256,256,0,upper 132
+129,258,258,0,upper 132
+130,260,260,0,upper 132
+131,262,262,0,upper 132
+132,264,264,0,upper 132
+133,266,266,0,increment through 134
+134,268,268,0,increment through 134
+135,268,270,2,continuation through 140
+136,270,272,2,continuation through 140
+137,272,274,2,continuation through 140
+138,274,276,2,continuation through 140
+139,276,278,2,continuation through 140
+140,277,280,3,continuation through 140
+

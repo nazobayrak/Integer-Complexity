@@ -1,0 +1,50 @@
+--- a/dag.py
++++ b/dag.py
+@@ -17,7 +17,16 @@
+ @functools.lru_cache(maxsize=100000)
+ def atom_divisors(n):
+  index.stdin.write(str(n)+'\n');index.stdin.flush()
+- return sorted(set(tuple(map(int,v.split(':'))) for v in index.stdout.readline().split()),key=lambda x:x[1])
++ response=index.stdout.readline()
++ if not response.endswith('\n'):
++  raise RuntimeError(f'atom_index EOF or truncated response for {n}; status={index.poll()}')
++ pairs=set()
++ for v in response.split():
++  f,c=map(int,v.split(':'))
++  if not (1<f<n and n%f==0 and c>0):
++   raise ValueError(f'invalid atom_index response for {n}: {v}')
++  pairs.add((f,c))
++ return sorted(pairs,key=lambda x:(x[1],x[0]))
+ @functools.lru_cache(maxsize=500000)
+ def lb(n):
+  if n<len(C):return C[n]
+--- a/dag_250.py
++++ b/dag_250.py
+@@ -17,7 +17,16 @@
+ @functools.lru_cache(maxsize=100000)
+ def atom_divisors(n):
+  index.stdin.write(str(n)+'\n');index.stdin.flush()
+- return sorted(set(tuple(map(int,v.split(':'))) for v in index.stdout.readline().split()),key=lambda x:x[1])
++ response=index.stdout.readline()
++ if not response.endswith('\n'):
++  raise RuntimeError(f'atom_index EOF or truncated response for {n}; status={index.poll()}')
++ pairs=set()
++ for v in response.split():
++  f,c=map(int,v.split(':'))
++  if not (1<f<n and n%f==0 and c>0):
++   raise ValueError(f'invalid atom_index response for {n}: {v}')
++  pairs.add((f,c))
++ return sorted(pairs,key=lambda x:(x[1],x[0]))
+ @functools.lru_cache(maxsize=500000)
+ def lb(n):
+  if n<len(C):return C[n]
+--- a/atom_index.cpp
++++ b/atom_index.cpp
+@@ -4,5 +4,5 @@
+ #include <vector>
+ #include <map>
+ using namespace std;using I=mpz_class;
+-int main(){map<I,vector<pair<I,int>>> groups;ifstream f("catalog.txt");int c;I n;while(f>>c>>n){I v=n;while(v%2==0)v/=2;while(v%3==0)v/=3;groups[v].emplace_back(n,c);}vector<vector<I>> lev(1);vector<vector<pair<I,int>>> entries;for(auto &p:groups){lev[0].push_back(p.first);entries.push_back(p.second);}while(lev.back().size()>1){vector<I> b;auto &a=lev.back();for(size_t i=0;i<a.size();i+=2)b.push_back(i+1<a.size()?a[i]*a[i+1]:a[i]);lev.push_back(move(b));}while(cin>>n){I v=n;while(v%2==0)v/=2;while(v%3==0)v/=3;auto walk=[&](auto&&self,int j,size_t i)->void{if(i>=lev[j].size())return;if(lev[j][i]!=1){I g;mpz_gcd(g.get_mpz_t(),v.get_mpz_t(),lev[j][i].get_mpz_t());if(g==1)return;}else if(j>0 && v!=1){}if(j==0){if(v%lev[0][i]==0)for(auto &p:entries[i])if(p.first<n&&n%p.first==0)cout<<p.first<<":"<<p.second<<" ";return;}self(self,j-1,2*i);self(self,j-1,2*i+1);}; // core=1 may be pruned with sibling; handle it separately
++int main(){map<I,vector<pair<I,int>>> groups;ifstream f("catalog.txt");int c;I n;if(!f){cerr<<"missing catalogue\n";return 1;}while(true){f>>ws;if(f.eof())break;if(!(f>>c>>n)||c<=0||n<=1){cerr<<"malformed catalogue\n";return 1;}I v=n;while(v%2==0)v/=2;while(v%3==0)v/=3;groups[v].emplace_back(n,c);}if(groups.empty()){cerr<<"empty catalogue\n";return 1;}vector<vector<I>> lev(1);vector<vector<pair<I,int>>> entries;for(auto &p:groups){lev[0].push_back(p.first);entries.push_back(p.second);}while(lev.back().size()>1){vector<I> b;auto &a=lev.back();for(size_t i=0;i<a.size();i+=2)b.push_back(i+1<a.size()?a[i]*a[i+1]:a[i]);lev.push_back(move(b));}while(cin>>n){if(n<=1){cerr<<"invalid query\n";return 1;}I v=n;while(v%2==0)v/=2;while(v%3==0)v/=3;auto walk=[&](auto&&self,int j,size_t i)->void{if(i>=lev[j].size())return;if(lev[j][i]!=1){I g;mpz_gcd(g.get_mpz_t(),v.get_mpz_t(),lev[j][i].get_mpz_t());if(g==1)return;}else if(j>0 && v!=1){}if(j==0){if(v%lev[0][i]==0)for(auto &p:entries[i])if(p.first<n&&n%p.first==0)cout<<p.first<<":"<<p.second<<" ";return;}self(self,j-1,2*i);self(self,j-1,2*i+1);}; // core=1 may be pruned with sibling; handle it separately
+ for(auto &p:entries[0])if(p.first<n&&n%p.first==0)cout<<p.first<<":"<<p.second<<" ";walk(walk,lev.size()-1,0);cout<<endl;}}
+
