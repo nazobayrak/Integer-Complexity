@@ -33,7 +33,7 @@ def cases(k, C, degree):
             yield degree, k, a, u, y, goal
 
 
-def generate(goals):
+def generate(goals, stem='power', extra_primes=()):
     from r3 import R3Tables
     from r3_heavy import R3Heavy
     from prepare import witnesses
@@ -52,9 +52,9 @@ def generate(goals):
             method = s.methods.get(n, 'atom')
             fs = [] if method == 'atom' else s.fs[n]
             proof.append([n, cost, method, fs])
-        ws = witnesses({p for _,_,_,fs in proof for p in fs})
-        Path('power.lucas').write_text(''.join(' '.join(map(str,w))+'\n' for w in ws))
-        Path('power.json').write_text(json.dumps(dict(seedless=True, rows=proof,
+        ws = witnesses({p for _,_,_,fs in proof for p in fs}.union(extra_primes))
+        Path(stem+'.lucas').write_text(''.join(' '.join(map(str,w))+'\n' for w in ws))
+        Path(stem+'.json').write_text(json.dumps(dict(seedless=True, rows=proof,
                                               addrows=sorted(s.addrows.items()))))
     finally:
         s.close()

@@ -5,3 +5,5 @@ The growth bound gives $C(2^k)\ge\lceil3k\log_3 2\rceil$. At the first failing p
 The archive reports equality for $1\le k\le140$. Its [extension proof](extension-through-k-140.md) specifies the earlier certificate inputs. For $Q=(2^{141}-1)/7$, the [v30 proof](dag-v30-residual-closure.md) establishes $C(Q-2)\ge273$ and $C_+(Q-1)\ge274$, under the completeness theorem for the defect-$13/4$ catalogue. The second bound applies to an additive root. The product-root demand at $Q-1$ and the other exterior branches remain separate obligations in this certificate.
 
 [Descendant proof for $R-14$](ic-141-r14-proof.md) · [Complete proof list](index.md) · [Certificate data](../sources/README.md)
+
+[Two surviving product splits at the unit root of 2^141](unit-141-two-splits.md)
