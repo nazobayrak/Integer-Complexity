@@ -11,6 +11,7 @@
 - [Frontier geometry, cyclotomic rigidity, and modular defect](frontier-cyclotomic-modular-defect.md)
 - [Removing multiplication by one from fixed gate-count bounds](general-arithmetic-theory-eliminating-unit-products-in-gate-signatures.md)
 - [Exact joint growth with fixed gate counts and a maximal independent set](general-arithmetic-theory-joint-gate-and-maximal-face-growth.md)
+- [Exact growth at fixed gate count and face link](face-link-growth.md)
 - [Sharp additive-root growth with a prescribed gate count](general-arithmetic-theory-sharp-additive-root-bound-with-gate-counts.md)
 - [Exact growth with fixed addition and multiplication counts](general-arithmetic-theory-sharp-growth-by-gate-count.md)
 - [Hidden valuation and penalized complexity — Chapter X](hidden-valuation-and-penalized-complexity.md)
