@@ -6,6 +6,7 @@
 - [Combinatorial structure of minimum integer-complexity counterexamples](combinatorial-minimum-counterexamples.md)
 - [Cost-filtered augmentation and localized spectral repair](cost-filtered-spectral-repair.md)
 - [Entropy perturbations toward a smaller power of two](entropy-perturbations-and-frozen-factors.md)
+- [A compulsory ternary valuation loss inside even and odd root splits](../intersections/ternary-loss-at-dyadic-roots.md)
 - [THE MINIMALITY ARGUMENT](first-counterexample.md)
 - [Gram geometry of read-once expression trees](gram-matrix-tree-theory.md)
 - [Integer complexity: cographs, incidence partitions, and matroid connectivity](graph-theory-incidence-and-matroid-framework.md)

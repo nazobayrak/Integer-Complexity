@@ -9,6 +9,7 @@ Replace each literal one by a distinct variable. At a product the monomial suppo
 | When does a squarefree transfer determine the exact minimum cost? | [Squarefree transfer and hypergraph allocation](prime-hypergraph-transfer.md), including $G(k\mathbf{1})=\lceil104k/3\rceil$ for the specified four-prime model |
 | Which precision demands can be realized integrally? | [Precision holes](precision-nonnormality.md) and [six-prime matching](six-prime-matching-normalization.md) |
 | When can division by several primes simultaneously become expensive? | [Division premiums and phase rigidity](prime-division-premium-hierarchy-and-integer-phase-rigidity.md) and [finite optimization of the last pair](division-hierarchy-finite-optimization-and-last-pair.md) |
+| How much ternary divisibility must one addition destroy in a saving tree? | [Valuation loss at a retained sum](../intersections/ternary-loss-at-dyadic-roots.md) |
 | How do the formula's gates interact with its graph faces? | [Joint gate and face growth](general-arithmetic-theory-joint-gate-and-maximal-face-growth.md) |
 
 [Full proof list](index.md) · [Prime price corollary](../intersections/prime-depth-price.md)

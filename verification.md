@@ -17,6 +17,7 @@ Run from the repository root with Python 3 and Node. The v30 checker also needs 
 python intersections/check.py
 python intersections/check_boolean_cycle.py
 python intersections/check_dyadic_betti.py
+python intersections/check_ternary_loss.py
 python intersections/check_atom_degree.py
 python code/prime_fractional_gap_check.py
 python code/prime_hypergraph_certificate.py

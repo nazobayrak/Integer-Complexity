@@ -14,6 +14,7 @@ $C(n)$ is the least number of literal ones in a positive formula for $n$ using a
 
 ## Deductions across proofs
 
+- [Ternary valuation loss at even and odd roots](intersections/ternary-loss-at-dyadic-roots.md) forces a large loss at a specific addition in every saving mixed-power optimum and locates it inside the larger summand at exponent 141.
 - [Atom budgets and binary degree](intersections/atom-degree-betti.md) sharpen the first-failure Betti bound in the finite structural window and give a token bound for general normalized additive roots.
 - [First-failure Betti bound](intersections/dyadic-betti-degree.md) uses the binary degree and gate budget to force a large independence-complex Betti number at a least dyadic counterexample.
 - [Boolean incidence homology on a cycle](intersections/boolean-cycle-spectrum.md) gives an exact Fourier formula for every inclusion degree and a lazy-walk formula for divided-power Smith multiplicities.
