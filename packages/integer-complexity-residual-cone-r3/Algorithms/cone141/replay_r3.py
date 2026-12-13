@@ -23,21 +23,6 @@ def main():
     for m,t,r,v,a,b in (map(int,s.split()) for s in open('residues.dat')):
         if m not in res:res[m]=[[0]*(K+1) for _ in range(m)];ares[m]=[[0]*(K+1) for _ in range(m)]
         res[m][r][t]=v;ares[m][r][t]=a
-    atoms=[tuple(map(int,s.split())) for s in open('atoms.dat')]
-    mode=os.getenv('IC_SCANNER','smooth')
-    scanner=None
-    if mode=='smooth':
-        scanner=SmoothAtoms(atoms)
-    elif mode=='native':
-        from nativeatoms import NativeAtoms
-        scanner=NativeAtoms(atoms)
-    elif mode=='defect':
-        from nativeatoms import DefectAtoms
-        scanner=DefectAtoms(atoms)
-    elif mode=='gcd':
-        from atoms import Atoms
-        scanner=Atoms()
-    elif mode not in ('linear','legacy'):raise ValueError('unknown scanner')
     @cache
     def base(n):
         need(1<=n<LIMIT,('base domain',n))
@@ -47,7 +32,11 @@ def main():
         b=bisect_left(M,n)
         if v==1:b=max(b,z)
         else:b=max(b,min(K+1,bisect_right(p3,n**3)+3,cat.get(v,K+1)+z))
-        for m,R in res.items():b=max(b,bisect_left(R[n%m],n))
+        for m,R in res.items():
+            if b>K:break
+            row=R[n%m]
+            # Monotone at-most-budget maxima can only raise the current bound.
+            if row[b]<n:b=bisect_left(row,n,b+1)
         return b
     path=sys.argv[1] if len(sys.argv)>1 else 'search.json';witness=sys.argv[2] if len(sys.argv)>2 else 'all.lucas';data=json.load(open(path));prime=lucas(witness,'replay-prime.tmp');factors={} if data.get('seedless') else {int(n):fs for n,fs in json.load(open('factors.json')).items()};need(data.get('seedless') or set(factors)=={Q-1,Q-2},'target factor domains')
     for n,fs in factors.items():need(math.prod(fs)==n and all(prime(p) for p in fs),'ancestor factor proof')
@@ -66,6 +55,36 @@ def main():
             need(x==1,'ancestor mismatch');add(n,h,'factor',fs);seed_count+=1
     for n,h,m,fs in data['rows']:add(n,h,m,fs)
     print('prime closure and input validated',len(claims),'merged claims, seed rows',seed_count,'search rows',len(data['rows']),flush=True)
+    mode=os.getenv('IC_SCANNER','smooth')
+    scanner=None
+    if mode=='smooth':
+        # Every atom hit has f <= n//2. Include all merged claims, even
+        # those above the requested target. prepare.py emits increasing f.
+        cap=max((n//2 for n,(_,method,_) in claims.items()
+                 if method in ('atom','heavy')),default=0)
+        atoms=[]
+        with open('atoms.dat') as src, tempfile.NamedTemporaryFile(mode='w') as tmp:
+            for line in src:
+                f,c=map(int,line.split())
+                if f>cap:continue
+                atoms.append((f,c))
+                tmp.write(line)
+            need(atoms or cap<2,"missing eligible atom catalogue prefix")
+            tmp.flush()
+            # READY is emitted after the native process consumes the file.
+            if atoms:scanner=SmoothAtoms(atoms,path=tmp.name)
+    else:
+        atoms=[tuple(map(int,s.split())) for s in open('atoms.dat')]
+    if mode=='native':
+        from nativeatoms import NativeAtoms
+        scanner=NativeAtoms(atoms)
+    elif mode=='defect':
+        from nativeatoms import DefectAtoms
+        scanner=DefectAtoms(atoms)
+    elif mode=='gcd':
+        from atoms import Atoms
+        scanner=Atoms()
+    elif mode not in ('smooth','linear','legacy'):raise ValueError('unknown scanner')
     if mode=='legacy':
         queries=[(n,h-1) for n,(h,m,fs) in sorted(claims.items()) if m in ('atom','heavy') and base(n)<h]
         lookup={n:[] for n,t in queries}
@@ -89,7 +108,13 @@ def main():
                 w=min(n//2,M[i]);break
         need(w<len(C),('width',n,h,w))
         for a in range(1,w+1):
-            stats['sum_checks']+=1;need(C[a]+lb(n-a)>=h,('open sum',n,h,a,C[a],lb(n-a)))
+            # A saving leaves at most h-1-C[a] ones for the other child.
+            remaining=budget-C[a]
+            b=n-a
+            if remaining<1 or M[remaining]<b:continue
+            bound=lb(b)
+            stats['sum_checks']+=1
+            need(bound>remaining,('open sum',n,h,a,C[a],bound))
     addclaims={}
     for n,h in data.get('addrows',[]):
         need(2<=n<LIMIT and 1<=h<=K,('add claim domain',n,h));addclaims[n]=max(addclaims.get(n,0),h)
@@ -140,6 +165,6 @@ def main():
     for n,h in targets:need(lb(n)>=h,('unproved target',n,h));print('VERIFIED unrestricted C(n)>=',h,'n=',n,'bound',lb(n),flush=True)
     if 'add_target' in data:
         n,h=data['add_target'];need(n==Q and h==275,'wrong additive target');sumcheck(n,h);print('VERIFIED additive C_+(Q)>=',h,flush=True)
-    if mode in ('native','defect','smooth'):scanner.close()
+    if scanner is not None:scanner.close()
     print('PASS',dict(stats),'seconds',time.monotonic()-t0,flush=True)
 if __name__=='__main__':main()

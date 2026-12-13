@@ -25,12 +25,19 @@ class MappedCore:
     def __init__(self):
         meta=json.loads(Path('core-r3.json').read_text());self.file=open('core-r3.bin','rb');self.mm=mmap.mmap(self.file.fileno(),0,access=mmap.ACCESS_READ);self.count=meta['count']
         if meta['record']!=RECORD or len(self.mm)!=self.count*RECORD or meta['source']!=sha('catalog.dat') or meta['cache']!=sha('core-r3.bin'):raise ValueError('core cache mismatch; rebuild')
+        # First key of each sorted block. Only the final search touches mmap.
+        self.block_size=64
+        self.starts=[self[i] for i in range(0,self.count,self.block_size)]
     def __len__(self):return self.count
     def __getitem__(self,i):return self.mm[i*RECORD:i*RECORD+20]
     @cache
     def get(self,n,default):
         if n<0 or n.bit_length()>160:return default
-        key=n.to_bytes(20,'big');i=bisect.bisect_left(self,key)
+        key=n.to_bytes(20,'big')
+        block=bisect.bisect_right(self.starts,key)-1
+        if block<0:return default
+        lo=block*self.block_size
+        i=bisect.bisect_left(self,key,lo,min(lo+self.block_size,self.count))
         return int.from_bytes(self.mm[i*RECORD+20:(i+1)*RECORD],'big') if i<len(self) and self[i]==key else default
 
 class R3Tables(FastTables):
