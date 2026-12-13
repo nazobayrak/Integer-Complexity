@@ -19,4 +19,4 @@ This rational inequality retains the actual saving and root type. [Fixed-gate ad
 For $a\ge6$ and $e\ge1$ the right side for $h=1$ is at least $(63/64)(3/2)^2>(9/8)^6$, forcing $j\ge7$. For $h=2$ it is at least $(62/64)(3/2)^3>(9/8)^{10}$, forcing $j\ge11$. Since $2^j-j$ increases for integer $j\ge1$, we conclude
 $$\boxed{\beta(T)\ge a+121,\quad
 \beta(T)\ge a+2037\text{ when both summands exceed one}.}$$
-For example, if 141 were the first failure, an optimum would require Betti number at least 262, or at least 2178 with two nonunit summands. A smaller Betti number can exclude a supplied candidate in the corresponding class. The proof does not resolve exponent 141.
+The [normalized atom budget](atom-degree-betti.md) strengthens the unrestricted floor for first failures in the range a≤4096. Use the maximum of the atom bound, the root gate bound, and the saving-dependent homology bound when screening a candidate.

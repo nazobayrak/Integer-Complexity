@@ -9,12 +9,15 @@
 
 The cycle checker compares exact walk counts to independent binary Gaussian elimination through 10 variables, to the Wilson formula through 64 variables for degrees 1–34, and to direct paired multiplication through five symplectic pairs. The Betti checker enumerates 1,254 optimal profiles at values 2–256 and checks the rational threshold comparisons for the first-failure bounds.
 
+The atom-degree checker enumerates 711 normalized optimal states through value 256, retaining each full binary polynomial, atom counts and Betti number. It checks the exact rational thresholds for savings one, two and three.
+
 Run from the repository root with Python 3 and Node. The v30 checker also needs a C++17 compiler and GMP.
 
 ```sh
 python intersections/check.py
 python intersections/check_boolean_cycle.py
 python intersections/check_dyadic_betti.py
+python intersections/check_atom_degree.py
 python code/prime_fractional_gap_check.py
 python code/prime_hypergraph_certificate.py
 node code/IC-141-R14-replay-2026-12-13.js

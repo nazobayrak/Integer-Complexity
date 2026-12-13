@@ -6,5 +6,6 @@ For $n=2^a3^b>1$ the growth bound gives $C(n)\ge3b+\lceil3a\log_3 2\rceil$. The 
 - [Complete extension package with replay inputs](../certificates/mixed-optimized-84.zip)
 - [Historical row bounds](../tables/mixed-rows.csv)
 - [Height of the least hypothetical failure](exact-ternary-carry-height-and-joint-exterior-certificates.md)
+- [Atom budgets converted to graph homology](../intersections/atom-degree-betti.md)
 - [Four-addition threshold](q3-low-triple-locking-and-4096-window.md)
 - [Proof list](index.md)
