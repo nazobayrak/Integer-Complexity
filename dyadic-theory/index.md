@@ -7,6 +7,7 @@
 - [Cost-filtered augmentation and localized spectral repair](cost-filtered-spectral-repair.md)
 - [Entropy perturbations toward a smaller power of two](entropy-perturbations-and-frozen-factors.md)
 - [THE MINIMALITY ARGUMENT](first-counterexample.md)
+- [Difference of powers at a least dyadic failure](first-failure-power-splits.md)
 - [Gram geometry of read-once expression trees](gram-matrix-tree-theory.md)
 - [Integer complexity: cographs, incidence partitions, and matroid connectivity](graph-theory-incidence-and-matroid-framework.md)
 - [Chapter XXIX — Homological complexity and binary rigidity](homological-complexity-binary-rigidity-xxix.md)
