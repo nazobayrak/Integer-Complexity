@@ -51,3 +51,23 @@ assert.deepEqual(stronger.a.filter(row=>row[4]).map(row=>row[0]), [17,19,20,21,2
 Verified against Git main's [earlier odd-core screen](integer-complexity-verification-exponent-141-odd-core-demands.md), the R14+ and R13/R12 packets and the recent IC-08A replay work. The earlier screen used fourteen moduli on eleven rows. The equality of survivor lists established here applies only to its d=1 row; it yields a smaller standalone replay, not new frontier exclusions. The Drive evidence register's prior R−18 statement and the older R−14 bound are separate historical entries; the register was left intact. The migration ledger records the older packets, not this new screen. No Drive moves or writes.
 
 Next: the prior R−18 report already ruled out the additive roots of descendants R−11, R−15 and R−16 at budget 253. Try proving a complete product-root exclusion for one of those descendants, retaining unknown factorization or an unchecked factor pair as an open obligation.
+
+## Modulus 243 follow-up
+
+The same exact recurrence at modulus 243 excluded 14 candidates: 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 30, 32, 36. It adds just a=18 relative to 81. This independently excludes split 18 directly at the outer boundary: C(18)=8 and the residue-230 envelope at budget 253 lies below R−18. No descendant factorization is required for this conclusion. This is a second, simpler proof of a previously certified outer split, not a new exclusion. Splits 12, 13 and 14 still need their separate certificates; the combined unresolved set is unchanged.
+
+The 243 check used IC-08A's witness-bit product pruning. To replay via the full recurrence above, run `scan(243,260)` and assert the list printed here (expect slower execution). For the executed route, use the equivalent JS below; products are skipped only for an unattainable entry, a carried witness, or a product witness that reassociates to an earlier root split, as proved in IC-08A.
+
+~~~js
+const scanPruned = (M,T)=>{
+const R=(((1n<<141n)-1n)/7n-1n)/72n;
+const E=[0n,1n];for(let t=2;t<=261;t++){let x=0n;for(let i=1;i*2<=t;i++)for(const q of [E[i]+E[t-i],E[i]*E[t-i]])if(q>x)x=q;E.push(x);}
+let cap=0n;for(let i=1;i<=260;i++)if(2n*E[261-i]>=R&&E[i]>cap)cap=E[i];
+const C=[0,1];for(let n=2;n<=Number(cap);n++){let c=n;for(let a=1;a*2<=n;a++)c=Math.min(c,C[a]+C[n-a]);for(let a=2;a*a<=n;a++)if(n%a===0)c=Math.min(c,C[a]+C[n/a]);C.push(c);}
+const D=Array.from({length:T+1},()=>Array(M).fill(0n)), W=Array.from({length:T+1},()=>new Uint8Array(M));D[1][1]=1n;W[1][1]=1;
+for(let t=2;t<=T;t++){D[t]=D[t-1].slice();let Q=D[t], z=W[t];for(let i=1;i*2<=t;i++){const A=D[i],B=D[t-i], w=W[i]; for(let a=0;a<M;a++)if(A[a])for(let b=0;b<M;b++)if(B[b]){let j=(a+b)%M,x=A[a]+B[b];if(x>Q[j]){Q[j]=x;z[j]=1;}if(w[a]){j=a*b%M;x=A[a]*B[b];if(x>Q[j]){Q[j]=x;z[j]=0;}}}} }
+const a=[];for(let x=1;x<=Number(cap);x++){const n=R-BigInt(x),budget=261-C[x];if(n<=E[budget]){const r=Number(n%BigInt(M));a.push([x,C[x],budget,r,budget<=T?n>D[budget][r]:null]);}}
+return {M,cap:String(cap),a};
+};
+assert.deepEqual(scanPruned(243,260).a.filter(row=>row[4]).map(row=>row[0]), [17,18,19,20,21,22,24,25,26,27,28,30,32,36]);
+~~~
