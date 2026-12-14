@@ -1,0 +1,19 @@
+# IC S12 — 4+1 separated scales: equal high weights
+Source: 87e11c50e060f20333f3a64efdeba6546c0f0c6e, integer-complexity/general-arithmetic-theory-four-ternary-factors-all-scales-2026-12-14.md. Import its leading coefficient charge and single-factor stable optimality; do not reprove d<=4. Conditional on the five-factor exact band lift (not independently replayed here), let the target polynomial be M product_i(1+t_i z^{w_i}), M=1+3^b, t_i=3^{h_i}>0. The saving budget and charge give p<=3, e<=4. Four positive weights have at least five subset sums (successive prefix sums); hence p=3 and at most one inactive variable.
+
+## Complete projected support list
+Low-defect nesting f*x+c requires a descendant variable to occur only when its ancestors occur. Positive coefficients imply all ancestor-closed subsets occur, and specialization of inactive variables projects to exactly the ancestor-closed subsets of the induced active forest (extend any such subset by its inactive ancestors). With root weight u and other weights v,w, the four unlabeled shapes give supports:
+- antichain: all subset sums of u,v,w;
+- pair plus isolated (u parent of v): {0,u,u+v}+{0,w};
+- fork (u parent of v,w): {0,u,u+v,u+w,u+v+w};
+- chain: {0,u,u+v,u+v+w}.
+Repeated exponents merge, never cancel. Chain impossible for any four high weights. Fork requires exactly five distinct target sums; pair at most six; antichain at most eight.
+
+## Equal high weights
+Rescale z^W to X, where all high weights equal W. Every active weight is a multiple of W, since the difference of two supported ancestor-chain exponents equals that weight. Their normalized positive integer weights sum to 4, hence are permutations of (1,1,2). Antichain and pair allow all permutations. Fork requires root 1, children 1 and 2; root 2 misses degree 1. Chain impossible. Independent JS enumeration of masks [0,1,2,3,4,5,6,7], [0,1,3,4,5,7], [0,1,3,5,7], [0,1,3,7] over all positive triples summing to 4 confirmed respectively 3,3,2,0 ordered assignments covering 0..4.
+
+## Fork exclusion
+After specializing the inactive variable, a fork polynomial has form D+X*(E+K*(A+B X)*(C+H X^2)), with D,K,A,B,C,H positive and E>=0 (an overall positive scalar can be absorbed). Indeed each active child subtree has one active variable, hence is affine in its power; products between the root and the branching point scale the product, and inactive nesting along that common path can add a nonnegative constant. Inactive nesting above the active root scales the polynomial and adds a constant; within a child it preserves its affine form. No other active variables exist. This argument does not require a bound on inactive count. The coefficients satisfy c1*c4 >= c2*c3 by expansion: difference E*K*B*H. For the target coefficients c_j=M e_j(t) up to a common positive scalar, Newton's inequalities for four positive t_i imply e2*e3 >= 6 e1*e4 (multiply normalized log-concavity ratios, or use e2/6 divided by e1/4 >= e4/(e3/4)). In fact the latter yields factor 6 directly. Thus c1*c4 < c2*c3, contradiction. No prime-power restriction is needed.
+
+## Scope and remaining cases
+This is a coefficient obstruction, not a complexity saving or full five-factor theorem. Antichain and pair remain unexcluded; no claim that they are realizable at the required budget. General unequal weights with <=8 subset sums are reduced by the support formulas but not classified into weight families. For the imported charge, A=3^v M, C(A)=3(v+b)+1 by the single-factor result for b sufficiently large (indeed b>=1 by log rounding and construction). Then C(T)>=3(r+b+sum high k_i)+1+p; a saving budget <=3(r+b+sum high k_i)+4 permits p=3 only at equality, so any surviving presentation must saturate the charge. The five-factor band-lift constants and equality-case constraints are not independently established here. No Drive or other files modified.
