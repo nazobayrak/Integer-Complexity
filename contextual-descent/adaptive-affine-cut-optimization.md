@@ -1,6 +1,6 @@
 # Adaptive affine-cut optimization for signed contextual window spectra
 
-— Integer Complexity Research. Exact all-cut optimization for the previously defined finite-radius repair grammar, a strict min/mean improvement, and a limitation audit of the earlier period compression. No new exponent certificate or claim of literature priority.
+13 December 2026 — Integer Complexity Research. Exact all-cut optimization for the previously defined finite-radius repair grammar, a strict min/mean improvement, and a limitation audit of the earlier period compression. No new exponent certificate or claim of literature priority.
 
 ## 1. Synchronization and objective
 
