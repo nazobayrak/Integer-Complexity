@@ -1,0 +1,127 @@
+{
+  "tables": {
+    "128": {
+      "horizon": 258,
+      "unprunedPrefix": 25,
+      "sha256": "6dad90380124e5c3c3247f33496ff1ab1d4fdf0bc9f99422eddc63bc488e102c"
+    },
+    "243": {
+      "horizon": 258,
+      "unprunedPrefix": 25,
+      "sha256": "aea773a8a490079bed3fa4649648570322963ab7ca5ed4c9b2e86e48ffe1e824"
+    },
+    "125": {
+      "horizon": 258,
+      "unprunedPrefix": 25,
+      "sha256": "7c43c2492858533adab3970ebba7a1bf49fca7f2c52b290002227bb66621e7e0"
+    },
+    "169": {
+      "horizon": 258,
+      "unprunedPrefix": 25,
+      "sha256": "646ca8eb0fbaca1a9eec8b6492defb6c8edf32aa38f097dff9c951a5f7d78908"
+    },
+    "343": {
+      "horizon": 258,
+      "unprunedPrefix": 25,
+      "sha256": "ac9433e8a93f488f301d0bebce3cfcbf44dd332d00078d09c04b2a2a6ce01f67"
+    },
+    "625": {
+      "horizon": 258,
+      "unprunedPrefix": 25,
+      "sha256": "ba06d2efecf76357de79347b5a9f313adafdabc311e908b57d35482c64a31018"
+    }
+  },
+  "results": [
+    {
+      "stage": "growth",
+      "roots": 14335,
+      "allocations": 141795,
+      "sha256": "21c5c20667154fa8024b512a07f688d80492c652d452b84b4bd0dcf20257d3c0",
+      "above255": [
+        [
+          "2",
+          2,
+          11
+        ],
+        [
+          "4",
+          4,
+          13
+        ]
+      ]
+    },
+    {
+      "stage": "digit",
+      "roots": 14335,
+      "allocations": 67224,
+      "sha256": "58c9e4e19305a7979825de2d5a9eb8eb3a76a845e4f9fa0962f2a69f53fc1d8f",
+      "above255": [
+        [
+          "2",
+          2,
+          8
+        ],
+        [
+          "4",
+          4,
+          10
+        ]
+      ]
+    },
+    {
+      "stage": "128+243",
+      "roots": 14335,
+      "allocations": 70896,
+      "sha256": "9d103ce1fa551c5904a3875c04b1a95f086cb20d6bcdef94f5fd3a903f6dbde0",
+      "above255": [
+        [
+          "2",
+          2,
+          10
+        ],
+        [
+          "4",
+          4,
+          12
+        ]
+      ]
+    },
+    {
+      "stage": "six-moduli",
+      "roots": 14335,
+      "allocations": 70317,
+      "sha256": "3625acdfd4ca93695f802b69167fee94590cf950419c47ccd1ec1d965e9ee5f4",
+      "above255": [
+        [
+          "2",
+          2,
+          10
+        ],
+        [
+          "4",
+          4,
+          12
+        ]
+      ]
+    },
+    {
+      "stage": "six+digit",
+      "roots": 14335,
+      "allocations": 61147,
+      "sha256": "23bf43e125bddf17acb6f8b53582619afb59152126d86f174718aa5b8f8e0967",
+      "above255": [
+        [
+          "2",
+          2,
+          8
+        ],
+        [
+          "4",
+          4,
+          10
+        ]
+      ]
+    }
+  ],
+  "digitTargets": 28670
+}
