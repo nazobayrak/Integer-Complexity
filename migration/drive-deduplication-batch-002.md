@@ -22,4 +22,7 @@ Deferred: prime-resource-checkpoint (multiple link rewrites); integer-complexity
 - 1pGEKTtTQ6MTP9g8lEMOU4Qp6RpKtf7fk: Drive Trash succeeded.
 - 1hLMl4nOFIvsTrwmWojyl149V2YaCGO11: Drive Trash succeeded.
 
-Remaining four pending.
+- 1GJ9cJo-PUTdx7kKefQa4p7uApFfxUv6_: Drive Trash succeeded.
+- 1pEBC9msp5ikiC86f7CjDkFqmVp_o9Vp9: Drive Trash succeeded.
+- 1ZUjfLXVPosNjLeXR3nj1h-xfKsBpAdgf: Drive Trash succeeded.
+- 1X2g4ZwxEgtQl--qa7S-IGCyBGZzMX_7S: Drive Trash succeeded.
