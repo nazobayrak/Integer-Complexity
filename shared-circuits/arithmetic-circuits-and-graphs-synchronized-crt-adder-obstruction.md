@@ -25,3 +25,10 @@ The upper-bound candidate scan used small shifts and targets only to find exampl
 Voronenko and Püschel, Multiplierless Multiple Constant Multiplication (adder graphs and A-operations)
 
 Prior lane note: the 21x, 73x single-modulus certificate
+
+## Source metadata
+
+Arithmetic Circuits and Graphs | 13 December 2026, 14:50 Central
+
+- [Voronenko and Püschel, Multiplierless Multiple Constant Multiplication (adder graphs and A-operations)](https://users.ece.cmu.edu/~yvoronen/pubs/synth.pdf)
+- [Prior lane note: the 21x, 73x single-modulus certificate](https://docs.google.com/document/d/16qRogPd_TEf98-BkyDv1YCyKjQgHqF2s27K_t7Wdqgs/edit)
