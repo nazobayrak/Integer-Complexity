@@ -1,5 +1,7 @@
 # Altman implementation audit and inversion without square roots
 
+Arithmetic Literature Review | 13 December 2026, 15:20 Central
+
 What the original Haskell code actually does
 
 Downloaded and source-inspected the author’s public lowdefect.tar.gz (SHA-256 485b3cb220bac66f6303ee006461e55de8865899be02e36158153e14eb62ef36). TernaryFamilies.hs:299–317 enumerates exponent compositions in the sum window: repcpx uses rank d, while exprepcpx uses rank d+1, treating the extra external power as one more exponent to enumerate. Lines 327–340 call the augmented query and apply v3bd for the separate positive target-shift search. Appendix A of the paper documents the sum window; Lemma 6.1 gives the valuation cap. Neither query loop in the inspected archive performs affine or quadratic inversion.
@@ -22,10 +24,10 @@ With exact JavaScript BigInts, precomputed powers, a binary divisibility search 
 
 Next: measure end-to-end time on an actual fixed threshold cover, and profile template construction separately. The current project’s marked forests and signed-gap classifications address structure of values, not this membership subroutine. This note neither speeds the general complexity theorem nor advances a power certificate.
 
-Author’s public Haskell archive
+[Author’s public Haskell archive](https://hjaltman.github.io/lowdefect.tar.gz)
 
-Altman, Lemma 6.1 and Algorithm 7
+[Altman, Lemma 6.1 and Algorithm 7](https://arxiv.org/pdf/1606.03635#page=22)
 
-Altman, Appendix A implementation notes
+[Altman, Appendix A implementation notes](https://arxiv.org/pdf/1606.03635#page=32)
 
-Prior quadratic lookup note
+[Prior quadratic lookup note](arithmetic-literature-review-quadratic-catalogue-lookup-versus-altman-s-window.md)
