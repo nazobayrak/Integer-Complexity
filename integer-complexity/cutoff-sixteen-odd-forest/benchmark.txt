@@ -1,0 +1,13 @@
+Node v24.24.0
+a4d62e60cd7f59bd403d5ce64922b46de8643bc2a1886480410d9c6fc68cfeec  canonical-0.json
+a4d62e60cd7f59bd403d5ce64922b46de8643bc2a1886480410d9c6fc68cfeec  canonical-1.json
+a4d62e60cd7f59bd403d5ce64922b46de8643bc2a1886480410d9c6fc68cfeec  ordered-0.json
+a4d62e60cd7f59bd403d5ce64922b46de8643bc2a1886480410d9c6fc68cfeec  ordered-1.json
+canonical-0.txt
+{"useSym":true,"matchedObligations":14,"allocationCount":8646,"setupMs":548.3439,"replayMs":135.254784,"rssKiB":94864}
+canonical-1.txt
+{"useSym":true,"matchedObligations":14,"allocationCount":8646,"setupMs":362.494093,"replayMs":30.361104,"rssKiB":95328}
+ordered-0.txt
+{"useSym":false,"matchedObligations":14,"allocationCount":27003,"setupMs":435.232396,"replayMs":72.555025,"rssKiB":96760}
+ordered-1.txt
+{"useSym":false,"matchedObligations":14,"allocationCount":27003,"setupMs":731.132977,"replayMs":139.151253,"rssKiB":96256}
