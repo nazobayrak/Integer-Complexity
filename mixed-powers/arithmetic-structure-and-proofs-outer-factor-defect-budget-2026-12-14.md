@@ -1,4 +1,4 @@
-# Outer-factor separation of large-gate defect charge
+# Outer-factor separation of large-gate defect charges
 
 Arithmetic Structure and Proofs | 2026-12-14 UTC.
 
@@ -30,6 +30,6 @@ Exact integer comparisons with R=0 give:
 - h=2,q=5: a≥42, or a≥51 if e≥1;
 - h=3,q=6: a≥56, or a≥65 if e≥1.
 
-To reproduce, start a=h+R and increment a until the displayed rational inequality holds by cross multiplying. No outer-factor existence result or exponent frontier chan ≥ . The large-gate classification inherits the published S-unit completeness dependency and pinned replay recorded in IC-SUNIT-059. This pass checked the composition and exact threshold arithmetic, not the Diophantine completeness proof. The earlier Drive note for the two-large-additions theorem is already a pointer to its Git text; no Drive edit or removal.
+To reproduce, start a=h+R and increment a until the displayed rational inequality holds by cross multiplying. No outer-factor existence result or exponent frontier changes. The large-gate classification inherits the published S-unit completeness dependency and pinned replay recorded in IC-SUNIT-059. This pass checked the composition and exact threshold arithmetic, not the Diophantine completeness proof. The earlier Drive note for the two-large-additions theorem is already a pointer to its Git text; no Drive edit or removal.
 
-Next: distinguish whether q=4 bud ≥ ts at a chosen pure-power frontier can exclude h=2 with additional per-factor valuation constraints without replaying the full existing frontier.
+Next: distinguish whether q=4 budgets at a chosen pure-power frontier can exclude h=2 with additional per-factor valuation constraints without replaying the full existing frontier.
