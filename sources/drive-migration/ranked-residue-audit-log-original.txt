@@ -1,0 +1,3 @@
+Exact exhaustive ranked cells: 10176 CRT projection cells: 1536
+Exterior candidates, rank-1 excluded, rank-8 excluded: [985, 985, 985]
+Extra exclusions: 0 first 20 (exponent,A,B,budget,modulus): []
