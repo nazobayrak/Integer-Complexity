@@ -19,6 +19,23 @@ From a clean checkout, record `git rev-parse HEAD`, tool versions, exit status, 
 
 All eight script paths were fetched successfully. The [R−14 proof](../../dyadic-certificates/ic-141-r14-proof.md) also links a second copy under dyadic-certificates; both paths resolve to the same Git blob `0e209a6c0866bd8eaec5b9f0ee9836b32e61d55e`. The [migration record](../drive-migration/README.md) reports byte comparison and SHA-256 `5e3f6a6115beb501370cf82e2f6d2fc7d5c0d21cb478106ef43df1748a3fc9cc`; this audit checked blob identity, not an independent SHA-256 calculation. Expected final line: `Verified C((R-14)/3) >= 250 and C(R-14) >= 253.`
 
+## Descendant certificate update (IC-10R)
+
+Current main rechecked 2026-12-13. The original Node checker remains valid for its stated weaker bounds; both copies were fetched again and retain the identical blob above. From the repository root:
+
+```sh
+node code/IC-141-R14-replay-2026-12-13.js
+node dyadic-certificates/IC-141-R13-R12/IC-141-R13-R12-replay.js
+cd dyadic-certificates/IC-141-R14-plus
+g++ -O3 -std=c++17 replay.cpp -lgmpxx -lgmp -o replay
+./replay
+```
+
+- [R13/R12 report](../../dyadic-certificates/IC-141-R13-R12/README.md) and [Node checker](../../dyadic-certificates/IC-141-R13-R12/IC-141-R13-R12-replay.js): standalone, no packages; blob `e7bd2a4f429e1b9b7d5b97175596bdf0cdcf400a`; reported SHA-256 `b66a696b962826900f81d91db83e81e8f7458230a19b22ea5b917e83af7a1da8`. Expected final line: `Verified C(R-13) >= 254 and C(R-12) >= 255.` This supersedes the earlier unresolved R13 screen.
+- [R14+ report](../../dyadic-certificates/IC-141-R14-plus/README.md) and [GMP checker](../../dyadic-certificates/IC-141-R14-plus/replay.cpp): blob `9275b6d5f9ff9b75584b9ed5f210f0a3bab2d5c2`; reported SHA-256 `8582fe1bb19a6faa1d87c8d96462eb02b06a54fc96fe26b7f0b0b1ce4b9f8600`. Standalone C++17/GMP, embedded witnesses, modulus 243; no earlier checker or catalogue required. Compile without disabling assertions. Expected final line: `Verified C(R-14) >= 254; the outer split with smaller summand 14 costs >= 262.`
+- For N=R−14 the R14+ report certifies lower bounds 248, 246, 251, 254 on N/9, N/13, N/3, N respectively. Since C(14)=8, split 14 is excluded at budget 261, alongside splits 12 and 13 from the preceding packet. This does not establish C_+(R)≥262 or close exponent 141.
+- All named local report and checker paths fetched; commands compared with report instructions and checker source. No compilation, execution, independent SHA-256 calculation or fresh proof replay performed in IC-10R. Reported verification is not a fresh execution result.
+
 ## v30 joint certificate
 
 ```sh
@@ -53,7 +70,7 @@ Do not infer archive integrity from Git blob SHAs or a filename. After authorize
 ## Unresolved proof and data dependencies
 
 - Q−1 product-root bound and remaining exponent-141 exterior branches are not closed by v30.
-- R−14 replay proves only the two named bounds; the broader R−13 screen and stronger R−14 bound needed for the 14+(R−14) split are not certified by it.
+- Original R−14 replay proves only its two named bounds. Later standalone packets certify the R−13/R−12 descendant closures and stronger R−14 bound, excluding outer splits 12, 13 and 14 at budget 261. Remaining outer splits and overall exponent 141 remain unresolved; fresh independent replay is outstanding.
 - Full pure-140 and mixed-84 archive replays, external manifest coverage, and transitive archive dependencies remain unverified.
 - No missing local path among the explicitly fetched replay inputs; external links were checked for presence in the register only, not reachability. Keep them intact.
 
