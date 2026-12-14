@@ -1,0 +1,19 @@
+# Residue cost for normalized additive forests: exact three-two subset
+
+For (N=3^{200}-2^{200}) at trial 608, this disjoint slice has precisely three atoms of value two, at most three other nonternary atoms, no nonunit residual addition, and at most eight unit additions. Of eight matched labels, exact cofactor checks already clear three; the new residue test clears three more. This removes **six labels** from the previous union of 783, leaving **777**. The other two labels still have five relaxed placements. This does not prove C(N)≥609 or constrain (C(2^k)).
+
+## General residue-cost rule
+
+Fix an odd or even integer base b≥2, a modulus m≥2, and a positive, read-once forest. At vertex i of an additive block, the relaxed local expression is (1+c_i b^{w_i}\prod_j T_j), where j runs over the disjoint child blocks, (c_i>0) is fixed by atom placement, and (w_i\ge0) is an independent exponent. The forest value is the product of its top blocks. For a leaf one may require its exact cutoff (1+c_i b^{w_i}>M). If the cutoff at a nonleaf depends on child magnitudes, omit it for an upper relaxation, never reject because the relaxation admits extra residues.
+
+Record for each residue the minimum total exponent needed to attain it, with infinity if unattainable within the exponent domain. Start a vertex from the residue-cost table of (c_i b^{w_i}); combine child tables by min-plus convolution over residue multiplication; rotate residues by (+1) after finishing the product. Start an empty product at residue 1 with cost zero. Combining minimum costs is exact in the relaxed model: the subtree exponents are independent, and replacement with a cheaper witness of the same residue cannot change the parent residue. Summing minima is not valid under shared exponent variables or circuit reuse without carrying compatibility states.
+
+In the cutoff-45 unit-only normalization, the exponent budget is at most floor((608−A−Σ C(p)c_p)/3) because each dedicated ternary atom has cost three and the paid unit additions and nonternary atoms are fixed. An outside pure ternary factor is impossible because 3 does not divide N. Strip the exact outside odd literal product and any jointly matched top singleton factors as in the [pinned mixed-parity replay](https://github.com/nazobayrak/Integer-Complexity/blob/cd78cd7395ebb5248902c6154e7039ca932b7619/arithmetic-trees/608-mixed-parity-cofactor/replay.js). Subtract those singleton exponents from the budget. Test the actual residual cofactor Q, not the original N: every modulus must admit Q with the remaining exponent budget for the same top-divisor assignment. Different moduli may still use incompatible exponent vectors, so passage is necessary only.
+
+## Matched data and controls
+
+The full census and marked-spectrum predecessor are rerun before selecting this complete eight-label slice. Across 132 shape choices and 54,019 eligible placements there are 986 digit, 889 top joint divisor, 452 cofactor digit, 315 valuation, and 85 relaxed nested-divisor passes. On the same 85 IDs, the new individual modulus survivors are: 27→45, 64→14, 125→85, 128→14, 243→23. The simultaneous test leaves five placements, with full shape, atom allocation and cofactor IDs saved. The independent oracle explicitly evaluates all relaxed exponent vectors of total at most eight on tiny trees: 80 residue-cost tables match exact enumeration. No speed claim.
+
+Transfer requires independent charged base-power occurrences and the asserted normalized unit-additive shape; this is not an ordinary complexity bound for shared circuits or arbitrary subtractive formulas. A dyadic target can reuse the table recurrence, but must reestablish its own external factor conditions and defect/shape hypotheses. The modulo positives alone are not witnesses.
+
+Run `node replay.js | cmp - results.json`. The executable includes the pinned arithmetic census logic and new matched test. No Drive or shared-index updates.
