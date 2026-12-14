@@ -216,3 +216,11 @@ For normalized signed Q/2^r in augmentation degree r, binomial functions binom(h
 - A partition optimized for group count may not respect locality; an arbitrary coarsening may not respect mass capacity. Use the same witness partition/cut for joint inequalities. Optimizing F(j) independently loses joint attainability.
 - The earlier chat's smooth-carrier complementary Horner bounds, numerical Smith tables, critical-width pairing details, and all reported random/enumeration counts should be treated as prior work needing reproducible code or independent verification. No new large Smith calculation was performed for this upload. The proof sketches above separate the strongest usable symbolic results from those details.
 - Inverse-pairing arguments depend on the saturated support lattice and the normalized self-dual pairing, not on diagonalizing over Z_2. General diagonalizable integral matrices need not exhibit full Smith preservation. No literature novelty claim is made.
+
+## 12. Next work
+
+1. Extend bounded-content half-free classification to U=4,5 and arbitrary fixed U via residue-supported semilinear families; find sharp mass thresholds and exceptional group constraints.
+2. Develop a Pareto DP over a single cut's mass, envelope, laminar context cost and residue state. Use certified correction upper bounds and avoid ungrounded estimates of C(n).
+3. Find a cost-sensitive efficiency-to-cut theorem. In particular investigate whether a least counterexample must have high residual content along every cut, and quantify the mandatory defect of that obstruction.
+4. Connect separator repair to the carrying hierarchy via exact group contexts and joint energy. Seek either a negative packing energy or a repair saving at some smaller dyadic target.
+5. Independently reproduce earlier experiment counts and Smith spectra; archive code and raw results with versioned logs. Audit critical width and logarithmic higher layers before treating universal preservation as settled.
