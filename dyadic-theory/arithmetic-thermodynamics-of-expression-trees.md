@@ -1,5 +1,7 @@
 # Arithmetic thermodynamics of expression trees
 
+Research note — 12 December 2026 | Integer Complexity — Research and Algorithms
+
 **Status:** symbolic results and a proposed research direction. This note consolidates the recent physics-inspired work, verifies its main inequalities, and strengthens the saving-energy bound. It is not a proof of the powers-of-two or mixed-power conjecture, and publication novelty has not been established.
 
 ## 1. Setting and background
