@@ -24,3 +24,5 @@ $C(n)$ is the least number of literal ones in a positive formula for $n$ using a
 - [Mixed saving budget](intersections/mixed-saving-budget.md) shows that a saving optimum with $1\le a\le4096$ can contain at most $a-24$ normalized binary atoms.
 
 [Verification commands and coverage](verification.md) · [Original proofs and certificate archives](sources/README.md)
+
+[Drive migration audit and source hashes](sources/drive-migration/README.md)
