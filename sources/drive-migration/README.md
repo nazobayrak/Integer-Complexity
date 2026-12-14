@@ -36,3 +36,8 @@ The window-counting note differed solely by the original date prefix; restored w
 - Prime compatibility nonflag and fractional compatibility: current Drive texts appear to differ from GitHub only in the date line; kept pending complete ordered comparison, witness-packing certificate replay and dependency audit. Division hierarchy and older drafts also retained. No dyadic packets touched.
 - Removal: Drive Trash operation succeeded after rechecking the unchanged Git blob, source modification time, sole revision and active folder listing. Post-removal folder listing confirms the proof is no longer active. Original Drive replay log retained.
 
+
+## IC-10R independent replay
+
+- [Replay record](ic-10r-independent-replay.md), exact output reproduced independently in JavaScript from archived checker parameters. 10,176 ranked cells, 1,536 projections, 985/985/985 exterior counts, zero additional exclusions. Both original source texts still match their recorded blobs; each has one visible revision.
+- Replay-log source is eligible for recoverable Trash after final recheck. Window-counting source remains intact: its distinct companion checkers have not been replayed. No new theorem or endpoint claim.
