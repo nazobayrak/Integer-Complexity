@@ -265,6 +265,14 @@ $$\boxed{\delta(F)\ge3+\kappa\log[(1-1/L)(1-1/F)(1-2/p)].}$$
 
 Dirichlet's theorem gives unbounded primes in each such progression. Letting $L$ tend to infinity along a selected increasing prime sequence gives a uniform charge $\delta(F)\ge3-o(1)$ for exposed additive factors of both $M_p$ and $L_p=(2^p+1)/3$. The limiting threshold for positive binary gain is $\log F\ge3/\eta-o(1)$, or about $2^{3/\eta}=265,156,958$. This is not a fixed finite lower bound independent of the error term.
 
+## 9. Integration with the amplification strategy and remaining gap
+
+The prior proof audit uses $\alpha=\lim_n C(2^n)/n=\inf_n C(2^n)/n$. A single counterexample forces $\sigma=2-\alpha>0$. For odd prime $p$, both odd families $M_p=2^p-1$ and $L_p=(2^p+1)/3$ have complexity $\alpha p+o(p)$, and $3L_p-M_p=2$. Thus on optimal flattened factorizations of either family the total gain is $\sigma p+o(p)$. All exposed factors meet the residue condition of section 7, and the selected-prime construction in section 8 works on both families simultaneously.
+
+The arithmetic charge bounds the count and structure of factors, but the number of exposed factors is already $O(p/\log p)$ because each is at least $2p+1$. A bounded defect charge per factor is therefore insufficient by itself to force an additional *linear* defect. The hard case is gain concentrated inside one or a few large additive factors. The next target is a residue-sensitive lower-bound theory propagating through internal additions and products without counting the same leaf cost twice. A finite-state candidate is the function of residue class and value scale recording minimum achievable defect. The congruence constraints on a product are global; a congruence of the product does not force each arbitrary internal factor to inherit it unless the appropriate prime support is known. Any recursion must preserve that distinction.
+
+**Two logically sufficient paths remain:** (i) prove a productive admissible frontier exists in every first-failure tree; (ii) bound the total gain in either amplified odd family by $o(p)$ on an unbounded prime subsequence. Neither path is completed here. The convex geometry is a search tool and necessary condition, not a proof of existence. The modular and cyclotomic results are arithmetic localization theorems, not a new certification of the conjecture.
+
 ## 10. Audit, provenance, and next experiments
 
 - The note consolidates the frontier descent, convex support, binomial/cyclotomic, and modular-defect investigations in the current conversation, building on the existing `powers-of-two.pdf`, especially sections 1, 4, 6a, 8a, 10 and 11a–b.
