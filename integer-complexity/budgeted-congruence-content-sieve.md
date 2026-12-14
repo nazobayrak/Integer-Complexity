@@ -1,6 +1,6 @@
 # Budgeted congruence-content sieves for low-defect templates
 
-Symbolic research increment; no direct complexity or exponent search. This develops the adaptive precision question from the earlier interval-carry and inverse-quotient note. No new endpoint complexity bound, benchmark, or literature-priority claim.
+13 December 2026. Symbolic research increment; no direct complexity or exponent search. This develops the adaptive precision question from the earlier interval-carry and inverse-quotient note. No new endpoint complexity bound, benchmark, or literature-priority claim.
 
 ## 1. Current evidence and relation to earlier work
 
