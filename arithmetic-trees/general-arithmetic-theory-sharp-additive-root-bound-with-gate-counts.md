@@ -24,6 +24,6 @@ Dependencies: the prior lane note (link below), and self-contained discrete conv
 
 Next test: take exact gate-count signatures of optimal small summands, intersect the complementary p-range with the new envelope, and benchmark exclusion counts against the arithmetic-only root pruning. Include a baseline cost for carrying p; a sharper envelope alone is not a speedup.
 
-Prior lane note
+[Prior lane note](general-arithmetic-theory-sharp-growth-by-gate-count.md)
 
-Q. He, Improved Algorithms for Integer Complexity
+[Q. He, Improved Algorithms for Integer Complexity](https://arxiv.org/abs/2308.10301)
