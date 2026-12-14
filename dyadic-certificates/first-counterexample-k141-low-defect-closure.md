@@ -1,6 +1,6 @@
 # First-counterexample attack at k=141 — low-defect closure without full factorization
 
-(Chicago). This is a conditional finite computer-assisted result, not a proof of the pure-power conjecture. The project Drive note `03 Powers of two — certificates/Extension through k = 140.md` records a successful replay through k=140. That older replay was not repeated here. All minimum-counterexample claims depend on its correctness; the project defect-three catalogue completeness theorem is an additional dependency. No claim of novelty in the literature is made.
+12 December 2026 (Chicago). This is a conditional finite computer-assisted result, not a proof of the pure-power conjecture. The project Drive note `03 Powers of two — certificates/Extension through k = 140.md` records a successful replay through k=140. That older replay was not repeated here. All minimum-counterexample claims depend on its correctness; the project defect-three catalogue completeness theorem is an additional dependency. No claim of novelty in the literature is made.
 
 ## Summary of results
 
