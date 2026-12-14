@@ -1,5 +1,6 @@
 # Integer complexity: cographs, incidence partitions, and matroid connectivity
 
+**Research working note — 12 December 2026**  
 **Scope:** General expression trees and least-counterexample obstructions.  
 **Status:** Proofs below are elementary derivations within the model; independent mathematical review and literature/novelty review remain outstanding. No proof of the power-of-two or mixed-power conjecture is claimed.
 
