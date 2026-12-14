@@ -1,0 +1,21 @@
+# Exponent 141: two more ternary-family quotients closed
+
+For F=H−1=2765469394659055449099171412778814670878, **C(F/1458)≥236 and C(F/729)≥238**. Their higher-level budget-255 product pairs are excluded. This leaves 11 proper product pairs of F, down from 13, and five unresolved additive cases in their quotient family, down from seven. **The first open exponent remains 141**, and this does not finish F, R−3, R, or the exponent.
+
+The child 1896755414718145026816989995047197990, previously the only remaining root of F/1458 at 235 via 1+n, has C(n)≥235. A separate proof gives C(5690266244154435080450969985141593971)≥237. This closes the smaller-addend-2 option of F/486 at 238, not its whole node. Its exact remaining obligation is C(5690266244154435080450969985141593972)≥238, to exclude 1+that integer. F/486's prior product dependency on F/1458 is now excluded.
+
+## Exact proof pathway
+
+1. Use the pinned [prior bottom-closure proof](https://github.com/nazobayrak/Integer-Complexity/blob/343994976057c6bc304747bce8a7654c627fdecb/dyadic-certificates/IC-141-H-minus-one-frontier/bottom-closure/README.md) and its predecessors: matched digest of 79 rows, 22 further primes, 288 additive cap entries, 1408 products. Import no bound beyond the checked table horizon. The larger S40 child at budget 236 has additive cap 4 and one certified proper unordered product. All five possibilities are excluded even without the latest cutoff-16/45 transfer.
+2. Recursively verify 78 Lucas witnesses independently (seed prime 2) from roots-primes.json. S40's two prime factors and all remaining factors in certificate rows are checked against that set or the replayed predecessor's verified prime set. The S38 child factors as 2·5·7·31·223·593·4457·162040347643·9152215592123. Enumerate all **255** unordered proper products. All additive roots at budget 234 are already excluded with cap 6. On exactly these split IDs the basic seven-atom-cutoff workflow leaves 22, then cutoff 16 leaves 10, then cutoff 45 alone leaves 6 (each new screen is layered on the earlier ones).
+3. The exact [finite-cutoff expansion argument](https://github.com/nazobayrak/Integer-Complexity/blob/61085e81f111cb7c2dd47034236f7f0437948c9f/integer-complexity/near-ternary-power-windows/README.md) applies to any positive integer. The inclusive trial horizon of the new digit tests is 255, with conservative fallback whenever trial defect is greater than 7. For each cutoff M the alphabet is recomputed by exact small DP and multiplicative normalization; literal 1 is counted at its parent addition. A remaining addition charges at least 1−3 log_3((M+1)/M), and each occurrence of a nonternary atom charges its own defect. For fixed atom counts the largest allowed monomial ternary digit sum is computed exactly, then multiplied by 2^A. Taking the least possible A minimizes the charge; passing this comparison is not a certificate of feasibility. The script uses integer powers.
+4. Replay 14 cutoff-16 DAG rows (52 additive cap entries, 964 unordered proper products) and 12 cutoff-45 DAG rows (52 cap entries, 1030 unordered proper products). Some are common, so these are stage counts, not 26 distinct new bounds. The cutoff-16 DAG plus the cutoff-45 screen leaves only 2·948377707359072513408494997523598995; the final cutoff-45 DAG excludes that last split at 234 and checks the entire S38 child. In increasing quotient order the final pass verifies F/1458 and F/729, which then remove their outer factor pairs. No exploratory factor routine participates in replay.
+
+## Replay
+
+Follow the pinned predecessor instructions to stage its exact table sources, all source and certificate JSON dependencies through delta1730.json, and run merge-seed.py. Copy roots-primes.json, delta-next.json, delta-cut45.json, and replay-complete.js from this directory into its replay directory. Run:
+
+    node replay-complete.js 125 169
+    cmp next-1830-complete.json /path/to/archived/next-1830-complete.json
+
+For a stage comparison, replay-next.js needs roots-primes.json and delta-next.json only, in addition to the same predecessor; it emits next-1830.json before the final DAG. The full remaining factor IDs and exact additive obligations are recorded in next-1830-complete.json. No solver timing, exact optimum of a child, new dyadic exponent, or extrapolation to k=200 is claimed.
