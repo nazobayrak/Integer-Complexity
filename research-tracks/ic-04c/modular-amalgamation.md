@@ -1,0 +1,13 @@
+# IC 04C — Modular amalgamation
+
+Source read on main: dyadic-theory/category-theory-faces-and-equivariant-descent.md (blob 362af426cc5904373c19109ae3c1b7e66259bfc2). Chapter 23 not located; comparison remains open.
+
+Theorem (proved). Let G1,G2 be finite cographs with common nonempty induced module H on both sides. Let A,B be exclusive vertex sets and let X_A,X_B be vertices complete to H on each side, Y_A=A\X_A and Y_B=B\X_B. The free graph amalgam G is a cograph iff (X_B empty or E(X_A,Y_A) empty) and (X_A empty or E(X_B,Y_B) empty).
+
+Proof. An induced P4 not contained in either side must meet A,B,H. Its intersection with H is a module in the path, so by primeness of P4 it consists of one vertex h. The path must have form y-x-h-b or its symmetric version, where y in Y_A, x in X_A, b in X_B and yx is an edge. Conversely each such triple with any h gives an induced P4, since cross-exclusive edges are absent. This proves equivalence. Empty overlap is disjoint union. The free amalgam is a pushout in finite simple graphs with adjacency-preserving maps by the universal property of the vertex identification and edge union. If it is a cograph, it is also a pushout in the full subcategory of cographs with these maps. This is not a statement about induced-embedding morphisms or expression-polytope face maps.
+
+Counterexample (hand checked, not exhaustive): G1 path y-x-h (cotree (y+h)*x), G2 edge h-b (cotree h*b), H singleton. Free amalgam is P4. Thus even a singleton module is insufficient. Four vertices is minimal for a noncograph. The edge cotrees use multiplication of leaf variables; these are reduced as graph cotrees but not unit-free arithmetic expressions. A unit-free version is obtained by replacing every vertex with an independent pair of leaves: each pair evaluates to 2, and substitution preserves cographs on each side and the induced P4 in the amalgam. H is then the independent pair, an induced module on both sides.
+
+For clique complexes K, K(G)=K(G1) union K(G2) with intersection K(H), since no clique meets both exclusive sides. Hence the augmented simplicial chain sequence 0 -> C~(K(H)) -> C~(K(G1)) direct sum C~(K(G2)) -> C~(K(G)) -> 0 is exact over Z, with maps (i,-j) and sum. This gives reduced Mayer–Vietoris, even when the amalgam fails to be a cograph. It is equivariant for any common action preserving both sides. No filtered or higher-page comparison is claimed.
+
+Next: identify Chapter 23's gluing category and determine whether its overlap maps satisfy modularity and the two edge-cut conditions. No computational exhaustive test or novelty claim.
