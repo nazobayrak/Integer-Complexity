@@ -1,5 +1,5 @@
 # Frontier k=135: conditional even-descent and certified divisor screens
-Independent local attack on the smallest remaining pure-power exponent.
+12 December 2026 | Independent local attack on the smallest remaining pure-power exponent.
 
 ## Scope
 Drive's START HERE, first-counterexample.pdf, certificate paper, pure-rows.csv and divisor-DAG summary were read. The current project reports equality through k=134; that anchor was not independently replayed here. DAG v10 and the newly uploaded v11 targeted package were examined. V11 improves two individual unit-branch paths (lower bounds 268 and 269), not the global product bound. This attack deliberately focuses on other exterior corrections, especially even corrections. No literature priority or whole-exponent equality is claimed.
