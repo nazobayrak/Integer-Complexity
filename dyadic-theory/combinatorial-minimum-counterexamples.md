@@ -1,5 +1,6 @@
 # Combinatorial structure of minimum integer-complexity counterexamples
 
+**Research note — December 12, 2026**  
 Consolidation of the two research rounds in the combinatorics chat, with proofs checked and finite enumeration reproduced. This is an internal research note; neither the general conjectures nor publication novelty are established.
 
 ## 0. Context and notation
