@@ -17,4 +17,9 @@ Deferred: prime-resource-checkpoint (multiple link rewrites); integer-complexity
 
 ## Removal outcomes
 
-Pending.
+- 17VsleFpiaU3-AvZfVWGEw_BGKqtEjQc8: Drive Trash succeeded.
+- 1Y5jJkyWb31upJstaECQl7DgPkqOV5Vcg: Drive Trash succeeded.
+- 1pGEKTtTQ6MTP9g8lEMOU4Qp6RpKtf7fk: Drive Trash succeeded.
+- 1hLMl4nOFIvsTrwmWojyl149V2YaCGO11: Drive Trash succeeded.
+
+Remaining four pending.
