@@ -1,5 +1,5 @@
 {
-  "status": "in-progress: exact snapshot verified before retiring selected duplicate sections; Drive edit not yet asserted",
+  "status": "blocked: no Drive content removed; exact rendered text snapshot preserved, not a raw Markdown byte comparison",
   "source_drive_id": "1yXspGotcojQqtObl23qR45wD3TGyJkfJ",
   "source_drive_revision": "AIABs59C2ngvMGKfSPINrV8KohJO8jWLY_F9Dq1PSIhb_FDSyUXnyPIwkzJD6h4Lz2tXmVHa-Obhk5q_zzBJDlWbj9wnquIAQeo",
   "canonical_path": "dyadic-theory/cost-filtered-spectral-repair.md",
@@ -46,5 +46,8 @@
     32,
     33,
     34
-  ]
+  ],
+  "blocker": "Docs batchUpdate rejected this file as Markdown, requiring Drive API. Available raw replacement lacks atomic revision guard, so no overwrite attempted during concurrent migration. Raw original and replay dependencies remain to be checked.",
+  "post_attempt_drive_revision": "AIABs59C2ngvMGKfSPINrV8KohJO8jWLY_F9Dq1PSIhb_FDSyUXnyPIwkzJD6h4Lz2tXmVHa-Obhk5q_zzBJDlWbj9wnquIAQeo",
+  "post_attempt_text_unchanged": true
 }
