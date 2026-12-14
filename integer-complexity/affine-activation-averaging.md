@@ -1,6 +1,6 @@
 # Affine activation averaging: frozen-factor reuse, exact interval counts, and optimal-cut DP
 
-— continuation of `contextual-carry-and-multipartition-audit-2026-12-12.md`.
+13 December 2026 — continuation of `contextual-carry-and-multipartition-audit-2026-12-12.md`.
 
 ## 0. Synchronization and scope
 
