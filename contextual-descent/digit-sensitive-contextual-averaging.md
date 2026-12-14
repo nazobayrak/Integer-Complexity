@@ -1,5 +1,7 @@
 # Digit-sensitive contextual averaging and exact cut optimization
 
+**13 December 2026 — continuation of contextual descent.** Symbolic theorems with independent small-case reconstruction tests. No new exponent certificate, general power conjecture proof, or literature-priority claim.
+
 ## 1. Synchronization and nonredundancy
 
 The Drive research-notes folder was reread. Its latest relevant items include `interval-carry-and-quotient-sieves-2026-12-13.md`, `central-gap-carrier-mass-continuation-2026-12-12.md`, and the three overlapping contextual-partition notes. The v28 consolidation records pure equality through 140 and an unresolved exponent 141, with the unit-branch residuals C(Q−1)≥274 and C(Q−2)≥273 for Q=(2^141−1)/7. These are archive-reported obligations; no historical large certificate was replayed here. The present note advances constructive descent, not the inverse-carry catalogue verifier. The latter concerns exponent specializations of low-defect templates and should not be conflated with these affine expression edits.
