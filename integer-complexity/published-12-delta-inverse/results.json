@@ -1,0 +1,21 @@
+{
+  "nDP": 3000,
+  "nYes": 217,
+  "targets": 22644,
+  "nTrial": 67932,
+  "nIn": 22644,
+  "positive": 1011,
+  "old": 16761,
+  "next": 21633,
+  "marginal": 4872,
+  "oldHash": "d63a8727226378a8660e0683ad92d5679bffc6ac4d047a6eec4662a897576d43",
+  "nextHash": "2ab2b995fcfeaf5505a9a9b4e11a0d3c9fc1a4cf587c40631ea4cc1aea305d10",
+  "marginalHash": "2d0ebea070a00fac697a91a9e393d7e88de8022eab0894747edee142ac894f61",
+  "first": [
+    "1462:21",
+    "4386:24",
+    "39474:30",
+    "1463:21",
+    "4389:24"
+  ]
+}
