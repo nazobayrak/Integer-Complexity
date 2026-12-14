@@ -18,4 +18,8 @@ Removal policy: use recoverable Drive Trash, not permanent deletion. Legacy Driv
 
 ## Removal status
 
-Pending recheck and trash operation.
+- 12UqTr2vcY3MRLMOP7a0qYq8ZPDlHJQmS: Drive Trash operation succeeded.
+- 1GklH6MfLUoLyVQSAjwafkYNGLY5znOTn: Drive Trash operation succeeded.
+- 1P--W5AJAx2Q_tDASxLJoy4Y6NN8UGTEl: Drive Trash operation succeeded.
+- 1zSV8puK6y0MY9YBGtzNT9qqhllC4JeIB: Drive Trash operation succeeded.
+- 1NuzhZRktW5QKRgEHirNCPM1QaskuZCRz: Drive Trash operation succeeded.
