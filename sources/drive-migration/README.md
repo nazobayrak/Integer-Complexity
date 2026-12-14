@@ -43,3 +43,8 @@ The window-counting note differed solely by the original date prefix; restored w
 - Replay-log source is eligible for recoverable Trash after final recheck. Window-counting source remains intact: its distinct companion checkers have not been replayed. No new theorem or endpoint claim.
 
 - Removal: original ranked-residue replay log moved to recoverable Drive Trash successfully after final exact text and revision recheck. Window-counting original was not modified.
+
+## IC-20B window-counting transfer
+
+- [Original-script replay and revision record](ic-20b-window-counting-replay.md). All three source blobs verified and executed with g++ 14.2.0 / Python 3.13.5. Reproduced 111 exact-cost comparisons, 147 binomial checks, 10,000 each sparse carry and comparison checks, 96 seed/order checks, and all reported sample rows. [Regenerated counts.csv](../../packages/ranked-residue-window-counting-code/counts.csv) archived with verified blob and SHA-256; no historical full CSV found, so no historical byte-equivalence claim.
+- Current and sole visible Drive revision match the canonical proof exactly; no comments or older revisions returned. All reported computational checks reproduced; cited symbolic theorems not independently reproved. Eligible for recoverable Trash after final recheck. No other source in scope.
