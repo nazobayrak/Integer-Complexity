@@ -1,0 +1,7 @@
+# S41 — budget 607
+Source: 081f58a3cd9bcc771dabf82ac37c621cbf706e8f, cutoff-sixteen-odd-forest.
+Target N=3^200-2^200, digit sum 291. Existing lower bound 607 unchanged.
+Fresh exact BigInt charge census: 22799 admissible, 297 pass crude digit bound (254 all-unit, 43 nonunit). The previous exact defect comparison implies trial defect <7.01; unit charge >0.6 and nonunit charge larger, so cap 12 is conservative.
+For an odd all-unit forest with u factor-2 atoms, each singleton component 1+U must have U even, consuming a distinct 2 atom. For component size e>=2, outer unit addition gives at most 1+2^(e-1) terms. Thus for a realizable partition with s singleton parts, s<=u and term count <=2^min(s,u) times product of those larger caps. Multiply by maximum ternary digit sum of any submonomial of the atom vector. This is valid for arbitrary mixed odd atoms and arbitrary component sizes. The replay conservatively retains impossible partitions s>u rather than rejecting them. Nonunit rows unchanged.
+61 additional exclusions; 193 all-unit and 43 nonunit remain, total 236. Minimum remaining addition count is four (33 all-unit rows and one nonunit row). Example nonunit obligation: atom vector (27,0,0,0,0), a=3,h=1,D=20. Passing is not existence.
+Run node replay.js for the full explicit frontier. Equivalent census and parity code executed in JS tool; saved standalone adaptation has not been separately executed in Node. No timing or completeness beyond this screen claimed. No new dyadic bound.
