@@ -36,6 +36,27 @@ g++ -O3 -std=c++17 replay.cpp -lgmpxx -lgmp -o replay
 - For N=R−14 the R14+ report certifies lower bounds 248, 246, 251, 254 on N/9, N/13, N/3, N respectively. Since C(14)=8, split 14 is excluded at budget 261, alongside splits 12 and 13 from the preceding packet. This does not establish C_+(R)≥262 or close exponent 141.
 - All named local report and checker paths fetched; commands compared with report instructions and checker source. No compilation, execution, independent SHA-256 calculation or fresh proof replay performed in IC-10R. Reported verification is not a fresh execution result.
 
+## Independent R14+ execution (sequential follow-up)
+
+Pinned source commit `d86f5bd151f435b2d6cc889d3c973551b678f987`; checker fetched at that ref and reconstructed in local scratch. Initial transcription mismatches were corrected before compilation; final independently computed Git blob `9275b6d5f9ff9b75584b9ed5f210f0a3bab2d5c2` and SHA-256 `8582fe1bb19a6faa1d87c8d96462eb02b06a54fc96fe26b7f0b0b1ce4b9f8600` both matched. GCC (Debian 14.2.0-19) 14.2.0, GMP headers and libraries available. No NDEBUG.
+
+```sh
+g++ -O3 -std=c++17 replay.cpp -lgmpxx -lgmp -o replay
+/usr/bin/time -f 'elapsed=%e maxrss_kb=%M exit=%x' ./replay
+```
+
+Exact stdout:
+
+```text
+614548754368678988688704758395292149083 cost >= 248: 2 additive candidates, 3 product pairs
+425456829947546992169103294273663795519 cost >= 246: 2 additive candidates, 5 product pairs
+1843646263106036966066114275185876447249 cost >= 251: 2 additive candidates, 7 product pairs
+5530938789318110898198342825557629341747 cost >= 254: 2 additive candidates, 11 product pairs
+Verified C(R-14) >= 254; the outer split with smaller summand 14 costs >= 262.
+```
+
+Timing stderr: `elapsed=13.63 maxrss_kb=5376 exit=0`. Compilation succeeded; all assertions passed. This is a fresh execution of the pinned R14+ checker, not an independently implemented proof. It verifies the four descendant bounds and split-14 exclusion at budget 261 only; exponent 141 remains open. Original Node checkers, v30, and external archives were not executed in this follow-up. No Drive access.
+
 ## v30 joint certificate
 
 ```sh
@@ -70,7 +91,7 @@ Do not infer archive integrity from Git blob SHAs or a filename. After authorize
 ## Unresolved proof and data dependencies
 
 - Q−1 product-root bound and remaining exponent-141 exterior branches are not closed by v30.
-- Original R−14 replay proves only its two named bounds. Later standalone packets certify the R−13/R−12 descendant closures and stronger R−14 bound, excluding outer splits 12, 13 and 14 at budget 261. Remaining outer splits and overall exponent 141 remain unresolved; fresh independent replay is outstanding.
+- Original R−14 replay proves only its two named bounds. Later standalone packets certify the R−13/R−12 descendant closures and stronger R−14 bound, excluding outer splits 12, 13 and 14 at budget 261. Remaining outer splits and overall exponent 141 remain unresolved; R14+ independent execution completed above, while the original Node and R13/R12 fresh replays remain outstanding.
 - Full pure-140 and mixed-84 archive replays, external manifest coverage, and transitive archive dependencies remain unverified.
 - No missing local path among the explicitly fetched replay inputs; external links were checked for presence in the register only, not reachability. Keep them intact.
 
