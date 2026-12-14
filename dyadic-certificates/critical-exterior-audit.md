@@ -1,6 +1,6 @@
 # Critical exterior cut certificates and independent code audit
 
-— follow-up to the ranked-residue audit. This is an additive checkpoint, not a replacement of earlier research. New results are root-constrained, not a proof of the unrestricted powers-of-two conjecture. No claim of literature priority.
+12 December 2026 — follow-up to the ranked-residue audit. This is an additive checkpoint, not a replacement of earlier research. New results are root-constrained, not a proof of the unrestricted powers-of-two conjecture. No claim of literature priority.
 
 ## 1. Verified new results
 
