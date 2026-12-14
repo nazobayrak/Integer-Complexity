@@ -2,6 +2,16 @@
 
 Let Q=(2^141−1)/7. The following necessary screens use only residue and growth envelopes. The later [v30 joint replay](dag-v30-residual-closure.md) supplies the current residual bounds.
 
+## Historical scope (13 December 2026, 13:30 Central)
+
+Integer Complexity Verification | 13 December 2026, 13:30 Central
+
+Scope and source. The v23 chat reports 79 of 81 candidate splits for C₊(Q)≥275 replayed, Q=(2^141−1)/7, and leaves C(Q−1)≥274 and C(Q−2)≥273. The current v27 Drive note reports neither residual settled. This run independently checks the initial screening only, not the 79 exclusions, the v18 verifier, the inherited bound C×(2^141−1)≥280, or full equality at 140. The 140 and mixed-84 archive entries were located but not replayed. A product root of Q−1 or Q−2 must also be checked to prove the unrestricted claims.
+v23: https://chatgpt.com/c/6b1dbd78-76b8-83ea-9571-a2040d7a6516?messageId=9c54f8a3-75c4-485a-b853-ca473fb44e83
+v27: https://drive.google.com/file/d/1hK2UkNHbRgTi-qdNGjREROq5dfNxo2PJ/view
+
+The scope paragraph above records the evidence available at the time, not the current frontier. The later v30 link above is the current reference.
+
 Exact results (targets shown with disallowed maximum leaf budgets).
 
 Q = 398227592830903984670280683440149312606793, budget 274: coarse width 81, exact-small growth filter 60, then 42 survive all seven modular envelope checks.
