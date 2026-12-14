@@ -1,5 +1,7 @@
 # Removing multiplication by one from fixed gate-count bounds
 
+General Arithmetic Theory | 13 December 2026, 15:10 Central
+
 An exact correction to the previous envelope
 
 Use L literal ones, p=1+(number of multiplications), and fix a minimum operand value h at an additive root. Let R(L,p;h) be the earlier exact maximum allowing multiplication by 1, with infeasible value 0. Let U(L,p;h) forbid every product whose child has value 1. Such products never occur in an optimal formula. For h≥2, U=0 if L<2(p+1), and U=R if L≥2(p+1). For h=1, U=R if L≥2p+1 or if (L,p)=(2,1), and U=0 otherwise. Thus the prohibition removes impossible gate profiles but never lowers a positive bound on a profile where both maxima remain positive.
@@ -22,6 +24,6 @@ Why unrestricted split pruning does not improve from this alone: if the total mu
 
 Next: seek a provable p constraint from a second invariant, for example the maximal-independent-set face budget, and quantify extra rejections against the same unconditioned solver. The latest forest and value-sensitive deficit notes concern different expression features; none of their hypotheses are assumed here. The previous lane's gate-count formula is a dependency. He’s Improved Algorithms for Integer Complexity gives context for general exact search, not this two-resource envelope. Publication priority unverified.
 
-Previous lane note: unrestricted sharp additive-root envelope
+[Previous lane note: unrestricted sharp additive-root envelope](general-arithmetic-theory-sharp-additive-root-bound-with-gate-counts.md)
 
-Q. He, Improved Algorithms for Integer Complexity
+[Q. He, Improved Algorithms for Integer Complexity](https://arxiv.org/abs/2308.10301)
