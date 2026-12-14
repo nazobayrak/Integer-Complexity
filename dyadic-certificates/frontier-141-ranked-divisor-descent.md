@@ -1,6 +1,6 @@
 # Frontier 141: ranked residue and targeted divisor descent
 
-(Chicago). New finite conditional bound: **273 <= C(2^141) <= 282**, assuming the project's reported equality through 140. No whole-exponent certificate or literature priority is claimed.
+12 December 2026 (Chicago). New finite conditional bound: **273 <= C(2^141) <= 282**, assuming the project's reported equality through 140. No whole-exponent certificate or literature priority is claimed.
 
 ## Context
 The preceding shared-split-frontier-135 note targeted 135. The more recent Drive note `Extension through k = 140.md` (https://docs.google.com/document/d/1VKsuCmt7C2gHOIntEYHY3V2pcE7HRg7z/edit) reports a completed local certificate for 135–140; it was read but not independently replayed here. We therefore moved to 141. The previous ranked-residue, additive-atom and dyadic-descent approaches are reused; the new work is their combination at this exponent and the targeted residual certificates below.
