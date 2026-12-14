@@ -1,0 +1,92 @@
+{
+  "targets": 5291,
+  "seed": 24,
+  "completeFactoredBases": 88,
+  "hashes": {
+    "tests": "2ae8038687d536e6fd3dada49cf88d981c6fa182af4cc3a8af02d42a11c432fd",
+    "positive": [
+      "5cd53d7666b212496987fb33448b7822debc173958d61205ac4b505e8395c4aa",
+      "de98d91705a5b89528c4c882fbe8526b859ef0229429f0c497e0d97d356bc433",
+      "c0fe21c93a26823ae40d824f4b4b78749ec02237e2e0a028c7699810eb3c1c6e"
+    ],
+    "negative": [
+      "184632a7464ea483a64eaedbf4ede7fd8593c55a4ba4bb6d6eaddafec89aecef",
+      "c846166dbec4fe752775dbf1d65044d6aa5a32eae8c6d9f7d3b556e6ee76369f",
+      "25a418ca171eeb73fd1cbb5781a5a0e796d670cef6597fae9f2c11f498f059ff"
+    ],
+    "covered": [
+      "a34c32d6f230360cd1c671a78da3de43113561c7f2bf39c263a369ff56619670",
+      "2b1f58fa10401c09371826c4361dac88fe65cd694664e7e0be67a483660ec801",
+      "b016aa0938efa214854561140e59f99becc9f27df9eac4b95b2c0a07afc376db"
+    ],
+    "marginal": "131ea7957b6082c9ea286e50089f941f61f26395fd1fbd86a6fac26f236f29c5",
+    "dp": "28b542244b6bf6ba8cee229ef7c800715275e7c8455bc5376d849864666299fb"
+  },
+  "boundaryDP": 992,
+  "first": [
+    "282601756172:75",
+    "282644822578:75",
+    "282687895547:75",
+    "282730935704:75",
+    "282774021796:75",
+    "282817114454:75",
+    "282903280072:75",
+    "282946392428:75"
+  ],
+  "trial": 21164,
+  "shiftDiv3": 2686,
+  "stages": {
+    "published": {
+      "covered": 8875,
+      "positive": 52,
+      "negative": 8823,
+      "exactTargets": 52
+    },
+    "2.28": {
+      "covered": 14166,
+      "positive": 250,
+      "negative": 13916,
+      "exactTargets": 198
+    },
+    "3.279": {
+      "covered": 19454,
+      "positive": 970,
+      "negative": 18484,
+      "exactTargets": 723
+    }
+  },
+  "groups": {
+    "mixed-certified": {
+      "trials": 972,
+      "oldNeg": 486,
+      "newNeg": 486,
+      "marginal": 0
+    },
+    "linear": {
+      "trials": 480,
+      "oldNeg": 102,
+      "newNeg": 102,
+      "marginal": 0
+    },
+    "three-factor": {
+      "trials": 19712,
+      "oldNeg": 13328,
+      "newNeg": 17896,
+      "marginal": 4568
+    }
+  },
+  "marginal": 4568,
+  "extraExact": 525,
+  "triples": {
+    "count": 40,
+    "exactNaive": 40,
+    "belowNaive": 0,
+    "firstBetter": []
+  },
+  "linear": {
+    "count": 120,
+    "exactNaive": 120,
+    "belowNaive": 0
+  },
+  "mixedCertificateControls": 243
+}
