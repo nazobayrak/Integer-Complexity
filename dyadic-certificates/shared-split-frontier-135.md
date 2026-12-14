@@ -1,6 +1,6 @@
 # Shared factor-budget and exact small-divisor sieve at exponent 135
 
-— research continuation. **Conditional on the least-counterexample hypothesis.** No new exponent is certified by this run.
+12 December 2026 — research continuation. **Conditional on the least-counterexample hypothesis.** No new exponent is certified by this run.
 
 ## Context
 
