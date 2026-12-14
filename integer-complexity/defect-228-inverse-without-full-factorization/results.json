@@ -1,0 +1,82 @@
+{
+  "node": "v24.24.0",
+  "sourceSha256": "a2dfe5fa842155236a2c3b229c1308d6ffd07d9209cfa8ebbf2286677a7c24aa",
+  "targetCount": 4738,
+  "threeTargets": 2340,
+  "trials": 14214,
+  "candidateTargets": 4738,
+  "coefficientCount": 337,
+  "original": 6937,
+  "wider": 11675,
+  "positive12": 120,
+  "positive228": 1780,
+  "rejected12": 6817,
+  "rejected228": 9895,
+  "marginal": 3078,
+  "checkedLowDP": 1951,
+  "checkedHighDP": 228,
+  "twoLargeControls": 489,
+  "hashes": {
+    "input": "a068b1fd75f863517b776508c12c22e7a8f6e3408462857cdeb3d7593a00e2c4",
+    "inside": "130653ea5abc0eb2ef3a2037ce0c1a1aacd01a2d43857c07e477a7d298388cf9",
+    "reject12": "81b6294e650c1bf6dc9a53f41400fdb45a14f31473d731869e0678e59abc5ab6",
+    "reject228": "c3c5af872522efe3f3932adc88a075e7ba4e9ad8d5908f0dfb3d64df926d72dd",
+    "marginal": "fb0e213aec5cd75066f4dbbee9689dc7a20f60843944ab5bfff65061eead4535",
+    "accepted": "e21f0016890ff21a846b3db9df1c690f5510aea67d65c0a0220e0c329881ef77",
+    "restrictedCosts": "c37d8c54945d9441efe6b470a6e7e51b77d48b57858ce2ce8ca2c19c865976ba"
+  },
+  "first": [
+    "6566:26",
+    "6568:26",
+    "13127:28",
+    "13136:28",
+    "19688:29",
+    "19690:29",
+    "32815:30",
+    "32830:30"
+  ],
+  "workReference": {
+    "gcd": 0,
+    "smallPrime": 0,
+    "ternaryFree": 0,
+    "groups": 0,
+    "refDivisorOptions": 574082
+  },
+  "workInverted": {
+    "gcd": 13503,
+    "smallPrime": 459469,
+    "ternaryFree": 716486,
+    "groups": 65541,
+    "refDivisorOptions": 0
+  },
+  "timing": {
+    "setupMs": 5454.580738,
+    "refMedian": 1688.3376380000009,
+    "invertedMedian": 1208.8851379999996,
+    "runs": {
+      "ref": [
+        1604.9434259999998,
+        1688.3376380000009,
+        1524.2120259999974,
+        1570.8060020000012,
+        2031.1144289999975,
+        1809.6510249999992,
+        1654.2996590000002,
+        1782.912142000001,
+        2013.0261619999947
+      ],
+      "inverted": [
+        1125.859683999999,
+        1208.8851379999996,
+        1064.033292,
+        1000.1451779999989,
+        1294.5692850000014,
+        1262.896725999999,
+        1283.5454809999974,
+        1199.7145640000017,
+        1351.667594999999
+      ]
+    },
+    "rssKiB": 206032
+  }
+}
