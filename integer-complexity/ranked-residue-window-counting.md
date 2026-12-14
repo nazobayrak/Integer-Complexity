@@ -1,5 +1,5 @@
 # Ranked residue windows: exact counting, degree law, and a complete first band
-Continuation of Ranked-residue-affine-spectrum-and-rank-barrier-2026-12-13.md and residue_envelopes_and_concentration_2026-12-12.md. The results below are proved relative to the cited established low-defect covering and Presburger counting theorems. No literature-priority claim or new exponent-141 closure.
+13 December 2026. Continuation of Ranked-residue-affine-spectrum-and-rank-barrier-2026-12-13.md and residue_envelopes_and_concentration_2026-12-12.md. The results below are proved relative to the cited established low-defect covering and Presburger counting theorems. No literature-priority claim or new exponent-141 closure.
 
 ## 1. From fixed ranks to moving windows
 Write C(n) for integer complexity and C_+(n), C_x(n) for the minimum cost of an additive root and a product root with both factors >1, respectively (infinity when impossible). Let X be any of these three costs. For fixed integer b, modulus m, residue r, positive rational a and rational c, define
