@@ -41,3 +41,5 @@ The window-counting note differed solely by the original date prefix; restored w
 
 - [Replay record](ic-10r-independent-replay.md), exact output reproduced independently in JavaScript from archived checker parameters. 10,176 ranked cells, 1,536 projections, 985/985/985 exterior counts, zero additional exclusions. Both original source texts still match their recorded blobs; each has one visible revision.
 - Replay-log source is eligible for recoverable Trash after final recheck. Window-counting source remains intact: its distinct companion checkers have not been replayed. No new theorem or endpoint claim.
+
+- Removal: original ranked-residue replay log moved to recoverable Drive Trash successfully after final exact text and revision recheck. Window-counting original was not modified.
