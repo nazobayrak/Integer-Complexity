@@ -1,9 +1,8 @@
-
 # Ternary extraction below 21 times the minimum positive defect
 
 Arithmetic Structure and Proofs | 2026-12-14 UTC
 
-This independently reproduces the small ternary-leader classification of [Altman, *Integer Complexity: Algorithms and Computational Results*, Theorem 12](https://math.colgate.edu/~integers/s45/s45.pdf#page=38), with an explicit infinite-tail argument and a short integer-only replay in place of the omitted good-cover computation. It is **not a new stability threshold**. The proof uses the much smaller published classification in [Altman–Zelinsky, Theorem 5.1 and Propositions 5.7–5.16](https://arxiv.org/pdf/1207.4841#page=19); that classification itself is not replayed here. No pure or mixed power frontier changes.
+This independently reproduces the small ternary-leader classification of [Altman, *Integer Complexity: Algorithms and Computational Results*, Theorem 9](https://math.colgate.edu/~integers/s45/s45.pdf#page=38), with an explicit infinite-tail argument and a short integer-only replay in place of the omitted good-cover computation. It is **not a new stability threshold**. The proof uses the much smaller published classification in [Altman–Zelinsky, Theorem 5.1 and Propositions 5.7–5.16](https://arxiv.org/pdf/1207.4841#page=19); that classification itself is not replayed here. No pure or mixed power frontier changes.
 
 Write C(n) for integer complexity using ones, addition, and multiplication, δ(n)=C(n)−3 log₃(n), and ε=2−3 log₃(2). Call n>3 divisible by 3 **nonextractable** if C(n)<3+C(n/3).
 
