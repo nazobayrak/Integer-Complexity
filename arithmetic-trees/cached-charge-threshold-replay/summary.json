@@ -1,0 +1,138 @@
+{
+  "607": {
+    "baseline": {
+      "matched": {
+        "all": "850361a48bffc8005607ab77447c2ab97b757fef62c60db690db47549d3d50ef",
+        "excluded": "687a4fdc5ba2ef01fb0f7207f150133ef18163e5d81162aff62405e21297987b",
+        "remaining": "96df12ac546d791fecbd6e87735f7dbe8a22f5cee6591204162d4e24c2b63e08"
+      },
+      "ops": {
+        "atomPowerUpdates": 0,
+        "bigArithmeticAtCheck": 1223514,
+        "chargeComparisons": 1223514,
+        "thresholdHits": 0,
+        "thresholdMisses": 0,
+        "tupleCoefficientLookups": 167759
+      },
+      "rssKiB_median": 69732,
+      "times_ms_median": {
+        "census": 1303.09,
+        "oracle": 28.27,
+        "screen": 20.61,
+        "setup": 2.3
+      }
+    },
+    "threshold": {
+      "matched": {
+        "all": "850361a48bffc8005607ab77447c2ab97b757fef62c60db690db47549d3d50ef",
+        "excluded": "687a4fdc5ba2ef01fb0f7207f150133ef18163e5d81162aff62405e21297987b",
+        "remaining": "96df12ac546d791fecbd6e87735f7dbe8a22f5cee6591204162d4e24c2b63e08"
+      },
+      "ops": {
+        "atomPowerUpdates": 131,
+        "bigArithmeticAtCheck": 0,
+        "chargeComparisons": 1223514,
+        "thresholdHits": 1221874,
+        "thresholdMisses": 1640,
+        "tupleCoefficientLookups": 167759
+      },
+      "rssKiB_median": 70028,
+      "times_ms_median": {
+        "census": 989.8,
+        "oracle": 33.99,
+        "screen": 27.54,
+        "setup": 1.7
+      }
+    },
+    "threshold-hoist": {
+      "matched": {
+        "all": "850361a48bffc8005607ab77447c2ab97b757fef62c60db690db47549d3d50ef",
+        "excluded": "687a4fdc5ba2ef01fb0f7207f150133ef18163e5d81162aff62405e21297987b",
+        "remaining": "96df12ac546d791fecbd6e87735f7dbe8a22f5cee6591204162d4e24c2b63e08"
+      },
+      "ops": {
+        "atomPowerUpdates": 131,
+        "bigArithmeticAtCheck": 0,
+        "chargeComparisons": 1223514,
+        "thresholdHits": 1221874,
+        "thresholdMisses": 1640,
+        "tupleCoefficientLookups": 91446
+      },
+      "rssKiB_median": 70268,
+      "times_ms_median": {
+        "census": 1088.76,
+        "oracle": 37.12,
+        "screen": 15.61,
+        "setup": 2.22
+      }
+    }
+  },
+  "608": {
+    "baseline": {
+      "matched": {
+        "all": "ddc2c5412b9f98cf3a41f540e3905332afa635445a2e37127df0e1555ba2ac0a",
+        "excluded": "d9b667b332d8079f328c7a53b2fcbbb2fc7bcca5afe908c2d5b649e329a8ffb3",
+        "remaining": "adb6919310732bbaa763bf15d33a0c5729af8fedd9a4e05d9864c73a863364b2"
+      },
+      "ops": {
+        "atomPowerUpdates": 0,
+        "bigArithmeticAtCheck": 2989186,
+        "chargeComparisons": 2989186,
+        "thresholdHits": 0,
+        "thresholdMisses": 0,
+        "tupleCoefficientLookups": 457977
+      },
+      "rssKiB_median": 140764,
+      "times_ms_median": {
+        "census": 3227.89,
+        "oracle": 24.66,
+        "screen": 992.56,
+        "setup": 3.24
+      }
+    },
+    "threshold": {
+      "matched": {
+        "all": "ddc2c5412b9f98cf3a41f540e3905332afa635445a2e37127df0e1555ba2ac0a",
+        "excluded": "d9b667b332d8079f328c7a53b2fcbbb2fc7bcca5afe908c2d5b649e329a8ffb3",
+        "remaining": "adb6919310732bbaa763bf15d33a0c5729af8fedd9a4e05d9864c73a863364b2"
+      },
+      "ops": {
+        "atomPowerUpdates": 151,
+        "bigArithmeticAtCheck": 0,
+        "chargeComparisons": 2989186,
+        "thresholdHits": 2986959,
+        "thresholdMisses": 2227,
+        "tupleCoefficientLookups": 457977
+      },
+      "rssKiB_median": 141832,
+      "times_ms_median": {
+        "census": 2332.03,
+        "oracle": 22.67,
+        "screen": 981.86,
+        "setup": 1.93
+      }
+    },
+    "threshold-hoist": {
+      "matched": {
+        "all": "ddc2c5412b9f98cf3a41f540e3905332afa635445a2e37127df0e1555ba2ac0a",
+        "excluded": "d9b667b332d8079f328c7a53b2fcbbb2fc7bcca5afe908c2d5b649e329a8ffb3",
+        "remaining": "adb6919310732bbaa763bf15d33a0c5729af8fedd9a4e05d9864c73a863364b2"
+      },
+      "ops": {
+        "atomPowerUpdates": 151,
+        "bigArithmeticAtCheck": 0,
+        "chargeComparisons": 2989186,
+        "thresholdHits": 2986959,
+        "thresholdMisses": 2227,
+        "tupleCoefficientLookups": 230836
+      },
+      "rssKiB_median": 140868,
+      "times_ms_median": {
+        "census": 2552.86,
+        "oracle": 25.32,
+        "screen": 1126.15,
+        "setup": 2.12
+      }
+    }
+  }
+}
