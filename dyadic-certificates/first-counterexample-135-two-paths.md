@@ -2,6 +2,26 @@
 
 Research checkpoint, 12 December 2026. This is an exact finite computation with a mathematical completeness argument, not a proof of the general powers-of-two conjecture. The new two-atom exclusions do not use the reported earlier power-of-two or mixed-power anchors.
 
+## 1. What changed
+
+The Drive project guide (`START HERE.txt`) reports dyadic equality through exponent 134. The first-counterexample paper shows that the root is a sum with a dominant product summand. The more recent Library archive `Integer-Complexity-DAG-v10.zip`, `Algorithms/dag10/groupdp267.json`, records two remaining two-atom partitions of B=2^135−1 at proposed group-cut goal 267. That group calculation used *unverified archival proposals*, so its other eliminations are not yet a certificate. The two remaining partitions are now directly excluded at the **full unit-branch goal 269**, without importing those proposals.
+
+Let C_+(n) denote the minimum cost of a formula with an additive root. Define
+
+- Q1 = 60273556255291525561533250606132687, P1 = 722641;
+- Q2 = 125150181925978212640000315349110657, P2 = 348031.
+
+Both Pi Qi equal 2^135−1 exactly. The replay proves the following lower bounds for the displayed additive-root atoms:
+
+| Atom | v8 recorded additive weight | New C_+ lower bound |
+|---|---:|---:|
+| P1 | 41 | 42 (exact) |
+| Q1 | 223 | 227 |
+| P2 | 39 | 40 (exact) |
+| Q2 | 225 | 229 |
+
+Consequently every formula of the shape `1 + A*B`, with A and B additive-root and the values of the pair equal to either (P1,Q1) or (P2,Q2), costs at least 1+42+227=270 or 1+40+229=270, respectively. Neither pair can yield any saving below the canonical 270 leaves at exponent 135. This does not exclude other flattened product partitions, other factorizations inside a factor not required to be additive-root, or other root exteriors. Neither lower bound for the large atoms is claimed to be its exact complexity.
+
 ## 2. New catalogue range: defect 13/4 and product queries through 13/2
 
 Use lambda(n)=3 log_3(n), delta(n)=C(n)-lambda(n). For exact computations use cube and integer-power comparisons, not floating-point logs. The maximum possible value E(m) with m ones is m for m<=4 and the usual optimal product of twos/threes thereafter. Its formula is implemented in `replay.py`. The classical growth inequality lambda(n)<=C(n) gives nonnegative defect.
