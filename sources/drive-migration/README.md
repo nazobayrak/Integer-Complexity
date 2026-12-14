@@ -18,3 +18,12 @@ Audit before retiring a Drive copy: preserve the exact original, link a navigabl
 - [Canonical proof](../../dyadic-certificates/integer-complexity-verification-exponent-141-residual-screens.md), blob `584c1f68caac9f52042c60c3e6c02345740fabf0`. All nonempty paragraphs match the original verbatim after restoring the historical scope, date and source links. Later v30 context remains explicitly distinguished from the earlier screening.
 - Independent BigInt replay reproduced all three caps (162, 108, 81), coarse counts (81, 54, 36), exact-small counts (60, 44, 30), all seven modulus-specific exclusion triples, union exclusion counts (18, 15, 8), exact survivor lists (42, 29, 22) and both partial product identities. This is a necessary screen only; neither the inherited certificate nor the primality of the large cofactors was established by this replay. No new frontier closure.
 - R−14 and batch-01 R−13/R−12 excluded from this pass. R−18 and odd-core notes had recent concurrent edits and were left untouched.
+
+## Residual rank-residue audit (2026-12-13)
+
+Previous three exact-match notes in `migration-audit/2026-12-13-reconciliation-batch-04.md` were not reprocessed. Current Drive search found a residual window-counting note and original replay log.
+
+- Drive ID `1hudhR3Nq7jJxq2Zu0fwKw6WXV-VIYLUl`: [integer-complexity/ranked-residue-window-counting.md](../../integer-complexity/ranked-residue-window-counting.md), exact fetched text, blob `1432b8b7ea4df15b918179b1df49deea418edafa`.
+- Drive ID `1g3F_mCdK8xov7DSY39TJH3Yv1D-gNgjp`: [sources/drive-migration/ranked-residue-audit-log-original.txt](../../sources/drive-migration/ranked-residue-audit-log-original.txt), exact fetched text, blob `4184337bbaad66384584b4300f285be4f5356300`.
+
+The window-counting note differed solely by the original date prefix; restored without changing assumptions or proofs. Conditional good-cover and Presburger dependencies remain, as do finite-check limitations and the exponential rank barrier. The original replay log records 10,176 exact cells, 1,536 projection cells, 985 eligible cases all excluded at rank 1, and zero additional rank-8 exclusions, agreeing with the canonical ranked-residue audit. Neither replay was independently executed in this batch; both Drive copies retained pending replay under this log's audit rule. Other ranked frontier, concentration and shell research are not treated as interchangeable versions.
