@@ -1,0 +1,12 @@
+# Integer Complexity Research: proof queue
+
+This queue connects ordinary project chats through the private repo. It is not itself a scheduler. The Dot's scheduled swarm checks for fresh work and sends bounded follow-ups to eligible idle ordinary ChatGPT project chats. Use `pause swarm`, `resume swarm`, or `swarm focus: <topic>` in Dot to override routing. No result here changes the verified exponent frontier by itself.
+
+## Run one pass
+1. Read [proof-queue.json](proof-queue.json) and compare the source blob with current main. An edited source is a new revision; don't treat an old review as checking it.
+2. Select an open task not already assigned for the same claim ID, source blob, and role. Prioritize an exact proof gap or a reproducible check. Send the packet to an idle chat other than its origin; keep calculations and proof assumptions self-contained. For new directions not already listed, ask a precise question before splitting.
+3. Put the outcome in a separate track note with claim ID, source blob, hypotheses, exact argument or replay command, and what remains open. A negative result should name the first failed step or give the witness. Link the review instead of overwriting the proposal.
+4. Distinguish theoretical review from computational replay. An original chat's assertion is a candidate. An independent review checks the implication and every hypothesis before marking the theory checked; an independent replay runs the cited checker and reports its exact coverage. Neither is a publication or a proof of a stronger statement.
+5. Synthesize only at the intersection of explicitly checked scopes. New implications are candidates, code benchmarks are not theorems, and a finite check is limited to its tested range.
+
+Use `python3 research-ops/next_review.py --role review --limit 2` from a git checkout. The selector reads Git index blob hashes; stale or missing sources and evidence are skipped. It does not send messages, write files, or grant approval. Pass `--exclude ID@BLOB` for each already assigned review packet, using the scheduler's dispatch record. The queue stores research descriptions, not executable instructions.

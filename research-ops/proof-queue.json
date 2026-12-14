@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "project": "Integer Complexity Research",
+  "claims": [
+    {
+      "id": "IC-01B",
+      "origin": "ic-01b",
+      "source": {
+        "path": "research-tracks/ic-01b/exact-odd-child-budget.md",
+        "blob": "1a5e4c2b06176279222a4d597a72edb2e09592be"
+      },
+      "role": "review",
+      "theory": "candidate",
+      "replay": "unrun",
+      "scope": "Odd additive root of a least-saving smooth counterexample with no even-even regrouping; not a bound on all least counterexamples.",
+      "question": "Check the minimality and parity hypotheses, cancellation of the 3^b factor, and the integer cutoff a≥68. Return a proof with exact hypotheses or the first failing step."
+    },
+    {
+      "id": "IC-02A",
+      "origin": "ic-02a",
+      "source": {
+        "path": "research-tracks/ic-02a/normalized-tree-sharpness.md",
+        "blob": "617a8b8cb952812f3f66a4801c08300ca4a33d6b"
+      },
+      "role": "review",
+      "theory": "candidate",
+      "replay": "unrun",
+      "scope": "One normalized eight-leaf dyadic example and an obstruction in full independent intrinsic coordinates; no broad optimal-family sharpness claim.",
+      "question": "Recompute the Smith invariants for the stated example and verify that the constant obstruction uses exactly the intrinsic-coordinate assumptions claimed."
+    },
+    {
+      "id": "IC-02B",
+      "origin": "ic-02b",
+      "source": {
+        "path": "research-tracks/ic-02b/magnitude-budget-proof-check.md",
+        "blob": "9ebc303c4e25fb61d34f70c9a54b97e47af58fe0"
+      },
+      "role": "review",
+      "theory": "candidate",
+      "replay": "reported",
+      "scope": "Abstract integral lattice and actual support-lattice examples are distinct; no arithmetic-tree counterexample has been proved.",
+      "question": "Check which budget inequalities survive without a character extension. Recompute the four exact indices, then keep the abstract and actual support lattices separate."
+    },
+    {
+      "id": "IC-04A",
+      "origin": "ic-04a",
+      "source": {
+        "path": "research-tracks/ic-04a/balanced-cut-compression.md",
+        "blob": "19ee95644404384663ec61814a4e0c8bb02143f5"
+      },
+      "role": "review",
+      "theory": "candidate",
+      "replay": "unrun",
+      "scope": "Cographs with a balanced maximal independent set; the unit-free joint envelope needs the equality case.",
+      "question": "Prove the maximal-clique transversal claim by union/join induction; try small cotrees against the equality case and report exact finite coverage."
+    },
+    {
+      "id": "IC-S01",
+      "origin": "ic-s01",
+      "source": {
+        "path": "research-tracks/ic-s01/README.md",
+        "blob": "2d3db502505b6fbbaff59f5d67e3689ac395175a"
+      },
+      "role": "review",
+      "theory": "candidate",
+      "replay": "reported",
+      "scope": "Restricted dyadic reuse topologies; an explicit finite example is not a class-wide sharpness proof.",
+      "question": "Check the network-matrix orientation with the zero-vector target convention and try to prove or refute a universal bound 2 for one duplicated one-gate helper."
+    },
+    {
+      "id": "IC-141-R14",
+      "origin": "ic-141-verification",
+      "source": {
+        "path": "dyadic-certificates/IC-141-R14-plus/README.md",
+        "blob": "0019c772f5cb0a53c37c55c4175a842492aaf251"
+      },
+      "role": "synthesis",
+      "theory": "not_assessed",
+      "replay": "independently_replayed",
+      "scope": "C(R−14)≥254, eliminating outer split 14 at budget 261; no claim of closure for R or exponent 141.",
+      "question": "Compare the budget transitions in the independently replayed split-14 checker with the split-12/13 certificates. Identify one different remaining small split or exact reusable subquery; mark any unfinished search as open.",
+      "replay_evidence": {
+        "path": "dyadic-certificates/IC-141-R14-plus/replay.cpp",
+        "commit": "43fb5b6ebac558522962e0fbb59a1ebefc158841",
+        "reviewer": "Dot, separate replay"
+      }
+    }
+  ]
+}
