@@ -1,0 +1,7 @@
+C(1499)=25; maximum value with 23 leaves=4374; with 24 leaves=6561
+m=1, n=1499, C=25
+m=2, n=2998, C=24
+m=3, n=4497, C=27
+m=4, n=5996, C=26
+All multiples with fewer than 24 leaves excluded; m(p)=24.
+6144 allocation checks passed.
