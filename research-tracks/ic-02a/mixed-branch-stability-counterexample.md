@@ -1,0 +1,9 @@
+# Mixed branch stability counterexample
+
+Source: spectral Section 12, blob e94a5b31944ee46273b94ead6d0b66f1f628b70e.
+
+Proposition: if H0 belongs to 2^s R0, active Smith multiplicities agree with m_(H0^2) at j<t+s, since the difference is 2^t m_(H0 K). Kernel sizes modulo 2^r for r<=t+s prove the assertion.
+
+Exact algebraic example (not claimed realizable by a reduced arithmetic tree): R0=Z2[z]/(z²-1), t=2, A=1, Q=5, W=1 or 3, T=(1+x)(1+y). Use the usual 2-adic logarithm on odd units, killing -1. H0=-log(5) has valuation 2. H1=log((1+4zW)/5). Its two sign values for W=1 are 0 and log(-3/5), the latter valuation 3; for W=3 they are log(13/5) and log(-11/5), valuations 3 and 4. These follow from v2(log u)=v2(u-1) for u in 1+4Z2. In basis 1,z, multiplication by H1 has entries a,b where a=(h+ + h-)/2, b=(h+ - h-)/2. Both entries have valuation 2 in both examples. Determinant is h+ h-, zero for W=1 and valuation 7 for W=3. Thus H1 Smith valuations are (2,infinity) and (2,5). Multiplying by H0 gives active valuations (4,infinity) and (4,7). Full recursion gives (0,0,2,2,2,2,4,infinity) and (0,0,2,2,2,2,4,7). Unperturbed H0² has active valuations (4,4), so the improved stability threshold t+s=4 is sharp. The two perturbations differ on d7 in the two-term finite-free Bockstein complex (E1=mod 2 homology); free ranks differ. Smith decomposition gives convergence to mod 2 reductions of torsion-free homology, not integral homology itself.
+
+These are exact valuation proofs, not numerical experiments. Constant odd coefficients are permitted in this algebraic model; whether they are permitted as arithmetic-tree expressions is unresolved. Next: find realizable odd expressions with the same sign cancellation and unequal finite valuation. Proof-building chat may reuse the proposition and example from this note.
