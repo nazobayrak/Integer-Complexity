@@ -1,0 +1,2736 @@
+{
+  "types": [
+    2,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    23,
+    29,
+    31,
+    37,
+    41,
+    43
+  ],
+  "summary": {
+    "oracleH": 24,
+    "oracleR": 20,
+    "oracleRaw": 2409,
+    "targetDigits": 291,
+    "checked": 457977,
+    "raw": 1518,
+    "parity": 1095,
+    "examined": 48,
+    "eliminated": 35,
+    "baseElim": 25,
+    "cov8": 0,
+    "nonunit": 0,
+    "after": 13,
+    "state": [
+      42,
+      42,
+      270
+    ]
+  },
+  "totals": {
+    "shapes": 140,
+    "placed": 235558,
+    "digit": 5540,
+    "topJoint": 4114,
+    "childDigit": 1869,
+    "val": 1311,
+    "childJoint": 281,
+    "modUnion": 5,
+    "jointPrefix": 5,
+    "jointCRT": 5,
+    "assignIndependent": 5,
+    "assignPrefix": 5,
+    "assignJoint": 5
+  },
+  "runs": [
+    {
+      "row": {
+        "v": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "a": 6,
+        "h": 0,
+        "f": 12,
+        "t": 48
+      },
+      "counts": {
+        "shapes": 14,
+        "placed": 8580,
+        "digit": 9,
+        "topJoint": 9,
+        "childDigit": 7,
+        "val": 1,
+        "childJoint": 1,
+        "modPass": [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "modUnion": 0,
+        "jointPrefix": 0,
+        "jointCRT": 0,
+        "assignIndependent": 0,
+        "assignPrefix": 0,
+        "assignJoint": 0
+      },
+      "tests": [
+        {
+          "P": [
+            4,
+            2
+          ],
+          "tw": [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pos": [
+            0
+          ],
+          "E": "1",
+          "reason": "multiple nested factors not separated"
+        }
+      ],
+      "modSurvivors": [],
+      "jointSurvivors": []
+    },
+    {
+      "row": {
+        "v": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "a": 6,
+        "h": 0,
+        "f": 10,
+        "t": 48
+      },
+      "counts": {
+        "shapes": 8,
+        "placed": 3456,
+        "digit": 3,
+        "topJoint": 3,
+        "childDigit": 1,
+        "val": 0,
+        "childJoint": 0,
+        "modPass": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "modUnion": 0,
+        "jointPrefix": 0,
+        "jointCRT": 0,
+        "assignIndependent": 0,
+        "assignPrefix": 0,
+        "assignJoint": 0
+      },
+      "tests": [],
+      "modSurvivors": [],
+      "jointSurvivors": []
+    },
+    {
+      "row": {
+        "v": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "a": 6,
+        "h": 0,
+        "f": 8,
+        "t": 48
+      },
+      "counts": {
+        "shapes": 2,
+        "placed": 150,
+        "digit": 0,
+        "topJoint": 0,
+        "childDigit": 0,
+        "val": 0,
+        "childJoint": 0,
+        "modPass": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "modUnion": 0,
+        "jointPrefix": 0,
+        "jointCRT": 0,
+        "assignIndependent": 0,
+        "assignPrefix": 0,
+        "assignJoint": 0
+      },
+      "tests": [],
+      "modSurvivors": [],
+      "jointSurvivors": []
+    },
+    {
+      "row": {
+        "v": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "a": 6,
+        "h": 0,
+        "f": 8,
+        "t": 48
+      },
+      "counts": {
+        "shapes": 2,
+        "placed": 150,
+        "digit": 0,
+        "topJoint": 0,
+        "childDigit": 0,
+        "val": 0,
+        "childJoint": 0,
+        "modPass": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "modUnion": 0,
+        "jointPrefix": 0,
+        "jointCRT": 0,
+        "assignIndependent": 0,
+        "assignPrefix": 0,
+        "assignJoint": 0
+      },
+      "tests": [],
+      "modSurvivors": [],
+      "jointSurvivors": []
+    },
+    {
+      "row": {
+        "v": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "a": 5,
+        "h": 0,
+        "f": 14,
+        "t": 32
+      },
+      "counts": {
+        "shapes": 2,
+        "placed": 300,
+        "digit": 0,
+        "topJoint": 0,
+        "childDigit": 0,
+        "val": 0,
+        "childJoint": 0,
+        "modPass": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "modUnion": 0,
+        "jointPrefix": 0,
+        "jointCRT": 0,
+        "assignIndependent": 0,
+        "assignPrefix": 0,
+        "assignJoint": 0
+      },
+      "tests": [],
+      "modSurvivors": [],
+      "jointSurvivors": []
+    },
+    {
+      "row": {
+        "v": [
+          5,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "a": 7,
+        "h": 0,
+        "f": 8,
+        "t": 96
+      },
+      "counts": {
+        "shapes": 35,
+        "placed": 39382,
+        "digit": 431,
+        "topJoint": 356,
+        "childDigit": 266,
+        "val": 125,
+        "childJoint": 46,
+        "modPass": [
+          16,
+          13,
+          46,
+          13,
+          0
+        ],
+        "modUnion": 0,
+        "jointPrefix": 0,
+        "jointCRT": 0,
+        "assignIndependent": 0,
+        "assignPrefix": 0,
+        "assignJoint": 0
+      },
+      "tests": [
+        {
+          "P": [
+            3,
+            2,
+            2
+          ],
+          "tw": [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pos": [
+            0
+          ],
+          "E": "1",
+          "reason": "multiple nested factors not separated"
+        },
+        {
+          "P": [
+            4,
+            3
+          ],
+          "tw": [
+            0,
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          "pos": [
+            0
+          ],
+          "E": "1",
+          "reason": "multiple nested factors not separated"
+        }
+      ],
+      "modSurvivors": [],
+      "jointSurvivors": []
+    },
+    {
+      "row": {
+        "v": [
+          5,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "a": 6,
+        "h": 0,
+        "f": 12,
+        "t": 48
+      },
+      "counts": {
+        "shapes": 14,
+        "placed": 51480,
+        "digit": 76,
+        "topJoint": 57,
+        "childDigit": 37,
+        "val": 6,
+        "childJoint": 1,
+        "modPass": [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "modUnion": 0,
+        "jointPrefix": 0,
+        "jointCRT": 0,
+        "assignIndependent": 0,
+        "assignPrefix": 0,
+        "assignJoint": 0
+      },
+      "tests": [
+        {
+          "P": [
+            4,
+            2
+          ],
+          "tw": [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pos": [
+            0,
+            0
+          ],
+          "E": "1",
+          "reason": "multiple nested factors not separated"
+        }
+      ],
+      "modSurvivors": [],
+      "jointSurvivors": []
+    },
+    {
+      "row": {
+        "v": [
+          5,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "a": 6,
+        "h": 0,
+        "f": 12,
+        "t": 48
+      },
+      "counts": {
+        "shapes": 14,
+        "placed": 60060,
+        "digit": 1411,
+        "topJoint": 832,
+        "childDigit": 150,
+        "val": 97,
+        "childJoint": 17,
+        "modPass": [
+          9,
+          1,
+          17,
+          1,
+          0
+        ],
+        "modUnion": 0,
+        "jointPrefix": 0,
+        "jointCRT": 0,
+        "assignIndependent": 0,
+        "assignPrefix": 0,
+        "assignJoint": 0
+      },
+      "tests": [
+        {
+          "P": [
+            4,
+            2
+          ],
+          "tw": [
+            3,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "pos": [
+            0,
+            0
+          ],
+          "E": "1",
+          "reason": "multiple nested factors not separated"
+        },
+        {
+          "P": [
+            4,
+            2
+          ],
+          "tw": [
+            3,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "pos": [
+            0,
+            0
+          ],
+          "E": "1",
+          "reason": "multiple nested factors not separated"
+        }
+      ],
+      "modSurvivors": [],
+      "jointSurvivors": []
+    },
+    {
+      "row": {
+        "v": [
+          5,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "a": 6,
+        "h": 0,
+        "f": 8,
+        "t": 48
+      },
+      "counts": {
+        "shapes": 2,
+        "placed": 525,
+        "digit": 0,
+        "topJoint": 0,
+        "childDigit": 0,
+        "val": 0,
+        "childJoint": 0,
+        "modPass": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "modUnion": 0,
+        "jointPrefix": 0,
+        "jointCRT": 0,
+        "assignIndependent": 0,
+        "assignPrefix": 0,
+        "assignJoint": 0
+      },
+      "tests": [],
+      "modSurvivors": [],
+      "jointSurvivors": []
+    },
+    {
+      "row": {
+        "v": [
+          5,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "a": 7,
+        "h": 0,
+        "f": 8,
+        "t": 96
+      },
+      "counts": {
+        "shapes": 35,
+        "placed": 45008,
+        "digit": 3579,
+        "topJoint": 2857,
+        "childDigit": 1408,
+        "val": 1082,
+        "childJoint": 216,
+        "modPass": [
+          71,
+          56,
+          216,
+          56,
+          18
+        ],
+        "modUnion": 5,
+        "jointPrefix": 5,
+        "jointCRT": 5,
+        "assignIndependent": 5,
+        "assignPrefix": 5,
+        "assignJoint": 5
+      },
+      "tests": [
+        {
+          "P": [
+            3,
+            2,
+            2
+          ],
+          "tw": [
+            4,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "pos": [
+            0
+          ],
+          "E": "1",
+          "reason": "multiple nested factors not separated"
+        },
+        {
+          "P": [
+            3,
+            2,
+            2
+          ],
+          "tw": [
+            4,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "pos": [
+            0
+          ],
+          "E": "1",
+          "reason": "multiple nested factors not separated"
+        }
+      ],
+      "modSurvivors": [
+        {
+          "P": [
+            4,
+            3
+          ],
+          "tw": [
+            3,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "pos": [
+            0
+          ],
+          "E": "1",
+          "blocks": [
+            {
+              "A": 4,
+              "off": 0,
+              "t": {
+                "masks": [
+                  0,
+                  1,
+                  3,
+                  5,
+                  7,
+                  9,
+                  11,
+                  13,
+                  15
+                ],
+                "child": [
+                  {
+                    "at": 1,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 2,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 3,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "A": 3,
+              "off": 4,
+              "t": {
+                "masks": [
+                  0,
+                  1,
+                  3,
+                  5,
+                  7
+                ],
+                "child": [
+                  {
+                    "at": 1,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 2,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "why": {
+            "Q": "265613988875874769338781322035779625222295408394404220432612869397929888379099189211591863742625",
+            "spent": 0,
+            "room": 195
+          }
+        },
+        {
+          "P": [
+            4,
+            3
+          ],
+          "tw": [
+            3,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "pos": [
+            0
+          ],
+          "E": "1",
+          "blocks": [
+            {
+              "A": 4,
+              "off": 0,
+              "t": {
+                "masks": [
+                  0,
+                  1,
+                  3,
+                  5,
+                  7,
+                  9,
+                  11,
+                  13,
+                  15
+                ],
+                "child": [
+                  {
+                    "at": 1,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 2,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 3,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "A": 3,
+              "off": 4,
+              "t": {
+                "masks": [
+                  0,
+                  1,
+                  3,
+                  5,
+                  7
+                ],
+                "child": [
+                  {
+                    "at": 1,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 2,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "why": {
+            "Q": "265613988875874769338781322035779625222295408394404220432612869397929888379099189211591863742625",
+            "spent": 0,
+            "room": 195
+          }
+        },
+        {
+          "P": [
+            4,
+            3
+          ],
+          "tw": [
+            3,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "pos": [
+            0
+          ],
+          "E": "1",
+          "blocks": [
+            {
+              "A": 4,
+              "off": 0,
+              "t": {
+                "masks": [
+                  0,
+                  1,
+                  3,
+                  5,
+                  7,
+                  9,
+                  11,
+                  13,
+                  15
+                ],
+                "child": [
+                  {
+                    "at": 1,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 2,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 3,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "A": 3,
+              "off": 4,
+              "t": {
+                "masks": [
+                  0,
+                  1,
+                  3,
+                  5,
+                  7
+                ],
+                "child": [
+                  {
+                    "at": 1,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 2,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "why": {
+            "Q": "265613988875874769338781322035779625222295408394404220432612869397929888379099189211591863742625",
+            "spent": 0,
+            "room": 195
+          }
+        },
+        {
+          "P": [
+            4,
+            3
+          ],
+          "tw": [
+            3,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "pos": [
+            0
+          ],
+          "E": "1",
+          "blocks": [
+            {
+              "A": 4,
+              "off": 0,
+              "t": {
+                "masks": [
+                  0,
+                  1,
+                  3,
+                  5,
+                  7,
+                  9,
+                  11,
+                  13,
+                  15
+                ],
+                "child": [
+                  {
+                    "at": 1,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 2,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 3,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "A": 3,
+              "off": 4,
+              "t": {
+                "masks": [
+                  0,
+                  1,
+                  3,
+                  5,
+                  7
+                ],
+                "child": [
+                  {
+                    "at": 1,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 2,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "why": {
+            "Q": "265613988875874769338781322035779625222295408394404220432612869397929888379099189211591863742625",
+            "spent": 0,
+            "room": 195
+          }
+        },
+        {
+          "P": [
+            5,
+            2
+          ],
+          "tw": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          "pos": [
+            5
+          ],
+          "E": "1",
+          "blocks": [
+            {
+              "A": 5,
+              "off": 0,
+              "t": {
+                "masks": [
+                  0,
+                  1,
+                  3,
+                  5,
+                  7,
+                  9,
+                  11,
+                  13,
+                  15,
+                  17,
+                  19,
+                  21,
+                  23,
+                  25,
+                  27,
+                  29,
+                  31
+                ],
+                "child": [
+                  {
+                    "at": 1,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 2,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 3,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 4,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "A": 2,
+              "off": 5,
+              "t": {
+                "masks": [
+                  0,
+                  1,
+                  3
+                ],
+                "child": [
+                  {
+                    "at": 1,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "why": {
+            "Q": "265613988875874769338781322035779625222295408394404220432612869397929888379099189211591863742625",
+            "spent": 0,
+            "room": 195
+          }
+        }
+      ],
+      "jointSurvivors": [
+        {
+          "P": [
+            4,
+            3
+          ],
+          "tw": [
+            3,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "pos": [
+            0
+          ],
+          "E": "1",
+          "blocks": [
+            {
+              "A": 4,
+              "off": 0,
+              "t": {
+                "masks": [
+                  0,
+                  1,
+                  3,
+                  5,
+                  7,
+                  9,
+                  11,
+                  13,
+                  15
+                ],
+                "child": [
+                  {
+                    "at": 1,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 2,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 3,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "A": 3,
+              "off": 4,
+              "t": {
+                "masks": [
+                  0,
+                  1,
+                  3,
+                  5,
+                  7
+                ],
+                "child": [
+                  {
+                    "at": 1,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 2,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "why": {
+            "Q": "265613988875874769338781322035779625222295408394404220432612869397929888379099189211591863742625",
+            "spent": 0,
+            "room": 195
+          }
+        },
+        {
+          "P": [
+            4,
+            3
+          ],
+          "tw": [
+            3,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "pos": [
+            0
+          ],
+          "E": "1",
+          "blocks": [
+            {
+              "A": 4,
+              "off": 0,
+              "t": {
+                "masks": [
+                  0,
+                  1,
+                  3,
+                  5,
+                  7,
+                  9,
+                  11,
+                  13,
+                  15
+                ],
+                "child": [
+                  {
+                    "at": 1,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 2,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 3,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "A": 3,
+              "off": 4,
+              "t": {
+                "masks": [
+                  0,
+                  1,
+                  3,
+                  5,
+                  7
+                ],
+                "child": [
+                  {
+                    "at": 1,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 2,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "why": {
+            "Q": "265613988875874769338781322035779625222295408394404220432612869397929888379099189211591863742625",
+            "spent": 0,
+            "room": 195
+          }
+        },
+        {
+          "P": [
+            4,
+            3
+          ],
+          "tw": [
+            3,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "pos": [
+            0
+          ],
+          "E": "1",
+          "blocks": [
+            {
+              "A": 4,
+              "off": 0,
+              "t": {
+                "masks": [
+                  0,
+                  1,
+                  3,
+                  5,
+                  7,
+                  9,
+                  11,
+                  13,
+                  15
+                ],
+                "child": [
+                  {
+                    "at": 1,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 2,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 3,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "A": 3,
+              "off": 4,
+              "t": {
+                "masks": [
+                  0,
+                  1,
+                  3,
+                  5,
+                  7
+                ],
+                "child": [
+                  {
+                    "at": 1,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 2,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "why": {
+            "Q": "265613988875874769338781322035779625222295408394404220432612869397929888379099189211591863742625",
+            "spent": 0,
+            "room": 195
+          }
+        },
+        {
+          "P": [
+            4,
+            3
+          ],
+          "tw": [
+            3,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "pos": [
+            0
+          ],
+          "E": "1",
+          "blocks": [
+            {
+              "A": 4,
+              "off": 0,
+              "t": {
+                "masks": [
+                  0,
+                  1,
+                  3,
+                  5,
+                  7,
+                  9,
+                  11,
+                  13,
+                  15
+                ],
+                "child": [
+                  {
+                    "at": 1,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 2,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 3,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "A": 3,
+              "off": 4,
+              "t": {
+                "masks": [
+                  0,
+                  1,
+                  3,
+                  5,
+                  7
+                ],
+                "child": [
+                  {
+                    "at": 1,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 2,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "why": {
+            "Q": "265613988875874769338781322035779625222295408394404220432612869397929888379099189211591863742625",
+            "spent": 0,
+            "room": 195
+          }
+        },
+        {
+          "P": [
+            5,
+            2
+          ],
+          "tw": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          "pos": [
+            5
+          ],
+          "E": "1",
+          "blocks": [
+            {
+              "A": 5,
+              "off": 0,
+              "t": {
+                "masks": [
+                  0,
+                  1,
+                  3,
+                  5,
+                  7,
+                  9,
+                  11,
+                  13,
+                  15,
+                  17,
+                  19,
+                  21,
+                  23,
+                  25,
+                  27,
+                  29,
+                  31
+                ],
+                "child": [
+                  {
+                    "at": 1,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 2,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 3,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  },
+                  {
+                    "at": 4,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "A": 2,
+              "off": 5,
+              "t": {
+                "masks": [
+                  0,
+                  1,
+                  3
+                ],
+                "child": [
+                  {
+                    "at": 1,
+                    "A": 1,
+                    "node": {
+                      "masks": [
+                        0,
+                        1
+                      ],
+                      "child": []
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "why": {
+            "Q": "265613988875874769338781322035779625222295408394404220432612869397929888379099189211591863742625",
+            "spent": 0,
+            "room": 195
+          }
+        }
+      ]
+    },
+    {
+      "row": {
+        "v": [
+          5,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "a": 6,
+        "h": 0,
+        "f": 10,
+        "t": 48
+      },
+      "counts": {
+        "shapes": 8,
+        "placed": 24192,
+        "digit": 0,
+        "topJoint": 0,
+        "childDigit": 0,
+        "val": 0,
+        "childJoint": 0,
+        "modPass": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "modUnion": 0,
+        "jointPrefix": 0,
+        "jointCRT": 0,
+        "assignIndependent": 0,
+        "assignPrefix": 0,
+        "assignJoint": 0
+      },
+      "tests": [],
+      "modSurvivors": [],
+      "jointSurvivors": []
+    },
+    {
+      "row": {
+        "v": [
+          5,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "a": 6,
+        "h": 0,
+        "f": 8,
+        "t": 48
+      },
+      "counts": {
+        "shapes": 2,
+        "placed": 1050,
+        "digit": 0,
+        "topJoint": 0,
+        "childDigit": 0,
+        "val": 0,
+        "childJoint": 0,
+        "modPass": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "modUnion": 0,
+        "jointPrefix": 0,
+        "jointCRT": 0,
+        "assignIndependent": 0,
+        "assignPrefix": 0,
+        "assignJoint": 0
+      },
+      "tests": [],
+      "modSurvivors": [],
+      "jointSurvivors": []
+    },
+    {
+      "row": {
+        "v": [
+          5,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "a": 6,
+        "h": 0,
+        "f": 8,
+        "t": 48
+      },
+      "counts": {
+        "shapes": 2,
+        "placed": 1225,
+        "digit": 31,
+        "topJoint": 0,
+        "childDigit": 0,
+        "val": 0,
+        "childJoint": 0,
+        "modPass": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "modUnion": 0,
+        "jointPrefix": 0,
+        "jointCRT": 0,
+        "assignIndependent": 0,
+        "assignPrefix": 0,
+        "assignJoint": 0
+      },
+      "tests": [],
+      "modSurvivors": [],
+      "jointSurvivors": []
+    }
+  ],
+  "scans": [
+    {
+      "a": 4,
+      "k": 2,
+      "L": 195,
+      "tested": 567055,
+      "hits": []
+    },
+    {
+      "a": 2,
+      "k": 2,
+      "L": 195,
+      "tested": 567055,
+      "hits": []
+    },
+    {
+      "a": 40,
+      "k": 1,
+      "L": 195,
+      "tested": 18528,
+      "hits": []
+    }
+  ],
+  "exact": [
+    {
+      "row": {
+        "v": [
+          5,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "a": 7,
+        "h": 0,
+        "f": 8,
+        "t": 96
+      },
+      "place": {
+        "P": [
+          4,
+          3
+        ],
+        "tw": [
+          3,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "pos": [
+          0
+        ],
+        "E": "1",
+        "blocks": [
+          {
+            "A": 4,
+            "off": 0,
+            "t": {
+              "masks": [
+                0,
+                1,
+                3,
+                5,
+                7,
+                9,
+                11,
+                13,
+                15
+              ],
+              "child": [
+                {
+                  "at": 1,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                },
+                {
+                  "at": 2,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                },
+                {
+                  "at": 3,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "A": 3,
+            "off": 4,
+            "t": {
+              "masks": [
+                0,
+                1,
+                3,
+                5,
+                7
+              ],
+              "child": [
+                {
+                  "at": 1,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                },
+                {
+                  "at": 2,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "why": {
+          "Q": "265613988875874769338781322035779625222295408394404220432612869397929888379099189211591863742625",
+          "spent": 0,
+          "room": 195
+        }
+      },
+      "scan": "4:2:195"
+    },
+    {
+      "row": {
+        "v": [
+          5,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "a": 7,
+        "h": 0,
+        "f": 8,
+        "t": 96
+      },
+      "place": {
+        "P": [
+          4,
+          3
+        ],
+        "tw": [
+          3,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "pos": [
+          0
+        ],
+        "E": "1",
+        "blocks": [
+          {
+            "A": 4,
+            "off": 0,
+            "t": {
+              "masks": [
+                0,
+                1,
+                3,
+                5,
+                7,
+                9,
+                11,
+                13,
+                15
+              ],
+              "child": [
+                {
+                  "at": 1,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                },
+                {
+                  "at": 2,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                },
+                {
+                  "at": 3,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "A": 3,
+            "off": 4,
+            "t": {
+              "masks": [
+                0,
+                1,
+                3,
+                5,
+                7
+              ],
+              "child": [
+                {
+                  "at": 1,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                },
+                {
+                  "at": 2,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "why": {
+          "Q": "265613988875874769338781322035779625222295408394404220432612869397929888379099189211591863742625",
+          "spent": 0,
+          "room": 195
+        }
+      },
+      "scan": "2:2:195"
+    },
+    {
+      "row": {
+        "v": [
+          5,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "a": 7,
+        "h": 0,
+        "f": 8,
+        "t": 96
+      },
+      "place": {
+        "P": [
+          4,
+          3
+        ],
+        "tw": [
+          3,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "pos": [
+          0
+        ],
+        "E": "1",
+        "blocks": [
+          {
+            "A": 4,
+            "off": 0,
+            "t": {
+              "masks": [
+                0,
+                1,
+                3,
+                5,
+                7,
+                9,
+                11,
+                13,
+                15
+              ],
+              "child": [
+                {
+                  "at": 1,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                },
+                {
+                  "at": 2,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                },
+                {
+                  "at": 3,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "A": 3,
+            "off": 4,
+            "t": {
+              "masks": [
+                0,
+                1,
+                3,
+                5,
+                7
+              ],
+              "child": [
+                {
+                  "at": 1,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                },
+                {
+                  "at": 2,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "why": {
+          "Q": "265613988875874769338781322035779625222295408394404220432612869397929888379099189211591863742625",
+          "spent": 0,
+          "room": 195
+        }
+      },
+      "scan": "2:2:195"
+    },
+    {
+      "row": {
+        "v": [
+          5,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "a": 7,
+        "h": 0,
+        "f": 8,
+        "t": 96
+      },
+      "place": {
+        "P": [
+          4,
+          3
+        ],
+        "tw": [
+          3,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "pos": [
+          0
+        ],
+        "E": "1",
+        "blocks": [
+          {
+            "A": 4,
+            "off": 0,
+            "t": {
+              "masks": [
+                0,
+                1,
+                3,
+                5,
+                7,
+                9,
+                11,
+                13,
+                15
+              ],
+              "child": [
+                {
+                  "at": 1,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                },
+                {
+                  "at": 2,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                },
+                {
+                  "at": 3,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "A": 3,
+            "off": 4,
+            "t": {
+              "masks": [
+                0,
+                1,
+                3,
+                5,
+                7
+              ],
+              "child": [
+                {
+                  "at": 1,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                },
+                {
+                  "at": 2,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "why": {
+          "Q": "265613988875874769338781322035779625222295408394404220432612869397929888379099189211591863742625",
+          "spent": 0,
+          "room": 195
+        }
+      },
+      "scan": "2:2:195"
+    },
+    {
+      "row": {
+        "v": [
+          5,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "a": 7,
+        "h": 0,
+        "f": 8,
+        "t": 96
+      },
+      "place": {
+        "P": [
+          5,
+          2
+        ],
+        "tw": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        "pos": [
+          5
+        ],
+        "E": "1",
+        "blocks": [
+          {
+            "A": 5,
+            "off": 0,
+            "t": {
+              "masks": [
+                0,
+                1,
+                3,
+                5,
+                7,
+                9,
+                11,
+                13,
+                15,
+                17,
+                19,
+                21,
+                23,
+                25,
+                27,
+                29,
+                31
+              ],
+              "child": [
+                {
+                  "at": 1,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                },
+                {
+                  "at": 2,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                },
+                {
+                  "at": 3,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                },
+                {
+                  "at": 4,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "A": 2,
+            "off": 5,
+            "t": {
+              "masks": [
+                0,
+                1,
+                3
+              ],
+              "child": [
+                {
+                  "at": 1,
+                  "A": 1,
+                  "node": {
+                    "masks": [
+                      0,
+                      1
+                    ],
+                    "child": []
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "why": {
+          "Q": "265613988875874769338781322035779625222295408394404220432612869397929888379099189211591863742625",
+          "spent": 0,
+          "room": 195
+        }
+      },
+      "scan": "40:1:195"
+    }
+  ],
+  "remaining": []
+}
