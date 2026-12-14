@@ -1,0 +1,60 @@
+# Replay map and archive provenance
+
+Audit: 2026-12-13, Git main. This is an operational supplement to [verification](../../verification.md), not a theorem index. Existing replay reports are distinguished from fresh execution: this audit fetched files and checked paths, but did not execute checkers or download external archives.
+
+## Local replay commands
+
+From a clean checkout, record `git rev-parse HEAD`, tool versions, exit status, stdout/stderr and input hashes. Use Python 3.9+ (functools.cache), Node.js with BigInt and node:assert/strict (22.16.0 previously reported), and for v30 g++ with C++17 and GMP development headers/libraries. On Debian-like systems the latter are provided by g++ and libgmp-dev.
+
+| Command from root | Inputs | Prior evidence / fresh status |
+|---|---|---|
+| `python3 intersections/check.py` | embedded finite cases | 729 depth profiles; graph enumeration through six leaves; not rerun |
+| `python3 intersections/check_boolean_cycle.py` | embedded cases | cycle walk/GF(2)/Wilson checks reported; not rerun |
+| `python3 intersections/check_dyadic_betti.py` | embedded cases | 1,254 profiles through 256 reported; not rerun |
+| `python3 intersections/check_ternary_loss.py` | embedded rational thresholds | listed in verification; no fresh output |
+| `python3 intersections/check_atom_degree.py` | embedded cases | 711 normalized states reported; not rerun |
+| `python3 code/prime_fractional_gap_check.py` | embedded DP | prior minimum-multiple check reported; not rerun |
+| `python3 code/prime_hypergraph_certificate.py` | embedded witnesses | 6,561 allocation profiles and demands 1–12 reported; not rerun |
+| `node code/IC-141-R14-replay-2026-12-13.js` | embedded arithmetic and prime witnesses | prior successful replay; not rerun |
+
+All eight script paths were fetched successfully. The [R−14 proof](../../dyadic-certificates/ic-141-r14-proof.md) also links a second copy under dyadic-certificates; both paths resolve to the same Git blob `0e209a6c0866bd8eaec5b9f0ee9836b32e61d55e`. The [migration record](../drive-migration/README.md) reports byte comparison and SHA-256 `5e3f6a6115beb501370cf82e2f6d2fc7d5c0d21cb478106ef43df1748a3fc9cc`; this audit checked blob identity, not an independent SHA-256 calculation. Expected final line: `Verified C((R-14)/3) >= 250 and C(R-14) >= 253.`
+
+## v30 joint certificate
+
+```sh
+cd packages/dag-v30-residual-closure
+python3 ref/Algorithms/dag14/v18/replay.py verified/joint verified/joint.cert
+```
+
+All five direct inputs were fetched on main:
+
+| Path relative to package | Git blob SHA |
+|---|---|
+| ref/Algorithms/dag14/v18/replay.py | c7d46b9366b5796d9b217472ae555ea5ba9b7806 |
+| ref/Algorithms/dag14/heavy/attack135-lift/hybrid_fast.py | 0571fffcfb4f734c0376f398ef9a664459507c4a |
+| ref/Algorithms/dag14/v16/tree16.cpp | 874e80a6d74f679371f9e3fdf4e04229a82145a8 |
+| verified/joint | 614e49d4cafd993b7083eb9d59724d27b1685e73 |
+| verified/joint.cert | 31f0064bb7ab4a914b8900b8b1cec471907b87d0 |
+
+The verifier imports hybrid_fast and builds tree16 with -lgmpxx -lgmp. The [v30 report](../../dyadic-certificates/dag-v30-residual-closure.md) records 2 queries, 0 UNKNOWN, 9,929 negative rows, 115 positive rows, 447 factorizations, 920 cones, and about 1.2 GB peak RSS. The target file was inspected: additive Q−1 at budget 273 and unrestricted Q−2 at budget 272. Catalogue completeness at defect 13/4 is a mathematical dependency, not proved by successful execution. No fresh replay or archive hash comparison in this audit.
+
+## External archive provenance and missing verification
+
+Use the existing [source register](../README.md) for archive URLs and original filenames. The following entries were located in that register, but external availability, completeness and bytes were not checked:
+
+- pure-extension-140.zip: historical pure-140 extension; see [extension note](../../dyadic-certificates/extension-through-k-140.md). Full historical induction replay still outstanding.
+- mixed-optimized-84.zip: historical all-height mixed-84 claim; independent full replay outstanding.
+- pure-proof-132.zip.part01 and .part02: both listed; actual multipart reconstruction and manifest verification outstanding.
+- DAG-v30-residual-closure-2026-12-13.zip: original package; local selected inputs exist, but archive-to-tree byte comparison outstanding.
+- SHA256SUMS: external manifest listed; contents, scope and coverage not verified.
+
+Do not infer archive integrity from Git blob SHAs or a filename. After authorized retrieval into a separate scratch directory, inspect manifest scope and run `sha256sum -c SHA256SUMS` from its intended root. For split archives, confirm the original assembly convention before concatenating parts; do not guess. Use `unzip -t archive.zip` for ZIP integrity, then extract into a clean directory and follow the package's own replay instructions. Exact historical pure/mixed commands are not established here; retrieve the original instructions rather than inventing them.
+
+## Unresolved proof and data dependencies
+
+- Q−1 product-root bound and remaining exponent-141 exterior branches are not closed by v30.
+- R−14 replay proves only the two named bounds; the broader R−13 screen and stronger R−14 bound needed for the 14+(R−14) split are not certified by it.
+- Full pure-140 and mixed-84 archive replays, external manifest coverage, and transitive archive dependencies remain unverified.
+- No missing local path among the explicitly fetched replay inputs; external links were checked for presence in the register only, not reachability. Keep them intact.
+
+No Drive edits, archive moves, proof edits, or thematic navigation changes were made by this organization pass.
