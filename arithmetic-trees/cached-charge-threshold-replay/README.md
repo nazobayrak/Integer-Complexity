@@ -4,7 +4,7 @@ The threshold cache preserved every label and decision of the [marked-atom scree
 
 ## Exact transformation
 
-Fix target N, trial budget B and cutoff M. An atom inventory has paid atom cost c and cubed product P. For a unit and h nonunit residual additions, the original affordability comparison is
+Fix target N, trial budget B and cutoff M. An atom inventory has paid atom cost c and cubed product P. For counts a of unit and h of nonunit residual additions, the original affordability comparison is
 
     3^(B-c-a) P (M+1)^(3(a+h)) >= N^3 M^(3a) [2(M−1)]^(3h).
 
@@ -12,7 +12,7 @@ For negative exponent, move the power of 3 to the right. The resulting compariso
 
 ## Matched replay
 
-Three sequential fresh Node v24.24.0 processes per mode and budget, reversing mode order for the second repetition; cloud AMD EPYC 9V74. setup excludes process startup. The census includes on-demand cache construction. Peak RSS is for the entire process, not isolated to the census phase. Raw runs are in metrics.jsonl; timings have host variability. Benchmark includes both positive/negative scope only as budget labels: the known 607 exclusion is the earlier forest theorem, not a new conclusion of this pilot.
+Three sequential fresh Node v24.24.0 processes per mode and budget, reversing mode order for the second repetition; cloud AMD EPYC 9V74. setup excludes process startup. The census includes on-demand cache construction. Peak RSS is for the entire process, not isolated to the census phase. Raw runs are in metrics.jsonl; timings have host variability. The two corpora are trial-budget labels, not witnessed expressions: the known 607 exclusion is the earlier forest theorem, not a new conclusion of this pilot.
 
 | Budget | Mode | Setup ms | Census ms | Oracle ms | Downstream screen ms | Peak RSS MiB |
 |---|---|---:|---:|---:|---:|---:|
