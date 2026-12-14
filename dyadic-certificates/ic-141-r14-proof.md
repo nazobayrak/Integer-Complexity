@@ -10,7 +10,7 @@ Let C(n) be the least number of literal ones in a read-once expression for n usi
 
 ## Replay without reading a chat
 
-Download [IC-141-R14-replay-2026-12-13.js](https://drive.google.com/file/d/1-D6sYJzn6TunRGppi4B_wXDaloJsrqHG/view?usp=drivesdk). The only dependency is Node.js; no package installation, other project files, or inherited integer-complexity catalogue is needed.
+Download [IC-141-R14-replay-2026-12-13.js](IC-141-R14-replay-2026-12-13.js). The only dependency is Node.js; no package installation, other project files, or inherited integer-complexity catalogue is needed.
 
 ```sh
 node IC-141-R14-replay-2026-12-13.js
@@ -32,4 +32,4 @@ A separately written GMP implementation also returned no additive split and a mi
 
 The bound excludes the 1+(R−14) additive split for R−13 at budget 253 and the 2+(R−14) split for R−12 at budget 254. It does **not** exclude the split 14+(R−14) of R at budget 261; that needs C(R−14)≥254. A broader exploratory residue pass on R−13 left its 2- and 4-factor product cases open. This packet's verifier does not certify that broader exploratory screen.
 
-Exponent 141 remains open. The [previous descendant packet](../dyadic-certificates/integer-complexity-verification-certified-descendant-r-minus-18.md) records the earlier R−18 exclusion and the separate product-root bound for R−12. The [v30 report](https://drive.google.com/open?id=1GJ9cJo-PUTdx7kKefQa4p7uApFfxUv6_) records stronger parent-side bounds; it is context, not a dependency of this replay.
+Exponent 141 remains open. The [previous descendant packet](../dyadic-certificates/integer-complexity-verification-certified-descendant-r-minus-18.md) records the earlier R−18 exclusion and the separate product-root bound for R−12. The [v30 report](dag-v30-residual-closure.md) records stronger parent-side bounds; it is context, not a dependency of this replay.
