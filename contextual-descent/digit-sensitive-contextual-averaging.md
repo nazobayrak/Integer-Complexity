@@ -49,7 +49,7 @@ Let f_j(d)=C_0(floor(d/u_j) mod b_j), a periodic function of period W_j, and def
           + 2 l_j P_j(H)
           + [Z_j−l_j(H−1)] f_j(H).                                  (B)
 
-For w≤H, each of the w−1 strict interior cuts produces the two partial lengths d and w−d, d=1,...,w−1; intact occurrences are not charged as digits. Since w is a multiple of W_j, the sum of f_j over 0,...,w−1 is w μ(b_j), and f_j(0)=0. For w>H, both endpoint fragments of every length 1,...,H−1 occur once over the phases, and full H-length fragments occur w−H+1 times. Summing these counts over the short and long leaves proves (B). These formulas include H=1; for a least-counterexample application use H≥2.
+Apply the [canonical cyclic fragment-counting lemma](cyclic-contextual-partition-lemmas.md#3-lemma-a--exact-cyclic-multiway-averaging), with digit price f_j in place of R and intact occurrences charged separately (not as digits). For a short carrier w, the partial-piece digit charge is 2 sum_(d=1)^(w-1) f_j(d)=2w μ(b_j), since w is a multiple of W_j and f_j(0)=0. For a long carrier the charge is 2P_j(H)+(w-H+1)f_j(H). Summing over the support gives (B), including H=1; least-counterexample applications use H>=2. This is a specialization of the same fragment count, not an independent counting theorem.
 
 The prefix cost can be computed without enumerating H integers. For H=t W_j+r and r=u_j a+v with 0≤v<u_j,
 
