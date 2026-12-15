@@ -1,0 +1,23 @@
+# Residue-conditioned ancestor-closed growth cuts
+
+The [scalar three-state cut](https://github.com/nazobayrak/Integer-Complexity/blob/87d03200a4a3bf7910713cb4082d733086efe79b/arithmetic-trees/optimal-ancestor-closed-growth-cut/README.md) optimizes over ancestor-closed deletions of constant addends, but forgets the trimmed residue. The shared diagonal D_I(d) in the [primary Arithmetic tensor geometry manuscript](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex) identifies one index simultaneously across all of its occurrences. Here we restrict the common exponent index to one congruence cell, keeping this equality across occurrences; within that cell every site multiplier has a known residue. This is an analogous use of an exact shared-index restriction, not an application of the preprint's metric wire theorem. Each arithmetic occurrence is still charged locally.
+
+## Exact optimization and dominance
+
+Consider a positive factored template built from constants, products, and fixed positive powers multiplying a predecessor before a paid constant addend is added. Fix a cell of allowed shared exponents on which every multiplicative multiplier has constant residue modulo m. For a site v with original predecessor P_v and constant addend c_v, use any simultaneous positive lower bound L_v≤P_v on the cell. Cutting v contributes saved cost a_v>0 and multiplier λ_v=1+c_v/L_v. A cut set D is ancestor-closed among additive sites and does not occur inside a deleted addend. The trimmed value W_D has a well-defined residue r_D throughout the cell.
+
+At overall budget at most b, write M_m(k,r) for the maximum attainable positive number at most cost k in residue r, with zero for an empty class. The scalar cut identity N/W_D=∏(1+c_v/P_v) implies
+```
+N ≤ M_m(b−d_D,r_D) · λ_D,   λ_D=∏λ_v,  d_D=∑a_v.
+```
+Here the cost must pay for all evaluated occurrences, including explicit powers in the grammar. The known common exponent residue follows from the joint cell, not from multiplying independent copies of a shared slot. For nonunit bases we either freeze the exponent in its preperiod or choose a cell in the eventual period; the examples use mod 9 preperiod e<2 and mod 8 period 2 of powers of 3.
+
+At a product combine saved costs by addition, projected residues by multiplication, and λ's by multiplication. At an addition leave the entire subtree uncut, or cut it and combine its child with the fixed residue of its multiplier, its saved cost and λ. Start with the empty cut at a literal leaf. For each (d,r) keep only the smallest λ. **Stronger rule:** at fixed r, drop (d,λ) whenever another state (d',λ') has d'≥d and λ'≤λ. Every context incurs the same residue change and the same positive multiplier on these two states, preserves the budget order, and meets the same ancestral constraint. The exact envelope is monotone in its budget so the dropped state cannot minimize the screen. This keeps the exact best bound for the chosen cell and modulus, but not the full list of tied cut witnesses. For several separate moduli, minimizing over moduli and cuts commutes; hence separate scalar DP runs are sufficient for that objective. An envelope at the common modulus can be stronger because it represents an intersection of congruence classes, not separate maxima.
+
+## Matched check
+
+    node replay.js | cmp - results.json
+
+On 336 templates including 21 nonsingleton congruence cells, exhaustive enumeration of 153,176 admissible cuts agrees with the DP optimum at each of moduli 8,9,72. A separate unpruned residue recurrence checks each table through budget 19; the pruned table extends to the largest used budget, 300, with updates skipped only when neither operation can improve its existing maxima. Integer fractions use exact cross multiplication. Pareto pruning examined 1,127,045 candidates versus 1,545,826 for the same DP without cross-cost dominance. These are matched candidates, not time measurements and not a claim of beating direct whole-tree enumeration on this corpus. The mod-72 version is strictly stronger than taking the best separate mod-8 and mod-9 version once. It is strictly stronger than the best scalar ancestral cut plus the uncut mod-72 bound in 298 cases, including one added shell exclusion at the tested 1/10 cutoff. For example, on the point formula (5+1)((9+3)+1)(4+7), stated budget 26, that baseline gives 1158.3 and the residue-aware optimum is exactly 858.
+
+The proof uses monotone positive arithmetic and sound stated costs. It provides no general tensor wire lower bound, no exact nontrivial integer-complexity evaluation unless every needed formula class is covered separately, and no new dyadic closure.

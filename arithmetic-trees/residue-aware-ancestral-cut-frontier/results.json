@@ -1,0 +1,92 @@
+{
+  "run": {
+    "B": 300,
+    "trees": 336,
+    "uniformCells": 21,
+    "explicitCuts": 153176,
+    "dpCandidates": 1545826,
+    "paretoCandidates": 1127045,
+    "statesFull": 1331101,
+    "statesPareto": 960488,
+    "paretoDrops": 55611,
+    "strictVsScalar": 298,
+    "strictVsScalarPlusUncut": 298,
+    "jointStrictVsSeparate": 1,
+    "fixedSlotSamples": 1008,
+    "firstStrict": {
+      "T": [
+        "*",
+        [
+          "*",
+          [
+            "+",
+            [
+              "c",
+              5
+            ],
+            0,
+            2,
+            1
+          ],
+          [
+            "+",
+            [
+              "+",
+              [
+                "c",
+                9
+              ],
+              0,
+              1,
+              3
+            ],
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          "+",
+          [
+            "c",
+            4
+          ],
+          0,
+          2,
+          7
+        ]
+      ],
+      "lo": [
+        0,
+        0,
+        1
+      ],
+      "hi": [
+        0,
+        0,
+        1
+      ],
+      "b": 26,
+      "high": "858",
+      "uncut": [
+        "2501928",
+        "2160"
+      ],
+      "joint": [
+        "1853280",
+        "2160"
+      ]
+    }
+  },
+  "extra": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}
