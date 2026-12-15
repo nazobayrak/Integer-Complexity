@@ -14,7 +14,7 @@ Project antecedents: `05 Research notes and transcripts/Research guide.md`, `Int
 
 ## 2. Cograph and intrinsic monomial coordinates
 
-Connect two leaf vertices when some monomial contains them both. At addition the graph is disjoint union; at multiplication it is graph join. Thus it is a cograph. Monomials are exactly its maximal cliques by induction. Conversely each cograph arises recursively this way. Connected components recover flattened additive operands; complement components recover flattened multiplicative operands. The alternating cotree is uniquely determined up to associativity and commutativity. Therefore
+Use the [canonical cotree and maximal-clique support theorem](graph-theory-incidence-and-matroid-framework.md#1-the-cotree-and-graph-packing-duality), with edges denoting monomial cooccurrence. Its disjoint-union/join recursion and unique alternating cotree give
 
 $$ C(n)=\min\{|V(G)|:G\text{ a cograph with exactly }n\text{ maximal cliques}\}.$$
 
