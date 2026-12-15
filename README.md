@@ -26,3 +26,5 @@ $C(n)$ is the least number of literal ones in a positive formula for $n$ using a
 [Verification commands and coverage](verification.md) · [Original proofs and certificate archives](sources/README.md)
 
 [Drive migration audit and source hashes](sources/drive-migration/README.md)
+
+[Cross-track synthesis, canonical proof map and duplicate audit](research-ops/consolidation-2026-12-15/README.md)
