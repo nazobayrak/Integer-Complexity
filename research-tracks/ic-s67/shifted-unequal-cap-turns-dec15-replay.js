@@ -1,0 +1,6 @@
+"use strict";
+function feasible(s,L,C){let a=s.slice().sort((x,y)=>y-x),v=0;return a.every((x,i)=>{v+=x;return x>=0&&v<=L.reduce((z,l,j)=>z+Math.min(C[j],(i+1)*l),0)})}
+function test(L,C,m,t){let a=[];for(let x=0;x<=L.reduce((s,v)=>s+v,0);x++)if((x-t)%m===0)a.push(x);let wrap=false,coexist=false,plain=false;for(let x of a)for(let y of a)if(feasible([x,y],L,C)){wrap||=x!==t||y!==t;coexist||=Math.min(x,y)<t&&Math.max(x,y)>t;plain||=x===t&&y===t}let b=a.find(x=>x!==t),lo=a.find(x=>x<t),hi=a.find(x=>x>t);if(wrap!==(b!==undefined&&feasible([b,a[0]],L,C))||coexist!==(lo!==undefined&&hi!==undefined&&feasible([lo,hi],L,C)))throw Error("wrap");return {C,wrap,coexist,plain}}
+let checks=0;for(let m=2;m<=7;m++)for(let t=-3;t<=12;t++)for(let u=0;u<=8;u++)for(let v=0;v<=6;v++)for(let w=0;w<=8;w++){test([4,3,4],[u,v,w],m,t);checks++}
+let first=[];for(let c=0;c<=5;c++)first.push(test([4,3,4],[5,3,c],5,4));let uneven=test([4,3,4],[7,0,6],5,4);if(first[4].wrap||!first[5].wrap||uneven.wrap||!uneven.plain)throw Error("first");
+console.log(JSON.stringify({checks,first,uneven}));
