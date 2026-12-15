@@ -21,7 +21,7 @@ const C=[[0,0],[1,3],[2,2],[3,1]],R=[[1,3],[2,2],[3,1],[3,3]];
 const Q=45n;
 const Y=C.map(([i,j])=>({y:1n+Q*BigInt(4-j),w:i+1}));
 const N=Y.reduce((u,x)=>u*x.y,1n);
-const X=R.map(([i,j])=>({x:N/(1n+Q*BigInt(4-j)),w:5-i}));
+const X=R.map(([i,j],k)=>({x:N/(1n+Q*BigInt(4-j))+(k===0?Q:0n),w:5-i}));
 const A=X.map(u=>Y.map(v=>+(u.w+v.w+1<=7&&u.x*v.y>=N&&u.x*v.y%Q===1n)));
 const B=R.map(([i,j])=>C.map(([a,b])=>+(a<=i&&b<=j)));
 if(JSON.stringify(A)!==JSON.stringify(B)||Math.abs(det(A))!==2)throw Error('lift failure');
