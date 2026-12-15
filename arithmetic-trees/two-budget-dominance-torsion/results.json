@@ -1,0 +1,315 @@
+{
+  "minimal": [
+    {
+      "n": 1,
+      "checked": 1,
+      "bad": 0,
+      "maximum": "1",
+      "control": null
+    },
+    {
+      "n": 2,
+      "checked": 4,
+      "bad": 0,
+      "maximum": "1",
+      "control": null
+    },
+    {
+      "n": 3,
+      "checked": 49,
+      "bad": 0,
+      "maximum": "1",
+      "control": null
+    },
+    {
+      "n": 4,
+      "checked": 1239,
+      "bad": 4,
+      "maximum": "2",
+      "control": {
+        "p": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "rs": [
+          3,
+          5,
+          9,
+          15
+        ],
+        "A": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "d": "2"
+      }
+    }
+  ],
+  "small": [
+    {
+      "m": 2,
+      "det": "-1",
+      "divisibleResidual": -1,
+      "integerRankZ": 2
+    },
+    {
+      "m": 3,
+      "det": "-2",
+      "divisibleResidual": -2,
+      "integerRankZ": 3
+    },
+    {
+      "m": 4,
+      "det": "-3",
+      "divisibleResidual": -3,
+      "integerRankZ": 4
+    },
+    {
+      "m": 5,
+      "det": "-4",
+      "divisibleResidual": -4,
+      "integerRankZ": 5
+    },
+    {
+      "m": 6,
+      "det": "-5",
+      "divisibleResidual": -5,
+      "integerRankZ": 6
+    },
+    {
+      "m": 7,
+      "det": "-6",
+      "divisibleResidual": -6,
+      "integerRankZ": 7
+    },
+    {
+      "m": 8,
+      "det": "-7",
+      "divisibleResidual": -7,
+      "integerRankZ": 8
+    },
+    {
+      "m": 9,
+      "det": "-8",
+      "divisibleResidual": -8,
+      "integerRankZ": 9
+    },
+    {
+      "m": 10,
+      "det": "-9",
+      "divisibleResidual": -9,
+      "integerRankZ": 10
+    },
+    {
+      "m": 11,
+      "det": "-10",
+      "divisibleResidual": -10,
+      "integerRankZ": 11
+    },
+    {
+      "m": 12,
+      "det": "-11",
+      "divisibleResidual": -11,
+      "integerRankZ": 12
+    },
+    {
+      "m": 13,
+      "det": "-12",
+      "divisibleResidual": -12,
+      "integerRankZ": 13
+    },
+    {
+      "m": 14,
+      "det": "-13",
+      "divisibleResidual": -13,
+      "integerRankZ": 14
+    },
+    {
+      "m": 15,
+      "det": "-14",
+      "divisibleResidual": -14,
+      "integerRankZ": 15
+    },
+    {
+      "m": 16,
+      "det": "-15",
+      "divisibleResidual": -15,
+      "integerRankZ": 16
+    },
+    {
+      "m": 17,
+      "det": "-16",
+      "divisibleResidual": -16,
+      "integerRankZ": 17
+    },
+    {
+      "m": 18,
+      "det": "-17",
+      "divisibleResidual": -17,
+      "integerRankZ": 18
+    },
+    {
+      "m": 19,
+      "det": "-18",
+      "divisibleResidual": -18,
+      "integerRankZ": 19
+    },
+    {
+      "m": 20,
+      "det": "-19",
+      "divisibleResidual": -19,
+      "integerRankZ": 20
+    },
+    {
+      "m": 21,
+      "det": "-20",
+      "divisibleResidual": -20,
+      "integerRankZ": 21
+    },
+    {
+      "m": 22,
+      "det": "-21",
+      "divisibleResidual": -21,
+      "integerRankZ": 22
+    },
+    {
+      "m": 23,
+      "det": "-22",
+      "divisibleResidual": -22,
+      "integerRankZ": 23
+    },
+    {
+      "m": 24,
+      "det": "-23",
+      "divisibleResidual": -23,
+      "integerRankZ": 24
+    },
+    {
+      "m": 25,
+      "det": "-24",
+      "divisibleResidual": -24,
+      "integerRankZ": 25
+    },
+    {
+      "m": 26,
+      "det": "-25",
+      "divisibleResidual": -25,
+      "integerRankZ": 26
+    },
+    {
+      "m": 27,
+      "det": "-26",
+      "divisibleResidual": -26,
+      "integerRankZ": 27
+    },
+    {
+      "m": 28,
+      "det": "-27",
+      "divisibleResidual": -27,
+      "integerRankZ": 28
+    },
+    {
+      "m": 29,
+      "det": "-28",
+      "divisibleResidual": -28,
+      "integerRankZ": 29
+    },
+    {
+      "m": 30,
+      "det": "-29",
+      "divisibleResidual": -29,
+      "integerRankZ": 30
+    },
+    {
+      "m": 31,
+      "det": "-30",
+      "divisibleResidual": -30,
+      "integerRankZ": 31
+    },
+    {
+      "m": 32,
+      "det": "-31",
+      "divisibleResidual": -31,
+      "integerRankZ": 32
+    },
+    {
+      "m": 33,
+      "det": "-32",
+      "divisibleResidual": -32,
+      "integerRankZ": 33
+    },
+    {
+      "m": 34,
+      "det": "-33",
+      "divisibleResidual": -33,
+      "integerRankZ": 34
+    },
+    {
+      "m": 35,
+      "det": "-34",
+      "divisibleResidual": -34,
+      "integerRankZ": 35
+    }
+  ],
+  "higher": [
+    {
+      "p": 2,
+      "q": 1,
+      "m": 3,
+      "rankY": 4,
+      "rankZ": 3
+    },
+    {
+      "p": 2,
+      "q": 5,
+      "m": 33,
+      "rankY": 34,
+      "rankZ": 33
+    },
+    {
+      "p": 3,
+      "q": 3,
+      "m": 28,
+      "rankY": 29,
+      "rankZ": 28
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "m": 26,
+      "rankY": 27,
+      "rankZ": 26
+    },
+    {
+      "p": 37,
+      "q": 1,
+      "m": 38,
+      "rankY": 39,
+      "rankZ": 38
+    }
+  ]
+}
