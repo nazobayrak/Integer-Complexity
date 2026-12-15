@@ -222,3 +222,7 @@ The old structural-reconstruction research questions were updated: conditional s
 Distinguish three scalar invariants even at one fixed residue point: minimum valuation (multiplicity), leading pole order (tail growth), and the complete law. A first-level density collision is not a full-zeta collision. Distributional reduction is not the same as flattening a tree modulo associativity and commutativity. Controlled observation methods require exactly the stronger oracle described in their own proof, not merely random samples.
 
 Pruning in this pass: one repeated Boolean coefficient argument replaced by a canonical reference; four stale or overly broad research directions annotated with their resolved or genuinely open scope. Independent recovery proofs and all replay code retained. No whole source files removed, no numerical replays rerun.
+
+## Correction, activation and extraction consolidation
+
+[Canonical correction budgets, activation and extraction](correction-activation-and-extraction.md) unifies the retained-tree defect/gain ledgers, short- and long-carrier activation, budgeted congruence content and joint support certificates, and the distinction between exposed factors and numerical divisibility. Two repeated passages were centralized (activation interval proof and unbudgeted gcd fold), retaining the scalar short-carrier optimizer and arbitrary independent finite-domain extension. No whole-file deletion or historical replay.
