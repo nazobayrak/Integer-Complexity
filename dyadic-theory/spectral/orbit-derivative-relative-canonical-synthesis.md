@@ -34,3 +34,21 @@ For a later extension consult [69](69-canonical-elementary-modification-tower.md
 ## 4. Pruning and audit
 
 The reading entries for 61–65 are grouped under this page; all five source paths and proofs remain accessible because they establish different statements and include independent evidence. The finite-difference calculation shared by 63.1 and 75.1 has different roles: intrinsic mod-two derivative comparison versus an integral full-leaf ideal presentation. It is not a justification to delete either theorem. No replays were rerun in this consolidation pass. No physical files were removed.
+
+
+## 5. Additive cancellation: canonical dependency chain
+
+The saturation tails G_i in §3 have an exact additive-root reduction for i≥1. The following is the reading order; the ordinary multiplication Smith spectrum is not thereby computed.
+
+| Step | Canonical source | Result and scope |
+|---|---|---|
+| Integral correction | [82](82-exact-higher-cancellation-projection-formula.md) | G_i(F)=U_i−Δ_i; U_i from child quotient types, Δ_i from the actual integral projection on the equal-nonzero-magnitude cancellation locus. The phase function must be retained. |
+| Structural threshold | [83](83-higher-structural-thresholds.md) | Recursive upper bound on deepest saturation exponent e and L≥2r+2e; the early zero-correction observations are not a theorem. |
+| General diagonal detection | [85.1](85-cancellation-vanishing-conjecture-disproved-diagonal-detection.md) | For identical independent children P, Δ_i≥G_i(P); also holds for a restriction graph under the explicit saturation and colon-ideal compatibility conditions. |
+| Deepest layer algorithm | [86](86-exact-binary-intersection-criterion-for-the-deepest-cancellation-layer.md) | At i=r−1, Δ_i=rank B+rank Q−rank([B;Q]) over F₂. B must use a basis of the actual integral projection lattice, not raw evaluation mod two. Not a full higher-torsion algorithm. |
+| Exact finite certificate | [87](87-exact-counterexample-and-independent-finite-certificate.md) | For A=flat4·flat4 and F=A+A, U₁=62, Δ₁=2, G₁=60; saturation polynomial 3072+1697t+60t². Preserve both independent projection algorithms. |
+| Local phase-separated moments | [89](89-phase-separated-cancellation-functionals-on-the-flat-four-block.md) | Integral weighted functionals separate the two phase directions; mod-two identities alone are not enough for higher cyclic orders. |
+| Tensor propagation | [90](90-a-doubled-higher-cancellation-bound-under-tensor-products.md) | Additional marked-direction lower bound, using simultaneous bases for S and J, not a simultaneous diagonalization involving I. |
+| Canonical flat-four family | [91](91-infinite-dyadic-family-and-exact-recovery-of-the-second-correction.md) | For A_k=(flat4)^k and F_k=A_k+A_k, Δ_i≥2G_i(A_k), with explicit binomial tails and pre-cancellation U_i. Equality is certified for k=2, i=1; equality for k≥3 is not established. |
+
+The original diagonal-only family calculation in 85.2 now points to 91, preserving the weaker theorem's simpler and more general proof while removing the duplicated binomial family accounting. The historical computation in 87 is retained: a symbolic lower bound is not a substitute for an independently certified equality. None of the displayed nonoptimal dyadic families proves a lower bound on minimal literal-one complexity. No numerical replay was rerun.
