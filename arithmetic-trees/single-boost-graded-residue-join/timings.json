@@ -1,0 +1,701 @@
+[
+  [
+    {
+      "id": "eight-two-final-1",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-1",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 798,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-1",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 22
+    },
+    {
+      "id": "eight-two-final-2",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-2",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 797,
+      "joinMs": 17
+    },
+    {
+      "id": "eight-two-final-2",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 19,
+      "joinMs": 24
+    },
+    {
+      "id": "eight-two-final-3",
+      "m": 18,
+      "setupMs": 1,
+      "enumerateMs": 0,
+      "joinMs": 4
+    },
+    {
+      "id": "eight-two-final-3",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 800,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-3",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 12,
+      "joinMs": 25
+    },
+    {
+      "id": "eight-two-final-4",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-4",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 798,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-4",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 25
+    },
+    {
+      "id": "eight-two-final-5",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-5",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 796,
+      "joinMs": 24
+    },
+    {
+      "id": "eight-two-final-5",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 25
+    },
+    {
+      "id": "eight-two-final-6",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-6",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 800,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-6",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-7",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 4
+    },
+    {
+      "id": "eight-two-final-7",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 796,
+      "joinMs": 17
+    },
+    {
+      "id": "eight-two-final-7",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 19,
+      "joinMs": 24
+    },
+    {
+      "id": "eight-two-final-8",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-8",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 796,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-8",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 24
+    },
+    {
+      "id": "eight-two-final-9",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-9",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 795,
+      "joinMs": 26
+    },
+    {
+      "id": "eight-two-final-9",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 25
+    },
+    {
+      "id": "eight-two-final-10",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-10",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 797,
+      "joinMs": 24
+    },
+    {
+      "id": "eight-two-final-10",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 25
+    },
+    {
+      "id": "eight-two-final-11",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-11",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 796,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-11",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 23
+    }
+  ],
+  [
+    {
+      "id": "eight-two-final-1",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-1",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 797,
+      "joinMs": 24
+    },
+    {
+      "id": "eight-two-final-1",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 12,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-2",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-2",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 796,
+      "joinMs": 17
+    },
+    {
+      "id": "eight-two-final-2",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 19,
+      "joinMs": 25
+    },
+    {
+      "id": "eight-two-final-3",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-3",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 795,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-3",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 25
+    },
+    {
+      "id": "eight-two-final-4",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 1,
+      "joinMs": 4
+    },
+    {
+      "id": "eight-two-final-4",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 796,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-4",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 25
+    },
+    {
+      "id": "eight-two-final-5",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-5",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 795,
+      "joinMs": 24
+    },
+    {
+      "id": "eight-two-final-5",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 25
+    },
+    {
+      "id": "eight-two-final-6",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 4
+    },
+    {
+      "id": "eight-two-final-6",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 796,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-6",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 22
+    },
+    {
+      "id": "eight-two-final-7",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-7",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 796,
+      "joinMs": 17
+    },
+    {
+      "id": "eight-two-final-7",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 20,
+      "joinMs": 24
+    },
+    {
+      "id": "eight-two-final-8",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-8",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 796,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-8",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 24
+    },
+    {
+      "id": "eight-two-final-9",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-9",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 796,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-9",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 25
+    },
+    {
+      "id": "eight-two-final-10",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-10",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 796,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-10",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 12,
+      "joinMs": 25
+    },
+    {
+      "id": "eight-two-final-11",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 1,
+      "joinMs": 4
+    },
+    {
+      "id": "eight-two-final-11",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 798,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-11",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 22
+    }
+  ],
+  [
+    {
+      "id": "eight-two-final-1",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-1",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 797,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-1",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 22
+    },
+    {
+      "id": "eight-two-final-2",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-2",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 797,
+      "joinMs": 17
+    },
+    {
+      "id": "eight-two-final-2",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 20,
+      "joinMs": 24
+    },
+    {
+      "id": "eight-two-final-3",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-3",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 798,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-3",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 25
+    },
+    {
+      "id": "eight-two-final-4",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-4",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 799,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-4",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 25
+    },
+    {
+      "id": "eight-two-final-5",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 4
+    },
+    {
+      "id": "eight-two-final-5",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 798,
+      "joinMs": 24
+    },
+    {
+      "id": "eight-two-final-5",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 25
+    },
+    {
+      "id": "eight-two-final-6",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 4
+    },
+    {
+      "id": "eight-two-final-6",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 797,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-6",
+      "m": 40,
+      "setupMs": 1,
+      "enumerateMs": 13,
+      "joinMs": 22
+    },
+    {
+      "id": "eight-two-final-7",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-7",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 795,
+      "joinMs": 17
+    },
+    {
+      "id": "eight-two-final-7",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 20,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-8",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 4
+    },
+    {
+      "id": "eight-two-final-8",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 802,
+      "joinMs": 24
+    },
+    {
+      "id": "eight-two-final-8",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 24
+    },
+    {
+      "id": "eight-two-final-9",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-9",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 798,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-9",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 25
+    },
+    {
+      "id": "eight-two-final-10",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 4
+    },
+    {
+      "id": "eight-two-final-10",
+      "m": 32,
+      "setupMs": 1,
+      "enumerateMs": 794,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-10",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 25
+    },
+    {
+      "id": "eight-two-final-11",
+      "m": 18,
+      "setupMs": 0,
+      "enumerateMs": 0,
+      "joinMs": 5
+    },
+    {
+      "id": "eight-two-final-11",
+      "m": 32,
+      "setupMs": 0,
+      "enumerateMs": 795,
+      "joinMs": 23
+    },
+    {
+      "id": "eight-two-final-11",
+      "m": 40,
+      "setupMs": 0,
+      "enumerateMs": 13,
+      "joinMs": 22
+    }
+  ]
+]
