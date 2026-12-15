@@ -60,3 +60,7 @@ The spectral dependency chain is now explicit: integral logarithmic linearizatio
 Keep the ordinary-complexity, arbitrary-weight, uniform-depth, fully robust endpoint, and fractional-cover cost models distinct. The squarefree transfer theorem and the weighted witness-packing theorem do not subsume each other, and the six-prime normalization retains unique hole and conductor results.
 
 No replay files were removed and no historical numerical checks were rerun in this pass. Physical pruning remains contingent on checking package manifests and reverse dependencies.
+
+## Third pass — general-tree state and feasibility
+
+[General-tree state, feasibility and obstruction synthesis](general-tree-state-and-feasibility.md) combines S51/S59/S64/S65/S57/S62/S67 and the corresponding general-tree theorems. Three proof passages were pruned: four-candidate winding (superseded by two candidates), separate-prime tail cutoff (subsumed by joint divisibility), and repeated Ferrers-rank proof (canonical citation). Retained all distinct results and replay evidence; no whole-file deletion or historical replay. Input snapshot 4b1b36d.
