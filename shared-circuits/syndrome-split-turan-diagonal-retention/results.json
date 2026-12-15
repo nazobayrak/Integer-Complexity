@@ -1,0 +1,43 @@
+{
+  "activeNonzero": 20770,
+  "graphs": 4306,
+  "report": [
+    {
+      "k": 2,
+      "T5": 10,
+      "T4": 6,
+      "fiveOnly": "110/81",
+      "fourOnly": "3/2",
+      "mixFiveProbability": "0/1",
+      "openMixThreshold": "3/2",
+      "lineCount": 313
+    },
+    {
+      "k": 3,
+      "T5": 4,
+      "T4": 2,
+      "fiveOnly": "44/81",
+      "fourOnly": "1/2",
+      "mixFiveProbability": "1/1",
+      "openMixThreshold": "44/81",
+      "lineCount": 313
+    },
+    {
+      "k": 4,
+      "T5": 2,
+      "T4": 1,
+      "fiveOnly": "22/81",
+      "fourOnly": "1/4",
+      "mixFiveProbability": "1/1",
+      "openMixThreshold": "22/81",
+      "lineCount": 313
+    },
+    {
+      "k": 5,
+      "T5": 1,
+      "T4": 0,
+      "fiveOnly": "11/81",
+      "fourOnly": null
+    }
+  ]
+}
