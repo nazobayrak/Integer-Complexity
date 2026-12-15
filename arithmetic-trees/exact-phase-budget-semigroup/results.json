@@ -1,0 +1,19 @@
+{
+  "ct": {
+    "families": 507,
+    "queries": 122187,
+    "strictVsGcd": 11500,
+    "relax": 5354,
+    "probes": 398859,
+    "minComparisons": 9619
+  },
+  "placement": {
+    "phases": 128,
+    "capHist": {
+      "604": 64,
+      "607": 64
+    },
+    "certifiedByExisting607Replay": 128,
+    "extraExclusionsBeyondExistingReplay": 0
+  }
+}
