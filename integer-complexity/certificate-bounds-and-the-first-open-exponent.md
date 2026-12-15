@@ -1,6 +1,6 @@
 # What the finite evidence adds to the first-counterexample proof
 
-The smallest exponent left by the unrestricted verification cited here is **127**. This is a lower cutoff based on the cited search. It does not assert that 127 is open in every other source. The analysis below uses the archived records and symbolic deductions. No search was rerun.
+**Historical certificate analysis, not the current frontier.** The cited unrestricted search through exponent 126 leaves 127 as its first candidate. The [canonical pure-power status](../dyadic-certificates/README.md) records the later extensions and remaining obligations; use that page for the current repository frontier. The analysis below retains its original cutoff for reproducibility and uses the archived records and symbolic deductions. No search was rerun.
 
 ## Three different ranges
 
@@ -32,7 +32,7 @@ The [prime-index residue checker](../packages/supplementary-scripts/prime_index_
 
 ## Consequences for the surviving classes
 
-**The first candidate exponent.** Suppose \(k=127\) and \(2^{127}=A+B\) is an optimal additive split with \(A\le B\). The size bound gives \(\log_2 A<127/15+1/2<9\). Hence \(B>2^{127}-512>3^{80}\), and \(C(B)\ge241\). Since the total budget is at most 253, \(C(A)\le12\) and \(A\le3^4=81\). This applies to every optimal additive split.
+**The historical first candidate exponent.** Suppose \(k=127\) and \(2^{127}=A+B\) is an optimal additive split with \(A\le B\). The size bound gives \(\log_2 A<127/15+1/2<9\). Hence \(B>2^{127}-512>3^{80}\), and \(C(B)\ge241\). Since the total budget is at most 253, \(C(A)\le12\) and \(A\le3^4=81\). This applies to every optimal additive split.
 
 The [known Mersenne prime](https://www.mersenne.org/primes/) \(2^{127}-1\) cannot be the compulsory product of class U. If there is an optimal unit split, the prime must open by addition. Its two children have opposite parity, and grouping the outer one with the odd child gives class E. Thus at 127 the priority classification leaves E with an even smaller side at most 80, or P with two odd products and \(9\le A\le81\). This argument does not certify the exponent 127.
 
