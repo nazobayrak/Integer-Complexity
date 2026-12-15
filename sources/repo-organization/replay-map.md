@@ -15,16 +15,16 @@ From a clean checkout, record `git rev-parse HEAD`, tool versions, exit status, 
 | `python3 intersections/check_atom_degree.py` | embedded cases | 711 normalized states reported; not rerun |
 | `python3 code/prime_fractional_gap_check.py` | embedded DP | prior minimum-multiple check reported; not rerun |
 | `python3 code/prime_hypergraph_certificate.py` | embedded witnesses | 6,561 allocation profiles and demands 1–12 reported; not rerun |
-| `node code/IC-141-R14-replay-2026-12-13.js` | embedded arithmetic and prime witnesses | prior successful replay; not rerun |
+| `node dyadic-certificates/IC-141-R14-replay-2026-12-13.js` | embedded arithmetic and prime witnesses | prior successful replay; not rerun |
 
-All eight script paths were fetched successfully. The [R−14 proof](../../dyadic-certificates/ic-141-r14-proof.md) formerly linked a second copy under dyadic-certificates; at the pre-cleanup snapshot both paths resolved to the same Git blob `0e209a6c0866bd8eaec5b9f0ee9836b32e61d55e`. The [migration record](../drive-migration/README.md) reports byte comparison and SHA-256 `5e3f6a6115beb501370cf82e2f6d2fc7d5c0d21cb478106ef43df1748a3fc9cc`; this audit checked blob identity, not an independent SHA-256 calculation. The canonical current path is `code/IC-141-R14-replay-2026-12-13.js`; the duplicate path is retired. Expected final line: `Verified C((R-14)/3) >= 250 and C(R-14) >= 253.`
+All eight script paths were fetched successfully. The [R−14 proof](../../dyadic-certificates/ic-141-r14-proof.md) formerly had a second copy under code/; at the pre-cleanup snapshot both paths resolved to the same Git blob `0e209a6c0866bd8eaec5b9f0ee9836b32e61d55e`. The [migration record](../drive-migration/README.md) reports byte comparison and SHA-256 `5e3f6a6115beb501370cf82e2f6d2fc7d5c0d21cb478106ef43df1748a3fc9cc`; this audit checked blob identity, not an independent SHA-256 calculation. The canonical current path is `dyadic-certificates/IC-141-R14-replay-2026-12-13.js`; the duplicate path is retired. Expected final line: `Verified C((R-14)/3) >= 250 and C(R-14) >= 253.`
 
 ## Descendant certificate update (IC-10R)
 
 Current main rechecked 2026-12-13. The original Node checker remains valid for its stated weaker bounds; both copies were fetched again and retain the identical blob above. From the repository root:
 
 ```sh
-node code/IC-141-R14-replay-2026-12-13.js
+node dyadic-certificates/IC-141-R14-replay-2026-12-13.js
 node dyadic-certificates/IC-141-R13-R12/IC-141-R13-R12-replay.js
 cd dyadic-certificates/IC-141-R14-plus
 g++ -O3 -std=c++17 replay.cpp -lgmpxx -lgmp -o replay
