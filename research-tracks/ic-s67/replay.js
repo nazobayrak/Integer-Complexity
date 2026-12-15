@@ -1,0 +1,5 @@
+const trees=[["*",["+","s","x"],["+","s","y"]],["+",["*","s","x"],["*","s","y"]],["*",["+",["*","s","s"],"x"],["+","s","y"]],["+","s",["+","x",["*","s","y"]]]];
+const ids=['s','x','y'];
+function evalTree(t,a){if(typeof t==='string')return a[ids.indexOf(t)];let l=evalTree(t[1],a),r=evalTree(t[2],a);return t[0]==='+'?l+r:l*r}
+function fold(t,a,q,mask){if(typeof t==='string'){let i=ids.indexOf(t),v=a[i],z=mask>>i&1;return [v,i&&!z?v*(q-1n):0n,!i&&!z?v*q:v]}let [v,d,s]=fold(t[1],a,q,mask),[w,e,u]=fold(t[2],a,q,mask);return t[0]==='+'?[v+w,d>e?d:e,s+u]:[v*w,d*w>v*e?d*w:v*e,s*u]}
+let cells=0,alloc=0;for(let f of trees)for(let mask=0;mask<8;mask++)for(let T=0;T<=6;T++)for(let p of [1,2,3]){let a=[1n,3n,9n],q=3n**BigInt(p*T),[v,d,s]=fold(f,a,q,mask),best=v+d>s?v+d:s,ex=0n;for(let i=0;i<=T;i++)for(let j=0;j<=T-i;j++)for(let k=0;k<=T-i-j;k++){let t=[i,j,k];if(t.some((z,l)=>z&&(mask>>l&1)))continue;let w=evalTree(f,a.map((z,l)=>z*3n**BigInt(p*t[l])));if(w>ex)ex=w;alloc++}if(ex!==best)throw Error('mismatch');cells++}console.log({cells,alloc});
