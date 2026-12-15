@@ -1,0 +1,160 @@
+{
+  "phaseCollision": {
+    "indices": [
+      5,
+      21
+    ],
+    "moduli": [
+      64,
+      81
+    ],
+    "jointResidue": "51,0",
+    "exactRank": 2,
+    "mergedRank": 1
+  },
+  "matched": [
+    [
+      "phase:0",
+      34
+    ],
+    [
+      "phase:1",
+      32
+    ],
+    [
+      "phase:2",
+      36
+    ],
+    [
+      "phase:3",
+      32
+    ],
+    [
+      "phase:4",
+      29
+    ],
+    [
+      "phase:5",
+      31
+    ],
+    [
+      "phase:6",
+      31
+    ],
+    [
+      "phase:7",
+      30
+    ],
+    [
+      "phase:8",
+      45
+    ],
+    [
+      "phase:9",
+      40
+    ],
+    [
+      "phase:10",
+      36
+    ],
+    [
+      "phase:11",
+      35
+    ],
+    [
+      "phase:12",
+      28
+    ],
+    [
+      "phase:13",
+      27
+    ],
+    [
+      "phase:14",
+      32
+    ],
+    [
+      "phase:15",
+      47
+    ],
+    [
+      "phase:16",
+      29
+    ],
+    [
+      "phase:17",
+      24
+    ],
+    [
+      "phase:18",
+      41
+    ],
+    [
+      "phase:19",
+      29
+    ],
+    [
+      "phase:20",
+      36
+    ],
+    [
+      "phase:21",
+      33
+    ],
+    [
+      "phase:22",
+      44
+    ],
+    [
+      "phase:23",
+      29
+    ],
+    [
+      "phase:24",
+      37
+    ],
+    [
+      "phase:25",
+      19
+    ],
+    [
+      "phase:26",
+      31
+    ],
+    [
+      "phase:27",
+      39
+    ]
+  ],
+  "control": [
+    {
+      "r": 2,
+      "k": {
+        "pairs": 12,
+        "probes": 0
+      },
+      "fallback": true
+    },
+    {
+      "r": 1,
+      "k": {
+        "pairs": 8,
+        "probes": 0
+      },
+      "fallback": true
+    },
+    {
+      "r": 0,
+      "k": {
+        "pairs": 0,
+        "probes": 0
+      },
+      "fallback": false
+    }
+  ],
+  "baselinePairs": 513540,
+  "binaryProbes": 51482,
+  "denseMaxCells": 24806,
+  "fastMaxInt32Cells": 318,
+  "fastOrderReferences": 325
+}
