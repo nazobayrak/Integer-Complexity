@@ -7,7 +7,7 @@ The Drive links identify the source for each transcription. Large certificate sh
 | mixed-optimized-84.zip | [Archive](https://drive.google.com/file/d/1M0rhKezcdpZOTBxWem1KmrZFzHVDfFZN/view?usp=drivesdk) |
 | mixed-extension-80.zip | [Archive](https://drive.google.com/file/d/13yDjde4ZE2es-2BsscqfS8HSHpRN_jug/view?usp=drivesdk) |
 | mixed-certificates.zip | [Archive](https://drive.google.com/file/d/1hD7Ko1-2gcWUEKYThOLUK9LVYA7-js_V/view?usp=drivesdk) |
-| k141-factor-certificate-2026-12-13.zip | [Archive](https://drive.google.com/file/d/1Fi94G2mE2uZbfv2eh2n1pTG8sD7uVfs2/view?usp=drivesdk) |
+| k141-factor-certificate-2026-12-13.zip | [Complete extracted package](../packages/k141-factor-certificate/) · [Historical Git ZIP](https://github.com/nazobayrak/Integer-Complexity/blob/1e601123d71c2ae4b65394714dc334cfe8bc4633/certificates/k141-factor-certificate.zip) · [Original Drive archive](https://drive.google.com/file/d/1Fi94G2mE2uZbfv2eh2n1pTG8sD7uVfs2/view?usp=drivesdk) |
 | first-counterexample-k141-low-defect-closure.zip | [Archive](https://drive.google.com/file/d/1WnWLhuTkq9Tt-hEofeSufQhQMEtJO8NK/view?usp=drivesdk) |
 | [extension-through-k-140](../dyadic-certificates/extension-through-k-140.md) | [Original](https://docs.google.com/document/d/1VKsuCmt7C2gHOIntEYHY3V2pcE7HRg7z/edit?usp=drivesdk&ouid=108820571863588060408&rtpof=true&sd=true) |
 | pure-extension-140.zip | [Archive](https://drive.google.com/file/d/1rwIPZ8KAMTDDbPoeGoGfuVLH_wQzwGZg/view?usp=drivesdk) |
