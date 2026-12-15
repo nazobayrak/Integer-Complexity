@@ -239,3 +239,7 @@ The [canonical orbit/derivative/relative synthesis](../../dyadic-theory/spectral
 The precise hierarchy is integral projection correction, structural depth threshold, diagonal detection, normalized binary intersection at the deepest layer, independent finite equality certificate, phase-separated integral moments, and marked tensor propagation. For A_k=(flat4)^k, the bound is Δ_i(A_k+A_k)≥2G_i(A_k); equality is known in the k=2, i=1 example (Δ₁=2, U₁=62, G₁=60), not for general k. The finite computation is retained independently of the symbolic bound. These are saturation spectra and nonoptimal displays, not ordinary multiplication Smith spectra or new minimal-complexity certificates.
 
 One superseded family calculation consolidated, two reading maps updated. No source files or replay code deleted; no numerical checks rerun.
+
+## Ternary digits, growth shells and sparse factors consolidation
+
+[Canonical ternary digit, growth-shell and sparse-factor reading map](ternary-digits-growth-shells-and-sparse-factors.md) connects sharp digit-sum bounds, cutoff-dependent expansion ceilings, exact windows, asymptotic shell width, explicit shell grammars and stable sparse-factor cost. Three repeated passages were centralized (weaker digit induction, cutoff-seven charge proof and paired-ray joint-gap proof). The paired-ray note now identifies its wider all-scale successor; independent root-count methods, explicit thresholds, grammar exceptions and replays are retained. No entire file was deleted and no historical benchmark was rerun.
