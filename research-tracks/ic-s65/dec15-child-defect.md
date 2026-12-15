@@ -1,0 +1,15 @@
+# Dec15 S65: exact-child digit-defect control
+
+## Provenance and limitation
+Read the S65 ancestral-cut matching audit, the pinned cutoff-45 census at 5ac99f7411c74cb6cda50ffe6310ddd68b911a55/arithmetic-trees/608-eight-two-envelope/replay.js, arithmetic-trees/cached-charge-threshold-replay/README.md, and both integer-complexity/ternary-digit-sum-defect{,-bound}/README.md. The old open-placement fingerprint remains unavailable; no existing open placement has been matched. Instead, register a new explicitly scoped candidate with a matched old *resource row*, then test the exact child. This is not an old survivor or a global census advance.
+
+## Exact candidate
+ID S65-D15-u8-p5-PROD5-SUM40-D55-e0=3:
+P=(1+2*3^e0)*product_{i=1..4}(1+2*3^ei)*(3^f+40*3^g), e0=3, ei>=3, f>=1, g>=0. Require nonunit sum >45 in the actual grammar. The eight twos are five separate unit-factor coefficients and three in 40=2^3*5. One five; five paid unit addends; one nonunit gate with no extra literal charge. All occurrences independent. Every top factor odd, nonunit children opposite parity. Coefficient product 1280, outside the closed 320 class and distinct from earlier SUM20 placement. Exact charge coordinates (a,h)=(5,1), atom cost 21, fixed cost 26, full exponent cap 194. Pinned preliminary census row has f=8,t=64 (maximum subset coefficient digit sum and singleton parity term cap; t=2^6 is attainable in the relaxed term-count model with eight twos). Both preliminary digit caps and exact affordability comparison pass. Full placed coefficient digit mass 347 >=291.
+
+The fixed exterior factor D=55 divides N exactly. Its specified occurrence cost is 12, so Q=N/55 has remaining literal budget b=596, fixed residual cost 23, residual exponent cap 191. Q=4829345252288632169796024037014175004041734698080076735138415807235088879619985258392579340775. Its ternary digit sum is 197. The residual child polynomial has 32 monomial occurrences and digit mass 165 (sum over 16 subsets of four unit factors of s3(2^|S|)+s3(40*2^|S|)). Thus the ordinary matched cofactor digit ceiling already excludes this new candidate.
+
+## Defect screens on the exact child
+The weaker bound s3(Q)*Q^18 <= 3^(6b) passes. The stronger bound delta>=log3(9/8)*log2 s3(Q) also passes: s3(Q)=197<256 and exact integer comparison 3^b*8^8 >= Q^3*9^8 proves that even the rounded-up digit exponent 8 fits. In fact the least integer trial satisfying ordinary growth Q^3<=3^b is b=590, and both tests pass already there. By monotonicity, neither screen eliminates any integer budget for this fixed child beyond ordinary growth. This is a precise scoped no-gain for the exact child, not a general no-gain theorem or a comparison on a previously established open placement. The baseline child digit ceiling excludes at trial 608 regardless.
+
+Replay node dec15-child-defect-replay.js, executed before commit. The new ID is not retroactively assigned to any existing surviving record. No global 609 claim, no shared index changes; writes confined to S65.
