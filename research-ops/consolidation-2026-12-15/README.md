@@ -166,3 +166,29 @@ Commits: [marginal proof pruning](https://github.com/nazobayrak/Integer-Complexi
 ## Contextual descent consolidation
 
 [Canonical contextual descent hierarchy](contextual-descent-canonical-map.md) integrates cyclic multiway fragment counting, complementary radix capacity, carrier mass and locality, digit-sensitive activation, signed increments, and adaptive all-cut fixed-window optimization. Two repeated counting passages were replaced by the canonical cyclic lemma; the signed-profile predecessor now points to the completed adaptive theorem. Unique accounting refinements, proof hypotheses, historical checks and cheaper screening algorithms remain. No whole-file deletion or historical replay.
+
+
+## Sixth pass — prime-power fibers, weighted joins and residue interfaces
+
+### Canonical fiber and optimization hierarchy
+
+| Problem | Canonical source | Exact scope |
+|---|---|---|
+| Affine single-occurrence row modulo p^q | [Laminar cut](../../arithmetic-trees/general-prime-power-laminar-cut/README.md) | Empty or one residue class by gcd/unit inversion; laminar support implies total unimodularity on arbitrary menus. |
+| Affine row at two primes | [Reversed-digit rectangle index](../../arithmetic-trees/general-prime-two-factor-rectangle-join/README.md) | One rectangle after separate local solves; static minimum declared charge with no other coupled constraints. |
+| Quadratic repeated slot | [Quadratic fiber](../../arithmetic-trees/general-prime-quadratic-fiber-join/README.md) | At most two balls per prime, four rectangles jointly; direct discriminant proof including p=2 and singular roots is retained as an independent constructive specialization. |
+| One common slot of degree d | [Degree-limited fiber](../../arithmetic-trees/general-prime-repeated-slot-degree-bound/README.md) | At most max(1,d) balls per prime; degree-budget proof handles content removal and singular branches. The ball count is known literature, not a priority claim. |
+| Two independent slots with xy=t | [Product cut](../../arithmetic-trees/general-prime-product-cut-rank/README.md) | Full residue universe has exact rectangle number and rank given by CRT product; its zero-target q+1 obstruction is now the canonical proof cited by the degree-limited note. |
+| Cheapest option with magnitude threshold | [Quadratic magnitude sweep](../../arithmetic-trees/general-prime-quadratic-magnitude-sweep/README.md) | Descending monotone numeric cutoff; insertion-only extension of the rectangle index. Duplicate index explanation is now delegated to the canonical static structure with initialization and update differences retained. |
+| Fixed batch product target and magnitude threshold | [Product weighted sweep](../../arithmetic-trees/general-prime-product-weighted-sweep/README.md) | Normalized-unit equality keys plus capped valuation suffixes; lower-dimensional data structure rather than a general polynomial fiber solver. |
+| Largest value under a budget and joint residues | [Budget magnitude envelope](../../arithmetic-trees/general-prime-budget-magnitude-envelope/README.md) | Ascending charge sweep with range maxima; not a minimum-charge query or exact equality witness enumeration. |
+
+The full-universe CRT rank theorem does not contradict the laminar note's composite obstruction: the former is specifically xy=t on the complete product of residue universes, whereas the latter restricts (x+1)(y+1)=0 to correlated finite menus across prime coordinates. Restricting a matrix with unit nonzero Smith factors need not preserve that property; a rank upper bound is inherited, a unit maximal minor need not be. In particular the full product-cut proof does not assert total unimodularity for the composite full matrix. The weighted range index solves actual matching constraints rather than using rank as a proxy.
+
+### Preserve two different linear residue reductions
+
+[Prime-power row compression](../../arithmetic-trees/prime-power-residue-row-compression/README.md) keeps the same homogeneous kernel and bounds the number of equations by the number of slots; division of all active rows by p must also divide their active modulus. [Private-coordinate projection](../../arithmetic-trees/prime-power-interface-projection/README.md) instead existentially removes a free variable: pivot coefficient p^v leaves a divisibility constraint on its remaining affine term. Dropping that constraint would be unsound; fixing or bounding the private variable changes the projection problem. These two reductions are not redundant.
+
+The [winding-count note](../../arithmetic-trees/general-prime-exact-winding-counts/README.md) already marks its older four-candidate bound as superseded by the [two-endpoint sign-class theorem](../../research-tracks/ic-s67/two-prime-winding-counts-dec15.md). Keep its historical four-candidate replay and uniform-capacity cut formulas rather than treating them as tests of the new algorithm.
+
+Pruning: one repeated zero-target rectangle-cover proof and one repeated range-index description replaced by canonical references. The degree-bound, quadratic discriminant, CRT, weighted sweep, and projection proofs remain distinct. No whole files removed, no numerical replay rerun.
