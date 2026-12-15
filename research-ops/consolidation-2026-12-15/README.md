@@ -70,3 +70,31 @@ No replay files were removed and no historical numerical checks were rerun in th
 [Canonical orbit, derivative and relative Smith reading map](../../dyadic-theory/spectral/orbit-derivative-relative-canonical-synthesis.md) now groups the five formerly separate navigation entries for Sections 61–65. It normalizes I=FR, J (joint orbit), D (differences), S (saturation of I), K=S∩J, and distinguishes their elementary exponents. It records the common numerical threshold r: orbit conductor exponent, maximum joint elementary valuation, first full Boolean derivative ideal, minimum odd-link face size and intrinsic zero-set vanishing degree. This equivalence is for the read-once sign-algebra class, not arbitrary weighted arithmetic or a proof of dyadic rigidity. Section 64's stale next-step instruction was replaced by a link to the subsequent Section 65 result and later refinements.
 
 Commits: [canonical synthesis](https://github.com/nazobayrak/Integer-Complexity/commit/79b091c09c6abd15645edfd4c88595cfc44b8d30), [navigation pruning](https://github.com/nazobayrak/Integer-Complexity/commit/f61e990094e553dc6a04b3f6c074bc5a0954c9a9), [stale frontier correction](https://github.com/nazobayrak/Integer-Complexity/commit/14db3eeb80ca41f34f7dff5d235c61d2d54629dc). Sections 22, 61–65, 75 and 81 were read for this pass; the finite-difference overlap between Sections 63 and 75 is not duplicate mathematics, because one identifies normalized mod-two layers and the other generates an integral ideal in the full-leaf ring. The other linked refinements are reading pointers, not a new proof audit of their contents. No proof or replay files deleted; historical computations were not rerun.
+
+
+## Third pass — forcing filtration and product-cost proof families
+
+The following two families were read together; their overlapping notation should be treated as a common interface, not as grounds for deleting their distinct proofs.
+
+### Prime forcing: canonical dependency chain
+
+1. [Forcing and packing, §§1–2](../../arithmetic-trees/general-prime-forcing-packing-topology/README.md): for independently variable positive leaves with lower valuation requirements, the exact guaranteed valuation is the minimum original monomial weight. Integral dual-support packing attains it, and its fractional relaxation has the same value. Exact prescribed valuations are a different problem.
+2. [Integral persistence, §§1–3](../../arithmetic-trees/general-prime-forcing-integral-persistence/README.md): for unit selection weights, the sublevels of that same grade have a filtered unimodular splitting into length-zero and length-one pairs. The bivariate birth/degree polynomial is the canonical unweighted homology calculation.
+3. [Wedges and weighted Morse, §§1–3](../../arithmetic-trees/general-prime-forcing-wedges-weighted-morse/README.md): the weighted interval calculus generalizes the square splitting, the unweighted sublevel wedge classification strengthens the homology result, and the discrete Morse matching is a separate combinatorial proof. For arbitrary selection weights the integral barcode is known, but the unweighted wedge theorem must not be imported without proof.
+
+For a common convention use shifted augmented degree d=|S| and grade b=g_T(S), with sublevel K_T(b+1). The signed face-grade polynomial E(z) in the first note and the birth polynomial B(z,t) in the second are linked by E(z)=(1-z)B(z,-1): a positive pair with birth b and lower shifted degree d contributes (-1)^d z^b(1-z), and a zero-length pair cancels. This is a direct consequence of the existing filtered basis theorem, not a new independent replay. It explains why the earlier Euler-characteristic recurrence is redundant for computing unweighted Euler characteristics once B is available, but still provides an independent low-information check. The older grade-one sphere proof and the later wedge classification have distinct topological content; retain both. The earlier open questions about unweighted wedges and weighted integral persistence are answered in the third note; weighted wedge classification remains unclaimed.
+
+### Product grammars: distinguish four exact optimization interfaces
+
+| Query | Canonical source | Retain the distinction |
+|---|---|---|
+| Single-prime minimum covering cost | [Finite residual multiset](../../arithmetic-trees/general-prime-cost-periodicity/README.md) | Exact at every positive level; elementary exchange proof works with nonnegative real charges. |
+| Single-prime tail cost | [Residue graph](../../arithmetic-trees/general-prime-cost-residue-graph/README.md) | Reduced-cost shortest paths give a witnessed tail threshold and O(1) arithmetic lookup thereafter, not necessarily the earliest threshold. |
+| Largest attainable cost under a phase-cell cap | [Phase-budget semigroup](../../arithmetic-trees/exact-phase-budget-semigroup/README.md) | Ordinary nonnegative cost increments, residue minima, no signed valuation slack; exact only for freely available increments. |
+| Fixed output residue, including nonunit factors, and multiple valuation thresholds along a monotone ray | [Nonunit periodic rays](../../arithmetic-trees/general-prime-nonunit-periodic-rays/README.md) | Finite preperiod/cycle branch reduction and Presburger eventual affine-periodicity for fixed positive integral charges; no effective small onset claimed. |
+
+All four use fixed outer-product or phase-cell models; none implies general unrestricted arithmetic-tree or literal-one optimality. The two shortest-path constructions should not be conflated: one minimizes reduced charge on signed valuation residues, the other computes least representable cost on cost residues. Likewise the all-level finite residual proof is not superseded by a tail-only formula. No source file or replay in these families is certified physically redundant.
+
+### Duplicate recheck
+
+Recursive tree 11526cb4da09ed098ecfeb3f31530aea41fdd598 contained 2,001 blob paths, 79 identical-content groups and 163 additional aliases, with no identical Markdown, TeX or text proof files. Identical hashes alone do not establish interchangeable relative paths. The replay-local checksums, scripts, and JSON inputs remain intact. No physical removals or numerical reruns in this pass.
