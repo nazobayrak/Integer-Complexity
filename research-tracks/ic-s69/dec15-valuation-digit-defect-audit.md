@@ -1,0 +1,28 @@
+# S69 Dec15: valuation refinement of digit-defect root screen
+
+Pinned sources read: 94fc2b05f65511bc3cdd0217eff1b2b13c9bceee (joint residue magnitude digit-defect screen, commit diff); 653324708c196722b19bc33940e75ee0a349f180 (ternary-digit-sum-defect README); prior S69 adaptive-prime control 8ebf7f81cc2d44a09db3f9849541c4d0cd474995 and shell valuation audit 9af6ddf46821c94082fe230b24fae27e97e0f9f1. No abc hypothesis.
+
+Same 64 ordered pairs 2<=k,l<=9, r=0, Q=(1+2*3^k)(1+4*3^l), b=3(k+l)+7. Only additive roots, allocations i<=j, i+j=b, with exact at-most-budget residue maxima. Refine mod 27 to mod 81 (one extra ternary digit, hence limited valuation refinement, not full v3 stratification). Project all surviving fine cells to coarse IDs (i,r mod27,s mod27), per target. Compare residue/interval, digit interval, joint digit-defect successively, with identical thresholds. Recurrence exact by monotonicity of + and multiplication on positive integers, padding via unit multiplication. Digit caps use pinned floor(4log2(t)) inequality; interval maxima via first decrease in upper endpoint and suffix twos. No implication from a pass to a formula.
+
+Results: projected allocation totals mod27 (50,50,12), mod81 (37,37,11); empty targets (14,14,52) and (27,27,53). All fine sets subsets of corresponding coarse sets. Sole loss among previous joint survivors (k,l,i,r,s)=(4,3,1,1,0), j=27, already removed at refined residue/interval stage. Thus 1 extra additive-root exclusion but ZERO specifically attributable to joint digit-defect after valuation refinement. No gain relative to earlier full S57 adaptive-prime closure. Product roots not tested here.
+
+Exact obstruction: all 11 refined survivors have i=1, hence actual children necessarily 1 and y=Q-1, not unknown intervals. Pairs (k,l)=(4,4),(5,4),(5,5),(6,5),(6,6),(7,6),(7,7),(8,7),(8,8),(9,8),(9,9). Each has s3(y)=6, s3(Q)=7; digit subadditivity is saturated. With j=b-1, every one satisfies y^9*9^8 <= 3^(3j)*8^8, an exact integer test. Since log2(6)<8/3 (6^3<2^8), this implies y^3*(9/8)^log2(6)<=3^j, i.e. even the full unrounded digit-defect necessary inequality passes at the actual child. Knowing the exact valuation of that child cannot change its value or digit sum; merely tightening its interval/digit cap to the exact child cannot reject it via this inequality. This is not a claim that all stronger valuation constraints fail: e.g. independently established structural smoothness or exact residue maxima at larger moduli could reject the child. No new valuation surcharge proved. Earlier S69 exact shell/adaptive-prime controls already exclude full trials.
+
+Replay executed in session (Node-compatible JS; no dependencies). All comparisons integer; no floating logarithms. Growth maxima cross-check at every budget, set projection check, exact child obstruction check. Pinned source's independent small DP controls not rerun. No timing or novelty claim. Chosen modulus 81 and horizon 61 for matched comparison, not optimized.
+
+```js
+const B=61,P=[1n];for(let i=1;i<=4*B;i++)P.push(3n*P.at(-1));
+const E=b=>b===1?1n:b%3===0?P[b/3]:b%3===1?4n*P[(b-4)/3]:2n*P[(b-2)/3];
+function tables(M){let U=Array.from({length:B+1},()=>Array(M).fill(0n));U[1][1]=1n;for(let b=2;b<=B;b++){let w=U[b];for(let r=0;r<M;r++)w[r]=U[b-1][r];for(let i=1;i*2<=b;i++)for(let r=0;r<M;r++)if(U[i][r])for(let s=0;s<M;s++)if(U[b-i][s]){let x=U[i][r],y=U[b-i][s],a=x+y,c=x*y;if(a>w[(r+s)%M])w[(r+s)%M]=a;if(c>w[(r*s)%M])w[(r*s)%M]=c;}if(w.reduce((a,b)=>a>b?a:b)!==E(b))throw Error('growth');}return U;}
+const dig=n=>{let s=0;while(n){s+=Number(n%3n);n/=3n;}return s;},min=(a,b)=>a<b?a:b,max=(a,b)=>a>b?a:b;
+function rangeMax(lo,hi){let ans=dig(hi),tail=hi,i=0;while(tail){if(tail%3n&&tail*P[i]-1n>=lo)ans=Math.max(ans,dig(tail)-1+2*i);tail/=3n;i++;}return ans;}
+function cap(lo,b,R){let a=0,z=R+1;while(z-a>1){let t=(a+z)>>1,g=(BigInt(t)**4n).toString(2).length-1;if(lo**12n*9n**BigInt(g)<=P[4*b]*8n**BigInt(g))a=t;else z=t;}return a;}
+function sieve(n,b,M,U){let m=BigInt(M),out=[new Set(),new Set(),new Set()];const ceil=(t,r)=>t+BigInt((r-Number(t%m)+M)%M);const rd=(l,h,r)=>dig(BigInt(r))+rangeMax((l-BigInt(r))/m,(h-BigInt(r))/m);
+for(let i=1;2*i<=b;i++){let j=b-i;for(let r=0;r<M;r++){let s=(Number(n%m)-r+M)%M,x=U[i][r],y=U[j][s];if(!x||!y||x+y<n)continue;let hx=min(x,n-BigInt(s||M)),hy=min(y,n-BigInt(r||M)),lx=ceil(max(1n,n-hy),r),ly=ceil(max(1n,n-hx),s);if(lx>hx||ly>hy)continue;let id=i+':'+r%27+':'+s%27;out[0].add(id);let dx=rd(lx,hx,r),dy=rd(ly,hy,s);if(dx+dy<dig(n))continue;out[1].add(id);let c=cap(lx,i,dx),e=cap(ly,j,dy);if(c+e>=dig(n))out[2].add(id);}}return out;}
+const A=tables(27),D=tables(81);let totals=[0,0,0,0,0,0],empty=[0,0,0,0,0,0],extra=[],survive=[];
+for(let k=2;k<=9;k++)for(let l=2;l<=9;l++){let n=(1n+2n*P[k])*(1n+4n*P[l]),b=3*(k+l)+7,a=sieve(n,b,27,A),d=sieve(n,b,81,D),sets=[...a,...d];sets.forEach((s,i)=>{totals[i]+=s.size;empty[i]+=!s.size});for(let i=0;i<3;i++)for(let id of d[i])if(!a[i].has(id))throw Error('projection');for(let id of a[2])if(!d[2].has(id))extra.push({k,l,id,reason:!d[0].has(id)?'residue':!d[1].has(id)?'digit interval':'joint defect'});if(d[2].size){let y=n-1n,j=b-1;if(d[2].size!==1||![...d[2]][0].startsWith('1:1:')||dig(y)!==6||dig(n)!==7||y**9n*9n**8n>3n**BigInt(3*j)*8n**8n)throw Error('exact child');survive.push([k,l]);}}
+if(totals.join()!='50,50,12,37,37,11'||empty.join()!='14,14,52,27,27,53'||JSON.stringify(extra)!=='[{"k":4,"l":3,"id":"1:1:0","reason":"residue"}]'||survive.length!==11)throw Error('counts');
+console.log({totals,empty,extra,survive});
+```
+
+ABC preprint not used, no radical estimate or conditional complexity exclusion. Only this file added under S69 on private main; no Drive, Codex, new chats or shared index edits.
