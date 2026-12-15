@@ -1,0 +1,178 @@
+catalogue atoms=322 generation states=580387 cores=6853
+forest shapes=4
+mode=0 A=1 shape=(((()))) templates=1531145 states=7043720 h=30 G=1 J=0 p=-1,0,1, d=1,1,1, y=118096,1,1, j=0,10,10,
+mode=0 A=1 shape=((()())) templates=1674936 states=5373579 h=40 G=1 J=0 p=-1,0,0, d=1,1,1, y=118096,1,1, j=0,10,20,
+mode=0 A=1 shape=((())()) templates=1134096 states=4780095 h=40 G=1 J=0 p=-1,-1,0, d=1,1,1, y=118096,2,1, j=0,20,10,
+mode=0 A=1 shape=(()()()) templates=737047 states=1632412 h=36 G=5 J=0 p=-1,-1,-1, d=1,1,1, y=2,4,2624, j=9,18,1,
+SUMMARY mode=0 A=1 templates=5077224 states=18829806 maxh=40
+mode=1 A=1 shape=(((()))) templates=46366 states=190707 h=18 G=1 J=0 p=-1,0,1, d=1,1,2, y=16,410,2, j=0,2,8,
+mode=1 A=1 shape=((()())) templates=60210 states=157478 h=33 G=5 J=0 p=-1,0,0, d=1,1,2, y=1312,1,2, j=1,8,16,
+mode=1 A=1 shape=((())()) templates=40599 states=125400 h=34 G=5 J=0 p=-1,-1,0, d=1,1,2, y=1312,2,2, j=1,17,8,
+mode=1 A=1 shape=(()()()) templates=9710 states=20081 h=11 G=1 J=0 p=-1,-1,-1, d=1,1,2, y=4,3280,1, j=9,1,10,
+SUMMARY mode=1 A=1 templates=156885 states=493666 maxh=34
+mode=2 A=1 shape=(((()))) templates=894 states=3390 h=9 G=5 J=0 p=-1,0,1, d=1,1,3, y=32,1,1, j=1,3,10,
+mode=2 A=1 shape=((()())) templates=1055 states=2204 h=5 G=5 J=0 p=-1,0,0, d=1,1,3, y=32,1,1, j=0,6,6,
+mode=2 A=1 shape=((())()) templates=599 states=1277 h=5 G=1 J=0 p=-1,-1,0, d=1,1,3, y=2,1024,1, j=2,0,6,
+mode=2 A=1 shape=(()()()) templates=304 states=307 h=1 G=1 J=0 p=-1,-1,-1, d=1,1,3, y=2,2,512, j=6,6,0,
+SUMMARY mode=2 A=1 templates=2852 states=7178 maxh=9
+mode=3 A=1 shape=(((()))) templates=5 states=17 h=3 G=1 J=0 p=-1,0,1, d=1,1,4, y=4,1,1, j=0,1,6,
+mode=3 A=1 shape=((()())) templates=8 states=16 h=2 G=1 J=0 p=-1,0,0, d=1,1,4, y=4,1,1, j=0,6,6,
+mode=3 A=1 shape=((())()) templates=2 states=4 h=1 G=1 J=0 p=-1,-1,0, d=1,1,4, y=1,2,2, j=0,6,6,
+mode=3 A=1 shape=(()()()) templates=1 states=1 h=0 G=1 J=0 p=-1,-1,-1, d=1,1,4, y=2,2,1, j=6,6,6,
+SUMMARY mode=3 A=1 templates=16 states=38 maxh=3
+mode=4 A=1 shape=(((()))) templates=60210 states=250519 h=25 G=5 J=0 p=-1,0,1, d=1,2,1, y=1312,2,1, j=1,8,8,
+mode=4 A=1 shape=((()())) templates=60210 states=157478 h=33 G=5 J=0 p=-1,0,0, d=1,2,1, y=1312,2,1, j=1,8,16,
+mode=4 A=1 shape=((())()) templates=15477 states=57835 h=17 G=1 J=0 p=-1,-1,0, d=1,2,1, y=3280,1,1, j=1,18,8,
+mode=4 A=1 shape=(()()()) templates=9710 states=20081 h=11 G=1 J=0 p=-1,-1,-1, d=1,2,1, y=4,1,3280, j=9,10,1,
+SUMMARY mode=4 A=1 templates=145607 states=485913 maxh=33
+mode=5 A=1 shape=(((()))) templates=1189 states=4468 h=9 G=5 J=0 p=-1,0,1, d=1,2,2, y=16,1,1, j=1,4,10,
+mode=5 A=1 shape=((()())) templates=1189 states=2581 h=6 G=5 J=0 p=-1,0,0, d=1,2,2, y=8,1,8, j=1,7,4,
+mode=5 A=1 shape=((())()) templates=397 states=1239 h=7 G=1 J=0 p=-1,-1,0, d=1,2,2, y=20,1,8, j=1,6,4,
+mode=5 A=1 shape=(()()()) templates=102 states=108 h=1 G=1 J=0 p=-1,-1,-1, d=1,2,2, y=976,1,1, j=0,6,6,
+SUMMARY mode=5 A=1 templates=2877 states=8396 maxh=9
+mode=6 A=1 shape=(((()))) templates=8 states=27 h=2 G=1 J=0 p=-1,0,1, d=1,2,3, y=2,2,1, j=0,0,6,
+mode=6 A=1 shape=((()())) templates=8 states=16 h=0 G=1 J=0 p=-1,0,0, d=1,2,3, y=1,1,1, j=1,6,6,
+mode=6 A=1 shape=((())()) templates=4 states=12 h=3 G=1 J=0 p=-1,-1,0, d=1,2,3, y=4,1,1, j=0,6,6,
+mode=6 A=1 shape=(()()()) templates=1 states=1 h=0 G=1 J=0 p=-1,-1,-1, d=1,2,3, y=2,1,2, j=6,6,6,
+SUMMARY mode=6 A=1 templates=21 states=56 maxh=3
+mode=7 A=1 shape=(((()))) templates=894 states=2955 h=9 G=5 J=0 p=-1,0,1, d=1,3,1, y=32,1,1, j=0,5,10,
+mode=7 A=1 shape=((()())) templates=1055 states=2204 h=5 G=5 J=0 p=-1,0,0, d=1,3,1, y=32,1,1, j=0,6,6,
+mode=7 A=1 shape=((())()) templates=599 states=1238 h=4 G=1 J=0 p=-1,-1,0, d=1,3,1, y=1,2048,1, j=3,0,6,
+mode=7 A=1 shape=(()()()) templates=304 states=307 h=1 G=1 J=0 p=-1,-1,-1, d=1,3,1, y=2,512,2, j=6,0,6,
+SUMMARY mode=7 A=1 templates=2852 states=6704 maxh=9
+mode=8 A=1 shape=(((()))) templates=5 states=15 h=1 G=1 J=0 p=-1,0,1, d=1,3,2, y=2,1,1, j=0,0,6,
+mode=8 A=1 shape=((()())) templates=8 states=16 h=0 G=1 J=0 p=-1,0,0, d=1,3,2, y=1,1,1, j=1,6,6,
+mode=8 A=1 shape=((())()) templates=2 states=4 h=0 G=1 J=0 p=-1,-1,0, d=1,3,2, y=1,2,2, j=1,6,6,
+mode=8 A=1 shape=(()()()) templates=1 states=1 h=0 G=1 J=0 p=-1,-1,-1, d=1,3,2, y=2,2,1, j=6,6,6,
+SUMMARY mode=8 A=1 templates=16 states=36 maxh=1
+mode=9 A=1 shape=(((()))) templates=8 states=30 h=3 G=1 J=0 p=-1,0,1, d=1,4,1, y=4,1,1, j=0,2,6,
+mode=9 A=1 shape=((()())) templates=8 states=16 h=2 G=1 J=0 p=-1,0,0, d=1,4,1, y=4,1,1, j=0,6,6,
+mode=9 A=1 shape=((())()) templates=4 states=8 h=2 G=1 J=0 p=-1,-1,0, d=1,4,1, y=1,1,1, j=0,6,6,
+mode=9 A=1 shape=(()()()) templates=1 states=1 h=0 G=1 J=0 p=-1,-1,-1, d=1,4,1, y=2,1,2, j=6,6,6,
+SUMMARY mode=9 A=1 templates=21 states=55 maxh=3
+mode=10 A=1 shape=(((()))) templates=15477 states=86473 h=18 G=1 J=0 p=-1,0,1, d=2,1,1, y=5,2624,1, j=1,1,8,
+mode=10 A=1 shape=((()())) templates=9710 states=35306 h=19 G=1 J=0 p=-1,0,0, d=2,1,1, y=5,2,2624, j=1,9,1,
+mode=10 A=1 shape=((())()) templates=9710 states=50283 h=20 G=1 J=0 p=-1,-1,0, d=2,1,1, y=5,2,2624, j=1,10,1,
+mode=10 A=1 shape=(()()()) templates=9710 states=20081 h=11 G=1 J=0 p=-1,-1,-1, d=2,1,1, y=1,4,3280, j=10,9,1,
+SUMMARY mode=10 A=1 templates=44607 states=192143 maxh=20
+mode=11 A=1 shape=(((()))) templates=397 states=2048 h=6 G=1 J=0 p=-1,0,1, d=2,1,2, y=1,8,128, j=1,0,2,
+mode=11 A=1 shape=((()())) templates=102 states=331 h=6 G=13 J=0 p=-1,0,0, d=2,1,2, y=1,2,1, j=3,7,7,
+mode=11 A=1 shape=((())()) templates=102 states=425 h=8 G=1 J=0 p=-1,-1,0, d=2,1,2, y=1,976,1, j=3,1,9,
+mode=11 A=1 shape=(()()()) templates=102 states=108 h=1 G=1 J=0 p=-1,-1,-1, d=2,1,2, y=1,976,1, j=6,0,6,
+SUMMARY mode=11 A=1 templates=703 states=2912 maxh=8
+mode=12 A=1 shape=(((()))) templates=4 states=20 h=1 G=1 J=0 p=-1,0,1, d=2,1,3, y=1,1,1, j=2,2,6,
+mode=12 A=1 shape=((()())) templates=1 states=3 h=1 G=1 J=0 p=-1,0,0, d=2,1,3, y=1,2,2, j=2,6,6,
+mode=12 A=1 shape=((())()) templates=1 states=3 h=1 G=1 J=0 p=-1,-1,0, d=2,1,3, y=1,2,2, j=2,6,6,
+mode=12 A=1 shape=(()()()) templates=1 states=1 h=0 G=1 J=0 p=-1,-1,-1, d=2,1,3, y=1,2,2, j=6,6,6,
+SUMMARY mode=12 A=1 templates=7 states=27 maxh=1
+mode=13 A=1 shape=(((()))) templates=102 states=639 h=6 G=13 J=0 p=-1,0,1, d=2,2,1, y=1,1,2, j=3,7,7,
+mode=13 A=1 shape=((()())) templates=102 states=331 h=6 G=13 J=0 p=-1,0,0, d=2,2,1, y=1,1,2, j=3,7,7,
+mode=13 A=1 shape=((())()) templates=102 states=216 h=1 G=1 J=0 p=-1,-1,0, d=2,2,1, y=1,1,976, j=0,6,0,
+mode=13 A=1 shape=(()()()) templates=102 states=108 h=1 G=1 J=0 p=-1,-1,-1, d=2,2,1, y=1,1,976, j=6,6,0,
+SUMMARY mode=13 A=1 templates=408 states=1294 maxh=6
+mode=14 A=1 shape=(((()))) templates=1 states=6 h=3 G=1 J=0 p=-1,0,1, d=2,2,2, y=1,1,1, j=1,1,6,
+mode=14 A=1 shape=((()())) templates=1 states=3 h=1 G=1 J=0 p=-1,0,0, d=2,2,2, y=1,1,1, j=2,6,6,
+mode=14 A=1 shape=((())()) templates=1 states=2 h=2 G=1 J=0 p=-1,-1,0, d=2,2,2, y=1,1,1, j=0,6,6,
+mode=14 A=1 shape=(()()()) templates=1 states=1 h=2 G=1 J=0 p=-1,-1,-1, d=2,2,2, y=1,1,1, j=6,6,6,
+SUMMARY mode=14 A=1 templates=4 states=12 maxh=3
+mode=15 A=1 shape=(((()))) templates=4 states=24 h=2 G=1 J=0 p=-1,0,1, d=2,3,1, y=1,1,1, j=0,1,6,
+mode=15 A=1 shape=((()())) templates=1 states=3 h=1 G=1 J=0 p=-1,0,0, d=2,3,1, y=1,2,2, j=2,6,6,
+mode=15 A=1 shape=((())()) templates=1 states=2 h=0 G=1 J=0 p=-1,-1,0, d=2,3,1, y=1,2,2, j=1,6,6,
+mode=15 A=1 shape=(()()()) templates=1 states=1 h=0 G=1 J=0 p=-1,-1,-1, d=2,3,1, y=1,2,2, j=6,6,6,
+SUMMARY mode=15 A=1 templates=7 states=30 maxh=2
+mode=16 A=1 shape=(((()))) templates=894 states=3282 h=8 G=1 J=0 p=-1,0,1, d=3,1,1, y=320,1,1, j=0,4,9,
+mode=16 A=1 shape=((()())) templates=1055 states=2158 h=5 G=1 J=0 p=-1,0,0, d=3,1,1, y=32,1,64, j=0,6,2,
+mode=16 A=1 shape=((())()) templates=599 states=1246 h=5 G=1 J=0 p=-1,-1,0, d=3,1,1, y=5,64,1, j=0,2,6,
+mode=16 A=1 shape=(()()()) templates=304 states=307 h=1 G=1 J=0 p=-1,-1,-1, d=3,1,1, y=512,2,2, j=0,6,6,
+SUMMARY mode=16 A=1 templates=2852 states=6993 maxh=8
+mode=17 A=1 shape=(((()))) templates=5 states=18 h=2 G=1 J=0 p=-1,0,1, d=3,1,2, y=2,1,1, j=0,1,6,
+mode=17 A=1 shape=((()())) templates=8 states=16 h=1 G=1 J=0 p=-1,0,0, d=3,1,2, y=1,1,1, j=0,6,6,
+mode=17 A=1 shape=((())()) templates=2 states=4 h=1 G=1 J=0 p=-1,-1,0, d=3,1,2, y=1,2,2, j=0,6,6,
+mode=17 A=1 shape=(()()()) templates=1 states=1 h=0 G=1 J=0 p=-1,-1,-1, d=3,1,2, y=2,2,1, j=6,6,6,
+SUMMARY mode=17 A=1 templates=16 states=39 maxh=2
+mode=18 A=1 shape=(((()))) templates=8 states=29 h=2 G=1 J=0 p=-1,0,1, d=3,2,1, y=1,1,1, j=0,1,6,
+mode=18 A=1 shape=((()())) templates=8 states=16 h=1 G=1 J=0 p=-1,0,0, d=3,2,1, y=1,1,1, j=0,6,6,
+mode=18 A=1 shape=((())()) templates=4 states=8 h=2 G=1 J=0 p=-1,-1,0, d=3,2,1, y=1,1,1, j=0,6,6,
+mode=18 A=1 shape=(()()()) templates=1 states=1 h=0 G=1 J=0 p=-1,-1,-1, d=3,2,1, y=2,1,2, j=6,6,6,
+SUMMARY mode=18 A=1 templates=21 states=54 maxh=2
+mode=19 A=1 shape=(((()))) templates=4 states=16 h=2 G=1 J=0 p=-1,0,1, d=4,1,1, y=1,1,1, j=0,1,6,
+mode=19 A=1 shape=((()())) templates=1 states=2 h=1 G=1 J=0 p=-1,0,0, d=4,1,1, y=1,2,2, j=0,6,6,
+mode=19 A=1 shape=((())()) templates=1 states=2 h=1 G=1 J=0 p=-1,-1,0, d=4,1,1, y=1,2,2, j=0,6,6,
+mode=19 A=1 shape=(()()()) templates=1 states=1 h=0 G=1 J=0 p=-1,-1,-1, d=4,1,1, y=1,2,2, j=6,6,6,
+SUMMARY mode=19 A=1 templates=7 states=21 maxh=2
+mode=20 A=2 shape=(((()))) templates=154711 states=823878 h=32 G=13120 J=0 p=-1,0,1, d=1,1,1, y=1,1,1, j=8,8,8,
+mode=20 A=2 shape=((()())) templates=148944 states=467578 h=40 G=13120 J=0 p=-1,0,0, d=1,1,1, y=1,1,1, j=8,8,16,
+mode=20 A=2 shape=((())()) templates=168555 states=650483 h=48 G=13120 J=0 p=-1,-1,0, d=1,1,1, y=1,1,1, j=8,24,8,
+mode=20 A=2 shape=(()()()) templates=182399 states=301691 h=64 G=13120 J=0 p=-1,-1,-1, d=1,1,1, y=1,1,1, j=8,16,32,
+SUMMARY mode=20 A=2 templates=654609 states=2243630 maxh=64
+mode=21 A=2 shape=(((()))) templates=2404 states=11785 h=9 G=16 J=0 p=-1,0,1, d=1,1,2, y=2,2,16, j=2,0,4,
+mode=21 A=2 shape=((()())) templates=2109 states=5406 h=8 G=32 J=0 p=-1,0,0, d=1,1,2, y=2,2,16, j=0,7,4,
+mode=21 A=2 shape=((())()) templates=2565 states=7054 h=16 G=16 J=0 p=-1,-1,0, d=1,1,2, y=5,1,2, j=2,6,10,
+mode=21 A=2 shape=(()()()) templates=3062 states=3200 h=8 G=8 J=0 p=-1,-1,-1, d=1,1,2, y=4,64,1, j=5,2,6,
+SUMMARY mode=21 A=2 templates=10140 states=27445 maxh=16
+mode=22 A=2 shape=(((()))) templates=9 states=41 h=3 G=4 J=0 p=-1,0,1, d=1,1,3, y=1,1,1, j=1,0,6,
+mode=22 A=2 shape=((()())) templates=6 states=14 h=2 G=4 J=0 p=-1,0,0, d=1,1,3, y=1,1,1, j=0,6,6,
+mode=22 A=2 shape=((())()) templates=12 states=32 h=2 G=1 J=0 p=-1,-1,0, d=1,1,3, y=2,1,1, j=0,6,6,
+mode=22 A=2 shape=(()()()) templates=15 states=15 h=0 G=1 J=0 p=-1,-1,-1, d=1,1,3, y=1,1,1, j=6,6,6,
+SUMMARY mode=22 A=2 templates=42 states=102 maxh=3
+mode=23 A=2 shape=(((()))) templates=2109 states=9884 h=10 G=16 J=0 p=-1,0,1, d=1,2,1, y=5,2,1, j=2,4,11,
+mode=23 A=2 shape=((()())) templates=2109 states=5406 h=8 G=32 J=0 p=-1,0,0, d=1,2,1, y=2,1,8, j=0,7,4,
+mode=23 A=2 shape=((())()) templates=2901 states=7967 h=20 G=80 J=0 p=-1,-1,0, d=1,2,1, y=1,2,1, j=4,8,12,
+mode=23 A=2 shape=(()()()) templates=3062 states=3200 h=8 G=8 J=0 p=-1,-1,-1, d=1,2,1, y=4,1,64, j=5,6,2,
+SUMMARY mode=23 A=2 templates=10181 states=26457 maxh=20
+mode=24 A=2 shape=(((()))) templates=6 states=24 h=3 G=1 J=0 p=-1,0,1, d=1,2,2, y=1,1,1, j=1,1,6,
+mode=24 A=2 shape=((()())) templates=6 states=14 h=3 G=4 J=0 p=-1,0,0, d=1,2,2, y=1,1,1, j=1,6,6,
+mode=24 A=2 shape=((())()) templates=10 states=24 h=3 G=2 J=0 p=-1,-1,0, d=1,2,2, y=2,1,1, j=1,6,6,
+mode=24 A=2 shape=(()()()) templates=13 states=13 h=2 G=4 J=0 p=-1,-1,-1, d=1,2,2, y=1,1,1, j=6,6,6,
+SUMMARY mode=24 A=2 templates=35 states=75 maxh=3
+mode=25 A=2 shape=(((()))) templates=9 states=43 h=3 G=4 J=0 p=-1,0,1, d=1,3,1, y=1,1,1, j=0,2,6,
+mode=25 A=2 shape=((()())) templates=6 states=14 h=2 G=4 J=0 p=-1,0,0, d=1,3,1, y=1,1,1, j=0,6,6,
+mode=25 A=2 shape=((())()) templates=12 states=24 h=0 G=1 J=0 p=-1,-1,0, d=1,3,1, y=1,1,1, j=1,6,6,
+mode=25 A=2 shape=(()()()) templates=15 states=15 h=0 G=1 J=0 p=-1,-1,-1, d=1,3,1, y=1,1,1, j=6,6,6,
+SUMMARY mode=25 A=2 templates=42 states=96 maxh=3
+mode=26 A=2 shape=(((()))) templates=2901 states=13803 h=12 G=80 J=0 p=-1,0,1, d=2,1,1, y=2,1,1, j=4,4,13,
+mode=26 A=2 shape=((()())) templates=3062 states=7849 h=8 G=16 J=0 p=-1,0,0, d=2,1,1, y=8,2,8, j=0,7,4,
+mode=26 A=2 shape=((())()) templates=3062 states=8160 h=20 G=80 J=0 p=-1,-1,0, d=2,1,1, y=2,1,1, j=4,8,12,
+mode=26 A=2 shape=(()()()) templates=3062 states=3200 h=8 G=8 J=0 p=-1,-1,-1, d=2,1,1, y=1,4,64, j=6,5,2,
+SUMMARY mode=26 A=2 templates=12087 states=33012 maxh=20
+mode=27 A=2 shape=(((()))) templates=10 states=42 h=2 G=1 J=0 p=-1,0,1, d=2,1,2, y=2,1,1, j=0,1,6,
+mode=27 A=2 shape=((()())) templates=13 states=30 h=2 G=2 J=0 p=-1,0,0, d=2,1,2, y=1,1,1, j=1,6,6,
+mode=27 A=2 shape=((())()) templates=13 states=30 h=2 G=2 J=0 p=-1,-1,0, d=2,1,2, y=1,1,1, j=1,6,6,
+mode=27 A=2 shape=(()()()) templates=13 states=13 h=2 G=4 J=0 p=-1,-1,-1, d=2,1,2, y=1,1,1, j=6,6,6,
+SUMMARY mode=27 A=2 templates=49 states=115 maxh=2
+mode=28 A=2 shape=(((()))) templates=13 states=57 h=3 G=2 J=0 p=-1,0,1, d=2,2,1, y=1,2,1, j=1,1,6,
+mode=28 A=2 shape=((()())) templates=13 states=30 h=2 G=2 J=0 p=-1,0,0, d=2,2,1, y=1,1,1, j=1,6,6,
+mode=28 A=2 shape=((())()) templates=13 states=36 h=2 G=1 J=0 p=-1,-1,0, d=2,2,1, y=2,1,1, j=1,6,6,
+mode=28 A=2 shape=(()()()) templates=13 states=13 h=2 G=4 J=0 p=-1,-1,-1, d=2,2,1, y=1,1,1, j=6,6,6,
+SUMMARY mode=28 A=2 templates=52 states=136 maxh=3
+mode=29 A=2 shape=(((()))) templates=9 states=34 h=3 G=4 J=0 p=-1,0,1, d=3,1,1, y=1,1,1, j=0,2,6,
+mode=29 A=2 shape=((()())) templates=6 states=12 h=2 G=4 J=0 p=-1,0,0, d=3,1,1, y=1,1,1, j=0,6,6,
+mode=29 A=2 shape=((())()) templates=12 states=24 h=2 G=1 J=0 p=-1,-1,0, d=3,1,1, y=4,1,1, j=0,6,6,
+mode=29 A=2 shape=(()()()) templates=15 states=15 h=0 G=1 J=0 p=-1,-1,-1, d=3,1,1, y=1,1,1, j=6,6,6,
+SUMMARY mode=29 A=2 templates=42 states=85 maxh=3
+mode=30 A=3 shape=(((()))) templates=1788 states=6653 h=10 G=5 J=1 p=-1,0,1, d=1,1,1, y=32,1,1, j=1,4,11,
+mode=30 A=3 shape=((()())) templates=2110 states=4410 h=6 G=1 J=1 p=-1,0,0, d=1,1,1, y=16,1,64, j=0,7,2,
+mode=30 A=3 shape=((())()) templates=1198 states=2556 h=6 G=1 J=1 p=-1,-1,0, d=1,1,1, y=2,1024,1, j=3,0,7,
+mode=30 A=3 shape=(()()()) templates=608 states=614 h=2 G=5 J=1 p=-1,-1,-1, d=1,1,1, y=2,2,2, j=6,6,6,
+SUMMARY mode=30 A=3 templates=5704 states=14233 maxh=10
+mode=31 A=3 shape=(((()))) templates=10 states=35 h=3 G=1 J=1 p=-1,0,1, d=1,1,2, y=1,1,1, j=0,1,6,
+mode=31 A=3 shape=((()())) templates=16 states=32 h=2 G=1 J=1 p=-1,0,0, d=1,1,2, y=2,1,1, j=0,6,6,
+mode=31 A=3 shape=((())()) templates=4 states=8 h=2 G=1 J=1 p=-1,-1,0, d=1,1,2, y=2,2,1, j=0,6,6,
+mode=31 A=3 shape=(()()()) templates=2 states=2 h=2 G=1 J=1 p=-1,-1,-1, d=1,1,2, y=2,2,1, j=6,6,6,
+SUMMARY mode=31 A=3 templates=32 states=77 maxh=3
+mode=32 A=3 shape=(((()))) templates=16 states=56 h=3 G=1 J=1 p=-1,0,1, d=1,2,1, y=2,2,1, j=0,1,6,
+mode=32 A=3 shape=((()())) templates=16 states=32 h=2 G=1 J=1 p=-1,0,0, d=1,2,1, y=2,1,1, j=0,6,6,
+mode=32 A=3 shape=((())()) templates=8 states=20 h=4 G=1 J=1 p=-1,-1,0, d=1,2,1, y=4,1,1, j=1,6,6,
+mode=32 A=3 shape=(()()()) templates=2 states=2 h=2 G=1 J=1 p=-1,-1,-1, d=1,2,1, y=2,1,2, j=6,6,6,
+SUMMARY mode=32 A=3 templates=42 states=110 maxh=4
+mode=33 A=3 shape=(((()))) templates=8 states=36 h=3 G=1 J=1 p=-1,0,1, d=2,1,1, y=1,1,1, j=1,0,6,
+mode=33 A=3 shape=((()())) templates=2 states=5 h=2 G=1 J=1 p=-1,0,0, d=2,1,1, y=1,2,2, j=3,6,6,
+mode=33 A=3 shape=((())()) templates=2 states=5 h=2 G=1 J=1 p=-1,-1,0, d=2,1,1, y=1,2,2, j=3,6,6,
+mode=33 A=3 shape=(()()()) templates=2 states=2 h=2 G=1 J=1 p=-1,-1,-1, d=2,1,1, y=1,2,2, j=6,6,6,
+SUMMARY mode=33 A=3 templates=14 states=48 maxh=3
+mode=34 A=4 shape=(((()))) templates=9 states=41 h=3 G=2 J=0 p=-1,0,1, d=1,1,1, y=2,1,1, j=1,1,6,
+mode=34 A=4 shape=((()())) templates=6 states=16 h=2 G=2 J=0 p=-1,0,0, d=1,1,1, y=2,1,1, j=1,6,6,
+mode=34 A=4 shape=((())()) templates=12 states=28 h=2 G=1 J=0 p=-1,-1,0, d=1,1,1, y=4,1,1, j=0,6,6,
+mode=34 A=4 shape=(()()()) templates=15 states=15 h=1 G=2 J=0 p=-1,-1,-1, d=1,1,1, y=1,1,1, j=6,6,6,
+SUMMARY mode=34 A=4 templates=42 states=100 maxh=3
+TOTAL templates=6130116 states=22381094 maxh=64
