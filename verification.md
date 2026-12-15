@@ -21,7 +21,7 @@ python intersections/check_ternary_loss.py
 python intersections/check_atom_degree.py
 python code/prime_fractional_gap_check.py
 python code/prime_hypergraph_certificate.py
-node code/IC-141-R14-replay-2026-12-13.js
+node dyadic-certificates/IC-141-R14-replay-2026-12-13.js
 cd packages/dag-v30-residual-closure
 python ref/Algorithms/dag14/v18/replay.py verified/joint verified/joint.cert
 ```
