@@ -1,0 +1,50 @@
+{
+  "N": 8192,
+  "upperGridChecked": 8192,
+  "lowerGridChecked": 8192,
+  "borrow": 4096,
+  "examples": [
+    {
+      "k": 20,
+      "L": 13,
+      "s": 27,
+      "integerLowerBound": 61
+    },
+    {
+      "k": 120,
+      "L": 76,
+      "s": 165,
+      "integerLowerBound": 361
+    },
+    {
+      "k": 141,
+      "L": 89,
+      "s": 187,
+      "integerLowerBound": 424
+    },
+    {
+      "k": 200,
+      "L": 127,
+      "s": 291,
+      "integerLowerBound": 601
+    },
+    {
+      "k": 500,
+      "L": 316,
+      "s": 695,
+      "integerLowerBound": 1501
+    },
+    {
+      "k": 1024,
+      "L": 647,
+      "s": 1419,
+      "integerLowerBound": 3074
+    },
+    {
+      "k": 4096,
+      "L": 2585,
+      "s": 5629,
+      "integerLowerBound": 12290
+    }
+  ]
+}
