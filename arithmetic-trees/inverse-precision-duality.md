@@ -16,7 +16,7 @@ For a prime p, m(p)=min_{j>=1} C(jp). This is finite and computable: enumerate m
 
 ## 2. Finite inverse-precision catalogue (proved)
 
-Set M=sum_{p in P} m(p). The stronger [born-subset catalogue theorem, §1](prime-hypergraph-transfer.md#1-unconditional-finite-catalogue-improvement) proves that each additive-root block B in a reduced G-optimal formula satisfies L(B)<=2m(J)<=2M, where J is its nonempty set of born primes and m(J) is the minimum cost of a positive multiple of their product. It also bounds each child by m(J). The original singleton-replacement proof is [preserved in Git](https://github.com/nazobayrak/Integer-Complexity/blob/84d31fbd2cde78dff059afcb2b79786c549ed7e3/arithmetic-trees/inverse-precision-duality.md). This replacement works only for a free endpoint, not ordinary exact-endpoint complexity.
+Set M=sum_{p in P} m(p). By the [born-subset catalogue theorem, §1](prime-hypergraph-transfer.md#1-unconditional-finite-catalogue-improvement), every additive-root block in a reduced G-optimum costs <=2m(J)<=2M, with each child costing <=m(J), where J is its nonempty born-prime set. This uses the free endpoint.
 
 Enumerate all additive-root trees up to 2M leaves (or use the exact state recurrence on value and robust vector). Record robustness columns a_j and costs l_j; discard zero columns and dominated states. Then for integral x>=0,
 
