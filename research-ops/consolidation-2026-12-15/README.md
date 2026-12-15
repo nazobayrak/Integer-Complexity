@@ -98,3 +98,21 @@ All four use fixed outer-product or phase-cell models; none implies general unre
 ### Duplicate recheck
 
 Recursive tree 11526cb4da09ed098ecfeb3f31530aea41fdd598 contained 2,001 blob paths, 79 identical-content groups and 163 additional aliases, with no identical Markdown, TeX or text proof files. Identical hashes alone do not establish interchangeable relative paths. The replay-local checksums, scripts, and JSON inputs remain intact. No physical removals or numerical reruns in this pass.
+
+
+## Fourth pass — budget-cut rank and Smith torsion
+
+The canonical one-resource nested-prefix argument is now the [Ferrers cut lemma](../../arithmetic-trees/general-prime-budgeted-cut-ferrers-rank/README.md). Its disjoint blocks may be indexed by matched phase or exact crossing tuple, but a phase must not replace an exact tuple if the original problem requires equality of shared assignments. The [scalar budget-gluing proof](../../arithmetic-trees/budget-gluing-cut-rank/README.md) now cites this lemma instead of repeating the unit-minor and rectangle-cover arguments; its binomial counting formula, boundary interpretation, error estimate and replay are retained. The historical source remains in Git.
+
+| Scope | Exact invariant and canonical source |
+|---|---|
+| Full product residue universe, arbitrary composite modulus | [Product cut](../../arithmetic-trees/general-prime-product-cut-rank/README.md): local zero-threshold or unit-class blocks, CRT product, unit Smith factors. Restricted menus need not attain full-universe rank. |
+| Exact disjoint phase blocks with one joint cost cap | [Ferrers cut](../../arithmetic-trees/general-prime-budgeted-cut-ferrers-rank/README.md): distinct nonzero prefix lengths, same rank over every field, matching Boolean rectangle number, total unimodularity. |
+| Exact crossing tuples with private slot budgets | [Budget gluing](../../arithmetic-trees/budget-gluing-cut-rank/README.md): the same scalar lemma plus tuple-counting and explicit binomial dimensions. |
+| Two budgets, one right-side Pareto antichain in each block | [Interval cut](../../arithmetic-trees/two-budget-interval-cut-rank/README.md): endpoint incidence graph, rank = vertices minus connected components, total unimodularity. Scalar prefixes are the star-graph case: each distinct positive prefix adds one edge from the common start to a distinct endpoint. |
+| Two budgets, two dominance layers | [Dominance torsion](../../arithmetic-trees/two-budget-dominance-torsion/README.md): the block with I_m, two all-ones borders and corner 1 has Smith diagonal (1 repeated m times, m−1); arbitrary cyclic torsion is possible. Three resources are not needed for this obstruction. |
+| Implementation with heterogeneous matched blocks | [Phase-keyed pilot](../../arithmetic-trees/phase-keyed-cut-rank-pilot/README.md): endpoint compression when the antichain check passes; otherwise its existing dense fallback is only F_37 rank, not certified rational rank. |
+
+The pilot wording was corrected using the existing m=38 two-layer example: determinant −37, rational rank 39, rank 38 over F_37. No timing or replay results were altered. One-resource rectangle-cover equality does not automatically generalize to two-resource interval support, and field-independent rank does not imply that a cost mask is a local linear restriction. Preserve the separate error-transfer hypotheses, independent benchmarks, and full-residue CRT proof.
+
+Pruning in this pass: one duplicate mathematical argument replaced by a canonical proof reference; one overly broad fallback description narrowed. No entire files removed; no numerical replays rerun.
