@@ -42,3 +42,21 @@ This extends the literal-one residue-face envelope to fixed weighted positive al
 The [exact-duplicate manifest](exact-duplicate-manifest.json) identifies 79 identical blob classes with 163 noncanonical path aliases. Canonical means reading representative; packages preserve relative paths and manifests. Git already stores identical contents as shared blobs. There were no exact duplicate Markdown proofs at this snapshot. No physical files are removed in this pass: deleting replay-local copies or notes with distinct hypotheses based only on their names would risk invalidating certificates and losing proofs. For a future physical removal, establish reverse-reference and replay-manifest closure, run the original checks, and record old path, replacement path, source commit and exact equivalence or retained delta. Preserve independent proof methods even when their statements coincide.
 
 The accompanying [proof inventory](proof-inventory.md) is a mechanically generated path map of Markdown files in the snapshot; it is not a validation of their mathematics. This module map is the short reading path, rather than 79 duplicate groups or hundreds of untriaged notes.
+
+
+## Second pass — proof-level pruning and canonical dependencies
+
+Five redundant proof passages were replaced by canonical references, preserving the original paths, section structure, pinned source versions, and independent evidence.
+
+| Canonical proof | Pruned repetition | Retained distinction |
+|---|---|---|
+| [Ranked closure](../../integer-complexity/rank-residue-audit.md) | [Ranked residue algebra](../../integer-complexity/integer-complexity-ranked-residue-audit.md), §1 | Projection, root-tail certificates, verifier audit |
+| [Quantitative concentration and rank barrier](../../integer-complexity/ranked-envelope-concentration.md), §§2,5 | [Affine spectrum](../../integer-complexity/ranked-residue-affine-spectrum-and-rank-barrier.md), §§2,4 | Alternative covering-based affine proof, independent implementation |
+| [Logarithmic linearization](../../dyadic-theory/spectral-sequences-and-counterexample-duality.md), §2 | [Recursive spectral theory](../../dyadic-theory/recursive-arithmetic-spectral-theory.md), Theorem 6.1 proof | Exact moments, recursive rank, gain and defect |
+| [Squarefree transfer](../../arithmetic-trees/prime-hypergraph-transfer.md), §2 | [Prime-resource checkpoint](../../arithmetic-trees/prime-resource-checkpoint.md), §2 | Six-prime recheck, catalogue improvement, optimization-model distinctions |
+
+The spectral dependency chain is now explicit: integral logarithmic linearization reduces the full operator, [quadratic covariance](../../dyadic-theory/spectral/10-quadratic-covariance-and-first-bockstein-rank.md) computes the unit layer, [divided powers](../../dyadic-theory/spectral/13-divided-powers-of-logarithmic-operators.md) compute initial layers of powers, and the [cycle formula](../../intersections/boolean-cycle-spectrum.md) evaluates their ranks when the residual vanishes. None of those operations alone recovers all higher Bockstein layers. The [flat endpoint profile](../../dyadic-theory/spectral/04-flat-odd-sums-rigidity-gap-and-full-endpoint-profile.md) now points to the [complete flat-sum Smith spectrum](../../dyadic-theory/spectral/09-subsequent-proof-round-complete-flat-sum-smith-spectrum.md), retiring the stale open claim. In the latter note the endpoint congruence requires divisibility by 2^(m−1), not exact valuation, since G=2(M−k)(M−k−1) ≡ 2k(k+1) mod 2^m.
+
+Keep the ordinary-complexity, arbitrary-weight, uniform-depth, fully robust endpoint, and fractional-cover cost models distinct. The squarefree transfer theorem and the weighted witness-packing theorem do not subsume each other, and the six-prime normalization retains unique hole and conductor results.
+
+No replay files were removed and no historical numerical checks were rerun in this pass. Physical pruning remains contingent on checking package manifests and reverse dependencies.
