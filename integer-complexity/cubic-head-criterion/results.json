@@ -1,0 +1,8 @@
+{
+  "nMax": 4096,
+  "partitions": 40890,
+  "strictCube": 12221,
+  "uniqueHead": 12221,
+  "sameCube": 45,
+  "nonHeadAtEquality": 15
+}
