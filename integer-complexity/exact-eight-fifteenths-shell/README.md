@@ -1,0 +1,16 @@
+# Exact eight-fifteenths shell, with a finite membership ledger
+
+For b=3K+s and **K≥120**, the numbers n of literal-one complexity at most b with n>(8/15)E(b) are exactly the disjoint union in results.json. Their counts are **9K−6**, **20K−45**, and **13K−11** for s=0,1,2 respectively. This makes the [eventual affine count theorem](https://github.com/nazobayrak/Integer-Complexity/tree/d8aeb13bfbe77894ba56c9b56ce7023077640bb7/integer-complexity/eventual-affine-residue-shell-counts) explicit at 8/15, not an extrapolation of early counts.
+
+## Compilation and collision proof
+
+Use the [above-half product and additive grammar at 8/15](https://github.com/nazobayrak/Integer-Complexity/blob/cfadf4e071fe33be9cc7e7f30a451c8253e37d74/integer-complexity/half-growth-shell-width-transition/README.md). Its finite nonpure prefix families contain 4,171 external and 368 predecessor profiles; this replay generates them without a cost cutoff, because each available nonpure factor decreases normalized growth by a fixed amount. The maximum respective prefix costs are 252 and 104. A pure product gives a single scaled monomial. For an additive atom of cost at least 15, the exact budget fixes the sum of the outside and inside ternary exponents. Write its value W·3^(K−120)+f·3^r, moving the powers of three from the external coefficient into r so gcd(f,3)=1. The exact feasible exponent interval has a fixed lower endpoint and an upper endpoint K+constant. Enumerating this slightly relaxed syntax is safe: the compiler may omit an internal shell inequality only when every retained syntactic branch is itself constructible at the exact stated cost; always enforce the actual global strict threshold.
+
+The integer checks compare the maximum at the upper endpoint before expanding a template. For leading term at or above the cutoff, all of the interval through r=K−30 qualifies. For a leading term below the cutoff, the check proves it cannot qualify at r=K−30, hence none of that trimmed part survives. Every tail r>K−30 is a fixed monomial times 3^(K−120); its strict-shell status is constant. Across different leading terms, the compiler verifies trimmed intervals do not overlap. For the same leading term, unique 3-adic valuation shows a collision requires identical normalized f and r, so merge intervals at their least lower endpoint. Remaining monomials are deduplicated. A monomial can intersect a trimmed family only at r=K−120+r₀ where its difference from W is f·3^r₀ at K=120; the replay verifies such intersections are already active at K=120, so they remain active and are removed exactly once. Every relevant inequality is invariant under raising K after this normalization. This proves the fixed ledger remains exact at all higher budgets.
+
+## Replay and query
+
+    node replay.js | cmp - results.json
+    node query.js BUDGET TARGET
+
+The independent root DP also matches all **52,834** listed values across budgets 360–390. The query uses the finite monomial list and test of a pure power of three; it never scans a growing exponent interval. It reports an unattainable target only **inside** its strict shell. Apply it to matched high-growth descendants, not arbitrary low-growth terms or a certification of 2^k. No new dyadic exponent was verified.
