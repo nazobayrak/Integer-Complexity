@@ -1,0 +1,17 @@
+'use strict';
+const assert=(x,m)=>{if(!x)throw Error(m)};
+const id={"row":{"v":[5,1,0,0,0,0,0,0,0,0,0,0,0],"a":7,"h":0,"f":8,"t":96},"place":{"P":[5,2],"tw":[2,0,0,0,0,3,0],"pos":[5],"E":"1","blocks":[{"A":5,"off":0,"t":{"masks":[0,1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31],"child":[{"at":1,"A":1,"node":{"masks":[0,1],"child":[]}},{"at":2,"A":1,"node":{"masks":[0,1],"child":[]}},{"at":3,"A":1,"node":{"masks":[0,1],"child":[]}},{"at":4,"A":1,"node":{"masks":[0,1],"child":[]}}]}},{"A":2,"off":5,"t":{"masks":[0,1,3],"child":[{"at":1,"A":1,"node":{"masks":[0,1],"child":[]}}]}}],"why":{"Q":"265613988875874769338781322035779625222295408394404220432612869397929888379099189211591863742625","spent":0,"room":195}},"scan":"40:1:195"};
+const N=3n**200n-2n**200n, p=e=>3n**BigInt(e), dig=n=>{let t=0;while(n){t+=Number(n%3n);n/=3n;}return t;};
+const B=607, k=600, R=195, W=160n*p(R), t=dig(W), r=Number(W%8n);
+assert(t===8&&r===0&&B===22+3*R,'fiber');
+function cap(b,t){const g=BigInt((BigInt(t)**4n).toString(2).length-1),A=p(4*b)*8n**g,D=9n**g;let l=0n,h=p(Math.ceil(b/3)+1);while(h-l>1n){const m=(h+l)/2n;if(m**12n*D<=A)l=m;else h=m;}return l;}
+function maxFiber(U,m,r,t){const a=U.toString(3).split('').map(Number),memo=new Map();let states=0;
+ function go(i,s,q,tight){if(s<0||s>2*(a.length-i))return null;if(i===a.length)return s===0&&q===r?'':null;const key=[i,s,q,+tight].join(':');if(memo.has(key))return memo.get(key);states++;let ans=null;for(let d=tight?a[i]:2;d>=0;d--){const v=go(i+1,s-d,(3*q+d)%m,tight&&d===a[i]);if(v!==null){ans=String(d)+v;break;}}memo.set(key,ans);return ans;}
+ const str=go(0,t,0,true);let value=0n;if(str!==null)for(const d of str)value=3n*value+BigInt(d);return {value,states,str};}
+const U=cap(k,t), M=8n*p(198), J=maxFiber(U<M?U:M,8,r,t);assert(J.value<=M&&J.value%8n===0n&&dig(J.value)===8&&W<=J.value,'joint bound');
+let controls=0;for(let u=1;u<=150;u++)for(let s=1;s<=8;s++)for(let r=0;r<8;r++){let ref=0n;for(let v=1;v<=u;v++)if(v%8===r&&dig(BigInt(v))===s)ref=BigInt(v);assert(maxFiber(BigInt(u),8,r,s).value===ref,'digit oracle');controls++;}
+function cut(c,l,d,j){const P=c*82n**BigInt(l),Q=d*82n**BigInt(j),num=(P+1n)*(Q+1n)*82n**5n,den=P*Q*81n**5n;return {coefficients:[String(c),String(d)],leaves:[l,j],num:String(num),den:String(den),residueExclude:M*num<N*den,jointExclude:J.value*num<N*den,templateExclude:W*num<N*den,residueRatioPPM:String(M*num*1000000n/(N*den)),jointRatioPPM:String(J.value*num*1000000n/(N*den)),templateRatioPPM:String(W*num*1000000n/(N*den))};}
+const control=cut(40n,3,4n,2),distinct=cut(4n,4,40n,1);assert(control.residueExclude&&distinct.jointExclude,'cut');
+const originalCap=cap(B,dig(N)),original=maxFiber(originalCap,8,Number(N%8n),dig(N));assert(original.value>=N,'general defect alone cannot exclude witnessed target integer');
+const result={catalogBlob:'aa7e412148996d3906586519065e66d59c48e075',id,trial:608,effective:B,trimmedBudget:k,exponentBudget:R,target:String(N),targetFiber:{modulus:8,residue:Number(N%8n),digitSum:dig(N)},trimmedFiber:{modulus:8,residue:r,digitSum:t},defectCap:String(U),residueMax:String(M),jointRelaxedMax:String(J.value),jointTernary:J.str,dpStates:J.states,controls,templateWitness:String(W),control,distinct,originalRelaxedCap:String(originalCap),originalJointRelaxedMax:String(original.value),originalStates:original.states};
+console.log(JSON.stringify(result,null,2));
