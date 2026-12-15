@@ -4,18 +4,9 @@ For every positive integer n, let s(n) be its base-three digit sum and C(n) its 
 **s(n)·n^18 ≤ 3^(6C(n)).**
 In particular a trial budget b is impossible if the left side exceeds 3^(6b). This is an all-input exact filter using only a digit sum and integer arithmetic. It is not an upper bound on complexity; passing the filter does not give an expression. No literature priority is claimed.
 
-## Proof
+## Proof (canonical stronger coefficient)
 
-Put δ(n)=C(n)−3log_3 n. The equivalent inequality is s(n)≤3^(6δ(n)). Carrying can only decrease digit sums: s(x+y)≤s(x)+s(y) from digitwise sums, and s(xy)≤s(x)s(y) from the distributive digit products. Also s(n)≤C(n). Indeed n≤3^(C(n)/3), so for C(n)≥6 its at most floor(C(n)/3)+1 digits have sum at most C(n). For C(n)≤5 the exact ordinary maximum is 6, and checking the small integers 1..6 settles the claim.
-
-Use induction on an optimal expression. A proper product n=xy has δ(n)=δ(x)+δ(y), so the two inductive bounds multiply. A multiplication by one cannot be optimal. The values n=1,2,3,4 are direct checks; for 2 the needed inequality is 2^19<3^12. At an optimal sum n=x+y with x≤y,
-`δ(n)−δ(y)=C(x)−3log_3(1+x/y)`.
-It suffices that 3^(6(δ(n)−δ(y)))≥1+s(x), since s(y)≥1. The cases:
-- x=1, y≥3: the left side is at least 3^6(3/4)^18>2.
-- x=2, y≥3: it is at least 3^12(3/5)^18>3.
-- x≥3: with l=C(x)≥3 the charge exceeds l−2, and 3^(6(l−2))≥1+l≥1+s(x).
-
-This exhausts optimal roots; no assumption about ternary stability or the cost of dyadic powers appears. Equality is attainable at powers of 3. The proof uses independent read-once occurrence costs; it is not a bound for shared-constant circuits.
+The uniform bound is a consequence of the [sharp digit-sum theorem](../ternary-digit-sum-defect/README.md): delta(n) >= log_3(9/8) log_2 s(n). Indeed 9^6=531441>524288=2*8^6, so 6 log_3(9/8)>log_3 2 and hence 6 delta(n)>=log_3 s(n). Exponentiating gives exactly the integer screen above. Equality of the stronger coefficient at n=2 shows why the constant 6 in this integer screen is not the sharp real constant. The original direct induction is [preserved in Git](https://github.com/nazobayrak/Integer-Complexity/blob/c5cf3ee764ccb3f5178419fd2e9cab1edffb9580/integer-complexity/ternary-digit-sum-defect-bound/README.md); the matched benchmark below intentionally retains the original integer screen, rather than claiming to have rerun it with the stronger inequality. The later [cutoff-45 window bounds](../near-ternary-power-windows/README.md) also supersede the very conservative gap threshold below for the corresponding trial budgets.
 
 ## Exact comparison on matched budgets
 
