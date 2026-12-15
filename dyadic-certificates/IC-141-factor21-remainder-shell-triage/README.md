@@ -1,0 +1,9 @@
+# Factor-21 remaining inner tests: exact shell triage, no new closure
+
+Run the pinned [asymmetric factorization-free shell scan](https://github.com/nazobayrak/Integer-Complexity/tree/adc95e47d1bd74a844ab56f036ba1e39a771ac50/dyadic-certificates/asymmetric-shell-product-scans) on precisely the seven remaining inner tests after [the last d=6 closure](https://github.com/nazobayrak/Integer-Complexity/tree/227257747538c27a1047b41e02317b59fa76b9c7/dyadic-certificates/IC-141-factor21-minus1-d6-closed). Record all surviving budget allocations, not presumed attainable roots, and do not weaken previous stronger residue exclusions.
+
+The 7/15 products screen has complete coverage for just two of these seven tests: d=2 +3 at 244 and d=489 +2 at 229. These retain 13 and 44 product allocations, respectively. A null product row means that the two weak-shell caps cannot cover all products, not that there are no products. In particular for d=2 +3 the growth screen is weaker than the previous residue sieve; use the residue workflow next rather than substituting these larger lists. No new proof of a complete inner test or outer case is obtained. The certified endpoint remains k=140.
+
+An independent additive growth check considers every smaller budget i with E(i)+E(b−i)≥n. Here each such i≤6, and 2E(i)≤n; that is checked directly across all budget splits. Enumerate all values at exact smaller budget (multiplication by 1 allows padding), form the unique complement, and use the exact inclusive omission cap of the 7/15 catalogue. Below that cap the growth test may leave unproved complements. The product and additive stage outputs are not additive/multiplicative witness proofs. In the seven rows the surviving additive allocation counts are 10,6,3,10,6,6,3. No speed comparison in this run.
+
+`node replay.js | cmp - results.json`
