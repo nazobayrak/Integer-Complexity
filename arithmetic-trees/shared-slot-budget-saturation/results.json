@@ -1,0 +1,166 @@
+{
+  "small": 4752,
+  "hits": 1764,
+  "larger": [
+    {
+      "m": 18,
+      "r": 0,
+      "best": "1203608880561699836532",
+      "rawSlices": 19,
+      "cappedSlices": 4,
+      "supportSlices": 1,
+      "rawPairs": 1041,
+      "cappedPairs": 915
+    },
+    {
+      "m": 18,
+      "r": 1,
+      "best": null,
+      "rawSlices": 19,
+      "cappedSlices": 3,
+      "supportSlices": 0,
+      "rawPairs": 1041,
+      "cappedPairs": 897
+    },
+    {
+      "m": 18,
+      "r": 2,
+      "best": null,
+      "rawSlices": 19,
+      "cappedSlices": 3,
+      "supportSlices": 0,
+      "rawPairs": 1041,
+      "cappedPairs": 897
+    },
+    {
+      "m": 18,
+      "r": 3,
+      "best": null,
+      "rawSlices": 19,
+      "cappedSlices": 3,
+      "supportSlices": 0,
+      "rawPairs": 1041,
+      "cappedPairs": 897
+    },
+    {
+      "m": 32,
+      "r": 2,
+      "best": "44578106695993615074",
+      "rawSlices": 19,
+      "cappedSlices": 17,
+      "supportSlices": 8,
+      "rawPairs": 53395,
+      "cappedPairs": 68545
+    },
+    {
+      "m": 32,
+      "r": 4,
+      "best": "39174699846222353124",
+      "rawSlices": 19,
+      "cappedSlices": 17,
+      "supportSlices": 8,
+      "rawPairs": 53395,
+      "cappedPairs": 68545
+    },
+    {
+      "m": 32,
+      "r": 6,
+      "best": "133734320087980845222",
+      "rawSlices": 19,
+      "cappedSlices": 17,
+      "supportSlices": 8,
+      "rawPairs": 53395,
+      "cappedPairs": 68452
+    },
+    {
+      "m": 32,
+      "r": 0,
+      "best": null,
+      "rawSlices": 19,
+      "cappedSlices": 8,
+      "supportSlices": 0,
+      "rawPairs": 53395,
+      "cappedPairs": 43046
+    },
+    {
+      "m": 32,
+      "r": 1,
+      "best": null,
+      "rawSlices": 19,
+      "cappedSlices": 8,
+      "supportSlices": 0,
+      "rawPairs": 53395,
+      "cappedPairs": 43046
+    },
+    {
+      "m": 32,
+      "r": 3,
+      "best": null,
+      "rawSlices": 19,
+      "cappedSlices": 8,
+      "supportSlices": 0,
+      "rawPairs": 53395,
+      "cappedPairs": 43046
+    },
+    {
+      "m": 40,
+      "r": 2,
+      "best": "39174699823751964762",
+      "rawSlices": 19,
+      "cappedSlices": 15,
+      "supportSlices": 4,
+      "rawPairs": 10983,
+      "cappedPairs": 11193
+    },
+    {
+      "m": 40,
+      "r": 4,
+      "best": "401202960187233278844",
+      "rawSlices": 19,
+      "cappedSlices": 18,
+      "supportSlices": 4,
+      "rawPairs": 10983,
+      "cappedPairs": 11860
+    },
+    {
+      "m": 40,
+      "r": 6,
+      "best": "117524099471255894286",
+      "rawSlices": 19,
+      "cappedSlices": 14,
+      "supportSlices": 4,
+      "rawPairs": 10983,
+      "cappedPairs": 10910
+    },
+    {
+      "m": 40,
+      "r": 0,
+      "best": null,
+      "rawSlices": 19,
+      "cappedSlices": 4,
+      "supportSlices": 0,
+      "rawPairs": 10983,
+      "cappedPairs": 7284
+    },
+    {
+      "m": 40,
+      "r": 1,
+      "best": null,
+      "rawSlices": 19,
+      "cappedSlices": 4,
+      "supportSlices": 0,
+      "rawPairs": 10983,
+      "cappedPairs": 7284
+    },
+    {
+      "m": 40,
+      "r": 3,
+      "best": null,
+      "rawSlices": 19,
+      "cappedSlices": 4,
+      "supportSlices": 0,
+      "rawPairs": 10983,
+      "cappedPairs": 7284
+    }
+  ]
+}
