@@ -18,7 +18,7 @@ Every fractional nonnegative dual-support packing of total mass q also obeys q<=
 
 Equivalently for an integer q>=0, the real forcing polyhedron {w>=0: sum_{i in A} w_i>=q for every A in C} equals q P_dual + R^n_{>=0}. For q>0 take a fractional packing of total mass >=q, rescale it down to q, and use its weighted average as point of P_dual; reverse inclusion by exact-one intersection. At q=0 use the nonnegative orthant. Every integer point of this polyhedron dominates the sum of q dual-support incidence vectors. This is a capacitated covering/packing theorem, complementary to the earlier equality-slice Newton polytope theorem.
 
-For finitely many distinct primes and independently specified lower bounds w^(p), the simultaneous guaranteed valuation floors are coordinatewise g_T(w^(p)); they can all be attained together by CRT, since for each p the minimizing labels specify residues modulo p^(g_T(w^(p))+1) and one may enlarge the local modulus to preserve every required leaf divisor. Positive representatives then preserve both lower bounds and exact root valuations. No analogous independence is claimed under upper magnitude bounds or shared variables.
+For finitely many distinct primes and independently specified lower bounds w^(p), the coordinatewise guaranteed floors g_T(w^(p)) are simultaneously attainable by the [fixed-divisor fold's CRT witness principle](../general-prime-fixed-divisor-fold/README.md), applied at each p to x_i=p^{w_i^(p)}(1+z_i). The local floor is identified in §1. No analogous independence is claimed under upper magnitude bounds or shared variables.
 
 ## 3. Nonforcing complexes and their homotopy type
 
