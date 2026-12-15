@@ -22,37 +22,29 @@ A least pure counterexample N=2^k with saving e≥1 has an additive optimal root
 
 3.1 Exact charge decomposition
 
-Fix an integer T≥6. In an optimal expression retain both children of a multiplication, retain the larger child Y of each addition d+Y>T with d≤Y, and stop at retained values t≤T. The exact defect identity is
+Use the canonical proof in [Order–defect theorem audit, §1](order-defect-theorem-audit.md#1-uniform-correction-forests). At cutoff T≥6, retaining both product branches and the larger summand Y of each sum d+Y>T gives
 
-δ(F)=Σᵢ [C(dᵢ)−3 log₃(1+dᵢ/Yᵢ)] + Σⱼ δ(tⱼ).
+δ(F)=Σᵢ [C(dᵢ)−3 log₃(1+dᵢ/Yᵢ)] + Σⱼ δ(tⱼ),
 
-Every recorded correction has charge at least γ_T=1−3log₃(1+1/T)>0. If d=1 then Y≥T; if d=2 then Y≥T−1 and the charge is ≥1 for T≥6; otherwise C(d)≥3 and d≤Y gives a charge ≥3−3log₃2>1. Hence a defect ceiling D implies q≤D/γ_T and Σ C(dᵢ)≤D+3q log₃2.
-
-The zero-defect stops are exactly powers 3^j with j≥1, since n³=3^{C(n)}. Among the remaining finitely many stops t≤T, let α_T be their minimum positive defect. At most D/α_T positive-defect stops occur. All zero-defect stops can be aggregated into powers of three in their multiplicative regions.
+where tⱼ are the stopped values. Every correction charge is at least γ_T=1−3log₃(1+1/T)>0. Thus q≤D/γ_T, total correction cost M≤D+3q log₃2, and at most D/α_T positive-defect stops occur, with α_T the minimum positive defect of a value ≤T.
 
 3.2 Uniform forest enumeration
 
-Collapse maximal retained multiplicative regions. Each correction vertex i carries a discarded value dᵢ, a bounded-resource coefficient Bᵢ and a ternary exponent vᵢ; its value is Vᵢ=dᵢ+Bᵢ3^{vᵢ}∏_{j child of i}Vⱼ. The external region has F=B₀3^{v₀}∏_{i root}Vᵢ. Empty products are one. The shape may be treated as a plane forest with q correction vertices and one virtual external root.
+The audit proves that the coefficient-labelled forest count is exp(O_T(D+1)) uniformly in D. Its region formula is Vᵢ=dᵢ+Bᵢ3^{vᵢ}∏_{j child of i}Vⱼ, with F=B₀3^{v₀}∏_{i root}Vᵢ. The internal exponents are ≤H for h(F)≤H; LTE bounds the external exponent by O(1+ln X) choices when ord_F(2)≤2X, and it vanishes for gcd(F,6)=1.
 
-The number of shapes is at most 4^{q+1}. With m positive-defect stops, ordered region assignments are bounded by binom(m+q,q)≤2^{m+q}, and stop labels by T^m. The total correction cost M is O_T(D); ordered positive cost lists have at most 2^{⌊M⌋+1} possibilities, and the correction values for a list (cᵢ) have at most ∏3^{cᵢ/3}≤3^{M/3} choices. Summing over q,m proves that the number of coefficient-labelled forest shapes is at most exp(K_T(D+1)), uniformly in D.
-
-This is the essential uniformity improvement over simply invoking finiteness for fixed defect. All remaining unbounded parameters are q regional ternary exponents and one external exponent. For h(F)≤H, each internal exponent is at most H. If F is odd and d=ord_F(2)≤2X, then F|2^d−1; LTE gives v₃(F)=0 for odd d and v₃(F)≤1+v₃(d) otherwise. Thus v₀ has O(1+ln X) possibilities. If gcd(F,6)=1, v₀=0.
-
-Uniform counting theorem. For X≥2, H≥1 and D≥0, the number of odd F>1 with δ(F)≤D, h(F)≤H and ord_F(2)≤2X is at most O_T(1+ln X) exp(K_T(D+1))(1+H)^{D/γ_T}. For integers coprime to six, the analogous height-defect count omits the logarithmic factor.
+Uniform counting theorem. For X≥2, H≥1 and D≥0, the number of odd F>1 with δ(F)≤D, h(F)≤H and ord_F(2)≤2X is at most O_T(1+ln X) exp(K_T(D+1))(1+H)^{D/γ_T}. For integers coprime to six the analogous height-defect count omits the logarithmic factor. The audit contains the full combinatorial count, not just a fixed-D finiteness claim.
 
 4. Sparse exceptional orders and simultaneous Mersenne divisors
 
-Fix 0<η<1. Call F bad if δ(F)ln(2+h(F))<(1−η)ln ord_F(2). For X≤d≤2X, d≤F<2^d implies log₂X≤h(F)≤2X. On each dyadic height bin H/2<h≤H, bad integers have δ≤D_H=(1−η)ln(2X)/ln(2+H/2). Uniformly D_H=O(ln X/ln ln X) and ln(1+H)/ln(2+H/2)=1+O(1/ln ln X).
-
-For any 0<ρ<η, choose a fixed cutoff T sufficiently large that (1−η)/γ_T<1−η+ρ/2. The logarithm of the count in each bin is then ≤(1−η+ρ/2+o(1))ln X, and there are O(ln X) bins. Consequently
+Fix 0<η<1. Call F bad if δ(F)ln(2+h(F))<(1−η)ln ord_F(2). [Audit §2](order-defect-theorem-audit.md#2-sharp-exceptional-count) combines the uniform forest count with dyadic height bins to prove, for every 0<ρ<η,
 
 # {bad F : X≤ord_F(2)≤2X}=O_{η,ρ}(X^{1−η+ρ}).
 
-This counts integers, not only distinct orders. If E denotes the set of bad orders, dyadic summation gives Σ_{d∈E,d≥Y}1/d=O_{η,ρ}(Y^{−η+ρ}). The number of k≤X divisible by any such order is at most Σ⌊X/d⌋. Hence except for a proportion O(Y^{−η+ρ}), every divisor F>1 of 2^k−1 whose order is at least Y obeys
+This counts integers, not only distinct orders. For the set E of bad orders the same proof gives Σ_{d∈E,d≥Y}1/d=O_{η,ρ}(Y^{−η+ρ}). Except for a proportion O(Y^{−η+ρ}), all divisors F>1 of 2^k−1 with order at least Y obey
 
 C(F)≥3log₃ F+(1−η)ln ord_F(2)/ln(2+h(F)).
 
-A threshold Y(X)→∞ produces density one on initial intervals. A nondecreasing intrinsic threshold g(k)→∞ gives the same result by ignoring k<√X and using g(√X). A fixed threshold only bounds exceptional upper density; it need not give density zero. No density-one theorem is a finite certificate at k=141.
+A growing threshold Y(X)→∞ or intrinsic nondecreasing g(k)→∞ gives density one; fixed Y only bounds the exceptional upper density. This is not a finite certificate.
 
 4.1 Prime indices
 
@@ -80,11 +72,11 @@ If all atoms are eligible and pairwise coprime, ord(F_I)=lcmᵢ∈I ord(Fᵢ), s
 
 6.1 Fundamental sublinear obstruction
 
-For every eligible group, ord(F_I)≤F_I and h(F_I)≥log₂Y. Thus w(I)≤[(1−η)ln2/ln(2+log₂Y)]h(F_I). Binary height is additive on all products; fractional capacity implies Σ_I λ_I h(F_I)≤Σᵢh(Fᵢ). Therefore the optimized high-order packing L satisfies
+[Audit §4](order-defect-theorem-audit.md#4-fractional-packing-valid-but-provably-sublinear) proves that for eligible groups of order ≥Y, w(I)≤[(1−η)ln2/ln(2+log₂Y)]h(F_I). Additivity of height and the packing capacity give
 
 L≤[(1−η)ln2/ln(2+log₂Y)] k = o(k) as Y→∞.
 
-This is a rigorous limitation of the present price function, not simply a missing proof: it cannot force a linear defect penalty in pure powers, even with overlapping cuts. The corresponding mixed upper bound uses a+b log₂3 in place of k. It is sublinear in a when a and b are comparable, but does not exclude the regime b≫a. A stronger obstruction must charge regional arithmetic structure, combine independent defect floors, or use additional nonadditive information.
+This is an upper bound on the method's strength, not a missing proof. The mixed version uses a+b log₂3 instead of k and is sublinear in a for comparable a,b, but does not resolve b≫a. The original repeated arguments in §§3–4 and 6.1 are [preserved in Git](https://github.com/nazobayrak/Integer-Complexity/blob/26d0928fdff7216d7f8528100a16fde72d5445be/arithmetic-trees/integer-complexity-order-defect-theory-divisor-obstructions-and-current-frontier.md).
 
 7. Connections to the structural theory
 
