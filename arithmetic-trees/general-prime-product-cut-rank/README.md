@@ -1,0 +1,19 @@
+# Exact rectangle cost and Smith rank of a product residue cut
+
+The [two-slot obstruction at a single prime power](https://github.com/nazobayrak/Integer-Complexity/tree/5c32332dd913db533031ce95a0171ad245378e43/arithmetic-trees/general-prime-repeated-slot-degree-bound) concerns xy=0 mod p^q. This synthesis handles every residue and composite modulus, and separates global cut structure from individual weighted queries.
+
+For fixed modulus M≥2 and residue t, take the 0/1 cut matrix with rows x and columns y over all residues and entry 1 iff xy=t mod M. Factor M=∏p^q. For each prime-power component let h=min(q,v_p(t)). Then the minimum number of all-1 rectangles that cover its 1 entries, and its matrix rank over **every** field, both equal
+```
+∏ R(p,q,h),   R(p,q,q)=q+1,   R(p,q,h)=(h+1) φ(p^(q−h)) when h<q.
+```
+The integer matrix has only 1 as nonzero Smith invariant factors. This holds for the full residue universe: restricting to an actual finite option menu preserves the upper bounds but can lose equality.
+
+**Nonzero prime-power component.** A row in a match has i=v_p(x)≤h. A matching y must have valuation h−i. Write x=p^i u, y=p^(h−i)v, with u,v units. After dividing p^h, u·v=t/p^h mod p^(q−h), so the pair (i,u residue) selects exactly one compatible right class. Conversely any values in these classes match. See Venema's [elementary congruence notes](https://sites.calvin.edu/tmk5/courses/m256/S15/VenemaNotes2015.pdf#page=38) for the standard gcd/unit criterion used here. This exhibits disjoint blocks (including disjoint row and column projections), and one representative from each gives an identity submatrix in matched order.
+
+**Zero prime-power component.** The valuation threshold i+j≥q is covered by q+1 rectangles indexed by i=0,...,q: left valuation≥i and right valuation≥q−i. On witnesses x=p^i and y=p^(q−j), the entry is 1 iff i≥j. Treat p^q as 0 in the residue universe; the core is lower triangular with diagonal 1. The corresponding rows have at most q+1 distinct patterns.
+
+**Combine by CRT.** Row and column reindexing makes the joint matrix the Kronecker product of local matrices. The Cartesian rectangle cover gives the product upper bound on Boolean rectangle number. The witnesses form a lower triangular submatrix with 1 on the diagonal in lexicographic order: every above-diagonal pair fails in its first differing component. Hence a rectangle cannot cover two designated diagonal witnesses, giving the product lower bound. For ordinary rank and Smith factors, each local cover writes the matrix as a sum of R integral rank-one matrices: in the zero component use rows with valuation exactly i and columns with valuation≥q−i, rather than overlapping left thresholds. The tensor product of these decompositions supplies the rank upper bound. The displayed minor has determinant 1, forcing equality over all fields and forcing the product of all nonzero Smith factors to be 1.
+
+**Costs and scope.** For M=144=16·9, the cut sizes at t=0,12,1 are respectively 15,24,48. Yet for any fixed x the admissible y is always empty or a single congruence class per prime, by the affine criterion. Thus the [prior weighted range index](https://github.com/nazobayrak/Integer-Complexity/tree/4b19599d5e20d1fe9dcafd7a024b94a386adf3db/arithmetic-trees/general-prime-two-factor-rectangle-join) can query one rectangle per row in the two-prime case without building the whole cut. This is a result about prime levels, exact Boolean rectangle partitions and ordinary rank, not signed approximate wire cost. No transfer to arbitrary additive mixed trees or minimum literal-one formulas is claimed.
+
+**Replay.** `node replay.js | cmp - results.json`. Exact enumeration covers 219 local target/level instances, 926,859 local cells, 321,184 local core entries, and 35,205 CRT core entries.
