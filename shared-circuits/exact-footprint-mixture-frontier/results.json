@@ -1,0 +1,40 @@
+{
+  "result": {
+    "2": {
+      "exactSupportThreshold": "7/2",
+      "normalizedDiagFloor": 60,
+      "scale": 30
+    },
+    "3": {
+      "exactSupportThreshold": "408/385",
+      "normalizedDiagFloor": 20,
+      "scale": 8
+    },
+    "4": {
+      "exactSupportThreshold": "1101/3308",
+      "normalizedDiagFloor": 15,
+      "scale": 4
+    }
+  },
+  "affine": [
+    [
+      "13232/1101",
+      "16880/1101"
+    ],
+    [
+      "1136/93",
+      "1400/93"
+    ],
+    [
+      "233/19",
+      "15/1"
+    ]
+  ],
+  "breakpoints": [
+    "56/79",
+    "17/19"
+  ],
+  "syndromeChecks": 405216,
+  "dualRows": 56,
+  "coverStates": 32720
+}
