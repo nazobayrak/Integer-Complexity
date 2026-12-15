@@ -325,3 +325,23 @@ The older first-alternative-only coalition criterion in [fractional compatibilit
 ## Five-factor dependency consolidation
 
 Expanded [the existing ternary digit and sparse-factor map, §5](ternary-digits-growth-shells-and-sparse-factors.md#5-five-factor-proof-dependency-and-current-scope). Centralized two repeated band lifts and the quartic nine-point forest classification; updated two superseded scope statements. The separated four-high theorem covers the equal-high case, but depends on its algebraic lemmas, so retain that proof. Comparable repeated-interior, distinct-slope and nine-point regimes retain their individual hypotheses. No whole files removed, no numerical cutoff or historical replay executed.
+
+
+## Twelfth pass — least-counterexample descent and factor extraction
+
+For a hypothetical least pure dyadic failure N=2^k, write C(N)=2k−s, s≥1. Pure minimality gives C(2^(k−j))=2(k−j) for 1≤j<k; do not assume the same for arbitrary proper even subtrees or mixed smooth integers. The quotient 1 costs one if used as a summand and may be omitted only as a multiplicative identity.
+
+| Canonical source | Distinct proof obligation |
+|---|---|
+| [First counterexample](../../dyadic-theory/first-counterexample.md) | Additive-root necessity, dominant product, E/U/P classification, hard-halving descent and affine repair budget. |
+| [Marked-factor extraction](../../integer-complexity/marked-faces-and-factor-extraction.md) | Minimum marked degree j certifies exposure of 2^j at cost 2j; signed coefficient divisibility and carry constraints on a surviving face. Numerical divisibility alone does not provide this operation. |
+| [Root correction extraction](../../integer-complexity/extraction-and-the-cost-of-the-root-correction.md) | At N=d+B, a cost-preserving extraction from B imposes C(d/2^j)≥C(d)+s and hence 2q+c(w)−C(d)≥2j+s when d=2^q w and d/2^j>1. Keep the separate treatment of a literal unit. |
+| [Even-root one-summand repair](../../integer-complexity/halving-an-even-root-by-keeping-one-summand.md) | Exact repairs with discrepancy D=U(y−x), conditional upper/lower-side correction costs, half-difference obstruction, and moving a multiple of a displayed factor before halving. Its repeated hard-node descent now invokes the first-counterexample proof. |
+| [Disjoint halving routes](../../integer-complexity/disjoint-halving-routes.md) | Robust signed valuation r equals terminal-disjoint route packing number. Each route satisfies the paired rounding gain bound; the resulting conditional leaf budget is 9r≤2k−s. The disjointness proof is essential. |
+| [Hard-halving defect](../../dyadic-theory/least-counterexample-hard-halving-defect.md) | Sharp global defect minima for hard even values (with exact small base check), low-defect necessary forms, and a valuation-sensitive envelope. This applies beyond dyadic endpoints, but does not imply that every such form is hard. |
+| [Boolean restrictions](../../dyadic-theory/combinatorial-minimum-counterexamples.md) | General leaf-deletion spectrum excludes halving for a least counterexample; nonoptimal power-of-two displays need not admit any halving restriction. |
+| [Sharp affine-pruning synthesis](../../dyadic-theory/synthesis-minimal-counterexample.md) | Complete-cut ratio bound M(d) and stronger conditional exponent-distance table, with d counting actual leaves saved after simplification. This is not the arbitrary-deletion bound and does not permit editing both multiplication children. |
+
+The central cost test is that a rewrite from N to N/2 cannot save more than 2−s leaves. A route, a signed evaluation, a numerical factor, and a Boolean restriction are different operations; the proof of a rewrite with a cost bound must identify the actual tree construction. The sharp affine-pruning ratio is attained on reduced displays, not necessarily on optimal displays. No conclusion that a least counterexample exists or that its E/U/P cases are exhausted by any one sieve follows.
+
+Pruning: the repeated minimal hard-node descent was removed from the even-root repair note in favor of its canonical proof; unique repair inequalities, the half-difference defect test and all other distinct results were retained. The root extraction note now explicitly links its formal hypothesis to the marked-factor lemma. Four stale workspace-local links in those two notes were replaced with repository-relative links. No full files or replay code removed; no numerical replays rerun.
