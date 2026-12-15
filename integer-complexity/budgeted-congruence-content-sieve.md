@@ -59,12 +59,7 @@ Proof of addition: no nonconstant support occurs in both disjoint-variable opera
 
 At the root P=F(A+DY), the answer is G_S=gcd(g[1],...,g[S]). Compute the entire filtration G_0=0, G_j=gcd(G_{j−1},g[j]) in one pass. Each node needs only S+1 entries and a naive product requires O(S²) integer multiplications and gcd operations. Thus for a formula of n nodes the operation count is O(n S²) (bit lengths matter separately). This is pseudo-polynomial in the numerical slack S, not an exponential monomial enumeration. No prime factorization or enumeration of exponent tuples is needed. The read-once hypothesis is indispensable to the simple recurrence; for general multilinear sums with overlapping variables, coefficients of the same support may combine and the displayed gcd recurrence need not be exact.
 
-There is a faster unbudgeted special case. For each node keep (a,g), its value at all base coordinates and the gcd of differences across its independent domain. For disjoint variables the identities are
-
-    (a,g)+(b,h) = (a+b, gcd(g,h)),
-    (a,g)·(b,h) = (ab, gcd(bg,ah,gh)).
-
-This follows from the preceding coefficient argument or by using the basepoint and mixed differences. Singleton domains use g=0. For a variable restricted to an arbitrary nonempty finite set of exponents E, let r=min E and d=gcd{e−r:e∈E}; its pair is (3^r,3^r(3^d−1)) when d>0, and (3^r,0) when E is a singleton. The exponent gcd identity follows from the Euclidean algorithm on 3^u−1. This exact two-number recursion applies to independent domains, not a shared budget. The weighted-array recursion recovers the stronger budgeted result.
+There is a faster unbudgeted special case: retain the base value a and gcd g of differences over each independent domain. Use the [canonical two-state fixed-divisor fold](../arithmetic-trees/general-prime-fixed-divisor-fold/README.md), (a,g)+(b,h)=(a+b,gcd(g,h)) and (a,g)*(b,h)=(ab,gcd(bg,ah,gh)). For arbitrary independent finite domains the same rule follows from the mixed difference (x-a)(y-b)=xy-bx-ay+ab using the legal basepoint combinations, even without progression parametrization. Singleton domains use g=0. For a variable restricted to an arbitrary nonempty finite set of exponents E, let r=min E and d=gcd{e−r:e∈E}; its pair is (3^r,3^r(3^d−1)) when d>0, and (3^r,0) when E is a singleton. The exponent gcd identity follows from the Euclidean algorithm on 3^u−1. This exact two-number recursion applies to independent domains, not a shared budget. The weighted-array recursion recovers the stronger budgeted result.
 
 ## 4. A new complexity price: the divisibility filtration
 
