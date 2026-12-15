@@ -24,8 +24,15 @@ A small unit-free example is L=7,p=3,s=1: the sharp joint maximum is 9, witnesse
 
 Scope: this is a bound on formulas conditioned on an actual witness, not a proof about a target integer’s optimal formula unless the resources are independently justified. It does not identify s with the project’s minimum ternary-link face size τ. If either resource is completely free, maximizing over it recovers the corresponding marginal envelope; no solver speedup is claimed. Next: apply it to actual residual skeletons with a witnessed maximal face and provable multiplication-count restrictions from their projected graph, rather than assume those restrictions from the target.
 
-Earlier lane note: growth without unit products
+## Canonical growth-envelope reading order
 
-Residual skeleton XXXII: maximal-face-only envelope
+| Constraint | Exact result and proof |
+|---|---|
+| Fixed leaf and gate counts | [Balanced block normalization](general-arithmetic-theory-sharp-growth-by-gate-count.md), including coefficientwise derivative domination. |
+| Additive root and minimum operand h | [Sharp additive-root envelope](general-arithmetic-theory-sharp-additive-root-bound-with-gate-counts.md), discrete-convex endpoint scan. |
+| Exclude multiplication by one at an additive root | [Unit-product correction](general-arithmetic-theory-eliminating-unit-products-in-gate-signatures.md), exact feasibility and unchanged positive maximum on feasible profiles. |
+| Fix actual maximal independent set size s as well as gate counts | This note; the earlier normalization is refined to one piece per witness vertex. |
+| Fix s but free the gate counts | [Residual skeleton XXXII, §3](../integer-complexity/residual-skeleton-xxxii.md#3-sharp-coefficient-mass-bound-at-fixed-witness-size): maximize each inner block product over its free gate count. The projection and ternary coefficient-mass sieve are distinct results retained there. |
+| Impose a residue as well | [Exact residue-face recurrence](../intersections/residue-face-envelope.md), with g=p−1. The modulus-one state equals this envelope in the unrestricted convention. Balanced normalization does not preserve residues or exact output. |
 
-David Eppstein, Integer complexity and cographs (the complementary maximal-clique formulation)
+These results concern literal-one trees and fixed displayed resources, not arbitrary weighted labels. No target exclusion follows without justified constraints on its resources. Each historical independent check remains in its original note. The [complementary maximal-clique convention](https://11011110.github.io/blog/2026/07/19/integer-complexity-cographs.html) exchanges join and disjoint union.
