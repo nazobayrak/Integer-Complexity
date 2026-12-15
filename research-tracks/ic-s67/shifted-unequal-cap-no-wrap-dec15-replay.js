@@ -1,0 +1,6 @@
+"use strict";
+function criterion(s,L,C){let a=s.slice().sort((x,y)=>y-x),v=0;for(let k=1;k<=a.length;k++){v+=a[k-1];if(v>L.reduce((z,l,j)=>z+Math.min(C[j],k*l),0))return false}return a.every(x=>x>=0)}
+function brute(s,L,C){let rem=C.slice();function row(i){if(i===s.length)return true;function col(j,left){if(j===L.length)return left===0&&row(i+1);for(let x=0;x<=Math.min(left,L[j],rem[j]);x++){rem[j]-=x;let yes=col(j+1,left-x);rem[j]+=x;if(yes)return true}return false}return col(0,s[i])}return row(0)}
+let checks=0;for(let a=1;a<=3;a++)for(let b=1;b<=3;b++)for(let c=1;c<=3;c++)for(let u=0;u<=2*a;u++)for(let v=0;v<=2*b;v++)for(let w=0;w<=2*c;w++)for(let x=0;x<=a+b+c;x++)for(let y=0;y<=a+b+c;y++){let s=[x,y],L=[a,b,c],C=[u,v,w];if(criterion(s,L,C)!==brute(s,L,C))throw Error("mismatch");checks++}
+let endpoints=[];for(let c=0;c<=4;c++){let L=[4,3,4],C=[5,3,c],s=[11,1];let a=criterion(s,L,C),b=brute(s,L,C);if(a!==b||a!==(c===4))throw Error("endpoint");endpoints.push({C,coexist:a})}
+console.log(JSON.stringify({checks,endpoints}));
