@@ -302,3 +302,26 @@ Pruning: removed the redundant conservative gap derivation in the original integ
 ## Inverse precision and finite-level recovery pruning
 
 The weaker inverse-precision catalogue proof is now a corollary of the [born-subset theorem](../../arithmetic-trees/prime-hypergraph-transfer.md#1-unconditional-finite-catalogue-improvement); the ray slope criterion in Chapter XV cites the stronger [Chapter XVI theorem](../../arithmetic-trees/attainment-finite-generation-and-precision-barriers.md#1-ray-criterion-corrected). Original proofs: [XII](https://github.com/nazobayrak/Integer-Complexity/blob/0d08574a9a35622f45706ca02001fea0d51265ab/arithmetic-trees/inverse-precision-duality.md) and [XV](https://github.com/nazobayrak/Integer-Complexity/blob/0d08574a9a35622f45706ca02001fea0d51265ab/arithmetic-trees/critical-precision-and-uniform-stabilization.md). The cofactor note uses the canonical perturbation recurrence; the older hole example and inverse-precision note now link the complete uniform six-prime classification, without claiming the arbitrary-real-weight optimum or ordinary complexity classification. Net 730 characters removed across four source files, excluding this audit entry; no files created or deleted and no numerical replay. Independent checks and cofactor-specific catalogue proofs retained.
+
+
+## Eleventh pass — growth shells and exact inverse membership
+
+Use H_b(θ)={n:C(n)≤b, n>θE(b)}, where E is the usual exact-budget integer-break maximum. Exact-b attainability equals at-most-b attainability by padding with unit factors, but shell membership proves minimality only when the previous-budget maximum is below the shell. The strict inequality matters at transition thresholds.
+
+| Canonical source | Scope |
+|---|---|
+| [Four-fifths shell](../../integer-complexity/four-fifths-growth-shell/README.md) | Exact bounded lists (two or three values for b≥9), ternary periodicity; predecessor dependency for several lower shells. |
+| [Three-quarters shell](../../integer-complexity/three-quarters-growth-shell/README.md) | Finite prefix plus at most one large atom 3^j+1; exact complexity b and linear width along class b≡1 mod 3. |
+| [Two-thirds shell](../../integer-complexity/two-thirds-growth-shell/README.md) | Large unit-additive predecessors from four-fifths lists, small cutoff eight; budget membership need not imply minimality. |
+| [Five-eighths shell](../../integer-complexity/five-eighths-growth-shell/README.md) and [three-fifths shell](../../integer-complexity/three-fifths-growth-shell/README.md) | Cutoff eleven, one large unit atom; the lower threshold requires the additional atom 65 at cost 13. The shared nonunit root caps now have one proof reference. |
+| [Above 9/16](../../integer-complexity/linear-shells-above-nine-sixteenths/README.md) | Earlier width range, superseded in scope by the half-transition theorem, but explicit seven-twelfths grammar and matched replay retained. |
+| [Half-transition theorem](../../integer-complexity/half-growth-shell-width-transition/README.md) | General O_θ(b) exact candidate grammar for fixed θ>1/2; O(b²) at θ=1/2 with matching quadratic family along b≡2 mod 3. |
+| [Leading coefficients](../../integer-complexity/linear-growth-shell-leading-coefficients/README.md) | Explicit slopes above 3/5, for distinct values not formula counts. |
+| [Eventual affine residue counts](../../integer-complexity/eventual-affine-residue-shell-counts/README.md) | Exact eventual affine counts for θ>1/2 at each fixed modulus and period class; no universal explicit onset provided. |
+| [Eight-fifteenths exact ledger](../../integer-complexity/exact-eight-fifteenths-shell/README.md) | Explicit disjoint membership compiler and counts 9K−6, 20K−45, 13K−11 at b=3K+s, K≥120; direct query avoids scanning the exponent interval. |
+
+The general linear-width theorem supersedes the earlier 9/16 range, not its specific finite-prefix enumeration. The eventual affine theorem establishes the existence of constant scalar offsets (modulus one) but does not certify the numerical offsets of the earlier finite leading-coefficient replay. At 8/15 the explicit ledger supplies such a certified onset and offsets. At θ=1/2 the quadratic lower family is along a specific budget class, not a statement of quadratic growth in every class.
+
+The old factor-5199 comparisons use a retired 14-ID control; their overlap with mod-8/27/32 maxima must not be mistaken for new frontier closures. The half-transition note's four extra allocations were relative to a different light eight-root baseline, not the strongest certificate. No new dyadic lower bound follows from these consolidation edits.
+
+One duplicate root-cap derivation pruned and two supersession/precision annotations added; exact shell grammars, finite boundary exceptions, inverse ledgers and matched replay code preserved. No whole files removed and no numerical replays rerun.
