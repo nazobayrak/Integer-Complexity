@@ -14,9 +14,9 @@ Enumeration over all reduced unordered trees through 15 leaves produced counts 1
 
 ## 2. Newton polytope and dual tree
 
-Return to ALL independent-leaf trees, without distributional reduction. Let G be the interaction cograph, edges exactly multiplicative LCA. A monomial support of F is precisely a maximal clique of G (maximal by inclusion, not necessarily maximum cardinality). Proof by induction: at sum/disjoint union a maximal clique lies in one child and is maximal there; at product/graph join a maximal clique is the union of one maximal clique in each child. The polynomial has coefficient 1 on each of these supports, by independent variables and uniqueness of the recursive decomposition. Swapping + and * gives a dual tree whose supports are the maximal independent sets of G. Write C for maximal cliques and I for maximal independent sets.
+Return to ALL independent-leaf trees, without distributional reduction. Let G be the interaction cograph, edges exactly multiplicative LCA. The [canonical cotree lemma (§1)](https://github.com/nazobayrak/Integer-Complexity/blob/cd1b838ef4ef2d28031140c2d5a3d0d92c679bf8/dyadic-theory/graph-theory-incidence-and-matroid-framework.md#1-the-cotree-and-graph-packing-duality) identifies monomial supports with maximal cliques (by inclusion), each with coefficient 1. Swapping + and * gives the dual tree with maximal independent sets as supports. Write C and I for these families.
 
-Theorem A. Every C in C and I in I intersect in exactly one vertex. Proof: at graph union C chooses one child while I chooses a maximal independent set in every child; at graph join the roles reverse. Induct from a singleton.
+Theorem A (inherited from the same lemma). Every C in C and I in I intersect in exactly one vertex.
 
 Let P_T=conv{1_C:C in C} be the Newton polytope. Then
 P_T = { x in R^n : x>=0, sum_{i in I} x_i=1 for every I in I }.
