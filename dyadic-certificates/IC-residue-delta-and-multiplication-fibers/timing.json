@@ -1,0 +1,188 @@
+{
+  "729": {
+    "2": [
+      {
+        "m": 729,
+        "t": 258,
+        "mode": 2,
+        "setup": 0.0371526,
+        "compute": 11.5985,
+        "write": 0.0537478,
+        "rssKiB": 21308,
+        "adds": 421214,
+        "products": 736233980,
+        "preAdd": 16641,
+        "preProduct": 9266456,
+        "orderedStops": 9005906
+      },
+      {
+        "m": 729,
+        "t": 258,
+        "mode": 2,
+        "setup": 0.0133821,
+        "compute": 13.9749,
+        "write": 0.0811056,
+        "rssKiB": 21308,
+        "adds": 421214,
+        "products": 736233980,
+        "preAdd": 16641,
+        "preProduct": 9266456,
+        "orderedStops": 9005906
+      }
+    ],
+    "4": [
+      {
+        "m": 729,
+        "t": 258,
+        "mode": 4,
+        "setup": 0.0336153,
+        "compute": 10.5243,
+        "write": 0.0345526,
+        "rssKiB": 21308,
+        "adds": 261442,
+        "products": 620743124,
+        "preAdd": 16641,
+        "preProduct": 8465429,
+        "orderedStops": 8392919
+      },
+      {
+        "m": 729,
+        "t": 258,
+        "mode": 4,
+        "setup": 0.0103098,
+        "compute": 12.4795,
+        "write": 0.0689012,
+        "rssKiB": 21308,
+        "adds": 261442,
+        "products": 620743124,
+        "preAdd": 16641,
+        "preProduct": 8465429,
+        "orderedStops": 8392919
+      }
+    ]
+  },
+  "625": {
+    "2": [
+      {
+        "m": 625,
+        "t": 258,
+        "mode": 2,
+        "setup": 0.00891236,
+        "compute": 11.4739,
+        "write": 0.0324347,
+        "rssKiB": 21308,
+        "adds": 242390,
+        "products": 722688311,
+        "preAdd": 16641,
+        "preProduct": 8011510,
+        "orderedStops": 7431912
+      },
+      {
+        "m": 625,
+        "t": 258,
+        "mode": 2,
+        "setup": 0.0315411,
+        "compute": 13.2242,
+        "write": 0.0397949,
+        "rssKiB": 21308,
+        "adds": 242390,
+        "products": 722688311,
+        "preAdd": 16641,
+        "preProduct": 8011510,
+        "orderedStops": 7431912
+      }
+    ],
+    "4": [
+      {
+        "m": 625,
+        "t": 258,
+        "mode": 4,
+        "setup": 0.015853,
+        "compute": 11.3275,
+        "write": 0.0444033,
+        "rssKiB": 21308,
+        "adds": 171634,
+        "products": 637512876,
+        "preAdd": 16641,
+        "preProduct": 7222241,
+        "orderedStops": 6900111
+      },
+      {
+        "m": 625,
+        "t": 258,
+        "mode": 4,
+        "setup": 0.0356105,
+        "compute": 12.0784,
+        "write": 0.042966,
+        "rssKiB": 21308,
+        "adds": 171634,
+        "products": 637512876,
+        "preAdd": 16641,
+        "preProduct": 7222241,
+        "orderedStops": 6900111
+      }
+    ]
+  },
+  "432": {
+    "2": [
+      {
+        "m": 432,
+        "t": 258,
+        "mode": 2,
+        "setup": 0.00669738,
+        "compute": 6.34816,
+        "write": 0.0256839,
+        "rssKiB": 21308,
+        "adds": 308798,
+        "products": 389941330,
+        "preAdd": 16641,
+        "preProduct": 5650484,
+        "orderedStops": 5492459
+      },
+      {
+        "m": 432,
+        "t": 258,
+        "mode": 2,
+        "setup": 0.0289599,
+        "compute": 6.18139,
+        "write": 0.0307984,
+        "rssKiB": 21308,
+        "adds": 308798,
+        "products": 389941330,
+        "preAdd": 16641,
+        "preProduct": 5650484,
+        "orderedStops": 5492459
+      }
+    ],
+    "4": [
+      {
+        "m": 432,
+        "t": 258,
+        "mode": 4,
+        "setup": 0.0068146,
+        "compute": 4.07844,
+        "write": 0.0205589,
+        "rssKiB": 21308,
+        "adds": 174190,
+        "products": 247652586,
+        "preAdd": 16641,
+        "preProduct": 4976906,
+        "orderedStops": 4854643
+      },
+      {
+        "m": 432,
+        "t": 258,
+        "mode": 4,
+        "setup": 0.00430556,
+        "compute": 4.19235,
+        "write": 0.0305072,
+        "rssKiB": 21308,
+        "adds": 174190,
+        "products": 247652586,
+        "preAdd": 16641,
+        "preProduct": 4976906,
+        "orderedStops": 4854643
+      }
+    ]
+  }
+}

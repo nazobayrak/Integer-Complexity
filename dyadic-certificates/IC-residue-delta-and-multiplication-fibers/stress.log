@@ -1,0 +1,4 @@
+adeb33ecd75e98fc380afbf141137207c750259a7f68e7683afe5accb301f5c3  stress2
+adeb33ecd75e98fc380afbf141137207c750259a7f68e7683afe5accb301f5c3  stress4
+{"m":729,"t":399,"mode":2,"setup":0.0259829,"compute":31.1673,"write":0.096922,"rssKiB":21248,"adds":626510,"products":1853690867,"preAdd":39800,"preProduct":24473864,"orderedStops":24045277}
+{"m":729,"t":399,"mode":4,"setup":0.0348359,"compute":30.0873,"write":0.0841903,"rssKiB":22144,"adds":412829,"products":1584436688,"preAdd":39800,"preProduct":23155790,"orderedStops":22988891}

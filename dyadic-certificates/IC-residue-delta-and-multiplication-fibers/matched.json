@@ -1,0 +1,297 @@
+{
+  "moduli": [
+    64,
+    81,
+    125,
+    128,
+    169,
+    243,
+    256,
+    343,
+    432,
+    512,
+    625,
+    729
+  ],
+  "entries": 960113,
+  "control": "mode0 through budget 30",
+  "horizon": 258,
+  "files": [
+    {
+      "m": 64,
+      "rows": 259,
+      "entries": 16576,
+      "old": {
+        "adds": 21379,
+        "products": 29176560,
+        "preProduct": 925707,
+        "orderedStops": 818043
+      },
+      "delta": {
+        "adds": 16525,
+        "products": 26467366,
+        "preProduct": 810595,
+        "orderedStops": 739021
+      },
+      "quotient": {
+        "adds": 16525,
+        "products": 18503309,
+        "preProduct": 810595,
+        "orderedStops": 703864
+      }
+    },
+    {
+      "m": 81,
+      "rows": 259,
+      "entries": 20979,
+      "old": {
+        "adds": 36544,
+        "products": 23141307,
+        "preProduct": 1157725,
+        "orderedStops": 1115963
+      },
+      "delta": {
+        "adds": 26231,
+        "products": 22555826,
+        "preProduct": 1068949,
+        "orderedStops": 1057548
+      },
+      "quotient": {
+        "adds": 26231,
+        "products": 19629791,
+        "preProduct": 1068949,
+        "orderedStops": 1010937
+      }
+    },
+    {
+      "m": 125,
+      "rows": 259,
+      "entries": 32375,
+      "old": {
+        "adds": 41294,
+        "products": 89160607,
+        "preProduct": 1747029,
+        "orderedStops": 1541645
+      },
+      "delta": {
+        "adds": 32292,
+        "products": 85493399,
+        "preProduct": 1558599,
+        "orderedStops": 1446933
+      },
+      "quotient": {
+        "adds": 32292,
+        "products": 78753940,
+        "preProduct": 1558599,
+        "orderedStops": 1388601
+      }
+    },
+    {
+      "m": 128,
+      "rows": 259,
+      "entries": 33152,
+      "old": {
+        "adds": 44414,
+        "products": 84445297,
+        "preProduct": 1787166,
+        "orderedStops": 1617482
+      },
+      "delta": {
+        "adds": 33449,
+        "products": 79255084,
+        "preProduct": 1575746,
+        "orderedStops": 1491449
+      },
+      "quotient": {
+        "adds": 33449,
+        "products": 53490079,
+        "preProduct": 1575746,
+        "orderedStops": 1456216
+      }
+    },
+    {
+      "m": 169,
+      "rows": 259,
+      "entries": 43771,
+      "old": {
+        "adds": 58050,
+        "products": 134677871,
+        "preProduct": 2325735,
+        "orderedStops": 2050764
+      },
+      "delta": {
+        "adds": 43443,
+        "products": 128824407,
+        "preProduct": 2082975,
+        "orderedStops": 1932336
+      },
+      "quotient": {
+        "adds": 43443,
+        "products": 125565606,
+        "preProduct": 2082975,
+        "orderedStops": 1914219
+      }
+    },
+    {
+      "m": 243,
+      "rows": 259,
+      "entries": 62937,
+      "old": {
+        "adds": 155728,
+        "products": 161652725,
+        "preProduct": 3279289,
+        "orderedStops": 3185758
+      },
+      "delta": {
+        "adds": 96044,
+        "products": 157088844,
+        "preProduct": 3007947,
+        "orderedStops": 2996464
+      },
+      "quotient": {
+        "adds": 96044,
+        "products": 144087767,
+        "preProduct": 3007947,
+        "orderedStops": 2942380
+      }
+    },
+    {
+      "m": 256,
+      "rows": 259,
+      "entries": 66304,
+      "old": {
+        "adds": 97754,
+        "products": 207258353,
+        "preProduct": 3445969,
+        "orderedStops": 3178613
+      },
+      "delta": {
+        "adds": 69527,
+        "products": 197691833,
+        "preProduct": 3060498,
+        "orderedStops": 2978921
+      },
+      "quotient": {
+        "adds": 69527,
+        "products": 134967597,
+        "preProduct": 3060498,
+        "orderedStops": 2918181
+      }
+    },
+    {
+      "m": 343,
+      "rows": 259,
+      "entries": 88837,
+      "old": {
+        "adds": 126849,
+        "products": 413581494,
+        "preProduct": 4544746,
+        "orderedStops": 4208994
+      },
+      "delta": {
+        "adds": 90172,
+        "products": 395236982,
+        "preProduct": 4002934,
+        "orderedStops": 3909000
+      },
+      "quotient": {
+        "adds": 90172,
+        "products": 368376764,
+        "preProduct": 4002934,
+        "orderedStops": 3787559
+      }
+    },
+    {
+      "m": 432,
+      "rows": 259,
+      "entries": 111888,
+      "old": {
+        "adds": 308798,
+        "products": 389941330,
+        "preProduct": 5650484,
+        "orderedStops": 5492459
+      },
+      "delta": {
+        "adds": 174190,
+        "products": 352315252,
+        "preProduct": 4976906,
+        "orderedStops": 4972678
+      },
+      "quotient": {
+        "adds": 174190,
+        "products": 247652586,
+        "preProduct": 4976906,
+        "orderedStops": 4854643
+      }
+    },
+    {
+      "m": 512,
+      "rows": 259,
+      "entries": 132608,
+      "old": {
+        "adds": 209525,
+        "products": 536597663,
+        "preProduct": 6637102,
+        "orderedStops": 6129322
+      },
+      "delta": {
+        "adds": 143387,
+        "products": 515400230,
+        "preProduct": 5883835,
+        "orderedStops": 5763178
+      },
+      "quotient": {
+        "adds": 143387,
+        "products": 374816666,
+        "preProduct": 5883835,
+        "orderedStops": 5664710
+      }
+    },
+    {
+      "m": 625,
+      "rows": 259,
+      "entries": 161875,
+      "old": {
+        "adds": 242390,
+        "products": 722688311,
+        "preProduct": 8011510,
+        "orderedStops": 7431912
+      },
+      "delta": {
+        "adds": 171634,
+        "products": 699125939,
+        "preProduct": 7222241,
+        "orderedStops": 7088820
+      },
+      "quotient": {
+        "adds": 171634,
+        "products": 637512876,
+        "preProduct": 7222241,
+        "orderedStops": 6900111
+      }
+    },
+    {
+      "m": 729,
+      "rows": 259,
+      "entries": 188811,
+      "old": {
+        "adds": 421214,
+        "products": 736233980,
+        "preProduct": 9266456,
+        "orderedStops": 9005906
+      },
+      "delta": {
+        "adds": 261442,
+        "products": 716455371,
+        "preProduct": 8465429,
+        "orderedStops": 8452509
+      },
+      "quotient": {
+        "adds": 261442,
+        "products": 620743124,
+        "preProduct": 8465429,
+        "orderedStops": 8392919
+      }
+    }
+  ]
+}
