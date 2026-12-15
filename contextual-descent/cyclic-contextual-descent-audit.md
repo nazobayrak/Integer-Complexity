@@ -84,17 +84,7 @@ This extends the elementary previous bound; exact digit prices can be used in a 
 
 ## 5. Lemma C: cyclic averaging eliminates the subset search
 
-Arrange the m leaves as adjacent intervals of lengths w_i around a circle of circumference N=qH, in any order. For an offset s∈{0,...,H−1}, partition the circle into q consecutive intervals of length H with boundaries congruent to s modulo H. Intersections give a legal partition of Theorem B; if a leaf straddles the wraparound, count each connected intersection separately. All lengths are integers. Define E_H(w_i,R_i) as the expected cost of the pieces of leaf i, under a uniform offset. Exact counting gives
-
-$$H E_H(w,R)=\begin{cases}H-w+1+2\sum_{d=1}^{w-1}R(d),&w\le H,\\ (w-H+1)R(H)+2\sum_{d=1}^{H-1}R(d),&w>H.\end{cases}$$
-
-Proof: for w≤H, there are H−w+1 offsets with no interior boundary; the other w−1 offsets yield pieces d,w−d for each d=1,...,w−1 exactly once. For w>H, a full length-H interval can start at any of the w−H+1 integer positions inside the leaf, each occurring at exactly one offset. Each nonzero partial length d<H occurs once at each end. Endpoints coinciding with a boundary produce no zero-length piece. Linearity of expectation requires no independence among leaves.
-
-**Theorem C.** Every legal cut and known positive anchor H dividing N satisfy
-
-$$q[C(H)-F]\le\sum_i E_H(w_i,R_i).$$
-
-Indeed Theorem B holds for every offset and hence for their average. The result is independent of ordering, although a search over orders or offsets may find an even cheaper construction. An average below the anchor threshold is a certificate that at least one offset produces a contradiction; one can recover it by explicit enumeration or prefix-sum search. The formula also applies to weights greater than H, unlike the simpler corollary below.
+The cyclic fragment-counting identity and multiway averaging proof are consolidated in [Cyclic contextual partitions, Lemma A](cyclic-contextual-partition-lemmas.md#3-lemma-a--exact-cyclic-multiway-averaging). In the notation there, E_H(w,R)=P_H(w,R)/H. Thus for q=N/H and frozen skeleton cost F, every legal cut satisfies q[C(H)-F]<=sum_i E_H(w_i,R_i). The formula includes w>H, counts disconnected pieces separately, and is independent of carrier order after averaging. A strict violation yields an actual cheaper bin at some phase, not an abstract fractional allocation. The original repeated proof is [retained at the pinned input commit](https://github.com/nazobayrak/Integer-Complexity/blob/d135030db4208f21f105384094533c0d1191c273/contextual-descent/cyclic-contextual-descent-audit.md). The bounded-carrier consequence and cut optimizer below remain as a cheap specialized screen; the later digit-sensitive and signed-window theorems improve different aspects of its cost model.
 
 ### Closed form for bounded carriers
 
