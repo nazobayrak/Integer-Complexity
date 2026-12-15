@@ -1,0 +1,48 @@
+{
+  "B": 135,
+  "checked": 78,
+  "structured": 79882,
+  "other": 42482,
+  "endpoints": [
+    {
+      "b": 128,
+      "t": 42,
+      "exactShell": 2236,
+      "product": 420,
+      "nested": 861,
+      "remainder": 955
+    },
+    {
+      "b": 130,
+      "t": 42,
+      "exactShell": 4872,
+      "product": 1260,
+      "nested": 2583,
+      "remainder": 1029
+    },
+    {
+      "b": 131,
+      "t": 43,
+      "exactShell": 2323,
+      "product": 441,
+      "nested": 903,
+      "remainder": 979
+    },
+    {
+      "b": 133,
+      "t": 43,
+      "exactShell": 5087,
+      "product": 1323,
+      "nested": 2709,
+      "remainder": 1055
+    },
+    {
+      "b": 134,
+      "t": 44,
+      "exactShell": 2412,
+      "product": 462,
+      "nested": 946,
+      "remainder": 1004
+    }
+  ]
+}
