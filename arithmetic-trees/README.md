@@ -5,7 +5,7 @@ Replace each literal one by a distinct variable. At a product the monomial suppo
 | Question | Theorem and proof |
 |---|---|
 | How are orders, weights, and witness networks defined? | [Tree incidence and recursive arithmetic geometry](recursive-arithmetic-geometry-xvii.md) |
-| Which prime pressures can share a leaf budget? | [Joint robustness and finite cores](joint-prime-robustness-and-finite-core-audit.md) and [fractional compatibility for 2, 23 and 41](prime-fractional-compatibility.md) |
+| Which prime pressures can share a leaf budget? | [Joint robustness, exact recurrence and sharp 2–3 core](joint-prime-robustness-and-finite-core-audit.md), [finite polytope certification and rational bounds](prime-robustness-polytope.md), [real-weight cores, facets and fully robust complexity](robustness-facets-and-fully-robust-complexity.md), and [fractional compatibility for 2, 23 and 41](prime-fractional-compatibility.md) |
 | When does a squarefree transfer determine the exact minimum cost? | [Squarefree transfer and hypergraph allocation](prime-hypergraph-transfer.md), including $G(k\mathbf{1})=\lceil104k/3\rceil$ for the specified four-prime model |
 | Which precision demands can be realized integrally? | [Precision holes](precision-nonnormality.md) and [six-prime matching](six-prime-matching-normalization.md) |
 | When can division by several primes simultaneously become expensive? | [Division premiums and phase rigidity](prime-division-premium-hierarchy-and-integer-phase-rigidity.md) and [finite optimization of the last pair](division-hierarchy-finite-optimization-and-last-pair.md) |
