@@ -228,17 +228,9 @@ For every odd tree define the integral 2-adic logarithm
 
 $$L_X=\tfrac12\log(A_X^2)=D_X-D_X^2+\tfrac43D_X^3-2D_X^4+\cdots.$$
 
-The series converges because the coefficient of $D_X^n$ has valuation $n-1-v_2(n)\to\infty$. Moreover $L_X=D_XU_X$ for a unit $U_X$: the quotient series reduces to $I-\bar D_X$ modulo two, which is invertible since $\bar D_X^2=0$. Thus $D_X$ and $L_X$ have the same integral Smith factors.
-
-Commuting logarithms add (the scalar 2-adic logarithm identity extends to these commuting matrices by its convergent series). Hence
-
-$$L_{XY}=L_X\otimes I+I\otimes L_Y$$
-
-for odd products. Applying the same unit-factor argument to $B^2C^{-2}$, whose half-difference from identity again has even augmentation, yields
-
-$$\boxed{A_{X+Y}\sim_{\mathbb Z_2} I\oplus2(L_X\otimes I-I\otimes L_Y)}$$
-
-for odd–odd sums, at every Smith layer, including zero factors. This is an exact operator-level reduction, **not** a scalar recursion on Smith factor lists: Kronecker differences need more data than the factors of their operands alone.
+The integral convergence, unit-factor equivalence, and logarithmic addition proof is consolidated in [Integral logarithmic linearization, §2](spectral-sequences-and-counterexample-duality.md#2-integral-logarithmic-linearization-proved). In particular $D_X$ and $L_X$ have identical integral Smith factors; at an odd product $L_{XY}=L_X\otimes I+I\otimes L_Y$, and at an odd–odd sum
+$$A_{X+Y}\sim_{\mathbb Z_2} I\oplus2(L_X\otimes I-I\otimes L_Y).$$
+This is exact at every Smith layer, including zero factors, and is **not** a scalar recursion on the Smith lists of the children. The original proof text is [preserved at the audit snapshot](https://github.com/nazobayrak/Integer-Complexity/blob/0225bc677a29e6a9ca98a00c72be33dd1b839c59/dyadic-theory/recursive-arithmetic-spectral-theory.md). The sign-centering and endpoint consequences are developed in the canonical proof.
 
 For the canonical three, $\bar D_3=(1+h_1)(1+h_2)$, so $q_2(3)=1/4$. For $T_p=1+3M_pL_p$, the first-layer rank satisfies
 
