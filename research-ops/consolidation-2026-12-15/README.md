@@ -267,3 +267,34 @@ The deformation results are now organized by invariant rather than repeating the
 For positive depths s_i and t≥2 with odd cores and a pure dyadic endpoint, the three eventual slopes under a common depth increase h are (t−1,1,t−1) for (μ,κ,λ_max). The intercept identities are not proved in general; fixed-sector Smith laws are not an ordering law for the entire growing spectrum. The all-depth upper bound on μ is not merely eventual. Compression with zero-depth blocks does not authorize use of the positive-depth active-sector formula in that case.
 
 The earlier proposed odd-core extension in 48 is now marked as resolved by 50–52; the general anchor equality and intercept identities remain open. No new optimality-sensitive bound follows from the common positive-depth examples. Two duplicate proof passages consolidated, independent family certificates and replay details retained. No whole files removed and no numerical replays rerun.
+
+
+## Tenth pass — general complexity defect and ternary digit bounds
+
+The ordinary literal-one defect theory is consolidated by scope. Let δ(n)=C(n)−3log₃n and s₃(n) be the ternary digit sum.
+
+| Canonical source | Result and role |
+|---|---|
+| [Sharp digit-sum coefficient](../../integer-complexity/ternary-digit-sum-defect/README.md) | δ(n)≥log₃(9/8) log₂ s₃(n), sharp as a uniform coefficient by n=2; also holds for stable defect. Canonical borrow-free ternary complement identity. |
+| [Original integer digit screen](../../integer-complexity/ternary-digit-sum-defect-bound/README.md) | s₃(n)n^18≤3^(6C(n)); weaker consequence retained for its exact historical benchmark. The obsolete k≥750,000 gap threshold and duplicate derivation have been replaced with references to stronger results. |
+| [Adaptive digit expansion](../../integer-complexity/adaptive-digit-expansion-bound/README.md) | General asymptotic gap lower bound C(3^k−2^k)≥3k+log₂k−O(log log log k); cutoff-seven finite results are retained as benchmark baselines, not current best thresholds. |
+| [Uniform near-power windows](../../integer-complexity/near-ternary-power-windows/README.md) | Canonical cutoff normalization and finite charge tuples, with explicit cutoff-45 bounds at excesses 2 through 6. |
+| [Cutoff-sixteen forest](../../integer-complexity/cutoff-sixteen-odd-forest/README.md) and [cutoff-45 divisibility forest](../../integer-complexity/cutoff-45-divisibility-forest/README.md) | Separate exact target-specific certificates C(3^200−2^200)≥607 and ≥608, respectively. Retain the former as independent weaker verification and structural baseline; the latter uses additional joint divisibility and cofactor constraints. |
+| [Residue/digit/defect additive sieve](../../integer-complexity/residue-digit-defect-additive-sieve/README.md) | Combines lower child magnitude, residue classes and digit caps at a specified additive root. A surviving allocation is not a witness; product roots are not covered. |
+| [Joint link/addition budget](../../integer-complexity/arithmetic-structure-and-proofs-joint-link-and-addition-defect-budget.md) | δ≥ε(τ+B) for every optimal display, including additive fours; B counts additions of value at least four. |
+| [Value-sensitive ledger](../../integer-complexity/arithmetic-structure-and-proofs-value-sensitive-defect-ledger.md) | Stronger per-gate charges after normalizing every four to 2×2. Not interchangeable with the all-display joint budget because normalization changes τ and the counted gates. |
+| [Weighted correction hierarchy](../../integer-complexity/weighted-correction-budget-hierarchy.md) | Large-sum extraction bound on the total discarded smaller-branch cost, not simply the number of additions. Its exponent-141 atom exclusions are separately scoped and not a substitute for the unrestricted certificate frontier. |
+
+For G_k=3^k−2^k, the current sufficient all-tail thresholds in the cutoff-45 table are:
+
+| Lower bound | All k at least |
+|---|---:|
+| 3k+3 | 16 |
+| 3k+4 | 23 |
+| 3k+5 | 61 |
+| 3k+6 | 119 |
+| 3k+7 | 246 |
+
+The stronger individual result C(G_200)≥608 is not a claim for all k≥200. The uniform digit-sum coefficient being sharp at n=2 does not make the asymptotic coefficient for near-ternary gaps sharp. None of these gap results is a bound of the form C(2^k)≥2k. Keep the precise cost conventions, normalizations and matched replay counts.
+
+Pruning: removed the redundant conservative gap derivation in the original integer-screen note (historical version pinned), annotated the old cutoff-seven thresholds with their superseding results, and retained distinct defect ledgers and exact certificate replays. No numerical replays rerun and no whole files deleted.
