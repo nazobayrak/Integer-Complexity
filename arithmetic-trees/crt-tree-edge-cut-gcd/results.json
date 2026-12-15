@@ -1,0 +1,78 @@
+{
+  "matrices": 3469,
+  "blocks": 4576,
+  "cuts": 15109,
+  "bridges": 7735,
+  "swaps": 11745,
+  "distinctGcdCuts": 0,
+  "referenceOnlyInsufficient": {
+    "P": 3,
+    "Q": 4,
+    "N": 7,
+    "removed": 1,
+    "replacement": 2,
+    "oldGcd": 1,
+    "cross": [
+      [
+        2,
+        -2
+      ],
+      [
+        3,
+        -1
+      ]
+    ],
+    "h": 0,
+    "k": 1,
+    "correct": 1,
+    "referenceOnly": 2,
+    "edges": [
+      {
+        "id": 0,
+        "u": 0,
+        "v": 2,
+        "w": 0
+      },
+      {
+        "id": 1,
+        "u": 1,
+        "v": 0,
+        "w": 1
+      },
+      {
+        "id": 2,
+        "u": 2,
+        "v": 1,
+        "w": 1
+      },
+      {
+        "id": 3,
+        "u": 0,
+        "v": 1,
+        "w": 0
+      }
+    ]
+  },
+  "oldGcdInsufficient": {
+    "P": 2,
+    "Q": 3,
+    "N": 2,
+    "removed": 0,
+    "oldGcd": 1,
+    "newGcd": 0,
+    "h": 0,
+    "k": 0,
+    "cross": [
+      [
+        1,
+        -1
+      ]
+    ]
+  },
+  "refSignControls": 9037,
+  "multiReplacementCuts": 2691,
+  "edgeVisits": {
+    "summaryConstruction": 27092,
+    "fullSwapRebuild": 32302
+  }
+}
