@@ -1,0 +1,31 @@
+{
+  "initial": [
+    {
+      "id": "d6+d34+final",
+      "add": [],
+      "product": [
+        [
+          "3",
+          [
+            3
+          ]
+        ],
+        [
+          "9",
+          [
+            6
+          ]
+        ]
+      ],
+      "children": []
+    }
+  ],
+  "proofRows": 1,
+  "final": [
+    {
+      "id": "d6+d34+final",
+      "closed": true,
+      "remaining": []
+    }
+  ]
+}
