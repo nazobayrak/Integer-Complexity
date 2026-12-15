@@ -1,0 +1,64 @@
+{
+  "boxes": 84,
+  "ordered": 240066,
+  "distinctTargets": 2352,
+  "falseResiduePairs": 237714,
+  "matrices": 528,
+  "sharp": 288,
+  "counter": [
+    {
+      "p": 3,
+      "d": 4,
+      "relativeError": "1/4",
+      "rank": 0
+    },
+    {
+      "p": 3,
+      "d": 10,
+      "relativeError": "1/10",
+      "rank": 0
+    },
+    {
+      "p": 3,
+      "d": 82,
+      "relativeError": "1/82",
+      "rank": 0
+    },
+    {
+      "p": 5,
+      "d": 6,
+      "relativeError": "1/6",
+      "rank": 0
+    },
+    {
+      "p": 5,
+      "d": 26,
+      "relativeError": "1/26",
+      "rank": 0
+    },
+    {
+      "p": 5,
+      "d": 626,
+      "relativeError": "1/626",
+      "rank": 0
+    },
+    {
+      "p": 7,
+      "d": 8,
+      "relativeError": "1/8",
+      "rank": 0
+    },
+    {
+      "p": 7,
+      "d": 50,
+      "relativeError": "1/50",
+      "rank": 0
+    },
+    {
+      "p": 7,
+      "d": 2402,
+      "relativeError": "1/2402",
+      "rank": 0
+    }
+  ]
+}
