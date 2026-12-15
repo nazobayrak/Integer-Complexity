@@ -1,0 +1,164 @@
+{
+  "sourceBlob": "59708e270f1d932201903bb81f4da93510ae0f50",
+  "catalogBlob": "aa7e412148996d3906586519065e66d59c48e075",
+  "catalogIndex": [
+    0,
+    0
+  ],
+  "hit": {
+    "row": {
+      "v": [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "a": 6,
+      "h": 0,
+      "f": 12,
+      "t": 48
+    },
+    "P": [
+      4,
+      2
+    ],
+    "tw": [
+      5,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "pos": [
+      0
+    ],
+    "E": "1",
+    "blocks": [
+      {
+        "A": 4,
+        "off": 0,
+        "t": {
+          "masks": [
+            0,
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15
+          ],
+          "child": [
+            {
+              "at": 1,
+              "A": 1,
+              "node": {
+                "masks": [
+                  0,
+                  1
+                ],
+                "child": []
+              }
+            },
+            {
+              "at": 2,
+              "A": 1,
+              "node": {
+                "masks": [
+                  0,
+                  1
+                ],
+                "child": []
+              }
+            },
+            {
+              "at": 3,
+              "A": 1,
+              "node": {
+                "masks": [
+                  0,
+                  1
+                ],
+                "child": []
+              }
+            }
+          ]
+        }
+      },
+      {
+        "A": 2,
+        "off": 4,
+        "t": {
+          "masks": [
+            0,
+            1,
+            3
+          ],
+          "child": [
+            {
+              "at": 1,
+              "A": 1,
+              "node": {
+                "masks": [
+                  0,
+                  1
+                ],
+                "child": []
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "Q": "265613988875874769338781322035779625222295408394404220432612869397929888379099189211591863742625",
+    "spent": 0,
+    "room": 193,
+    "coefficients": [
+      "1376",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    "moduli": [
+      27,
+      64,
+      125,
+      128,
+      243
+    ],
+    "x": [
+      true,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "support": [
+    3,
+    5,
+    7
+  ],
+  "marginal": {
+    "predicate": 1,
+    "initialQuotient": 1,
+    "parentEntry": 1,
+    "residueProductCalls": 5,
+    "jointResidueCalls": 0,
+    "nontrivialDivisibility": 0,
+    "magnitudeCalls": 0
+  }
+}
