@@ -1,0 +1,16 @@
+# Choose asymmetric shell cutoffs for a complete product scan
+
+This is a matched backend optimization of the [factorization-free product test](https://github.com/nazobayrak/Integer-Complexity/tree/fadc15e6041932ee01320755afaf3f564e645ced/dyadic-certificates/IC-141-factor21-minus3-factorization-free-closure). It does not change the resulting candidate IDs or add a dyadic exclusion.
+
+At budget split i+j=b, choose any two complete strict-shell catalogues, with inclusive omission caps L=floor(θ_L E(i)) and R=floor(θ_R E(j)). If L·R<n then a genuine product n=xy must have x>L or y>R. Thus either of the two scans finds the product, even when the chosen thresholds differ. A threshold of 1 means an empty catalogue and is allowed when the other scan alone is sufficient. At i=j choose one symmetric threshold and scan only once. Each scan ignores x<n/E(j), since the companion exceeds its maximum budget value. Count those admissible catalogue entries by binary search before deciding which threshold pair to scan. Choose the pair with smallest combined count among the tested thresholds 1,4/5,2/3,8/15,1/2,7/15; the original common threshold remains an option.
+
+Both methods use the **same** final weak-shell companion check: any factor above 7/15 of its own maximum must belong to its exact catalogue. A factor we enumerate is already in that exact weak catalogue. Both procedures therefore return identical screened (smaller divisor, child budgets) IDs: each admissible pair has a factor in a scanned catalogue, and emitted pairs satisfy the same independent checks regardless of the catalogue used to find them. A low-magnitude companion may still be unproved. This replay benchmarks the product-candidate stage, not the whole residue-table proof.
+
+## Matched result
+
+Matched all 14 replay rows from the [factor-21 packet](https://github.com/nazobayrak/Integer-Complexity/tree/fadc15e6041932ee01320755afaf3f564e645ced/dyadic-certificates/IC-141-factor21-minus3-factorization-free-closure) and the [S61 packet](https://github.com/nazobayrak/Integer-Complexity/tree/fe767818b4249ce592967b09d84e017d9c34b2b1/dyadic-certificates/IC-141-factor12131-additive-closed), including exactly the same allocation IDs. Independently checked 605 small targets against full product enumeration; no genuine allocation was lost. On the 14 rows exact divisibility tests fall from **5,372,211 to 1,918,180** (64%). The solver adds 20,821 admissible threshold-option checks across 1,639 magnitude-feasible price splits. Local paired median query time after setup was 715→294 ms (five alternating-order sweeps, after warmup). Catalogue setup took 38.0 seconds in that run. This timing is useful with reused catalogues but does not show a cold end-to-end speedup. The shared catalogues total 1,957,907 entries plus a weak-shell membership index; the adaptive queries add two short arrays of catalogue slices per split, not more resident tables. A baseline used alone need not build the 4/5 catalogue.
+
+    node replay.js | cmp - results.json
+    node replay.js --timing
+
+No new frontier case closed. For now use the adaptive scan only at covered splits; a split with no qualifying catalogue pair still needs another exact method.
