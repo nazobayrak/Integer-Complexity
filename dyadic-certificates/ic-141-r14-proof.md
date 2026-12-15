@@ -10,10 +10,10 @@ Let C(n) be the least number of literal ones in a read-once expression for n usi
 
 ## Replay without reading a chat
 
-Download [IC-141-R14-replay-2026-12-13.js](IC-141-R14-replay-2026-12-13.js). The only dependency is Node.js; no package installation, other project files, or inherited integer-complexity catalogue is needed.
+Download [IC-141-R14-replay-2026-12-13.js](../code/IC-141-R14-replay-2026-12-13.js). The only dependency is Node.js; no package installation, other project files, or inherited integer-complexity catalogue is needed.
 
 ```sh
-node IC-141-R14-replay-2026-12-13.js
+node code/IC-141-R14-replay-2026-12-13.js
 ```
 
 Expected final line: `Verified C((R-14)/3) >= 250 and C(R-14) >= 253.`
