@@ -1,0 +1,30 @@
+{
+  "fixtures": 5878,
+  "multiCuts": 3062,
+  "rank2": 2568,
+  "nontrivial": 1533,
+  "fullCycleVectors": 10576,
+  "compressedVectors": 7151,
+  "smallerLatticeGeneratingSet": 1304,
+  "strictCoordinateLoss": {
+    "P": 3,
+    "Q": 4,
+    "N": 4,
+    "block": 0,
+    "k": 0,
+    "smith": [
+      "1",
+      "8"
+    ],
+    "cycle": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "0",
+        "-8"
+      ]
+    ]
+  }
+}
