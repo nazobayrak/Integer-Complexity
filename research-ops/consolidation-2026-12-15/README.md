@@ -230,3 +230,12 @@ Pruning in this pass: one repeated Boolean coefficient argument replaced by a ca
 ## Asymptotic-rigidity synthesis pruning
 
 In [the asymptotic synthesis](../../integer-complexity/asymptotic-complexity-and-ternary-digit-rigidity-synthesis-and-proof-audit.md), §16.4's direct-cost-ten theorem is subsumed by §17.6's direct-cost-eighteen theorem; retain the independent budget-nine screen and finite regressions, but defer the induction and local replacements to the stronger proof. §18.4's one- and two-saving leading constants follow from the general labelled-forest count in §19.3 (automorphism orders 2 and 1 respectively); retain the special-case constants and core list, and pin the older proofs in Git. Two stale research goals were updated. [Pruning commit](https://github.com/nazobayrak/Integer-Complexity/commit/bebab4595aeb0ee93a1a940bf45dfd49c99a42a9) reduces that note by 2,473 characters and 14 lines net. No source file deleted, no numerical replay rerun, no new mathematical range certified.
+
+
+## Eighth pass — higher spectral cancellation
+
+The [canonical orbit/derivative/relative synthesis](../../dyadic-theory/spectral/orbit-derivative-relative-canonical-synthesis.md) now includes the additive cancellation dependency chain from Sections 82–91. The [original diagonal-only family corollary](../../dyadic-theory/spectral/85-cancellation-vanishing-conjecture-disproved-diagonal-detection.md) delegates repeated flat-four binomial accounting to [Section 91](../../dyadic-theory/spectral/91-infinite-dyadic-family-and-exact-recovery-of-the-second-correction.md), where the stronger doubled bound is proved. The more general diagonal theorem and historical disproof remain intact.
+
+The precise hierarchy is integral projection correction, structural depth threshold, diagonal detection, normalized binary intersection at the deepest layer, independent finite equality certificate, phase-separated integral moments, and marked tensor propagation. For A_k=(flat4)^k, the bound is Δ_i(A_k+A_k)≥2G_i(A_k); equality is known in the k=2, i=1 example (Δ₁=2, U₁=62, G₁=60), not for general k. The finite computation is retained independently of the symbolic bound. These are saturation spectra and nonoptimal displays, not ordinary multiplication Smith spectra or new minimal-complexity certificates.
+
+One superseded family calculation consolidated, two reading maps updated. No source files or replay code deleted; no numerical checks rerun.
