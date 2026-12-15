@@ -1,0 +1,72 @@
+[
+  {
+    "baseline": {
+      "elapsedMs": 614,
+      "setupMs": 13
+    },
+    "reuse": {
+      "elapsedMs": 531,
+      "setupMs": 15
+    }
+  },
+  {
+    "baseline": {
+      "elapsedMs": 612,
+      "setupMs": 21
+    },
+    "reuse": {
+      "elapsedMs": 536,
+      "setupMs": 10
+    }
+  },
+  {
+    "baseline": {
+      "elapsedMs": 607,
+      "setupMs": 18
+    },
+    "reuse": {
+      "elapsedMs": 528,
+      "setupMs": 10
+    }
+  },
+  {
+    "baseline": {
+      "elapsedMs": 606,
+      "setupMs": 17
+    },
+    "reuse": {
+      "elapsedMs": 530,
+      "setupMs": 15
+    }
+  },
+  {
+    "baseline": {
+      "elapsedMs": 608,
+      "setupMs": 7
+    },
+    "reuse": {
+      "elapsedMs": 527,
+      "setupMs": 8
+    }
+  },
+  {
+    "baseline": {
+      "elapsedMs": 609,
+      "setupMs": 13
+    },
+    "reuse": {
+      "elapsedMs": 526,
+      "setupMs": 10
+    }
+  },
+  {
+    "baseline": {
+      "elapsedMs": 608,
+      "setupMs": 15
+    },
+    "reuse": {
+      "elapsedMs": 526,
+      "setupMs": 14
+    }
+  }
+]
