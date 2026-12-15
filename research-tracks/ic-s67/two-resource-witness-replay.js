@@ -1,0 +1,11 @@
+"use strict";
+const assert=(x)=>{if(!x)throw Error("assert")};
+const upper=[[1,3],[2,2],[3,1]], lower=[0,0], H=[4,4];
+const val=([i,j],e)=> (3n**BigInt(e)+3n**BigInt(i))*(1n+3n**BigInt(j));
+const compatible=(a,b)=>a.every((v,i)=>v+b[i]<=H[i]);
+function det(A){if(!A.length)return 1;return A[0].reduce((s,v,j)=>s+(-1)**j*v*det(A.slice(1).map(r=>r.filter((_,i)=>i!==j))),0)}
+function rank(A,p){A=A.map(r=>r.slice());let z=0;for(let c=0;c<A[0].length;c++){let i=z;while(i<A.length&&!A[i][c])i++;if(i===A.length)continue;[A[i],A[z]]=[A[z],A[i]];let inv=1;while(A[z][c]*inv%p!==1)inv++;for(i=z+1;i<A.length;i++){let k=A[i][c]*inv%p;for(let j=c;j<A[i].length;j++)A[i][j]=((A[i][j]-k*A[z][j])%p+p)%p}z++}return z}
+function run(R){let L=R.slice().reverse();if(R.length===4)L=[...upper.slice().reverse(),lower];let A=L.map(l=>R.map(r=>+compatible(l,r)));let rows=[];for(let i=0;i<L.length;i++)for(let j=0;j<R.length;j++)if(A[i][j])rows.push({left:L[i],right:R[j],product:String(val(L[i],1)*val(R[j],1)),sum:String(val(L[i],1)+val(R[j],1))});return {A,det:det(A),ranks:[2,3,5,37].map(p=>rank(A,p)),rows}}
+let one=run(upper),two=run([...upper,lower]);assert(one.det===1&&one.ranks.every(r=>r===3));assert(two.det===-2&&two.ranks.join()==="3,4,4,4");assert(two.rows.filter(r=>r.product==="64").length===1&&two.rows.filter(r=>r.sum==="16").length===1);
+// Independently enumerate full local exponent square, then enforce exact declared domain.
+let brute=[];for(let i=0;i<=4;i++)for(let j=0;j<=4;j++)for(let k=0;k<=4;k++)for(let l=0;l<=4;l++){let a=[i,j],b=[k,l];let ok=([u,v])=>u===0&&v===0||u>=1&&v>=1&&u+v===4;if(ok(a)&&ok(b)&&i+k<=4&&j+l<=4)brute.push({left:a,right:b,product:String((3n+3n**BigInt(i))*(1n+3n**BigInt(j))*(3n+3n**BigInt(k))*(1n+3n**BigInt(l))),sum:String((3n+3n**BigInt(i))*(1n+3n**BigInt(j))+(3n+3n**BigInt(k))*(1n+3n**BigInt(l)))})}let canon=x=>x.map(r=>JSON.stringify(r)).sort().join("|");assert(canon(brute)===canon(two.rows));console.log(JSON.stringify({one,two,bruteCount:brute.length},null,2));
