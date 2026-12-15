@@ -25,7 +25,7 @@ For k≥16 the trial defect at budget 3k+e is strictly below e+0.01 by the exact
 | 3k+4 | 192 | 267 | 145 |
 | 3k+5 | 640 | 883 | 494 |
 
-In particular the trial budget 604 for G_200 is excluded. The test does not exclude 605.
+In particular this cutoff-seven test excludes trial budget 604 for G_200 but not 605. For current general thresholds use the [cutoff-45 window theorem](../near-ternary-power-windows/README.md), which improves the respective sufficient cutoffs to 16, 23, 61 and 119 and also obtains C(G_k)≥3k+7 for k≥246. The separate [cutoff-45 divisibility certificate](../cutoff-45-divisibility-forest/README.md) gives C(G_200)≥608. The table above is retained solely as the matched cutoff-seven baseline, not the best available bounds.
 
 ## Adaptive asymptotic bound
 
