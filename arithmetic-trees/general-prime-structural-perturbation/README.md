@@ -8,7 +8,7 @@ Let T be any finite rooted binary +/* tree with independent variables indexed by
 
 For nonempty S, take the subtree of ancestors of S, including the root. Call a vertex active if it has a descendant in S. Then b_S is zero exactly when some active addition has both children active. Otherwise
 b_S=p^(h|S|) product_{W} F_W(x),
-where W ranges over the inactive children of active multiplication vertices. At an active sum only the active child contributes. At a multiplication with one active child the other contributes its constant value; with two active children their coefficients multiply. At an active leaf the coefficient is p^h. Induction proves the formula; positivity ensures that no other zero coefficients occur.
+where W ranges over the inactive children of active multiplication vertices. This is the [disjoint-hole interaction rule](https://github.com/nazobayrak/Integer-Complexity/blob/a0cba8590360b26dc027aa8bd661cdb9db84e538/arithmetic-trees/general-prime-interaction-order/README.md#exact-interaction-rule) with every edit equal to p^h z_i. Positivity excludes any further zero coefficients.
 
 Thus the valuation of a nonzero coefficient is h|S| plus the sum of valuations on the inactive multiplicative sibling subtrees. In particular the coefficient for a single leaf is p^h times the product of sibling values at the multiplication vertices along its root path; additive ancestors impose no factor. This is the exact structural transmission law for one independent leaf perturbation.
 
