@@ -362,3 +362,16 @@ The recursive tree at 98a0bacf4fcec946f28a1d3fd44c7763e975eb67 contained 2,007 b
 Repository code search returned incomplete results; therefore this audit does not certify that every possible historical or external reference has been found. The explicit proof, migration record, and general verification guide were inspected. No numerical replay was rerun; the retained executable has the identical original blob.
 
 The five ZIPs under certificates/ have distinct blob hashes. Their extracted-content equivalence and complete manifest dependencies were not established, so none was removed. The repeated checksum lists, prior JSON inputs and package-local source files remain in place pending replay-dependency audits; byte identity alone does not justify breaking a self-contained package. No history rewrite, force push, visibility change or Drive modification.
+
+## Source-package subset pruning and archive contents audit
+
+Input commit [1e601123](https://github.com/nazobayrak/Integer-Complexity/commit/1e601123d71c2ae4b65394714dc334cfe8bc4633). Entire expanded package subsets were compared at the same relative paths, with exact Git blob SHA, mode and size. No unique source files occur in either deleted directory. Canonical paths retain all 46 original files, including their directory structure and local dependencies, plus newer code:
+
+| Retired directory | Retained directory | Files | Logical bytes |
+|---|---|---:|---:|
+| packages/integer-complexity-algorithms | [DAG v11 targeted](../../packages/integer-complexity-dag-v11-targeted) | 32 | 103006 |
+| packages/integer-complexity-residual-cone-141 | [Residual cone R3](../../packages/integer-complexity-residual-cone-r3) | 14 | 39068 |
+
+The replay guide, verification guide, root and dyadic indexes, source index, migration audit and relevant residual-cone reports were checked for current package-path references; none was found to the retired directories. Repository search returned no matches but its coverage was incomplete, so external or dynamically assembled historical paths are not certified absent. To reproduce an old isolated package exactly rather than using the superset, check out the pinned input commit. No certificate computation is claimed rerun. The R14 standalone duplicate was concurrently removed from code/; references in its proof, migration README and replay map were reconciled to the surviving dyadic-certificates script (identical blob 0e209a6c0866bd8eaec5b9f0ee9836b32e61d55e). The original exact-duplicate manifest is historical, not a live path index.
+
+ZIP central directories were inspected for k141-factor-certificate, forest-valuation-certificates and prime-division-hierarchy-replay. Their respective unpacked packages lack 1, 5 and 7 archive entries (logs and/or README); therefore the archives were retained, not falsely classified as duplicates. Mixed-optimized-84 is explicitly linked by the mixed-power status page; residual-cone-r3 was not exhaustively unpacked. All ZIPs remain. No Drive change, history rewrite or force push.
