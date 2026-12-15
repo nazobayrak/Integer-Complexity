@@ -1,0 +1,101 @@
+{
+  "counters": {
+    "prefixSteps": 2127,
+    "changedBlocks": 2127,
+    "treeReplacements": 1316,
+    "nonTreeReplacements": 261,
+    "newColumns": 550,
+    "rankUp": 499,
+    "rankDown": 499,
+    "gcdChanges": 731,
+    "variants": 10308,
+    "treeVariants": 10308,
+    "summaryScans": 2255,
+    "freshScans": 63804
+  },
+  "found": {
+    "ordinaryGcdChange": {
+      "P": 1,
+      "Q": 1,
+      "N": 1,
+      "b": 0,
+      "before": [
+        0,
+        0
+      ],
+      "after": [
+        0,
+        1
+      ],
+      "h": 0,
+      "k": 0,
+      "ref": null
+    },
+    "treeGcdChange": {
+      "P": 2,
+      "Q": 1,
+      "N": 2,
+      "b": 0,
+      "before": [
+        1,
+        0
+      ],
+      "after": [
+        0,
+        1
+      ],
+      "h": 0,
+      "k": 0,
+      "ref": null
+    },
+    "actualCrossingInsertion": {
+      "P": 3,
+      "Q": 4,
+      "N": 9,
+      "b": 0,
+      "before": [
+        2,
+        2
+      ],
+      "after": [
+        2,
+        1
+      ],
+      "afterDeletionGcd": 2,
+      "h": 0,
+      "k": 2,
+      "ref": -2
+    },
+    "variantCrossingInsertion": {
+      "P": 3,
+      "Q": 4,
+      "N": 9,
+      "b": 0,
+      "z": 1,
+      "old": {
+        "id": 0,
+        "u": 0,
+        "v": 2,
+        "w": 0
+      },
+      "next": {
+        "id": 0,
+        "u": 0,
+        "v": 1,
+        "w": 0
+      },
+      "before": [
+        2,
+        2
+      ],
+      "after": [
+        2,
+        1
+      ],
+      "afterDeletionGcd": 2,
+      "h": 0,
+      "k": 2,
+      "ref": -2
+    }
+  }
+}
