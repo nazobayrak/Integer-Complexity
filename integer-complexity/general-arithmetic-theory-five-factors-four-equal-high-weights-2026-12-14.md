@@ -6,7 +6,7 @@ General Arithmetic Theory, 2026-12-14 UTC.
 
     C(3^r (1+3^b) ∏_{i=1}^4(1+3^k_i)) = 3(r+b+Σ_i k_i)+5.
 
-Thus the separated 4+1 case with a common high coarse weight has its exact stable complexity, allowing distinct offsets and b=o(a). This does not settle all unequal high weights or all five-comparable profiles.
+Thus the separated 4+1 case with a common high coarse weight has its exact stable complexity, allowing distinct offsets and b=o(a). The equal-high result is now a special case of the [subsequent all-separated-four-high-weights theorem](general-arithmetic-theory-five-factors-all-separated-four-high-weights-2026-12-14.md). Keep the equal-weight proof below: it supplies the negative-root and coefficient obstructions used in the broader theorem. Five-comparable profiles are still not covered in full.
 
 Inputs: [Altman's efficient cover theorem](https://arxiv.org/pdf/1603.06122#page=28), the [degree-independent band transfer and active charge](https://github.com/nazobayrak/Integer-Complexity/blob/33c2f8b86287e0a5f1d99e9ce6afb59d2b1b0e3f/integer-complexity/general-arithmetic-theory-three-active-band-transfer-2026-12-14.md), and the [IC-S12 projected forest classification](https://github.com/nazobayrak/Integer-Complexity/blob/f7c1d2cffa2b25395666bcc8844929fb34a038cd/research-tracks/ic-s12/equal-high-weight-projected-forests.md). We establish the two cases that IC-S12 left open and connect its polynomial reduction to the explicit five-factor band threshold.
 
