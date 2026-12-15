@@ -21,7 +21,7 @@ In particular the finite minimum has at most three candidates independent of d a
 Let a=A/d,b=B/d and use [x]_d for least nonnegative residue. Then
 H(s,t)=a s+b t+D(u,v),
 D(u,v)=min_{0<=k<d} {k epsilon+a[k-u]_d+b[k-v]_d}.
-This follows directly from F by expanding the ceilings; all quantities are exact. Alternatively the tight lattice is d Z^2; reduced steps are the diagonal (1,1) of price epsilon and slack -e1,-e2 of prices a,b. A path with k diagonal steps needs at least [k-u]_d and [k-v]_d slack steps, and k can be reduced modulo d with a strict reduction in price. This gives exactly the quotient shortest distance. The witness is realizable at every nonnegative threshold by the clipped-ceiling formula: unlike the general cone theorem, no extra interior condition is needed. The surcharge D is subadditive on the finite quotient by concatenating shortest paths; no claim that it is additive or strictly subadditive in every direction.
+Apply the [general axis-menu quotient and exterior-correction theorem](../../arithmetic-trees/general-axis-menu-boundary-antichains/README.md#exact-quotient-and-exterior-correction) with V=(k,k), E=k epsilon. Reduce k modulo d, as in the preceding exchange argument. Since k<d and s,t>=0, both exterior corrections vanish, so the quotient distance is exact throughout the quadrant without an interior condition. The surcharge D is subadditive on the finite quotient by concatenating shortest paths; no claim that it is additive or strictly subadditive in every direction.
 
 ## Necessary and sufficient strict improvements
 
