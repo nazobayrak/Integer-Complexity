@@ -1,0 +1,16 @@
+const pow=e=>3n**BigInt(e),sum=a=>a.reduce((x,y)=>x+y,0),dig=x=>{let d=0;for(;x;x/=3n)d+=Number(x%3n);return d};
+const A=(l,r)=>['+',l,r],P=(l,r)=>['*',l,r],C=n=>String(n);
+function ev(t,e){if(typeof t==='number')return pow(e[t]);if(typeof t==='string')return BigInt(t);let a=ev(t[1],e),b=ev(t[2],e);return t[0]==='+'?a+b:a*b}
+function terms(t){if(typeof t==='number')return [[1n,[t]]];if(typeof t==='string')return [[BigInt(t),[]]];let a=terms(t[1]),b=terms(t[2]);return t[0]==='+'?[...a,...b]:a.flatMap(([c,u])=>b.map(([d,v])=>[c*d,[...u,...v]]))}
+function sig(t,e,H){let lo=0n,d=0;for(let [c,u] of terms(t)){let z=sum(u.map(i=>e[i]));if(z<H)lo+=c*pow(z);else d+=dig(c)}return [lo,d]}
+function fold(t,e,H,T){if(!Array.isArray(t)){let v=ev(t,e);return [v,new Map(typeof t==='number'&&e[t]>=H?[[t,v*(pow(T)-1n)]]:[])]}let [v,a]=fold(t[1],e,H,T),[w,b]=fold(t[2],e,H,T),g=new Map();for(let i of new Set([...a.keys(),...b.keys()])){let x=a.get(i)??0n,y=b.get(i)??0n;g.set(i,t[0]==='+'?x+y:w*x+v*y+x*y)}return [t[0]==='+'?v+w:v*w,g]}
+function enumerate(sets,fn,e=[]){if(!sets.length)return fn(e);for(let x of sets[0])enumerate(sets.slice(1),fn,[...e,x])}
+const forms=[P(A(0,P(1,2)),A(1,P(0,3))),A(P(0,A(1,2)),P(1,A(0,3))),P(A(P(0,0),A(1,2)),A(P(1,1),A(0,3))),P(A(0,1),A(A(0,1),P(2,3)))];
+let stats={rows:0,prefix:0,carry:0,pass:0,allocations:0,gains:0,positive:0},control=null;
+for(let k=0;k<forms.length;k++)for(let H=1;H<=3;H++)for(let B=2;B<=6;B++)for(let z=0;z<3;z++){
+let t=forms[k],lo=[0,z%2,0,0],sets=lo.map(l=>Array.from({length:Math.max(H,l)-l+1},(_,i)=>l+i)),m=pow(H),Q=ev(t,lo)+BigInt(z),raw=[],join=[];
+function finish(e,dst,fast){let T=B-sum(e);if(T<0||ev(t,e)%m!==Q%m)return;let id=e.join();dst.push(id);let [a,d]=sig(t,e,H);if(fast){let local=t=>terms(t).map(([c,u])=>[c,sum(u.map(i=>e[i]))]);let l=local(t[1]),r=local(t[2]),v=t[0]==='+'?[...l,...r]:l.flatMap(([c,z])=>r.map(([d,w])=>[c*d,z+w]));let aa=0n,dd=0;for(let [c,z] of v){if(z<H)aa+=c*pow(z);else dd+=dig(c)}if(aa!==a||dd!==d)throw Error('carry signature');}let u=Q/m-a/m;if(u<0n||dig(u)>d)return;let best=0n;if(!fast){function rec(i,r,w){if(i===4){let v=ev(t,w);if(v>best)best=v;stats.allocations++;return}for(let j=0;j<=(e[i]>=H?r:0);j++)rec(i+1,r-j,[...w,e[i]+j])}rec(0,T,[])}else{let [v,g]=fold(t,e,H,T);best=v;for(let i=0;i<4;i++){let w=e.slice();if(e[i]>=H)w[i]+=T;let d=g.get(i)??0n;if(v+d!==ev(t,w))throw Error('gain');stats.gains++;if(v+d>best)best=v+d}}dst.push(id+':'+best+':'+(best>=Q));}
+enumerate(sets,e=>finish(e,raw,false));
+enumerate(sets.slice(0,2),([s,t0])=>{let buckets=new Map();for(let y of sets[3]){let r=ev(t[2],[s,t0,0,y])%m;if(!buckets.has(r))buckets.set(r,[]);buckets.get(r).push(y)}for(let x of sets[2]){let r=ev(t[1],[s,t0,x,0])%m;for(let [q,ys] of buckets)if((t[0]==='+'?r+q:r*q)%m===Q%m)for(let y of ys)finish([s,t0,x,y],join,true)}});
+if(JSON.stringify(raw.sort())!==JSON.stringify(join.sort()))throw Error('phase mismatch');stats.rows++;stats.prefix+=raw.filter(x=>!x.includes(':')).length;stats.carry+=raw.filter(x=>x.includes(':')).length;stats.pass+=raw.filter(x=>x.endsWith(':true')).length;if(z===0){stats.positive++;if(!raw.some(x=>x.endsWith(':true')))throw Error('lost positive');if(!control)control={id:[k,H,B,z].join(':'),Q:String(Q),records:raw}}}
+console.log(JSON.stringify({stats,control}));
