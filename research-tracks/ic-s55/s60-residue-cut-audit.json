@@ -1,0 +1,179 @@
+{
+  "source": "a6f7ee8bd1675ad9f032dcee1ab334424763c10c",
+  "catalogBlob": "aa7e412148996d3906586519065e66d59c48e075",
+  "exactMatch": true,
+  "id": {
+    "row": {
+      "v": [
+        5,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "a": 7,
+      "h": 0,
+      "f": 8,
+      "t": 96
+    },
+    "place": {
+      "P": [
+        4,
+        3
+      ],
+      "tw": [
+        3,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "pos": [
+        0
+      ],
+      "E": "1",
+      "blocks": [
+        {
+          "A": 4,
+          "off": 0,
+          "t": {
+            "masks": [
+              0,
+              1,
+              3,
+              5,
+              7,
+              9,
+              11,
+              13,
+              15
+            ],
+            "child": [
+              {
+                "at": 1,
+                "A": 1,
+                "node": {
+                  "masks": [
+                    0,
+                    1
+                  ],
+                  "child": []
+                }
+              },
+              {
+                "at": 2,
+                "A": 1,
+                "node": {
+                  "masks": [
+                    0,
+                    1
+                  ],
+                  "child": []
+                }
+              },
+              {
+                "at": 3,
+                "A": 1,
+                "node": {
+                  "masks": [
+                    0,
+                    1
+                  ],
+                  "child": []
+                }
+              }
+            ]
+          }
+        },
+        {
+          "A": 3,
+          "off": 4,
+          "t": {
+            "masks": [
+              0,
+              1,
+              3,
+              5,
+              7
+            ],
+            "child": [
+              {
+                "at": 1,
+                "A": 1,
+                "node": {
+                  "masks": [
+                    0,
+                    1
+                  ],
+                  "child": []
+                }
+              },
+              {
+                "at": 2,
+                "A": 1,
+                "node": {
+                  "masks": [
+                    0,
+                    1
+                  ],
+                  "child": []
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "why": {
+        "Q": "265613988875874769338781322035779625222295408394404220432612869397929888379099189211591863742625",
+        "spent": 0,
+        "room": 195
+      }
+    },
+    "scan": "4:2:195"
+  },
+  "fixed": 22,
+  "effective": 607,
+  "target": "265613988875874769338781322035779625222295408394404220432612869397929888379099189211591863742625",
+  "base": [
+    0,
+    4,
+    4,
+    4,
+    0,
+    4,
+    4
+  ],
+  "checks": 768,
+  "reports": [
+    {
+      "cap": 608,
+      "cells": 128,
+      "uniqueMasks": 128,
+      "match": 128,
+      "candidates": 5760,
+      "strict": 128,
+      "excluded": 0
+    },
+    {
+      "cap": 607,
+      "cells": 128,
+      "uniqueMasks": 128,
+      "match": 128,
+      "candidates": 5760,
+      "strict": 128,
+      "excluded": 128
+    }
+  ],
+  "method": "Recomputed pinned residue table mod 8 through 608 and enumerated 9*5 ancestor-closed cuts per cell. Compared rational bounds by cross multiplication. No other placements replayed.",
+  "novelExclusions": 0
+}
