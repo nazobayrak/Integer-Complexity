@@ -1,0 +1,627 @@
+{
+  "results": [
+    {
+      "threshold": "61/100",
+      "B": 232,
+      "stats": [
+        {
+          "m": 8,
+          "p": 2,
+          "cells": 1648,
+          "verifiedFamilyValues": 27858,
+          "zeroSlopeCells": 618,
+          "nonemptyZeroSlope": 411,
+          "maxResidual": 10,
+          "maxInterceptTimesPeriod": 14
+        },
+        {
+          "m": 9,
+          "p": 1,
+          "cells": 1854,
+          "verifiedFamilyValues": 27858,
+          "zeroSlopeCells": 1648,
+          "nonemptyZeroSlope": 1030,
+          "maxResidual": 17,
+          "maxInterceptTimesPeriod": 7
+        },
+        {
+          "m": 13,
+          "p": 3,
+          "cells": 2678,
+          "verifiedFamilyValues": 27858,
+          "zeroSlopeCells": 824,
+          "nonemptyZeroSlope": 550,
+          "maxResidual": 3,
+          "maxInterceptTimesPeriod": 7
+        },
+        {
+          "m": 24,
+          "p": 2,
+          "cells": 4944,
+          "verifiedFamilyValues": 27858,
+          "zeroSlopeCells": 3914,
+          "nonemptyZeroSlope": 1064,
+          "maxResidual": 10,
+          "maxInterceptTimesPeriod": 12
+        },
+        {
+          "m": 72,
+          "p": 2,
+          "cells": 14832,
+          "verifiedFamilyValues": 27858,
+          "zeroSlopeCells": 13802,
+          "nonemptyZeroSlope": 1755,
+          "maxResidual": 10,
+          "maxInterceptTimesPeriod": 10
+        },
+        {
+          "m": 100,
+          "p": 20,
+          "cells": 20600,
+          "verifiedFamilyValues": 27858,
+          "zeroSlopeCells": 9275,
+          "nonemptyZeroSlope": 892,
+          "maxResidual": 2,
+          "maxInterceptTimesPeriod": 38
+        }
+      ]
+    },
+    {
+      "threshold": "2/3",
+      "B": 232,
+      "stats": [
+        {
+          "m": 8,
+          "p": 2,
+          "cells": 1648,
+          "verifiedFamilyValues": 27858,
+          "zeroSlopeCells": 618,
+          "nonemptyZeroSlope": 0,
+          "maxResidual": 3,
+          "maxInterceptTimesPeriod": 6
+        },
+        {
+          "m": 9,
+          "p": 1,
+          "cells": 1854,
+          "verifiedFamilyValues": 27858,
+          "zeroSlopeCells": 1648,
+          "nonemptyZeroSlope": 1030,
+          "maxResidual": 7,
+          "maxInterceptTimesPeriod": 16
+        },
+        {
+          "m": 13,
+          "p": 3,
+          "cells": 2678,
+          "verifiedFamilyValues": 27858,
+          "zeroSlopeCells": 824,
+          "nonemptyZeroSlope": 343,
+          "maxResidual": 2,
+          "maxInterceptTimesPeriod": 7
+        },
+        {
+          "m": 24,
+          "p": 2,
+          "cells": 4944,
+          "verifiedFamilyValues": 27858,
+          "zeroSlopeCells": 3914,
+          "nonemptyZeroSlope": 652,
+          "maxResidual": 3,
+          "maxInterceptTimesPeriod": 9
+        },
+        {
+          "m": 72,
+          "p": 2,
+          "cells": 14832,
+          "verifiedFamilyValues": 27858,
+          "zeroSlopeCells": 13802,
+          "nonemptyZeroSlope": 1340,
+          "maxResidual": 3,
+          "maxInterceptTimesPeriod": 12
+        },
+        {
+          "m": 100,
+          "p": 20,
+          "cells": 20600,
+          "verifiedFamilyValues": 27858,
+          "zeroSlopeCells": 9275,
+          "nonemptyZeroSlope": 206,
+          "maxResidual": 1,
+          "maxInterceptTimesPeriod": 39
+        }
+      ]
+    },
+    {
+      "threshold": "7/10",
+      "B": 232,
+      "stats": [
+        {
+          "m": 8,
+          "p": 2,
+          "cells": 1648,
+          "verifiedFamilyValues": 2898,
+          "zeroSlopeCells": 1510,
+          "nonemptyZeroSlope": 823,
+          "maxResidual": 4,
+          "maxInterceptTimesPeriod": 8
+        },
+        {
+          "m": 9,
+          "p": 1,
+          "cells": 1854,
+          "verifiedFamilyValues": 2898,
+          "zeroSlopeCells": 1785,
+          "nonemptyZeroSlope": 275,
+          "maxResidual": 9,
+          "maxInterceptTimesPeriod": 9
+        },
+        {
+          "m": 13,
+          "p": 3,
+          "cells": 2678,
+          "verifiedFamilyValues": 2898,
+          "zeroSlopeCells": 2471,
+          "nonemptyZeroSlope": 1509,
+          "maxResidual": 2,
+          "maxInterceptTimesPeriod": 6
+        },
+        {
+          "m": 24,
+          "p": 2,
+          "cells": 4944,
+          "verifiedFamilyValues": 2898,
+          "zeroSlopeCells": 4806,
+          "nonemptyZeroSlope": 892,
+          "maxResidual": 4,
+          "maxInterceptTimesPeriod": 8
+        },
+        {
+          "m": 72,
+          "p": 2,
+          "cells": 14832,
+          "verifiedFamilyValues": 2898,
+          "zeroSlopeCells": 14694,
+          "nonemptyZeroSlope": 961,
+          "maxResidual": 4,
+          "maxInterceptTimesPeriod": 8
+        },
+        {
+          "m": 100,
+          "p": 20,
+          "cells": 20600,
+          "verifiedFamilyValues": 2898,
+          "zeroSlopeCells": 19220,
+          "nonemptyZeroSlope": 1509,
+          "maxResidual": 1,
+          "maxInterceptTimesPeriod": 21
+        }
+      ]
+    },
+    {
+      "threshold": "3/4",
+      "B": 232,
+      "stats": [
+        {
+          "m": 8,
+          "p": 2,
+          "cells": 1648,
+          "verifiedFamilyValues": 2898,
+          "zeroSlopeCells": 1510,
+          "nonemptyZeroSlope": 548,
+          "maxResidual": 2,
+          "maxInterceptTimesPeriod": 4
+        },
+        {
+          "m": 9,
+          "p": 1,
+          "cells": 1854,
+          "verifiedFamilyValues": 2898,
+          "zeroSlopeCells": 1785,
+          "nonemptyZeroSlope": 275,
+          "maxResidual": 5,
+          "maxInterceptTimesPeriod": 5
+        },
+        {
+          "m": 13,
+          "p": 3,
+          "cells": 2678,
+          "verifiedFamilyValues": 2898,
+          "zeroSlopeCells": 2471,
+          "nonemptyZeroSlope": 754,
+          "maxResidual": 1,
+          "maxInterceptTimesPeriod": 3
+        },
+        {
+          "m": 24,
+          "p": 2,
+          "cells": 4944,
+          "verifiedFamilyValues": 2898,
+          "zeroSlopeCells": 4806,
+          "nonemptyZeroSlope": 617,
+          "maxResidual": 2,
+          "maxInterceptTimesPeriod": 4
+        },
+        {
+          "m": 72,
+          "p": 2,
+          "cells": 14832,
+          "verifiedFamilyValues": 2898,
+          "zeroSlopeCells": 14694,
+          "nonemptyZeroSlope": 686,
+          "maxResidual": 2,
+          "maxInterceptTimesPeriod": 4
+        },
+        {
+          "m": 100,
+          "p": 20,
+          "cells": 20600,
+          "verifiedFamilyValues": 2898,
+          "zeroSlopeCells": 19220,
+          "nonemptyZeroSlope": 754,
+          "maxResidual": 1,
+          "maxInterceptTimesPeriod": 20
+        }
+      ]
+    },
+    {
+      "threshold": "4/5",
+      "B": 232,
+      "stats": [
+        {
+          "m": 8,
+          "p": 2,
+          "cells": 1648,
+          "verifiedFamilyValues": 0,
+          "zeroSlopeCells": 1648,
+          "nonemptyZeroSlope": 549,
+          "maxResidual": 1,
+          "maxInterceptTimesPeriod": 2
+        },
+        {
+          "m": 9,
+          "p": 1,
+          "cells": 1854,
+          "verifiedFamilyValues": 0,
+          "zeroSlopeCells": 1854,
+          "nonemptyZeroSlope": 206,
+          "maxResidual": 3,
+          "maxInterceptTimesPeriod": 3
+        },
+        {
+          "m": 13,
+          "p": 3,
+          "cells": 2678,
+          "verifiedFamilyValues": 0,
+          "zeroSlopeCells": 2678,
+          "nonemptyZeroSlope": 549,
+          "maxResidual": 1,
+          "maxInterceptTimesPeriod": 3
+        },
+        {
+          "m": 24,
+          "p": 2,
+          "cells": 4944,
+          "verifiedFamilyValues": 0,
+          "zeroSlopeCells": 4944,
+          "nonemptyZeroSlope": 549,
+          "maxResidual": 1,
+          "maxInterceptTimesPeriod": 2
+        },
+        {
+          "m": 72,
+          "p": 2,
+          "cells": 14832,
+          "verifiedFamilyValues": 0,
+          "zeroSlopeCells": 14832,
+          "nonemptyZeroSlope": 549,
+          "maxResidual": 1,
+          "maxInterceptTimesPeriod": 2
+        },
+        {
+          "m": 100,
+          "p": 20,
+          "cells": 20600,
+          "verifiedFamilyValues": 0,
+          "zeroSlopeCells": 20600,
+          "nonemptyZeroSlope": 549,
+          "maxResidual": 1,
+          "maxInterceptTimesPeriod": 20
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "m": 8,
+      "s": 0,
+      "p": 2,
+      "strictTwoThirdsNumerators": [
+        [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "m": 8,
+      "s": 1,
+      "p": 2,
+      "strictTwoThirdsNumerators": [
+        [
+          2,
+          1,
+          2,
+          1,
+          3,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          1,
+          3,
+          0,
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "m": 8,
+      "s": 2,
+      "p": 2,
+      "strictTwoThirdsNumerators": [
+        [
+          2,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 9,
+      "s": 0,
+      "p": 1,
+      "strictTwoThirdsNumerators": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "m": 9,
+      "s": 1,
+      "p": 1,
+      "strictTwoThirdsNumerators": [
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "m": 9,
+      "s": 2,
+      "p": 1,
+      "strictTwoThirdsNumerators": [
+        [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "m": 13,
+      "s": 0,
+      "p": 3,
+      "strictTwoThirdsNumerators": [
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "m": 13,
+      "s": 1,
+      "p": 3,
+      "strictTwoThirdsNumerators": [
+        [
+          1,
+          1,
+          2,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          2,
+          0,
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          0,
+          1,
+          2,
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "m": 13,
+      "s": 2,
+      "p": 3,
+      "strictTwoThirdsNumerators": [
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}
