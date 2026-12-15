@@ -17,7 +17,7 @@ From a clean checkout, record `git rev-parse HEAD`, tool versions, exit status, 
 | `python3 code/prime_hypergraph_certificate.py` | embedded witnesses | 6,561 allocation profiles and demands 1–12 reported; not rerun |
 | `node code/IC-141-R14-replay-2026-12-13.js` | embedded arithmetic and prime witnesses | prior successful replay; not rerun |
 
-All eight script paths were fetched successfully. The [R−14 proof](../../dyadic-certificates/ic-141-r14-proof.md) also links a second copy under dyadic-certificates; both paths resolve to the same Git blob `0e209a6c0866bd8eaec5b9f0ee9836b32e61d55e`. The [migration record](../drive-migration/README.md) reports byte comparison and SHA-256 `5e3f6a6115beb501370cf82e2f6d2fc7d5c0d21cb478106ef43df1748a3fc9cc`; this audit checked blob identity, not an independent SHA-256 calculation. Expected final line: `Verified C((R-14)/3) >= 250 and C(R-14) >= 253.`
+All eight script paths were fetched successfully. The [R−14 proof](../../dyadic-certificates/ic-141-r14-proof.md) formerly linked a second copy under dyadic-certificates; at the pre-cleanup snapshot both paths resolved to the same Git blob `0e209a6c0866bd8eaec5b9f0ee9836b32e61d55e`. The [migration record](../drive-migration/README.md) reports byte comparison and SHA-256 `5e3f6a6115beb501370cf82e2f6d2fc7d5c0d21cb478106ef43df1748a3fc9cc`; this audit checked blob identity, not an independent SHA-256 calculation. The canonical current path is `code/IC-141-R14-replay-2026-12-13.js`; the duplicate path is retired. Expected final line: `Verified C((R-14)/3) >= 250 and C(R-14) >= 253.`
 
 ## Descendant certificate update (IC-10R)
 
