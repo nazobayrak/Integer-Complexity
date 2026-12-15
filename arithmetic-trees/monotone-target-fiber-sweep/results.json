@@ -1,0 +1,562 @@
+{
+  "controls": [
+    {
+      "prod": false,
+      "t": 16,
+      "c": 1,
+      "r": 1
+    },
+    {
+      "prod": false,
+      "t": 128,
+      "c": 4,
+      "r": 2
+    },
+    {
+      "prod": false,
+      "t": 176,
+      "c": 2,
+      "r": 2
+    },
+    {
+      "prod": false,
+      "t": 240,
+      "c": 1,
+      "r": 1
+    },
+    {
+      "prod": false,
+      "t": 288,
+      "c": 2,
+      "r": 2
+    },
+    {
+      "prod": false,
+      "t": 1,
+      "c": 0,
+      "r": 0
+    },
+    {
+      "prod": true,
+      "t": 64,
+      "c": 1,
+      "r": 1
+    },
+    {
+      "prod": true,
+      "t": 960,
+      "c": 4,
+      "r": 2
+    },
+    {
+      "prod": true,
+      "t": 1344,
+      "c": 2,
+      "r": 2
+    },
+    {
+      "prod": true,
+      "t": 14400,
+      "c": 1,
+      "r": 1
+    },
+    {
+      "prod": true,
+      "t": 20160,
+      "c": 2,
+      "r": 2
+    },
+    {
+      "prod": true,
+      "t": 1,
+      "c": 0,
+      "r": 0
+    }
+  ],
+  "benchmarks": [
+    {
+      "i": 0,
+      "shape": [
+        276,
+        235
+      ],
+      "matchedIntervals": 276,
+      "c": 49845,
+      "r": 197
+    },
+    {
+      "i": 1,
+      "shape": [
+        266,
+        347
+      ],
+      "matchedIntervals": 266,
+      "c": 64418,
+      "r": 214
+    },
+    {
+      "i": 2,
+      "shape": [
+        236,
+        255
+      ],
+      "matchedIntervals": 236,
+      "c": 43978,
+      "r": 186
+    },
+    {
+      "i": 3,
+      "shape": [
+        324,
+        338
+      ],
+      "matchedIntervals": 324,
+      "c": 79003,
+      "r": 236
+    },
+    {
+      "i": 4,
+      "shape": [
+        190,
+        212
+      ],
+      "matchedIntervals": 190,
+      "c": 32688,
+      "r": 152
+    },
+    {
+      "i": 5,
+      "shape": [
+        311,
+        253
+      ],
+      "matchedIntervals": 311,
+      "c": 64642,
+      "r": 218
+    },
+    {
+      "i": 6,
+      "shape": [
+        186,
+        271
+      ],
+      "matchedIntervals": 186,
+      "c": 40759,
+      "r": 170
+    },
+    {
+      "i": 7,
+      "shape": [
+        324,
+        182
+      ],
+      "matchedIntervals": 324,
+      "c": 43401,
+      "r": 176
+    },
+    {
+      "i": 8,
+      "shape": [
+        281,
+        329
+      ],
+      "matchedIntervals": 281,
+      "c": 69274,
+      "r": 224
+    },
+    {
+      "i": 9,
+      "shape": [
+        244,
+        297
+      ],
+      "matchedIntervals": 244,
+      "c": 51853,
+      "r": 198
+    },
+    {
+      "i": 10,
+      "shape": [
+        310,
+        352
+      ],
+      "matchedIntervals": 310,
+      "c": 79259,
+      "r": 238
+    },
+    {
+      "i": 11,
+      "shape": [
+        330,
+        296
+      ],
+      "matchedIntervals": 330,
+      "c": 75791,
+      "r": 240
+    },
+    {
+      "i": 12,
+      "shape": [
+        289,
+        306
+      ],
+      "matchedIntervals": 289,
+      "c": 62418,
+      "r": 211
+    },
+    {
+      "i": 13,
+      "shape": [
+        295,
+        319
+      ],
+      "matchedIntervals": 295,
+      "c": 71550,
+      "r": 229
+    },
+    {
+      "i": 14,
+      "shape": [
+        188,
+        327
+      ],
+      "matchedIntervals": 188,
+      "c": 43925,
+      "r": 179
+    },
+    {
+      "i": 15,
+      "shape": [
+        222,
+        184
+      ],
+      "matchedIntervals": 222,
+      "c": 28893,
+      "r": 149
+    },
+    {
+      "i": 16,
+      "shape": [
+        337,
+        326
+      ],
+      "matchedIntervals": 337,
+      "c": 82668,
+      "r": 253
+    },
+    {
+      "i": 17,
+      "shape": [
+        211,
+        259
+      ],
+      "matchedIntervals": 211,
+      "c": 42408,
+      "r": 180
+    },
+    {
+      "i": 18,
+      "shape": [
+        243,
+        249
+      ],
+      "matchedIntervals": 243,
+      "c": 47428,
+      "r": 184
+    },
+    {
+      "i": 19,
+      "shape": [
+        251,
+        193
+      ],
+      "matchedIntervals": 251,
+      "c": 34668,
+      "r": 162
+    },
+    {
+      "i": 20,
+      "shape": [
+        328,
+        303
+      ],
+      "matchedIntervals": 328,
+      "c": 78300,
+      "r": 246
+    },
+    {
+      "i": 21,
+      "shape": [
+        232,
+        233
+      ],
+      "matchedIntervals": 232,
+      "c": 39065,
+      "r": 160
+    },
+    {
+      "i": 22,
+      "shape": [
+        304,
+        221
+      ],
+      "matchedIntervals": 304,
+      "c": 49426,
+      "r": 194
+    },
+    {
+      "i": 23,
+      "shape": [
+        202,
+        351
+      ],
+      "matchedIntervals": 202,
+      "c": 47996,
+      "r": 194
+    },
+    {
+      "i": 24,
+      "shape": [
+        282,
+        261
+      ],
+      "matchedIntervals": 282,
+      "c": 54209,
+      "r": 197
+    },
+    {
+      "i": 25,
+      "shape": [
+        306,
+        279
+      ],
+      "matchedIntervals": 306,
+      "c": 62469,
+      "r": 207
+    },
+    {
+      "i": 26,
+      "shape": [
+        332,
+        235
+      ],
+      "matchedIntervals": 332,
+      "c": 59065,
+      "r": 218
+    },
+    {
+      "i": 27,
+      "shape": [
+        197,
+        237
+      ],
+      "matchedIntervals": 197,
+      "c": 35558,
+      "r": 166
+    },
+    {
+      "i": 28,
+      "shape": [
+        246,
+        250
+      ],
+      "matchedIntervals": 246,
+      "c": 50873,
+      "r": 202
+    },
+    {
+      "i": 29,
+      "shape": [
+        233,
+        203
+      ],
+      "matchedIntervals": 233,
+      "c": 37412,
+      "r": 173
+    },
+    {
+      "i": 30,
+      "shape": [
+        299,
+        235
+      ],
+      "matchedIntervals": 299,
+      "c": 54863,
+      "r": 206
+    },
+    {
+      "i": 31,
+      "shape": [
+        204,
+        242
+      ],
+      "matchedIntervals": 204,
+      "c": 40223,
+      "r": 179
+    },
+    {
+      "i": 32,
+      "shape": [
+        255,
+        213
+      ],
+      "matchedIntervals": 255,
+      "c": 41127,
+      "r": 187
+    },
+    {
+      "i": 33,
+      "shape": [
+        203,
+        305
+      ],
+      "matchedIntervals": 203,
+      "c": 46697,
+      "r": 191
+    },
+    {
+      "i": 34,
+      "shape": [
+        288,
+        229
+      ],
+      "matchedIntervals": 288,
+      "c": 52818,
+      "r": 212
+    },
+    {
+      "i": 35,
+      "shape": [
+        294,
+        352
+      ],
+      "matchedIntervals": 294,
+      "c": 72637,
+      "r": 225
+    },
+    {
+      "i": 36,
+      "shape": [
+        193,
+        221
+      ],
+      "matchedIntervals": 193,
+      "c": 33103,
+      "r": 158
+    },
+    {
+      "i": 37,
+      "shape": [
+        346,
+        257
+      ],
+      "matchedIntervals": 346,
+      "c": 75686,
+      "r": 243
+    },
+    {
+      "i": 38,
+      "shape": [
+        283,
+        344
+      ],
+      "matchedIntervals": 283,
+      "c": 74581,
+      "r": 229
+    },
+    {
+      "i": 39,
+      "shape": [
+        297,
+        282
+      ],
+      "matchedIntervals": 297,
+      "c": 63325,
+      "r": 217
+    },
+    {
+      "i": 40,
+      "shape": [
+        238,
+        188
+      ],
+      "matchedIntervals": 238,
+      "c": 35551,
+      "r": 171
+    },
+    {
+      "i": 41,
+      "shape": [
+        207,
+        239
+      ],
+      "matchedIntervals": 207,
+      "c": 40360,
+      "r": 180
+    },
+    {
+      "i": 42,
+      "shape": [
+        334,
+        234
+      ],
+      "matchedIntervals": 334,
+      "c": 52074,
+      "r": 199
+    },
+    {
+      "i": 43,
+      "shape": [
+        252,
+        288
+      ],
+      "matchedIntervals": 252,
+      "c": 55858,
+      "r": 209
+    },
+    {
+      "i": 44,
+      "shape": [
+        335,
+        318
+      ],
+      "matchedIntervals": 335,
+      "c": 80663,
+      "r": 244
+    },
+    {
+      "i": 45,
+      "shape": [
+        265,
+        342
+      ],
+      "matchedIntervals": 265,
+      "c": 68690,
+      "r": 231
+    },
+    {
+      "i": 46,
+      "shape": [
+        340,
+        213
+      ],
+      "matchedIntervals": 340,
+      "c": 52744,
+      "r": 200
+    },
+    {
+      "i": 47,
+      "shape": [
+        287,
+        206
+      ],
+      "matchedIntervals": 287,
+      "c": 46530,
+      "r": 193
+    }
+  ],
+  "baselineProbes": 207624,
+  "sweepProbes": 41200,
+  "sumWitnesses": 2610772,
+  "maxEndpoints": 353
+}
