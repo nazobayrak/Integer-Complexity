@@ -1,0 +1,124 @@
+{
+  "result": {
+    "S67": [
+      {
+        "product": false,
+        "checked": 6,
+        "maxrank": 2,
+        "assignments": 10,
+        "blocks": 8,
+        "values": [
+          [
+            288,
+            2,
+            2
+          ],
+          [
+            176,
+            2,
+            2
+          ],
+          [
+            240,
+            1,
+            1
+          ],
+          [
+            128,
+            4,
+            2
+          ],
+          [
+            16,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "product": true,
+        "checked": 6,
+        "maxrank": 2,
+        "assignments": 10,
+        "blocks": 8,
+        "values": [
+          [
+            20160,
+            2,
+            2
+          ],
+          [
+            1344,
+            2,
+            2
+          ],
+          [
+            14400,
+            1,
+            1
+          ],
+          [
+            960,
+            4,
+            2
+          ],
+          [
+            64,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "full": [
+      {
+        "product": false,
+        "checked": 208,
+        "maxrank": 12,
+        "assignments": 968,
+        "blocks": 705,
+        "values": []
+      },
+      {
+        "product": true,
+        "checked": 137,
+        "maxrank": 12,
+        "assignments": 968,
+        "blocks": 707,
+        "values": []
+      }
+    ],
+    "asymmetric": [
+      {
+        "product": false,
+        "checked": 274,
+        "maxrank": 4,
+        "assignments": 475,
+        "blocks": 650,
+        "values": []
+      },
+      {
+        "product": true,
+        "checked": 259,
+        "maxrank": 6,
+        "assignments": 475,
+        "blocks": 700,
+        "values": []
+      }
+    ]
+  },
+  "unconditionedS67": {
+    "rank2": 3,
+    "rank3": 4
+  }
+}
