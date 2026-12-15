@@ -1,0 +1,172 @@
+[
+  {
+    "a": 8,
+    "b": 9,
+    "B": 140,
+    "checks": 10152,
+    "strictCRTUpper": 7644,
+    "base": {
+      "candidates": 5876034,
+      "adds": 24727,
+      "products": 5875785,
+      "skipAdd": 0,
+      "skipProduct": 0,
+      "capRows": 0,
+      "allSaturated": 0,
+      "upperSlots": 0
+    },
+    "cap": {
+      "candidates": 5876034,
+      "adds": 22621,
+      "products": 2701952,
+      "skipAdd": 2106,
+      "skipProduct": 3173833,
+      "capRows": 139,
+      "allSaturated": 0,
+      "upperSlots": 9530
+    },
+    "projection": {
+      "candidates": 378700,
+      "adds": 3465,
+      "products": 378349
+    },
+    "extraProjectionCells": 2397,
+    "transientCapEntries": 72
+  },
+  {
+    "a": 16,
+    "b": 9,
+    "B": 140,
+    "checks": 20304,
+    "strictCRTUpper": 16214,
+    "base": {
+      "candidates": 17819337,
+      "adds": 54863,
+      "products": 17819020,
+      "skipAdd": 0,
+      "skipProduct": 0,
+      "capRows": 0,
+      "allSaturated": 0,
+      "upperSlots": 0
+    },
+    "cap": {
+      "candidates": 17819337,
+      "adds": 50968,
+      "products": 8931478,
+      "skipAdd": 3895,
+      "skipProduct": 8887542,
+      "capRows": 139,
+      "allSaturated": 0,
+      "upperSlots": 19030
+    },
+    "projection": {
+      "candidates": 845301,
+      "adds": 5074,
+      "products": 844927
+    },
+    "extraProjectionCells": 3525,
+    "transientCapEntries": 144
+  },
+  {
+    "a": 8,
+    "b": 27,
+    "B": 140,
+    "checks": 30456,
+    "strictCRTUpper": 24335,
+    "base": {
+      "candidates": 32040502,
+      "adds": 86185,
+      "products": 32039663,
+      "skipAdd": 0,
+      "skipProduct": 0,
+      "capRows": 0,
+      "allSaturated": 0,
+      "upperSlots": 0
+    },
+    "cap": {
+      "candidates": 32040502,
+      "adds": 78376,
+      "products": 18466059,
+      "skipAdd": 7809,
+      "skipProduct": 13573604,
+      "capRows": 139,
+      "allSaturated": 0,
+      "upperSlots": 28497
+    },
+    "projection": {
+      "candidates": 1448978,
+      "adds": 8903,
+      "products": 1448625
+    },
+    "extraProjectionCells": 4935,
+    "transientCapEntries": 216
+  },
+  {
+    "a": 9,
+    "b": 25,
+    "B": 140,
+    "checks": 31725,
+    "strictCRTUpper": 25790,
+    "base": {
+      "candidates": 28189759,
+      "adds": 62774,
+      "products": 28189241,
+      "skipAdd": 0,
+      "skipProduct": 0,
+      "capRows": 0,
+      "allSaturated": 0,
+      "upperSlots": 0
+    },
+    "cap": {
+      "candidates": 28189759,
+      "adds": 59676,
+      "products": 12166246,
+      "skipAdd": 3098,
+      "skipProduct": 16022995,
+      "capRows": 139,
+      "allSaturated": 0,
+      "upperSlots": 29808
+    },
+    "projection": {
+      "candidates": 1773764,
+      "adds": 6094,
+      "products": 1773465
+    },
+    "extraProjectionCells": 4794,
+    "transientCapEntries": 225
+  },
+  {
+    "a": 16,
+    "b": 27,
+    "B": 120,
+    "checks": 52272,
+    "strictCRTUpper": 44187,
+    "base": {
+      "candidates": 61850925,
+      "adds": 155126,
+      "products": 61849326,
+      "skipAdd": 0,
+      "skipProduct": 0,
+      "capRows": 0,
+      "allSaturated": 0,
+      "upperSlots": 0
+    },
+    "cap": {
+      "candidates": 61850925,
+      "adds": 147265,
+      "products": 39709836,
+      "skipAdd": 7861,
+      "skipProduct": 22139490,
+      "capRows": 119,
+      "allSaturated": 0,
+      "upperSlots": 48464
+    },
+    "projection": {
+      "candidates": 1371893,
+      "adds": 9102,
+      "products": 1371563
+    },
+    "extraProjectionCells": 5203,
+    "transientCapEntries": 432
+  }
+]

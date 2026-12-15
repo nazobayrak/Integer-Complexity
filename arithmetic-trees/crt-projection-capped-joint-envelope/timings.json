@@ -1,0 +1,47 @@
+[
+  {
+    "a": 8,
+    "b": 9,
+    "B": 140,
+    "baselineMs": 1202,
+    "setupMs": 96,
+    "cappedMs": 1113,
+    "peakRSS": null
+  },
+  {
+    "a": 16,
+    "b": 9,
+    "B": 140,
+    "baselineMs": 3526,
+    "setupMs": 193,
+    "cappedMs": 3278,
+    "peakRSS": null
+  },
+  {
+    "a": 8,
+    "b": 27,
+    "B": 140,
+    "baselineMs": 6272,
+    "setupMs": 319,
+    "cappedMs": 5959,
+    "peakRSS": null
+  },
+  {
+    "a": 9,
+    "b": 25,
+    "B": 140,
+    "baselineMs": 5565,
+    "setupMs": 379,
+    "cappedMs": 5321,
+    "peakRSS": null
+  },
+  {
+    "a": 16,
+    "b": 27,
+    "B": 120,
+    "baselineMs": 11737,
+    "setupMs": 292,
+    "cappedMs": 11459,
+    "peakRSS": null
+  }
+]
