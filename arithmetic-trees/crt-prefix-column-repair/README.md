@@ -14,7 +14,7 @@ Let e' be the newly inserted edge. Use component IDs in the old forest *after re
 
 Apply the existing CRT Smith theorem to the resulting (r,g). Thus once the fixed deletion summary and component labels are prepared, each proposed replacement requires at most one gcd with a new cycle discrepancy, no new forest. This is a fixed-cut query result, not an amortized online dynamic-forest bound; preparing the next cut may still require new state.
 
-Concrete prefix change: (P,Q,N)=(3,4,8→9), column zero. In the canonical forest the old interval edge is 0→2 with weight zero. Deleting it leaves incidence rank 2 and g=2. Inserting the length-three interval (a loop on 0) keeps incidence rank 2 but changes g to 1. With the old tree cut, the loop is case 1; a crossing variant is length one, with the same new g. The replay also records a real crossing-return case.
+Concrete prefix change: (P,Q,N)=(3,4,8→9), column zero. In the canonical forest the old interval edge is 0→2 with weight zero. Deleting it leaves incidence rank 2 and g=2. Inserting the length-three interval (a loop on 0) keeps incidence rank 2 but changes g to 1. The loop is case 1. For a real crossing return (case 2), take (P,Q,N)=(5,6,18→19), column zero: incidence rank stays 4 but g falls from 3 after deletion to 1 after insertion, with h=0, k=3 and ref=−3.
 
 ## Replay and scope
 

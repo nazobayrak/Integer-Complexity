@@ -48,28 +48,10 @@
       "k": 0,
       "ref": null
     },
-    "actualCrossingInsertion": {
-      "P": 3,
-      "Q": 4,
-      "N": 9,
-      "b": 0,
-      "before": [
-        2,
-        2
-      ],
-      "after": [
-        2,
-        1
-      ],
-      "afterDeletionGcd": 2,
-      "h": 0,
-      "k": 2,
-      "ref": -2
-    },
     "variantCrossingInsertion": {
       "P": 3,
-      "Q": 4,
-      "N": 9,
+      "Q": 5,
+      "N": 11,
       "b": 0,
       "z": 1,
       "old": {
@@ -96,6 +78,24 @@
       "h": 0,
       "k": 2,
       "ref": -2
+    },
+    "actualCrossingInsertion": {
+      "P": 5,
+      "Q": 6,
+      "N": 19,
+      "b": 0,
+      "before": [
+        4,
+        3
+      ],
+      "after": [
+        4,
+        1
+      ],
+      "afterDeletionGcd": 3,
+      "h": 0,
+      "k": 3,
+      "ref": -3
     }
   }
 }

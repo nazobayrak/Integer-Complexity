@@ -53,7 +53,7 @@ function prepare(p,E,id) {
   else k=gcd(k,a-ref);
  }
  const rank=F.length-Number(tree&&ref===null),g=gcd(h,k);
- return {stats:[tree,ref,h,k], update(e){
+ return {stats:[tree,ref,h,k], hasCrossingCycle(e){return !!e&&ref!==null&&!!sign(e.u,e.v);}, update(e){
   if(!e)return [rank,g];
   if(cut[e.u]===cut[e.v])return [rank,gcd(g,discrepancy(phi,e))];
   const s=sign(e.u,e.v);
@@ -87,7 +87,7 @@ for(let P=1;P<=10;P++)for(let Q=1;Q<=10;Q++){
    const name=tree?"treeGcdChange":"ordinaryGcdChange";
    if(!found[name])found[name]={P,Q,N,b,before,after:actual,h,k,ref};
   }
-  if(tree&&ref!==null&&gcd(h,k)!==actual[1]&&!found.actualCrossingInsertion)
+  if(packet.hasCrossingCycle(next)&&gcd(h,k)!==actual[1]&&!found.actualCrossingInsertion)
    found.actualCrossingInsertion={P,Q,N,b,before,after:actual,afterDeletionGcd:gcd(h,k),h,k,ref};
   if(tree){
    counters.summaryScans+=packet.visits;
@@ -97,7 +97,7 @@ for(let P=1;P<=10;P++)for(let Q=1;Q<=10;Q++){
     assert.equal(newPair.join(),evaluate(p,repaired).join());
     counters.variants++;counters.treeVariants++;
     counters.freshScans+=repaired.length;
-    if(ref!==null&&gcd(h,k)!==newPair[1]&&!found.variantCrossingInsertion)
+    if(packet.hasCrossingCycle(e)&&gcd(h,k)!==newPair[1]&&!found.variantCrossingInsertion)
      found.variantCrossingInsertion={P,Q,N,b,z,old,next:e,before,after:newPair,afterDeletionGcd:gcd(h,k),h,k,ref};
    }
   }
