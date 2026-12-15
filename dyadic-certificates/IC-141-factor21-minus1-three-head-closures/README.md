@@ -15,7 +15,7 @@ The [eight-head reduction](https://github.com/nazobayrak/Integer-Complexity/tree
 
 Every displayed trial fails. Each replay verifies total-product factorizations and recursive Lucas witnesses, then regenerates the additive census and complete divisor/budget census. Some recorded rows still show potential product IDs in the raw arithmetic filter. These rows are closed by the [cubic-head criterion](https://github.com/nazobayrak/Integer-Complexity/tree/ce86ded53067a8633fdaccb5f9e2c62ed8d5e848/integer-complexity/cubic-head-criterion): for n>D³ with all surviving small divisors at most D, the large atom of any product has to be additive at its exact remaining cost, and the verifier checks every such additive list is empty. A nonempty raw product list is not a surviving formula if every such atom is excluded.
 
-The factor-21 +1 inner list falls from **18 to 10 additive tests** across d=2,3,6,489,2234. The factor-21 +1 outer case still needs all ten, and there are still eight open outer additive cases at exponent 141. **The verified dyadic endpoint remains 140.**
+The factor-21 +1 inner list falls from **20 to 12 additive tests** across d=2,3,6,489,2234. The factor-21 +1 outer case still needs all twelve, and there are still eight open outer additive cases at exponent 141. **The verified dyadic endpoint remains 140.**
 
 ## Replay
 

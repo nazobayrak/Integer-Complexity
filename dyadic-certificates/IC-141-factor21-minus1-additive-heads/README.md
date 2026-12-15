@@ -1,6 +1,6 @@
 # Factor 21: reduce the last +1 case to eight additive heads
 
-Write W=(R−2)/21 as in the [outer scope](https://github.com/nazobayrak/Integer-Complexity/tree/72bd256f04790ef2b5d797a95effd6553ca64f28/dyadic-certificates/IC-141-additive-only-consolidation). The last factor-21 obligation is C(T)>249 for T=W−1=263378037586576709438016325026553778178. This packet **does not close it**. It excludes all direct additive roots and seven of fifteen screened product IDs, and replaces the remaining eight with eighteen exact additive tests.
+Write W=(R−2)/21 as in the [outer scope](https://github.com/nazobayrak/Integer-Complexity/tree/72bd256f04790ef2b5d797a95effd6553ca64f28/dyadic-certificates/IC-141-additive-only-consolidation). The last factor-21 obligation is C(T)>249 for T=W−1=263378037586576709438016325026553778178. This packet **does not close it**. It excludes all direct additive roots and seven of fifteen screened product IDs, and replaces the remaining eight with twenty exact additive tests.
 
 ## Verified dependencies
 
