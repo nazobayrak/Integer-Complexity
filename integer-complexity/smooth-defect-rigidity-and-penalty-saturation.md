@@ -10,7 +10,7 @@ In sections 2–3 assume the full prime-weight vector c is universally admissibl
 
 ## 2. Half-mass obstruction and improved penalty threshold
 
-For a smooth additive block set A=c·x, B=c·h, s=A-L. The [root slack bound](../arithmetic-trees/joint-prime-robustness-and-finite-core-audit.md#4-finite-noncanonical-core-at-bounded-joint-slack-proved), with w=c and Q=B-s, gives B>=(A+s)/2-J>=(A+s)/2-S. Thus the limiting lower hidden fraction is (1+sigma)/2 if s/A tends to sigma>=0.
+For a smooth additive block set A=c·x, B=c·h, s=A-L. The [root slack bound](../arithmetic-trees/joint-prime-robustness-and-finite-core-audit.md#4-finite-noncanonical-core-at-bounded-joint-slack-proved), with w=c and Q=B-s, gives B>=(A+s)/2-J>=(A+s)/2-S. For A tending to infinity and s/A tending to sigma>=0, liminf B/A>=(1+sigma)/2.
 
 In a penalized optimum s>=tB/theta and s<=(1-1/theta)A. Eliminating A gives s<=beta(B+S), beta=2(theta-1)/(2theta-1). For t>t*=theta beta this yields L<=A<=2St/(t-t*). Retain this explicit alternative bound and the singleton saturation proof below; the stronger threshold t>theta-1 without admissibility and the exact additive-root saturation equivalence are in the [canonical finite phase theorem](../arithmetic-trees/hidden-valuation-and-penalized-complexity.md#penalized-complexity-and-finite-phase).
 
