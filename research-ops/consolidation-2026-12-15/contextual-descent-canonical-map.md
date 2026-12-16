@@ -30,7 +30,3 @@ Let F_{K,x}^R(0) be the fixed-cut signed cost for window x. The adaptive result 
 ## Remaining mathematical bottleneck
 
 The adaptive theorem resolves the fixed-window cut-selection gap of the signed-increment predecessor. It does not resolve phase search, choice of original expression or additive ordering, nor prove existence of a cheap window for every hypothetical saving display. Do not count a stronger accounting method as an exponent certificate without a concrete exclusion. Historical frontier claims in older notes are source-specific snapshots; consult the current certificate index before using them.
-
-## Pruning record
-
-The cyclic audit's repeated fragment-count proof and digit-sensitive note's repeated fragment count were replaced with references to the canonical cyclic lemma, retaining the specialized formulas and original verification. The signed predecessor now links the completed adaptive fixed-window cut theorem. No entire file is certified redundant: each reviewed proof note has distinct hypotheses, refinements, or independent evidence. No historical computations were rerun. Original wording remains recoverable in Git.
