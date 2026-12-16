@@ -53,11 +53,19 @@ For integral x>=0 put B=s.x. On the seven-edge graph let t_e>=0 be multiplicitie
 
 Half-integrality and rounding: at a vertex of the real matching polytope consider the subgraph of nonintegral edges. For each connected component with m edges, t tight vertex constraints and u other vertices, independence of the edge columns restricted to tight rows is necessary for extremality, so m<=t. Each tight vertex has >=2 nonintegral incident edges (its integral capacity cannot leave exactly one fractional term), each other vertex >=1. Hence 2m>=2t+u, forcing u=0 and all degrees 2. A component is a cycle; even cycles allow an alternating perturbation, so it is odd. The two fractional parts at each vertex sum to 1; around an odd cycle all are 1/2. On this graph the only odd cycles are the two triangles. Round down their edges, and on each fractional triangle add 1 to its largest-saving edge. This is feasible and loses exactly 1/2 in saving per fractional triangle (A weights 1,2,2 and B weights 1,1,1). Thus 0<=H_Z-H_R<=1.
 
-If G<H_Z, integrality of G implies G<=H_Z-1<=H_R, hence G=H_R and the matching gap is one. Choose an optimizing dual c in W. Any G-optimal formula has L=c.x and r>=x, so L=c.r by the universal inequality and c>=0. Flatten its outer multiplication. Every block is tight; no positive-cost literal-one block can be tight. By (1), every additive block has squarefree r=1_Q and its cost equals c(Q). By (2) and the minimum-multiple lower bound, its cost is exactly m(prod Q)=H_Z(1_Q). Replace it by the corresponding integer singleton/pair matching allocation. Together these supply r at cost L. Trim excess to x, proving H_Z(x)<=L, a contradiction. Therefore
+Apply [general squarefree transfer (ST), §2](prime-hypergraph-transfer.md#2-general-squarefree-transfer-theorem--no-lp-gap-hypothesis) to the certified subset costs m(Q)=H_Z(1_Q)=C(b_Q) from §2. The following exact finite check uses E from the preceding hole note:
+```
+for p in P:
+    for nonempty Q subset P minus {p}:
+        assert m(Q)<=2*m({p}) or b_Q*p^2>2*E(m(Q)-1)
+```
+Here b_Q=prod Q. Of 186 cases, 74 satisfy the first alternative and the other 112 satisfy the second (minimum positive difference 703). Hence
 
     G(x)=R(x)=H_Z(x) for all integral x>=0.                   (3)
 
-Its asymptotic cost is H_R, since half-integrality gives H_Z(2x)=2H_R(x), or equivalently LP rounding gives error <=1. Formula (3) is an exact reduction of a universal arithmetic optimization over arbitrary-size formulas to a fixed graph's capacitated matching problem. The proof also gives a general matching transfer criterion: squarefree coalition costs equal graph allocations, all tight additive roots squarefree for every admissible dual coefficient, and a real-to-integer allocation gap <=1 imply exact integer allocation cost. The special graph and arithmetic checks supply these hypotheses here.
+Half-integrality gives asymptotic cost H_R via H_Z(2x)=2H_R(x).
+
+The independent gap-one transfer criterion also survives: if G<H_Z, the gap bound forces G=H_R. A dual optimizer then makes every outer additive block tight; squarefree tightness and coalition optimality allow replacement by matching blocks at the same cost, a contradiction. This alternative needs the gap bound, unlike (ST); see the [original full argument](https://github.com/nazobayrak/Integer-Complexity/blob/64d5f6a3337fb95d773df7402c91777dcf3f17c9/arithmetic-trees/six-prime-matching-normalization.md#4-exact-matching-formula-for-all-demands).
 
 ## 5. Complete classification of the rounding gap and holes
 A hole of S lies at an integral L with H_R(x)<=L<H_Z(x). Half-integrality and the gap <=1 force H_R integral, L=H_R, H_Z=H_R+1. For this gap every real optimal vertex must have both triangles fractional (otherwise rounding loses at most 1/2). The bridge multiplicity t is integral. If t>=1, reduce it by one. In each triangle increase the two edges incident to the bridge endpoint by 1/2 and reduce the opposite edge by 1/2. These changes fit the newly released endpoint capacity and preserve all other vertex totals; the opposite fractional edge was at least 1/2. The savings increase by 3/2 in A and 1/2 in B while the bridge saving falls by 1, a strict improvement. Thus t=0. All six vertex constraints are tight, and each triangle has odd demand sum and is balanced (largest coordinate <=sum/2).
