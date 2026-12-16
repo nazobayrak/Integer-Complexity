@@ -650,15 +650,7 @@ The threshold as a function of a is increasing for sufficiently large a; ignore 
 
 42.2 Stable complexity and simultaneous mixed powers
 
-Fix 0<η<1, now choose a fixed large T with γ_T>(1−η)^2. Put D_X=(1−η)√(ln X/ln2). For this ceiling, J=O(2^{D_X}), so ln(m+J+1)≤D_X ln2+O(1) for large X. The stable residue count gives
-
-ln |R^st_{D_X}(m)| ≤ [(1−η)^2/γ_T+o(1)] ln X.
-
-The leading coefficient is again less than one. The number of a≤X with δ_st(A B^a)≤D_X is O_{B,η}(X^{1−c'_η}) for some c'_η>0, uniformly in A coprime to three. The same bound holds in any interval of X consecutive nonnegative exponents with the X-dependent threshold. Therefore for fixed A,B, on a density-one set of a,
-
-δ_st(A B^a) ≥ (1−η)√(log₂ a).
-
-Since δ(A B^a3^b)≥δ_st(A B^a) for every b≥0, this is simultaneous over all ternary exponents. In particular, for all but O_η(X^{1−c'_η}) binary exponents a≤X, every b≥0 satisfies C(2^a3^b)≥3log₃(2^a3^b)+(1−η)√(log₂ a), with the finite small-a exceptions absorbed into the constant. This is a density-one growing lower bound for stable mixed-power defect, not a proof of canonical pricing.
+The earlier stable bound δ_st(A B^a)≥(1−η)√(log₂ a) on a density-one set is subsumed by §50, which improves its coefficient to α^(−1/2)≈1.6823. The exceptional count is O_{B,η}(X^{1−c_η}) at the X-dependent threshold, uniformly in A and the starting point of a length-X interval. Since δ(A B^a3^b)≥δ_st(A B^a), the resulting lower bound is simultaneous in every b≥0. The elementary truncation estimate in §41.2 remains a separate proof input; its original weaker density deduction is [preserved in Git](https://github.com/nazobayrak/Integer-Complexity/blob/d0c472b17154d1843e1eaf055fa76619c91ff39e/arithmetic-trees/integer-complexity-order-defect-theory-divisor-obstructions-and-current-frontier.md). Neither bound proves canonical pricing.
 
 The same argument extends to exponent boxes for several fixed bases coprime to three. Freeze all but one coordinate, absorb their product into A, and use the uniform count in that coordinate; summing gives a relative exceptional proportion O(X^{−c}) in [1,X]^r. Any additional ternary exponent is arbitrary in the stable version. No independence of exponent coordinates is needed.
 
@@ -732,7 +724,7 @@ The map (a mod2,a in Z₃)↦2^a is a topological group isomorphism from Z/2Z×Z
 
 The established literature concerns real defect well-ordering and low-defect polynomial coverings, e.g. Harry Altman, Integer Complexity: Representing Numbers of Bounded Defect, https://arxiv.org/abs/1603.06122, and Altman–Arias de Reyna, Integer complexity: Stability and self-similarity, https://arxiv.org/abs/2111.00671. The 3-adic derivative proof above is self-contained from the earlier elementary forest ledger. Publication priority for this particular 3-adic formulation is not established.
 
-Research limitation. Exact local and global entropy exponents here hold for fixed D. The finite covering multiplicities, neighborhood radii and hidden valuation constants may grow rapidly with D. Thus the theorem does not yet eliminate the D² term in the growing-defect stable residue count of §41 or improve the √log a density-one stable bound to ln a/ln ln a. A natural next target is quantitative control of the finite preimage covers and of the normalization map near its high-valuation strata. No numerical searches, new finite power certificates, or resolution of the pure/mixed conjectures are claimed.
+Research limitation. Exact local and global entropy exponents here hold for fixed D. The finite covering multiplicities, neighborhood radii and hidden valuation constants may grow rapidly with D. Thus the theorem does not yet eliminate the D² term in the growing-defect stable residue count of §41 or improve the √log a density-one stable bound to ln a/ln ln a. The subsequent §§48–50 improve its leading coefficient without removing the quadratic loss. A natural next target is quantitative control of the finite preimage covers and of the normalization map near its high-valuation strata. No numerical searches, new finite power certificates, or resolution of the pure/mixed conjectures are claimed.
 
 48. Valuation-jump normalization for positive correction forests
 
