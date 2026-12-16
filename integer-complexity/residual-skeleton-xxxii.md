@@ -53,7 +53,7 @@ For positive n let
 
     sigma_J(n)=floor(n/3^J)+s_3(n mod 3^J).
 
-This is the exact minimum total coefficient mass of any nonnegative integral polynomial of degree at most J evaluated at 3 to give n. Carry each coefficient at levels <J into the next level until all those coefficients are in {0,1,2}; every carry reduces mass by 2. The final degree-J coefficient is the quotient. Conversely that truncated ternary representation attains the minimum. Consequently any witnessed core satisfies
+By the [common radix lemma](../intersections/dyadic-betti-degree.md#common-radix-carry-lemma) (b=3, D=J, reserve 0), this is the exact minimum mass; attainable masses differ by steps of two up to n. Consequently any witnessed core satisfies
 
     sigma_J(n) ≤ E(R,s).                                           (6)
 
