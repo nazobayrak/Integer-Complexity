@@ -43,7 +43,7 @@ Weighted cost, robustness, tensor rank, wire cost and literal-one complexity are
 ## Evidence, archives, and work in progress
 
 - **Verified outcomes:** [Verification commands and scope](verification.md) · [Replay map](sources/repo-organization/replay-map.md) · [Replay code](code/) · [Data and tables](tables/).
-- **Preserved source material:** [Source register](sources/README.md) · [Extracted packages](packages/) · [Remaining archives](certificates/) · [Migration audit](sources/drive-migration/README.md) and [batch records](migration-audit/) · [migration notes](migration/).
+- **Preserved source material:** [Source register](sources/README.md) · [Extracted packages](packages/) · [Remaining archives](certificates/) · [Migration audit](sources/drive-migration/README.md) and [historical batch records](https://github.com/nazobayrak/Integer-Complexity/tree/880453b73450c919ad68649916ad7e9b046157d7/migration-audit) · [historical migration notes](https://github.com/nazobayrak/Integer-Complexity/tree/880453b73450c919ad68649916ad7e9b046157d7/migration).
 - **Full discovery:** [Consolidation log and canonical dependencies](research-ops/consolidation-2026-12-15/README.md) · [Pinned historical proof inventory](research-ops/consolidation-2026-12-15/proof-inventory.md) · [Current cross-track work](research-tracks/) · [Cross-track deductions](intersections/) · [Proof queue](research-ops/README.md).
 
 ## How to add or consolidate work
