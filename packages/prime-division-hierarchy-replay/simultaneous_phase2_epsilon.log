@@ -1,0 +1,15 @@
+finite new catalogue: [(1, 0), (3, 3), (2, 2), (6, 5), (4, 4), (8, 6), (16, 8), (32, 10), (5, 5), (64, 12), (7, 6), (10, 7), (128, 14), (14, 8), (20, 9), (256, 16), (28, 10), (40, 11), (19, 9), (512, 18), (82, 13), (244, 16), (13, 8), (730, 19), (2188, 22), (56, 12), (80, 13), (55, 12), (38, 11), (1024, 20), (164, 15), (163, 15), (488, 18), (487, 18), (26, 10), (1460, 21), (1459, 21), (4376, 24), (4375, 24)]
+One-correction upper candidates 2 13 finite None tails []
+No constructed upper at boundary 2 13
+One-correction upper candidates 2 61 finite None tails []
+No constructed upper at boundary 2 61
+One-correction upper candidates 11 61 finite None tails []
+Exact boundary 2+epsilon 11 61 (1+2*3^u)(1+1*3^v), exponent classes (3, 5),(5, 610)
+One-correction upper candidates 13 41 finite (38, 11) tails []
+Exact threshold 13 41 2.0667791615465028 c 38 offset 12
+One-correction upper candidates 23 67 finite (1460, 21) tails [(1, 0, 16)]
+Exact threshold 23 67 2.1034674656633 c 1460 offset 22
+One-correction upper candidates 59 61 finite None tails [(0, 1, 10), (1, 0, 12)]
+Exact threshold 59 61 2.1071876169116805 c 2^0(1+2^13^10) offset 34
+One-correction upper candidates 61 71 finite None tails [(0, 1, 15)]
+Exact threshold 61 71 2.1072106441314276 c 2^0(1+2^13^15) offset 49
