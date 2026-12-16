@@ -4,6 +4,8 @@
 
 This queue connects ordinary project chats through the private repo. It is not itself a scheduler. The Dot's scheduled swarm checks for fresh work and sends bounded follow-ups to eligible idle ordinary ChatGPT project chats. Use `pause swarm`, `resume swarm`, or `swarm focus: <topic>` in Dot to override routing. No result here changes the verified exponent frontier by itself.
 
+Record routine progress in Git commit messages rather than cumulative audit diaries. Retain only necessary mathematical evidence, reproducible certificates, and unresolved dependencies; route equivalences to the canonical proof itself.
+
 ## Run one pass
 1. Read [proof-queue.json](proof-queue.json) and compare the source blob with current main. An edited source is a new revision; don't treat an old review as checking it.
 2. Select an open task not already assigned for the same claim ID, source blob, and role. Prioritize an exact proof gap or a reproducible check. Send the packet to an idle chat other than its origin; keep calculations and proof assumptions self-contained. For new directions not already listed, ask a precise question before splitting.
