@@ -34,7 +34,13 @@ In the normalized tree let u count *all* canonical binary atoms, including those
 
 In particular q<=E_N/c and u_c<=2 E_N/epsilon, irrespective of the number of exposed twos and threes.
 
-Proof. The normalized all-gate defect ledger gives delta>=epsilon u+cq: at a sum of output >=5 with nonunit children, the increment over child defects is >=3 log_3(6/5)>=c; for 1+b it is >=c over the b-child, and the literal's binary atom count is zero. Products add, and compressed atoms give the base. Also tau<=u+q by induction, using tau_parent<=min(max(1,tau_a),max(1,tau_b))<=tau_a+tau_b+1. At an additive-root factor of value >=5, use the stronger
+**Exact normalized ledger.** For each noncanonical sum A+B=m define d_g=3 log_3(AB/m) when A,B>=2, and d_g=1−3 log_3(m/(m−1)) when one operand is 1. For a normalized optimal nonleaf tree,
+
+  delta = epsilon u + sum_g d_g.
+
+Indeed defects add at products; at sums the displayed increments are exact (absorb a literal-one child's cost in d_g). The terminal atoms 2 and 3 contribute epsilon and zero. No other literal leaf survives except as a unit summand, since optimal products have no unit factors. Each d_g>=c, so delta>=epsilon u+cq. For a literal-one tree use delta=1 separately. The link ledger in Theorem 2 is a different projection: tracking delta−epsilon tau instead of delta charges the same gate increment minus the change in tau (with the unit child omitted). In particular the two bounds combine by maximum, not by adding their right sides. The [value-sensitive ledger](../integer-complexity/arithmetic-structure-and-proofs-value-sensitive-defect-ledger.md) strengthens the link projection.
+
+Proof of Theorem 3. Also tau<=u+q by induction, using tau_parent<=min(max(1,tau_a),max(1,tau_b))<=tau_a+tau_b+1. At an additive-root factor of value >=5, use the stronger
 
   tau_parent <= (tau_a+tau_b)/2+1 <= (u+q+1)/2.
 
@@ -45,7 +51,7 @@ Consequently E_N >= (epsilon/2)u+(c−3epsilon/2)q−epsilon/2 for that factor. 
 ## 3. Actual finite core for every fixed prime support
 A stronger conclusion, using a classical Diophantine theorem, requires no bound on binary atoms separately.
 
-**Extraction lemma.** Compress normalized binary and ternary atoms to variables X,Y and all other literal ones to 1; expand formally into monomials with multiplicity. Let m_p be the minimum exponent of X (p=2) or Y (p=3). For any h<=m_p one can construct the quotient by p^h at cost <=L−p h, allowing cost-zero omitted units only in multiplicative contexts. Induct: at a product distribute h among the children; at an addition with h>0 both children can be divided by p^h, with at most two units restored to write their sum, giving cost <=L−2ph+2<=L−ph. Atomic cases are immediate. In an optimal additive-root factor of value >=5, m_p=0 for both p. Otherwise restore the factor p^h after dividing both children; the total cost is <=L−ph+number_of_restored_units < L, except possibly p=2,h=1 with both child quotients one. That exception has value 4 and was normalized away. This is a formal-monomial divisibility lemma, not a claim about arbitrary numerical or robust divisibility.
+**Extraction lemma.** By the [common formal extraction theorem](../dyadic-theory/homological-complexity-binary-rigidity-xxix.md#3-binary-compression-and-tropical-extraction), the minimum exponents of both compressed variables X,Y are zero at every normalized optimal additive root of value >=5. This is formal divisibility, not arbitrary numerical or robust divisibility.
 
 **Theorem 4 (fixed-prime-support core finiteness).** Fix a finite prime set P containing 2 and 3 and an integer q0. There exists a finite set F(P,q0) of positive integers such that every P-smooth integer admitting a normalized optimal tree with at most q0 noncanonical additions has a decomposition
 
