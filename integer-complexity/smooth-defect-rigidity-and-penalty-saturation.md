@@ -4,15 +4,15 @@ Research continuation, 12 December 2026. Proofs are supplied below. No claim of 
 
 ## 1. Notation and corrected assumptions
 
-C(n) is ordinary integer complexity; use c(1)=0 for multiplicative algebra bookkeeping only. For an expression T, L is its leaf count, and r_p is its robust valuation (minimum p-adic valuation after independent leaf perturbations by multiples of p). At a product r_p adds. At a sum, r_p is zero if the parent is not divisible by p, one if both children are p-units and the parent is divisible by p, and the minimum of child robustness if both children are divisible by p. For a finite prime set P and P-smooth endpoint, write x=v_P(n), h=x-r_P(T), c_p=C(p), ell_p=3 log_3 p, S=sum c_p, theta=max c_p/ell_p. The classical logarithmic lower bound applies to every expression.
+Use the [Chapter X notation](../arithmetic-trees/hidden-valuation-and-penalized-complexity.md#definitions) and [exact robust recurrence](../arithmetic-trees/joint-prime-robustness-and-finite-core-audit.md#2-prime-adic-perturbation-theorem-proved) throughout. C is ordinary complexity; c(1)=0 only for multiplicative bookkeeping. The logarithmic lower bound holds for every displayed tree.
 
 In sections 2–3 assume the full prime-weight vector c is universally admissible: L(T)>=sum c_p r_p(T) for all T, including nonsmooth endpoints. This holds for P={2,3,5,7} by the earlier finite certificate (not replayed in this round). It also holds for each singleton p in {2,3,5,7} directly: C(p)=ceil(ell_p); at a born prime the endpoint is at least p and its cost is at least ceil(ell_p), at an inherited prime each child has enough robust cost, and at a product robustness adds. No assertion of automatic admissibility of C(p) for an arbitrary prime is made.
 
 ## 2. Half-mass obstruction and improved penalty threshold
 
-For a smooth additive-root block put A=c·x, B=c·h, s=A-L. Partition the parent robust weight A-B into I+J, inherited and born contributions. The two child expressions have cost at least I each; J<=S. Hence L>=2(A-B-S), or B>=(A+s)/2-S. This holds even when s is negative. For large saving blocks, B/A>=1/2-o(1), and if s/A tends to sigma>0 the lower limit is at least (1+sigma)/2.
+For a smooth additive-root block set A=c·x, B=c·h, s=A-L. Split A-B=I+J into inherited and born weights. Admissibility gives L>=2I, J<=S, equivalently B>=(A+s)/2-S. Hence asymptotic hidden fraction is at least (1+sigma)/2 if s/A tends to sigma>=0.
 
-Let F_t(x)=min_T (L+t ell·h) over expressions of the smooth endpoint. In a penalized optimum each additive-root factor is at least as good as its canonical prime construction, so s>=t ell·h>=tB/theta. Also L>=ell·x>=A/theta, so s<=kappa A, kappa=1-1/theta. Substitute A<=2B+2S-s to obtain s<=beta(B+S), beta=2(theta-1)/(2theta-1). Consequently if t>t*=theta beta, then B<=beta S/(t/theta-beta), and L<=A<=2St/(t-t*). Every optimal formula can therefore be flattened into a finite catalogue of additive-root blocks with that leaf bound, and F_t is exactly a fixed integer program, with cost l_j+t ell·h_j per block. This improves the preceding sufficient threshold 2(theta-1) when theta>1. For theta=1 the ordinary canonical cost is already optimal.
+In a penalized optimum s>=tB/theta and s<=(1-1/theta)A. Eliminating A gives s<=beta(B+S), beta=2(theta-1)/(2theta-1). For t>t*=theta beta this yields L<=A<=2St/(t-t*). Retain this explicit alternative bound and the singleton saturation proof below; the stronger threshold t>theta-1 without admissibility and the exact additive-root saturation equivalence are in the [canonical finite phase theorem](../arithmetic-trees/hidden-valuation-and-penalized-complexity.md#penalized-complexity-and-finite-phase).
 
 ## 3. Singleton saturation at the boundary
 
