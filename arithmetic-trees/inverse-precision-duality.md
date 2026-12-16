@@ -59,7 +59,7 @@ Multiplying by 1/(1-z) gives the cumulative-count generating function. Therefore
 
 ## 6. Two strict separations (proved)
 
-For every prime p, fully robust singleton complexity is exactly R_{p}(a)=a C(p), even if C(p) is not a universally admissible robustness weight. In a flattened fully robust optimum for p^a, each factor is itself fully robust and a pure p-power. An additive-root block of value p^b with b>=2 must inherit p, not give birth to it (a birth has robustness one). Both children are divisible by p^b, so its cost is >=2b*3 log_3 p>b C(p), using the elementary binary construction bound C(p)<2*3 log_3 p. Replacing the block by b prime constructions contradicts optimality. Blocks with b=1 cost at least C(p). This proves the formula.
+For every prime p, fully robust singleton complexity is R_p(a)=a C(p), even when C(p) is not a universal robustness weight. This is the M=1 specialization of the [singleton cofactor theorem, XIII §6](cofactor-resource-geometry.md#6-singleton-classification-and-exact-example): each one-demand factor must have cofactor one.
 
 Hence for every prime p and exponent a, G_{p}(a)=a m(p) and R_{p}(a)=a C(p). The difference is EXACTLY linear: a(C(p)-m(p)). Recomputed ordinary complexities by all additive splits and proper factors through 10000: C(1499)=25, C(2998)=24, C(4497)=27, C(5996)=26, C(37)=11. The largest integer constructible with 23 ones is 4374, so a cheaper multiple of 1499 could only be 1499 or 2998; both exceed cost 23. Therefore m(1499)=24, and G(a)=24a whereas R(a)=25a. The witness is 2998=1+81*37, cost 1+12+11=24. This difference arises from relaxing the endpoint, not hiding required p-adic robustness.
 
