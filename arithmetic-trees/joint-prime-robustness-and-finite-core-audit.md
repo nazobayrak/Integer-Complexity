@@ -38,7 +38,7 @@ This establishes the cost bound and equality classification inductively. QED.
 
 ## 4. Finite noncanonical core at bounded joint slack (proved)
 
-At any additive root, L>=2I and Q=L-I-J, so I<=Q+J and L<=2Q+2J. If at most one prime is born then J<=3. If both are born then I=0, J=5 and L=Q+5. In all cases
+For any nonnegative universally admissible robust weights w, put Q=L-w·r and split w·r=I+J into inherited and born weights. Each child has weight at least I, so L>=2I iff L<=2Q+2J. For w=(2,3), either J<=3 or I=0,J=5,L=Q+5. Hence
 
 **L <= 2Q+6 for an additive-root tree.**
 
