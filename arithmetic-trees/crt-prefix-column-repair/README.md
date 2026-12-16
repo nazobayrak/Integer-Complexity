@@ -8,9 +8,11 @@ Let r be the forest rank (number of tree edges), not the tensor rank, and g the 
 
 Let e' be the newly inserted edge. Use component IDs in the old forest *after removing the old edge if it was a tree edge*. There are three cases:
 
-1. Both endpoints in the same old-forest component after removal: new state (r,gcd(g,D(e'))). Any subsequent repair connects different components and shifts potentials by constants on whole components, which leaves D(e') unchanged.
-2. The endpoints lie in A,B on opposite sides and an old crossing edge exists: new state (r,gcd(g,ref−s(e')D(e'))). Choose an unchanged crossing edge that attains ref to repair the forest. The shift on B is precisely ref, so the new fundamental cycle discrepancy is D(e')−s(e')ref up to an overall sign. The earlier difference gcd makes this result independent of which crossing reference repaired the forest.
-3. Otherwise the endpoints are in different components of the graph after deletion. The insertion is a bridge: new state (r+1,g). This includes a former bridge replaced by another bridge, plus insertion connecting an unrelated component.
+By the [single-edge lattice update in the canonical normal form](../vector-cycle-lattice-quotient/README.md#the-exact-invariant):
+
+1. Same retained-forest component: (r,gcd(g,D(e'))).
+2. Across A,B with an old crossing edge: (r,gcd(g,D(e')−s(e')ref)).
+3. Otherwise, distinct post-deletion graph components: (r+1,g).
 
 Apply the existing CRT Smith theorem to the resulting (r,g). Thus once the fixed deletion summary and component labels are prepared, each proposed replacement requires at most one gcd with a new cycle discrepancy, no new forest. This is a fixed-cut query result, not an amortized online dynamic-forest bound; preparing the next cut may still require new state.
 
