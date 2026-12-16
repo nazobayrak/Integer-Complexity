@@ -7,7 +7,7 @@ At each node keep (c,g), where c is the value at all z=0 and g is the gcd of the
 + : (a+b, gcd(g,h))
 × : (ab, gcd(b g,a h,g h))
 ```
-A sum has disjoint nonconstant monomials. In the product, a support records independently its intersection with each child; thus its coefficient is the product of the two relevant child coefficients. Nonconstant terms come from left-only, right-only, or both. These rules use a fixed number of integer operations per node, not a bit-length bound.
+These are the exact positive-degree collapse of the [integral degree-content fold](../general-prime-structural-perturbation/README.md#recurrence-directly-on-tree-shape). They use a fixed number of integer operations per node, not a bit-length bound.
 
 At the root the fixed divisor is exactly gcd(c,g), by the [multilinear Boolean coefficient-gcd identity](../general-prime-structural-perturbation/README.md#minimum-attainable-prime-valuation-with-a-limited-number-of-changed-leaves) at full support bound. That proof uses only multilinearity in the increment variables and therefore also covers the heterogeneous steps d_i here. Read-once ensures this multilinearity: for one shared exponent `z(z+1)` the coefficient gcd is 1 but the fixed divisor over integer z is 2.
 
