@@ -30,6 +30,20 @@ $$\nu_c(G)=\min_{I\in\operatorname{MaxInd}(G)}\sum_{v\in I}c(v).$$
 
 **Proof.** At a leaf both quantities equal its capacity. At union, clique packings concatenate and maximal independent sets unite, so both quantities add. At join, clique packings from each side can be truncated to the smaller size and paired, while an independent set stays in one side; both quantities take the minimum. Induct. The dual follows by complementation. In particular the maximum number of pairwise disjoint maximal independent sets equals the minimum maximal-clique cardinality (minimum monomial degree). This is a structural packing theorem, not a divisibility theorem. □
 
+### Equivalent Newton-polytope and fractional packing statements
+
+Write $P=\operatorname{conv}\{\mathbf1_C:C\in\operatorname{MaxCliques}(G)\}$. Theorem 1 implies the same optimum for fractional clique packings with arbitrary real nonnegative capacities: every independent-set row bounds the mass, rational capacities reduce to integer capacities by scaling, and downward rational approximation and compactness give attainment for real capacities.
+
+Consequently, for every real $q>0$,
+
+$$qP+\mathbb R_{\ge0}^{V}=\{x\ge0:\sum_{v\in I}x_v\ge q\ \forall I\in\operatorname{MaxInd}(G)\}.$$
+
+Indeed the left side satisfies the inequalities by exact-one intersection, and the right side has a fractional packing of mass at least $q$, which can be scaled down to $q$. Conversely this polyhedral identity at all $q$ gives the fractional packing optimum. At $q=1$, imposing equality in every independent-set row removes the nonnegative remainder (each vertex lies in some maximal independent set). Thus
+
+$$P=\{x\ge0:\sum_{v\in I}x_v=1\ \forall I\in\operatorname{MaxInd}(G)\}.$$
+
+For integral $q$ and capacities $x$, Theorem 1 makes the packing integral; if $x\in qP$, the leftover capacity vanishes by the same saturation argument. Hence the Newton polytope has integer decomposition and its support semigroup is saturated in its real cone. Conversely, the **integral** covering assertion that every integer point in $qP+\mathbb R_{\ge0}^{V}$ dominates a sum of $q$ clique indicators recovers Theorem 1 by taking $q$ equal to the minimum independent-set weight (zero is trivial). The equality slice alone is not claimed to imply integral packing for arbitrary capacities. All statements dualize by complementation.
+
 ## 2. Simultaneous cuts and rank-one blocks
 
 Call a maximal independent set a complete cut. For disjoint complete cuts $I,J$ form
