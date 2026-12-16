@@ -1,5 +1,7 @@
 # Original-source provenance
 
+Legacy source-ID mappings: [contextual/pruning transfer](https://github.com/nazobayrak/Integer-Complexity/blob/184dba9e94b5db015400ccff753cdf4c58f8b0c3/sources/drive-migration-audit-2026-12-13-contextual-batch.md) and [hidden valuation/order-defect duplicate transfer](https://github.com/nazobayrak/Integer-Complexity/blob/184dba9e94b5db015400ccff753cdf4c58f8b0c3/sources/drive-migration/exact-duplicate-audit-hidden-valuation-order-defect-2026-12-13.md).
+
 Original source identities and replay evidence are retained where needed. Routine ledgers: [historical reconciliation records](https://github.com/nazobayrak/Integer-Complexity/tree/c17ef15a0a4c7178a58b8c1cefa1b31c006488b3/migration-audit) and [Drive deduplication records](https://github.com/nazobayrak/Integer-Complexity/tree/c17ef15a0a4c7178a58b8c1cefa1b31c006488b3/migration).
 
 - [Batch 01: three proof packets and checkers](batch-01/README.md)
