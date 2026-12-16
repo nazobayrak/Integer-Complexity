@@ -21,7 +21,7 @@ Fix a residue point a in F_p^n and sample independent Haar lifts a_i+pZ_p. Evalu
 - multiplication of two zero-residue children: K=K_L+K_R+G.
 A nonzero output has valuation 0 deterministically.
 
-Proof of the nonzero law: by the previous multiplicity theorem every nonzero-valued subtree has a first partial derivative nonzero mod p. Because each variable occurs once the polynomial is affine in that variable; fixing the others to arbitrary lifts of the prescribed residues leaves its coefficient a p-adic unit. The affine image of a uniform leaf coset is the entire prescribed output coset with Haar measure. For cancellation of two nonzero output cosets their independent sum is uniform on pZ_p. The other zero cases follow the centered-ball proof, since multiplication by an independent unit preserves a centered uniform ball. Children are independent because their leaf sets are disjoint.
+By the [smooth residue-ball lemma](../general-prime-structural-reconstruction-multiplicity/README.md#c-multiplicity-equals-attainable-prime-adic-divisibility-floor), nonzero outputs are uniform on their residue cosets. Opposite nonzero cosets sum to a uniform pZ_p; the other zero cases follow from §1's centered-ball operations, since multiplication by an independent unit preserves Haar measure. Disjoint leaf sets ensure independence.
 
 The least possible value in the support of K is the formal multiplicity m from the previous theorem: the leaf, cancellation, minimum and addition recurrences agree (G has positive probability at zero). Consequently the local distribution refines the previously proved divisibility floor.
 
