@@ -24,13 +24,9 @@ For finitely many distinct primes and independently specified lower bounds w^(p)
 
 Let K_T={S subset leaves: S does not force p-divisibility}. It is a simplicial complex, possibly with ghost vertices; at a leaf K={empty}, the combinatorial (-1)-sphere (empty geometric realization). Let Delta_L,Delta_R be full simplices on the disjoint child leaves.
 
-At an original multiplication root, a set forces iff at least one child restriction forces. Thus
-K_(L*R)=K_L * K_R (simplicial join).
-At an original addition root, forcing requires both child restrictions to force. Thus
-K_(L+R)=(K_L * Delta_R) union (Delta_L * K_R).
-The two subcomplexes on the right are contractible because each is a join with a nonempty full simplex (even when the other complex is {empty}). Their intersection is K_L*K_R. For a nonempty geometric intersection, inclusions of finite subcomplexes are cofibrations, so the ordinary union models the homotopy pushout of the two contractible spaces along the intersection, hence is homotopy equivalent to its unreduced suspension. If the intersection realization is empty, the union is two disjoint contractible components, homotopy equivalent to S^0. The simplicial complex {empty} is the identity for join, and the join of ordinary homotopy spheres is a homotopy sphere of dimension d_L+d_R+1.
+At a product root K_(L*R)=K_L*K_R; at a sum root K_(L+R)=(K_L*Delta_R) union (Delta_L*K_R), by the min/sum grade rule.
 
-Theorem. For a binary tree with a addition nodes, K_T is homotopy equivalent to S^(a-1), with a=0 interpreted as {empty}. Proof by induction: multiplication adds the child addition counts, while addition adds one more. The join and suspension dimension formulas give precisely a-1; the case both child complexes are {empty} is covered above. Thus its reduced integral homology is Z in degree a-1 and zero elsewhere, using augmented simplicial homology in degree -1. For nonbinary flattened trees replace a by sum over addition vertices of (arity-1); binary reassociation leaves this invariant. This does not assert homeomorphism to a sphere or purity.
+**Theorem.** For a binary tree with a addition nodes, K_T is homotopy equivalent to S^(a−1), including {empty} for a=0. This is the grade-zero specialization of the [canonical unweighted wedge theorem, §1](../general-prime-forcing-wedges-weighted-morse/README.md#1-complete-homotopy-classification-in-the-unweighted-case): its sphere multiplicities follow from the [Betti recurrence, §3](../general-prime-forcing-integral-persistence/README.md#3-exact-bivariate-betti-recurrence), whose constant z coefficient is t^a. For flattened trees a=sum over addition vertices of (arity−1). No purity or homeomorphism is asserted.
 
 Example T=ab+cd has K consisting of the two disjoint edges on {a,b} and {c,d}; homotopy S^0. T=(a+b)(c+d) has K the join of two S^0 complexes, a four-cycle S^1. Their dual operation counts are exchanged, and the general dimension of K_T plus the dimension of K_dual equals n-3 in the binary n-leaf case, with degree -1 convention.
 
