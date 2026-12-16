@@ -43,11 +43,7 @@ For N=3^r prod_i(1+3^k_i), the displayed cost is 3(r+sum k_i)+d. A saving forces
 
 The leading-face charge in the shell staircase and inequality (1) of the all-scale four-factor theorem are closely related: both remove paid constants at marked active introductions, while keeping the full active coefficient or projection. Their precise outputs differ (evaluated selected face versus coefficient with inactive exponents specialized). Retain both statements and their applications.
 
-## 4. Pruning and provenance
-
-Three repeated proof passages were replaced by stronger/general canonical references (weaker digit-sum coefficient, cutoff-seven charge/expansion, paired-ray joint-gap lemma). A stale scope statement was qualified by the later all-scale theorem. All original texts remain recoverable from the input snapshot. No complete proof or replay file was found wholly redundant by this audit; no physical file deletion or historical benchmark rerun. The specialized exact grammars, numerical ceilings and independent algebraic proofs remain available.
-
-## 5. Five-factor proof dependency and current scope
+## 4. Five-factor proof dependency and current scope
 
 Reviewed at input snapshot [d16d8a0](https://github.com/nazobayrak/Integer-Complexity/commit/d16d8a08d18c584d1228ba421b9bb0803d9c36e5).
 
@@ -62,5 +58,3 @@ For comparable bands with no lower factor:
 - [Two nine-point rays](../../integer-complexity/general-arithmetic-theory-five-factors-nine-point-rays-2026-12-14.md) and [quartic nine-point ray](../../integer-complexity/general-arithmetic-theory-five-factors-quartic-nine-point-ray-2026-12-14.md) together cover all five-part positive integer weight vectors of total eight, under the same band hypothesis. The common four-variable forest classification has five shapes with at least nine formal monomials: antichain (16), pair plus two singletons (12), fork plus singleton (10), two pairs (9), and three-leaf star (9). Their specific algebraic eliminations are different and remain in the original notes.
 
 A useful common obstruction is the strict complementary coefficient product c_x c_(W-x)>c_0 c_W at repeated interior subset sums of a positive binomial product. The proof pairs every representing subset with its complement. In a candidate forest, a pair of complementary, uniquely represented masks that are both ancestor-closed must be unions of whole connected components; their coefficient product is exactly the endpoint product. The contradiction is therefore combinatorial before the remaining negative-root or coefficient inequalities. It does not eliminate all forests at all weights.
-
-Pruning: replaced the repeated comparable and quartic band-lifting proofs and quartic forest classification with canonical references (three passages); updated the separated-three-high and equal-high scope statements. All algebraic case eliminations, distinct Newton and root-count methods, and independent replays are retained. No full five-factor conjecture, numerical cutoff computation or new benchmark is claimed. No whole files deleted.
