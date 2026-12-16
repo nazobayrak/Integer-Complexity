@@ -1,5 +1,7 @@
 # Arithmetic trees and the influence of primes
 
+> Part of the [Theory index](../THEORY.md). Use it to choose the right proof and evidence lane.
+
 Replace each literal one by a distinct variable. At a product the monomial supports are Cartesian products, and at a sum they are disjoint alternatives. For a leaf subset $I$, let $c_T(I)$ count the expanded monomials that contain it. A prime $p$ can divide the value $c_T(\varnothing)$ while some higher incidence count is a unit modulo $p$. The least degree of such a unit measures robustness. Ordinary valuation, heterogeneous weighted depth, uniform robustness, and the cost of dividing an integer each have their own hypotheses.
 
 | Question | Theorem and proof |
