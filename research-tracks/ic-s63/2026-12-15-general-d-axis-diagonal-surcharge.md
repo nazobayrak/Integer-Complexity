@@ -6,15 +6,7 @@ Inputs: 76648c8a2a0aaeccf520a2e7c0783be20ceed1f1 (S63 two-prime binomial menu) a
 
 Fix distinct primes p,r, integer d>=3, a reusable menu of three fixed positive subtrees with exact valuation vectors (d,0),(0,d),(1,1) and positive augmented charges A,B,C. A tree is a nonempty binary product of menu atoms, with independent occurrences, no other operations between atoms, and multiplication fee mu>0. Augmented charges are actual subtree charges plus mu; actual price is augmented total minus mu. Take integer nonnegative thresholds s,t, not both zero. Let H(s,t) denote minimum augmented covering cost. Assume C>(A+B)/d, so the diagonal reduced charge epsilon=C-(A+B)/d is strictly positive for the dual (A/d,B/d).
 
-For k diagonal atoms, minimum cost is
-F(k)=k C + A max(0,ceil((s-k)/d)) + B max(0,ceil((t-k)/d)).
-If k>=d, replace d diagonal atoms by one of each axis atom. The valuation is unchanged and cost decreases by d C-A-B>0. Thus all optimum k satisfy 0<=k<d.
-
-Write u=s mod d, v=t mod d and H0=A ceil(s/d)+B ceil(t/d). For 0<=k<d,
-F(k)=H0+k C-A 1_{0<u<=k}-B 1_{0<v<=k}.
-This also holds when either threshold is zero or smaller than k: the clipped ceiling is zero there. Between positive residues the cost strictly increases. Hence only k=0 and the nonzero members of {u,v} need be considered. The exact formula is
-H=H0-max_{k in {0,u,v}} (A 1_{0<u<=k}+B 1_{0<v<=k}-k C).
-In particular the finite minimum has at most three candidates independent of d and of thresholds.
+Specialize the [equal-stride diagonal corollary](../../arithmetic-trees/general-axis-menu-boundary-antichains/README.md#model-and-theorem). For k copies, F(k)=kC+A max(0,ceil((s−k)/d))+B max(0,ceil((t−k)/d)); strict reduced charge excludes k>=d from every optimum. With u=s mod d, v=t mod d and H0=A ceil(s/d)+B ceil(t/d), the exact price is H=H0−max_{k in {0,u,v}}(A 1_{0<u<=k}+B 1_{0<v<=k}−kC). This includes zero thresholds and needs at most three candidates.
 
 ## Joint surcharge, cone interpretation and subadditivity
 
