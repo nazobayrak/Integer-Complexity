@@ -1,6 +1,6 @@
 # A degree-sensitive Betti obstruction at the first dyadic failure
 
-Write $\beta(T)$ for the total reduced rational Betti number of the independence complex of a formula's cograph. Compress every literal $1+1$ subtree to $X$, keeping other leaves equal to one. Write $F(X)$ for the resulting polynomial, $d=\deg F$, and $N=F(2)$. The cograph join at a sum gives $\beta(A+B)=1+\beta(A)+\beta(B)$, while a product gives $\beta(AB)=\beta(A)\beta(B)$. Consequently $F(1)\le\beta(T)$ for every optimal nonleaf formula, including a compressed edge. A literal child uses the extra one in the sum formula. An optimal product has two nonunit operands.
+Write $\beta(T)$ for the total reduced rational Betti number of the independence complex of a formula's cograph. Compress every literal $1+1$ subtree to $X$, keeping other leaves equal to one. Write $F(X)$ for the resulting polynomial, $d=\deg F$, and $N=F(2)$. Use the Betti recurrences and $F(1)\le\beta(T)$ proved in [Homological complexity, §§1,3](../dyadic-theory/homological-complexity-binary-rigidity-xxix.md).
 
 **Token bound.** If $F(0)>0$, set $N-1=h2^d+u$, $0\le u<2^d$. Then
 $$\beta(T)\ge F(1)\ge 1+h+\operatorname{popcount}(u).$$
@@ -19,4 +19,4 @@ This rational inequality retains the actual saving and root type. [Fixed-gate ad
 For $a\ge6$ and $e\ge1$ the right side for $h=1$ is at least $(63/64)(3/2)^2>(9/8)^6$, forcing $j\ge7$. For $h=2$ it is at least $(62/64)(3/2)^3>(9/8)^{10}$, forcing $j\ge11$. Since $2^j-j$ increases for integer $j\ge1$, we conclude
 $$\boxed{\beta(T)\ge a+121,\quad
 \beta(T)\ge a+2037\text{ when both summands exceed one}.}$$
-The [normalized atom budget](atom-degree-betti.md) strengthens the unrestricted floor for first failures in the range a≤4096. Use the maximum of the atom bound, the root gate bound, and the saving-dependent homology bound when screening a candidate.
+For the finite window a≤4096, apply the [unified screening inequality](atom-degree-betti.md#unified-screening-inequality), which combines this gate proof, the atom deficit and the independent saving-only homology bound. The exact relaxed token-feasibility equivalence is recorded there as well.
