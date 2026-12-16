@@ -12,7 +12,9 @@ An interval row becomes e_l−e_(r+1), an oriented edge on the m+1 endpoints. It
 
 Every square submatrix of the original block retains consecutive ones in each row after selecting columns in order. Apply the square version of the difference map, omitting its last coordinate, which is a unimodular column operation. The resulting rows each have at most two nonzeros, of opposite signs when there are two. A nonsingular such square matrix has a row with one entry (otherwise the all-ones vector is in its kernel), and expansion along that row gives an inductive determinant of ±1. Hence a maximal nonzero square minor is a unit minor and every nonzero Smith invariant is 1. As in the scalar packet, this implies the local error bound rank_Q(Z)≥r−D²||E_minor||²_F if D is a common denominator prime to ℓ, Y=Z+G+E, and DG vanishes modulo ℓ. It is enough that errors are counted on the chosen minor, not that relative Frobenius error on the full tensor is equal to that of the minor.
 
-## Why the third resource is different
+## Beyond a single Pareto layer
+
+The [two-layer dominance theorem](../two-budget-dominance-torsion/README.md) shows that already two resources suffice for arbitrary cyclic torsion if the antichain hypothesis is dropped. The following three-resource example isolates a different failure: even when both sides remain antichains, the interval representation can disappear.
 
 Take H=(1,1,1) and both profile lists equal to {e₁,e₂,e₃}. The matrix is J₃−I₃, determinant 2, rank 2 in characteristic 2 and rank 3 over Q or odd characteristic. Both lists are antichains. Thus adding just one genuine resource can produce Smith torsion and destroy the unit-minor norm/modular transfer. This is a boundary example for positive budget states, not a grounded signed-circuit or dyadic claim.
 
