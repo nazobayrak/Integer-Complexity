@@ -1,5 +1,7 @@
 # Integer Complexity Research: proof queue
 
+> Start at the [Theory index](../THEORY.md) and choose a lane before taking a proof task. Route consolidated results back through the corresponding topical index.
+
 This queue connects ordinary project chats through the private repo. It is not itself a scheduler. The Dot's scheduled swarm checks for fresh work and sends bounded follow-ups to eligible idle ordinary ChatGPT project chats. Use `pause swarm`, `resume swarm`, or `swarm focus: <topic>` in Dot to override routing. No result here changes the verified exponent frontier by itself.
 
 ## Run one pass
