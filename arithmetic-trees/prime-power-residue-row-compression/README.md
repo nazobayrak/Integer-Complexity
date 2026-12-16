@@ -2,7 +2,11 @@
 
 The [termwise exchange fold](https://github.com/nazobayrak/Integer-Complexity/blob/683146a60f092264c1288a98598dd0dc73ef2d79/arithmetic-trees/termwise-residue-exchange-lattice/README.md) builds homogeneous rows constraining shifts in fixed phases. Multiply their columns by the period vector and split any composite order into prime powers using CRT. Each block is a system A s≡0 modulo p^k.
 
-Maintain active rows at one common modulus. If a row contains a unit, normalize that entry to one, keep its equation, and eliminate the pivot column from every remaining active row. Subtracting multiples of the saved equation preserves the common kernel. If there is no unit and an active row is nonzero, every entry of every active row is divisible by p. Divide active rows and their common modulus by p, which is an equivalence; keep previously emitted equations at their own original moduli. Remove zero equations. A pivot column is zero in all subsequent active rows, so at most one equation per slot is retained per prime-power block, possibly with different moduli. The integer multiplications and divisions are exact. Example: 2s≡0 modulo 8 is s≡0 modulo 4, not the unrestricted or modulo-8 unit-pivot case. The procedure preserves the exact joint kernel; it does not assert completeness for numerical residue cancellations excluded by the termwise model.
+## Common prime-power pivot lemma
+
+For affine equations modulo M=p^k, select a nonzero coefficient of x with minimum p-valuation v. Normalize its row by a unit to g x+R=0, g=p^v. Subtract suitable multiples of this row from all other rows to eliminate x. These reversible operations give an equivalent system of the pivot and residual rows. Keeping the pivot preserves all solutions; existentially removing free x instead replaces it by R=0 mod g (equivalently (M/g)R=0 mod M), since the image of multiplication by g is g(Z/M). A zero column needs no pivot.
+
+**Homogeneous row compression.** At the common active modulus choose any unit pivot, emit its equation and apply the lemma's residual reduction. If no unit exists, divide all active rows and the modulus by p, preserving their kernel; remove zero rows and stop at modulus one. Emitted equations keep their moduli. Each emitted pivot column stays zero in later rows, so at most one equation per slot remains per prime-power block. For example 2s=0 mod 8 becomes s=0 mod 4. This is exact for the termwise model, not a completeness claim for numerical cancellations.
 
 ## Replay
 
