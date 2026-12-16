@@ -1,10 +1,14 @@
 # Multi-resource exchange with capped exponent phases
 
-Extend [injective sub-sums](https://github.com/nazobayrak/Integer-Complexity/blob/f921c2401383ef7ef028f386ff6c6d83504165ac/arithmetic-trees/weighted-phase-subsum-injectivity/README.md) to positive polynomials with several exact resources and optional per-slot caps. Fix exponent phases e_i+p_i u_i, integer increments 0≤u_i≤U_i, and resource constraints depending only on Au, where A is an integer matrix. Assume the feasible lattice set is finite and nonempty. Write h_i=min(u_i,U_i−u_i), using h_i=u_i for uncapped slots.
+## Canonical centered-slack exchange theorem
 
-There is a maximizing u where the map a↦Aa is injective on the box 0≤a_i≤h_i. Choose a maximum with largest squared norm. If two distinct vectors in the box have the same image, their difference v satisfies Av=0 and |v_i|≤h_i. Hence u±v stay feasible, including caps and exact resource levels. Convexity on this line follows by expanding the objective as a positive sum of exponentials. The two endpoints must still attain the maximum, and one has strictly larger squared norm. This contradiction proves the assertion. A modulus phase already fixed by e and p is preserved; no claim is made for nonlinear coupling between slots.
+Fix phases e_i+p_i u_i, integer increments 0≤u_i≤U_i (possibly uncapped), a positive polynomial in the resulting powers, and a finite nonempty feasible set defined by the box and constraints on a homomorphism A:Z^n→G to an abelian group. Put h_i=min(u_i,U_i−u_i), or h_i=u_i when uncapped.
 
-For nonnegative entries, any independent row basis I of A gives Π_i(h_i+1)≤Π_{j∈I}(1+Σ_i A_{ji}h_i), because equal images on the basis rows imply equal images on all rows. This gives a low-cost necessary test before exact sub-sum counting, with repeated or dependent resource rows omitted. A collision under just one price need not survive an extra resource. For instance charges (2,1),(3,2),(5,3) still collide on unit slack, but changing the third charge to (5,4) removes the collision. Also one cannot reuse the uncapped test blindly: a coordinate at its upper cap cannot participate in a symmetric exchange.
+A maximizing u of largest squared norm has a↦Aa injective on 0≤a≤h. Otherwise a collision gives nonzero v=a−b with Av=0 and |v_i|≤h_i. Both u±v stay feasible, preserving phases and resource images. The objective is convex on this line (a positive sum of exponentials), so both endpoints are maximizers. Their average squared norm exceeds that of u by ||v||², a contradiction.
+
+For an integer matrix A with nonnegative entries, any independent row basis I gives Π_i(h_i+1)≤Π_{j∈I}(1+Σ_i A_{ji}h_i). For G=Z^k×C with C finite abelian, multiply the range bound of the nonnegative integer component by |C| (or the size of its attainable cyclic image). Equal integer basis rows imply equal full integer images. The one-row uncapped case gives Π_i(u_i+1)≤c·u+1; pair conflicts are collisions between (c_j/g)e_i and (c_i/g)e_j for g=gcd(c_i,c_j).
+
+Charges (2,1),(3,2),(5,3) collide on unit slack; changing the third to (5,4) removes the collision. A capped coordinate at its upper bound has zero symmetric slack. Nonlinear constraints not encoded by A require separate preservation proofs; no claim that all maximizing or exact-target witnesses survive.
 
 ## Replay
 
