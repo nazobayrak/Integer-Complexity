@@ -70,25 +70,9 @@ This is a partition of distinct monomials, not a multiset. In a product of two 3
 
 ## 4. Prime incidence depth and perturbation equivalence
 
-For any prime $p$ define
+For any prime $p$ put $d_p(T)=\min\{|S|:p\nmid w_T(S)\}$ and $R_p(T)=\min_S(|S|+v_p(w_T(S)))$. The former is precisely the formal multiplicity at the all-one residue, and the latter the valuation of the coefficient ideal of $P_T(1+pz)$. By the [canonical perturbation and multiplicity equivalences](../arithmetic-trees/joint-prime-robustness-and-finite-core-audit.md#2-prime-adic-perturbation-theorem-proved), both equal the uniform robustness $r_p(T)$; in particular $v_p(w_T(S))\ge d_p-|S|$. The same source proves the signed-grid equivalence at $p=2$ and the product/sum recurrence. All are finite since a maximal clique has incidence one.
 
-$$d_p(T)=\min\{|S|:p\nmid w_T(S)\},\qquad R_p(T)=\min_S(|S|+v_p(w_T(S))).$$
-
-Both are finite: any maximal clique has incidence 1. At a product, $w_{AB}(S)=w_A(S_A)w_B(S_B)$, so both invariants add. At a sum, all nonempty nonzero incidences belong to one child. Both invariants obey
-
-$$d_p(A+B)=\begin{cases}0&p\nmid A+B,\\1&p\mid A+B,\ p\nmid A,\\\min(d_p(A),d_p(B))&p\mid A,\ p\mid B.\end{cases}$$
-
-For the middle case, some individual leaf weight of A is a unit mod $p$ (sum over a complete cut is A); for the last case, the empty incidence has valuation at least the smaller child depth by induction. Both invariants are zero at a leaf. Thus **$R_p=d_p$** and $v_p(w_T(S))\ge d_p-|S|$.
-
-The expansion
-
-$$P_T(1+pz)=\sum_S p^{|S|}w_T(S)z_S$$
-
-and integral Boolean Möbius inversion give
-
-$$d_p(T)=\min_{z\in\{0,1\}^L}v_p(P_T(1+pz)).$$
-
-For $p=2$ use $1-2z$ instead, obtaining the robust signed valuation $r(T)=\min_{P_T(\sigma)\ne0}v_2(P_T(\sigma))=d_2(T)$. In particular if $4\mid N$, $r\ge2$ iff $2\mid g(T)$, equivalently a balanced two-class partition of individual incidences exists. At a canonical $2^a3^b$ product, $d_2=a$ and $d_3=b$. At $1+3\cdot5=16$, $d_2=1$. Hence ordinary valuation can greatly exceed structural depth.
+If $4\mid N$, $r_2\ge2$ iff $2\mid g(T)$, by the incidence-depth definition; Theorem 3 makes this equivalent to a balanced two-class partition of individual incidences. For a canonical $2^a3^b$ product, $d_2=a$ and $d_3=b$. For $1+3\cdot5=16$, $d_2=1$: ordinary valuation can greatly exceed structural depth.
 
 ## 5. Higher-order partitions and coding theory
 
