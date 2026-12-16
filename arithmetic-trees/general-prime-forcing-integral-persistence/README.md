@@ -18,16 +18,16 @@ This is a statement about augmented/reduced homology, not unreduced H_0, nor a c
 
 ## 2. Proof by a four-generator filtered splitting
 
-A leaf has the elementary pair empty face -> selected vertex in the sense that the boundary of the selected vertex is the empty face, with (b,d,l)=(0,0,1).
+The following splitting also proves the weighted theorem. Give each leaf a nonnegative weight w_i, and grade a face by the minimum weight of its intersection with a monomial support. At a leaf the pair is [0,w_i) in shifted degree zero. Real weights are allowed for the filtered-chain statement.
 
-For induction take a filtered basis of elementary pairs on each child. A filtered basis means the submodule of grade <=k is spanned by the designated basis vectors of grade <=k, for each k. Tensoring these bases gives a basis adapted to either the sum or minimum filtration: each adapted basis vector of grade b is a combination of old vectors of grade <=b, and the converse expansion has the same property. Monotonicity of sum and min implies both directions preserve tensor filtration. Consequently the child pair tensor squares form independent filtered direct summands.
+Tensor the adapted integral bases of the children. Both expansions (from old to new basis and back) preserve filtration because H=sum or min is coordinatewise monotone. The tensor squares are therefore filtered direct summands. For intervals [a,b), [c,d) in lower shifted degrees k,l, their four generators u,v,w,z have grades
+alpha=H(a,c), beta=H(b,c), gamma=H(a,d), delta=H(b,d).
+After sign changes, du=0, dv=dw=u, dz=w−v. If beta<=gamma replace w by w−v, otherwise interchange v,w and adjust signs. This unimodular change and its inverse preserve filtration. The output pairs are
+[alpha,min(beta,gamma)) in degree k+l,
+[max(beta,gamma),delta) in degree k+l+1.
+Induction gives the full integral splitting, with free rank-one persistence intervals and no homology from degenerate pairs.
 
-Consider child pairs with births b,e, degrees d,f and lengths l,m in {0,1}. Put H(x,y)=x+y at product, min(x,y) at addition. Their tensor square has generators u,v,w,z in degrees d+f,d+f+1,d+f+1,d+f+2 with grades
-alpha=H(b,e), beta=H(b+l,e), gamma=H(b,e+m), delta=H(b+l,e+m).
-By rescaling signs the differential is du=0,dv=dw=u,dz=w-v. If beta<=gamma use the pair (u,v) and the pair (w-v,z). This is a unimodular integral basis change preserving filtration in both directions; the grade of w-v is designated gamma. If gamma<beta swap v,w and adjust sign of z. Thus the two pairs have birth/death grades (alpha,min(beta,gamma)) and (max(beta,gamma),delta), and birth degrees d+f and d+f+1 respectively.
-
-For sum H (tree multiplication), these two lengths equal min(l,m). If l=m=1 the births are b+e and b+e+1; otherwise both lengths zero.
-For min H (tree addition), min(beta,gamma)=alpha, so first length zero. If either child length zero, the second length is also zero (e.g. l=0 gives beta=alpha and delta=gamma). If both lengths one and b<e, integrality gives b+1<=e, so max(beta,gamma)=delta=b+1; analogously if e<b. If both lengths one and b=e, then beta=gamma=b and delta=b+1, so precisely the second pair is positive with birth b. All squares therefore split into pairs of the asserted lengths. Induction proves the integral decomposition. Taking each sublevel, a zero pair either appears together or is absent, and a positive pair contributes a free rank-one class exactly at its birth grade, dying when its boundary generator arrives one grade later. This proves all persistence assertions, including over Z without reliance on ranks over fields.
+Equivalently, at multiplication both output lengths are min(b−a,d−c), with starts a+c and max(b+c,a+d); at addition only the intersection [max(a,c),min(b,d)) can be positive, in degree k+l+1. An empty intersection contributes no bar. Degenerate inputs produce only degenerate outputs. With unit leaf weights, multiplication of two positive bars gives births a+c and a+c+1, and addition gives one positive bar iff a=c. All positive lengths remain one. This proves the unweighted theorem and the recurrence below; the weighted maximum-length and Morse results are in the [companion note](../general-prime-forcing-wedges-weighted-morse/README.md).
 
 ## 3. Exact bivariate Betti recurrence
 
