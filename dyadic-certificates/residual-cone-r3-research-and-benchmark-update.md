@@ -72,7 +72,7 @@ A direct finite-family analogue was tested on actual atom blocks: the mandatory 
 
 ## 4. Reproduction and next steps
 
-Linux, Python 3.11+, GNU C++17, GMP and Boost development headers, GNU factor, GNU time. Source ZIP includes R2 and R3 code, proof JSON and Lucas witnesses, logs and benchmark results; generated binaries, large text tables and binary cache are excluded. Use fresh output IDs, exact same K282 tables and profile to compare results. No dependencies on another research engine.
+Linux, Python 3.11+, GNU C++17, GMP and Boost development headers, GNU factor, GNU time. The [complete source and certificate ZIP](../certificates/residual-cone-r3.zip) includes R2 and R3 code, proof JSON and Lucas witnesses, logs and benchmark results; generated binaries, large text tables and binary cache are excluded. The [editable source subset](../packages/integer-complexity-residual-cone-r3/) is not a complete replay package: use the ZIP for the original certificate inputs, logs and SHA256SUMS manifest. Use fresh output IDs, exact same K282 tables and profile to compare results. No dependencies on another research engine.
 
 ```
 cd Algorithms/cone141
