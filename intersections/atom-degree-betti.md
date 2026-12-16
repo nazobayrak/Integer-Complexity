@@ -6,7 +6,12 @@ Expand each three as $1+(1+1)$ and compress each literal pair to $X$. Let $d$ be
 
 **Atom-degree theorem.** Every such formula satisfies
 $$d\le U+V\le\left\lfloor\frac{L+U}{3}\right\rfloor.$$
-A monomial can select each two-atom at most once. Within a three-atom it can select either its literal or its binary pair. Hence it selects at most $U+V$ pairs. The second inequality follows from $3(U+V)=L+U-Z$.
+Let $P(X,Y)$ be the two-variable compressed polynomial (twos and threes respectively). The two representations are related exactly by $F(X)=P(X,1+X)$. Writing $S=\operatorname{supp}P$, positivity gives
+$
+\min\operatorname{supp} F=\min_{(i,j)\in S}i,\quad
+d=\max_{(i,j)\in S}(i+j),\quad F(1)=P(1,2).
+$
+Each monomial contributes degrees $i$ through $i+j$ without cancellation. Read-once atoms imply $i\le U,j\le V$; also $3(U+V)=L+U-Z$. Thus the constant-token condition is **equivalent** to minimum formal binary exponent zero in the two-variable polynomial, as used in [formal extraction](../mixed-powers/q3-low-triple-locking-and-4096-window.md). The ternary extraction condition is distinct; numerical divisibility is not formal divisibility.
 
 This is stronger than the leaf-count bound $d\le L/2$ whenever the two-atom count is sufficiently restricted. It connects the normalized defect ledger to the graph homology via the binary polynomial. [Normalized budgets](../mixed-powers/q3-low-triple-locking-and-4096-window.md) · [Token and Betti bound](dyadic-betti-degree.md)
 
@@ -29,14 +34,19 @@ The normalization at value four preserves cost and can only decrease $\beta$: an
 | 2 | 34 | 12 | $a+4084$ | 4225 |
 | 3 | 43 | 16 | $a+65520$ | 65661 |
 
-For a three-leaf saving at 141, the pre-existing saving-only homology bound $β≥206367$ exceeds the unrestricted entry in this table. Take the maximum of both bounds. For one- and two-leaf savings the new bounds improve both the earlier degree floor and the saving-only floor.
+## Unified screening inequality
 
-The values of $D_e$ follow by checking
-$$(9/8)^{D_e-1}<3^e(192/125)^4\le(9/8)^{D_e}.$$
-Combine this with the root gate bound by taking the larger admissible degree deficit. For example, with two nonunit root summands and $e=1$, the root bound forces deficit eleven and gives $\beta\ge a+2037$. With $e=3$ it forces deficit eighteen, giving $\beta\ge a+262126$.
+Let $h=1$ for a unit root summand and $h=2$ otherwise, and let $G$ be the least nonnegative integer with
+$ (9/8)^G\ge(1-h/2^a)(3/2)^{e+h}.$
+By the [gate-degree bound](dyadic-betti-degree.md), $a-d\ge G$. Set $J=\max(1,J_e,G)$; if the actual normalized gate count $p=1+\#\{\text{multiplications}\}$ is known, also include $a-p$. If $J>a$, the profile is impossible. Otherwise all three existing Betti tests are equivalent to the single necessary inequality
+$
+\beta(T)\ge\max\left\{a+2^J-J,\left\lceil 2^{e/(2\eta)}\right\rceil\right\},
+\quad\eta=\log_2 3-3/2.
+$
+This uses monotonicity of $2^j-j$ and the independent [saving-only homological bound](../dyadic-theory/homological-complexity-binary-rigidity-xxix.md). It does not equate their proof methods or make the tests sufficient. For $e=3$ at 141 the saving-only floor is 206367; with two nonunit summands the gate floor is $a+2037$ for $e=1$ and $a+262126$ for $e=3$. The exact $D_e$ comparisons are $(9/8)^{D_e-1}<3^e(192/125)^4\le(9/8)^{D_e}$.
 
 ## General additive roots
 
 For an optimal normalized noncanonical additive root with value $N$, cost $L$, and independently proved $U\le U_0$, put $D=\lfloor(L+U_0)/3\rfloor$. Write $N-1=h2^D+u$, $0\le u<2^D$. Then
 $$\beta(T)\ge1+h+\operatorname{popcount}(u).$$
-The extraction lemma supplies a constant token. Reserving it and carrying all other tokens up to degree $D$ proves the bound, even if the actual degree is smaller. This applies to mixed powers as soon as the chosen root and atom-budget hypotheses have been justified. It bounds the homology required of a supplied candidate; a large enough Betti number alone does not construct a formula.
+The [reserved-unit token theorem](dyadic-betti-degree.md) applies unchanged with a cap rather than the actual degree. One may tighten $D$ to the minimum of the atom bound and $p$. In the relaxed polynomial class, the inequality $B\ge1+h+\operatorname{popcount}(u)$ is **equivalent** to existence of a nonnegative integer polynomial $H$ with degree at most $D$, $H(0)>0$, $H(2)=N$, and $H(1)\le B$: necessity is the carrying theorem; sufficiency is the reserved unit, $h$ top-degree tokens, and the binary digits of $u$. This is not a realization theorem for optimal read-once trees. This applies to mixed powers as soon as the chosen root and atom-budget hypotheses have been justified. It bounds the homology required of a supplied candidate; a large enough Betti number alone does not construct a formula.
