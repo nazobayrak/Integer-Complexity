@@ -31,10 +31,9 @@ The exact sequence 0→J/I→R/I→R/J→0 controls the gap. Section 65 identifi
 
 For a later extension consult [69](69-canonical-elementary-modification-tower.md), [70](70-two-parameter-smith-table-and-mixed-sum-ideals.md), [73](73-exact-mixed-ideal-phase-splitting-at-additive-roots.md), [74](74-finite-polynomial-module-recursion-for-the-mixed-smith-table.md), [77](77-the-deeper-relative-loss-and-simultaneous-diagonalization.md), [78](78-exact-product-law-and-additive-saturation-loss-bounds.md), and [82](82-exact-higher-cancellation-projection-formula.md). These address additional integral compatibility and cancellation data. Do not infer a simultaneous diagonalization, a small scalar recursion, or an optimality-sensitive dyadic bound merely from the joint conductor.
 
-## 4. Pruning and audit
+## 4. Scope
 
-The reading entries for 61–65 are grouped under this page; all five source paths and proofs remain accessible because they establish different statements and include independent evidence. The finite-difference calculation shared by 63.1 and 75.1 has different roles: intrinsic mod-two derivative comparison versus an integral full-leaf ideal presentation. It is not a justification to delete either theorem. No replays were rerun in this consolidation pass. No physical files were removed.
-
+Section 63 identifies intrinsic derivative layers; Section 75 presents the integral full-leaf orbit ideal. Neither replaces the other. The odd-link threshold in §75.2 is a specialization of the general residue-ball multiplicity theorem.
 
 ## 5. Additive cancellation: canonical dependency chain
 
@@ -42,7 +41,7 @@ The saturation tails G_i in §3 have an exact additive-root reduction for i≥1.
 
 | Step | Canonical source | Result and scope |
 |---|---|---|
-| Integral correction | [82](82-exact-higher-cancellation-projection-formula.md) | G_i(F)=U_i−Δ_i; U_i from child quotient types, Δ_i from the actual integral projection on the equal-nonzero-magnitude cancellation locus. The phase function must be retained. |
+| Integral correction | [82](82-exact-higher-cancellation-projection-formula.md) | G_i(F)=U_i−Δ_i; U_i from child quotient types, Δ_i from the actual integral projection on the equal-nonzero-magnitude cancellation locus. The phase function must be retained; U_i=0 is exactly the mutual power-submodule containment test in §82. |
 | Structural threshold | [83](83-higher-structural-thresholds.md) | Recursive upper bound on deepest saturation exponent e and L≥2r+2e; the early zero-correction observations are not a theorem. |
 | General diagonal detection | [85.1](85-cancellation-vanishing-conjecture-disproved-diagonal-detection.md) | For identical independent children P, Δ_i≥G_i(P); also holds for a restriction graph under the explicit saturation and colon-ideal compatibility conditions. |
 | Deepest layer algorithm | [86](86-exact-binary-intersection-criterion-for-the-deepest-cancellation-layer.md) | At i=r−1, Δ_i=rank B+rank Q−rank([B;Q]) over F₂. B must use a basis of the actual integral projection lattice, not raw evaluation mod two. Not a full higher-torsion algorithm. |
@@ -51,4 +50,4 @@ The saturation tails G_i in §3 have an exact additive-root reduction for i≥1.
 | Tensor propagation | [90](90-a-doubled-higher-cancellation-bound-under-tensor-products.md) | Additional marked-direction lower bound, using simultaneous bases for S and J, not a simultaneous diagonalization involving I. |
 | Canonical flat-four family | [91](91-infinite-dyadic-family-and-exact-recovery-of-the-second-correction.md) | For A_k=(flat4)^k and F_k=A_k+A_k, Δ_i≥2G_i(A_k), with explicit binomial tails and pre-cancellation U_i. Equality is certified for k=2, i=1; equality for k≥3 is not established. |
 
-The original diagonal-only family calculation in 85.2 now points to 91, preserving the weaker theorem's simpler and more general proof while removing the duplicated binomial family accounting. The historical computation in 87 is retained: a symbolic lower bound is not a substitute for an independently certified equality. None of the displayed nonoptimal dyadic families proves a lower bound on minimal literal-one complexity. No numerical replay was rerun.
+Section 85.2 specializes 91's family calculation; its general diagonal argument and §87's independent equality certificate remain distinct. These nonoptimal families do not establish lower bounds on minimal literal-one complexity.
