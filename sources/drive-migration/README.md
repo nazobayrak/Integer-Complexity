@@ -1,6 +1,6 @@
-# Drive migration audit
+# Original-source provenance
 
-Audit before retiring a Drive copy: preserve the exact original, link a navigable proof and its dependencies, verify Git contents and replay, then remove only that duplicate. Do not treat a paraphrase or a bibliography link as an exact duplicate.
+Original source identities and replay evidence are retained where needed. Routine ledgers: [historical reconciliation records](https://github.com/nazobayrak/Integer-Complexity/tree/c17ef15a0a4c7178a58b8c1cefa1b31c006488b3/migration-audit) and [Drive deduplication records](https://github.com/nazobayrak/Integer-Complexity/tree/c17ef15a0a4c7178a58b8c1cefa1b31c006488b3/migration).
 
 - [Batch 01: three proof packets and checkers](batch-01/README.md)
 - [Batch 02: modular adder and smooth-power proof packets](batch-02/README.md)
@@ -21,7 +21,7 @@ Audit before retiring a Drive copy: preserve the exact original, link a navigabl
 
 ## Residual rank-residue audit (2026-12-13)
 
-Previous three exact-match notes in `migration-audit/2026-12-13-reconciliation-batch-04.md` were not reprocessed. Current Drive search found a residual window-counting note and original replay log.
+Previous three exact-match notes in [historical reconciliation batch 04](https://github.com/nazobayrak/Integer-Complexity/blob/c17ef15a0a4c7178a58b8c1cefa1b31c006488b3/migration-audit/2026-12-13-reconciliation-batch-04.md) were not reprocessed. Current Drive search found a residual window-counting note and original replay log.
 
 - Drive ID `1hudhR3Nq7jJxq2Zu0fwKw6WXV-VIYLUl`: [integer-complexity/ranked-residue-window-counting.md](../../integer-complexity/ranked-residue-window-counting.md), exact fetched text, blob `1432b8b7ea4df15b918179b1df49deea418edafa`.
 - Drive ID `1g3F_mCdK8xov7DSY39TJH3Yv1D-gNgjp`: [sources/drive-migration/ranked-residue-audit-log-original.txt](../../sources/drive-migration/ranked-residue-audit-log-original.txt), exact fetched text, blob `4184337bbaad66384584b4300f285be4f5356300`.
