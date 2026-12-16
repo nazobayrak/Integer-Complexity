@@ -6,11 +6,7 @@
 
 Let T be any finite rooted binary +/* tree with independent variables indexed by leaf occurrences (even if numerical labels agree). Fix positive labels x_i, a prime p, and an integer h>=0. Write F_T(x+p^h z)=sum_S b_S prod_{i in S} z_i. All coefficients are nonnegative integers and the polynomial is multilinear by disjoint variable sets at every branch. Empty coefficient b_empty=F_T(x).
 
-For nonempty S, take the subtree of ancestors of S, including the root. Call a vertex active if it has a descendant in S. Then b_S is zero exactly when some active addition has both children active. Otherwise
-b_S=p^(h|S|) product_{W} F_W(x),
-where W ranges over the inactive children of active multiplication vertices. This is the [disjoint-hole interaction rule](https://github.com/nazobayrak/Integer-Complexity/blob/a0cba8590360b26dc027aa8bd661cdb9db84e538/arithmetic-trees/general-prime-interaction-order/README.md#exact-interaction-rule) with every edit equal to p^h z_i. Positivity excludes any further zero coefficients.
-
-Thus the valuation of a nonzero coefficient is h|S| plus the sum of valuations on the inactive multiplicative sibling subtrees. In particular the coefficient for a single leaf is p^h times the product of sibling values at the multiplication vertices along its root path; additive ancestors impose no factor. This is the exact structural transmission law for one independent leaf perturbation.
+By the [disjoint-hole interaction rule](../general-prime-interaction-order/README.md#exact-interaction-rule), b_S=0 iff some addition forks the selected routes; otherwise b_S=p^(h|S|) times the product of inactive multiplicative siblings along those routes. Thus its valuation is h|S| plus their valuations. In particular a single selected leaf transmits its increment through exactly the multiplication siblings on its root path.
 
 ## Minimum attainable prime valuation with a limited number of changed leaves
 
