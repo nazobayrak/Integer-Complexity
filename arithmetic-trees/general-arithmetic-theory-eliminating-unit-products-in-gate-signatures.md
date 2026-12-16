@@ -8,7 +8,7 @@ Use L literal ones, p=1+(number of multiplications), and fix a minimum operand v
 
 Proof
 
-First, the earlier block-sum normalization can retain only blocks of size at least two whenever the input formula is multiplication-by-one-free and has value >1. A product concatenates partitions for nonunit children. An addition merges one block from each child; if either child is a literal one, merge its singleton, so no singleton remains. Consequently a nonunit child with j blocks requires at least 2j leaves. Conversely, for L≥2j the balanced product E(L,j) of j block sums attains the unrestricted maximum with no multiplication by one. The single leaf is the only unit case.
+Use the [canonical block normalization](general-arithmetic-theory-sharp-growth-by-gate-count.md): a nonunit child with j blocks needs at least 2j leaves in the unit-product-free model, and its balanced maximum is attained whenever L≥2j. The single leaf is the only unit case.
 
 At an additive root with both children ≥h≥2, write j+k=p+1 for the child block counts. This forces L≥2(p+1). For the converse assume this bound, and if R>0, take a maximizing split from the previous lemma: j≤J=ceil(log₂h), the first child has t=t_j leaves just sufficient to achieve h, and the second has S=L−t leaves. The growth inequality E(t,j)≤2^(t−j) gives t−j≥J, hence t≥2j. Its balanced realization is already admissible. If S≥2k, the second balanced child is also admissible and nothing changes.
 
