@@ -16,7 +16,7 @@ Place N distinct ports in increasing order on one line, with consecutive gaps d_
 
     sum_i d_i log2(r_i).
 
-Every wire's geometric length is the sum of the gaps it crosses. A prefix-cut flattening of the wire product has rank equal to the product of crossing wire dimensions; local linear maps cannot increase it. Summing the resulting gap inequalities gives the lower bound. For attainment, use a chain connecting consecutive ports with wire dimensions r_i. For each prefix let U_i be the span of all its slices obtained by contracting against suffix covectors. Then dim U_i=r_i and U_i is contained in U_(i−1) tensor V_i, as seen by slicing again at the ith factor. Choose bases and write each basis of U_i in a basis of U_(i−1) tensor V_i. These transition tensors give local maps from the two adjacent wire labels to V_i; contracting the chain recovers T, taking U_N=span(T). This works over any field without singular value decomposition. Rank-one edges cost zero. Unrestricted sums of different wire products, norm/modular approximation, and non-collinear geometries are not covered by the equality.
+Apply the [weighted tree-metric theorem](../tree-metric-wire-cost/README.md#equality) to the path on these ports. Its edge lengths and edge-cut ranks are exactly `d_i` and `r_i`; the permitted local maps and pair-wire lengths are unchanged, so both the lower bound and attainment apply over any field. [Original direct path proof](https://github.com/nazobayrak/Integer-Complexity/blob/22beacc28e3c42cd379b12fa1281cbd0b11a66d6/shared-circuits/separated-line-wire-rank-and-smith/README.md#exact-wire-cost-on-a-line). The equality is for one exact wire product, not arbitrary sums or approximation.
 
 ## A separated order can hide torsion at every prime-power horizon
 
