@@ -10,11 +10,11 @@ Theorem: For every b>=0, K_T[b] is homotopy equivalent to a finite wedge of sphe
 
 First, for any leaf v, adding it increases the grade by at most one: each original monomial weight rises by either zero or one. Thus the cone obtained by adjoining v to every face of K_T[b] lies inside K_T[b+1]. This proves the nullhomotopy directly, without using chain splitting.
 
-Prove the wedge statement by induction on leaves. At b=0 the previous forcing-sphere theorem applies, including the augmented empty case. For a leaf all higher stages are a simplex. At an addition root, the grade is a minimum, so
+Prove the wedge statement by induction on leaves. A leaf has {empty} at b=0 and a simplex at higher stages. At an addition root, the grade is a minimum, so
 K_T[b]=(L_b * Delta_R) union (Delta_L * R_b).
 Both pieces are contractible, their intersection is L_b*R_b, and the inclusions are cofibrations of finite complexes. If the intersection is geometrically empty the union is two disjoint contractible pieces, hence S^0. Otherwise the union has homotopy type of the unreduced suspension of the intersection (homotopy pushout of two contractible spaces). Joins and suspensions of finite wedges of spheres are wedges of spheres, with {empty} handled as the simplicial join identity. For nonempty based complexes the join is homotopy equivalent to the suspension of their smash product; the quotient by the contractible union of the two basepoint cones proves this, and smash distributes over finite wedges. Unreduced and reduced suspensions of a nonempty based complex are homotopy equivalent via collapsing the basepoint interval.
 
-At a multiplication root, fix b>=1. The grade is a sum and the complex is the staircase union
+At a multiplication root with b=0 the complex is L_0*R_0 by nonnegativity, so the join rule proves the induction step. For b>=1 the grade is a sum and the complex is the staircase union
 X_0 union ... union X_b, where X_i=L_i*R_(b-i).
 For i>=1,
 J_i=X_i intersect (X_0 union ... union X_(i-1))=L_(i-1)*R_(b-i).
