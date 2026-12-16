@@ -18,7 +18,7 @@ For d=p^h<=Q, X^(Q-d)=sum_{j=0}^{Q/d-1}g^(jd), by the geometric series identity 
 
 Independent additive families convolve in R: orders i,j with i+j<Q yield order i+j and cost at most the sum of witness budgets (plus any separately charged root fee). If i+j>=Q-d and all represented numerical sums lie in [M-Q+1,M+Q-d] for M divisible by Q, the support contains a residue -D, 0<=D<d, and the band forces its numerical value to be M-D. A separately certified correction repairs to M at cost at most the witness budget plus correction and applicable operator fees. This generalizes the existing binary local repair without claiming universal descent.
 
-Complementary-pivot rank: pairing B_t(f,h)=[g^t](fh). For orders i and Q-1-i, the product is a nonzero scalar multiple of X^(Q-1)=sum_r g^r. For distinct matched i in increasing order, complementary witnesses give a triangular matrix with nonzero diagonal. Thus rank >= number of matched complementary pivots; in residue bases rank equals number of pairs summing to t. This is valid for every prime.
+Complementary-pivot rank: pairing `B_t(f,h)=[g^t](fh)`. For orders i and Q-1-i, the product is a nonzero scalar multiple of X^(Q-1)=sum_r g^r. For distinct matched i in increasing order, complementary witnesses give a triangular matrix with nonzero diagonal. Thus rank >= number of matched complementary pivots; in residue bases rank equals number of pairs summing to t. This is valid for every prime.
 
 ## 3. Genuine Bockstein separation for an integral moment complex
 
