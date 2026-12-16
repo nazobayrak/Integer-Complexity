@@ -27,12 +27,3 @@ Third consolidation pass, pinned input [4b1b36d](https://github.com/nazobayrak/I
 ## 5. Budgeted rank is not minimum cost
 
 [Canonical Ferrers rank](../../arithmetic-trees/general-prime-budgeted-cut-ferrers-rank/README.md) gives the exact rank via distinct positive threshold-prefix lengths. [S62 Smith-image audit](../../research-tracks/ic-s62/budget-mask-smith-cut-dec15.md) separates three objects: the graph matrix (rank = number of attainable outputs, monotone under cap), the split target matrix (rank = sum of block prefix counts, can rise and fall), and the combined unrestricted Smith image cardinality (not a split rank). For matching phase blocks u, let r_u(B) be the capped block rank; total capped rank exceeds uncapped split rank iff sum_u max(r_u(B)-1,0) > number of matched blocks with r_u(B)=0. The unique minimal cyclic menu example and independent checks remain in S62, whose repeated triangular-minor proof now links to the canonical theorem. This is an explicit boundary of the minimum-cost compression in §1: an existence-preserving quotient may destroy rank.
-
-## 6. Pruning record
-
-- Replaced the four-candidate winding proof by the sharper two-candidate theorem and retained a pinned historical version and old replay scope.
-- Replaced the weaker S57 separate-logarithm cutoff proof with its derivation as a corollary of the joint cutoff.
-- Replaced the duplicated S62 Ferrers-rank proof with a canonical citation; retained all unique rank comparisons and evidence.
-- No whole file is certified redundant by this review; every edited note contains unique statements or replay provenance. No physical certificate-local paths were removed.
-
-Related repository-wide audits: [general-prime audit](../../arithmetic-trees/general-prime-repository-audit-2026-12-15/README.md) and [weighted formula audit](../../arithmetic-trees/general-weighted-formula-normal-form-2026-12-15/repository-research-audit-2026-12-15.md). Their broader coverage is complementary, not a substitute for this theorem-level pruning.
