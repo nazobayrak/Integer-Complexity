@@ -1,5 +1,7 @@
 # Proofs
 
+> Part of the [Theory index](../THEORY.md). Use it to choose the right proof and evidence lane.
+
 - [Density-one lower bound: 3.07968, current endpoint of the checked leader-shell chain](arithmetic-literature-review-density-307968-2026-12-14.md) (almost-all, not pointwise; [global low-bin leader proof](arithmetic-literature-review-density-leader-dependencies-2026-12-14.md), [corrected base census and sharper M2](arithmetic-literature-review-density-30747-2026-12-14.md), [historical 3.0723 parameter proof](arithmetic-literature-review-density-30723-2026-12-14.md))
 - [Repairing the quantifiers in the pure-power argument](additive-root-amplification.md)
 - [Affine activation averaging: frozen-factor reuse, exact interval counts, and optimal-cut DP](affine-activation-averaging.md)
