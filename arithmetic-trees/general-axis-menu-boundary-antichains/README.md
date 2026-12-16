@@ -36,6 +36,14 @@ Each h_i is a nonnegative integer congruent to r_i. On the class r, the exact pr
 
 Proof. All S_r(n)>=L_r and B_q(n)>=0. A finite minimum attains L_r iff some n has S_r(n)=L_r and B_q(n)=0. Since lambda_i>0, the latter is equivalent to floor((V_i-q_i)/d_i)<=0 for all i, or q_i>=V_i-[V_i-r_i]_{d_i} for q of residue r. Together with q_i>=r_i this is exactly q>=h(n). Finite coordinatewise-minimal corners give the exact same union of orthants and are precisely the minimal elements of the equality set (including q=0 in the abstract recurrence). For actual nonempty products q=0 is excluded. This necessity strengthens a single shifted-cone sufficient certificate. The axes already span the full nonnegative cone, yet the exterior correction can remain strictly positive near its boundary. For a simple sufficient uniform interior condition, q_i >= (M-1) max_j v_{ji} for all i (maximum 0 if no extras) ensures B_q(n)=0 for every n. The antichain gives the exact classwise condition instead.
 
+## Exact dominance of completion profiles
+
+The [two-diagonal multiplicity theorem](../../research-tracks/ic-s63/2026-12-15-two-diagonal-multiplicity-dominance.md#exact-universal-pairwise-dominance-theorem) is a special case of the following axis-completion rule in any dimension. For any fixed extra multiset P let V_P be its displacement, c_P its augmented cost, and F_P(q)=c_P+sum_i A_i R_i(q_i−V_Pi), where A_i=lambda_i d_i and R_i(h)=max(0,ceil(h/d_i)). Then F_P(q)<=F_Q(q) for every nonnegative integral q, including the abstract empty demand, iff
+
+    c_P+sum_i A_i R_i(V_Qi−V_Pi)<=c_Q.
+
+Necessity is evaluation at q=V_Q. Sufficiency follows by adjoining to P the indicated nonnegative axis counts, covering V_Q at cost <=c_Q, and then adjoining Q's completion for any q. This proves transitivity and permits deleting dominated profiles before threshold queries, even at the exterior boundary where residue-only pruning may fail. Identical profiles need just one representative. This is pairwise dominance, not a claim that every undominated profile is necessary for the global lower envelope. If the empty demand is excluded, the necessity argument for V_Q=0 does not apply; retain the empty profile. The proof needs only nonnegative coordinate axes and positive axis costs, not strict reduced charges. It does not replace the sharp residue-boundary antichain theorem above: that theorem identifies where the quotient lower bound is attained, rather than comparing complete price functions.
+
 ## Two incomparable sharp corners with positive reduced charges
 
 Take p=5, r=7, axes d=(3,3), lambda=(2,2), multiplication fee mu=1. The four permitted atoms are leaves 125,343,4375,12005, with respective actual declared costs 5,5,10,10. Thus vectors (3,0),(0,3),(4,1),(1,4), augmented costs 6,6,11,11, and the two extras have reduced charge 1. (Addition may have any positive fee; it is not permitted between menu atoms.)
