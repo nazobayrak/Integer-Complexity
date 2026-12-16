@@ -29,7 +29,7 @@ The finite table `q3_window_independent_audit.py` generates powers of two in ter
     w3(2^a)≤10: 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,24;
     w3(2^a)≤12: 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,18,23,24,25.
 
-Digit sum is invariant under multiplication by 3^b, so these tests apply for arbitrary b. A positive sum with W initial ternary unit tokens and minimum token exponent zero has b=v3(n)≤floor((W−1)/2): raising the least occupied exponent to b requires ≥b carries, each consuming two tokens. This bound is valid even if coefficients have internal carries, provided they are first expanded into canonical ternary digits (all coefficients used here are powers of 2, hence their lowest token is at exponent zero).
+Digit sum is invariant under multiplication by 3^b, so these tests apply for arbitrary b. The [radix carry lemma](../intersections/dyadic-betti-degree.md#common-radix-carry-lemma) at base 3 gives b=v3(n)≤floor((W−1)/2) for W initial tokens of minimum exponent zero; expand coefficients in ternary first (powers of two have lowest digit exponent zero).
 
 q=1: a noncanonical smooth additive root must be an even sum of two odd monomials; formal minima force 1+3^d, whose binary valuation is ≤2 and which is 3-free for d≥1. The d=0 case is 2. No such normalized gate can be smooth and noncanonical.
 
