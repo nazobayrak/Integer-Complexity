@@ -3,8 +3,9 @@ Research checkpoint — 13 December 2026
 
 Status: elementary proofs for quantitative concentration, effective ranked eventual envelopes and rank-growth obstruction. No new exponent certificate or literature-priority claim. Preserve all earlier research.
 
-## 1. Drive synthesis and audit scope
-Read the previous `residue_envelopes_and_concentration_2026-12-12.md`, the current `DAG-v29-interval-and-residual-audit-2026-12-13.md`, `Asymptotic complexity and ternary digit rigidity — synthesis and proof audit (2026-12-12)`, the 13:20 literature checkpoint and the ranked-residue, rank-four and frontier-141 notes. The current DAG report states equality through exponent 140, not merely the old 134 anchor. For k=141, the unit branch has remaining obligations C(Q−1)>=274 and C(Q−2)>=273 for Q=(2^141−1)/7; the other exteriors are not all closed. These are reported results, not replays in this checkpoint. The ranked dynamic program, distinct-value truncation and CRT projection are already proved in the earlier ranked-residue notes; do not count these as new results. The new work connects rank to concentration and proves an eventual recurrence for every fixed rank, not only the maximum. It also strengthens the previous finite-modulus barrier to exponentially many larger competitors.
+## 1. Scope
+
+Historical December 13 frontier inputs: pure equality through 140 and unresolved exponent 141; Q=(2^141−1)/7. The contemporary residual screens are not current certificates. See the [live dyadic status](../dyadic-certificates/README.md). No historical frontier replay is claimed.
 
 ## 2. Quantitative concentration theorem (proved)
 Let F be a positive-valued multilinear polynomial with nonnegative coefficients; the allowed inputs are 3^{e_i}. Fix a residue cell: some e_i are fixed, and the others e_i=b_i+h t_i, t_i>=0 integral, with total free budget sum t_i<=Q. For modulus m=3^v m0, gcd(3,m0)=1, take h=ord_{m0}(3), or h=1 for m0=1, and fix e_i individually below H=max(1,v) or select b_i in [H,H+h−1]. All values in a cell have the same residue. Costs are c+3 sum e_i. Include modulus 1 with h=1.
