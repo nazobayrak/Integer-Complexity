@@ -470,3 +470,8 @@ The [canonical integral four-generator splitting](../../arithmetic-trees/general
 ## Theorem equivalence — residue-path lifting and exact cost caps
 
 [Canonical lemma](../../arithmetic-trees/general-two-prime-cost-cones/README.md#residue-path-lifting-lemma): a tight integral basis lifts shortest quotient paths in shifted cones. The one-prime graph uses formal slack; the phase-cost semigroup uses exact displacement without slack and minimum-displacement tie-breaking, giving membership iff t≥D_[t]. The all-level residual exchange proof is retained for targets outside certified cones. Three proof edits, net 802 characters removed before this log (2965c150, 6aaa0955, ccefcc1b). No replay or file removed; no replay rerun.
+
+
+## Binary compression and Betti equivalence pass
+
+[Canonical atom-degree interface](../../intersections/atom-degree-betti.md) identifies F(X)=P(X,1+X), equates the constant-token condition with zero formal binary order, combines three Betti screening inequalities, and proves an iff for relaxed token feasibility only. [Binary gate/token proof](../../intersections/dyadic-betti-degree.md) now cites the canonical homological recurrence rather than repeating it. Commits [3ad7b90](https://github.com/nazobayrak/Integer-Complexity/commit/3ad7b90668ea5e810541e46ed493e2ccd77020d8), [abb3258](https://github.com/nazobayrak/Integer-Complexity/commit/abb32582c8261baa7e0ce016eb1fc1060f8c34bc). No proof files deleted or historical replays run; finite-window assumptions and distinct proof methods retained.
