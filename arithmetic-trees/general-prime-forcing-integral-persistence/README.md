@@ -35,7 +35,7 @@ Define B_T(z,t)=sum_{b,d>=0} N_T(b,d) z^b t^d, counting positive elementary pair
 B_leaf=1;
 B_(L*R)=(1+zt) B_L B_R;
 B_(L+R)=t sum_b z^b ([z^b]B_L)([z^b]B_R).
-The last multiplication of coefficients is multiplication of polynomials in t. This is a coefficientwise (Hadamard) product in z, ordinary multiplication in t. It computes every Betti number and the full reduced persistence barcode without enumerating faces. The constant z coefficient is t^a where a counts binary addition nodes, agreeing with the earlier sphere theorem. For a pure product of n leaves B=(1+zt)^(n-1), so reduced rank at q is binomial(n-1,q-1) in degree q-2 for 1<=q<=n and zero thereafter.
+The last multiplication of coefficients is multiplication of polynomials in t. This is a coefficientwise (Hadamard) product in z, ordinary multiplication in t. It computes every Betti number and the full reduced persistence barcode without enumerating faces. The constant z coefficient is t^a where a counts binary addition nodes, giving the grade-zero sphere multiplicity in the canonical wedge theorem. For a pure product of n leaves B=(1+zt)^(n-1), so reduced rank at q is binomial(n-1,q-1) in degree q-2 for 1<=q<=n and zero thereafter.
 
 Mixed homological degrees at one threshold are possible. For T=x*(ab+cd), B_(ab)=B_(cd)=1+zt, B_(ab+cd)=t+zt^3, B_T=(1+zt)(t+zt^3)=t+z(t^2+t^3)+z^2t^4. Therefore K_T(1) has reduced H_0=Z, K_T(2) has reduced H_1=Z and H_2=Z simultaneously, K_T(3) has reduced H_3=Z, and subsequent stages have zero reduced homology. No nonzero class persists across adjacent levels. The example shows why a single sphere dimension or Euler characteristic is insufficient.
 
@@ -53,4 +53,4 @@ for(let n=1;n<=6;n++)for(let t of trees(n)){let pred=predict(t);for(let p of [2,
 console.log({configs,cols,positive,checks,mixed});
 ```
 
-Next directions: determine whether the integral chain splitting can be upgraded to a filtered discrete Morse matching and homotopy wedge descriptions; characterize Betti-polynomial collisions and relation to prime-adic zeta laws; investigate weighted leaf grades (then elementary lengths may be arbitrary, and square splitting still applies with min and sum); examine repeated variables and circuits, for which child tensor independence fails.
+The [companion wedge/Morse theorem](../general-prime-forcing-wedges-weighted-morse/README.md) establishes the unweighted homotopy classification and weighted matching/maximum length. Open here: Betti-polynomial collisions, relation to prime-adic zeta laws, and repeated variables/circuits where child tensor independence fails.
