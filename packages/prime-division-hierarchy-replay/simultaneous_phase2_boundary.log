@@ -1,0 +1,44 @@
+Infinite-core tail tests (p,q,period,first feasible u>=8; None means no hit):
+2 13 78 None
+2 61 610 None
+5 41 1640 None
+5 97 23280 None
+11 61 610 None
+13 41 12792 None
+17 41 11152 None
+23 67 33902 None
+23 73 221628 8
+31 73 135780 20
+37 73 97236 None
+41 61 100040 None
+41 73 71832 None
+41 79 1010568 None
+41 97 190896 None
+43 71 641130 19
+43 97 1401456 13
+59 61 1043710 None
+61 71 303170 None
+67 89 524744 None
+73 79 899652 52
+73 89 1715208 28
+73 97 339888 16
+Remaining no phase-one solution: [(2, 13), (2, 61), (5, 41), (5, 97), (11, 61), (13, 41), (17, 41), (23, 67), (37, 73), (41, 61), (41, 73), (41, 79), (41, 97), (59, 61), (61, 71), (67, 89)]
+Exact boundary 2: 5 41 period 1640 exponents 2 4
+Exact boundary 2: 5 97 period 23280 exponents 2 24
+Exact boundary 2: 17 41 period 11152 exponents 8 4
+Exact boundary 2: 37 73 period 97236 exponents 9 6
+Exact boundary 2: 41 61 period 100040 exponents 4 5
+Exact boundary 2: 41 73 period 71832 exponents 4 6
+Exact boundary 2: 41 79 period 1010568 exponents 4 39
+Exact boundary 2: 41 97 period 190896 exponents 4 24
+Exact boundary 2: 67 89 period 524744 exponents 11 44
+Final status counts Counter({'EXACT': 253, 'EXACT_TWO': 9, '>=2': 7, 'EXACT_TAIL': 7})
+Boundary two nested/weight-two tests:
+2 13 NO (parity)
+2 61 NO (parity)
+11 61 NO after 610 u residues
+13 41 NO after 12792 u residues
+23 67 NO after 33902 u residues
+59 61 NO after 1043710 u residues
+61 71 NO after 303170 u residues
+Updated status counts Counter({'EXACT': 253, 'EXACT_TWO': 9, '>2': 7, 'EXACT_TAIL': 7})
