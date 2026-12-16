@@ -1,0 +1,15 @@
+row 81 height 115 root counts {1: 115, 2: 52, 3: 8} seconds 0.479
+Explicit layer entries 1271066 small atoms 3336 seconds 2.72
+Unfiltered extra factors for new queries 141087 seconds 3.186
+Requests 175 distinct targets 8888 seconds 3.515
+Digit exclusions 4483 seconds 3.515
+special targets 163 bits 28081 seconds 3.517
+Child layer entries 2105579 seconds 10.029
+special screened 878273 kept 459 seconds 10.135
+regular targets 1019 bits 145862 seconds 10.138
+regular processed 1048576 kept 3708 seconds 16.324
+regular screened 1267181 kept 3708 seconds 18.143
+Requests 175 distinct targets 12047 seconds 18.845
+Digit exclusions 6461 seconds 18.845
+Direct checks 35 seconds 18.846
+VERIFIED conditional row 81 seconds 18.846

@@ -1,0 +1,18 @@
+row 83 height 132 root counts {1: 132, 2: 53, 3: 13} seconds 0.665
+Explicit layer entries 1568755 small atoms 3703 seconds 2.761
+Unfiltered extra factors for new queries 259251 seconds 3.275
+Requests 198 distinct targets 8135 seconds 3.536
+Digit exclusions 3671 seconds 3.536
+special targets 187 bits 35067 seconds 3.538
+special processed 1048576 kept 869 seconds 8.31
+special processed 2097152 kept 869 seconds 15.212
+special processed 3145728 kept 869 seconds 23.999
+Child layer entries 6485035 seconds 25.725
+special screened 3308357 kept 869 seconds 25.947
+regular targets 1082 bits 161843 seconds 25.951
+regular processed 1048576 kept 3211 seconds 31.173
+regular screened 1563806 kept 3211 seconds 35.329
+Requests 198 distinct targets 9783 seconds 36.223
+Digit exclusions 4755 seconds 36.223
+Direct checks 38 seconds 36.224
+VERIFIED conditional row 83 seconds 36.224

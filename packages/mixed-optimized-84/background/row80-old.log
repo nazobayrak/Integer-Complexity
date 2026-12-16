@@ -1,0 +1,21 @@
+Explicit layer entries 6527688 small atoms 7523 seconds 15.0
+special targets 325 bits 109964 seconds 15.0
+special processed 1048576 kept 1059 seconds 25.2
+special processed 2097152 kept 1059 seconds 41.1
+3-free layer entries 6321795 seconds 48.1
+special screened 2479701 kept 1059 seconds 48.2
+Unfiltered extra factors for new queries 431494 seconds 49.8
+row 80 states 209264 seconds 67.6
+Requests 8775 different targets 209264 seconds 67.6
+regular targets 5254 bits 1770959 seconds 67.7
+regular processed 1048576 kept 5744 seconds 77.9
+regular processed 2097152 kept 5744 seconds 94.4
+regular processed 3145728 kept 5744 seconds 115.4
+regular processed 4194304 kept 5744 seconds 140.1
+regular processed 5242880 kept 5744 seconds 168.0
+regular processed 6291456 kept 5744 seconds 199.1
+regular screened 6516627 kept 5744 seconds 206.2
+row 80 states 261214 seconds 242.6
+Requests 8775 different targets 261214 seconds 242.6
+New query pairs checked directly 361 seconds 242.6
+VERIFIED defect floor above 7.58 for any saving, through 80 325 seconds 242.6

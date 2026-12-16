@@ -1,0 +1,22 @@
+row 84 height 144 root counts {1: 133, 2: 52, 3: 11} seconds 1.048
+Explicit layer entries 3807355 small atoms 23461 seconds 5.383
+Unfiltered extra factors for new queries 276663 seconds 6.607
+Requests 196 distinct targets 17901 seconds 8.54
+Digit exclusions 8249 seconds 8.54
+special targets 192 bits 37002 seconds 8.542
+special processed 1048576 kept 4346 seconds 13.732
+special processed 2097152 kept 4353 seconds 18.881
+special processed 3145728 kept 4353 seconds 25.698
+special processed 4194304 kept 4353 seconds 33.851
+special processed 5242880 kept 4353 seconds 43.416
+Child layer entries 10402204 seconds 45.28
+special screened 5448887 kept 4353 seconds 45.471
+regular targets 1922 bits 305390 seconds 45.478
+regular processed 1048576 kept 4543 seconds 50.418
+regular processed 2097152 kept 4543 seconds 58.614
+regular processed 3145728 kept 4543 seconds 69.272
+regular screened 3801544 kept 4543 seconds 76.129
+Requests 196 distinct targets 24412 seconds 79.735
+Digit exclusions 12813 seconds 79.735
+Direct checks 125 seconds 79.736
+VERIFIED conditional row 84 seconds 79.736
