@@ -82,8 +82,12 @@ Any tree not a product of sums has a bad addition reached from the root using on
 since b≥1 and a+b≤M. The other case is symmetric. Ratios multiply along the product edges, with all other factors ≤1. Hence V/P≤1−1/(2M) for the entire tree.
 
 For M≤n this already implies V/E≤1−1/(2n). If M≥n, use Δ_B≥g(M) to obtain
-    V/E ≤ (1−1/(2M)) exp(−g(M))
-        = [(M−1/2)/n](q/n)^(M−n).
+
+```text
+V/E ≤ (1−1/(2M)) exp(−g(M))
+    = [(M−1/2)/n](q/n)^(M−n).
+```
+
 The right-hand side is decreasing for integer M≥n: the ratio between successive terms is [(M+1/2)/(M−1/2)]q/n≤1 because M−1/2≥q. Thus its maximum is 1−1/(2n).
 
 For a nonbalanced normalized partition, some s lies outside {q,q+1}. By the monotonicity of g on integers away from this pair,
