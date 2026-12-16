@@ -487,3 +487,8 @@ The [canonical integral four-generator splitting](../../arithmetic-trees/general
 ## Theorem equivalence — weighted-degree slice ranks
 
 [Canonical weighted-degree bound](../../arithmetic-trees/general-prime-copy-diagonal-gap/README.md#canonical-weighted-degree-slice-bound) subsumes single-digit and mixed-digit upper bounds. Prime-field evaluation and prime-power trace changes remain distinct; mixed-order Fourier needs the stated splitting field. Retain the sum-free lower bounds and balanced-cost lift. Three proof edits, net 315 characters removed before logging (4e299efc, 34adc9f8, 74b7c732). No replays rerun or files deleted.
+
+
+## Radix and extraction pass
+
+[Radix carry](../../intersections/dyadic-betti-degree.md#common-radix-carry-lemma) (efe83d2) unifies binary/ternary mass and valuation proofs; [formal extraction](../../dyadic-theory/homological-complexity-binary-rigidity-xxix.md) (5068f52) unifies atom division. Repeated passages pruned; no files deleted or replays run.
