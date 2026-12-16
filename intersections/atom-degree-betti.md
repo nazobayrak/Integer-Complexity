@@ -20,7 +20,7 @@ This is stronger than the leaf-count bound $d\le L/2$ whenever the two-atom coun
 Suppose $6\le a\le4096$ is the first exponent with $C(2^a)<2a$. Write $e=2a-C(2^a)\ge1$ and
 $$D_e=\left\lceil\frac{e+4c}{\epsilon}\right\rceil,
 \qquad \epsilon=2-3\log_3 2,\quad c=1-3\log_3(5/4).$$
-The finite-window exclusion forces at least four noncanonical additions in every normalized optimum. The atom ledger therefore gives $U\le a-D_e$. Combining with the theorem yields
+The [mixed-saving budget](mixed-saving-budget.md) gives $U\le a-D_e$ using the finite-window exclusion. Combining with the theorem yields
 $$d\le a-J_e,\qquad J_e=\left\lceil\frac{e+D_e}{3}\right\rceil.$$
 A least failure has an additive root. The binary extraction lemma forces its constant term to be positive. Thus the reserved-unit token bound gives
 $$\boxed{\beta(T)\ge a+2^{J_e}-J_e.}$$
@@ -49,4 +49,4 @@ This uses monotonicity of $2^j-j$ and the independent [saving-only homological b
 
 For an optimal normalized noncanonical additive root with value $N$, cost $L$, and independently proved $U\le U_0$, put $D=\lfloor(L+U_0)/3\rfloor$. Write $N-1=h2^D+u$, $0\le u<2^D$. Then
 $$\beta(T)\ge1+h+\operatorname{popcount}(u).$$
-The [reserved-unit token theorem](dyadic-betti-degree.md) applies unchanged with a cap rather than the actual degree. One may tighten $D$ to the minimum of the atom bound and $p$. In the relaxed polynomial class, the inequality $B\ge1+h+\operatorname{popcount}(u)$ is **equivalent** to existence of a nonnegative integer polynomial $H$ with degree at most $D$, $H(0)>0$, $H(2)=N$, and $H(1)\le B$: necessity is the carrying theorem; sufficiency is the reserved unit, $h$ top-degree tokens, and the binary digits of $u$. This is not a realization theorem for optimal read-once trees. This applies to mixed powers as soon as the chosen root and atom-budget hypotheses have been justified. It bounds the homology required of a supplied candidate; a large enough Betti number alone does not construct a formula.
+The [common radix lemma](dyadic-betti-degree.md#common-radix-carry-lemma) (base 2, reserve 1) makes this an iff for a relaxed polynomial mass cap, not for tree realization. Tighten $D$ using $p$ if known; mixed targets require the same justified root and atom-budget hypotheses.
