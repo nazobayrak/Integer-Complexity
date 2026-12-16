@@ -6,7 +6,7 @@ For m≥2 choose distinct primes p_i. Use reusable positive leaves p_i² with au
 ```
 H_1(q) = H_0(q) − 1 if every q_i is odd, and H_0(q) otherwise.
 ```
-Two copies of P can be replaced by one copy of each squared-prime leaf, preserving all valuations and reducing cost by 2m−2>0. Thus an optimum uses zero or one copy of P. Starting with one copy reduces the required axis charge by 2 at each odd threshold and by zero at each even threshold (including zero). If o counts odd coordinates, the resulting cost difference is 2m−1−2o, negative only for o=m. This is an exact weighted positive-tree proof, not a claim about all expressions or integer complexity.
+Apply the [equal-stride diagonal corollary](../general-axis-menu-boundary-antichains/README.md#model-and-theorem) with d=2, A_i=2, C=2m−1. The only candidates are zero or one diagonal; the saving is max(0,2o−(2m−1)), where o counts odd thresholds. This is one exactly when o=m.
 
 On every anchored coordinate face of a parity cube (hold a missing level even), no proper subset of primes detects any change. On the full cube q=u+ε, with all u_i positive even and ε_i in {0,1}, the mixed finite difference over all coordinates of H_1−H_0 is −1. Thus no sum of terms each omitting at least one coordinate can recover this discount: its full mixed difference would telescope to zero. This gives an order-m analogue of the [two-prime lattice correction](https://github.com/nazobayrak/Integer-Complexity/tree/d59d795e76b68b4d561692e4fb1f65e43837a4c4/arithmetic-trees/general-two-prime-cost-cones). It does not say that proper faces conditioned on other coordinates being odd miss the change, or that proper summed marginals coincide.
 
