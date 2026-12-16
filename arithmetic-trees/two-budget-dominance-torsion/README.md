@@ -15,6 +15,8 @@ Change only the corner 1 to m and call the result Z, of rank m over Q because it
 
 ## Smallest torsion square in the two-resource model
 
+Every 3×3 binary matrix with determinant of magnitude >1 must have exactly two ones in each row: rows of weight ≤1 give a minor of size ≤2, and a row of three ones permits subtraction of its first column from the other two, leaving a 2×2 minor whose rows each have constant weak sign. The three weight-two rows must be distinct. In planar dominance, excluding exactly one of three points requires that point to be strictly largest in some coordinate. At most two points can be such unique maxima, so the three weight-two rows cannot coexist. Thus every minor of size ≤3 is zero or a unit, independently of enumeration.
+
 For any n right columns, sort by first resource, resolving ties arbitrarily. Independently sort by second resource and resolve its ties. Every original row is a prefix intersection in these two orders (equal-cost tied columns are selected together). Thus enumerating all permutations and all sets of n distinct nonzero prefix-intersection masks covers every possible nonzero determinant, including the ties; duplicate or zero rows have determinant zero. It is harmless that the enumeration also includes intermediate tie cuts, because these are themselves realizable after choosing distinct coordinate ranks. The exact replay finds no torsion determinant through n=3 and finds |det|=2 at n=4. Any matrix of rank≤3 has all maximal nonzero minors units by the same argument, so no nontrivial Smith torsion can arise at that rank. The 4×4 example is minimal in this sense.
 
     node replay.js | cmp - results.json
