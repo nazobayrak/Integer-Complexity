@@ -4,7 +4,7 @@ The Drive links identify the source for each transcription. Large certificate sh
 
 | Local proof or package | Source |
 |---|---|
-| mixed-optimized-84.zip | [Archive](https://drive.google.com/file/d/1M0rhKezcdpZOTBxWem1KmrZFzHVDfFZN/view?usp=drivesdk) |
+| mixed-optimized-84.zip | [Complete extracted package](../packages/mixed-optimized-84/) · [Original Git ZIP](https://github.com/nazobayrak/Integer-Complexity/blob/254aade293d9e4b45fa59115400e7e058eff2a1a/certificates/mixed-optimized-84.zip) · [Original Drive archive](https://drive.google.com/file/d/1M0rhKezcdpZOTBxWem1KmrZFzHVDfFZN/view?usp=drivesdk) |
 | mixed-extension-80.zip | [Archive](https://drive.google.com/file/d/13yDjde4ZE2es-2BsscqfS8HSHpRN_jug/view?usp=drivesdk) |
 | mixed-certificates.zip | [Archive](https://drive.google.com/file/d/1hD7Ko1-2gcWUEKYThOLUK9LVYA7-js_V/view?usp=drivesdk)  · [Canonical extracted sources](../packages/certificates-code/certificates/) · [Historical isolated directory](https://github.com/nazobayrak/Integer-Complexity/tree/56df0351e32bed1b06f822cd984870ee7e1df109/packages/mixed-certificates/mixed) |
 | k141-factor-certificate-2026-12-13.zip | [Complete extracted package](../packages/k141-factor-certificate/) · [Historical Git ZIP](https://github.com/nazobayrak/Integer-Complexity/blob/1e601123d71c2ae4b65394714dc334cfe8bc4633/certificates/k141-factor-certificate.zip) · [Original Drive archive](https://drive.google.com/file/d/1Fi94G2mE2uZbfv2eh2n1pTG8sD7uVfs2/view?usp=drivesdk) |
