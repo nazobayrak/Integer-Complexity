@@ -41,3 +41,6 @@ verify-r3: r3
 	$(PYTHON) replay_r3.py slice.json slice.lucas
 test-r3: all r3
 	$(PYTHON) test_r3.py
+	$(PYTHON) test_quotient_bounds.py
+	$(PYTHON) test_replay_bounds.py
+	$(PYTHON) test_digits.py

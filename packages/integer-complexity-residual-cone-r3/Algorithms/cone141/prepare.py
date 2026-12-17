@@ -24,7 +24,17 @@ def witnesses(ps):
 if __name__=='__main__':
     t=time.monotonic();w=witnesses(set(sum(FACTORS.values(),[])));Path('residual.lucas').write_text(''.join(' '.join(map(str,row))+'\n' for row in w));prime=lucas('residual.lucas','prime.tmp');assert all(math.prod(fs)==n and all(prime(p) for p in fs) for n,fs in FACTORS.items());Path('factors.json').write_text(json.dumps(FACTORS,indent=2));print('factorization certified',len(w),'witnesses',time.monotonic()-t,flush=True)
     subprocess.run(['g++','-O3','-std=c++17',str(ROOT/'dag5/small4.cpp'),'-o','small'],check=True);subprocess.run(['./small'],stdout=open('small.bin','wb'),check=True);print('small done',time.monotonic()-t,flush=True)
-    subprocess.run(['g++','-O3','-std=c++17',str(ROOT/'dag5/residues4.cpp'),'-o','residues'],check=True);subprocess.run(['./residues',str(K),'5','7','11','13','17','19','31','64','81'],stdout=open('residues.dat','w'),check=True);print('residues done',time.monotonic()-t,flush=True)
+    # Keep the archived standalone package usable outside a full checkout.
+    shared = ROOT.parents[2] / 'dyadic-certificates/IC-residue-delta-and-multiplication-fibers/envelopes.cpp'
+    source = shared if shared.is_file() else ROOT / 'dag5/residues4.cpp'
+    libraries = ['-lgmpxx', '-lgmp'] if source == shared else []
+    mode = ['roots'] if source == shared else []
+    subprocess.run(['g++', '-O3', '-std=c++17', str(source), *libraries, '-o', 'residues'], check=True)
+    with open('residues.tmp', 'w') as output:
+        subprocess.run(['./residues', *mode, str(K), '5', '7', '11', '13', '17', '19', '31', '64', '81'],
+                       stdout=output, check=True)
+    Path('residues.tmp').replace('residues.dat')
+    print('residues done', time.monotonic()-t, flush=True)
     cat=catalogue(K);Path('catalog.dat').write_text(''.join(f'{n} {c}\n' for n,c in cat.items()));print('catalogue done',len(cat),time.monotonic()-t,flush=True)
 
     _,_,a=atom_catalogue(K,3,1);Path('atoms.dat').write_text(''.join(f'{n} {c}\n' for n,c in a));print('atom catalogue done',len(a),time.monotonic()-t,flush=True)

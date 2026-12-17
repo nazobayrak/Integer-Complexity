@@ -1,0 +1,18 @@
+# Local table preparation, scanners and certificate runs
+/atomscan
+/atomscan-*
+!/*.cpp
+/factor-r3
+/legacy_linear6
+/residues
+/small
+/*.tmp
+/*.dat
+/*.bin
+/core-r3.json
+/factors.json
+/cone.json
+/residual.lucas
+/slice.json
+/slice.lucas
+/bench/

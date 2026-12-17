@@ -1,5 +1,7 @@
 # Computational equality and theoretical lower bounds for powers of two
 
+[Run the current power search and high-exponent screen](IC-residue-delta-and-multiplication-fibers/power-search.md)
+
 > Part of the [Theory index](../THEORY.md). Use it to choose the right proof and evidence lane.
 
 The growth bound gives $C(2^k)\ge\lceil3k\log_3 2\rceil$. At the first failing positive exponent, every proper product root splits into smaller powers of two. Induction prices every such root at least $2k$. A saving must therefore use an additive root. The finite certificate replaces unrestricted enumeration of additive splits with verified inequalities for smaller targets.

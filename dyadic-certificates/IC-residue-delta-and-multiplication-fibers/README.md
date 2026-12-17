@@ -1,5 +1,7 @@
 # Exact residue envelopes from cost improvements and multiplication fibers
 
+[Faster generator, digit bounds and power-search tests](power-search.md)
+
 Extend the existing [value-sorted GMP recurrence](https://github.com/nazobayrak/Integer-Complexity/blob/da0a69f24987c82f2c20bab2eb5be035d6475fc9/dyadic-certificates/IC-K200-fast-envelope/bound-table.cpp) used in the dyadic verifier. This is independent of the [CRT projection saturation](https://github.com/nazobayrak/Integer-Complexity/blob/4af91c20bed15799f2def8242d8c966f424b933f/arithmetic-trees/crt-projection-capped-joint-envelope/README.md) and works for prime-power moduli such as 729, as well as composite joint ones. The table fixes a literal-one budget and produces exact numeric residue maxima, not named formula witnesses or a phase-cell join.
 
 ## Two exact skips

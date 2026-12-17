@@ -11,6 +11,7 @@ K=282
 INF=K+1
 Q=((1<<141)-1)//7
 class Tables:
+    refine = None  # Optional additional unrestricted bound, before memoizing.
     def __init__(self,mods=None,catalog=True):
         self.M=[maximum(i) for i in range(K+1)];self.p3=[3**i for i in range(K+1)];self.C=Path('small.bin').read_bytes();assert len(self.C)==2000001
         self.core={}
@@ -39,7 +40,11 @@ class Tables:
             if v==1:g=max(g,z)
             else:g=max(g,min(INF,bisect_right(self.p3,n**3)+3,z+self.core.get(v,INF)))
         for m,T in self.res.items():
-            a=T[k][n%m];g=max(g,bisect_left(a,n,g))
+            if g>K:break
+            a=T[k][n%m]
+            if a[g]<n:g=bisect_left(a,n,g+1)
+        if k == 0 and self.refine is not None:
+            g = self.refine(n, g)
         return g
     @cache
     def width(self,n,t):

@@ -3,10 +3,45 @@ import math,time
 from collections import Counter
 from bisect import bisect_right
 from cone import K,divisors
-from atoms import cover,Atoms
+from atoms import cover,Atoms,eligible
 from r3 import R3Cover,LazyPrefix
 
+def quotient_hits(n,t,parent_hits):
+    """Restrict a complete parent scan after paying for a light factor.
+
+    For N=f*n and T=c+t, f**3 <= 3**c implies
+    3**t/n**3 <= 3**T/N**3. The child eligibility threshold only
+    tightens. Divisibility, cost and size also imply their parent tests.
+    """
+    return tuple((d,k) for d,k in parent_hits
+                 if d<=n//2 and k<=t-2 and n%d==0 and eligible(n,t,d,k))
+
+
 class R3Heavy(R3Cover):
+    def heavy_floor(self,x):
+        # Strict defect > 3, including the exact power-of-three boundary.
+        return bisect_right(self.T.p3,x**3)+3
+
+    def heavy_excluded(self,a,b,h):
+        # Only two heavy additive atoms can survive the light-atom scan.
+        # Their joint cost must lie below h. Test the cheapest bounds first.
+        C=self.T.C
+        la=self.heavy_floor(a)
+        if a<len(C):
+            if C[a]<la:return True
+            la=C[a]
+        lb=self.heavy_floor(b)
+        if b<len(C):
+            if C[b]<lb:return True
+            lb=C[b]
+        if la+lb>=h:return True
+        # Any surviving additive root must reach its value in every
+        # residue envelope at the largest budget left by the other atom.
+        for m,R in self.T.res.items():
+            if R[1][a%m][h-1-lb]<a or R[1][b%m][h-1-la]<b:
+                return True
+        return False
+
     def alow(self,n):return max(self.low(n),self.T.low(n,1),self.addrows.get(n,0))
     def prove_add(self,n,h):
         if self.alow(n)>=h:return True
@@ -17,7 +52,7 @@ class R3Heavy(R3Cover):
         for a,b,_ in sorted(ss,key=lambda x:(x[2],x[0])):
             if not self.prove(b,h-self.T.C[a]):return False
         self.addrows[n]=max(h,self.addrows.get(n,0));return True
-    def prove(self,n,h):
+    def prove(self,n,h,*,parent_hits=None):
         if n>self.root:
             if self.atom:self.atom.close()
             self.root=n;self.atom=LazyPrefix(n)
@@ -38,10 +73,17 @@ class R3Heavy(R3Cover):
         if fs is None or (large and cover(n,h-1)) or heavy:
             if not cover(n,h-1) and not heavy:self.fails[n]=min(self.fails.get(n,K+2),h);return False
             if self.atom is None:self.atom=Atoms()
-            self.stats['atom_queries']+=1
-            for f,c in self.atom.hits(n,h-1,heavy):
+            if parent_hits is None:
+                self.stats['atom_queries']+=1
+                hits=self.atom.hits(n,h-1,heavy)
+            else:
+                self.stats['inherited_queries']+=1
+                hits=quotient_hits(n,h-1,parent_hits)
+            for f,c in hits:
                 self.stats['atom_checks']+=1
-                if not self.prove(n//f,h-c):self.fails[n]=min(self.fails.get(n,K+2),h);return False
+                if not self.prove(n//f,h-c,parent_hits=hits):
+                    self.fails[n]=min(self.fails.get(n,K+2),h)
+                    return False
             method='atom'
             if heavy:
                 ds=divisors(fs)
@@ -50,11 +92,11 @@ class R3Heavy(R3Cover):
                     if a*a>n:break
                     b=n//a
                     self.stats['heavy_checks']+=1
-                    def weight(x):
-                        floor=bisect_right(self.T.p3,x**3)-1+4
-                        if x<len(self.T.C) and self.T.C[x]<floor:return K+1
-                        return max(floor,self.alow(x))
-                    la,lb=weight(a),weight(b)
+                    if self.heavy_excluded(a,b,h):
+                        self.stats['heavy_screened']+=1
+                        continue
+                    la=max(self.heavy_floor(a),self.alow(a))
+                    lb=max(self.heavy_floor(b),self.alow(b))
                     if la+lb>=h:continue
                     # A heavy atom in an optimal flattened product has an additive root.
                     # Strengthen its additive-root bound using already known unrestricted child bounds.
