@@ -1,4 +1,4 @@
-**THE MINIMALITY ARGUMENT**
+# The minimality argument
 
 **If $C(2^k)=2k$ has a counterexample**
 
@@ -24,7 +24,7 @@ There are two local shapes, $1+\text{odd product}$ and $\text{odd product}+\text
 
 **Main caution.** The new two-factor edit can make the numerical repair zero. The cost of the two replacement factors can still exhaust the entire budget. Pages 6–8 isolate this obstruction and rule out a different proposed two-factor repair by size alone.
 
-**[Odd fibers  9](#fiber.1) [Endpoint  10](#endpoint.1) [Prime indices  12–13](#indices.1) [Final classification  14](#classification.1)**
+[Odd fibers](#odd-fibers) · [Endpoint restrictions](#endpoint-restrictions) · [Prime indices](#prime-indices) · [Final classification](#final-classification)
 
 All logarithms are base two. Put $$\kappa=3/\log 3,\qquad \eta=2-\kappa,\qquad
  \delta(n)=C(n)-\kappa\log n,\qquad C_0(0)=0,\quad C_0(n)=C(n)\ (n>0).$$ The zero convention omits an empty sum. A factor equal to one may be omitted in a product. A one used as a summand costs one.
@@ -102,6 +102,8 @@ This note draws on the supplied arguments on minimality, even-root descent, sign
 
 **Correction.** The earlier claim that odd roots were settled is unsupported. I could recover the fixed-multiplier and sign-fiber arguments, but could not locate the exact earlier passage about the torus. Here are the implications one can prove from the available material, including a stronger obstruction from the endpoint.
 
+## Odd fibers
+
 At an odd root write $N=A+B=Mx+Ry$ with all four entries odd. We may take $M=1$. The multipliers are coprime since $\gcd(A,B)=1$. The level set $Mu+Rv=H$ in the complex torus $(\mathbb C^\times)^2$ is parameterized by $u\ne0,H/M$ and $v=(H-Mu)/R$. Its *positive integral* points are exactly $$u=(x+Rt)/2,\qquad v=(y-Mt)/2,\qquad
           t\ \text{odd},\quad -x/R<t<y/M .$$ Indeed $M(2u-x)=-R(2v-y)$. Coprimality gives $t$ and parity selects the odd residue class. With $2^j$ in place of two, the same proof selects one class modulo $2^j$. A positive point gives a formula for the smaller power. To contradict minimality the formula still needs the required cost.
 
@@ -110,6 +112,8 @@ Take $R$ to be the larger of two grouped factors of $B$ in (2), so $R\ge\sqrt B>
 In fact put $W=2^{1+(2/\kappa-1)(k-1)-1/\kappa}$. For *any* divisor $R$ of $B$ with $R>\max(A,2W)$ the same congruence puts both summands above $W$, contrary to (1) for a saving at $H$. This bound can exclude multipliers far below $\sqrt B$.
 
 **Sign fibers have a related limitation.** A zero signing partitions the expanded monomials into two sets of size $H$. At a product, its positive part is $X_+Y_++X_-Y_-$. Expanding these parts recursively may duplicate lower subtrees. Knowing the fiber size supplies no upper bound of $2k-3$ on the cost. The next page treats the special fibers obtained by actual deletion.
+
+## Endpoint restrictions
 
 Use $N=A+B$ from (2). Replace the small side by $A'$ with $0\le A'\le A$ and the large product by $B'$ so that $A'+B'=H$. This includes all coordinate deletions reaching half. Then $$\gcd(B,B')\mid B-2B'=2A'-A .$$
 
@@ -141,6 +145,8 @@ If setting a subset of leaves to zero gives $2^{k-j}>1$ and pruning removes $l$ 
 
 In particular, with derivatives at the all-ones input, $P_x+P_y-P_{xy}\ne H$ for distinct leaves. This counts the union of their monomials. For leaves in opposite summands with $P_x=tP_y$, $t$ a positive integer, setting $x=0$ and $y=1+t$ preserves the value. If pruning with $y$ kept as a variable saves $p_x$ leaves, optimality forces $p_x\le C(1+t)-1$. This test requires a suitable derivative ratio.
 
+## Prime indices
+
 In (2) take $A=2^h$, including $h=0$ for case U. Here write $n=k-h$, so $B=2^hW$ with $W=2^n-1$. Pages 3–4 show that $W$ has two distinct prime divisors above three.
 
 At $h=0$ the unit costs one. At $h>0$ the small power costs $2h$ by minimality. Growth at $B$ gives $$\eta n\ge e+\max(1,\kappa h)+\kappa\log(1-2^{-n}).$$ Since $n\ge8$, this implies $n\ge19$. Indeed $18\eta<2+\kappa\log(1-2^{-8})$ by the integer inequality $3^{34}<(2^{18}(1-2^{-8}))^3$. No search over expressions is involved.
@@ -164,6 +170,8 @@ Suppose $n=2m$ with $m\ge5$ prime. Put $$P_m=2^m-1,\qquad L_m=(2^m+1)/3,\qquad W
 In U with $k=2m$, if $P_m$ and $3L_m$ are displayed separately, $P_m+1=2^m$ gives $C(P_m)\ge2m-1$. Thus $C(3L_m)\le2m-e$. If the three is also exposed, $C(L_m)\le2m-3-e$. Write $D=(2^{m-1}-1)/3$. Then $L_m=2D+1$ and $3D+1=2^{m-1}$, so $C(D)\ge2m-6$. A displayed $2D+1$ costs at least $2m-3$ and is excluded. Other constructions of $L_m$ and other groupings of the factors remain open. In E the twos can also be distributed inside factors.
 
 If $k$ is divisible by $d>1$ and the odd smaller child is $X^d$, the other child cannot be a prime power in U or P. To see this, take a prime $l\mid d$ and write $B=U^l-V^l$ with $U=2^{k/l}$ and $V=X^{d/l}$. If $U-V=1$, then $V=U-1$ and $X^d=(U-1)^l\ge\sqrt N$ for $U\ge4$, contrary to (1). For $U=2$ we get $A=1$ and page 3 applies. If $U-V>1$ and $B=p^s$, both factors in the difference of powers are powers of the odd prime $p$. Reducing the geometric factor modulo $p$ forces $l=p$. Its expansion modulo $p^2$ is $pV^{p-1}$, so it must equal $p$, impossible since its $p$ positive terms sum to more than $p$.
+
+## Final classification
 
 **Common requirements.** In every optimal display, flatten the top additions. There is a unique product $B>2N/3$ with exterior $A=N-B$, and $\log A\le 1+(2/\kappa-1)k-e/\kappa$. For every grouping $B=PQ$ the two floor powers multiply to $H$ and their cost deficits sum to $C(A)+e-2$. No deletion of any set of leaves gives $H$. At all smaller powers the standard costs hold.
 

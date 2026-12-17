@@ -8,7 +8,7 @@ This note extends the ordered-carry expansion in Certificates for the integer co
 
 Supersession note (13 December 2026, later continuation): the ceilings 145 and 128 below are historical intermediate results. Section 7 of Exact ternary carry height and joint exterior certificates now gives b≤66 for a numerically least hypothetical mixed-power failure with 1≤a≤77, using an exact valuation frontier and disjoint regional core prices. The previous concentration and rank-sensitive lemmas remain useful and are preserved. See https://docs.google.com/document/d/1OWF5hQZweDAYPjUIS5q62-108MyUOfo6PJ06zj6ltmc/edit and replay bundle https://drive.google.com/file/d/11mYmXc2KdCuV54_Uz9s2s67XNEK7LXKe/view. No new complexity equality exponent or independent historical archive replay is asserted.
 
-1. Structural concentration theorem
+## 1. Structural concentration theorem
 
 In the truncated optimal tree, retain products and sums above 512, collapsing the smaller summand at a retained sum into a coefficient, and represent terminal nodes by their 3-free coefficient times a power of 3. Use distinct labeled source coefficients z_s even if values agree. For q retained sums the local defect inequalities give δ(N) ≥ 0.99 q + η log₂(∏ z_s), where η = log₃(9/8). This follows by induction: products add defects and multiply source products, and each retained sum pays 0.99 + η log₂ A for its collapsed correction. Terminal coefficients satisfy the source paper's small-node inequality.
 
@@ -18,7 +18,7 @@ For q≥2 let r=2^(q−1), m=2^(q−2). There are at most r terms in B, and each
 
 Concentration: for any convex f on [0, log(P/G)], sum f(log d_i) ≤ (t−h)f(0)+h f(log(P/G)), where h=min(t,m), provided f is nondecreasing. Proof: bound f by its chord and use the preceding log-product bound. The P=G case is immediate. Taking f(x)=log(1+G exp(x)) gives ∏(1+Gd_i) ≤ (G+1)^(t−h)(P+1)^h. This is strictly stronger in general than charging (G+1)^t(P/G)^h. Similarly ∑d_i ≤ t−h+hP/G. The statement is a resource-concentration relaxation, not a characterization of realizable trees.
 
-2. Height and smooth-divisor screen
+## 2. Height and smooth-divisor screen
 
 For b>0, the source paper's condition (1+r)T<2^a ensures at least one term at level ≥b. Put S=A+sum of low terms from B with j<b, so S=C3^b with C≥1; let ℓ≥1 count the high terms of B. There are t≤r−ℓ low terms from B. After sorting low exponents with A first, each prior partial sum is divisible by the next exponent's power of 3, so adjoining coefficient c amplifies it by at most 1+c. Consequently, with t replaced by r−ℓ and h=min(t,m),
 
@@ -26,25 +26,25 @@ C3^b ≤ A(G+1)^(t−h)(P+1)^h.     (1)
 
 This equation directly couples expression-tree source incidence, arithmetic divisibility, and carry amplification. Enumerate possible G by trial division of N−A by the primes ≤512 other than 3 and enumerate only divisors ≤P; no full residual factorization is required. The structural G need not equal the arithmetic gcd of the coefficients. One must include G=1. Since the exact C is positive and the high terms are nonempty, 1≤C≤2^a−1, G|(2^a−C), and the high quotient (2^a−C)/G is a sum of ℓ shifted coefficients ≤M=⌊P/G⌋. Use its interval, digit sum, or exact shifted-coefficient count to reject. All these screens are necessary, not sufficient for expression existence.
 
-3. Exact bounded-coefficient digit count
+## 3. Exact bounded-coefficient digit count
 
 Define L_M(n) as the fewest terms c3^j, 1≤c≤M, j≥0, summing to n, with L_M(0)=0. For M≥2, any representation can be normalized without increasing term count to at most one coefficient per exponent: merge two coefficients if their sum s≤M; otherwise replace them by s mod 3 at that exponent (omit zero) and ⌊s/3⌋ at the next. Both new coefficients are at most M since s≤2M and M≥2. Process in increasing exponent; positivity and fixed n bound the possible exponents, and each replacement reduces the number of terms at the current exponent. For M=1, the exact count is ternary digit sum. The greedy strategy of matching the longest low suffix is not generally exact (M=4, n=16: greedy uses 3 terms, whereas 12+4 uses 2).
 
 For digits r_j of n, use incoming carry u and outgoing v, with c=r_j+3v−u in [0,M]. The cost is 1_{c>0}. Start u=0, require final carry 0, and restrict to 0≤u,v≤⌊M/2⌋ by the recurrence. This DP is exact by normalization and the digit identities. For each v the positive-coefficient predecessor range is [r_j+3v−M,r_j+3v−1] intersect the state domain, plus the zero-cost predecessor u=r_j+3v. A monotone deque computes all range minima in O(M) per digit, rather than O(M²). All calculations are integral.
 
-4. Exact split carry profile
+## 4. Exact split carry profile
 
 For a candidate G divide n=(N−A)/G=H3^b+L, 0≤L<3^b. Any low part of the quotient is L+u3^b for u≥0, and its high part is H−u≥1. Set C₀=(A+GL)/3^b, an integer, so C=C₀+Gu. Define l(u) as the minimum number of terms with exponents strictly below b representing L+u3^b, and h(u)=L_M(H−u). Both costs can be found simultaneously for all u in a bounded interval. For l, normalize only the levels below b−1, then at level b−1 permit multiple coefficients; if r is the top digit of L and k is the incoming carry, the final coefficient sum is x=r+3u−k≥0, costing ⌈x/M⌉. Minimize this plus the forward DP cost over k. For M=1 the formula is l(u)=s₃(L)+3u. For h, reverse the one-coefficient DP on digits of H with initial carry u and final carry zero. Incoming u is equivalent to adding the integer u to the high coefficient sum. The carry bound is max(⌊M/2⌋,u_max).
 
 Necessary condition: there exists an integer u with 0≤u≤H−1, l(u)+h(u)≤r, h(u)≥1, and (C₀+Gu)3^b≤A(G+1)^(r−h(u)−min(r−h(u),m))(P+1)^min(r−h(u),m). Indeed an actual high term count is at least h(u), leaving at most r−h(u) low terms. The candidate u is further bounded by rM/3 because each low quotient term is ≤M3^(b−1). These conditions combine the exact relaxed digit costs with the structural concentration inequality. They are not sufficient for the original source-incidence tree. A state-resource cap must report a survivor, never a rejection.
 
-5. Independent finite height audit
+## 5. Independent finite height audit
 
 For a≤77, the root correction obeys C(A)≤1+η(a−1)<10, hence A≤27 by the exact nine-leaf growth maximum. Thresholds d_q for q=1,...,7 are 19,28,38,47,56,65,74; d_8=84. The audit independently computed these thresholds by comparing 9^(100d) against 8^(100d)3^(100+99q), and verified (1+r)T<2^a in all eligible rows. For each a=10,...,77, eligible q, and 1≤A≤min(27,T), start with the leading-digit upper bound floor(log₃A)+k(r−1), k=floor(log₃(P+1)), plus floor(((r−1)+1_{leading digit A=2})/2) only if P=3^(k+1)−2. All logs were computed by integer division. For every b above 145 up to this bound, enumerate all smooth G≤P dividing N−A; apply (1) with ℓ=1, complementary interval digit-sum/one-term tests, then the split profile condition. The root correction is deliberately overapproximated and the resource cap never discards an unchecked branch.
 
 Executed output: 99,861 exact coin-change and split-cost regression comparisons passed. There were 144 active (a,A,q) triples, 16,910 smooth-divisor candidates, 3,556 surviving concentration, 266 surviving the high-part screen, and 266 split-profile calls. No survivors or untested cases remained above 145. Therefore under the certificate paper's first-counterexample and expansion hypotheses, b≤145 throughout a≤77. The source paper's uniform ceiling is 262, and the preceding leading-digit/complementary analysis reported 227. This is a height reduction, not a claim of new verified complexity values or runtime speedup. At (a,A,q,b,G)=(77,1,6,145,5), the relaxation survives with u=0, l=19, h=7, C=2, M=1638; no actual tree is certified by this witness. The standalone Python audit source_concentration_carry_audit.py and execution log were produced in the conversation; the code is not embedded in this document.
 
-6. Next mathematical frontier
+## 6. Next mathematical frontier
 
 The key remaining relaxation is independent choice of d_i. For r=2^(q−1) exactly, all retained sums in B must be independent binomial choices: a retained sum with a retained sum below it makes the term count strictly smaller than the product of two choices per retained sum. Consequently the full set of terms has a complement involution pairing source products (after removing G) whose product is the total optional source product. Investigate rank-sensitive near-maximal term counts and these complementary pairing constraints jointly with the exact split profile. Do not add logarithmic prices from overlapping monomials as independent defect costs.
 
@@ -52,7 +52,7 @@ Sources and limitations
 
 Internal sources: Certificates for the integer complexity of powers of two and three, Sections 1–3 (https://drive.google.com/file/d/1AWl_zEPnwlubaUE-se_sj6jrG5IUyY-Q/view); Interval carry and inverse-quotient sieves (https://docs.google.com/document/d/1m_X_Uo_P6BJ65buXUbZLxHKR0gk6NBgi/edit); Inverse carry forest certificates (https://docs.google.com/document/d/1QbrGphabhXkhMXMTqbTahDcdrwDIBXoO/edit); Budgeted congruence-content sieves (https://docs.google.com/document/d/1z-VAgifTIKFRrFs1LopZi1dhQIN13WOJ/edit). The arithmetic statements here were derived and tested in this continuation. Existing archives were not changed or replayed. This is a selective internal duplicate audit, not a comprehensive external priority search.
 
-7. Rank-sensitive factor obstruction and improved height ceiling
+## 7. Rank-sensitive factor obstruction and improved height ceiling
 
 Let s=q−1 be the retained-sum count inside B, and k be the number of maximal retained sums (no retained-sum ancestor within B). The truncated expression above these sums consists only of products, hence B/G=3^J∏F_i, where F_i are the k maximal retained-sum subtrees. If their retained-sum counts are s_i≥1, then Σs_i=s, and the term count R_B satisfies R_B≤∏(1+2^(s_i−1))≤2^(s−1)+2^(k−1). The last inequality follows by concentrating the s−k extra sums in one subtree: log(1+2^(x−1)) is convex, or use the pair exchange for x≥y≥2. Thus a lower bound L on the actual term count gives k≥k_min, the smallest k with L≤2^(s−1)+2^(k−1). At least z=max(0,2k_min−s) maximal sum factors contain exactly one retained sum, because each nonsingleton uses at least one extra sum. Each such singleton is a binomial factor f=x+y3^j>512, x≤y3^j, 3∤y, with x,y positive integers. The product of the source prices xy across these factors is at most P/G, since they occupy disjoint source subtrees. If z>0, at least one such factor has xy≤⌊(P/G)^(1/z)⌋ and divides (N−A)/G. All such cheap factors can be enumerated with finite j (f≤(N−A)/G). This uses divisibility rather than full prime factorization. It is necessary but not sufficient.
 
@@ -60,7 +60,7 @@ In the split profile take L=l(u)+h(u). After the concentration and term-count te
 
 A descending second-stage audit completed every b=145,144,...,129 over all eligible a≤77, A≤27, q and smooth G, using the first-stage upper bound and screens. It made 582 split-profile calls and returned zero survivors or untested cases in the completed band. Together with the first-stage audit, the improved conditional uniform height bound is b≤128. The subsequent b=128 trial timed out, so nothing is claimed about that row. The replay code rank_sensitive_carry_audit.py imports source_concentration_carry_audit.py; both were delivered in the conversation, not embedded here. This improves the certificate paper's 262 ceiling by 51.1%, but does not establish new complexity equalities. The larger certificate archives have not been replayed.
 
-8. Simultaneous factor packing and inverse rank bounds
+## 8. Simultaneous factor packing and inverse rank bounds
 
 For q≥2, put s=q−1 and n=(N−A)/G, M=⌊P/G⌋. The previous single-binomial screen is strengthened to a multiplicity-sensitive packing problem. For f>512 define π(f)=min{xy : f=x+y3^j, 1≤x≤y3^j, j≥0, 3∤y}. Every maximal sum containing exactly one retained sum is such a factor, and the product of its prices over any collection of these factors is ≤M. The universal coefficient G and outer pure ternary shift have already been separated.
 

@@ -6,11 +6,11 @@ Scope. This note consolidates the recent order-free division, polynomial and cyc
 
 Related hierarchical precision checkpoint (13 December 2026). The companion Hierarchical precision decomposition document now consolidates visible-prime extraction, hidden collision accounting, integral heterogeneous perturbation budgets, and constructive residue pruning. Its latest section proves E≥(4/5)a² for saving reduced additive-root dyadic expressions and finite exact penalized block catalogues at every λ>0, with dyadic cutoff 5η/(4λ) and mixed height cutoff max(16,10η/λ). These are auxiliary-penalty results, not new ordinary complexity lower bounds; the penalized homogeneous slopes converge to ordinary slopes from above, with finite right derivative at zero equivalent to finite attainment on the corresponding ray. For the full statements, proof audit, regression counts, and open upper-bound problem, see https://docs.google.com/document/d/1rENu-VyjVTLyMMVMDm6Q-mLzHpanpQZFe3NnWlRckhM/edit under “Current research checkpoint” and “Heterogeneous precision prices.”
 
-1. Conventions and core defect ledger
+## 1. Conventions and core defect ledger
 
 C(n) is the least number of literal ones in a positive arithmetic formula for n. Use C(1)=1, and omit zero additive corrections and unit factors when they are identities rather than literal values. All unqualified logarithms are base two. Set κ=3/log₂3, η=2−κ, δ(n)=C(n)−κ log n, and w₃(n)=sum of ternary digits. The classical lower and elementary binary upper bounds are κ log n≤C(n)≤3 log n for n≥2. Defect zero occurs precisely at positive powers of three. Normalize optimal trees by suppressing unit products, using canonical twos and threes and expressing four as two twos. At a product retain both operands. At a noncanonical addition F=A+B≥5 with A≤B, retain B and record A. The exact identity is δ(N)=ηu+Σ[C(A)−κ log(1+A/B)], where u counts retained twos. Each additive toll is at least c₀=1−κ log(5/4)>0; for A=1 use B≥4, for A≥2 use C(A)−κ≥2−κ (for A=2 use B≥3, giving >c₀; for A≥3 use 3−κ). Thus the number q of retained additions is at most δ/c₀. Every non-power of three has defect at least η, including the literal one. This ledger underlies all subsequent arguments.
 
-2. Order-free division and asymptotic stability
+## 2. Order-free division and asymptotic stability
 
 For fixed B≥2 define α(B)=inf_{k≥1} C(B^k)/k=lim C(B^k)/k by subadditivity. The following constructive theorem generalizes the dyadic result: whenever M_n≥1, c_n∈ℤ, M_n divides B^n+c_n, the quotient is positive, and log M_n+log(1+|c_n|)=o(n), then
 
@@ -28,7 +28,7 @@ The o_B(n) term is uniform in admissible M,c: there are O(log(n+2)) introduced p
 
 Corollaries. For any sublinear B_n≥0, the complexity of every integer in [B^n−2^{B_n},B^n+2^{B_n}] is α(B)n+o(n) uniformly (use a distinct symbol B_n for the offset scale). More generally, choose any residue class modulo Q_n and divisor scale M_n with log M_n+log Q_n=o(n); an integer in that class nearest B^n/M_n lies at distance ≤Q_n and has the same leading rate. This explains why finitely many modular tests or sublinear trailing-digit constraints cannot by themselves exclude the hypothetical improved rate.
 
-3. Polynomial, cyclotomic and algebraic amplification
+## 3. Polynomial, cyclotomic and algebraic amplification
 
 For fixed P∈ℤ[X] of degree d≥1 and positive leading coefficient, choose K so all coefficients of P(Y+K) are nonnegative integers. Horner evaluation at Y=B^n−K uses exactly d copies of Y and bounded coefficient cost. Thus C(P(B^n))≤dα(B)n+o(n). If P is a factor of X^m−a over ℤ[X], with a fixed positive integer and a complementary polynomial Q of positive leading coefficient, the identity B^{mn}=a+P(B^n)Q(B^n) saturates the two upper bounds and gives equality asymptotically for each factor. In particular
 
@@ -40,7 +40,7 @@ For fixed m and primes p∤m, Φ_m(B^p)=Φ_m(B)Φ_{mp}(B). Hence C(Φ_{mp}(B))=�
 
 Uniform growing-index variant, with explicitly stated restriction. Let m=o(p), d=φ(m)=Ω(m), and p≡1 mod m. Put M=Φ_m(B), Y=B^p−B. Then M divides Y because M divides B^m−1. Shift Φ_m(X) by B: Φ_m(B+Y)=M+YS(Y), with nonnegative integer coefficients (each conjugate pair of unit-circle roots yields a quadratic with nonnegative coefficients after shifting by B≥2). The coefficient sum is ≤(B+2)^d, so their total cost is O_B(d²). Construct Φ_{mp}(B)=1+(Y/M)S(Y) with one quotient and d−1 unscaled copies of Y. Equation (3) gives upper bound α(B)dp+o(dp). The complementary polynomial (X^m−1)/Φ_m(X) also has unit-circle roots; the same shift gives cost α(B)(m−d)p+o(mp)+O_B(m²). Comparing to B^{mp} yields the lower bound α(B)dp−o(dp). This growing-index result is conditional on the stated index and prime restrictions; it is not uniform over all m,p.
 
-4. Convex asymptotic complexity cone
+## 4. Convex asymptotic complexity cone
 
 Fix a finite set of primes p₁,…,p_r and define N(v)=∏p_i^{v_i} for nonnegative integral v. Set F(v)=lim_{k→∞}C(N(v)^k)/k, with F(0)=0. Extend to rational nonnegative vectors by positive homogeneity; subadditivity follows from multiplication and F is convex. Let H(v)=Σv_i log p_i. Then κH(v)≤F(v)≤Σv_i C(p_i).
 
@@ -56,7 +56,7 @@ For primes 2 and 3, G(x,y)=2x+3y−F(x,y) is nonnegative, concave, homogeneous, 
 
 Stable rate. Define C_st(N)=min_{b≥0}(C(3^bN)−3b) and α_st=inf_{a≥1}C_st(2^a)/a. The minimum exists by integrality and the classical growth lower bound. Then α_st=lim_{t→∞}(F(1,t)−3t). One direction follows from C(2^a3^b)≥α_st a+3b; the other uses repetition of a nearly minimizing pair and appending powers of three. If b=o(a), directional continuity gives C(2^a3^b)=α(2)a+o(a); (5) quantitatively bounds the saving by (2−α(2))a+O(b[1+log(1+a/b)]) for 1≤b≤a. Continuity and concavity alone do not imply that the pure and mixed conjectures are equivalent.
 
-5. Universal ternary digit-sum bound
+## 5. Universal ternary digit-sum bound
 
 Theorem (audited). There is an absolute constant K such that for every positive integer n,
 
@@ -74,7 +74,7 @@ Let g(x)=1−1/(1+x). Prove the stronger bound w₃(n)≤K₀·2^{Δ+g(Δ)} by i
 
 Sharpness. Choose positive superincreasing exponents a_i, so all subset sums are distinct, and put V_t=∏_{i=1}^t(1+3^{a_i}). Its ternary expansion has exactly 2^t digits equal to one, without carries. The displayed formula has defect ≤t, while (6) implies defect ≥t−O(1). Thus the coefficient one of log₂w₃ is best possible. The same inequality applies to stable defect δ_st because w₃(3^j n)=w₃(n).
 
-6. New second-order theorem: signed polynomial evaluations
+## 6. New second-order theorem: signed polynomial evaluations
 
 Let P(X)=Σ_{i=0}^d a_i X^i∈ℤ[X], d≥1, a_d>0. For all large n put X=3^n. Define borrow flags e₀=0 and e_{i+1}=1 if a_i−e_i<0, otherwise 0. Define b_i=a_i−e_i+e_{i+1}X. For X larger than every fixed coefficient magnitude plus two, these are integers in [0,X−1], e_{d+1}=0, and Σ b_i X^i=P(X) by telescoping. This is the base-X expansion, including possible leading zero. If e_{i+1}=0, b_i is a fixed nonnegative integer. If e_{i+1}=1, b_i=X−c_i for a fixed positive integer c_i. Its ternary digit sum is exactly 2n−w₃(c_i−1) (use w₃(0)=0), because X−c_i=(X−1)−(c_i−1) and X−1 has n digits all equal to two. There are no carries between base-X blocks.
 
@@ -100,7 +100,7 @@ For nonnegative ℤ[1/3] coefficients, clear powers of three with 3^s. The const
 
 For R_n=(3^n−1)/2, w₃(R_n)=n, so C(R_n)≥3n+log n−O(1). The recursions R_{2j}=R_j(1+3^j), R_{2j+1}=3R_{2j}+1 give C(R_n)≤3n+⌊log n⌋+w₂(n)+O(1). For n=2^t the product ∏_{i<t}(1+3^{2^i}) has cost 3(2^t−1)+t. Hence C(R_{2^t})=3·2^t+t+O(1). More generally, let M>1 be fixed and coprime to three and c fixed. On an admissible progression n=r+hj, h=ord_M(3), choose fixed large r so 0≤(3^r+c)/M<3^r. Then (3^n+c)/M=3^r((3^h−1)/M)(1+3^h+⋯+3^{h(j−1)})+(3^r+c)/M. This is a periodic ternary block of positive weight, plus a bounded suffix. For j=2^t the block repunit factors into t binomials and has leading cost 3n+log n+O_{M,c}(1); (6) supplies the matching lower bound. For other j the recursion gives 3n+Θ(log n).
 
-7. Near-extremal tree rigidity and cyclotomic charges
+## 7. Near-extremal tree rigidity and cyclotomic charges
 
 Assume Δ−log₂w₃(n)=O(1) and Δ→∞. Use the adaptive cutoff of Section 5. For each discarded operand, 1+w₃(A)≤2^{C(A)−(C(A)−1)/4}. At cost one this is equality; for cost c≥2 it follows from 1+3^{c/3}≤2^{(3c+1)/4} (check c=2 and monotonicity of the ratio). Let q_nested count retained additions with another retained addition in their retained child. Weighted expansion count W satisfies W(A+B)=w₃(A)+W(B); W≥1, and at a nested addition W(B)≥2. Hence (w₃(A)+W(B))/(W(B)(1+w₃(A)))≤3/4. Induct on the truncated tree to multiply these penalties, including multiplication nodes. Applying (6) to terminal products and (7) yields
 
@@ -112,7 +112,7 @@ Parity consequence for odd near-extremal values. Except for O(1) nonunit additio
 
 Cyclotomic modular charge. For a positive multiple x of 3^h−1, cyclic ternary carrying reduces exponents modulo h and replaces three copies at a position with one at the next cyclic position. Each carry lowers weight by two and never produces the empty representation. At termination all h digits lie in {0,1,2}; the only positive multiple represented is 3^h−1. Thus w₃(x)≥2h. For a nontrivial divisor F of Φ_{(3^h−1)p}(2) with the primitive order property, F≡1 mod 3^h−1 and 3∤F. Subtraction of one does not borrow, so w₃(F)≥2h+1. By (6), δ(F) and δ_st(F) are at least log₂(2h+1)−O(1), with an absolute constant. This gives arbitrarily large fixed-prime-order defect floors as h grows. It remains sublinear in the cyclotomic value's logarithmic height; congruence alone cannot prove a linear defect floor. The known example h=2^t, F=1+2(3^h−1), has defect ≤log₂h+O(1) and satisfies the congruence, showing the logarithmic scale is sharp without the full prime-support condition.
 
-8. Diophantine skeleton growth: audited scope
+## 8. Diophantine skeleton growth: audited scope
 
 Optimal addition imbalance from Section 5 rules out macroscopic logarithmically balanced additions. This supersedes the earlier seven-addition survivor analysis. Fix a bound on the number q of retained additions in optimal additive-root expressions for N=2^a3^b with H=log₂N→∞. Pass to a subsequence of fixed shape and converging normalized node log sizes. Prune every macroscopic retained addition and stop at microscopic boundary nodes. The result P<N is 2^u3^vZ with log Z=o(H), while 0<N−P≤2^{(1−c)H+o(H)} for some c>0. This contradicts the p-adic Subspace Theorem smooth-part separation bound log P_{2,3}≤log(N−P)+o(H): at the real place use X−Y,Y; at 2 and 3 use coordinate forms; evaluate on (P,N). If separation fails by εH, the product of local forms is ≤2^{−εH} and the norm is comparable to 2^H. The theorem puts the vectors on finitely many rational lines, incompatible with P/N→1 and P≠N. Thus q cannot remain bounded.
 
@@ -128,7 +128,7 @@ The same estimate with harmless constant factors applies to M_p=2^p−1 and L_p=
 
 For smooth endpoints, q≤ηa/c₀, so (12) implies H≤2^{O(a log(a+2))} with effective absolute constants for optimal additive-root noncanonical factors. Flatten a normalized optimal tree for 2^a3^b into additive factors. Pure ternary factors can be taken canonical by the growth bound; the noncanonical factors each contain at least one binary exponent and satisfy the size bound. There are at most a of them. Hence for b above a·2^{O(a log(a+2))} an exposed three can be removed from an optimal normalized formula, proving eventual stabilization C(2^a3^b)=C(2^a3^{b−1})+3. This provides a sufficient theoretical growth class, not a new record or an optimal threshold. The sharper weighted height form discussed in the preceding chat is not required for these conclusions and is deliberately not asserted here.
 
-9. Integration with the existing research folder and remaining bottleneck
+## 9. Integration with the existing research folder and remaining bottleneck
 
 The hierarchical precision note already establishes exact signed telescoping n−u=ΣP_v and the necessary weighted internal nonsmooth circulation Q_on≥(1−bβ)(n−u)+be/κ−E (b is half the term cap rounded down, β=η/κ). It also gives a Fermat-product obstruction to simply deleting Q_on. The new near-extremal digit theorem independently forces precision concentration in a few nested additions; the interface term is therefore mathematically meaningful, not an accounting nuisance. See the existing native document https://docs.google.com/document/d/1rENu-VyjVTLyMMVMDm6Q-mLzHpanpQZFe3NnWlRckhM/edit.
 
@@ -148,7 +148,7 @@ J.-H. Evertse, Diophantine approximation lecture notes, Chapter 9, The p-adic Su
 
 For a standard explicit multiplicative Matveev statement see INTEGERS 18 (2018), A84, https://math.colgate.edu/~integers/s84/s84.pdf#page=3; use the theorem itself, not any application-specific claim. Preliminary search of integer-complexity literature did not establish priority for the order-free quotient or digit-sum inequalities; a systematic search and independent proof review remain necessary.
 
-10. Intrinsic asymptotic polynomial complexity and exact affine recurrence (13 December 2026)
+## 10. Intrinsic asymptotic polynomial complexity and exact affine recurrence (13 December 2026)
 
 Convention. Let S consist of nonzero polynomials with nonnegative coefficients in Z[1/3], with integral constant term. For P in S of degree d≥1 define G(P) as the minimum normalized weight of a formula using positive integer constants c (weight C(c)), monomials 3^s X^a for a≥1, s∈Z (weight 3s), multiplication (sum of weights), and addition of a positive integer constant (add its complexity). A unit multiplier may be omitted. Constant subexpressions can be replaced by their optimal numerical formulas. Horner's rule after clearing ternary denominators gives a formula for every P. Substitution X=3^k realizes any fixed formula with cost at most 3dk+weight for all sufficiently large k. Degree is additive under multiplication and unchanged by adding a constant to a nonconstant expression. The logarithmic lower bound implies weight≥3 log₃(lc P), so the nonempty integer minimum exists.
 
@@ -166,7 +166,7 @@ Monic support rigidity. Let P∈S be monic of degree d≥1 and its support E be 
 
 Audit. The main new ingredients are coordinate recovery from bounded carries, the intrinsic weighted formula characterization, affine dynamic programming, and Sidon-support rigidity. They depend on the established finite efficient cover; no novelty claim for that cover or for the known b=1 specialization. The stronger universal digit-sum estimate already in §5 is not replaced by the weaker epsilon-exponent estimate from the chat. No numerical tables were rerun, and no global mixed-power conjecture is proved. Priority of the general affine DP and support theorem remains unverified.
 
-11. Exact support recursion, orientation asymmetry and near-cube obstruction (13 December 2026)
+## 11. Exact support recursion, orientation asymmetry and near-cube obstruction (13 December 2026)
 
 Dependency: §10 (intrinsic polynomial complexity), itself using Altman's finite efficient low-defect covering theorem (https://arxiv.org/abs/1603.06122) and stability literature (https://arxiv.org/abs/2111.00671). This section proves a support-only exact rule in a larger class than the Sidon case; it does not claim priority for the underlying cover.
 
@@ -186,7 +186,7 @@ A separate near-cube obstruction does not need progression-freeness. If P has co
 
 Limitations. The exact recursion concerns progression-free supports on dilated exponent rays. Outside that class, R_weak and R_direct are bounds; the gap can involve coefficient collisions and fractional ternary weights. This note neither computes a uniform onset k nor solves arbitrary dense integers. The elementary proof and regression are new project deductions; literature priority remains unchecked. Next: classify the intermediate coefficient-collision regimes and find a quantitative onset using explicit carry catalogues.
 
-12. Defect-parameterized algorithms and quantitative ternary stabilization (13 December 2026)
+## 12. Defect-parameterized algorithms and quantitative ternary stabilization (13 December 2026)
 
 Integration. Read the latest joint link/addition budget (https://docs.google.com/document/d/1j1djR15AZye6TxSSaVKqEgi6Qi-VuZcmFagj4YickqM/edit), homological binary extraction XXIX, bounded-defect catalogue query note (https://docs.google.com/document/d/1WsDCS-2b6AZ0i9nWo0-97fnC8kgX720gATZZ9VZuF0s/edit), and consolidated v10–v28 DAG audit. Concurrently added §11 proves progression-free support recursion and orientation asymmetry; the following results complement rather than repeat that section. Exponent 141 remains open.
 
@@ -220,7 +220,7 @@ For stable decision C_st(n)≤b(n)+h, enumerate shifts 0≤j≤1500·2^{h+1}, su
 
 12.5 Regression and frontier. Fresh exact Python DP through 1200 using all sums and proper factor pairs enumerated distinct normalized optimal tuples (u,B,M,m,e). Canonical ternary block (0,0,1,r,r), binary (1,0,2,0,0), four (2,0,4,0,0), literal one (0,0,1,0,0); sum adds u,B,M and one new B, takes min m, sets e=0; product adds u,B,m,e and multiplies M. Across 4,970 nonleaf states the exact defect inequality (compare 3^(C−2R')·2^(3R')≥n³ for R'=u+2B, clearing negative exponent), token bound, minimum identity and carry inequality passed. Largest state set 32 at n=1006; maximum hidden valuation 2. This is structural regression, not implementation of the ILP algorithm. Exact sparse arithmetic for Q=(2^141−1)/7,Q−1,Q−2 gave b(n)=262, excesses 12,11,10 at disallowed budgets 274,273,272, and ternary weights 93,92,95. Neither residual nor historical frontier replay was closed. No priority claim or circuit-sharing extension. Next: reduce the skeleton's 2^{O(h²)} search using row dependencies and tighter token counts; combine constant-candidate inversion with the divisor-DAG's existing complete small-defect covers, benchmarking only matched proof coverage.
 
-13. Signed-gap coordinates, finite defect atlases, and explicit uniform onset (13 December 2026)
+## 13. Signed-gap coordinates, finite defect atlases, and explicit uniform onset (13 December 2026)
 
 Integration and scope. The newest normalized-link budget XXX, interval-carry/quotient sieves, mixed-derivative pruning note, and v29 audit are adjacent developments. This section uses §12.1's exact tropical extraction and does not combine overlapping defect charges. It removes the general-purpose ILP in §12.4, proves a finite chamber theorem for arbitrary sparse ternary inputs (including stable complexity), and supplies a degree-independent explicit onset for positive polynomial evaluations. The search of Altman's bounded-defect, algorithm and stability papers (arXiv:1603.06122, 1606.03635, 2111.00671) confirms the established background, not publication priority of these refinements.
 
@@ -254,7 +254,7 @@ Proof. Horner evaluation gives C(P(3^k))≤3dk+H; multiplication by 3^j gives th
 
 13.5 Actual independent regression. A fresh Python exact DP through n=1600 used every additive split and proper factor pair, then selected one deterministic optimal tree for each n and canonically replaced 2,4,powers of 3. For all 1599 n>1 the flattened-region minimum identity, at least one zero exposed exponent at every noncanonical addition, signed-gap recovery from S−S, exact sparse value and L=2u+ell+3(m+sum|g|) passed. Maximum number of noncanonical additions in these selected displays was 6; maximum uncollected token count 1286. This is a check of the signed-gap representation, not a test of all optimal trees or an implementation of the full atlas. Proof of the atlas is symbolic. No new dyadic exponent, v29 replay, practical speedup, or publication-priority claim. Next: reduce the number of signed-gap combinations by carrying interval constraints and local recursive support matching; determine whether more compressed cell descriptions yield smaller explicit onset bounds.
 
-14. Binary digit-count rigidity and complete logarithmic-extremizer classification (13 December 2026)
+## 14. Binary digit-count rigidity and complete logarithmic-extremizer classification (13 December 2026)
 
 Dependencies: §10 intrinsic polynomial characterization, §11 support recurrence and leading-coefficient ledger, §13.3 uniform onset. The new classification below supersedes the narrower near-cube obstruction in §11 and applies even when the support contains arithmetic progressions. The published low-defect covering and stability results remain the input to the numerical transfer (https://arxiv.org/abs/1603.06122 and https://arxiv.org/abs/2111.00671); a targeted literature search did not establish priority of the new classification.
 
@@ -302,7 +302,7 @@ Independent finite computation performed for this section: for q=1..15, enumerat
 
 Limitations and frontier: the theorem completely classifies the lowest possible normalized cost, not the next cost level r+1; the latter can involve more addition gates, nonmaximal component support counts, or genuinely weighted rational intermediate factors. The case of coefficients 2 or larger is separate (unit-coefficient integrality is crucial). Next: classify the r+1 stratum by applying the component spectrum and exact weighted carry certificates jointly; investigate the minimum normalized cost over all supports of a prescribed cardinality beyond the two-bit regime. No dyadic frontier or novelty claim.
 
-15. Coefficient-sensitive Sidon formulas, generic stability, and codimension of compression (13 December 2026)
+## 15. Coefficient-sensitive Sidon formulas, generic stability, and codimension of compression (13 December 2026)
 
 Dependencies and scope. Reviewed the newly appended §14 classification of unit-coefficient logarithmic extremizers and the fixed-defect rank-shell note (Drive 1ughYpSuhqUyKjYcm2gzQSXMsqDAUzwQ5). The present results instead study exact nonmonic Sidon costs and geometry of exceptional numerical inputs, not merely cumulative or fixed-budget shell counts. Use §10's intrinsic characterization and §13's stable affine atlas. Independently checked Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Proposition 2.25, Theorem 2.26 (closed good covering and degree bound), Proposition 2.29 (leading coefficient bound), https://arxiv.org/html/2111.00671v6. These established results are not claimed as new.
 
@@ -350,7 +350,7 @@ For unit-digit patterns of m positions, the Horner intercept is m−1. Saving at
 
 Audit. Results are symbolic deductions. No new computational run, dyadic certificate, or large archive replay is claimed. The generic exceptions have very large implicit constants, and the exact nonmonic formula is limited to Sidon support and lower coefficients 1 or 2; arbitrary weighted support remains unresolved. Literature priority for the new formulas and geometric statements has not been established. A next target is the codimension-one and codimension-two saving loci, where affine subspace structure may allow a finite classification of primitive additive relations.
 
-16. Weighted support recursion, denominator obstructions and exactness through eleven unit digits (13 December 2026)
+## 16. Weighted support recursion, denominator obstructions and exactness through eleven unit digits (13 December 2026)
 
 Integration. This section extends §11's directed support recurrence, §14's logarithmic-extremizer classification, and §15's coefficient-sensitive formulas. It uses the intrinsic polynomial theorem §10 and the uniform onset §13. It does not assume G=R_direct in general, nor claim a new dyadic certificate. The proof of the valuation obstruction below is elementary rather than an appeal to an unchecked Newton polygon hypothesis.
 
@@ -417,7 +417,7 @@ The independent small screen of the necessary inequality in §16.3 (with budgets
 
 Implemented the finite weighted scale DP in Python using exact Fraction arithmetic and SymPy monic rational factorization, enumerating all nontrivial factor divisors and filtering nonnegative coefficients on the grid. Computed the unweighted recurrence independently by unit-coefficient direct factors and minimum deletion. For all 255 normalized supports with maximum exponent 1..8, tested budgets from ceil(log2 m) up to min(R_direct,4), taking L=floor((2^b-m)/2) at each test. Of these, 223 had feasible budget <=4 and every first feasible budget equaled R_direct with scale zero; the remaining 32 had no budget <=4 and R_direct>4. There were 8,827 cached weighted states and 2,661 cached rational factorization states. No weighted or stabilization gap occurred in this bounded test; the proof through cost ten is independent of these computations. Exact rational enumeration of the (a,x,y,e) table above also passed. This does not implement the full finite atlas, prove arbitrary-budget equality, or compute numeric complexity at the large onset. Weighted DP grid size can be enormous; no speedup claimed. The exact recurrence, symbolic stabilization estimate, fractional-split obstruction and budget-ten theorem are candidate project contributions, not literature priority claims. The later §17.6 extends the no-advantage range through direct cost 18. Its denominator screen has its own independent checks; the smaller screen here remains a historical regression.
 
-17. Rigidity of fractional splits and exact support complexity through nineteen unit digits (13 December 2026)
+## 17. Rigidity of fractional splits and exact support complexity through nineteen unit digits (13 December 2026)
 
 Scope. This section advances §16's weighted recurrence and §14's structural classification. All new arguments are internal deductions from the intrinsic polynomial model, valuation lemma §16.3 and the numerical transfer §§10,13 (whose underlying established literature includes https://arxiv.org/abs/1603.06122 and https://arxiv.org/abs/2111.00671). The new result is G_st(P)=G(P)=R_direct(supp P) whenever R_direct<=18, hence for every unit-coefficient polynomial with at most nineteen terms. This supersedes the range through eleven terms in §16.4, without assuming the full support conjecture.
 
@@ -483,7 +483,7 @@ In particular EVERY arrangement of <=19 unit coefficients satisfies equality; by
 
 In addition to the exact tuple enumeration, independently enumerated monic factor pairs using the full coefficient grids allowed by the valuation slopes and coefficient bound. For (p,q)=(1,1), h=1..5, checked 1,364 pairs, of which 10 gave integral unit nonconstant product coefficients, all with the predicted shape. For (1,2), degrees h,2h, h=1..3, checked 13,104 pairs; six passed, all predicted. For (2,2), equal degrees h=1..2, checked 37,440 pairs; twelve passed and none had fractional interior coefficients. These checks use integer numerator convolution and are not proofs for larger degrees. A broader first attempted enumeration timed out; only the completed bounded runs are reported. The proofs above are symbolic except for the small exact-rational budget screen, which is fully specified. Next: resolve the five denominator-(1,3) tuples at budget 18, or derive a general theorem for unequal denominators using residue-class factorization and higher coefficient constraints. No new computational frontier for powers of two, unrestricted support theorem, or literature priority claimed.
 
-18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
+## 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
 
@@ -508,11 +508,11 @@ Proof. Apply the good covering at D=H−3log_3 d_m. Degree below q and coinciden
 
 18.6 Regression and limitations. Fresh independent Python enumeration generated all unlabeled rooted forests of sizes 1 through 9 via recursive multisets of rooted trees: counts 1,2,4,9,20,48,115,286,719 (1204 total). Every positive-surplus forest obeyed core size <=surplus+1; the surplus 1,2,3 counts stabilized at one, and surplus 4 at three for size >=5. This regression tests the combinatorial core bound, not numerical complexity. Literature priority of the new classification is unverified. No general support equality, exact low-dimensional classification, numerical C(n) computation, or dyadic frontier closure is claimed. Next: determine leading constants for arbitrary fixed t by resolving overlap between cores and classify the lower-dimensional collision and marked-coefficient strata.
 
-19. Consolidated research checkpoint and independent audit — 13 December 2026
+## Historical certificate snapshot and independent audit (13 December 2026)
 
 Purpose. Synchronize the synthesis with the most recent research records, preserve earlier proofs and historical certificate states, and independently replay the small structural computations in §§12, 13 and 18. This checkpoint supersedes older statements that both exponent-141 residuals remain wholly open. It is not a proof of the next dyadic endpoint.
 
-Current exponent-141 frontier. Let Q=(2^141−1)/7. The v30 report records an independent IC18 reference replay of C(Q−2)≥273 (both root types) and C_+(Q−1)≥274 (additive root only), using the defect-13/4 catalogue. It reports two target queries, zero UNKNOWN and 920 checked divisor cones. These results are recorded as reported verified finite lower bounds, conditional on catalogue completeness; the large replay and catalogue were not rerun in this checkpoint. The remaining product-root claim C_times(Q−1)≥274 and remaining exterior branches at exponent 141 must not be counted as solved. The reported historical pure-power equality frontier remains 140. Source: DAG v30 residual closure, https://docs.google.com/document/d/1GJ9cJo-PUTdx7kKefQa4p7uApFfxUv6_/edit.
+See [dyadic status](../dyadic-certificates/README.md) for later work. At this checkpoint, let Q=(2^141−1)/7. The v30 report records an independent IC18 reference replay of C(Q−2)≥273 (both root types) and C_+(Q−1)≥274 (additive root only), using the defect-13/4 catalogue. It reports two target queries, zero UNKNOWN and 920 checked divisor cones. These results are recorded as reported verified finite lower bounds, conditional on catalogue completeness; the large replay and catalogue were not rerun in this checkpoint. The remaining product-root claim C_times(Q−1)≥274 and remaining exterior branches at exponent 141 must not be counted as solved. The reported historical pure-power equality frontier remains 140. Source: DAG v30 residual closure, https://docs.google.com/document/d/1GJ9cJo-PUTdx7kKefQa4p7uApFfxUv6_/edit.
 
 The 14:30 odd-core audit gives the factorization Q−1=72R, R=47·139·178481·2796203·168749965921·10052678938039=5530938789318110898198342825557629341761. In this checkpoint exact BigInt arithmetic independently checked both displayed factor-product identities for Q−1 and Q−2. Primality certificates were not rerun; the odd-core note records its own primality replay. The full-odd-core product paths at cost ≤273 require at least one of 11 additive-root atoms dR, where d is a proper divisor of 72, with ceiling 273−C(72/d). A fresh exact sum/factor DP through 72 verified the 11 ceilings: (d,b)=(1,261),(2,263),(3,264),(4,265),(6,266),(8,267),(9,267),(12,268),(18,269),(24,270),(36,271). All such demands and split-odd-support paths still need proof coverage. The 14:30 modular screens retained 223 of 442 exact-growth candidates across the 11 demands, not 223 proven exclusions. Source: https://docs.google.com/document/d/13htlaiLym-Qy_-S4GVnmls3Ze6nIKcHQfNfNzo9pizI/edit.
 
@@ -528,7 +528,7 @@ Cross-lane integration. The value-sensitive defect ledger charges all counted ad
 
 Research priorities. (1) Close the Q−1 product obligation using certified complementary demands; preserve root-mode distinctions and dependency manifests. (2) Reduce the weighted-support denominator obstruction gap beyond the current §17 threshold. (3) The subsequent generic forest identifiability theorem resolves leading constants and generic overlap for arbitrary surplus; classify codimension-one collision strata next. (4) Benchmark the signed-gap and bounded-carry inversion against the existing reference solver at identical proof coverage. No new dyadic equality, general C(n) formula, or measured algorithmic speedup is claimed by this checkpoint. Earlier versioned files and concurrently added sections remain intact.
 
-19. Generic forest identifiability and exact leading constants for all compression strata (13 December 2026)
+## 19. Generic forest identifiability and exact leading constants for all compression strata (13 December 2026)
 
 Scope. Resolves the generic parametrization overlap problem left open in §18.4. The argument uses the numerical maximal-dimensional classification of §18.2 (based on established low-defect polynomial theory, https://arxiv.org/abs/1603.06122 and https://arxiv.org/abs/2111.00671), the integral path basis, and unique factorization in a Laurent polynomial ring. A literature search located the established nesting-order and low-defect tree framework, but did not establish priority for the new counting and reconstruction statements. No reliance on the conjectural unrestricted weighted-support equality.
 
@@ -568,7 +568,7 @@ multiplying N^q with O_{H,m}((N+1)^(q-1)) error. The same holds for the ordinary
 
 19.6 Actual regression and limitations. Ran exact BigInt dynamic programming for F(H,m) through H=16; all sixteen total counts agree with (H+1)^(H-1). The listed rows and lambda_t were computed from this recurrence. Independently generated all rooted forest types for H=1..4 (1,2,4,9 types), using canonical subtree encodings and rejecting parent cycles. For each type F chose a_i=(H+3)^(i-1), satisfying the bounded-relation condition; for every competing type with the same ideal count, exhaustively assigned distinct positive observed path sums to all its vertices and retained only assignments whose derived vertex weights were positive. Tested respectively 1,7,249,39604 assignments, a total of 39861 over 18 ordered type pairs. Every equal-support match was an automorphism: the respective totals of matches were 1,3,10,41, exactly the sums of automorphism orders. The regression is not the proof and does not exhaust numerical complexity values. The result is conditional only on the previously proved maximal-dimensional classification §18, not on the unresolved fractional-factorization conjecture. Lower-dimensional strata, quantitative sharp constants for the exceptional hyperplanes, and the denominator-(1,3) fractional split remain open. No publication priority or new powers-of-two certificate asserted. Next: classify the codimension-one collision strata via primitive integer relations in the ideal lattice, and compute their contributions to the next asymptotic coefficient.
 
-19. Width-uniform shielding amplification: consolidated stabilization status (13 December 2026)
+## Width-uniform shielding amplification (13 December 2026)
 
 Canonical detailed proof: Hierarchical precision decomposition — proof and nonsmooth circulation obstruction, §13, https://docs.google.com/document/d/1rENu-VyjVTLyMMVMDm6Q-mLzHpanpQZFe3NnWlRckhM/edit . Its §§10–11 on persistent coefficients and no-return rigidity are intermediate results; §13 supersedes their weaker shielding bounds. This entry records the conclusion and its connection to the general ternary stabilization theory without duplicating the full proof.
 

@@ -1,4 +1,12 @@
-# Proofs
+# Dyadic certificates
+
+[Theory index](../THEORY.md) · [Search all notes](../README.md#find-a-proof-without-loading-the-whole-repository)
+
+[Current scope](README.md) · [Replay commands](../verification.md) · [Exponent 141 packets](../README.md#find-a-proof-without-loading-the-whole-repository)
+
+Earlier frontier counts describe individual snapshots. Search with **--folder dyadic-certificates** and a factor name for nested packets. Check the target, budget and dependencies before combining exclusions.
+
+## Selected proofs
 
 - [Additive-lift certificates and extension to defect 39/4](additive-lift-and-heavy-bounds-135.md)
 - [Critical exterior cut certificates and independent code audit](critical-exterior-audit.md)

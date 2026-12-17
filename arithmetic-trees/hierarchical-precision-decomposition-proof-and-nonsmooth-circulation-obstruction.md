@@ -20,7 +20,7 @@ Proof-status audit: (i) the pure dyadic quadratic estimate uses equal root child
 
 Priority: derive a nonreplicating ordinary-defect upper bound on excess protection for optimal saving additive blocks, or an independent lower approximation to ordinary homogeneous complexity. Preserve the distinction between visible overlap, hidden collision gain, nonsmooth interface circulation, and auxiliary protection cost; none may be silently substituted for another.
 
-1. Notation and the retained tree
+## 1. Notation and the retained tree
 
 Let C(x) be the minimum number of literal ones in a positive arithmetic expression. Write V(T) and L(T) for its value and supplied leaf count. All logarithms are binary. Set κ = 3/log₂3 = 1.8927892607…, η = 2 − κ = 0.1072107393…, β = η/κ = 0.0566416671…. The classical growth bound is C(x) ≥ κ log₂x. Define δ(T) = L(T) − κ log₂V(T). For x ≥ 1, put R(x) = log₂(x/(2^{v₂(x)}3^{v₃(x)})); R measures nonsmooth logarithmic mass.
 
@@ -30,7 +30,7 @@ Normalize an optimal tree by removing multiplications by one and using canonical
 
 Each τ_i is nonnegative: for A_i=1 use B_i≥4; for A_i≥2 use C(A_i)≥2 and A_i/B_i≤1. For a pure dyadic endpoint N=2^n with L=2n−e, (1) gives Σ_i τ_i = η(n−u)−e. For N=2^a3^b and L=2a+3b−e, the corresponding sum is η(a−u)−e.
 
-2. Anchored Subspace Theorem bound (proof audit)
+## 2. Anchored Subspace Theorem bound (proof audit)
 
 Lemma. Fix a finite prime set S, a term bound r and ε>0. There exists K(r,S,ε) such that for positive integers z_1,…,z_j, j≤r, with Z=Σz_i and H=max z_i, every anchor z_l satisfies
 
@@ -44,7 +44,7 @@ Pass to a fixed rational dependence λ·z=0. All coordinates are positive, so λ
 
 In particular for S={2,3}, the signed binary increment v₂(Z)−v₂(z_l) is bounded above by ΣR(z_i)+ε log₂H+K. It need not be nonnegative, and no minimum-valuation assumption on the anchor is required.
 
-3. Stronger discarded-operand budget
+## 3. Stronger discarded-operand budget
 
 Theorem A (nonsmooth discarded toll). At an optimal additive node A+B ≥5 with A≤B, if A has a prime factor greater than three, then
 
@@ -102,7 +102,7 @@ for a in range(5, 128):
 
 assert (pairs, optimal) == (29734, 0)
 
-4. Hierarchical block decomposition
+## 4. Hierarchical block decomposition
 
 Partition the retained skeleton into connected blocks by cutting retained edges. Treat each cut child value as a boundary atom, and each discarded A_i as an opaque constant. A block represents its root value V_v as a positive sum of products of boundary atoms, discarded constants and canonical terminals. Keep expansion terms separate even if equal. Assume each block has at most r terms, for a fixed r. The anchor is the term obtained by choosing the retained child at every included addition and keeping both children of every multiplication. It contains all retained boundary atoms exactly once.
 
@@ -130,13 +130,13 @@ Proof. Sum the anchored bounds over all blocks and use Theorem B. The discarded 
 
 The identical proof at N=2^a3^b gives (6) and (7) with n replaced by a, retaining the same η, β and e. The simultaneous-prime anchored inequality can also charge a joint positive valuation increase; signed binary telescoping is used here because it has an exact global sum.
 
-5. Conditional global exclusion and the error budget
+## 5. Conditional global exclusion and the error budget
 
 Let r≤35, so b≤17 and bβ≤17β<1. Consider a sequence of optimal dyadic saving trees and block partitions with n−u→∞, Σ_v log₂V_v=O(n−u), m=o(n−u), and Q_on=o(n−u). For fixed ε, E/(n−u) is at most a constant times ε plus o(1). Taking ε sufficiently small contradicts (7), since 1−17β≈0.03709. Thus no such sequence exists. If a block contains no addition, it may be treated exactly by multiplicativity instead of charging a Subspace Theorem error.
 
 This is a global obstruction even when the entire skeleton grows, but it is conditional on the interface and error bounds. The Subspace Theorem does not make its error uniform in an unbounded number of terms. Also, m=o(n−u) cannot be assumed in a tree with linearly many small additive blocks. A bounded total logarithmic volume of blocks alone is not enough to ensure small error.
 
-6. A rigorous obstruction to discarding the interface term
+## 6. A rigorous obstruction to discarding the interface term
 
 Take n=2^t and use the Fermat-product identity
 
@@ -154,7 +154,7 @@ With any fixed total term bound r, the outer expansion including the root unit h
 
 Stronger conditional version: let α=inf_k C(2^k)/k. Replace the opaque dyadic blocks in (8) by optimal formulas. Subadditivity and the limit C(2^k)/k→α give total cost 1+t+Σ_{i<t}C(2^{2^i})=αn+o(n) (split off finitely many small exponents, and sum the geometric weights). If α<2, these are saving expressions for large t. The same outer arithmetic obstruction (9) persists. These displayed trees need not be optimal or least failures; expanding inside their optimal dyadic blocks is not covered by (9). This demonstrates why a proof using only the outer opaque smooth blocks, or mere positive saving, cannot assume the desired interface bound.
 
-7. Exact local optimization and next target
+## 7. Exact local optimization and next target
 
 For a supplied tree, define F_v(j) as the minimum summed nonsmooth mass of a j-term partial distributive expansion of subtree v, where stopping at an entire node is allowed. Set F_v(1)≤R(V_v). At a sum use F_{A+B}(j)≤min_{i+l=j}(F_A(i)+F_B(l)); at a product use F_{AB}(j)≤min_{il=j}(l F_A(i)+i F_B(l)). Include stopping and take the minimum over exactly the legal transitions. These recurrences are exact for the recursive uniform expansion model, with separate formal terms; adaptive expansions per duplicate are a larger model. The product rule follows because every left term is copied l times and every right term i times. This gives a finite dynamic program for each term cap.
 
@@ -166,11 +166,11 @@ Sources and status
 
 External ingredient: J.-H. Evertse, Chapter 9, The p-adic Subspace Theorem, Theorem 9.2, p. 152, https://pub.math.leidenuniv.nl/~evertsejh/dio17-9.pdf#page=2. The retained-tree defect and amplification framework is inherited from the project’s powers-of-two paper and previous frontier, spectral, and arithmetic-thermodynamics notes. The specific new deductions in this note are the optimal nonsmooth toll (with finite DP check), the exact block telescoping and circulation inequality, and the partial Fermat-expansion obstruction. Publication priority is not asserted. No existing Drive research file was overwritten.
 
-8. Hierarchical nonsmooth star packing and residual-defect separation (13 December 2026)
+## 8. Hierarchical nonsmooth star packing and residual-defect separation (13 December 2026)
 
 Status: three symbolic extensions of the hierarchical ledger. The asymptotic synthesis note's §8 already excludes bounded retained skeletons using optimal-addition imbalance; the earlier seven-addition balanced survivor is superseded. The results below concern unbounded trees, not new finite-exponent certificates.
 
-8.1. Two-sided local charge with gcd cancellation
+### 8.1. Two-sided local charge with gcd cancellation
 
 For fixed ε>0 there is Kε such that every positive integer sum F=A+B, with g=gcd(A,B), satisfies
 
@@ -184,7 +184,7 @@ Indeed log₂g+R(A)−3R(g) ≤ log₂ A: writing s(x)=log₂x−R(x), the diffe
 
 This is distinct from the anchored precision inequality: it forces nonsmooth mass at either side of every highly imbalanced addition, even if that addition produces no binary precision.
 
-8.2. Nonreplicating interface-star packing
+### 8.2. Nonreplicating interface-star packing
 
 Compress the retained skeleton into a forest of noncanonical additive nodes, suppressing multiplication vertices; the children of i are the exposed additive factors of its retained operand B_i. All other exposed factors are smooth canonical atoms. Put s_i=log₂ F_i, r_i=R(F_i), h_i=log₂(F_i/A_i). Then R(B_i)=Σ_{j child of i}r_j exactly. For a smooth endpoint, every top additive factor is smooth and hence its r_i is zero. Formula (11) becomes
 
@@ -202,7 +202,7 @@ Optimality gives A_i/F_i ≤2F_i^(−λ), λ=2−log₂3>0, from κ(log₂ A_i+l
 
 If average additive height Σs_i/q tends to infinity, liminf Σr_i/Σs_i ≥ λ/2. This rigorously rules out eliminating circulation by a single-addition partition whenever its height volume is sufficiently large. The Fermat product in §6 illustrates why an interface charge of linear size can coexist with near-canonical cost.
 
-8.3. Multi-frontier rank inequality
+### 8.3. Multi-frontier rank inequality
 
 Fix m. Consider sequences P_0>P_1>…>P_m>0, H=log₂ P_0→∞ and D_i=P_{i−1}−P_i. Suppose log₂(P_0/D_i)/H→ρ_i where all ρ_i are positive and pairwise distinct. With G=gcd(P_0,…,P_m),
 
@@ -210,7 +210,7 @@ Fix m. Consider sequences P_0>P_1>…>P_m>0, H=log₂ P_0→∞ and D_i=P_{i−1
 
 Proof: divide the vector by G. At infinity use the independent forms P_0,D_1,…,D_m, and at 2,3 use coordinate forms P_i. Their product equals 2^{ΣR(P_i)−(m+1)R(G)}∏(D_i/P_i). Any linear-scale violation yields a fixed proper rational subspace on an infinite subsequence. Transform its dependence into a rational linear relation among P_0 and the D_i. Their distinct limiting logarithmic scales mean that the largest nonzero term dominates all smaller terms; impossible. Dividing by G preserves all relative sizes and linear relations. Thus (14) follows. For m=1 it reduces to a two-frontier separation bound; the genuinely new point is that distinct gap scales permit a joint charge without applying pair inequalities repeatedly. For a local window of cuts, every common factor is canceled exactly through G. Repeated or coincident gap scales cannot simply be treated as independent.
 
-8.4. Effective residual defect at all polynomially large precision scales
+### 8.4. Effective residual defect at all polynomially large precision scales
 
 Let N=2^a3^b, H=log₂N≥2, and 1≤P<N. Define d=log₂(N/(N−P)). For any fixed 0<α≤1, uniformly when d≥c H^α for a fixed c>0,
 
@@ -246,11 +246,11 @@ The negligible log₂(N/P) term is absorbed. The residual defect is the intrinsi
 
 Audit and limitations. The two-dimensional Subspace Theorem input is Evertse, Chapter 9, Theorem 9.2 (https://pub.math.leidenuniv.nl/~evertsejh/dio17-9.pdf#page=2); primitive gcd normalization is essential for (10). The fixed-dimensional rank argument uses distinct relative gap rates. The effective near-neighbor result uses the unweighted Matveev theorem, not an unverified weighted height variant. Its asymptotic defect floor is sublinear, so it does not solve the unrestricted power conjecture. Equation (12) solves nonreplication only for interface mass, not for disjoint leaf resources; the missing step remains an upper bound on that mass specific to least counterexamples. The coefficient-one improvement comes from charging only large gates, whose toll tends to at least one, rather than using the uniform c₀ for all gates. No numerical certificates were rerun; novelty relative to all published literature remains unverified.
 
-9. Common-core rigidity, effective separation, and exponential ternary stabilization (13 December 2026)
+## 9. Common-core rigidity, effective separation, and exponential ternary stabilization (13 December 2026)
 
 Status. New deductions from the retained-tree ledger and the universal digit-sum estimate in Asymptotic complexity and ternary digit rigidity, §5 (https://docs.google.com/document/d/1UDnnyqkBsJNeB2VzsHgr0Kl1L9BrF3Pdmk1LVpQw-hU/edit). The exponential stabilization bound improves the earlier coarse J(D) in critical-precision-and-uniform-stabilization.md (https://drive.google.com/file/d/12nnzM7QR6GSzlt-G1AySvPXkwxiAPrab/view). The common-core theorem is elementary and applies to arbitrary nearby integers, not just smooth endpoints.
 
-9.1. Explicit digit constant and ternary precision budget
+### 9.1. Explicit digit constant and ternary precision budget
 
 Let w₃(x) denote ternary digit sum, with w₃(0)=0. The existing universal digit theorem admits the explicit constant w₃(x) ≤ 600·2^{δ(x)}. Here is a constant audit of its proof, not a new claim for the theorem itself. In the retained-tree cutoff proof at Δ=δ(x), choose K_Δ=(128(Δ+1)^3)^{1/λ}, λ=2−log₂3, and g(Δ)=1−1/(1+Δ). The sum of removed logarithmic corrections (in defect units) is ≤ [4κ/(128 c₀ ln 2)] Δ/(Δ+1)^3 < 1/[4(Δ+1)^2], with c₀=1−κlog₂(5/4). The inductive bound is w₃(x)≤300·2^{Δ+g(Δ)}: when at least one gate is pruned, the terminal defect T≤Δ−3/4 and the difference g(Δ)−g(T) pays for the correction. Expanded terms involve distinct subsets of discarded operands; Σ over those subsets of products of digit sums is at most 2^{summed discarded cost}. Terminal products have defect at most T; the empty product has digit sum one. When no gate is pruned, remove power-of-three factors, leaving at most Δ/η factors of size ≤K_Δ. The base estimate is w₃≤2+2(Δ/η)log₃K_Δ≤2+201Δ+125Δ². Since max_{t≥0} t/2^t=1/(e ln2) and max t²/2^t=4/(e²(ln2)²), this is <300·2^Δ. Thus the inductive proof closes and g<1 gives 600.
 
@@ -272,7 +272,7 @@ In particular, whenever d>a+log₂3,
 
 This is logarithmic in excess precision d−a, rather than logarithmic-over-logarithmic. It complements, rather than replaces, §8.4: it is useful specifically when d substantially exceeds the binary exponent a. The dyadic endpoint alone has d≤a, so (19) does not attack pure dyadic powers directly.
 
-9.2. Exponential uniform ternary stabilization
+### 9.2. Exponential uniform ternary stabilization
 
 For an optimal additive-root F=A+B≥4 with A≤B and defect D_F, the defect toll is nonnegative, even at F=4. Thus δ(B)≤D_F, C(A)≤D_F+κ, and log₃A≤(D_F+κ)/3. By (18),
 
@@ -294,7 +294,7 @@ C(2^a3^b)=C(2^a3^{b−1})+3 whenever b>J_*(ηa).
 
 The sufficient b threshold grows as O(2^{0.10721074 a}), not 2^{O(a log a)}. This is stabilization, not proof of the canonical mixed-power value. Likewise every optimal formula of defect D has full ternary level-k robustness for k≥max(1,J_*(D)), by the fixed-divisor recursion in Chapter XIV: each exposed additive block has v₃≤k and multiplication adds robustness. This improves the ternary precision cutoff without assuming a bound on binary valuations.
 
-9.3. Common-core rigidity for arbitrary nearby low-defect integers
+### 9.3. Common-core rigidity for arbitrary nearby low-defect integers
 
 Take a finite cluster of at least two distinct integers x_l>1 with normalized optimal formulas. Let M=max x_l, d=log₂(M/(max x_l−min x_l)), Δ=Σ_l δ(x_l), q=total retained noncanonical additions, U=total retained twos. Then q≤Δ/c₀ and U≤Δ/η. Sort all retained addition heights s_j=log₂ F_j nonincreasingly, breaking ties arbitrarily; strict ancestor heights are larger, so prune in this order across the entire cluster. Write X_{l,j} for the resulting frontier products, S_j=Σ_{i>j}s_i, and
 
@@ -310,7 +310,7 @@ Proof. Every discarded operand has log₂ A≤Δ/κ+1 by the exact toll ledger. 
 
 At t=T, the right side of (21) is O((Δ+1)^2 2^Δ). Thus, absent a common frontier among these high cuts, Δ≥log₂ d−2log₂(log₂ d+1)−O(1). This separates genuinely distinct low-defect cores from small perturbations of a common core. Example: 3^m+1 and 3^m+2 have very small combined defect and exponentially tiny relative gap, but common pruning 3^m. A collection containing a smooth canonical endpoint above every other member cannot have a common frontier, as the endpoint is unchanged and all other prunings decrease.
 
-9.4. Effective gcd-corrected weighted Diophantine separation
+### 9.4. Effective gcd-corrected weighted Diophantine separation
 
 The weighted coefficient parameter previously left unverified is available in Matveev (2000), equation (1.3) and Corollary 2.3, original text https://www.mathnet.ru/links/11696330cc866d273c92c771a63da235/im314_eng.pdf; also Heintze–Ziegler (2024), Theorem 16, https://link.springer.com/article/10.1007/s40993-024-00534-5. Let X≠Y be positive integers, g=gcd(X,Y). Write X/Y=2^{u}3^{v}Z, where Z=z_X/z_Y is reduced positive rational and both z_X,z_Y are coprime to six. Set M_*=log₂ max(z_X,z_Y), E=max(|u|,|v|), d=log₂(max(X,Y)/|X−Y|). There is an effective absolute K such that
 
@@ -322,11 +322,11 @@ Since E≤log₂(max(X,Y)/g) and M_*≤R(X)+R(Y)−2R(g), (22) makes the gcd-cor
 
 Audit. The digit theorem's explicit constant uses the previously proved retained-cut induction, not a finite computation. Formula (18) does not assume that A is coprime to 3. Formula (21) uses exposed ternary exponents, not actual valuations; its nonzero difference argument requires only divisibility by the common exposed power. The threshold and combined defect depend on all trees, so it does not directly apply with a uniformly small Δ to arbitrary pure binary counterexamples. Formula (22) follows from the weighted theorem's verified hypotheses; the original PDF text was accessible, although its screenshot endpoint redirected. No publication-priority claim or new finite-exponent certificate. Remaining bottleneck: find a non-replicating upper bound on interface mass or a binary analogue of the coefficient-one ternary digit theorem (the latter would be especially powerful but is not established).
 
-10. Digit-recovery rank, local entropy, and exact hierarchical prime transport (13 December 2026)
+## 10. Digit-recovery rank, local entropy, and exact hierarchical prime transport (13 December 2026)
 
 Status: symbolic theorems plus finite integer regressions. This section connects the preceding ternary rigidity to the affine-cut and bounded-defect catalogue research. It establishes constant-candidate inversion for a fixed low-defect template, sharp local counting, and an exact integer-lattice/optimization theorem for a fixed read-once context. No new unrestricted dyadic exponent certificate is claimed.
 
-10.1. Bounded carry recovery and constant-candidate inversion
+### 10.1. Bounded carry recovery and constant-candidate inversion
 
 Use the established good covering of each fixed defect sublevel δ(n)≤D by augmented cost-labelled low-defect polynomials 3^{k₀}f(3^{k₁},…,3^{k_r}) with r≤floor(D). The supplied costs are B_f+3Σk_i, and every sublevel integer has an efficient representation. See Altman and Arias de Reyna, Integer complexity: Stability and self-similarity, Theorem 2.26 and Proposition 2.21, https://arxiv.org/html/2111.00671v6. Handle literal 1 separately if required. The catalogue and its size are fixed for fixed D; they are not assumed uniform in D.
 
@@ -338,7 +338,7 @@ The cardinality is at most M(J+1), independent of N. For a coefficient c_S on a 
 
 For augmented low-defect f of degree r, the monomial exponent rows (1,1_S) span rank r+1. Proof: the constant term of f gives the outer row (1,0,…,0), and for each variable two monomials differ only in that coordinate. The latter property follows inductively from disjoint multiplication and the low-defect construction f x+c: multiply existing pairs by x, and compare the new constant with x times the old constant. Their differences give all coordinate vectors. Choose r+1 independent rows, enumerate their candidate right sides, solve the fixed rational linear system, keep nonnegative integral solutions, and verify the exact polynomial evaluation. There are at most [M(J+1)]^{r+1} candidates per fixed template. Hence exact inversion uses O_f(1) candidate exponent tuples, not O((log N)^{r−1}). Ternary conversion and verification still cost polynomial bit time in log N. Minimizing the supplied cost over the finite catalogue gives exact C(N) on its defect sublevel, and decides membership by checking existence of a representation. Proposition 2.21 guarantees that every represented value lies in the sublevel. No practical bound for growing D follows. This improves the earlier two-exponent query shortcut in Arithmetic Literature Review — bounded-defect catalogue query cost (https://docs.google.com/document/d/1WsDCS-2b6AZ0i9nWo0-97fnC8kgX720gATZZ9VZuF0s/edit).
 
-10.2. Local entropy and arbitrary ternary digit masks
+### 10.2. Local entropy and arbitrary ternary digit masks
 
 Fix D≥0 and a ternary length L (leading digit nonzero). Prescribe any subset of the L digits, leaving w positions free. For a given template, if more than M prescribed positions are nonzero, discard it. Otherwise an initial term exponent must lie within J positions below either a prescribed nonzero position or a free position. There are at most (M+w)(J+1) choices. Additionally, because the full monomial is present and all exponents nonnegative,
 
@@ -358,7 +358,7 @@ For an interval [X,X+Y] with integers X≥Y≥1, choose h=ceil(log₃(Y+1)). The
 
 With an additional prescribed residue modulo 3^k, the free positions number at most max(0,h−k); for k≥h there is at most one integer per residue. The resulting bound is O_D((1+max(0,log₃(Y/3^k)))^{floor D}). It is uniform in X and k. The exponent floor D in (24) is sharp: put r=floor D, choose r distinct exponents from {0,…,h−1}, and take N=3^K+Σ_i3^{e_i}, K≥h. Ternary Horner evaluation costs at most 3K+r, hence δ(N)<r for r>0. All these binomial(h,r) distinct numbers lie in [3^K,3^K+3^h]; K may be arbitrarily large. For r=0 use just 3^K. The estimate is therefore a genuine local entropy exponent, rather than the usual global counting exponent r+1.
 
-10.3. Fixed read-once contexts and the exact transfer lattice
+### 10.3. Fixed read-once contexts and the exact transfer lattice
 
 Let F be a fixed read-once positive arithmetic context with k distinct leaves x_i, a addition gates and m multiplication gates, a+m=k−1. At each leaf insert a bounded-defect value n_i=3^{u_i}f_i(3^{e_{i,1}},…), from a fixed cost-labelled catalogue. For a given endpoint N=F(n₁,…,n_k), expand the resulting polynomial formally and use §10.1. The number of ternary power terms M depends only on context and templates. For each expanded monomial choose its exponent from a list of O(M²) possibilities; verify the exact sum with coefficients. There are only constantly many candidate full exponent profiles for fixed context and templates, independent of N.
 
@@ -368,7 +368,7 @@ Proof of the lattice claim. A complete affine cut of a context meets every expan
 
 For an additive split (m=0), the number of ordered splits into factors of fixed individual defect thresholds is bounded independently of N. For a product of k low-defect factors the only unbounded parameter freedom, per profile, is the redistribution of powers of three between factors; there are O(1) classes modulo these transfers. These statements concern fixed thresholds and fixed contexts. A globally optimal sum N=A+B≥4 with both operands ≥2 has δ(A)+δ(B)≤δ(N), because AB≥A+B; at a unit sum the smaller operand is fixed. Thus the bounded-defect optimal additive split set has uniformly bounded cardinality. Optimal product factors likewise each have defect ≤δ(N). The lattice description generalizes this root analysis to nested contexts.
 
-10.4. Exact tropical prime transport and nonreplicating cost savings
+### 10.4. Exact tropical prime transport and nonreplicating cost savings
 
 The following result is independent of low-defect theory. In any fixed read-once context F let each leaf carry a nonnegative integer exponent u_i of a chosen base p≥2. Freeze all monomial exponent sums h_M=Σ_{i∈M}u_i. Write c_v for the minimum complete-cut size of the subtree v, and μ_v for the minimum monomial exponent sum in that subtree under u. Then
 
@@ -390,7 +390,7 @@ Example: F=(x₁+x₂)x₃ with exponents (5,7,2). Monomial exponents are (7,9).
 
 Consequences for actual expression optimality. If leaf blocks have fixed cores with explicit p-power costs C(p)u_i and supplied core costs, redistributing exponents as above preserves every monomial value, hence the endpoint, and saves C(p) times (25). Apply independently for several primes, since each monomial's exponent for every prime is preserved. With formal unit multipliers omitted, all reconstructed formulas cost at most the computed supplied cost. Therefore any globally optimal displayed tree admits zero slack in each such prime ledger: at every multiplication with unequal child cut widths, the more expensive child must have μ=0. Also if any additive-root subcontext has μ>0, normalize its monomial profile to baseline zero and multiply by an external p^μ. This preserves value and saves at least (c_v−1)C(p)μ>0, plus any internal product slack. In an optimal expression, the minimum visible monomial p-exponent at every addition must therefore be zero. These are exact constraints on visible explicit prime resources, not on ordinary valuation, which may be generated by cancellation/carrying. In particular they cannot simply upper-bound the nonsmooth interface mass of §§4–9.
 
-10.5. Fixed-context exact optimization and regression
+### 10.5. Fixed-context exact optimization and regression
 
 Combine §§10.1,10.3,10.4: enumerate the constant number of exponent profiles for each fixed tuple of templates; recover internal exponents, test consistency and nonnegativity; minimize the outer exponent sum by the baseline recurrence. The cost is Σ B_i+3Σ e_{i,j}+3I_F(h). Reject infeasible profiles, verify the exact endpoint, and minimize over catalogue tuples. Every allowed leaf value has defect within its prescribed bound by the good-cover property, and every allowed decomposition has an efficient representation of every leaf, so this computes the exact minimum sum of leaf complexities subject to that context and defect restrictions. The number of exponent-profile candidates is bounded independently of N for fixed data; arithmetic and ternary conversion are polynomial in its bit length. Enumerating all assignments rather than optimizing one requires the additional transfer-lattice dimension. This supplies an exact compressed local search and a prime-transport cost invariant.
 
@@ -398,7 +398,7 @@ Independent integer regressions in the current session: 5,500 bounded-carry reco
 
 Audit and limitations. The only literature inputs are the established finite good cover, multilinearity and positive construction of low-defect polynomials. Bounded carry ancestry is proved above and does not assume no carries. The rank count uses the full leading monomial and fixed length. The transfer basis uses read-once disjoint variables; repeated variables or arbitrary circuit sharing require different rank and cost arguments. The new constant-candidate theorem concerns fixed D and fixed context; catalogue construction and its growth in D are not controlled. No new power-of-two certificate, no global upper bound for nonsmooth circulation, and no publication-priority claim. Earlier single-template query bounds can be retained as simpler practical algorithms, since the constant in the new carry search may be enormous.
 
-10. Persistent leading-coefficient obstruction and sublinear amplification gap (13 December 2026)
+## 10B. Persistent leading-coefficient obstruction and sublinear amplification gap (13 December 2026)
 
 Theorem. Fix odd r≥3. Let F=1+∏(1+P_i)=2^a3^b with each final bundle P_i a nonempty product of factors 1+3^g (g≥1), and let k be their total number, D_E the supplied expression defect. There are effective c_r,C_r>0 with log₂ b≤D_E−c_r D_E/log₂(D_E+2)+C_r. This is not restricted to singleton exponents or to a long terminal run. No optimality assumption. All ln below are natural.
 
@@ -411,9 +411,9 @@ Persistent prime and exact-run length. At a prefix put B=∏_{j≠i}(1+p_j), A=1
 Historical fixed-width ledger. The original sublinear-loss estimate follows from the stronger width-uniform theorem in §13: since θ<1, its bound θD_E+O(log(D_E+2)) implies D_E−c_r D_E/log₂(D_E+2)+C_r (adjust constants on bounded defect). The earlier fast/stale/reset ledger and optimal-instance corollary are [preserved in the pinned historical proof](https://github.com/nazobayrak/Integer-Complexity/blob/5e074280d0a89b9b3961385cfe65eb576694e9a5/arithmetic-trees/hierarchical-precision-decomposition-proof-and-nonsmooth-circulation-obstruction.md). The leading approximation and persistent-prime arguments above are retained as dependencies of §13; no unrestricted stabilization bound follows.
 
 
-11. No-return rigidity and strict exponential-rate reduction (13 December 2026)
+## 11. No-return rigidity and strict exponential-rate reduction (13 December 2026)
 
-Theorem (supersedes the sublinear loss in Section 10, within its same fixed-width architecture). Fix odd r≥3, all final bundles nonempty, F=1+∏(1+P_i)=2^a3^b, P_i=∏(1+3^g), g≥1, k total bottom factors, D_E canonical supplied defect. There exist effective constants c_r>0, C_r such that log₂ b≤(1−c_r)D_E+C_r. One conservative choice is c_r=2^(−r−15)/(r+2). Optimal instances consequently satisfy b≤2^(C_r)2^((1−c_r)ε₂a), where ε₂=2−3log₃2. This is a strict reduction of the asymptotic exponential coefficient for fixed r, not for unrestricted expression trees.
+Theorem (supersedes the sublinear loss in Section 10B, within its same fixed-width architecture). Fix odd r≥3, all final bundles nonempty, F=1+∏(1+P_i)=2^a3^b, P_i=∏(1+3^g), g≥1, k total bottom factors, D_E canonical supplied defect. There exist effective constants c_r>0, C_r such that log₂ b≤(1−c_r)D_E+C_r. One conservative choice is c_r=2^(−r−15)/(r+2). Optimal instances consequently satisfy b≤2^(C_r)2^((1−c_r)ε₂a), where ε₂=2−3log₃2. This is a strict reduction of the asymptotic exponential coefficient for fixed r, not for unrestricted expression trees.
 
 No-return lemma (does not need smoothness). Order all bottom factors by increasing exponent groups. Put T=max{6,2log₃(10(k+1))}. Suppose a fast exact singleton in bundle i has just produced F_prefix=A3^v, with v≥T, B=∏_{j≠i}(1+p_j), A=1+B. Then B<3^(v/4): before the update, g=v/2 and H=1+g+log₃A; H'=H+g, and fastness H'>(2−η₀)H with η₀=2^(−r−12) implies log₃A<η₀g/(1−η₀). At any later prefix permitting another fast exact singleton in the same bundle, write its exact state as F_later=A'3^w, B'=A'−1, p_i'=(1+1/B')(3^w−1). The intervening factors in i are R=∏(1+3^g), E=Σg. Every intervening g and the next singleton exponent w are at least v/2. Write α=1+1/B and α'=1+1/B'. Comparing p_i'=p_iR gives
 
@@ -426,7 +426,7 @@ No-return within one unchanged bundle. With B'=B, the equality reduces to (3^v�
 The earlier fixed-width fast-run count and linear-loss ledger are [preserved in the pinned historical proof](https://github.com/nazobayrak/Integer-Complexity/blob/5e074280d0a89b9b3961385cfe65eb576694e9a5/arithmetic-trees/hierarchical-precision-decomposition-proof-and-nonsmooth-circulation-obstruction.md). The stated fixed-width conclusion is now immediate from §13: θ<1−c_r for the displayed conservative c_r, so its logarithmic remainder is absorbed by the positive coefficient gap and a constant C_r. The same optimality hypothesis D_E=δ(F)≤ε₂a gives the original optimal-instance bound. Keep the local no-return comparison above: it does not need smoothness and is used in §13's global no-switch argument. The primitive-divisor proof is an independent route for the same-bundle continuation; §13 also gives an elementary proof. The stronger theorem still requires the stated unshifted depth-three architecture.
 
 
-12. Joint prime extraction and boundary compression credits — exact hierarchical budget (13 December 2026)
+## 12. Joint prime extraction and boundary compression credits — exact hierarchical budget (13 December 2026)
 
 This section extends the digit-recovery and explicit transport results to actual optimal boundary subtrees. The new budget charges overlapping visible prime resources only once, even if the original boundary formulas do not display their prime factors.
 
@@ -482,7 +482,7 @@ When both children have reached their plateaus at the offsets, z=0 is the unique
 
 Regression. Seven read-once contexts with 3–4 leaves, boundary values from {1,2,3,4,5,6,8,9,12}, endpoint ≤4000: 34263 supplied assignments, 943 reduced optimal assignments, all extraction and hidden ledger checks and optimal budget inequalities passed; 239 optima had positive hidden 2/3 valuation. Separate full complexity DP through 12000 supplied the 734 example. Five contexts with synthetic monotone integer stabilization penalties: exhaustive node multiplier and leaf exponent assignments with maximum monomial exponent four, 2879 assignments, 185 profiles and 308 plateau checks; recurrences matched exhaustive minima. Synthetic tests validate the optimization algebra, not ordinary stabilization indices. All theorems above are symbolic. No new finite dyadic exponent certificate, global hidden collision price, nonsmooth circulation upper bound, or publication priority is claimed.
 
-13. Global no-switch rigidity and a width-uniform amplification exponent (13 December 2026)
+## 13. Global no-switch rigidity and a width-uniform amplification exponent (13 December 2026)
 
 Theorem. Let F=1+∏_{i=1}^r(1+P_i)=2^a3^b, where r≥3 is odd, P_i are nonempty products of 1+3^g, g≥1, and k is the total number of bottom factors. Write D_E for the supplied canonical expression defect. The number of bundles may now grow arbitrarily (r≤k). Set θ=(log₂(7/2))/2=0.903677461… . Then, with absolute effective constants,
 
@@ -490,7 +490,7 @@ log₂ b ≤ θ D_E + O(log₂(D_E+2)).
 
 Thus b≤K(D_E+2)^K 2^(θD_E), and optimal instances satisfy b≤K(a+2)^K 2^(θε₂a), ε₂=2−3log₃2. This supersedes the width-dependent coefficient of Section 11 for this unshifted depth-three architecture. It does not cover arbitrary correction forests.
 
-1. Two-sided local reset, with no stale-bundle exception.
+### 1. Two-sided local reset, with no stale-bundle exception.
 
 Process factors by increasing exponent groups, keeping only g<b for precision tracking. Put H=2+log₃F_prefix, H₀=2+log₃(1+2^r), and let p=P_i be the current active bundle, B=∏_{j≠i}(1+P_j), A=1+B. Before each relevant group, g≤v₃(F_prefix)≤H−2. The height increment per factor is ≤g+log₃(1+3^(−g))<g+1/2. Thus a group of s factors gives H'≤(s+1)H. For a singleton, g=v₃(F_prefix), since Bp is a 3-adic unit and later exponents are strictly greater than g. Write F_prefix=3^g Q. Both identities hold:
 
@@ -504,7 +504,7 @@ v₃(F')≤H+g/2−1.
 
 If the next relevant group has s≥1 factors, its exponent is at most this valuation. Consequently H''≤H+g+1/2+s(H+g/2−1/2)≤(2+1.5s)H≤(7/2)^((s+1)/2)H. The last inequality holds at s=1 with equality, then by induction since successive ratios are at most 5/3.5<sqrt(7/2). An unpaired terminal large nonexact singleton costs at most one extra bit. This pairs every such step with the following whole group, eliminating the width-dependent stale-run bound.
 
-2. Global no-switch lemma.
+### 2. Global no-switch lemma.
 
 Suppose a large exact singleton has just produced F_prefix=A3^v, v=2g. Since g>0.8(2+g+log₃A), A<3^(v/8). Take v≥T_k=max(32,16log₃(100(k+1))). All subsequent exponents are at least v/2. At any later cut, write E=v+Σ_future_processed g and M=A∏_{j∈J}p_j/(1+p_j), with J the complementary bundles updated between these cuts, p_j their values at the first cut. The proof of Section 10 gives |ln(F_later/(M3^E))|≤5(k+1)3^(−v/2): the active normalized shield is (1−3^(−v))∏(1+3^(−g))+(B/A)3^(−v−E_i); other updated shields normalize to ∏(1+3^(−g))+1/(p_j3^E_j), and the outer unit contributes ≤3^(−v). Here 1<M≤A, the reduced denominator divides B=A−1, and its numerator retains every prime of A (coprime to B). Since A≡2 mod3, M is not an integral or rational power of three. In particular NO later chronological prefix is a pure power of three: if F_later=3^u, then 3^(u−E) is close to M>1, hence is an integer; if distinct, its relative gap from M is ≥1/(AB)>3^(−v/4), contrary to the approximation bound and threshold. This includes cuts inside repeated groups.
 
@@ -512,13 +512,13 @@ Now suppose a different bundle j is in a later exact state immediately before a 
 
 For the same bundle, the comparison in Section 11 forces w=v+S and B'=B: the ratio of the normalized leading coefficients is between 1/3 and 3, and changing B would cause displacement ≥1/(2B)>2·3^(−v). No primitive-divisor theorem is needed to finish. If (3^v−1)∏(1+3^h)=3^w−1, w=v+Σh>v, the least h cannot be <v because (1−3^(−v))(1+3^(−h))>1, nor >v by reduction modulo 3^(v+1). Thus h=v. Cancel 1+3^v and repeat with v replaced by 2v. All intervening factors are exact dyadic continuations in chronological order. The large condition persists with fixed A as g doubles. Hence, globally, all large exact singleton updates with post-update precision v≥T_k lie in one uninterrupted chain, even if r grows. The count below T_k is O(log(T_k+2)) because these steps grow H by >1.8 and their post-update H<2T_k.
 
-3. Uniform cap on the length of the one surviving exact chain.
+### 3. Uniform cap on the length of the one surviving exact chain.
 
 The prior leading-coefficient argument has absolute constants, not r-dependent ones. For clarity, at any chronological cut let p_i be the current partial bundles and E_i the sum of future exponents in each bundle. With M_0=∏_{E_i>0}p_i∏_{E_i=0}(1+p_i), E=ΣE_i and G the next exponent, one has 0<ln(F/(M_0 3^E))≤(2k+1)3^(−G) and ln M_0≤ln F_prefix. Apply ordinary Matveev to the nonzero form a ln2+(b−E)ln3−ln M_0, with rational height ≤ln F_prefix. The theorem is stated with its height and coefficient parameters in V. Ziegler (2022), Lemma 2, https://pmc.ncbi.nlm.nih.gov/articles/PMC9287265/ (use the ordinary coefficient parameter B*). Before S=1+ln F_prefix reaches a ln2, |b−E|=O(a+S+k+1), so G≤K S ln(2+a+k), and one restoration gives S'≤K' S ln(2+a+k). Starting at S₀=O(r+1)=O(k+1), and processing all k factors if necessary, gives a≤K(k+1)[K ln(2+a+k)]^k. Therefore ln(2+a)=O((k+1)ln(k+2)), uniformly in width and all exponents.
 
 At the last exact state of the surviving run use M from part 2 for the full final endpoint. A has a prime outside {2,3}: if any complementary bundle is empty, A is odd >1 and A≡2 mod3. Otherwise, if A=2^t, t must be odd. Every odd prime dividing B=2^t−1 has 2 as a square modulo it, forcing the Jacobi symbol (2/(1+p_j))=1 for every complementary shield. Such a shield is odd and has residue only 1,3,5 modulo 8, so it must be 1 modulo 8. This forces A≡2 mod8, t=1 and B=1, impossible for r≥3. The nonsmooth prime persists in M. Thus a ln2+(b−E)ln3−ln M is nonzero, with rational height ≤2 ln A, and Matveev implies v≤K(1+ln A)ln(2+a+ln A+k). At a large exact start g₀≥c(1+ln A), A stays fixed, and v=2^L g₀ after L updates. For relevant chronological prefixes H≤H₀2^k, hence ln(2+a+ln A+k)=O((k+1)ln(k+2)). Therefore L=O(log₂(k+2)), with an absolute constant. Combined with part 2, the total number E_exact of large exact singleton updates is O(log₂(k+2)), uniformly for all r≤k.
 
-4. Actual-defect ledger and improved coefficient.
+### 4. Actual-defect ledger and improved coefficient.
 
 Partition the relevant groups greedily: standalone repeated groups, standalone small singletons, standalone large exact singletons, and large nonexact singletons paired with the next group (or a terminal exception). Let λ_g=1−3log₃(1+3^(−g))≥2ε₂. Standalone repeated groups of s≥2 have growth log₂(s+1)≤s log₂3/2. For g≥6, λ_g≥0.99 and this growth is ≤θsλ_g; the finitely many smaller exponent groups have log₂(s+1)≤θsλ_g+O(1), since λ_g≥2ε₂. A small singleton with H≥20 and g≤0.8H grows height by ≤1.825<sqrt(7/2); low-height singletons are O(1) since F increases by at least twofold per update. A large nonexact pair with next group s=1 pays at most 2θ; for s≥2, log₂(2+1.5s)≤θ(1+0.99s) (verify at s=2 and compare successive increments), and its next exponent is >16 so λ≥0.99. All singleton discounts Σ(1−λ_g) are bounded absolutely, since exponents of singleton groups are distinct and the geometric series converges. Exact singleton growth costs ≤1=θ+(1−θ), so the extra price is ≤(1−θ)E_exact. Telescoping, using final relevant H≥b and omitted factors contributing no height but nonnegative defect, gives
 
@@ -570,7 +570,7 @@ Inverting (B) for D→∞ yields δ≥(1−o(1)) ln D/ln ln D, uniformly in U an
 
 Audit and next step. The exact pruning product identity requires descendant-closed restoration (or ancestor-closed pruning); arbitrary subsets of internal gates need not preserve original ratios. The bound above applies to optimal trees, since the local imbalance estimate uses optimal subexpressions. The terminal primitive-core factor product need not be the intrinsic odd core, and the proof does not establish a bound for non-optimal supplied formulas. The earlier scalar-current moment upper-bound strategy is invalid by the Fermat-product example in this document. No originality claim relative to all literature; no numerical certificate was rerun. Next target: combine (A) with the local ternary-digit bound and binary divisibility of the additive-root primitive core to improve the missing-binary resource from logarithmic to linear, or prove an effective obstruction in a larger intermediate regime.
 
-14. Heterogeneous precision prices, residue pruning, and finite positive-penalty catalogues (13 December 2026)
+## 14. Heterogeneous precision prices, residue pruning, and finite positive-penalty catalogues (13 December 2026)
 
 Scope. Extends the earlier multiscale fixed-divisor hierarchy and the hidden collision ledger. The new key result is a quadratic cost of independently protecting prime-power collision precision. It yields finite additive-block catalogues at EVERY positive penalty, not just sufficiently large penalties. All mathematical claims in this section are symbolic; small exact regressions are recorded separately. No conjecture proof or new pure-power verification frontier is asserted.
 

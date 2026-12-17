@@ -1,4 +1,10 @@
-# Proofs
+# Mixed powers
+
+[Theory index](../THEORY.md) · [Search all notes](../README.md#find-a-proof-without-loading-the-whole-repository)
+
+[All-height status and induction inputs](README.md) · [Mixed saving budget](../intersections/mixed-saving-budget.md) · [Atom and Betti restrictions](../intersections/atom-degree-betti.md)
+
+## Selected proofs
 
 - [Every noncanonical smooth optimum has two additions of value at least 17](arithmetic-structure-and-proofs-two-large-additions-via-s-unit-classification.md)
 - [Parity-constrained carry forests, incidence frontiers, and common-scale cancellation](carry-forest-parity-frontiers.md)

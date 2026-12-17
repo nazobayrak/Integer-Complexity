@@ -4,7 +4,7 @@ Theoretical continuation
 
 Source: Integral 2-primary ternary compression and Smith multiplicities, https://docs.google.com/document/d/1_UhJJ4ueXxKBcswDfgCNkE6DnJTAToYxK0q5Cv2Hu1s/edit. All matrices here refer to supplied expressions; no conjecture resolution or priority claim.
 
-1. Full divided-power homology
+## 1. Full divided-power homology
 
 Let A_n=F_2[x_1,...,x_n]/(x_i^2), e_r the r-th elementary symmetric polynomial, and R_r(n)=rank(m_e_r). Set R_r(n)=0 for r>n. For every r>=1 multiplication by e_r has square zero. Write H_r(n)=dim ker(m_e_r)/im(m_e_r)=2^n-2R_r(n).
 
@@ -16,7 +16,7 @@ R_r(n)=sum_{d=0}^{n-r} sum_{i=0}^{min(d,n-d-r)} w_i [((min(d,n-d-r)-i) AND r)=0]
 
 For fixed r the normalized rank tends to 2^(-popcount(r)) exponentially. The [cycle formula](../intersections/boolean-cycle-spectrum.md) gives an exact walk kernel for every r and proves the error bound by Fourier diagonalization. In particular the normalized homology tends to zero exactly at binary-power degrees.
 
-2. Leading term for a binary-power degree
+## 2. Leading term for a binary-power degree
 
 For r a power of two the cycle has length 4r. The homology kernel g=1−2K equals 1 at distance less than r from zero, 0 at distance r, and −1 otherwise. Hence H_r(n)=sum_i binom(n,i)g(n−2i).
 
@@ -28,7 +28,7 @@ where lambda_r is the largest remaining absolute frequency eigenvalue, strictly 
 
 These homologies are not automatically the higher Smith layers of a deformed operator.
 
-3. Exact ordinary inclusion Smith profile and deformation
+## 3. Exact ordinary inclusion Smith profile and deformation
 
 Let U_2 be multiplication by e_2 in the integral square-zero algebra Z_2[x_i]/(x_i^2), and let a_s be its number of Smith factors of valuation s>=0. Wilson's integral diagonal form yields
 
@@ -42,7 +42,7 @@ m_0=2^(j-1), m_1=R_2(j-1), m_2=R_6(j-1).
 
 The next layer sees the deformation, which cannot be recovered by simply treating x_i as square-zero integrally.
 
-4. Exact fourth Smith layer
+## 4. Exact fourth Smith layer
 
 Modulo 8 the deformed T_n is U_2+4E, where on input degree d, E=(d+1)U_1 modulo 2. Indeed a product by e_2 adds two distinct new variables with coefficient one; a pair overlapping the input in exactly one variable contributes 4d times the one-variable insertion, and the explicit 4e_1 contributes another 4. All two-overlap or diagonal terms are multiples of 16.
 
@@ -56,7 +56,7 @@ Modulo 2, K_d is contained in the e_2-cycle space. The pairing (x,y)->top coeffi
 
 It remains to justify that the high integral kernels project onto this middle homology, rather than assume a lift exists. In odd dimension n=2m+1, H in degree m is spanned by products of m disjoint pair sums (with one variable unmatched). Proof by the same triple split: representatives are u or v times a representative in q,x4,...,xn. If q is paired with x_j then u(q+x_j)=u(x3+x_j), or v(q+x_j)=v(x1+x_j), in the square-zero algebra over F_2. If q is unmatched the extra pair leaves the third variable unmatched. This proves spanning inductively. Every such representative lifts to an exact integral U_2-cycle by replacing each pair sum with the pair difference. Indeed multiplication by its pair sum or pair product kills the difference product in the integral square-zero algebra; e_2 consists of within-pair products, cross-pair sums and terms involving the unmatched variable. Thus all these classes have lifts in K_m at every precision. The middle induced pairing has full rank 2^m. This proves the formula. This correction is a genuine integral extension term: using just the e_14 rank would miss it.
 
-5. High Smith tail without a full Boolean matrix
+## 5. High Smith tail without a full Boolean matrix
 
 Let M_j be the largest finite valuation of S_j proved in the previous note. For input subset T of size t>=1 and output subset U of size u<=j-1, the saturated inverse entry is
 
@@ -68,7 +68,7 @@ The reciprocal-binomial bound of the preceding note gives each denominator valua
 
 For j=2^a (a>=0), the maximum inverse denominator M_j=2(j-1)+a comes only from the second term with t=1,u=j-1; first terms have lower valuation. The surviving block is all ones modulo 2, hence the largest Smith valuation has multiplicity one. For j=2^a+1 (a>=1), M_j=2(j-1)+a comes only from first terms at t=1,u=j-1; all other terms are strictly smaller. The normalized block is the all-ones matrix minus the identity on j coordinates, whose rank over F_2 is j-1 since j is odd. Thus the maximum multiplicity is j-1 in this case. The uniqueness assertion follows by the bound with the largest-valuation integer q among the t consecutive denominators: equality for a first term requires q=u-t+1 and 2q+v2(q)=M_j; for the second term equality at M_j requires q=j,t=1,u=j-1. These formulas are also independent of a full matrix computation.
 
-6. Actual regression tests and limits
+## 6. Actual regression tests and limits
 
 Direct bitset Gaussian elimination on each graded inclusion matrix checked the Wilson rank sum for all 90 pairs 1<=n<=12, 1<=r<=n+1. Every binary-power case in this range also matched the periodic binomial formula in Section 2.
 

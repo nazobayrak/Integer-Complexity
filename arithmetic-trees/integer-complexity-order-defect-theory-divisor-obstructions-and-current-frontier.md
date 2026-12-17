@@ -2,15 +2,15 @@
 
 Research synthesis and proof audit | 12 December 2026 | Working manuscript
 
-1. Executive research position
+## 1. Executive research position
 
 The objective is to understand structural constraints on optimal positive arithmetic expressions, with the pure-power conjecture C(2^k)=2k and mixed-power conjecture C(2^a3^b)=2a+3b as test problems. This manuscript integrates the order–defect counting argument, divisor-lattice inequalities, analytic case work, and the most recent recorded certificate results. It is not a proof of either unbounded conjecture or a claim of publication priority.
 
-Current frontier: the recorded extension through k=140 reports a completed replay, so the first possible pure-power failure is k=141, conditional on the established certificate chain. The latest DAG v14 checkpoint reports 273≤C(2^141)≤282 (inherited whole-exponent bound), C₊(Q)≥271 for Q=(2^141−1)/7, and C×(2^141−1)≥277 after merging earlier and newly replayed labels. Thus the unit exterior costs at least 278, still short of 282. The general theoretical results below do not depend on these finite computations.
+Historical frontier (see [dyadic status](../dyadic-certificates/README.md) for subsequent work). The recorded extension through k=140 reports a completed replay, so the first possible pure-power failure is k=141, conditional on the established certificate chain. The latest DAG v14 checkpoint reports 273≤C(2^141)≤282 (inherited whole-exponent bound), C₊(Q)≥271 for Q=(2^141−1)/7, and C×(2^141−1)≥277 after merging earlier and newly replayed labels. Thus the unit exterior costs at least 278, still short of 282. The general theoretical results below do not depend on these finite computations.
 
 Sources: Extension through k = 140; DAG v14 research update; order–defect theorem audit; analytic case work I and II. The full historical computational chain was not independently rerun for this synthesis.
 
-2. Foundations: complexity, defect and optimal divisors
+## 2. Foundations: complexity, defect and optimal divisors
 
 Let C(n) be the least number of literal ones in a formula using addition and multiplication; C(1)=1. No shared-subexpression discount is allowed. Use c(1)=0 only for an omitted multiplicative unit, and c(n)=C(n) for n>1. Let h(n)=log₂ n, κ=3/log₂3, ε=2−κ≈0.1072107, and δ(n)=C(n)−κh(n). The growth bound δ(n)≥0 follows from integer-break maximal growth.
 
@@ -18,7 +18,7 @@ For an optimal product n=∏Fᵢ with Fᵢ>1, each grouped subproduct F_I=∏ᵢ
 
 A least pure counterexample N=2^k with saving e≥1 has an additive optimal root, since any nontrivial product has smaller dyadic factors. A dominant-product normalization N=A+B, B=∏Fᵢ, follows when a sufficiently small additive-width bound forces the largest flattened summand to be a product. This is distinct from an arbitrary expression for N.
 
-3. Uniform correction-forest theorem
+## 3. Uniform correction-forest theorem
 
 3.1 Exact charge decomposition
 
@@ -34,7 +34,7 @@ The audit proves that the coefficient-labelled forest count is exp(O_T(D+1)) uni
 
 Uniform counting theorem. For X≥2, H≥1 and D≥0, the number of odd F>1 with δ(F)≤D, h(F)≤H and ord_F(2)≤2X is at most O_T(1+ln X) exp(K_T(D+1))(1+H)^{D/γ_T}. For integers coprime to six the analogous height-defect count omits the logarithmic factor. The audit contains the full combinatorial count, not just a fixed-D finiteness claim.
 
-4. Sparse exceptional orders and simultaneous Mersenne divisors
+## 4. Sparse exceptional orders and simultaneous Mersenne divisors
 
 Fix 0<η<1. Call F bad if δ(F)ln(2+h(F))<(1−η)ln ord_F(2). [Audit §2](order-defect-theorem-audit.md#2-sharp-exceptional-count) combines the uniform forest count with dyadic height bins to prove, for every 0<ρ<η,
 
@@ -50,7 +50,7 @@ A growing threshold Y(X)→∞ or intrinsic nondecreasing g(k)→∞ gives densi
 
 If p is prime, every nontrivial divisor of 2^p−1 has order p. The bad-prime count through X is O(X^{1−η+ρ})=o(π(X)), so the bound is simultaneous for a density-one set of primes. A divisor with δ(F)≤D must satisfy h(F)≥p^{(1−η)/D}−2 for fixed D>0. In a product partition of 2^p−1, the number of such factors is O(p^{1−(1−η)/D}); for D<1−η no such factors exist eventually. The bound is relative to primes, not an assertion about every prime.
 
-5. Mixed relation lattices
+## 5. Mixed relation lattices
 
 For gcd(F,6)=1, let Λ_F={(u,v)∈ℤ²:2^u3^v≡1 mod F}. The exact sequence 0→Λ_F→ℤ²→⟨2,3⟩_F→0 identifies J(F)=[ℤ²:Λ_F] with the size of the generated subgroup. Define ℓ(F) as the minimum u+v of a nonzero relation with u,v≥0. Then ℓ≤ord_F(2)≤J≤F and F<3^ℓ, by applying the divisibility condition to a shortest relation.
 
@@ -62,7 +62,7 @@ A triangular basis (r,0),(t,s) for Λ_F satisfies rs=J(F). For each second coord
 
 For growing thresholds this proves the mixed simultaneous relation–defect inequality on a density-one subset of the exponent plane. It is box density, not uniformity along a fixed ray or row. The same proof works with a rectangle [1,A]×[1,B] and error O((A+B+1)(A+B)^{1−η+ρ}); divide by AB to determine when this error vanishes. This rectangular version is a direct corollary, useful for investigating anisotropic regimes.
 
-6. Optimal partition constraints and their limitation
+## 6. Optimal partition constraints and their limitation
 
 For a unit-exterior saving construction 2^k=1+∏Fᵢ, optimality gives total defect B_k=εk−e−1−3log₃(1−2^{−k}). For mixed N=2^a3^b, replace εk by εa and 2^{−k} by N^{−1}. All eligible group cuts have Σᵢ∈Iδ(Fᵢ)≥w(I), where w(I)=(1−η)ln o(F_I)/ln(2+h(F_I)), or use ℓ in the mixed case.
 
@@ -78,7 +78,7 @@ L≤[(1−η)ln2/ln(2+log₂Y)] k = o(k) as Y→∞.
 
 This is an upper bound on the method's strength, not a missing proof. The mixed version uses a+b log₂3 instead of k and is sublinear in a for comparable a,b, but does not resolve b≫a. The original repeated arguments in §§3–4 and 6.1 are [preserved in Git](https://github.com/nazobayrak/Integer-Complexity/blob/26d0928fdff7216d7f8528100a16fde72d5445be/arithmetic-trees/integer-complexity-order-defect-theory-divisor-obstructions-and-current-frontier.md).
 
-7. Connections to the structural theory
+## 7. Connections to the structural theory
 
 The correction forest is a common representation for defect counting, inverse ternary carrying, and local additive charge. In the structural complexity framework, c defines a filtration of the multiplicative monoid algebra; its associated graded product is nonzero precisely on cost-preserving products. This provides the algebraic setting for simultaneous group cuts. The previous structural overview also develops optimal-divisor complexes, stability under multiplying by three, and bounded-defect algebras; those broader claims are retained as separate research directions rather than all being independently audited here.
 
@@ -86,7 +86,7 @@ A complementary descent method uses affine cuts meeting each expanded monomial o
 
 Inverse-carry certificates constrain each positive digit token to lie within a bounded number of carries of a target digit. The recent DAG implementation uses such constraints for parametric low-defect templates, with explicit proof checks. These can complement order–defect counting: the former addresses individual regional parameters while the latter bounds the prevalence of cheap divisor architectures.
 
-8. Current finite frontier and analytic cases
+## 8. Historical finite frontier and analytic cases
 
 The previously recorded k=141 screen retained 38 possible small exterior values for a one-leaf saving. They are survivors of that particular screen, not 38 actual formulas or counterexamples. The subsequent DAG v14 update improves the unit branch; it does not establish that all remaining exteriors were eliminated.
 
@@ -98,7 +98,7 @@ The newer DAG v14 computational result supersedes the earlier numerical goal C�
 
 Keep the evidence levels distinct: a finite certificate is conditional on its catalogue and replay prerequisites; an analytic exclusion applies only within its specified budget and structural assumptions; a density-one theorem gives an asymptotic restriction, not a finite exclusion. No new complexity enumeration is undertaken in this synthesis.
 
-9. Amplification and research priorities
+## 9. Amplification and research priorities
 
 If C(2^{k₀})≤2k₀−e, then C(2^k)≤2k−e⌊k/k₀⌋ for every k≥k₀ by multiplying copies and a canonical dyadic remainder. Thus infinitely many unbounded equality exponents would prove the entire pure conjecture. Mixed failure at (a₀,b₀) similarly propagates to the upper quadrant. This explains why density-one equality would suffice, but density-one divisor restrictions do not suffice.
 
@@ -110,13 +110,13 @@ Priority C — Mixed anisotropic regimes: use the rectangular lattice count and 
 
 Priority D — Audit: preserve reproducible certificates and exact root semantics; verify all lower labels independently of the search heuristic. Keep theorem proofs, experimental observations, conditional deductions, and conjectural next steps separate.
 
-10. Research references and provenance
+## 10. Research references and provenance
 
 Published background: Integer Complexity: Representing Numbers of Bounded Defect (arXiv:1603.06122); Integer complexity: Stability and self-similarity (arXiv:2111.00671). The direct uniform forest proof in this manuscript uses the classical growth bound and does not need the published covering theorem. The arithmetic order application has not been checked for publication priority.
 
 Internal source map: order–defect theorem audit; Extension through k = 140; DAG v14 research update; k141 low-defect closure; analytic case work I; analytic case work II; structural integer complexity overview; central gaps and carrier mass. Existing project notes and archives remain unchanged.
 
-11. Continuation: quantitative hidden ternary valuation and stability
+## 11. Continuation: quantitative hidden ternary valuation and stability
 
 The companion manuscript Asymptotic complexity and ternary digit rigidity, §5, establishes an absolute K with s₃(n)≤K·2^{δ(n)}. The following deductions use that proved inequality as a premise; its elementary proof is given there. No new numerical search is used. Define κ=3/log₂3, ε=2−κ as above.
 
@@ -144,7 +144,7 @@ For a≥1, canonical upper pricing gives δ(2^a3^b)≤εa. Thus C(2^a3^b)=C(2^a3
 
 If for fixed a the first ternary exponent with saving at least e>0 is b₀>0, an optimal tree there has no exposed three, by minimality in b. Therefore b₀≤M(2^{εa−e}−1). The same inequality is automatic if b₀=0, because δ≥0. This bounds where a mixed failure of a specified saving can first arise. Above the threshold, savings may persist via exposed threes; it would be incorrect to claim equality there solely from stabilization.
 
-12. Affine-ray transfer of the mixed order–defect theorem
+## 12. Affine-ray transfer of the mixed order–defect theorem
 
 The earlier mixed density-one theorem was a box-density statement, insufficient by itself for any fixed ray. Here is an independent ray transfer using the same exceptional counting theorem. Fix η,ρ with 0<ρ<η<1 and c=η−ρ. Let B denote the set of mixed-bad F, gcd(F,6)=1, defined in §5. Then #{F∈B:ℓ(F)≤Z}=O(Z^{1−c}) and Σ_{F∈B,ℓ(F)≥Y}1/ℓ(F)=O(Y^{−c}) by dyadic summation.
 
@@ -160,11 +160,11 @@ For fixed offset and direction, any growing threshold Y(X)→∞ makes the excep
 
 For a homogeneous ray S=0, occurrences require t_F|n. The additive +1 error can be dropped by using floor(X/t_F)≤X/t_F; ℓ≤Lt_F also follows directly. The exceptional fraction is O(LY^{−c}), even for variable L under this bound. In particular the argument applies to powers of six along (u,v)=(1,1) and any fixed translated row or column with positive endpoints. It does not establish equality on those rays.
 
-13. Revised research targets
+## 13. Revised research targets
 
 The hidden-valuation theorem separates exposed ternary mass from the bounded-defect core, and the ray theorem removes a quantifier obstacle in applying the simultaneous divisor obstruction to asymptotic rays. Neither supplies the missing linear binary-defect charge. Next targets: bound hidden binary valuation by an analogous invariant sensitive to ternary carrying; quantify K and M independently; and test whether regional relation lengths plus the exact ternary-core reduction can constrain asymptotic binary savings. Literature priority for the new deductions remains unverified.
 
-14. Binary valuation: sharp defect threshold and classification
+## 14. Binary valuation: sharp defect threshold and classification
 
 Unlike the ternary direction, there is no bound on numerical binary valuation in terms of defect alone, even after excluding exposed canonical twos. This section establishes the exact asymptotic threshold for unbounded binary valuation at bounded ordinary or stable defect. It uses only elementary complexity bounds, congruences and optimal product flattening.
 
@@ -192,7 +192,7 @@ Corollary (sharp threshold). Let m(j)=inf{δ(n):v₂(n)≥j}. For j≥76 either 
 
 Smooth corollary. No 2^a3^b with a≥76 has defect ≤θ. Otherwise the classification forces 2^a=1+5·3^v. Modulo 5 gives 4|a; factoring 2^a−1=(2^{a/2}−1)(2^{a/2}+1)=5·3^v gives coprime odd factors, both greater than 5. One is coprime to 3 and therefore divides 5, a contradiction. This is a uniform but constant defect floor, not the linear floor needed for the conjecture.
 
-15. Uniform valuation sieve for arbitrary defect
+## 15. Uniform valuation sieve for arbitrary defect
 
 A bound depending only on defect fails for binary valuation, but high valuation imposes sparsity in the free ternary exponent of a correction forest. The following theorem works without a smooth endpoint or a known prime factorization.
 
@@ -206,11 +206,11 @@ For fixed T,D and j≥log₂H+U+2, this gives O_{T,D}((1+H)^{Q−1}) rather than
 
 Prime extension. For a fixed odd prime p≠3, replace U by U_p=⌊(D+κ)/(3log₃p)⌋, use the root equality v_p(R)=v_p(d)=u, and write r=ord_p(3), e=v_p(3^r−1). LTE gives ord_{p^m}(3)=r p^{max(0,m−e)}. For j>max(log_p T,U_p+e), the same proof gives exp(O_T(D+1))(1+H)^{Q−1}(1+H p^{U_p+e−j}), with the harmless factor 1/r dropped. These are uniform arithmetic incidence bounds for one additive atom. They do not yet constrain all correlations between nested correction vertices.
 
-16. Consequence for the global research program
+## 16. Consequence for the global research program
 
 The new sharp threshold shows why a binary hidden-valuation theorem cannot mirror ternary stabilization. Any future binary bound must use an extra resource, such as logarithmic height, cofactor, smoothness or the distribution of ternary parameters. The valuation sieve identifies a specific mechanism: one root exponent must satisfy a periodic condition of exponentially large modulus. The next problem is to couple these periodic conditions across nested forest vertices and to bound the cofactor when binary valuation is a substantial fraction of height. No unbounded conjecture or additional finite exponent is certified. The proofs are elementary; no expression-tree or complexity-table computation was performed, and publication priority is not established.
 
-17. Local defect thresholds and prime interactions
+## 17. Local defect thresholds and prime interactions
 
 This section generalizes the sharp binary threshold of §14 to any finite set of primes excluding 3. It also establishes exponential convergence to the limiting threshold. All arguments are symbolic; no complexity table or factorization search is used.
 
@@ -248,7 +248,7 @@ For p=5 and 7, the orders of 3 are 4 and 6 respectively, with e₅=e₇=1. Each 
 
 Conversely, choose d=1,y=2. The equations 3^v≡−2⁻¹ mod5 and mod7 become v≡3 mod4 and v≡1 mod6, compatible (v=7 is one solution). Since δ_st(2)=ε, lifting gives A({5,7})≤1+ε. The partition principle now yields Θ({5,7})=1+ε=3−3log₃2, strictly between the individual threshold 1 and the sum 2. The family 1+2·3^v realizes arbitrarily high joint divisibility at this limiting defect. This example demonstrates a nontrivial interaction even in the limiting regime.
 
-18. Simultaneous valuation constraints on nested correction forests
+## 18. Simultaneous valuation constraints on nested correction forests
 
 Fix cutoff T, defect ceiling D and height H. In a coefficient-labelled correction forest from §3, let q be its number of correction vertices. At every vertex i write V_i=d_i+R_i3^{v_i}, where R_i is determined by descendants and the fixed region coefficient. Let U_p=⌊(D+κ)/(3log₃p)⌋; the total charge ledger bounds C(d_i)≤D+κ, hence v_p(d_i)≤U_p. Mark s distinct vertices, and for each marked vertex i prescribe a nonempty finite set P_i of primes other than 3 with thresholds j_{ip}>U_p+e_p. Require p^{j_{ip}}|V_i.
 
@@ -262,11 +262,11 @@ Consequently each marked vertex for which ∏p^{j_{ip}−U_p−e_p}≥H removes 
 
 Shielding lemma. Two adjacent correction vertices cannot both carry precision >U_p for the same prime p≠3: if a child has valuation >U_p, the parent's retained product R_i3^{v_i} does too, whereas the discarded correction d_i has valuation ≤U_p. Their sum therefore has exactly v_p(d_i)≤U_p. Thus high-precision vertices for a fixed prime form an independent set in the correction-forest adjacency graph. This does not rule out high vertices separated by one or more low vertices.
 
-19. Implications and limits
+## 19. Implications and limits
 
 Local defect thresholds quantify the bounded-defect cost of arbitrary divisibility, but they impose only constant penalties per fixed prime set, not a linear binary-exponent bound. The simultaneous sieve removes parameters when sufficiently many distinct vertices have high precision, and shielding limits how such vertices can be adjacent. The remaining obstacle is to prove that a hypothetical smooth saving construction must have enough independent expensive arithmetic constraints, rather than concentrating very high valuations at a few exceptional atoms. The variational infima A(P) are not generally evaluated, and no publication novelty, additional finite exponent certificate or conjecture resolution is asserted.
 
-20. Finite residue minimization and effective local thresholds
+## 20. Finite residue minimization and effective local thresholds
 
 The earlier variational description of A(P) involved an infimum over all positive integers. We now replace this by a finite minimum using exponent compression. This is an existence theorem and a finite reduction, not an executed search.
 
@@ -290,7 +290,7 @@ Proof. Any such pair has v_p(d)≤U_p, so the congruence forces v_p(B)=v_p(d). A
 
 Consequently A(P) and Θ(P) are effective finite optimization invariants, with exact minima, and the prior partition theorem gives an explicit reduction to finitely many residue-defect minimizations. The bound may be extremely large. Exact arithmetic comparison of two costs c−3log₃x can be made by comparing rational powers, equivalently 3^c/x³. No claim of practical computation or new evaluated large thresholds is made.
 
-21. The first local-defect rungs
+## 21. The first local-defect rungs
 
 Put c₀=1−3log₃(5/4). Then 3ε<c₀<4ε. If a ternary-free y has stable defect below c₀, it is necessarily y=2^r with 0≤r≤3, and δ_st(y)=rε. Proof: take a stable optimal representative 3^s y (a positive power of three when y=1). Every optimal additive-root atom F≥5 has defect at least c₀: a unit smaller summand yields that bound, a smaller summand 2 gives at least 2−3log₃(5/3)>c₀, and a smaller summand ≥3 gives at least 3−κ. Thus the flattened product consists only of 2,3,4; their costs are canonical. The defect budget bounds the binary exponent as stated.
 
@@ -300,7 +300,7 @@ Exact criterion at threshold one. For a prime set of odd primes excluding 3, A(P
 
 Two more exact singleton examples follow without enumerating formula trees. For p=11, ord₁₁(3)=5 and e₁₁=1; −1 does not belong to the subgroup, but −2⁻¹≡5≡3³ mod11. Thus Θ({11})=1+ε. For p=13, ord₁₃(3)=3 and e₁₃=1. Neither −1 nor −2⁻¹≡6 belongs to {1,3,9}, but −4⁻¹≡3 does. Thus Θ({13})=1+2ε. These are limiting thresholds rather than finite valuation complexity equalities.
 
-22. Unbounded joint thresholds and cyclotomic growth
+## 22. Unbounded joint thresholds and cyclotomic growth
 
 Let P_m be the prime support of 3^m−1 (which never contains 3). Use the sharp digit theorem s₃(n)≤K2^{δ(n)} established in the companion manuscript and used in §11. For every positive multiple n of 3^m−1, s₃(n)≥2m. To prove this, view its ternary digits as tokens of weight 3^j; reduce positions modulo m, preserving residue and token count. Whenever a cyclic position contains at least three tokens, replace three by one at the next cyclic position. Each operation decreases token count by two and never leaves zero tokens. Termination yields digits in {0,1,2} at positions 0,…,m−1, giving a positive multiple of 3^m−1 of size at most 3^m−1. It must equal that modulus, with all digits two. Thus the initial token count was at least 2m.
 
@@ -316,11 +316,11 @@ Proof of upper bound. Factor 3^{2^t}−1=2∏_{i=0}^{t−1}(3^{2^i}+1). The i=0 
 
 In particular the supremum of Θ(P) over finite sets of primes excluding 3 is infinite. This is a family of unbounded joint defect obstructions, not a linear lower bound for pure powers of two: their endpoint support stays {2}. The result depends on the earlier universal digit-sum bound for its sharp lower coefficient. The upper bound, attainment theorem, and first-rung classifications are elementary independently of that bound. No new computation or publication novelty check was performed.
 
-23. Research direction
+## 23. Research direction
 
 The next problem is to derive comparably growing arithmetic constraints from the interior of an optimal smooth-endpoint correction forest, where the endpoint itself has fixed prime support. The local threshold and residue compression theories now give exact finite invariants for any specified joint congruence obstruction; the missing link is to force growing families of such constraints in hypothetical saving constructions. The existing sublinear order-packing obstruction still applies, and no unrestricted power conjecture is resolved.
 
-24. Private-prime rigidity and sharper threshold convergence
+## 24. Private-prime rigidity and sharper threshold convergence
 
 Fix a finite nonempty set P of primes excluding 3. Write Θ=Θ(P), ε=2−3log₃2, and let precision demands j_p be positive integers. Define m_P(j⃗)=inf{δ(n):n>1, p^{j_p}|n for every p∈P}. This extends the diagonal function m_P(j) of §17. The earlier partition theorem and compression/attainment result are used below. All new arguments are analytic.
 
@@ -344,7 +344,7 @@ Assign each p to a high-precision atom, necessarily assigning the private prime 
 
 For equal demands j_p=j this is O_P(p_min^{−j}), where p_min=min P. In particular it improves O_P(2^{−j/N}) to O_P(2^{−j}) when 2∈P, and is stronger for all-odd P. The strict inequality follows by choosing an attained minimizing partition and compatible pairs, then choosing large stable exponents with all assigned divisibilities: every unit or nonunit correction has strictly positive E_i. The product has displayed defect <Θ. The infimum at finite precision is attained by the compression theorem of §20, or by the well-order argument below.
 
-25. Near-threshold normal form and a fixed ternary core
+## 25. Near-threshold normal form and a fixed ternary core
 
 25.1 Well-ordering directly from forests
 
@@ -372,7 +372,7 @@ n/(Y_P3^m)=3^{E/3}=1+O_P(Σ_{p∈P}p^{−j_p}), with n>Y_P3^m.
 
 This identifies a single asymptotic ternary ray shared by every near-optimal architecture, regardless of how the primes are partitioned. It is substantially stronger than a mere defect lower bound.
 
-26. Exact finite-precision reduction and automatic optimality
+## 26. Exact finite-precision reduction and automatic optimality
 
 For sufficiently large demands, m_P(j⃗) is attained by the finite binomial-product templates of §25. For a fixed optimal partition and its minimizing d_S values, impose v_S≥v_min(S,d_S), where this lower cutoff ensures both stabilization and y_S3^{v_S}≥d_S. Set M=∏p^{j_p}, R=ord_M(3). The product must be zero modulo M. Replacing any v_S by the least representative ≥v_min in its class modulo R preserves this product congruence, preserves the stable displayed cost formula and weakly lowers displayed defect. Thus for computing m_P(j⃗) it suffices to consider v_min≤v_S<v_min+R.
 
@@ -386,11 +386,11 @@ For P={2}, the earlier exact threshold is θ=6−3log₃5, so L_P=6 and y_P=5. T
 
 For P={5,7}, Θ=1+ε=3−3log₃2<2, so the only optimal partition is the joint block. Uniqueness gives y=2, L=3, and C_st(2)=2; thus d=1. Let v_j be the least nonnegative joint solution of 3^v≡−2⁻¹ modulo 5^j and 7^j. It exists by lifting and is a single class modulo 12·5^{j−1}·7^{j−1}, with v_j≡7 mod12. For all sufficiently large equal precisions j, m_{ {5,7} }(j)=1+ε−3log₃(1+1/(2·3^{v_j})), and all minimizers are 3^t(1+2·3^{v_j}), with exact cost 3t+3v_j+3. This is an exact structural and finite-precision result, not an enumeration of the exponent solutions.
 
-27. Research implications
+## 27. Research implications
 
 The joint threshold theory now gives exact limiting values in principle, a full-rate convergence bound, private-prime minimal covers, a uniform one-sided gap, a finite normal form and a single asymptotic ternary core. It also yields exact finite-precision optimization within a bounded set of binomial templates and automatic optimality. These results constrain the low-defect, high-divisibility regime. The smooth-power conjecture needs control when defect itself grows linearly in the binary exponent; all constants here depend on the fixed prime set and the finite limiting threshold, so the rigidity theorem cannot be extrapolated to that growing-defect regime without further work. No complexity search was run, no additional pure-power exponent is certified, and publication priority remains unverified.
 
-28. Smooth-part separation for bounded defect
+## 28. Smooth-part separation for bounded defect
 
 Let P be fixed, finite and disjoint from {3}; write n_P=∏_{p∈P}p^{v_p(n)} and n°=n/3^{v₃(n)}. Theorem: for fixed D≥0 and every σ>0, all sufficiently large n° with δ(n)≤D satisfy n_P<(n°)^σ. Equivalently ln n_P=o(ln n°), uniformly at fixed P,D. The result also holds for δ_st(n°)≤D by choosing a stable representative. It uses the classical p-adic Subspace Theorem; no effective height cutoff is supplied.
 
@@ -404,7 +404,7 @@ Cofactor corollary. If n=3^b n_P m with gcd(m,3∏P)=1 and δ(n)≤D, then ln m=
 
 External input: Schmidt–Schlickewei p-adic Subspace Theorem, e.g. Bombieri and Gubler, Heights in Diophantine Geometry, chapter 7; see the theorem and S-unit application in Towards a Schinzel–Wójcik theorem for number fields, European Journal of Mathematics (2025), https://link.springer.com/article/10.1007/s40879-025-00819-8. The elementary induction above is provided to address all possible degenerate subspaces explicitly.
 
-29. Quantitative precision bounds near a local threshold
+## 29. Quantitative precision bounds near a local threshold
 
 Use the finite normal form of §25 at a fixed P. We strengthen the bound of §24 by applying Yu's p-adic logarithmic-form theorem to its fixed binomial coefficients. The necessary external consequence is: for fixed p≠3 and fixed positive integers d,y, there is a constant B_{p,d,y} such that v_p(d+y3^v)≤B_{p,d,y} ln(v+2) for all integers v≥0. Proof: unequal valuations of d and y give a constant valuation; otherwise divide by p^u and apply Yu to α₁=3, α₂=−(y/p^u)/(d/p^u), with exponents v and 1, both bases p-adic units. The multiplicative form α₁^vα₂−1 never vanishes because the rational number α₁^vα₂ is negative. Its valuation differs from v_p(d+y3^v) by u. The logarithmic upper bound follows since all coefficient heights are fixed. The case v=0 is harmless. A published statement of the needed bound is Lemma 3.1 in Additive Diophantine Equations with Binary Recurrences, S-Units and Several Factorials, Results in Mathematics (2023), https://link.springer.com/article/10.1007/s00025-023-01871-0. No explicit constants are evaluated.
 
@@ -436,7 +436,7 @@ limsup_{j→∞} [ln ln(1/(Θ(P)−m_P(j)))]/j = ln2 for P={2}, and ln35 for P={
 
 Yu's estimate gives a strictly positive lower accumulation slope, but determining the exact liminf is a separate arithmetic question about the digits of these compatible p-adic exponents. No equidistribution claim is made.
 
-30. Defect surplus and redundant arithmetic atoms
+## 30. Defect surplus and redundant arithmetic atoms
 
 The private-prime theorem can be weakened to a useful bound valid at any fixed ceiling D≥Θ(P), not just near the threshold. Let n satisfy δ(n)≤D and p^{j_p}|n. Flatten an optimal formula, with s≤N=max(1,⌊D/ε⌋) non-three atoms. Assign every p to an atom with valuation at least j_p/N; for all demands sufficiently large, the assigned atoms meet the finite compatibility criterion. Let I be the set of selected atoms and S_i their nonempty assigned prime sets. Then |I|≤|P| and the correction errors of the selected atoms sum to at most K_{P,D}Σ_{p∈P}p^{−j_p/N}. This follows from bounded discarded summand size and the lower bound on each selected atom's height from any prime assigned to it.
 
@@ -446,11 +446,11 @@ Add the local threshold inequalities over I: Σ_{i∈I}δ(F_i)≥Σ_{i∈I}A(S_i
 
 Since each redundant atom costs at least ε, we obtain s≤|P|+floor((δ(n)−Θ(P)+E)/ε). More precisely, with an upper ceiling D, s≤|P|+floor((D−Θ(P)+E)/ε). This is a surplus law: additional nonternary factors not used to carry high arithmetic demands must be paid for by excess defect above the local threshold. It is valid for any fixed D, with constants and onset depending on D, and does not assume independent congruence conditions. Near the threshold it recovers the atom-count bound, while the stronger private-prime theorem gives the full precision rate.
 
-31. Remaining frontier
+## 31. Remaining frontier
 
 The new results reveal three regimes: arbitrary high valuation alone has a finite defect threshold; fixed bounded defect forces subpower smooth mass; near the minimal threshold the stronger finite templates force polylogarithmic smooth mass and doubly exponential convergence. The surplus law tracks the additional atoms outside the minimum cover. The missing step for the pure/mixed conjectures is an effective uniform bound when D increases proportionately with the exponent. The Subspace Theorem proof at fixed term count is not uniform enough to provide that. Publication priority for these applications remains unverified; no new complexity tables or finite exponent certificates were computed.
 
-32. Uniform binary-valuation charges in nested correction forests
+## 32. Uniform binary-valuation charges in nested correction forests
 
 This continuation addresses the growing-defect obstacle from §31. Unlike the fixed-D normal-form and Subspace Theorem arguments, the following inequalities are uniform in total defect. They use the exact correction-forest ledger of §3, the elementary odd-atom lemma of §14, and the local charge γ_T. No new complexity searches are used.
 
@@ -486,7 +486,7 @@ Theorem. If F=2^a3^b admits an ordinary optimal additive-root expression and a�
 
 For an optimal product for 2^a3^b, every outer additive-root atom is 2,3-smooth. Therefore each outer atom carrying at least j≥10 binary valuation costs ≥2−τ′_j; their charges are disjoint and can be combined with the ordinary defect floors on other atoms. This is an explicit restriction on the number of high-valuation outer factors, not a bound on their maximum binary valuation.
 
-33. General nested prime-set charge law
+## 33. General nested prime-set charge law
 
 Fix a finite nonempty P disjoint from {3}, cutoff T≥16, and sufficiently high common precision j. Put M=∏_{p∈P}p^j>T. Mark correction vertices F with M|F. Let l be the number of marked vertices having no marked descendants (regardless of their smaller summand), u the number of nonterminal marked unit vertices, and r the number of nonterminal marked nonunit vertices. Then, for a constant K_P depending only on P,
 
@@ -496,7 +496,7 @@ Proof. For a terminal marked vertex the additive threshold bound of §17.2 can b
 
 A variant valid without the high-precision onset replaces the terminal A(P) bound with any independently certified lower bound on δ(F), for instance log₂(2m/K) whenever 3^m−1|F by the cyclic digit theorem. With fixed T and M=3^m−1 sufficiently large, this gives a terminal charge growing as log₂ m, while every internal marked vertex still pays a positive root-plus-shield charge. Large jointly constrained terminal subtrees can therefore be charged simultaneously even when the total defect grows.
 
-34. Laminar arithmetic-cut envelope
+## 34. Laminar arithmetic-cut envelope
 
 There is an exact general way to combine local arithmetic lower bounds with the forest ledger, avoiding overlap even for different prime sets at different vertices. At each correction vertex i let b_i be any certified nonnegative lower bound for δ(V_i), λ_i^−≤λ_i a nonnegative charge lower bound, and σ_i the sum of ordinary defects of positive stopped factors in its retained multiplicative region. The actual defect obeys δ(V_i)=λ_i+σ_i+Σ_{j child of i}δ(V_j). Define bottom-up
 
@@ -506,11 +506,11 @@ Then δ(n)≥σ₀+Σ_{i root}L_i, where σ₀ is the external stopped defect. M
 
 Equivalently, the lower bound is the maximum over antichains A of correction vertices of σ₀+Σ_{i∈A} b_i+Σ_{j not in ∪_{i∈A} subtree(i)}(λ_j^−+σ_j). This follows by recursively choosing either the local subtree bound or the sum of its children's bounds and its own charge. The empty antichain uses all baseline charges. This formulation is a laminar cut optimization rather than the earlier arbitrary overlapping divisor-group packing; no local bound is counted twice. It can use prime-dependent thresholds, digit constraints, and independently established subtree complexity lower bounds in a single coherent certificate.
 
-35. Remaining obstacle and next target
+## 35. Remaining obstacle and next target
 
 The new nested charge bounds and near-saturation classification genuinely hold for growing defect. They do not force the number of high-precision retained vertices to grow linearly with the binary exponent; one large binary valuation could still be concentrated in a small number of subtrees. Also high-valuation subexpressions need not divide the endpoint. The next target is a lower bound on the number of expensive retained vertices, or a charge on the size of their hidden nonsmooth cofactors that survives subsequent additions. All results here are analytic and no additional pure-power exponent is certified. Publication priority remains unverified.
 
-36. Congruence obstruction for prime-index Mersenne divisors
+## 36. Congruence obstruction for prime-index Mersenne divisors
 
 This continuation replaces a search over divisor pairs by a uniform residue obstruction. It uses the elementary growth bound, correction-forest ledger, defect gap, quadratic reciprocity and Dirichlet's theorem. No finite complexity search is performed.
 
@@ -544,13 +544,13 @@ Proof. If δ₊(F)≥3+ε the inequality is automatic. Otherwise C(d)≤δ₊(F)
 
 Apply this to every divisor of 2^p−1 simultaneously. In a unit-root saving construction 2^p=1+∏F_i with additive-root atoms F_i, the necessary budget inequality is (3+ε−η)r≤εp−e−1−3log₃(1−2^{−p}) for sufficiently large selected p. This does not establish a contradiction for all partitions: a large factor may carry nearly all height at a constant cost, and the elementary minimum factor size 2p+1 already bounds the atom count by p/log₂(2p+1). The new information is the per-atom defect floor and its factorization-free derivation, not a claimed improvement to that asymptotic count.
 
-37. Composite indices: the full-order prime sector
+## 37. Composite indices: the full-order prime sector
 
 Let k be any positive integer, p an odd prime divisor of k, and ν=v_p(k). Suppose F>1 divides 2^k−1 and gcd(F,2^{k/p}−1)=1. For every prime q|F, its base-two order divides k but does not divide k/p. Hence v_p(ord_q(2))=ν and q≡1 mod p^ν. Every nontrivial divisor G of F is therefore odd and congruent to 1 mod p^ν (in particular mod p). The bounds of §36 apply throughout this entire divisor sector, including all outer additive atoms of its optimal constructions. The sector membership condition is checked by one gcd and needs no prime factorization. It is not a statement about all divisors of a composite-index Mersenne number. In particular one must not assume that every cyclotomic divisor is primitive without checking nonprimitive prime factors.
 
 Correction-forest consequence. If an additive-root divisor G in this sector has a unit correction G=1+Y, then p|Y. For a fixed forest cutoff T<p, the retained child Y cannot be a product solely of stopped factors ≤T. At least one further correction must occur in its retained subtree; indeed a p-divisible additive-root atom occurs among the outer factors of Y. The stronger quadratic-residue result charges that subtree as well as the parity constraint. This is a forced regional witness, rather than a lower bound inferred from the endpoint's order alone.
 
-38. General residue-class defect geometry
+## 38. General residue-class defect geometry
 
 38.1 An exact asymptotic invariant for every residue
 
@@ -578,13 +578,13 @@ with one fixed ternary-free y, a finite list of d having C(d)=L−C_st(y), and v
 
 Hence a general fixed-modulus residue class admits an exact asymptotic additive-root cost and a finite binomial description near that cost, analogous to the previous high-precision local threshold theory but with arbitrary residue targets. No explicit table of residues was computed.
 
-39. Outlook and dependencies
+## 39. Outlook and dependencies
 
 The strongest new elementary conclusion is the uniform charge 3+ε−η for every additive-root Mersenne divisor at all sufficiently large primes in a specified reduced progression. It exploits both a forced nonsquare residue and parity. Its direct limitation is that it pays a constant per factor and does not force the number of additive atoms to be linear in the index; it does not settle the conjecture. A future direction is to combine the residue-class invariants with multiscale constraints on retained child sizes and nested correction depths. The new fixed-modulus normal form relies on the earlier uniform forest count, compression and well-order proof; the growing-prime bounds need only the elementary ledger and the classical quadratic reciprocity and Dirichlet theorems. No publication priority, fresh complexity enumeration or new finite dyadic exponent certificate is claimed.
 
 Classical references: Jorge Morales, Topics in Number Theory, chapter 1, §§1.5 and related prime results, Cambridge University Press, DOI 10.1017/9781009760508.003; Jürgen Elstrodt, The Life and Work of Gustav Lejeune Dirichlet, discussion of Dirichlet's theorem, https://cims.nyu.edu/~tschinke/books/gauss-dirichlet/elstrodt-new.pdf.
 
-40. Uniform exponent-simplex counting
+## 40. Uniform exponent-simplex counting
 
 This continuation strengthens the growing-defect forest enumeration and derives density-one lower bounds along fixed-base powers. It uses the exact retained correction forest of §3 and, for stable defect only, the uniform stabilization estimate of §11. No new complexity enumeration or numerical certificate is used. Literature priority for these deductions is not asserted.
 
@@ -608,7 +608,7 @@ The right side tends to zero with c↓0. Choosing c sufficiently small proves th
 
 One explicit conservative bound: take T=6, γ>1/2, ε>1/10. The forest count proof gives q≤2D, m≤10D positive-defect stops, and summed correction cost M≤5D (since 3log₃2<2). The choices for fixed q,m are bounded by 4^{q+1} 2^{m+q} 6^m 2^{⌊M⌋+1} 3^{M/3}; summing over q,m introduces at most (2D+1)(10D+1) possibilities. Taking logs, the coefficient of D before this final factor is at most 2ln4+12ln2+10ln6+5ln2+(5/3)ln3<35. Using ln(1+x)≤x for the remaining factor yields the safe uniform K_6=50 in exp(K_6(D+1)). At c=1/100 the preceding entropy upper bound is less than 0.7, using γ>1/2. Hence N((ln X)/100,X)=O(X^{0.7}) and δ(n)≥(ln n)/100 for a density-one set. The constant is not optimized.
 
-41. Residue compression modulo powers of three
+## 41. Residue compression modulo powers of three
 
 Previous compression (§20) used moduli coprime to three and exponent reduction modulo the order. For moduli 3^m, we instead use saturation of exponents: 3^v≡0 mod 3^m whenever v≥m. Thus replacing v by min(v,m) preserves the residue of the forest polynomial, regardless of the other exponents. It also never increases displayed defect by multilinearity, although that extra property is not needed for the counting bounds below.
 
@@ -630,7 +630,7 @@ For y>1 choose n=y3^j at its least stabilization exponent j≤J, so δ(n)=δ_st(
 
 The logarithm is O_T(D+1)+(D/γ_T)ln(m+J+1), with J=O(2^D). This count is uniform in both m and D. It relies on the sharp digit-sum bound through the stabilization theorem, whereas the ordinary residue count is elementary independently of that result.
 
-42. Density-one defect bounds on exponential sequences
+## 42. Density-one defect bounds on exponential sequences
 
 Fix a positive integer base B>1 coprime to three. Let A≥1 be any integer coprime to three. Put r=ord₃(B)∈{1,2} and e=v₃(B^r−1). By LTE, for m≥e, ord_{3^m}(B)=r·3^{m−e}. Hence the residues A B^a modulo 3^m are injective as a varies over one full period of length R_m=r·3^{m−e}; this is a fixed positive proportion (depending on B) of all residues modulo 3^m.
 
@@ -654,11 +654,11 @@ The earlier stable bound δ_st(A B^a)≥(1−η)√(log₂ a) on a density-one s
 
 The same argument extends to exponent boxes for several fixed bases coprime to three. Freeze all but one coordinate, absorb their product into A, and use the uniform count in that coordinate; summing gives a relative exceptional proportion O(X^{−c}) in [1,X]^r. Any additional ternary exponent is arbitrary in the stable version. No independence of exponent coordinates is needed.
 
-43. Implications and limitations
+## 43. Implications and limitations
 
 The new entropy estimates operate with defect ceilings growing in height or in exponent. For arbitrary integers the exponent simplex yields a linear generic defect lower bound. For fixed-base exponential sequences, modular truncation yields ordinary defect at least order ln a/ln ln a for a density-one set, and stable defect at least order √(log₂ a), uniformly across all ternary multiples. These are distinct from the earlier order–defect theorem on divisors: here the lower bound concerns the endpoint itself. They remain sublinear in the binary exponent, and hence do not settle the pure or mixed conjectures. Improving the stable residue count is a natural next problem: the loss from D log m to D² comes from the bound J=O(2^D) on hidden ternary valuation, and a sharper method of counting normalized ternary-free residues could remove that loss. No numerical complexity searches, new finite power certificates or publication-priority claims are made.
 
-44. Exact 3-adic topology of bounded-defect cores
+## 44. Exact 3-adic topology of bounded-defect cores
 
 This continuation investigates the topology of integer values rather than the real defect spectrum. Write δ°(1)=δ_st(1)=0 for the formal multiplicative unit, and δ°(n)=δ(n) for n>1. Ordinary literal-one complexity remains C(1)=1. For D≥0 put U_D={n≥1:3∤n, δ°(n)≤D} and S_D={n≥1:3∤n, δ_st(n)≤D}, viewed as subsets of the 3-adic unit group. For negative D both sets are empty.
 
@@ -688,7 +688,7 @@ Pass to a fixed labelled stripped forest and a subsequence of constant or escapi
 
 This proof requires neither a uniform bound on hidden ternary valuation nor quantitative Diophantine results. Its compactness mechanism is positivity of the limit of the stripped correction forest. The existence of a bounded valuation over each individual fixed forest also follows by compactness, but this alone gives no improved uniform estimate as the defect ceiling grows.
 
-45. Exact local Cantor–Bendixson ranks and residue entropy
+## 45. Exact local Cantor–Bendixson ranks and residue entropy
 
 For either defect function d=δ° or d=δ_st on positive ternary-free cores, write E_D for the corresponding compact set. Iterating §44 gives E_D^{(k)}=E_{D−k}, so each y∈E_D has exact Cantor–Bendixson rank floor(D−d(y)) (rank zero means isolated in E_D). The entire space has largest point rank floor(D), attained at the formal unit; its next derivative is empty. The last nonempty derivative is the finite set E_{D−floor(D)}. These are exact arithmetic ranks, independent of the representation selected.
 
@@ -708,7 +708,7 @@ Around each preimage of y take an open neighborhood fixing every finite coordina
 
 For the lower bound, multiply y by the same products of k distinct unit corrections used in §45.1; their exponents tend to infinity with m, so all such products eventually lie in V. Subadditivity bounds the resulting ordinary or stable defect by d(y)+k≤D. Since y is a unit modulo 3^m, multiplying by it preserves the distinctness of the residues. The case k=0 uses y itself. This completes the exact local entropy theorem.
 
-46. Modular lower certificates and the next-defect gap
+## 46. Modular lower certificates and the next-defect gap
 
 For any 3-adic unit x, define b_m(x)=min{d(n): n positive ternary-free, n≡x mod 3^m}, using either ordinary formal-unit defect or stable defect. The minimum exists by the established real well-ordering of realized defects (with the unit included); there is always a positive representative. As m increases the sequence is nondecreasing.
 
@@ -718,7 +718,7 @@ There is also an exact gap for the next representative: for a positive ternary-f
 
 The modular bounds are theoretical: the topology does not itself supply the effective precision where equality first holds. For fixed defect and fixed modulus, earlier finite forest truncation supplies the finite residue computation in the ordinary case and bounded valuation supplies one in the stable case.
 
-47. Exponent-space interpretation and remaining uniformity problem
+## 47. Exponent-space interpretation and remaining uniformity problem
 
 The map (a mod2,a in Z₃)↦2^a is a topological group isomorphism from Z/2Z×Z₃ to Z₃^×, understood as the inverse limit of the bijections Z/(2·3^{m−1})Z→(Z/3^mZ)^× given by powers of 2. Pulling back the compact sets U_D,S_D gives countable compact subsets of the 3-adic exponent space with exactly the same derived-set hierarchy and local entropy exponents. This concerns allowable residues of all low-defect cores; it does not assert that all points of this pulled-back set are ordinary integer exponents or actual powers of two.
 
@@ -726,7 +726,7 @@ The established literature concerns real defect well-ordering and low-defect pol
 
 Research limitation. Exact local and global entropy exponents here hold for fixed D. The finite covering multiplicities, neighborhood radii and hidden valuation constants may grow rapidly with D. Thus the theorem does not yet eliminate the D² term in the growing-defect stable residue count of §41 or improve the √log a density-one stable bound to ln a/ln ln a. The subsequent §§48–50 improve its leading coefficient without removing the quadratic loss. A natural next target is quantitative control of the finite preimage covers and of the normalization map near its high-valuation strata. No numerical searches, new finite power certificates, or resolution of the pure/mixed conjectures are claimed.
 
-48. Valuation-jump normalization for positive correction forests
+## 48. Valuation-jump normalization for positive correction forests
 
 This continuation improves the growing-defect stable residue bound of §41.2 without using the stabilization-index estimate of §11. It isolates exact equality constraints when a partial evaluation gains ternary valuation. Ordinary low-defect polynomial representations are established in the literature (Altman, Integer Complexity: Representing Numbers of Bounded Defect, arXiv:1603.06122); the following normalization argument is a deduction from the uniform elementary forest count in §3. Publication priority for the new deductions is not established.
 
@@ -748,7 +748,7 @@ For k=0 interpret the factor as one. In particular this is ≤L·2^q, and for a 
 
 For a ternary-free y>1 at its first stabilization exponent j_*(y), every optimal representation of 3^{j_*}y has no external explicit power of three, since deleting one would attain stabilization earlier. Consequently its first stabilization index is the valuation of a stripped forest as above. In particular, a first stabilized representation with k jumps satisfies j_*(y)≤O_T(D+1)(1+Q/k)^k. This does not uniformly bound k by a constant. At growing D, if j_*≥exp(cD) for a fixed c>0 along a family, this inequality forces k=Ω_{T,c}(D): for k=o(D), k ln(1+Q/k)=o(D), contradicting the exponential size. Thus exponential hidden ternary valuation requires a positive proportion of exact parameter equalities.
 
-49. Improved uniform stable residue entropy
+## 49. Improved uniform stable residue entropy
 
 We now count normalized residues directly by the prefix procedure. Set c=log₂(3/2) and α=1/[4(1−c/2)]≈0.35335. The principal result is the following uniform estimate for m≥1, D≥0 and fixed T≥6:
 
@@ -774,7 +774,7 @@ For any fixed nonnegative integer k, restrict to stable cores admitting a defect
 
 In particular the zero-jump stratum has the same leading D ln m entropy as ordinary ternary-free values for D=o(m). More generally for D proportional to ln X/ln ln X and m comparable to ln X, the leading upper bound on log residue count is at most (k+1)D ln ln X/γ_T+o(ln X). This yields a conditional density-one bound on stable cores admitting bounded-jump optimal stabilized representations; it is not an unconditional bound on all stable defect.
 
-50. Quantitative consequence for mixed-power endpoints
+## 50. Quantitative consequence for mixed-power endpoints
 
 Let B>1 and A≥1 be integers coprime to 3. As in §42, ord_{3^m}(B) is comparable to 3^m with a constant depending on B, by LTE. Set m=floor(log₃ X). Then for a≤X the number of exponents whose residue A B^a belongs to a given residue set modulo 3^m is bounded by a constant depending only on B times the cardinality of that set (uniformly in A and the starting point of any length-X exponent interval).
 
@@ -790,6 +790,6 @@ This improves the leading constant one from §42.2 to approximately 1.6823. It l
 
 For the bounded-jump stratum of §49.2, take instead D_X=(1−η)ln X/[(k+1)ln ln X] and γ_T>1−η. The same residue argument shows that the number of a≤X with δ_st(A B^a)≤D_X and an optimal stabilized forest having at most k jumps is O_{B,k,η}(X^{1−c}). In particular, outside a density-zero set, a low-stable-defect core at that larger scale cannot admit such a bounded-jump optimum. The theorem does not imply that every low-defect core has a bounded-jump forest.
 
-51. Research limits and next questions
+## 51. Research limits and next questions
 
 The new mechanism turns an increase of ternary precision into an exact forced exponent, with an explicit bound on the hidden valuation in terms of how many such constraints occur. It improves the uniform stable residue entropy coefficient and the density-one mixed-power lower bound, and recovers the ordinary entropy scale for the zero-jump stratum. To remove the full quadratic loss one needs an additional restriction on the many non-increase steps between successive jumps, or on the existence of high-jump optimal forests. The present combinatorial estimate does not establish that restriction. The powers-of-two and mixed-power conjectures remain open; no new finite exponent certificate, search over expression trees, or publication-priority claim is made.

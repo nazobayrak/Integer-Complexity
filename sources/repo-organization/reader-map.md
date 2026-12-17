@@ -26,7 +26,7 @@ Navigation only; the linked proofs and their hypotheses are authoritative. This 
 
 - [Verification commands and coverage](../../verification.md): distinguishes recorded replays from historical author-reported computations; Python, Node and (for v30) C++17/GMP requirements.
 - [Source and archive register](../README.md): original proof dependencies, complete archive links and multipart inputs. Selected editable inputs in the tree are not necessarily complete replay archives.
-- [Cross-proof deductions](../../README.md#deductions-across-proofs): follow the individual proofs for assumptions and scope.
+- [Cross-proof deductions](../../intersections/): follow the individual proofs for assumptions and scope.
 - [Migration audit](../drive-migration/README.md): provenance, not a mathematical certification.
 
 The unresolved global task is to exclude every possible saving optimum, not merely a finite list of descendants or a bounded range of exponents. This map deliberately does not assign a blanket proof status to every chapter or infer that later work closes earlier obligations.

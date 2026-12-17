@@ -1,4 +1,10 @@
-# Proofs
+# Arithmetic trees
+
+[Theory index](../THEORY.md) · [Search all notes](../README.md#find-a-proof-without-loading-the-whole-repository)
+
+[Overview](README.md) · [Exact joint growth](general-arithmetic-theory-joint-gate-and-maximal-face-growth.md) · [Weighted phases and conflict filters](multi-resource-phase-injectivity/README.md) · [Reconstruction](../research-ops/consolidation-2026-12-15/structural-divisibility-and-reconstruction.md) · [State and feasibility](../research-ops/consolidation-2026-12-15/general-tree-state-and-feasibility.md)
+
+## Selected proofs
 
 - [Chapter XIX — Arithmetic Helly theory and higher-order local defect interactions](arithmetic-helly-higher-interactions-xix.md)
 - [Chapter XXIII — Shared-order graphs, symmetry and cycle constraints](arithmetic-order-graphs-xxiii.md)
