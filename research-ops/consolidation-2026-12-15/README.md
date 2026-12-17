@@ -15,18 +15,10 @@ Read by theorem, not by research pass. Proofs and reproducible evidence live wit
 | Target-specific deductions | [Ternary loss](../../intersections/ternary-loss-at-dyadic-roots.md), [atom degree](../../intersections/atom-degree-betti.md), [first-failure Betti](../../intersections/dyadic-betti-degree.md), [mixed saving budget](../../intersections/mixed-saving-budget.md) | Only use under the literal-one normalization, saving and minimality hypotheses specified in each source. |
 | Certificates | [Verification](../../verification.md), [pure powers](../../dyadic-certificates/README.md), [mixed powers](../../mixed-powers/README.md) | Certificate completeness and empirical replay are separate. Do not promote an open frontier to a theorem. |
 
-## Unified exact state lemma (deduction from the envelope recurrence)
-
-Fix a finite alphabet of positive integer leaf labels with declared nonnegative integral costs. Record exact leaf count (to ensure a finite recursion even at zero cost), exact total cost, gate counts, residue modulo M, and an actual maximal independent-set witness size in the conflict cograph. Costs are additive over children plus fixed nonnegative fees for each root operator. For a given state retain the largest attainable value.
-
-At an addition root the residue adds, gate and cost counters update additively with their root increments, and the witness size is either child's size. At a multiplication root the residue multiplies and witness sizes add. Enumerate all ordered leaf-count splits. For either rule, substituting the maximizing representative of each child state preserves all keys and cannot decrease the output (positivity). By induction on leaf count, the recurrence computes the exact maximum and an attaining witness. In particular one may take M to be the lcm of every required prime power; capped valuations then follow from the full residue, not vice versa. A magnitude threshold within a fully specified state is decidable by comparison to the maximum. An exact numerical equality query is NOT decided by this maximum.
-
-This extends the literal-one residue-face envelope to fixed weighted positive alphabets without identifying the declared cost with integer complexity. The fixed two-atom product fiber can be treated more efficiently by its affine interval/CRT theorem; the finite-state lemma is the general baseline, not an asserted speedup.
-
 ## Exact boundary of compression
 
 - For existence under an upper cost cap alone, with fixed grammar and residue, minimum-cost representatives suffice if all parent transitions depend only on that residue and costs add. Do not discard exact cost levels when the query requires an exact budget or a coupled resource.
-- For a magnitude threshold at fixed exact resource state, keep the maximum; for two distinct objectives with no monotone scalar ordering, keep nondominated attainable pairs or a proven sufficient state.
+- For a magnitude threshold keep the maximum. [Two-sided ranked closure](../../intersections/residue-face-envelope.md) also decides equality when the residue interval has at most twice the retained rank in slots. For two objectives without a monotone scalar ordering, keep nondominated pairs or a proven sufficient state.
 - For rank of a product phase relation with a joint additive cost cap, keep the distribution of right costs in each matching phase and the distinct positive prefix lengths. The Ferrers theorem proves this is sufficient; cheapest-only compression is not. Its example gives rank 2,4,2 as the cap increases.
 - For shared variables, independent child state substitution is valid only when it preserves the assignment of every shared variable. Store the boundary assignment or an exact compatibility relation. Independent feasibility, even all pairwise feasibility, fails: the exact-cost fiber example A=12, B=5, W=10, costs (2,1) reduces three tests to x>=2, x<=2 and x odd.
 

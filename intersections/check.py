@@ -13,18 +13,18 @@ def check_prices():
         assert fractional-integral == Fraction(max(0,min(v+w-u,u+w-v,u+v-w)),2)
 
 @cache
-def graphs(n):
+def graphs(n, alphabet, fees):
     """Enumerate actual graph edges independently of the face-size recursion."""
     if n == 1:
-        return {(1,0,())}
+        return {(a,c,0,()) for a,c in alphabet}
     rows = set()
     for i in range(1,n):
-        for a,g,ea in graphs(i):
-            for b,h,eb in graphs(n-i):
+        for a,c,g,ea in graphs(i, alphabet, fees):
+            for b,d,h,eb in graphs(n-i, alphabet, fees):
                 edges = ea + tuple((x+i,y+i) for x,y in eb)
                 cross = tuple((x,y) for x in range(i) for y in range(i,n))
-                rows.add((a+b,g+h,tuple(sorted(edges+cross))))
-                rows.add((a*b,g+h+1,tuple(sorted(edges))))
+                rows.add((a+b,c+d+fees[0],g+h,tuple(sorted(edges+cross))))
+                rows.add((a*b,c+d+fees[1],g+h+1,tuple(sorted(edges))))
     return rows
 
 def sizes(n,edges):
@@ -33,28 +33,50 @@ def sizes(n,edges):
     return {s.bit_count() for s in independent
             if all(s & (1<<i) or (s | (1<<i)) not in independent for i in range(n))}
 
-def check_envelopes(modulus,limit=6):
-    rows = [{}, {(0,1,1%modulus):1}]
-    for n in range(2,limit+1):
-        row = {}
-        for i in range(1,n):
-            for (g,s,_),a in rows[i].items():
-                for (h,t,_),b in rows[n-i].items():
-                    for count,size,value in ((g+h,s,a+b),(g+h,t,a+b),(g+h+1,s+t,a*b)):
-                        key=(count,size,value%modulus)
-                        row[key]=max(row.get(key,0),value)
-        actual={}
-        for value,count,edges in graphs(n):
-            for size in sizes(n,edges):
-                key=(count,size,value%modulus)
-                actual[key]=max(actual.get(key,0),value)
-        assert row==actual,(modulus,n)
-        rows.append(row)
-    if modulus==2:
-        assert rows[4][1,2,1]==3 and rows[4][1,2,0]==4
+def ends(values, rank):
+    ordered = sorted(values)
+    return set(ordered[:rank] + ordered[-rank:])
 
-if __name__=='__main__':
+
+def check_envelopes(modulus, limit, alphabet, fees, rank):
+    rows = [{}]
+    for n in range(1, limit+1):
+        row = {}
+
+        def insert(cost, gates, size, value):
+            key = cost, gates, size, value % modulus
+            row.setdefault(key, set()).add(value)
+
+        if n == 1:
+            for value, cost in alphabet:
+                insert(cost, 0, 1, value)
+        for i in range(1, n):
+            for (c,g,s,_), left in rows[i].items():
+                for (d,h,t,_), right in rows[n-i].items():
+                    for a,b in product(left, right):
+                        insert(c+d+fees[0], g+h, s, a+b)
+                        insert(c+d+fees[0], g+h, t, a+b)
+                        insert(c+d+fees[1], g+h+1, s+t, a*b)
+        row = {key: ends(values, rank) for key, values in row.items()}
+        actual = {}
+        for value, cost, gates, edges in graphs(n, alphabet, fees):
+            for size in sizes(n, edges):
+                key = cost, gates, size, value % modulus
+                actual.setdefault(key, set()).add(value)
+        assert row == {key: ends(v, rank) for key,v in actual.items()}, (modulus,n)
+        for key, values in actual.items():
+            if max(values)-min(values) < 2*rank*modulus:
+                assert row[key] == values
+        rows.append(row)
+    if modulus == 2 and alphabet == ((1,1),):
+        assert max(rows[4][4,1,2,1]) == 3 and max(rows[4][4,1,2,0]) == 4
+
+
+if __name__ == "__main__":
     check_prices()
-    for modulus in (1,2,3,5):
-        check_envelopes(modulus)
-    print('729 depth profiles and all graph profiles through six leaves verified.')
+    for modulus, rank in product((1,2,3,5), (1,2,3)):
+        check_envelopes(modulus, 6, ((1,1),), (0,0), rank)
+        check_envelopes(modulus, 4, ((1,0),(2,0),(4,2)), (1,3), rank)
+        full = {1+j*modulus for j in range(2*rank+1)}
+        assert ends(full, rank) == full - {1+rank*modulus}
+    print("729 prices and ranks 1–3 through six literal or four weighted leaves verified.")
