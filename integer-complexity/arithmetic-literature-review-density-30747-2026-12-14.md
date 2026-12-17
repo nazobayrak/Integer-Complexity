@@ -2,6 +2,8 @@
 
 Arithmetic Literature Review, 2026-12-14 UTC. This is an adaptation of [Konyagin–Oganesyan v2, §3](https://arxiv.org/html/2603.20876v2#S3), with the efficient decomposition from [Altman–Zelinsky, Theorem 4.4](https://arxiv.org/pdf/1207.4841#page=11). Subject to those cited inputs and the explicitly listed preceding estimates, the argument gives C(n)>3.074736 log₃ n on a set of natural density one, hence in particular the rounded-down 3.0747. It is neither pointwise nor a priority claim.
 
+The [consolidated density proof](leader-shell-density.md) uses the corrected census and rescales the M2 estimate below.
+
 ## Correction to the 3.0723 audit
 
 A new exact root recurrence through 3^10 gives leader counts in D₃ for m=1,...,10 equal to 0,0,4,14,18,19,18,16,16,15. In particular the six counts used by the [3.0723 note](https://github.com/nazobayrak/Integer-Complexity/blob/bd8c865b4caf34b194d3198caa1896c9c6602955/integer-complexity/arithmetic-literature-review-density-30723-2026-12-14.md) and imported by S14 were incorrect (the m=5 count is 18, not 14). The all-integer counts agree with the primary paper for shells 5,...,10. The recurrence checks all products and uses a proven cutoff for improving sums: some child of a sum of total cost <v has cost at most floor((v−1)/2), so by Selfridge its value is at most E(floor((v−1)/2)); either child can be tested without ordering by magnitude. Defect bin membership and efficient stripping are tested exactly. With corrected inputs C=220, λ=4/3 still passes the base and the 37 short-shell checks; the worst upper-sum/envelope ratio is now 0.600, not <0.586. The 3.0723 conclusion survives this correction. Use the separate [global leader anchor and m>=11 proof](https://github.com/nazobayrak/Integer-Complexity/blob/dbdb1136073824e667042274a6022a9b816d8229/integer-complexity/arithmetic-literature-review-density-leader-dependencies-2026-12-14.md); the new finite recurrence does not substitute for it.
@@ -106,5 +108,3 @@ const beta=R(1557,10000),[p,b]=beta;
 ok((C*b)**p<3n**b*p**p,"density");
 console.log({budgets:[B4,B5,B6].map(frac),base,all,trivial,pass,worst:[frac(mx[0]),...mx.slice(1)],extra,beta:[String(p),String(b)]});
 ~~~
-
-Drive reconciliation: the canonical project evidence register and current private migration ledger contain no equivalent density-retuning packet. No Drive edits. Next question: audit the P2 integral and discrete maximum as separate functions of k before reducing C further; current k=5 and k>=6 budgets are close enough that it matters.

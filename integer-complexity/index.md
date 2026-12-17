@@ -1,8 +1,13 @@
-# Proofs
+# Integer complexity
 
-> Part of the [Theory index](../THEORY.md). Use it to choose the right proof and evidence lane.
+[Theory index](../THEORY.md) · [Search all notes](../README.md#find-a-proof-without-loading-the-whole-repository)
 
-- [Density-one lower bound: 3.07968, current endpoint of the checked leader-shell chain](arithmetic-literature-review-density-307968-2026-12-14.md) (almost-all, not pointwise; [global low-bin leader proof](arithmetic-literature-review-density-leader-dependencies-2026-12-14.md), [corrected base census and sharper M2](arithmetic-literature-review-density-30747-2026-12-14.md), [historical 3.0723 parameter proof](arithmetic-literature-review-density-30723-2026-12-14.md))
+[Framework](integer-complexity-framework.md) · [Digits, shells and sparse factors](../research-ops/consolidation-2026-12-15/ternary-digits-growth-shells-and-sparse-factors.md) · [Ranked residues](ranked-residue-canonical-synthesis.md) · [Density transfer](leader-shell-density.md)
+
+## Selected proofs
+
+- [Additive heads from sparse divisor pairs and the cubic corollary](cubic-head-criterion/README.md)
+- [Density-one bounds and critical exponent transfer](leader-shell-density.md) (almost-all, not pointwise; [global low-bin leader proof](arithmetic-literature-review-density-leader-dependencies-2026-12-14.md), [corrected base census and sharper M2](arithmetic-literature-review-density-30747-2026-12-14.md), [historical 3.0723 parameter proof](arithmetic-literature-review-density-30723-2026-12-14.md))
 - [Repairing the quantifiers in the pure-power argument](additive-root-amplification.md)
 - [Affine activation averaging: frozen-factor reuse, exact interval counts, and optimal-cut DP](affine-activation-averaging.md)
 - [Affine chains in the integer-complexity problem](affine-chains-and-ternary-digits.md)
