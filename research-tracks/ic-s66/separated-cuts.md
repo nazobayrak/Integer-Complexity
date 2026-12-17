@@ -1,6 +1,6 @@
 # S66 follow-up: separated ports and prime-power cut profiles
 
-Merge with S66 README (blob 2fde499d0711a5e2435959b4666e32d035894e11) and the grounded cycle matrix from shared-circuits/four-copy-grounded-k4-minus-one-odd-2026-12-14.md. The OpenAI primary source (blob 0a77d073455e0aad605714aed0fc009598b633a6), proof of Theorem labelled thm:cut, already gives group-code cut rank |proj_S C||proj_T C|/|C| and credits Forney–Trott. We do not claim that general theorem as new. Specialization below permits computing separated-port profiles without materializing a tensor.
+Merge with S66 README (blob 2fde499d0711a5e2435959b4666e32d035894e11) and the grounded cycle matrix from [the grounded K4 theorem, row four](../../shared-circuits/grounded-k4.md). The OpenAI primary source (blob 0a77d073455e0aad605714aed0fc009598b633a6), proof of Theorem labelled thm:cut, already gives group-code cut rank |proj_S C||proj_T C|/|C| and credits Forney–Trott. We do not claim that general theorem as new. Specialization below permits computing separated-port profiles without materializing a tensor.
 
 Let C={(x,Ax)} over R=Z/q. Split ports into S=(input I, output J) and complement (Ic,Jc). Projection to S has cardinality q^|I| |im A[J,Ic]|: after fixing x_I, subtract A[J,I]x_I from y_J. Similarly the complementary projection has q^|Ic| |im A[Jc,I]|. Since |C|=q^d, the exact flattening rank, over any field, is
 
