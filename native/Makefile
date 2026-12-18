@@ -27,3 +27,5 @@ test: all $(BIN)/bounds_test
 	python3 test_native.py
 $(BIN)/refine: refine.cpp refinement.hpp proposals.hpp $(D)/opt29/factors.hpp $(D)/opt29/common.hpp bounds.hpp charges.inc unit_split.hpp | $(BIN)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -fopenmp $< $(LDLIBS) -o $@
+$(BIN)/laptop: laptop.cpp unit_split.hpp | $(BIN)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(LDLIBS) -o $@

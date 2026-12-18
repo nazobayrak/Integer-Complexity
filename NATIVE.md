@@ -91,3 +91,8 @@ The native tests compare every survivor ID for k=1–256 with the Python referen
 | Native proof at k=104, one end-to-end run per version, including fresh catalogue and replay | 50.6 s before block filtering | 31.2 s with block filtering |
 
 The screen retained the same 31,254 addends from 149,025 growth-compatible splits over 141–256. Both proof runs verified 64,470 negative rows at k=104. The divisor-pair rule closed 63 states there. These measurements compare the indicated programs on those inputs. They provide no Rust benchmark or extrapolation to proving k=141.
+
+## Standalone budgeted search through exponent 256
+
+Build with `make -C native bin/laptop`. Run `native/bin/laptop K [SECONDS [WORK [SMALL_TABLE]]]`.
+K ranges from 1 to 256. Defaults are 30 seconds, 2,000,000 work units and an exact small table through 256. The respective maxima are 86,400 seconds, 2,000,000,000 units and 10,000 entries. Setup counts against the limits. Each recursive decision, small-table addition and candidate split consumes work. Memoization uses memory proportional to completed search states. This standalone search tests budget 2K−1 by exhaustive additive and multiplicative splitting with integer-break bounds. It prints equality or a strict upper bound on completion, and UNKNOWN with exit status 2 upon exhaustion. It emits no replay certificate. Use the indexed proof engine for certificate searches through 175 and the fast screen for high-exponent candidate lists.
