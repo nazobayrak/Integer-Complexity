@@ -34,6 +34,31 @@ At k=140 and budget 279, 80 splits pass growth and 23 pass the digit bound. Regr
 
 Proof search applies the rule automatically and records certificate version IC18D2. Replay checks the unit branch and every unmerged branch. It continues to check IC18 and IC18D using their original rules.
 
+## Bounded refinement at k=140
+
+```sh
+./dyadic refine 140
+# Reuse a complete catalogue from a previous local run:
+./dyadic refine 140 12 /path/to/run/index
+```
+
+The first command generates a catalogue and prints its path. The optional depth is 0–20 and defaults to 12. Use a trusted, freshly generated defect-13/4 catalogue of depth at least max(4,2k−1). Generating the k=140 catalogue produced a 222 MiB file in 11.1 seconds on the test host.
+
+The output lists representative smaller addends. Choose a feasible additive witness with the smallest possible smaller addend a. Every summand exposed under its outer additions must be at least a, because otherwise reassociation could put that summand at the root. This lower limit propagates through addition. Inside a product each child starts again at 1. The program tests both operations and uses the complete catalogue inside the half-defect range. Outside that range it can enumerate proper product splits from a complete factorization checked by the existing witness verifier. Missing factorizations and exhausted bounds keep a candidate open. Work limits are 50,000 state expansions per root addend and 128 factor-list attempts per invocation. The `failed_factor_lists` count covers attempted lists that were unavailable or exceeded the divisor limit.
+
+| k=140 experiment | Remaining representative addends |
+|---|---:|
+| Unit regrouping | 13 |
+| Catalogue refinement only, depth 1 | 10 |
+| Catalogue refinement only, depth 4 | 7 |
+| Catalogue refinement only, depth 7 | 6 |
+| Catalogue refinement only, depths 9–20 | 5 |
+| Depth 12 with checked factor lists | 4 (1, 6, 8, 12) |
+
+The last run left three attempted lists unresolved. Time-limited factor proposals can vary by machine. Additive re-splitting of the 13 inputs, digit-bound shifts and multipliers up to 32, charge caps through 3^7, and fine residue maxima with second rank modulo 243 each gave zero additional exclusions in their respective k=140 comparisons. Refinement emits a case list. The proof command separately generates and replays whole-exponent certificates.
+
+Ordinary proof search also reuses an eligible-atom list along a paid quotient. Dividing by d and paying its cost c raises the squared index cutoff by the factor 3^c/d³ ≥ 1. Every candidate divisor of the child divides the parent. Search filters the parent list by the new cutoff and exact divisibility, and replay still reconstructs the full index query. A k=140 search capped at 12,000 states reused 1,427 scans. The capped run returned UNKNOWN. Full-proof speedup at k=140 remains unmeasured.
+
 ## Which mathematics the executable uses
 
 This audit covers the [consolidation at 93da5a2](https://github.com/nazobayrak/Integer-Complexity/tree/93da5a2), the [R3 research branch at 7d05b45](https://github.com/nazobayrak/Integer-Complexity/tree/7d05b45), and the linked dyadic methods. The broader repository has additional research tracks.

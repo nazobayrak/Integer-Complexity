@@ -116,6 +116,20 @@ public:
             }
         }
     }
+    // Paying c for d in n=d*b raises the squared defect-key cutoff
+    // by 3^c/d^3 >= 1. A child atom divides its parent, so all candidates
+    // for b are in the parent's list. Recheck the sharper child cutoff.
+    Hits quotient_hits(const Z& n,int t,const Hits& parent) const {
+        Hits result;
+        Z cube=power(n,3);
+        for(const auto& [a,c]:parent){
+            if(c>t-2 || a>=n || !isDivisor(a,n))continue;
+            int j=2*c-t;
+            if(power(a,6)*db.p3[max(0,-j)]>=cube*db.p3[max(0,j)])
+                result.emplace_back(a,c);
+        }
+        return result;
+    }
     Hits hits(const Z& n,int t)const{
         require(n<=cap&&t<=db.K,"atom index domain");
         Z threshold=power(n,3)*db.p3.at(2*db.K-t),cut;

@@ -75,10 +75,13 @@ struct Solver {
         if(un)return UNKNOWN;
         r.no=t;return NO;
     }
-    Result lightProduct(const Z& n,int t,Bound& r){
+    Result lightProduct(const Z& n,int t,Bound& r,const Hits* parent){
         Hits hits;Z source=0;Factors fs,ds;
 #ifdef DYADIC_NATIVE
-        hits=index->hits(n,t);
+        if(parent){
+            hits=index->quotient_hits(n,t,*parent);
+            ++stats["quotient_scans_reused"];
+        }else hits=index->hits(n,t);
         source=-(n+1);
 #else
         auto it=coneSource.find(n);auto i=it==coneSource.end()?ancestors.find(n,cones):cones.find(it->second);
@@ -95,10 +98,14 @@ struct Solver {
 #endif
         bool un=false;
         for(auto& [d,c]:hits){
+#ifdef DYADIC_NATIVE
+            Result z=possible(n/d,t-c,&hits);
+#else
             if(c>t-2)continue;
             int j=2*c-t;
             if(power(d,6)*db.p3[max(0,-j)]<power(n,3)*db.p3[max(0,j)])continue;
             Result z=possible(n/d,t-c);
+#endif
             if(z==YES){r.child=d;r.cost=c;return YES;}
             un|=z==UNKNOWN;
         }
@@ -172,7 +179,7 @@ struct Solver {
         if(un)return UNKNOWN;
         r.pivot=mark;return NO;
     }
-    Result possible(const Z& n,int t){
+    Result possible(const Z& n,int t,const Hits* parent=nullptr){
         if(t<1||n>db.M[t]||t<=seeded(n,'C'))return NO;
         if(n<db.small.size())return db.small[n.get_ui()]<=t?YES:NO;
 #ifdef DYADIC_NATIVE
@@ -190,7 +197,7 @@ struct Solver {
         if(a==YES){r.yes=t;r.child=0;r.cost=0;return YES;}
         if(over())return UNKNOWN;
         Z old=r.pivot;
-        Result z=t<=db.K&&n>=db.medium[t]?lightProduct(n,t,r):transfer(n,t,r);
+        Result z=t<=db.K&&n>=db.medium[t]?lightProduct(n,t,r,parent):transfer(n,t,r);
         if(z==YES){r.yes=t;return YES;}
         if(z==NO&&a==NO){r.no=t;return NO;}
         r.pivot=old;pending[key]=1;return UNKNOWN;

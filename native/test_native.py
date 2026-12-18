@@ -30,6 +30,9 @@ with tempfile.TemporaryDirectory() as tmp:
     frontier = data / "IC-141-additive-only-consolidation/check_reduction.py"
     assert output(launcher, "frontier") == output(sys.executable, frontier)
     output(binary / "catalogue", "32", work / "index", os.devnull)
+    assert json.loads(output(launcher,"refine","16","9",work / "index"))["survivors"] == []
+    shallow = subprocess.run([launcher,"refine","17","9",work / "index"],capture_output=True)
+    assert shallow.returncode and b"insufficient" in shallow.stderr
     tables = work / "envelopes"
     tables.write_bytes(output(binary / "envelopes", "roots", "32", "64", "81", "125", "243"))
     output(binary / "bounds_test", work / "index", env={**os.environ, "DYADIC_ENVELOPES": str(tables)})
