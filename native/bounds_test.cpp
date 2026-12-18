@@ -1,6 +1,7 @@
 // Compare the indexed query with a direct scan of every catalogue atom.
 #include "../packages/dag-v30-residual-closure/discovery/opt29/common.hpp"
 #include "bounds.hpp"
+#include "unit_split.hpp"
 int main(int argc, char** argv) try {
     require(argc==2,"expected depth-32 catalogue");
     constexpr int depth=32;
@@ -8,6 +9,15 @@ int main(int argc, char** argv) try {
     EligibleAtoms index(db,8192);
     DigitBound digit(depth);
     ResidueBounds residue(depth);
+    for(int n=2;n<=512;++n){
+        int unrestricted=INF, regrouped=INF;
+        for(int a=1;a<=n/2;++a){
+            int cost=db.small[a]+db.small[n-a];
+            unrestricted=min(unrestricted,cost);
+            if(!covered_by_unit_split(db.small,a))regrouped=min(regrouped,cost);
+        }
+        require(unrestricted==regrouped,"regrouping changed the least additive-root cost");
+    }
     size_t nonempty=0;
     for(int n=2;n<=8192;n+=7){
         int exact=db.small[n];

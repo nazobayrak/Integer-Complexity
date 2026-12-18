@@ -19,10 +19,20 @@ In a prebuilt Linux bundle, extract the archive and change into its directory. T
 ./dyadic prove 104 90 300000
 ```
 
-* **screen FIRST LAST** accepts 1 through 256. JSON gives the surviving smaller addends at each exponent and the total passing each test. Each survivor is an outstanding possibility for a first failure. The command defaults to 141–256.
+* **screen FIRST LAST [--regroup]** accepts 1 through 256. JSON gives the surviving smaller addends at each exponent and the total passing each test. Each survivor is an outstanding possibility for a first failure. The command defaults to 141–256.
 * **frontier** replays the exponent-141 regrouping arithmetic from four archived files. It assumes their published exclusion lists.
 * **prove K [SECONDS STATES]** creates a fresh directory under `dyadic-runs/` in the current directory and writes `proof.ic18`. It prints VERIFIED only after replay. It accepts 1–175. The catalogue generator supports depth 350 and the solver needs depth max(4,2k−1). Above the archive's certified endpoint of 140, this is an experimental search. The defaults are 90 seconds of search and 300,000 states. Preparation, replay and I/O add wall time. An unfinished search reports UNKNOWN and exits with code 2. Larger exponents can require gigabytes of memory and substantial disk space.
 * **replay K CERTIFICATE** regenerates the arithmetic inputs and checks a saved power certificate. For example, pass the printed run directory's `proof.ic18` as the second argument. Both proof commands assume the repository's defect-13/4 catalogue completeness theorem.
+
+## Unit-split experiment at k=140
+
+Run `./dyadic screen 140 140 --regroup` to list a sufficient set of additive cases for the proof. The default screen still lists every addend passing its numerical bounds.
+
+Suppose the smaller addend a is greater than one and its exact cost satisfies C(a)=1+C(a−1). A witness for a+b can then be regrouped as 1+((a−1)+b) at the same cost. It suffices to keep the unit split and omit each such a when deciding whether any additive witness exists. This transfers the obligation to the unit branch. The argument works at every target and budget for which those small costs are exact.
+
+At k=140 and budget 279, 80 splits pass growth and 23 pass the digit bound. Regrouping leaves 13 representative addends. In a separate one-state measurement of the native additive job generator, the same query queued 62 child jobs, down from 108 before regrouping. Job counts are taken before the children's digit tests. The experiment measured work counts and did not run a complete exponent-140 proof.
+
+Proof search applies the rule automatically and records certificate version IC18D2. Replay checks the unit branch and every unmerged branch. It continues to check IC18 and IC18D using their original rules.
 
 ## Which mathematics the executable uses
 

@@ -7,6 +7,7 @@
 #include <vector>
 #include <gmpxx.h>
 #include "charges.inc"
+#include "unit_split.hpp"
 using Z = mpz_class;
 
 int number(const char* s) {
@@ -18,7 +19,8 @@ int number(const char* s) {
     return v;
 }
 int main(int argc,char** argv) try {
-    if(argc!=3) throw std::invalid_argument("usage: dyadic-screen FIRST LAST");
+    const bool regroup=argc==4 && std::string(argv[3])=="--regroup";
+    if(argc!=3 && !regroup) throw std::invalid_argument("usage: dyadic-screen FIRST LAST [--regroup]");
     const int first=number(argv[1]), last=number(argv[2]);
     if(first>last) throw std::invalid_argument("first exceeds last");
     std::vector<Z> mx(2*last+1), powers(mx.size(),1);
@@ -47,7 +49,7 @@ int main(int argc,char** argv) try {
     const int ranks=std::size(charges);
     std::vector<Z> num(ranks),den(ranks);
     for(int i=0;i<ranks;++i){num[i]=charges[i][0];den[i]=charges[i][1];}
-    unsigned growth=0,total=0;
+    unsigned growth=0,digitsPassed=0,total=0;
     std::cout<<"{\"survivors\":{";
     for(int k=first;k<=last;++k){
         const Z n=Z(1)<<k;
@@ -83,12 +85,16 @@ int main(int argc,char** argv) try {
                 Z x=n-a;
                 if(powers[b]*den[s]<x*x*x*num[s]) continue;
             }
+            ++digitsPassed;
+            if(regroup && covered_by_unit_split(cost,a))continue;
             if(emitted) std::cout<<',';
             std::cout<<a;
             emitted=true;++total;
         }
         std::cout<<']';
     }
-    std::cout<<"},\"stages\":{\"growth\":"<<growth<<",\"digits\":"<<total<<"}}\n";
+    std::cout<<"},\"stages\":{\"growth\":"<<growth<<",\"digits\":"<<digitsPassed;
+    if(regroup)std::cout<<",\"regroup\":"<<total;
+    std::cout<<"}}\n";
     return !std::cout;
 } catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 2;}

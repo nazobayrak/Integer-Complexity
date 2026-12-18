@@ -2,6 +2,7 @@
 // discharge any exclusion, so they are unnecessary for this proof direction.
 #include "../packages/dag-v30-residual-closure/discovery/opt29/factors.hpp"
 #include "bounds.hpp"
+#include "unit_split.hpp"
 struct Negative { int budget; Z pivot; };
 using Key=pair<Z,char>;
 
@@ -19,8 +20,10 @@ int main(int argc,char**argv) try {
     require(bool(getline(in,line)),"missing header");
     istringstream header(line);
     int small,depth;
-    require(bool(header>>tag>>small>>depth)&&(tag=="IC18"||tag=="IC18D")&&small>=4&&small<=3000000&&depth==max(4,budget),"invalid header");
+    require(bool(header>>tag>>small>>depth)&&(tag=="IC18"||tag=="IC18D"||tag=="IC18D2")&&small>=4&&small<=3000000&&depth==max(4,budget),"invalid header");
     endrow(header);
+    const bool regroup=tag=="IC18D2";
+    const bool native=regroup||tag=="IC18D";
     Tables db(max(4,budget),small,argv[2]);
     require(db.K==depth,"wrong catalogue depth");
     FactorPool primes;
@@ -92,7 +95,7 @@ int main(int argc,char**argv) try {
         auto [it,inserted]=cache.try_emplace(n);
         if(inserted){
             int b=db.floorCost(n);
-            it->second=tag=="IC18D"?residue.lower(n,digit.lower(n,b)):b;
+            it->second=native?residue.lower(n,digit.lower(n,b)):b;
         }
         return it->second;
     };
@@ -100,7 +103,7 @@ int main(int argc,char**argv) try {
         return t<1||floor(n)>t||bound(n,'C')>=t;
     };
     auto ano=[&](const Z& n,int t){
-        return db.width(n,t)==0||bound(n,'A')>=t||(tag=="IC18D"&&residue.lower(n,t,true)>t);
+        return db.width(n,t)==0||bound(n,'A')>=t||(native&&residue.lower(n,t,true)>t);
     };
     for(const auto& [key,claim]:claims){
         const auto& [n,mode]=key;
@@ -109,7 +112,10 @@ int main(int argc,char**argv) try {
         if(mode=='A'){
             int width=db.width(n,t);
             require(width<=small,"incomplete sum range");
-            for(int a=1;a<=width;++a)require(no(n-a,t-db.small[a]),"open sum");
+            for(int a=1;a<=width;++a){
+                if(regroup && covered_by_unit_split(db.small,a))continue;
+                require(no(n-a,t-db.small[a]),"open sum");
+            }
         }else{
             require(ano(n,t),"missing additive exclusion");
             Factors ds;
@@ -119,7 +125,7 @@ int main(int argc,char**argv) try {
             if(pivot<0){
                 require(n>=db.medium[t],"outside atom coverage");
                 Hits hits;
-                if(tag=="IC18D" && pivot==-(n+1)){
+                if(native && pivot==-(n+1)){
                     hits=index.hits(n,t);
                 }else if(pivot==-1){
                     for(auto& a:ds)if(a>1&&a<n){
@@ -136,7 +142,7 @@ int main(int argc,char**argv) try {
                     if(i<=t-2&&power(a,6)*db.p3[max(0,t-2*i)]>=power(n,3)*db.p3[max(0,2*i-t)])
                         require(no(n/a,t-i),"open light atom");
                 }
-            }else if(tag=="IC18D"&&pivot==n){
+            }else if(native&&pivot==n){
                 vector<Z> ids;
                 for(const auto& a:ds){
                     if(a<=1||a*a>n)continue;

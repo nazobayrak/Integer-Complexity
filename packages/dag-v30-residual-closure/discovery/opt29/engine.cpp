@@ -1,6 +1,7 @@
 #include "factors.hpp"
 #ifdef DYADIC_NATIVE
 #include "../../../../native/bounds.hpp"
+#include "../../../../native/unit_split.hpp"
 #include "../../../../native/proposals.hpp"
 #endif
 #include "native_forest.hpp"
@@ -62,6 +63,9 @@ struct Solver {
         bool un=w>=(int)db.small.size();
         if(un)stats["width_limit"]++;
         for(int j=1;j<=w&&j<(int)db.small.size();j++){
+#ifdef DYADIC_NATIVE
+            if(covered_by_unit_split(db.small,j))continue;
+#endif
             if(over())return UNKNOWN;
             int l=db.small[j];if(l>=t)continue;
             Result z=possible(n-j,t-l);
@@ -267,8 +271,12 @@ int main(int argc,char** argv)try{
         if(r.mode=='C')tasks.push_back(r);
         else if(r.n>=2){
             int w=db.width(r.n,r.t);trunc=w>cfg.small;
-            for(int i=1;i<=min(w,cfg.small);i++)
+            for(int i=1;i<=min(w,cfg.small);i++){
+#ifdef DYADIC_NATIVE
+                if(covered_by_unit_split(db.small,i))continue;
+#endif
                 if(db.small[i]<r.t)tasks.push_back({'C',r.n-i,r.t-db.small[i]});
+            }
         }
         jobs.push_back({r,first,tasks.size(),trunc});
     }
@@ -323,7 +331,7 @@ int main(int argc,char** argv)try{
         factors.insert(e->used.begin(),e->used.end());
     }
 #ifdef DYADIC_NATIVE
-    cout<<"IC18D ";
+    cout<<"IC18D2 ";
 #else
     cout<<"IC18 ";
 #endif

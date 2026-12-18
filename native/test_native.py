@@ -22,6 +22,11 @@ with tempfile.TemporaryDirectory() as tmp:
     expected = output(sys.executable, data / "IC-residue-delta-and-multiplication-fibers/screen.py",
                       "--first", "1", "--last", "256")
     assert json.loads(output(launcher, "screen", "1", "256")) == json.loads(expected)
+    regrouped = json.loads(output(launcher, "screen", "140", "140", "--regroup"))
+    assert regrouped == {
+        "survivors": {"140": [1, 6, 8, 9, 12, 14, 15, 16, 18, 20, 21, 24, 27]},
+        "stages": {"growth": 80, "digits": 23, "regroup": 13},
+    }
     frontier = data / "IC-141-additive-only-consolidation/check_reduction.py"
     assert output(launcher, "frontier") == output(sys.executable, frontier)
     output(binary / "catalogue", "32", work / "index", os.devnull)
