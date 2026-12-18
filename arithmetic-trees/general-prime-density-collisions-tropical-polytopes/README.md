@@ -10,6 +10,8 @@ Let A be a product of two fresh leaves, B a product of three fresh leaves; repea
 
 They do NOT collide at the full zeta level. At p=2, the exact depth probabilities for K=0 and 1 are 1600/8192 and 2112/8192 for T, versus 200/1024 and 260/1024 for S. Convolve with an independent G with P(G=0)=1/2, P(G=1)=1/4. Thus P(V>=2)=371/512 for T, 372/512 for S. The two trees differ already modulo 4. This refutes rigidity of level-one densities, not the full distributional rigidity conjecture.
 
+The [recursive collision construction](../finite-prime-inversion.md#4-arbitrarily-long-agreement-at-every-prime) uses this pair to prescribe the first level of disagreement simultaneously at all primes.
+
 Enumeration over all reduced unordered trees through 15 leaves produced counts 1,1,1,2,3,6,10,20,37,74,144,295,594,1229,2540 (4957 total). There are 157 repeated polynomial signatures beyond their first occurrence (not a count of all unordered collision pairs). The first repeated signature in increasing leaf-count order occurs at 10 leaves, with the pair above; exhaustive only for the stated finite grammar/size range, no wider minimality claim.
 
 ## 2. Newton polytope and dual tree

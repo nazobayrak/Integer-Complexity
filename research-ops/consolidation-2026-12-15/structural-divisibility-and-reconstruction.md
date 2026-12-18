@@ -13,6 +13,7 @@ The following observations have different inputs and recover different data.
 | Full one-prime divisibility oracle | [Zero-slice reconstruction](../../arithmetic-trees/general-prime-structural-reconstruction-multiplicity/README.md) | A multiplicative LCA can be isolated as xy, with 2p-1 zeros in a two-variable slice; additive LCA slices are affine. |
 | Controlled weighted persistence | [Pair reconstruction](../../arithmetic-trees/general-prime-weighted-reconstruction-repeated-variable-torsion/README.md) | Give selected pair weight 1 and others 3; grade-one reduced Betti rank detects the edge. |
 | Unconditioned level-one densities | [Universal collisions](../../arithmetic-trees/general-prime-density-collisions-tropical-polytopes/README.md) | Not faithful, even at every prime. These collisions do not refute controlled-oracle reconstruction or full zeta rigidity. |
+| Exact unconditioned valuation histogram | [Finite determination](../../arithmetic-trees/finite-prime-inversion.md) | The level-one denominator counts reduced multiplications. Finitely many levels recover the law, recognize flat sums and reconstruct them. |
 | Full Newton polytope | [Exact support polytope](../../arithmetic-trees/general-prime-density-collisions-tropical-polytopes/README.md) | Its vertices are support indicators and identify the graph via co-occurrence. Integer decomposition concerns the support cone, not arbitrary cost semigroups. |
 
 For clarity the first two reconstruction theorems are independent inverse-observation mechanisms; retain both, cite cotree reconstruction only once. The zero-slice proof does not supply a polynomial query bound; the weighted theorem requires exact controlled Betti measurements.
@@ -30,6 +31,8 @@ Three state resolutions of the same coefficient object:
 3. [Local multiplicity](../../arithmetic-trees/general-prime-structural-reconstruction-multiplicity/README.md) at residue a equals the evaluation valuation floor for steps p; the tree-specific lower bound is essential. At all-one residue it is [uniform robustness](../../arithmetic-trees/joint-prime-robustness-and-finite-core-audit.md#2-prime-adic-perturbation-theorem-proved), whose difference valuation is max(1,r). Signed binary grids and squarefree steps give the same corresponding prime valuations. This is an equivalence of invariants under the stated hypotheses, not an equivalence to ordinary endpoint valuation.
 
 When there is no support cap, independent local prime minimizers can be combined by CRT if all lifts are available; with a common cap on changed leaves, independent minimizers need not use the same support. Neither fixed-divisor gcd nor formal local multiplicity determines the full distribution of valuations.
+
+For independent unrestricted progression increments, [exact modular images](../../arithmetic-trees/modular-images.md) upgrade the difference gcd to the full residue image on each permitted support. Minimum union of prime witnesses then gives the exact support price. Bounded menus and exponent schedules need their own feasibility tests.
 
 ## 3. Forcing and topology, distinct from numerical fixed-divisor profiles
 

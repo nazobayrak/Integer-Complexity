@@ -6,6 +6,8 @@
 
 ## Selected proofs
 
+- [Finite determination and reconstruction from prime divisibility](finite-prime-inversion.md)
+- [Exact modular images and minimum support](modular-images.md)
 - [Chapter XIX — Arithmetic Helly theory and higher-order local defect interactions](arithmetic-helly-higher-interactions-xix.md)
 - [Chapter XXIII — Shared-order graphs, symmetry and cycle constraints](arithmetic-order-graphs-xxiii.md)
 - [Chapter XXII — Cyclotomic covers, character-sum transparency, and symmetry-reduced Helly bounds](arithmetic-transparency-xxii.md)

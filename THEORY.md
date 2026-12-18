@@ -34,6 +34,7 @@ Check which cost is declared, which variables are independent or tied, and wheth
 | Question | Start with |
 |---|---|
 | Structure, prime valuations, and reconstruction | [Arithmetic-tree overview](arithmetic-trees/README.md) · [Canonical divisibility and reconstruction map](research-ops/consolidation-2026-12-15/structural-divisibility-and-reconstruction.md) · [Cograph support and integral packing](dyadic-theory/graph-theory-incidence-and-matroid-framework.md#1-the-cotree-and-graph-packing-duality) |
+| What can one prime reveal, and which residues can the leaves reach? | [Finite determination and flat reconstruction](arithmetic-trees/finite-prime-inversion.md) · [Exact modular images and minimum support](arithmetic-trees/modular-images.md) |
 | Growth, costs, and exact feasibility | [Weighted growth and near-efficient forms](arithmetic-trees/general-weighted-formula-normal-form-2026-12-15/README.md) · [Exact state and feasibility](research-ops/consolidation-2026-12-15/general-tree-state-and-feasibility.md) · [Two-sided ranked residue envelopes](intersections/residue-face-envelope.md) |
 | Robustness and prime-resource prices | [Prime-resource checkpoint](arithmetic-trees/prime-resource-checkpoint.md) · [Exact fractional prime-depth advantage](intersections/prime-depth-price.md) |
 | CRT, cut rank, Smith invariants, and shared slots | [Cross-track proof map](research-ops/consolidation-2026-12-15/README.md) · [Augmented incidence normal form](arithmetic-trees/vector-cycle-lattice-quotient/README.md) |
