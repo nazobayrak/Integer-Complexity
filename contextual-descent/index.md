@@ -1,4 +1,10 @@
-# Proofs
+# Contextual descent
+
+[Theory index](../THEORY.md) · [Search all notes](../README.md#find-a-proof-without-loading-the-whole-repository)
+
+[Descent map](../research-ops/consolidation-2026-12-15/contextual-descent-canonical-map.md) · [Correction, activation and extraction](../research-ops/consolidation-2026-12-15/correction-activation-and-extraction.md)
+
+## Selected proofs
 
 - [Adaptive affine-cut optimization for signed contextual window spectra](adaptive-affine-cut-optimization.md)
 - [Integer complexity: affine cut width, structural rigidity, and ternary precision](affine-cut-width-and-ternary-precision.md)

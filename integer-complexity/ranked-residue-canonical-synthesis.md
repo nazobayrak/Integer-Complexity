@@ -4,7 +4,7 @@ This replaces four separate active reading entries, not their historical files. 
 
 ## I. Exact ranked closure and projection
 
-The [monotone state composition theorem, Lemma 1](rank-residue-audit.md#2-the-ranked-residue-closure-theorem-proved) proves exact top-K truncation for positive increasing operations, invariant state keys and upward-closed eligibility. It includes residue coarsening and weighted exact-resource maxima (K=1). Lemma 2 gives triangular pruning i+j≤K+1. For a missing target, exclusion is exact if the list is short or the target exceeds its last entry. [Ranked algebra §§2–3](integer-complexity-ranked-residue-audit.md) gives the adaptive stopping rule and root-tail certificate. These tests do not transfer to arbitrary target-relative windows.
+The [monotone state composition theorem, Lemma 1](rank-residue-audit.md#2-the-ranked-residue-closure-theorem-proved) proves exact top-K truncation for positive increasing operations, invariant state keys and upward-closed eligibility. It includes residue coarsening and weighted exact-resource maxima (K=1). Lemma 2 gives triangular pruning i+j≤K+1. For a missing target, exclusion is exact if the list is short or the target exceeds its last entry. [Ranked algebra §§2–3](integer-complexity-ranked-residue-audit.md) gives the adaptive stopping rule and root-tail certificate. For independent positive operations with eligibility fixed by the keys, [two-sided truncation](../intersections/residue-face-envelope.md) also recovers narrow residue intervals. Arbitrary target-relative windows require a separate argument.
 
 ## II. Stronger concentration subsumes the earlier two-large-coordinate lemma
 

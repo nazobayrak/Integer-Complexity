@@ -1,6 +1,6 @@
 # S66: simultaneous collinear placement, grounded n=43
 
-Sources: pinned 311453dd72407c854ee722187da0d5eb500b1cb1 shared-circuits/grounded-k4-collinear-placement-optimum/README.md (blob aa45a3f163cf7734c9adce61044f31eb55fc2242); S66 separated-cuts.md; odd-n grounded family in shared-circuits/four-copy-grounded-k4-minus-one-odd-2026-12-14.md. We use the inherited exact collinear single-wire-product local-restriction theorem at unit spacing on six reduced ports. No physical helper-port geometry or leaf-count inference.
+Sources: pinned 311453dd72407c854ee722187da0d5eb500b1cb1 shared-circuits/grounded-k4-collinear-placement-optimum/README.md (blob aa45a3f163cf7734c9adce61044f31eb55fc2242); S66 separated-cuts.md; odd-n grounded family in [the grounded K4 theorem, row four](../../shared-circuits/grounded-k4.md). We use the inherited exact collinear single-wire-product local-restriction theorem at unit spacing on six reduced ports. No physical helper-port geometry or leaf-count inference.
 
 Choose n=43 (odd), with W=[[43,43,43],[-44,-43,130],[44,-130,43]]. det=1301825=25*7*7439. The upper-left 2x2 minor is 43; the lower-right 2x2 minor is 130^2-43^2=15051, coprime to 43 (remainder 1); entries have gcd 1. Hence Smith factors (1,1,1301825). In particular v5=2 and v7=1.
 

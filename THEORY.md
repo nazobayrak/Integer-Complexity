@@ -1,12 +1,13 @@
 # Theory index
 
-Start here for theorem statements, proof equivalences, current status, and replay evidence. This page routes to the source of record; it does not duplicate proofs or certify the results it links.
+Choose the row matching your assumptions. For notes beyond these selected links, [search the current checkout](README.md#find-a-proof-without-loading-the-whole-repository).
 
 ## Least-counterexample bounds
 
 | Question | Start with |
 |---|---|
 | What is certified, and what is open? | [Pure dyadic status](dyadic-certificates/README.md) · [Mixed-power status at all ternary heights](mixed-powers/README.md) · [Replay coverage](verification.md) |
+| How does regrouping reduce the exponent-141 search? | [R−2 residual tests](dyadic-certificates/IC-141-additive-only-consolidation/README.md#reduction-to-three-residual-tests) · [Divisor-pair theorem](integer-complexity/cubic-head-criterion/README.md) |
 | What does minimality force? | [Root classification and repair threshold](dyadic-theory/first-counterexample.md) · [Boolean deletion obstructions](dyadic-theory/combinatorial-minimum-counterexamples.md) · [Hard-halving defect](dyadic-theory/least-counterexample-hard-halving-defect.md) |
 | Which bounds apply to a saving candidate? | [Ternary valuation loss](intersections/ternary-loss-at-dyadic-roots.md) · [Mixed saving and atom budget](intersections/mixed-saving-budget.md) · [Atom degree and Betti obstructions](intersections/atom-degree-betti.md) · [Gate-sensitive Betti bound](intersections/dyadic-betti-degree.md) |
 | Can a local repair contradict minimality? | [Canonical contextual descent map](research-ops/consolidation-2026-12-15/contextual-descent-canonical-map.md) · [Correction, activation, and extraction](research-ops/consolidation-2026-12-15/correction-activation-and-extraction.md) |
@@ -21,10 +22,10 @@ This lane uses positive literal-one formulas without reuse.
 
 | Question | Start with |
 |---|---|
-| Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
+| Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Selected proofs](integer-complexity/index.md) |
 | Defect, digit sums, shell widths, and sparse factors | [Canonical digit and shell map](research-ops/consolidation-2026-12-15/ternary-digits-growth-shells-and-sparse-factors.md) · [Fixed-defect ranks](integer-complexity/fixed-defect-rank-shells.md) |
 | Exact residue screening or numerical equality | [Ranked-residue synthesis](integer-complexity/ranked-residue-canonical-synthesis.md) · [Budgeted congruence content](integer-complexity/budgeted-congruence-content-sieve.md) · [Joint support and activation](integer-complexity/joint-activation-dual-sieve.md) |
-| Almost-all bounds | [Density-one proof and dependencies](integer-complexity/arithmetic-literature-review-density-307968-2026-12-14.md), not a pointwise bound |
+| Almost-all bounds | [Density-one bounds and critical exponent transfer](integer-complexity/leader-shell-density.md) (conditional on the leader envelope) |
 
 ## Arithmetic-tree bounds
 
@@ -33,19 +34,25 @@ Check which cost is declared, which variables are independent or tied, and wheth
 | Question | Start with |
 |---|---|
 | Structure, prime valuations, and reconstruction | [Arithmetic-tree overview](arithmetic-trees/README.md) · [Canonical divisibility and reconstruction map](research-ops/consolidation-2026-12-15/structural-divisibility-and-reconstruction.md) · [Cograph support and integral packing](dyadic-theory/graph-theory-incidence-and-matroid-framework.md#1-the-cotree-and-graph-packing-duality) |
-| Growth, costs, and exact feasibility | [Weighted growth and near-efficient forms](arithmetic-trees/general-weighted-formula-normal-form-2026-12-15/README.md) · [Exact state and feasibility](research-ops/consolidation-2026-12-15/general-tree-state-and-feasibility.md) · [Residue-face envelope](intersections/residue-face-envelope.md) |
+| Growth, costs, and exact feasibility | [Weighted growth and near-efficient forms](arithmetic-trees/general-weighted-formula-normal-form-2026-12-15/README.md) · [Exact state and feasibility](research-ops/consolidation-2026-12-15/general-tree-state-and-feasibility.md) · [Two-sided ranked residue envelopes](intersections/residue-face-envelope.md) |
 | Robustness and prime-resource prices | [Prime-resource checkpoint](arithmetic-trees/prime-resource-checkpoint.md) · [Exact fractional prime-depth advantage](intersections/prime-depth-price.md) |
 | CRT, cut rank, Smith invariants, and shared slots | [Cross-track proof map](research-ops/consolidation-2026-12-15/README.md) · [Augmented incidence normal form](arithmetic-trees/vector-cycle-lattice-quotient/README.md) |
-| Reuse rather than formula trees | [Shared-circuit proof index](shared-circuits/index.md) · [Full arithmetic-tree proof index](arithmetic-trees/index.md) |
+| Weighted exponent phases | [Centered slack, anchors and subset sums](arithmetic-trees/multi-resource-phase-injectivity/README.md) · [Arithmetic-tree index](arithmetic-trees/index.md) |
 
 Weighted cost, robustness, tensor rank, wire cost and literal-one complexity are not interchangeable without a stated transfer theorem.
 
+## Shared circuits and tensor costs
+
+| Question | Start with |
+|---|---|
+| How many adders with reuse? | [Shared-adder obstructions](shared-circuits/index.md) · [One-modulus completeness](shared-circuits/AC-MERSENNE-005/README.md) |
+| Which shifts can cancel? | [Grounded K4 exponents and determinant variance bound](shared-circuits/grounded-k4.md) · [21-gate noninvertible exception](shared-circuits/four-copy-n4-noninvertible-exact-extremum-2026-12-14.md) |
+| What does wiring cost? | [Exact tree metric](shared-circuits/tree-metric-wire-cost/README.md) · [Robustness and diagonal restrictions](shared-circuits/index.md#wire-cost-and-robustness) |
+
 ## Evidence, archives, and work in progress
 
-- **Verified outcomes:** [Verification commands and scope](verification.md) · [Replay map](sources/repo-organization/replay-map.md) · [Replay code](code/) · [Data and tables](tables/).
-- **Preserved source material:** [Source register](sources/README.md) · [Extracted packages](packages/) · [Remaining archives](certificates/) · [Migration audit](sources/drive-migration/README.md) and [historical batch records](https://github.com/nazobayrak/Integer-Complexity/tree/880453b73450c919ad68649916ad7e9b046157d7/migration-audit) · [historical migration notes](https://github.com/nazobayrak/Integer-Complexity/tree/880453b73450c919ad68649916ad7e9b046157d7/migration).
-- **Full discovery:** [Consolidation log and canonical dependencies](research-ops/consolidation-2026-12-15/README.md) · [Pinned historical proof inventory](research-ops/consolidation-2026-12-15/proof-inventory.md) · [Current cross-track work](research-tracks/) · [Cross-track deductions](intersections/) · [Proof queue](research-ops/README.md).
+- **Verification** · [Verification commands and scope](verification.md) · [Replay map](sources/repo-organization/replay-map.md) · [Replay code](code/) · [Data and tables](tables/).
+- **Provenance** · [Source register](sources/README.md) · [Extracted packages](packages/) · [Remaining archives](certificates/) · [Migration audit](sources/drive-migration/README.md) and [historical batch records](https://github.com/nazobayrak/Integer-Complexity/tree/880453b73450c919ad68649916ad7e9b046157d7/migration-audit) · [historical migration notes](https://github.com/nazobayrak/Integer-Complexity/tree/880453b73450c919ad68649916ad7e9b046157d7/migration).
+- **Research** · [Canonical dependencies](research-ops/consolidation-2026-12-15/README.md) · [Current cross-track work](research-tracks/) · [Cross-track deductions](intersections/) · [Proof queue](research-ops/README.md).
 
-## How to add or consolidate work
-
-Route each new or reclassified result through the matching guide or its linked topical index. Cite one canonical proof with exact hypotheses, and link independent replays or strengthening results separately. Record evidence level: proof, exact finite replay, experiment, or conjecture/open obligation. When two proofs overlap, verify both implications before calling them equivalent; if only one direction holds, call it a specialization. Replace a redundant derivation with the canonical reference, not a second proof. Keep unique evidence, pinned history, and replay-local dependencies where they are.
+[How to update and consolidate proofs](README.md#update-a-result)

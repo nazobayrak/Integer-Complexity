@@ -1,4 +1,4 @@
-**Integer complexity of powers of two**
+# Integer complexity of powers of two
 
 What the construction tree forces, and where the proof stops
 
@@ -18,7 +18,9 @@ The sign contact order is exactly the robust valuation and the number of disjoin
 
 Sections 8a and 11a give a second exact test. After removing very small relative corrections from either odd operand, compare their discarded cost with the total gain on the boundary pieces whose values are not powers of two. One successful comparison on an unbounded subsequence suffices. All arguments here are symbolic. The literature audit distinguishes prior results and candidate deductions. Priority has not been established.
 
-**Shortest reading path** [1 Accounting](#base.1) [5 Odd operands](#transfer.1) [8a Frontiers](#frontier.1) [11a Equivalence](#test.1)
+[1 Accounting](#1-accounting) · [5 Odd operands](#5-odd-operands) · [8a Frontiers](#8a-frontiers) · [11a Equivalence](#11a-equivalence)
+
+## 1 Accounting
 
 Write $V(T)$ for the value and $\ell(T)$ for the leaf count. All unmarked logarithms below are base two. Set $$\kappa=\frac{3}{\log 3},\qquad \eta=2-\kappa,\qquad
  \gamma=2\log 3-3,\qquad g(T)=2\log V(T)-\ell(T).$$ The classical growth bound is $\ell(T)\ge\kappa\log V(T)$ <span style="color: accent"><span class="sans-serif">\[1\]</span></span>. One proof rotates $XY+Z$ to $X(Y+Z)$, weakly increasing value until all products are above all sums. Each resulting block of $m$ ones satisfies $m\le3^{m/3}$. Hence $g(T)\le\eta\log V(T)$. At $2^k$, $g(T)$ is the integer saving $e$.
@@ -96,6 +98,8 @@ Let $c_* = 1+3\log_3(9/10)>\eta$. For each subtree $T$ of the normalized witness
 
 Since $r\le h\le\log A$, (1) and (4) give the simultaneous constraint $$(\kappa+c_*)r-(c_*-\eta)f\le\eta k-e+\epsilon_k .$$ Thus the contact directions left over after extraction also use the very budget limiting $A$.
 
+## 5 Odd operands
+
 Let $a_n=C(2^n)$. Subadditivity and Fekete’s lemma give $$\alpha=\lim_{n\to\infty}a_n/n=\inf_{n\ge1}a_n/n,\qquad
  \kappa\le\alpha\le2 .$$ This principle appears for general powers in <span style="color: accent"><span class="sans-serif">\[3\]</span></span>, Proposition 3. In particular a saving $s$ at $k$ gives $2n-a_n\ge s\lfloor n/k\rfloor$ by multiplication and padding. Equality at every exponent is equivalent to $\alpha=2$. Even and odd exponents cannot sustain different rates.
 
@@ -166,6 +170,8 @@ Since $1/3<v<1/2$, $u_4\log x+v\log z$ is bounded by the larger of $\log x+\frac
 Evertse’s inequality <span style="color: accent"><span class="sans-serif">\[8\]</span></span> implies that a fixed number of signed integers supported on $\{2,3\}$ with no zero subsum have sum of magnitude $\gg_\varepsilon(\max |x_i|)^{1-\varepsilon}$ for any $\varepsilon>0$. Apply it to $2^p$ minus the summands of $M_p$, or to three times the summands of $L_p$ minus $2^p$. Both sums have magnitude one. The first has no zero subsum by positivity and size, and the second by divisibility by three. Thus $w(M_p),w(L_p)\to\infty$.
 
 Both slacks in (7) diverge. A failure would force *both* moment deficits $\Delta$ to be linear. Divergence of $S$ alone gives no linear comparison with $\Delta$.
+
+## 8a Frontiers
 
 Take *any* optimal display of $X=M_p$ or $L_p$. Put $\sigma=2-\alpha$ and $\xi_p=C(X)-\alpha\log X=o(p)$ by Section 5. A frontier stops at some nodes, splits products into both children, and may pass from a retained sum $A+B$ to $B$ only when $\log(B/A)\ge h$. Take $0<h\le p$. Allow stopping at the root. The boundary subtrees $Z$ have product $P$. Let $m$ be the number of pruned sums, $R_H$ their total loss, and $H=\sum_{Z\ {\rm not\ dyadic}}\log V(Z)$.
 
@@ -242,6 +248,8 @@ For fixed $\epsilon>0$ take the factors with $G(F)\ge\epsilon\log F$ and write $
 </div>
 
 The first-failure descent provides a separate way to finish. It needs one legal construction of $2^{k-j}$ costing less than $2(k-j)$ from that witness. Section 6 explains why one cannot transfer such a descent to every amplified display. The signed criterion isolates a logically sufficient and necessary statement. Its difficulty is still unknown.
+
+## 11a Equivalence
 
 To state the test without an unknown constant, fix any $0<\theta<1$, for example $1/2$. On either odd family use the frontier rule of Section 8a with $h=\theta p$. One may even impose a definite rule, such as splitting every product and following every eligible sum until reaching an ineligible sum or a terminal atom. For a frontier $\mathcal F$ write $D_{\mathcal F}$ for the total leaf cost of the smaller sides discarded *above* it. Costs inside the boundary pieces are separate.
 

@@ -14,4 +14,4 @@ Replace each literal one by a distinct variable. At a product the monomial suppo
 | How much ternary divisibility must one addition destroy in a saving tree? | [Valuation loss at a retained sum](../intersections/ternary-loss-at-dyadic-roots.md) |
 | How do the formula's gates interact with its graph faces? | [Joint gate and face growth](general-arithmetic-theory-joint-gate-and-maximal-face-growth.md) |
 
-[Full proof list](index.md) · [Prime price corollary](../intersections/prime-depth-price.md)
+[Selected proofs](index.md) · [Prime price corollary](../intersections/prime-depth-price.md)

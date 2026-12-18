@@ -2,7 +2,8 @@
   "nMax": 4096,
   "partitions": 40890,
   "strictCube": 12221,
-  "uniqueHead": 12221,
+  "strictPairs": 23628,
+  "uniqueHead": 23628,
   "sameCube": 45,
   "nonHeadAtEquality": 15
 }

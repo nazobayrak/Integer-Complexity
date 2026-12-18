@@ -1,29 +1,45 @@
 # Verification
 
-| Claim or finite check | Evidence in this migration |
+| Claim or finite check | Evidence and scope |
 |---|---|
 | $C(Q-2)\ge273$ and $C_+(Q-1)\ge274$ | Reference v30 replay completed with 2 queries, 0 unknown, 9,929 negative rows, 115 positive rows, 447 factorizations and 920 cones. Catalogue completeness is a mathematical input. |
 | $C((R-14)/3)\ge250$ and $C(R-14)\ge253$, $R=(Q-1)/72$ | Standalone Node checker with recursive prime witnesses. |
 | Prime minimum-multiple values and witness allocations | Three-prime minimum-multiple enumeration and four-prime hypergraph checker completed. The latter checked 6,561 allocation profiles and equal demands 1 through 12. |
-| Two intersection formulas | Exact comparisons at 729 depth profiles and independent graph enumeration through six leaves for moduli 1, 2, 3, 5. General proofs are in the Markdown notes. |
+| Prime prices and ranked residue envelopes | Exact comparisons at 729 depth profiles and independent graph enumeration through six literal-one leaves and four weighted leaves for ranks 1–3 and moduli 1, 2, 3, 5. |
 
 The cycle checker compares exact walk counts to independent binary Gaussian elimination through 10 variables, to the Wilson formula through 64 variables for degrees 1–34, and to direct paired multiplication through five symplectic pairs. The Betti checker enumerates 1,254 optimal profiles at values 2–256 and checks the rational threshold comparisons for the first-failure bounds.
 
 The atom-degree checker enumerates 711 normalized optimal states through value 256, retaining each full binary polynomial, atom counts and Betti number. It checks the exact rational thresholds for savings one, two and three.
 
-Run from the repository root with Python 3 and Node. The v30 checker also needs a C++17 compiler and GMP.
+## Consolidated replays
+
+| Source | What the replay checks |
+|---|---|
+| [Divisor pairs](integer-complexity/cubic-head-criterion/README.md) and [R−2](dyadic-certificates/IC-141-additive-only-consolidation/README.md) | Partition controls through 4096, parent regrouping and stored residual budgets. Child exclusions and completeness of the imported lists remain assumptions. |
+| [Grounded K4](shared-circuits/grounded-k4.md) | Six families, 659 direct profiles, symbolic carry bounds, dual-tree determinants and collision exceptions. Add **--legacy** for the original larger offset boxes. |
+| [Leader shells](integer-complexity/leader-shell-density.md) | Corrected census, finite induction budgets and rational bounds on the critical exponent. The analytic estimates remain inputs. |
+| [Weighted phases](arithmetic-trees/multi-resource-phase-injectivity/README.md) | 901 synthetic windows against exhaustive search, including equality of retained allocations for both mask implementations. |
+
+Run from the repository root with Python 3.9+ and Node 22+. The v30 checker also needs a C++17 compiler and GMP.
 
 ```sh
-python intersections/check.py
-python intersections/check_boolean_cycle.py
-python intersections/check_dyadic_betti.py
-python intersections/check_ternary_loss.py
-python intersections/check_atom_degree.py
-python code/prime_fractional_gap_check.py
-python code/prime_hypergraph_certificate.py
+python3 research-ops/find.py --check --archives
+(cd integer-complexity/cubic-head-criterion && node replay.js | cmp - results.json)
+(cd dyadic-certificates/IC-141-additive-only-consolidation && node replay.js | cmp - results.json)
+python3 dyadic-certificates/IC-141-additive-only-consolidation/check_reduction.py
+node code/grounded-k4.js
+node code/leader-shell-density.js
+node code/weighted-phase.js
+python3 intersections/check.py
+python3 intersections/check_boolean_cycle.py
+python3 intersections/check_dyadic_betti.py
+python3 intersections/check_ternary_loss.py
+python3 intersections/check_atom_degree.py
+python3 code/prime_fractional_gap_check.py
+python3 code/prime_hypergraph_certificate.py
 node dyadic-certificates/IC-141-R14-replay-2026-12-13.js
 cd packages/dag-v30-residual-closure
-python ref/Algorithms/dag14/v18/replay.py verified/joint verified/joint.cert
+python3 ref/Algorithms/dag14/v18/replay.py verified/joint verified/joint.cert
 ```
 
 [Source notes](sources/README.md) preserve theorem-specific dependencies and link to complete archived packages, including large multipart pure-power certificates. The original pure-140 induction and all-height mixed-84 computation retain the evidence level reported by their authors. Packages in the source tree contain editable algorithms and selected replay inputs. For runs that check a complete archive manifest, extract the corresponding original package into a clean directory. Shared-circuit claims use their own cost model.

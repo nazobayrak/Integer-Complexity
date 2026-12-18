@@ -1,4 +1,10 @@
-# Proofs
+# Dyadic theory
+
+[Theory index](../THEORY.md) · [Search all notes](../README.md#find-a-proof-without-loading-the-whole-repository)
+
+[First counterexample](first-counterexample.md) · [Orbit, derivative and relative Smith theory](spectral/orbit-derivative-relative-canonical-synthesis.md) · [Spectral notes](spectral/)
+
+## Selected proofs
 
 - [Arithmetic thermodynamics of expression trees](arithmetic-thermodynamics-of-expression-trees.md)
 - [Boolean incidence homology and higher 2-primary Smith layers](boolean-incidence-homology-and-higher-2-primary-smith-layers.md)
