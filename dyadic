@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd "$(dirname "$0")" && pwd)
+bin="$root/native/bin"
+usage() {
+  echo "Usage: ./dyadic screen [FIRST LAST] | frontier | prove K [SECONDS STATES] | replay K CERTIFICATE" >&2
+  exit 2
+}
+uint() { [[ $1 =~ ^[1-9][0-9]{0,8}$ ]]; }
+build() {
+  if [[ -f "$root/native/Makefile" ]]; then
+    make -s -C "$root/native" "$@" >&2
+  else
+    for target in "$@"; do
+      [[ -x "$root/native/$target" ]] || { echo "Missing executable $target" >&2; exit 1; }
+    done
+  fi
+}
+case "${1:-}" in
+  screen)
+    [[ $# == 1 || $# == 3 ]] || usage
+    build bin/screen
+    exec "$bin/screen" "${2:-141}" "${3:-256}" ;;
+  frontier)
+    [[ $# == 1 ]] || usage
+    build bin/frontier
+    exec "$bin/frontier" "$root/dyadic-certificates" ;;
+  prove|replay)
+    mode=$1
+    k=${2:-0}
+    uint "$k" && (( k<=175 )) || usage
+    if [[ $mode == prove ]]; then
+      (( $# >= 2 && $# <= 4 )) || usage
+      seconds=${3:-90}; states=${4:-300000}
+      uint "$seconds" && (( seconds<=86400 )) && uint "$states" || usage
+    else
+      [[ $# == 3 && -f $3 ]] || usage
+    fi
+    build bin/catalogue bin/replay bin/envelopes
+    if [[ $mode == prove ]]; then build bin/engine bin/target; fi
+    mkdir -p dyadic-runs
+    work=$(mktemp -d "dyadic-runs/k$k.XXXXXXXX")
+    echo "Run directory: $work" >&2
+    budget=$((2*k-1))
+    depth=$((budget < 4 ? 4 : budget))
+    # Rebuild the mathematical input from source for each independent run.
+    "$bin/catalogue" "$depth" "$work/index" /dev/null
+    export DYADIC_ENVELOPES="$work/envelopes"
+    "$bin/envelopes" roots "$depth" 64 81 125 243 > "$DYADIC_ENVELOPES"
+    if [[ $mode == replay ]]; then
+      exec "$bin/replay" "$k" "$work/index" "$3"
+    fi
+    # The engine accepts a decimal query. GMP prints the target exactly.
+    "$bin/target" "$k" > "$work/query"
+    "$bin/engine" --index "$work/index" --seconds "$seconds" --nodes "$states" --small 200000 --rho 30000 --rounds 100 --cheap-bits 64 < "$work/query" > "$work/proof.ic18"
+    exec "$bin/replay" "$k" "$work/index" "$work/proof.ic18" ;;
+  *) usage ;;
+esac

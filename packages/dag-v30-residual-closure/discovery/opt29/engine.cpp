@@ -1,4 +1,8 @@
 #include "factors.hpp"
+#ifdef DYADIC_NATIVE
+#include "../../../../native/bounds.hpp"
+#include "../../../../native/proposals.hpp"
+#endif
 #include "native_forest.hpp"
 #include "ancestor26.hpp"
 #include "direct27.hpp"
@@ -30,12 +34,25 @@ struct Solver {
     Solver(const Tables& d,const Config& c,const Cones& cs,FactorPool f,const Seed& sd):db(d),opt(c),cones(cs),seed(sd),pool(move(f)){}
     bool over(){return stats["states"]>=opt.nodes||Clock::now()>=pool.deadline;}
     int seeded(const Z& n,char mode){auto i=seed.find({n,mode});return i==seed.end()?0:i->second;}
+#ifdef DYADIC_NATIVE
+    ResidueBounds residue{db.K};
+    unique_ptr<EligibleAtoms> index;
+    set<Z> unavailable;
+    DigitBound digit{int(db.M.size())-1};
+#endif
     int lower(const Z& n){
-        auto it=floorMemo.find(n);int x;if(it==floorMemo.end()){x=max(db.floorCost(n),seeded(n,'C')+1);floorMemo.emplace(n,x);}else x=it->second;
+        auto it=floorMemo.find(n);int x;if(it==floorMemo.end()){x=max(db.floorCost(n),seeded(n,'C')+1);
+#ifdef DYADIC_NATIVE
+        if(n>=db.small.size())x=residue.lower(n,digit.lower(n,x));
+#endif
+        floorMemo.emplace(n,x);}else x=it->second;
         auto i=C.find(n);return max(x,i==C.end()?0:i->second.no+1);
     }
     Result add(const Z& n,int t){
         if(t<2||n<2||n>db.M[t]||t<=seeded(n,'A'))return NO;
+#ifdef DYADIC_NATIVE
+        if(residue.lower(n,t,true)>t)return NO;
+#endif
         Bound& r=A[n];
         if(t<=r.no)return NO;
         if(t>=r.yes)return YES;
@@ -56,6 +73,10 @@ struct Solver {
     }
     Result lightProduct(const Z& n,int t,Bound& r){
         Hits hits;Z source=0;Factors fs,ds;
+#ifdef DYADIC_NATIVE
+        hits=index->hits(n,t);
+        source=-(n+1);
+#else
         auto it=coneSource.find(n);auto i=it==coneSource.end()?ancestors.find(n,cones):cones.find(it->second);
         if(i!=cones.end())coneSource[n]=i->first;
         if(i!=cones.end()){
@@ -67,6 +88,7 @@ struct Solver {
             }
             source=-1;used[n]=fs;stats["factored_light"]++;
         }else{missing.insert(n);return UNKNOWN;}
+#endif
         bool un=false;
         for(auto& [d,c]:hits){
             if(c>t-2)continue;
@@ -83,10 +105,32 @@ struct Solver {
     // Alternatively it has one factor of defect <= half its total defect.
     Result transfer(const Z& n,int t,Bound& r){
         Factors fs,ds;
-        if(!pool.get(n,fs)){stats["unfactored"]++;return UNKNOWN;}
+        if(!pool.get(n,fs)){
+#ifdef DYADIC_NATIVE
+            if(over()||unavailable.count(n)||!external_factors(n,pool,fs)){
+                unavailable.insert(n);stats["unfactored"]++;return UNKNOWN;
+            }
+#else
+            stats["unfactored"]++;return UNKNOWN;
+#endif
+        }
         if(!divisors(fs,ds,opt.divs)){stats["divisor_limit"]++;return UNKNOWN;}
         used[n]=fs;stats["transfer"]++;
         if(n<db.cutoff(t,39,4))stats["above_9.75"]++;
+#ifdef DYADIC_NATIVE
+        vector<Z> ids;
+        for(const auto& d:ds){
+            if(d<=1 || d*d>n)continue;
+            if(lower(d)+lower(n/d)<=t)ids.push_back(d);
+        }
+        sort(ids.begin(),ids.end());
+        if(large_atom(n,ids)){
+            bool closed=true;
+            for(const auto& d:ids)
+                if(add(n/d,t-lower(d))!=NO){closed=false;break;}
+            if(closed){r.pivot=n;stats["divisor_pair_cuts"]++;return NO;}
+        }
+#endif
         struct Row {Z d,b;int lo,hi,half;};
         vector<Row> rows;
         map<Z,long> count;for(auto& p:fs)count[p]=0;
@@ -127,6 +171,9 @@ struct Solver {
     Result possible(const Z& n,int t){
         if(t<1||n>db.M[t]||t<=seeded(n,'C'))return NO;
         if(n<db.small.size())return db.small[n.get_ui()]<=t?YES:NO;
+#ifdef DYADIC_NATIVE
+        if(lower(n)>t)return NO;
+#endif
         if(t<=db.K&&n>=db.light[t])return db.lookup(n)<=t?YES:NO;
         Bound& r=C[n];
         if(t<=r.no)return NO;
@@ -227,6 +274,11 @@ int main(int argc,char** argv)try{
     }
     vector<unique_ptr<Solver>> engines;
     for(int i=0;i<cfg.threads;i++)engines.emplace_back(new Solver(db,cfg,cones,base,seed));
+#ifdef DYADIC_NATIVE
+    Z largest=0;
+    for(const auto& task:inputs)largest=max(largest,task.n);
+    for(auto& engine:engines)engine->index=make_unique<EligibleAtoms>(db,largest);
+#endif
     vector<Result> results(tasks.size(),UNKNOWN);
     map<string,long> stats;
     for(int round=0;round<cfg.rounds;round++){
@@ -270,7 +322,12 @@ int main(int argc,char** argv)try{
         primes.insert(e->pool.primes.begin(),e->pool.primes.end());
         factors.insert(e->used.begin(),e->used.end());
     }
-    cout<<"IC18 "<<cfg.small<<" "<<db.K<<"\n";
+#ifdef DYADIC_NATIVE
+    cout<<"IC18D ";
+#else
+    cout<<"IC18 ";
+#endif
+    cout<<cfg.small<<" "<<db.K<<"\n";
     map<Z,string> oldPrime;vector<string> oldOther;
     for(auto& line:inherited){if(line[0]=='P'){istringstream l(line);char a;Z p;l>>a>>p;oldPrime[p]=line;}else oldOther.push_back(line);}
     for(auto& [p,a]:primes){ostringstream l;l<<"P "<<p;for(auto& [q,e,w]:a)l<<" "<<q<<" "<<e<<" "<<w;oldPrime[p]=l.str();}

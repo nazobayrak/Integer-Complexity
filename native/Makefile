@@ -1,0 +1,27 @@
+CXX ?= g++
+CXXFLAGS ?= -O3 -std=c++17
+LDLIBS = -lgmpxx -lgmp
+D = ../packages/dag-v30-residual-closure/discovery
+BIN = bin
+all: $(BIN)/envelopes $(BIN)/target $(BIN)/screen $(BIN)/engine $(BIN)/catalogue $(BIN)/replay $(BIN)/frontier
+$(BIN):
+	mkdir -p $@
+$(BIN)/screen: screen.cpp charges.inc | $(BIN)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(LDLIBS) -o $@
+$(BIN)/catalogue: $(D)/catalog27.cpp | $(BIN)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(LDLIBS) -o $@
+$(BIN)/engine: $(D)/opt29/engine.cpp $(wildcard $(D)/opt29/*.hpp) bounds.hpp proposals.hpp charges.inc | $(BIN)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DDYADIC_NATIVE -fopenmp $< $(LDLIBS) -o $@
+$(BIN)/replay: replay.cpp $(wildcard $(D)/opt29/*.hpp) bounds.hpp proposals.hpp charges.inc | $(BIN)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DDYADIC_NATIVE -fopenmp $< $(LDLIBS) -o $@
+$(BIN)/frontier: frontier.cpp | $(BIN)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(LDLIBS) -o $@
+$(BIN)/target: target.cpp | $(BIN)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(LDLIBS) -o $@
+$(BIN)/envelopes: ../dyadic-certificates/IC-residue-delta-and-multiplication-fibers/envelopes.cpp | $(BIN)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(LDLIBS) -o $@
+$(BIN)/bounds_test: bounds_test.cpp $(D)/opt29/common.hpp bounds.hpp charges.inc | $(BIN)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -fopenmp $< $(LDLIBS) -o $@
+.PHONY: all test
+test: all $(BIN)/bounds_test
+	python3 test_native.py
