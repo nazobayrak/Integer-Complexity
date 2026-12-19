@@ -2,7 +2,7 @@
 from collections import Counter
 from fractions import Fraction as F
 from functools import lru_cache
-from math import prod
+from math import comb, prod
 
 LEAF = ("x", ())
 
@@ -12,9 +12,10 @@ def multisets(pool, budget, start=0):
         yield ()
     for i in range(start, len(pool)):
         cost, value = pool[i]
-        if cost <= budget:
-            for tail in multisets(pool, budget - cost, i):
-                yield (value,) + tail
+        if cost > budget:  # callers supply a pool sorted by cost
+            break
+        for tail in multisets(pool, budget - cost, i):
+            yield (value,) + tail
 
 
 def shapes(limit):
@@ -116,6 +117,50 @@ def check_tree(tree, m, p):
     return j, order
 
 
+def check_large_prime():
+    # Recover leading tail coefficients by centered digit extraction.
+    p = 2**61-1
+    total = 0
+    for m, tree in shapes(9):
+        total += 1
+        op, children = tree
+        h = max(1, m-2)
+        assert p > 2*(2*h+1)**m
+        tail = 1
+        for q, mass in enumerate(depth(tree, p, h), 1):
+            tail -= mass
+            scaled = tail * p**(q*m)
+            assert scaled.denominator == 1
+            n, digits = int(scaled), []
+            for _ in range(q*m+1):
+                digit = (n + p//2) % p - p//2
+                digits.append(digit)
+                n = (n-digit)//p
+            assert not n
+            if op == "*":
+                order = q
+                leading = comb(q+len(children)-2, len(children)-2)
+            else:
+                order = q*len(children)
+                leading = prod(comb(q+len(c)-2, len(c)-2) for _, c in children)
+            assert digits[::-1][:order+1] == [0]*order+[leading]
+    print(f"Leading tail coefficients at p=2^61-1: {total} reduced nonleaves")
+    depth.cache_clear()
+
+
+def check_mod8_example():
+    x = LEAF
+    p, q = ("*", (x, x)), ("*", (x, x, x))
+    r = ("+", (p, p, p))
+    a = ("*", (r, r))
+    b = ("*", (x, ("+", (p, q, ("*", (x, ("+", (p, p))))))))
+    for tree, num in ((a, 24180), (b, 24179)):
+        hist = counts(tree, 8)
+        assert [F(sum(hist[::m]), sum(hist)) for m in (2, 4, 8)] == [
+            F(207, 256), F(583, 1024), F(num, 65536)]
+    print("Seven gates: match modulo 4, zero probabilities differ by 1/65536 modulo 8")
+
+
 def check_pairs(p, max_h):
     def times(*trees):
         return "*", trees
@@ -178,6 +223,8 @@ def check_flat(p, limit):
 
 
 if __name__ == "__main__":
+    check_mod8_example()
+    check_large_prime()
     trees = list(shapes(6))
     assert len(set(t for _, t in trees)) == len(trees)
     for prime in (2, 3, 5):

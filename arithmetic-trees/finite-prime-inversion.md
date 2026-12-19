@@ -122,6 +122,6 @@ Consequently $\delta_{i+j}=w^3u^{i+j+1}\delta_i\delta_j>0$. The new sums have on
 
 For $h>1$ choose $i=\lfloor h/2\rfloor$ and $j=h-i$. The leaf counts obey $n_h=2(n_i+n_j)+4$, and multiplication counts obey $M_h=2(M_i+M_j)+5$. The leaf bound follows by induction using $2(i^2+j^2)\le h^2+1$. $\square$
 
-Thus no fixed number of levels, even observed at every prime, determines arbitrary reduced laws. For trees with **at most** $M$ multiplications the worst required depth grows at least on the order of $\sqrt M$, while Theorem 2 gives a quadratic upper bound. Closing that gap and deciding whether two distinct reduced trees can agree at *every* level remain open here.
+Thus no fixed number of levels, even observed at every prime, determines arbitrary reduced laws. For trees with **at most** $M$ multiplications the worst required depth grows at least on the order of $\sqrt M$, while Theorem 2 gives a quadratic upper bound. Closing that gap and deciding whether two distinct reduced trees can agree at *every* level remain open here. [Branch reconstruction](branch-reconstruction.md) excludes collisions at all levels through 20 multiplications and in several unbounded classes.
 
 [Exact finite checks](../code/check_prime_inversion.py) compare direct modular output counts, depth recurrences, reconstruction, flat collisions and the first separation of the constructed pairs.

@@ -46,4 +46,14 @@ cd packages/dag-v30-residual-closure
 python3 ref/Algorithms/dag14/v18/replay.py verified/joint verified/joint.cert
 ```
 
+## Extended reconstruction checks
+
+The [branch reconstruction proof](arithmetic-trees/branch-reconstruction.md) has two extended replays. The standard prime inversion checker above also tests the seven-gate example and large-prime reconstruction coefficients for 1,500 shapes. The C++17 scan checks 157,647,407 nonleaves and needs about 3 GiB of available memory. Supply a smaller limit such as 13 to the executable for a quick run. The Python check needs python-flint (tested with 0.9.0) and separates all 87,855 nontrivial branch types through 13 multiplications. Run with assertions enabled.
+
+```sh
+g++ -std=c++17 -O3 code/check_mod8_trees.cpp -o /tmp/check_mod8_trees
+/tmp/check_mod8_trees
+python3 code/check_branch_factors.py
+```
+
 [Source notes](sources/README.md) preserve theorem-specific dependencies and link to complete archived packages, including large multipart pure-power certificates. The original pure-140 induction and all-height mixed-84 computation retain the evidence level reported by their authors. Packages in the source tree contain editable algorithms and selected replay inputs. For runs that check a complete archive manifest, extract the corresponding original package into a clean directory. Shared-circuit claims use their own cost model.

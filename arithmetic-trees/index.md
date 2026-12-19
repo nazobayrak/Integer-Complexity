@@ -6,6 +6,7 @@
 
 ## Selected proofs
 
+- [Branch reconstruction, arbitrary depth and exact separation modulo 8](branch-reconstruction.md)
 - [Finite determination and reconstruction from prime divisibility](finite-prime-inversion.md)
 - [Exact modular images and minimum support](modular-images.md)
 - [Chapter XIX — Arithmetic Helly theory and higher-order local defect interactions](arithmetic-helly-higher-interactions-xix.md)

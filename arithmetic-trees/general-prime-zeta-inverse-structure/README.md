@@ -14,7 +14,7 @@ For a nonleaf reduced tree, its global zeta law at any one fixed prime determine
 
 At a multiplication root, its arity r>=2 is the order of the pole t=p by the previous structural asymptotic theorem. At a leaf or addition root the pole at p is simple. A leaf has no other pole.
 
-For a reduced addition root with k>=2 product children of arities r_i>=2, each D_i=(1−t/p)Z_i/(1−1/p) has smallest pole p of order r_i−1. The [canonical pole and minimum calculus](../general-prime-local-zeta-distributions/README.md#canonical-pole-and-minimum-calculus) gives D_root smallest pole p^k of order 1+Σ_i(r_i−2). Multiplying by the geometric generating function adds a simple pole at p and preserves the pole at p^k. Thus the second pole determines k and Σ_i r_i, completing the root inverse theorem. The individual child arities and full injectivity remain undetermined by this argument.
+For a reduced addition root with k>=2 product children of arities r_i>=2, each D_i=(1−t/p)Z_i/(1−1/p) has smallest pole p of order r_i−1. The [canonical pole and minimum calculus](../general-prime-local-zeta-distributions/README.md#canonical-pole-and-minimum-calculus) gives D_root smallest pole p^k of order 1+Σ_i(r_i−2). Multiplying by the geometric generating function adds a simple pole at p and preserves the pole at p^k. Thus the second pole determines k and Σ_i r_i, completing the root inverse theorem. The later [branch reconstruction theorem](../branch-reconstruction.md#1-all-arities-immediately-below-a-sum) recovers individual child arities from laws at infinitely many primes.
 
 ## 3. Complete all-prime reconstruction for a flat sum of pure products
 
