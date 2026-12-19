@@ -25,7 +25,8 @@ This lane uses positive literal-one formulas without reuse.
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Selected proofs](integer-complexity/index.md) |
 | Defect, digit sums, shell widths, and sparse factors | [Canonical digit and shell map](research-ops/consolidation-2026-12-15/ternary-digits-growth-shells-and-sparse-factors.md) · [Fixed-defect ranks](integer-complexity/fixed-defect-rank-shells.md) |
 | Exact residue screening or numerical equality | [Ranked-residue synthesis](integer-complexity/ranked-residue-canonical-synthesis.md) · [Budgeted congruence content](integer-complexity/budgeted-congruence-content-sieve.md) · [Joint support and activation](integer-complexity/joint-activation-dual-sieve.md) |
-| Almost-all bounds | [Density-one bounds and critical exponent transfer](integer-complexity/leader-shell-density.md) (conditional on the leader envelope) |
+| Almost-all bounds | [Atom series and the proposed 3.252 bound](integer-complexity/atom-series-density.md) · [Earlier leader envelope](integer-complexity/leader-shell-density.md) |
+| How many integers have small defect? | [Growing budgets and the critical series](integer-complexity/growing-defect-count.md) · [Fixed-budget shells](integer-complexity/fixed-defect-rank-shells.md) |
 
 ## Arithmetic-tree bounds
 

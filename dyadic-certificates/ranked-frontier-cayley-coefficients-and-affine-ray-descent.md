@@ -3,6 +3,8 @@ continuation of Ranked-residue-window-counting-2026-12-13.md and sparse-digit-ch
 
 **Status:** proved the leading coefficient in every fixed integer growth band, including a residue-sensitive formula and a valuation law; derived an exact band DP not requiring construction of low-defect covers; derived a finite recurrence for the eventual complexity of A·3^k+b. The conjectured complete second-band quasipolynomial is explicitly distinguished from the proved leading coefficient. No new exponent-141 closure. No literature-priority claim. The earlier Drive notes are preserved.
 
+For a joint limit with the budget growing, see [the cost band and the series limit](../integer-complexity/growing-defect-count.md#5-the-cost-band-and-the-series-limit).
+
 ## 1. The principal coefficient is a Cayley tree count
 Let C(n) be ordinary integer complexity, δ(n)=C(n)−3 log_3(n), and
 

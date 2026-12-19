@@ -2,9 +2,12 @@
 
 [Theory index](../THEORY.md) · [Search all notes](../README.md#find-a-proof-without-loading-the-whole-repository)
 
-[Framework](integer-complexity-framework.md) · [Digits, shells and sparse factors](../research-ops/consolidation-2026-12-15/ternary-digits-growth-shells-and-sparse-factors.md) · [Ranked residues](ranked-residue-canonical-synthesis.md) · [Density transfer](leader-shell-density.md)
+[Framework](integer-complexity-framework.md) · [Digits, shells and sparse factors](../research-ops/consolidation-2026-12-15/ternary-digits-growth-shells-and-sparse-factors.md) · [Ranked residues](ranked-residue-canonical-synthesis.md) · [Almost-all bounds](atom-series-density.md)
 
 ## Selected proofs
+
+- [Almost-all lower bounds from a convergent atom series](atom-series-density.md) (proposed 3.252 coefficient, with a short proof for 3.22)
+- [Growing defect budgets, cost bands and the series limit](growing-defect-count.md)
 
 - [Additive heads from sparse divisor pairs and the cubic corollary](cubic-head-criterion/README.md)
 - [Density-one bounds and critical exponent transfer](leader-shell-density.md) (almost-all, not pointwise; [global low-bin leader proof](arithmetic-literature-review-density-leader-dependencies-2026-12-14.md), [corrected base census and sharper M2](arithmetic-literature-review-density-30747-2026-12-14.md), [historical 3.0723 parameter proof](arithmetic-literature-review-density-30723-2026-12-14.md))

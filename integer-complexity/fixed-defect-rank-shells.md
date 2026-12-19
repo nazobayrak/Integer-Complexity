@@ -2,6 +2,8 @@
 
 Research continuation — 13 December 2026. Builds on `integer-complexity-ranked-residue-audit-2026-12-12.md` (Drive 1Ok0TVSADgxf17A5h4Iy6h8exAagxIASg), today's bounded-defect catalogue query note (1WsDCS-2b6AZ0i9nWo0-97fnC8kgX720gATZZ9VZuF0s), and the exponent-141 residual screens (1NmjT5AubIxQvVTl0M1mIiKhaOnR9bXHEoHeoYetiy7U). No new power-of-two endpoint closure is asserted. All lemmas below have proofs; publication priority for the shell recurrence and rank refinements is not established. Original files are unchanged.
 
+A [separate joint limit](growing-defect-count.md) treats growing sublinear defects without assuming uniformity in the fixed-budget constants.
+
 ## 1. Definitions and known input
 
 C(n) is integer complexity with C(1)=1. Selfridge's growth inequality is C(n) >= 3 log_3 n. Write budget defect b_l(n)=l-3 log_3 n, and intrinsic defect delta(n)=C(n)-3 log_3 n. For real D>=0 define the closed budget tail

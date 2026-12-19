@@ -1,5 +1,7 @@
 # Density-one bounds from the leader-shell envelope
 
+For a separate proof with a stronger almost-all coefficient, see the [atom series](atom-series-density.md). The shell estimates below retain their joint dependence on size and defect.
+
 For literal-one complexity, set $\delta(n)=C(n)-3\log_3 n$. A leader has no efficient factor of three to strip. Use bins $[(k-1)\sigma,k\sigma)$, shells $(3^{m-1},3^m]$, and $\sigma=12/25$. Below, plain $C=124$ is an envelope parameter. Write $\lambda=80/31$, $\tau=11/3$ and $U_B(k,m)$ for the number of leaders in the indicated bin and shell.
 
 **Scope.** The existing induction gives $C(n)>3.07968\log_3 n$ on a set of natural density one under the cited decomposition and estimates. The following transfer gives a stronger **conditional deduction** from the same envelope. The deduction has not had independent mathematical review. Powers of three preclude a pointwise reading.

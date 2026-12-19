@@ -17,6 +17,8 @@ The atom-degree checker enumerates 711 normalized optimal states through value 2
 |---|---|
 | [Divisor pairs](integer-complexity/cubic-head-criterion/README.md) and [R−2](dyadic-certificates/IC-141-additive-only-consolidation/README.md) | Partition controls through 4096, parent regrouping and stored residual budgets. Child exclusions and completeness of the imported lists remain assumptions. |
 | [Grounded K4](shared-circuits/grounded-k4.md) | Six families, 659 direct profiles, symbolic carry bounds, dual-tree determinants and collision exceptions. Add **--legacy** for the original larger offset boxes. |
+| [Atom series](integer-complexity/atom-series-density.md) | Exact complexity and efficient product ties through one million, unpruned recurrence through 5,000, outward bounds and both induction inequalities. |
+| [Growing defect](integer-complexity/growing-defect-count.md) | Ternary recovery from 2,882 prefixes, 2,294 weighted forest reconstructions and 36 nested pairs. The joint asymptotic uses the analytic proof. |
 | [Leader shells](integer-complexity/leader-shell-density.md) | Corrected census, finite induction budgets and rational bounds on the critical exponent. The analytic estimates remain inputs. |
 | [Finite determination](arithmetic-trees/finite-prime-inversion.md) | Direct modular counts and rational reconstruction on all 89 reduced nonleaves through six multiplications at 2, 3 and 5. Flat collision checks through 24 multiplications at 2, 3, 5 and 7. Direct residue counts for the recursive pairs through 180 leaves at 2 and 3, and 44 leaves at 5. |
 | [Mixed branches](arithmetic-trees/mixed-branch-inversion.md) | Leading differences for 6,959 pairs of flat sums through 16 multiplications. Exact tail interpolation for 247 nonpure products through eight multiplications. |
@@ -31,6 +33,8 @@ python3 research-ops/find.py --check --archives
 (cd dyadic-certificates/IC-141-additive-only-consolidation && node replay.js | cmp - results.json)
 python3 dyadic-certificates/IC-141-additive-only-consolidation/check_reduction.py
 node code/grounded-k4.js
+python3 code/check_atom_series.py
+python3 code/check_forest_prefix.py
 node code/leader-shell-density.js
 node code/weighted-phase.js
 python3 intersections/check.py
