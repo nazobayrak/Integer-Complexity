@@ -38,7 +38,7 @@ If there is a nonpure product, let $e$ be the least excess arity among nonpure p
 
 At a product, divide out the known geometric factors. The remaining series is 1 exactly when all children are leaves. In case 1 any remaining nontrivial series is the sole sum child's series. In case 2 it is $D_A^b$ for $b$ copies of a sum $A$. Its constant coefficient is $B_A(w)^b$. The presence of a pure binary product makes $B_A$ vanish to order exactly one at $w=0$, since the linear terms of the binary products add with positive coefficients. This gives $b$. The series root is unique with positive constant coefficient at each prime. In either case the arity supplies the remaining leaf count. Repeat on the recovered children. $\square$
 
-The two rules are separate promises. Arbitrary mixtures of unrelated nonpure shapes at the same sum remain outside this proof.
+The two rules are separate promises. For sums of several unrelated nonpure shapes, [mixed branch inversion](mixed-branch-inversion.md) identifies which children extend further and gives a separate reconstruction criterion.
 
 **Finite version of Sections 1 and 2.** For a tree with $M\ge1$ multiplications put $H=\max(1,M-2)$. One exact histogram through level $H$ at any prime
 

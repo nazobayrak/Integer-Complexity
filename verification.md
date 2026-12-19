@@ -19,6 +19,7 @@ The atom-degree checker enumerates 711 normalized optimal states through value 2
 | [Grounded K4](shared-circuits/grounded-k4.md) | Six families, 659 direct profiles, symbolic carry bounds, dual-tree determinants and collision exceptions. Add **--legacy** for the original larger offset boxes. |
 | [Leader shells](integer-complexity/leader-shell-density.md) | Corrected census, finite induction budgets and rational bounds on the critical exponent. The analytic estimates remain inputs. |
 | [Finite determination](arithmetic-trees/finite-prime-inversion.md) | Direct modular counts and rational reconstruction on all 89 reduced nonleaves through six multiplications at 2, 3 and 5. Flat collision checks through 24 multiplications at 2, 3, 5 and 7. Direct residue counts for the recursive pairs through 180 leaves at 2 and 3, and 44 leaves at 5. |
+| [Mixed branches](arithmetic-trees/mixed-branch-inversion.md) | Leading differences for 6,959 pairs of flat sums through 16 multiplications. Exact tail interpolation for 247 nonpure products through eight multiplications. |
 | [Modular images](arithmetic-trees/modular-images.md) | All supports and targets in 1,024 three-leaf cases, plus signed, composite and sharpness examples. |
 | [Weighted phases](arithmetic-trees/multi-resource-phase-injectivity/README.md) | 901 synthetic windows against exhaustive search, including equality of retained allocations for both mask implementations. |
 
@@ -38,6 +39,7 @@ python3 intersections/check_dyadic_betti.py
 python3 intersections/check_ternary_loss.py
 python3 intersections/check_atom_degree.py
 python3 code/check_prime_inversion.py
+python3 code/check_mixed_branches.py
 python3 code/check_modular_images.py
 python3 code/prime_fractional_gap_check.py
 python3 code/prime_hypergraph_certificate.py

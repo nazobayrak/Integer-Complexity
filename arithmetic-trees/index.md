@@ -6,6 +6,7 @@
 
 ## Selected proofs
 
+- [Mixed branches, products of flat sums and the width test](mixed-branch-inversion.md)
 - [Branch reconstruction, arbitrary depth and exact separation modulo 8](branch-reconstruction.md)
 - [Finite determination and reconstruction from prime divisibility](finite-prime-inversion.md)
 - [Exact modular images and minimum support](modular-images.md)
