@@ -10,7 +10,8 @@
 class RootRefinement {
     const Tables& db;
     DigitBound digit;
-    EligibleAtoms index;
+    Z cap;
+    std::optional<EligibleAtoms> index;
 
     FactorPool primes;
     std::map<Z,Factors> products;
@@ -66,13 +67,14 @@ class RootRefinement {
             }
             return false;
         }
-        for(const auto& [d,c]:index.hits(n,t))
+        if(!index)index.emplace(db,cap);
+        for(const auto& [d,c]:index->hits(n,t))
             if(possible(n/d,t-c,depth-1,1,remaining))return true;
         return false;
     }
 public:
     RootRefinement(const Tables& table,const Z& maximum)
-        : db(table),digit(table.K),index(table,maximum) {}
+        : db(table),digit(table.K),cap(maximum) {}
 
     unsigned incomplete_lists() const {return unavailable;}
 
