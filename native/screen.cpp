@@ -87,6 +87,24 @@ int main(int argc,char** argv) try {
             }
             ++digitsPassed;
             if(regroup && covered_by_unit_split(cost,a))continue;
+            // If x fits budget b then 2^j*x fits b+2j. Test these
+            // necessary conditions using the same exact digit-charge table.
+            if(regroup && b<hi.back()){
+                Z y=n-a, cube=y*y*y, allowance=powers[b];
+                bool excluded=false;
+                for(int j=1;j<=4;++j){
+                    y*=2; cube*=8; allowance*=9;
+                    if(allowance*den.back()>=cube*num.back())break;
+                    int demand=0;
+                    for(char digit:y.get_str(3))demand+=digit-'0';
+                    int rank=std::min(demand,ranks-1);
+                    if(allowance*den[rank]<cube*num[rank]){
+                        excluded=true;
+                        break;
+                    }
+                }
+                if(excluded)continue;
+            }
             if(emitted) std::cout<<',';
             std::cout<<a;
             emitted=true;++total;

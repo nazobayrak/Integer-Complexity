@@ -22,6 +22,19 @@ with tempfile.TemporaryDirectory() as tmp:
     expected = output(sys.executable, data / "IC-residue-delta-and-multiplication-fibers/screen.py",
                       "--first", "1", "--last", "256")
     assert json.loads(output(launcher, "screen", "1", "256")) == json.loads(expected)
+    sys.path.insert(0,str(root / "packages/integer-complexity-residual-cone-r3/Algorithms/cone141"))
+    from digit_bounds import costs, digit_possible, digit_thresholds
+    raw = json.loads(expected)["survivors"]
+    prices = costs(max(a for row in raw.values() for a in row))
+    charges = digit_thresholds(512)
+    actual = json.loads(output(launcher,"screen","1","256","--regroup"))["survivors"]
+    for key, row in raw.items():
+        k = int(key)
+        assert actual[key] == [
+            a for a in row if (a == 1 or prices[a] != 1+prices[a-1])
+            and all(digit_possible(m*((1<<k)-a), 2*k-1-prices[a]+prices[m], charges)
+                    for m in (2,4,8,16))
+        ]
     regrouped = json.loads(output(launcher, "screen", "140", "140", "--regroup"))
     assert regrouped == {
         "survivors": {"140": [1, 6, 8, 9, 12, 14, 15, 16, 18, 20, 21, 24, 27]},
