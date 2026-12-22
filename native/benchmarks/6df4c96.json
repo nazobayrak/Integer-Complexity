@@ -1,0 +1,156 @@
+{
+  "protocol": 1,
+  "revision": "6df4c9643924198ffc349d05a96f910c8a2a2ac0",
+  "machine": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "arch": "x86_64",
+    "kernel": "6.18.64",
+    "quota": "200000 100000",
+    "python": "3.12.14",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "cxxflags": "-O3 -std=c++17",
+    "thread_count": 1
+  },
+  "start_utc": "2026-12-22T13:10:57.967601+00:00",
+  "reps": 3,
+  "dirty_tracked_files": [],
+  "cases": {
+    "refine-140-0": [
+      "refine",
+      140,
+      0
+    ],
+    "refine-140-12": [
+      "refine",
+      140,
+      12
+    ]
+  },
+  "samples": {
+    "refine-140-0": [
+      {
+        "wall_s": 4.876458866999997,
+        "outcome": {
+          "status": "REFINED",
+          "survivors": [
+            1,
+            6,
+            8,
+            9,
+            12,
+            14,
+            15,
+            16,
+            18,
+            20,
+            21,
+            24,
+            27
+          ]
+        },
+        "failed_factor_lists": 0
+      },
+      {
+        "wall_s": 4.468686967999986,
+        "outcome": {
+          "status": "REFINED",
+          "survivors": [
+            1,
+            6,
+            8,
+            9,
+            12,
+            14,
+            15,
+            16,
+            18,
+            20,
+            21,
+            24,
+            27
+          ]
+        },
+        "failed_factor_lists": 0
+      },
+      {
+        "wall_s": 4.946246580999997,
+        "outcome": {
+          "status": "REFINED",
+          "survivors": [
+            1,
+            6,
+            8,
+            9,
+            12,
+            14,
+            15,
+            16,
+            18,
+            20,
+            21,
+            24,
+            27
+          ]
+        },
+        "failed_factor_lists": 0
+      }
+    ],
+    "refine-140-12": [
+      {
+        "wall_s": 6.326773442999979,
+        "outcome": {
+          "status": "REFINED",
+          "survivors": [
+            1,
+            6,
+            8,
+            12
+          ]
+        },
+        "failed_factor_lists": 3
+      },
+      {
+        "wall_s": 6.01051056899999,
+        "outcome": {
+          "status": "REFINED",
+          "survivors": [
+            1,
+            6,
+            8,
+            12
+          ]
+        },
+        "failed_factor_lists": 3
+      },
+      {
+        "wall_s": 5.029361350999977,
+        "outcome": {
+          "status": "REFINED",
+          "survivors": [
+            1,
+            6,
+            8,
+            12
+          ]
+        },
+        "failed_factor_lists": 3
+      }
+    ]
+  },
+  "setup": {
+    "binaries": {
+      "catalogue": "77107943564471bce8a0c89e8e729888e01cc8a1ce398bc9d99c3c876fdd15db",
+      "refine": "a35de62dd17a29c5c981c2f42fcbe7f630f9f5331a6acaf2b55b1ce4cdf6952f"
+    },
+    "tables": {
+      "140": {
+        "index_sha256": "9fcef1dfcee1dad4ff0c1cd315a07d68ab36ea6671511b1e2d5802dde6cbf57f",
+        "generate_index_s": 6.476915074000004
+      }
+    }
+  },
+  "medians_s": {
+    "refine-140-0": 4.876458866999997,
+    "refine-140-12": 6.01051056899999
+  }
+}

@@ -4,7 +4,7 @@
 
 $C(n)$ is the least number of literal ones in a positive formula for $n$ using addition and multiplication. Each occurrence has its own cost. Thus $C(1)=1$. For $a+b>0$, the product of $a$ twos and $b$ threes gives $C(2^a3^b)\le2a+3b$.
 
-[Run the native C++ dyadic screen, proof search and certificate replay locally](NATIVE.md).
+[Run the native C++ dyadic screen, proof search and certificate replay locally](NATIVE.md) · [Dyadic performance baseline and comparison commands](native/benchmarks/README.md).
 
 ## Find a proof without loading the whole repository
 

@@ -1,0 +1,165 @@
+{
+  "protocol": 1,
+  "revision": "bce483a1bda1a8155aa589dc0192f9edf627184e",
+  "machine": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "arch": "x86_64",
+    "kernel": "6.18.64",
+    "quota": "200000 100000",
+    "python": "3.12.14",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "cxxflags": "-O3 -std=c++17",
+    "thread_count": 1
+  },
+  "start_utc": "2026-12-22T13:09:20.739985+00:00",
+  "reps": 3,
+  "dirty_tracked_files": [],
+  "cases": {
+    "proof-40": [
+      "proof",
+      40
+    ],
+    "proof-100": [
+      "proof",
+      100
+    ],
+    "proof-140-limit": [
+      "proof",
+      140
+    ]
+  },
+  "samples": {
+    "proof-40": [
+      {
+        "wall_s": 0.28448525399999625,
+        "search_s": 0.14358107799999686,
+        "states": 2,
+        "certificate_bytes": 99,
+        "replay_s": 0.14090417599999938,
+        "negative_rows": 2,
+        "outcome": {
+          "status": "VERIFIED"
+        }
+      },
+      {
+        "wall_s": 0.2761294029999988,
+        "search_s": 0.1441505779999943,
+        "states": 2,
+        "certificate_bytes": 99,
+        "replay_s": 0.13197882500000446,
+        "negative_rows": 2,
+        "outcome": {
+          "status": "VERIFIED"
+        }
+      },
+      {
+        "wall_s": 0.23541652100000476,
+        "search_s": 0.11890260600000602,
+        "states": 2,
+        "certificate_bytes": 99,
+        "replay_s": 0.11651391499999875,
+        "negative_rows": 2,
+        "outcome": {
+          "status": "VERIFIED"
+        }
+      }
+    ],
+    "proof-100": [
+      {
+        "wall_s": 13.126793167000002,
+        "search_s": 7.793652438000002,
+        "states": 91327,
+        "certificate_bytes": 2845804,
+        "replay_s": 5.333140729,
+        "negative_rows": 77138,
+        "outcome": {
+          "status": "VERIFIED"
+        }
+      },
+      {
+        "wall_s": 13.300374886000014,
+        "search_s": 7.744272211000009,
+        "states": 91327,
+        "certificate_bytes": 2845804,
+        "replay_s": 5.556102675000005,
+        "negative_rows": 77138,
+        "outcome": {
+          "status": "VERIFIED"
+        }
+      },
+      {
+        "wall_s": 12.819669289999993,
+        "search_s": 7.6232774779999914,
+        "states": 91327,
+        "certificate_bytes": 2845804,
+        "replay_s": 5.196391812000002,
+        "negative_rows": 77138,
+        "outcome": {
+          "status": "VERIFIED"
+        }
+      }
+    ],
+    "proof-140-limit": [
+      {
+        "wall_s": 13.471279687,
+        "search_s": 13.471279687,
+        "states": 12000,
+        "certificate_bytes": 451256,
+        "outcome": {
+          "status": "UNKNOWN"
+        }
+      },
+      {
+        "wall_s": 13.093938006999991,
+        "search_s": 13.093938006999991,
+        "states": 12000,
+        "certificate_bytes": 451256,
+        "outcome": {
+          "status": "UNKNOWN"
+        }
+      },
+      {
+        "wall_s": 11.87956482300001,
+        "search_s": 11.87956482300001,
+        "states": 12000,
+        "certificate_bytes": 451256,
+        "outcome": {
+          "status": "UNKNOWN"
+        }
+      }
+    ]
+  },
+  "setup": {
+    "binaries": {
+      "catalogue": "77107943564471bce8a0c89e8e729888e01cc8a1ce398bc9d99c3c876fdd15db",
+      "engine": "866697778208d381bd963306f0d7732b5498475ce3eadd2b8bd38ab84389813b",
+      "envelopes": "57646e67b2b874a88cdd14e733ccd8611b0965e0ca1e4cfb9f8f6b9486538430",
+      "replay": "7df6069c6db438cfef5919eba45c39ac3a8eeee82154657f4b9c69d03fd02adf"
+    },
+    "tables": {
+      "40": {
+        "index_sha256": "2e8e083b585d01d69c4ab6a77977c60ac1cbd576d448691eac56b47bc648eded",
+        "generate_index_s": 0.12516546899999526,
+        "generate_envelopes_s": 0.04047626200000565,
+        "envelopes_sha256": "00700934392d9f55c7427f6f5059d743af3fe160a82c410086e97c610f5c79e6"
+      },
+      "100": {
+        "index_sha256": "8ec1f0b9d52acdfd06ac631aef9bdd78d1245dec2f02fb2cfb76a117f913ce0d",
+        "generate_index_s": 2.1754573150000027,
+        "generate_envelopes_s": 0.10076812799999857,
+        "envelopes_sha256": "1e2a97b1d86117e63c36f77e8d2d197f9573881916396737f2885f5e29ca7016"
+      },
+      "140": {
+        "index_sha256": "9fcef1dfcee1dad4ff0c1cd315a07d68ab36ea6671511b1e2d5802dde6cbf57f",
+        "generate_index_s": 6.075130034000004,
+        "generate_envelopes_s": 0.14504593499999885,
+        "envelopes_sha256": "5e767d41a56e9edb3f92e9aa7075cce6e3003c3d2bdff1a560d1388518335f51"
+      }
+    }
+  },
+  "medians_s": {
+    "proof-40": 0.2761294029999988,
+    "proof-100": 13.126793167000002,
+    "proof-140-limit": 13.093938006999991
+  }
+}

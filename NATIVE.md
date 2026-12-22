@@ -73,6 +73,10 @@ This audit covers the [consolidation at 93da5a2](https://github.com/nazobayrak/I
 | [Separated square/cube splits](https://github.com/nazobayrak/Integer-Complexity/blob/58586d9/dyadic-theory/first-failure-power-splits.md) and [unit-root subcases](https://github.com/nazobayrak/Integer-Complexity/commit/7d05b45) | These branch-specific certificates do not exclude every display of the same exterior addend. The native commands do not replay those packets or remove their addends wholesale. |
 | [Other theory lanes](THEORY.md) | Conditional leader-shell density estimates, weighted residue-face bounds and grounded K4 shared-circuit results are outside the pointwise literal-one proof here. The native executable also has no generic implementation of the contextual or structural obstructions. |
 
+## Performance baseline
+
+Use the [frozen dyadic benchmark](native/benchmarks/README.md) for performance changes. Its raw runs and comparison command cover screening through exponent 256, fresh certificate searches, bounded searches and refinement. The historical timings below come from different experiments.
+
 ## Checks and timings
 
 From the source checkout, Python 3 runs the differential tests and Node runs the archived JavaScript replays:
