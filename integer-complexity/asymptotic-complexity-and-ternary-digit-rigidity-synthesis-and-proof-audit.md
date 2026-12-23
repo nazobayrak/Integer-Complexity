@@ -1070,6 +1070,58 @@ G_st(P)=G(P)=R_direct(supp P) whenever R_direct<=34.
 ```
 Every monic unit-coefficient polynomial with at most **35 terms** has its exact ordinary and stable asymptotic intercept given by the direct support recurrence, including uniformly sufficiently dilated evaluations under §13. Strict advantage requires R_direct>=35,G_st>=34 and at least 36 terms. These remain general symbolic polynomial bounds, not a numerical exponent certificate.
 
+
+17.22. Exact token-conditioned support envelope and multiplicative successor grade (23 December 2026).
+
+**Overlap audit at 6c30f6f33946565c6874b08e5f8efad6f0c2dc9a.** Checked THEORY.md, both indexes, canonical asymptotic §§10,16,17.5,17.21, sparse-digit chambers, fixed-defect rank shells, ranked-residue windows and weighted normal-form README's joint support/constant-digit price cone. §17.21 used an upper envelope M(b,t) at fixed uncollected constant tokens; the weighted two-statistic inequality gives M*t<=2^b in the ordinary specialization. The following strengthens the first to an exact *attainable* envelope over supplied normalized polynomials with free exponents and gives a sharp integer-valued loss and stabilization threshold. It is not a claim about a prescribed support or coefficient pattern, nor a new numerical endpoint.
+
+**Exactness of M.** Work in the ordinary normalized positive-degree grammar of §16.1 with addend budget b, and uncollected constant-token count t. Permit monomial exponents to be chosen freely among positive integers, and all supplied normalized coefficients to be in [0,1]. In fact every nonleading nonzero coefficient may be made strictly below one. The upper envelope M(b,t) of §17.21 is exactly the maximum support cardinality in this grammar (zero for no feasible state).
+
+The upper proof was already given. To attain it, a zero-constant state of size 2^b is a product of b binomials, each costing one unit, with direct support sums, then a monomial shift; for b=0 use a monomial. Choose each binomial's normalized constant strictly between zero and one, by an efficient ternary leading scale. For the constant insertion transition with q tokens, implement q consecutive unit additions. Before each, increase the leading scale by an arbitrary nonnegative integer power of three, at zero normalized cost, so the new normalized constant stays strictly below one. The first addition inserts zero if absent; subsequent additions preserve support. Token mass before carrying grows by exactly q. For a product transition, dilate one child's exponents by an integer larger than the degree of the other; this preserves its constant-token mass and normalized cost and makes all pair sums distinct. The normalized leading coefficient remains one and every other nonzero coefficient is strictly below one, since at least one child monomial in a nonleading product is nonleading. The product has exactly the product of child support cardinalities. Every maximizing DP transition is therefore realizable with suitable scales and exponents. This explains why a recurrence for a maximally free envelope can be exact even though applying it to a fixed polynomial would be only a necessary screen.
+
+**A smaller arithmetic recurrence identifies the exact support loss.** For positive integer t consider abstract formulas starting from 1, with successor x->x+1 and multiplication. Let j be the number of successor operations, l the number of literal ones (independent leaves), and normalized base budget b0=j+l. For b>=0 define
+```
+ell_b(t)=min {j : such an expression has value t and j+l<=b}.
+```
+Use infinity if no formula exists. Then
+```
+M(b,t)=2^(b-ell_b(t))    (t>=1),
+```
+with 2^(-infinity)=0. In particular each nonzero maximum is an integral power of two, despite the apparent odd-valued addition option in the original support recurrence.
+
+Proof of lower bound: replace each literal 1 in the abstract formula by a cost-one positive-constant binomial. Its uncollected count is one and it has two monomials. Each successor becomes one unit constant addition to its positive-constant child and does not change support. Multiplication uses dilation for direct sum of supports, as above. The resulting normalized polynomial has count t, exactly 2^l monomials, and cost j+l. Append b-b0 separated one-token binomials at cost one each. This gives 2^(b-j) monomials and count t. For the upper bound induct through §17.21's DP: an addition of q tokens to a positive-constant state corresponds to q successors, increasing the required budget and the loss by q; a product combines two abstract formulas and adds both losses and budgets. The only other case is adding q=t tokens to a zero-constant state. Its support is at most 2^(b-t)+1, which is <=2^(b-t+1) for b>=t. The abstract t obtained by t-1 successors from one has base budget t and loss t-1, so this bound too is subsumed. Monotone budget steps merely append unused binomial capacity. This proves equality.
+
+The integer loss is not ordinary C(t)-1: addition in this auxiliary arithmetic is restricted to successors, and its cost counts only successors while its constraint also counts literal leaves. For example t=16 has loss four with four successor gates and four leaves; t=17 has loss five, first attaining budget nine. The finite-budget loss is computed by
+```
+ell_b(1)=0 if b>=1, else infinity
+ell_b(t)=min(1+ell_(b-1)(t-1),
+             ell_x(u)+ell_(b-x)(v) over uv=t,u,v>=2,1<=x<b)
+```
+with impossible budget states infinity. Products with a factor of value one can only waste base budget and need not be retained. This recurrence operates on the constant-token count, not on polynomial exponent supports or coefficient grids.
+
+**Exact eventual loss and first stabilization.** Define ell(t)=min_b ell_b(t), and k(t) the least budget attaining this minimum. Compute the pair lexicographically:
+```
+(ell(1),k(1))=(0,1)
+(ell(t),k(t))=min_lex(
+  (ell(t-1)+1,k(t-1)+1),
+  (ell(u)+ell(v),k(u)+k(v)) over uv=t,u,v>=2 ).
+```
+Every child of an optimal successor or proper-product expression must minimize its successor count and, among ties, its base budget. Conversely these constructions attain the pair. Thus for every b>=k(t),
+```
+M(b,t)=2^(b-ell(t)),
+```
+and for every b<k(t) it is strictly smaller. This is a computable sharp onset, not merely eventual asymptotic growth. For example t=8 gives (3,6), t=9 gives (4,6), t=16 gives (4,8), t=23 gives (7,11). In particular ell(t)>=ceil(log_2 t), which recovers the weighted-price specialization M t<=2^b; the integer successor recurrence often gives a stronger rounded loss. There is no degree bound in these constructions, and no assertion of the same extremal support with prescribed degree, coefficient values or a fixed polynomial.
+
+**Restricted weighted generalization.** In the common-radix normalized monomial/correction grammar with freely adjustable efficient radix scales, let an actual allowed constant correction of digit mass q have minimal positive charge a_q, and let tau be the cheapest such charge. Do not include nonradix scalar factors unless their separate state and price are accounted for. The exact freely chosen support envelope now has zero-token entry 2^floor(b/tau): each positive-degree correction can at most double support and a cheapest correction on a monomial attains doubling; disjoint product sums and a monomial shift attain the bound. For t>0 replace the addition transition in M by M(b-a_q,t-q)+[t=q] over admissible q; retain the product and unused-budget transitions. Each addition transition is realizable by the fixed integer c of mass q, since multiplying the prior expression by a sufficiently large efficient radix exponent makes its normalized contribution small enough to keep the constant strictly below one. Such exponents are unbounded in the efficient phase semigroup. Products again separate exponents. Thus the same state is exact in this restricted weighted grammar, with finite correction list at a fixed budget from the growth bound. The simple successor-loss reduction is particular to freely available unit insertions of charge one; weighted arbitrary scalar factors or phase constraints require their own additional state. This is not a claim about all weighted intrinsic minima.
+
+**Exact replay.** Independently evaluated the original M recurrence for b<=10 and every 1<=t<=2^b, then compared with the lexicographic successor-loss pair. All 2047 comparisons satisfied the eventual upper bound and its exact equality criterion b>=k(t) (106 equalities). The first 24 onset pairs in order t=1,...,24 were
+```
+(0,1),(1,2),(2,3),(2,4),(3,5),(3,5),(4,6),(3,6),
+(4,6),(4,7),(5,8),(4,7),(5,8),(5,8),(5,8),(4,8),
+(5,9),(5,8),(6,9),(5,9),(6,9),(6,10),(7,11),(5,9).
+```
+Reconstructed maximizing ordinary successor/product witnesses for t=1,...,64 and budgets k(t),k(t)+1,k(t)+2. Use exact rational normalized coefficients with ternary denominators, choose sufficiently high scales before unit additions and direct products by exponent dilation. All 192 witnesses had the prescribed budget, constant-token count and support size; all 8190 normalized coefficient and scale-integrality checks matched (maximum support 256). These constructions verify the envelope arithmetic, not an unrestricted integer-complexity claim; the exact 35-term support intercept theorem of §17.21 remains unchanged.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
