@@ -560,6 +560,57 @@ Each entry supplies a forbidden coefficient; all checks use integer arithmetic a
 ```
 In particular all monic 0/1 polynomials with at most 21 terms have exact ordinary and stable asymptotic intercept by the direct support recursion. A strict weighted advantage now needs R_direct>=21, G_st>=20 and at least 22 unit coefficients. The existing cost-18 theorem is a special case, and the prior five budget-18 survivors are resolved rather than retained as an active open obligation. At total budget20 the new necessary screen still has eight surviving tuples (not claimed realizable); the universal unrestricted support equality remains open. No ordinary numerical exponent test or claim about undilated values was made.
 
+
+17.10. General two-coefficient obstruction; exact direct cost twenty-two (23 December 2026).
+
+**Existing-idea audit at 1d614c82d7bff9c70bc6fbcf74b92f5acf300c79.** Checked THEORY.md, integer-complexity/index.md, this file §§16.3,17.1–9, and sparse-digit-chambers-and-cube-rigidity.md. §17.9 treated p=1 at its first two positive coefficients and closed budgets18–19; the valuation inequality in §17.1 and budget envelope in §17.5 are prior inputs. The extension here makes the coefficient test simultaneous for all p,q, eliminates the entire (1,3) and (1,4) nonbinomial shapes, and closes budgets20–21 without the previous budget-specific support-size classification.
+
+**Two-coefficient necessary test, arbitrary denominators.** Put P=3^p, Q=3^q, f=u/P, g=v/Q. The valuation slopes in §17.1 imply every positive-degree coefficient of A is in (1/(P/3)) Z and every positive-degree coefficient of B is in (1/(Q/3)) Z. At the least positive support exponent s both coefficients are positive and the resulting coefficient equals one. Write A_s=i/(P/3), B_s=j/(Q/3) with 1<=i<=P/3, 1<=j<=Q/3. Then necessarily
+```
+ v i + u j = P Q/3.
+```
+At 2s, write A_(2s)=I/(P/3), B_(2s)=J/(Q/3) with 0<=I<=P/3, 0<=J<=Q/3 (zero if beyond degree). The positive cross term forces this coefficient to be one as well; since there are no smaller positive exponents than s, no other pair contributes. Hence
+```
+ v I + u J = P Q/3 - 3 i j .
+```
+Both are finite exact bounded linear integer equations. In particular even u and v cannot solve the first. These tests strictly improve the earlier first-coefficient condition f+g>=1.
+
+**Budget-independent p=1, q=3 exclusion for nonbinomial A.** The leading congruence of §17.9 and the simultaneous equations above leave precisely (u,v)=(2,13) and (1,20) as a direct integer check over u=1,2 and v=1..26 coprime to 3. Use the inverse congruence C=v sum_{i=0}^3(-3/u)^i T^i mod81 from §17.9. For (2,13) the coefficient residues of powers T^0,T^1,T^2,T^3 are 13,21,9,27; for (1,20) they are 20,21,18,27. If T has two or more monomials, let s<r be its first two exponents. At s the residue is 21. At r the residue is 30 or 39 when r=2s, and 48 when r=3s, all >27 and impossible. Otherwise only the linear T term can contribute at r, giving residue 21. Thus the coefficient of (u+3T)C at s+r contains 3*21+3*21=126>81, impossible by positivity. This argument has no restriction on the number of terms of T or its budget. All (1,3) splits are therefore either impossible or binomial, and the latter are replaceable by §17.2. It subsumes the earlier two-monomial ratio test at these constants, whose independent controls remain useful.
+
+**Finite second-support test for any p=1, q.** More generally, let s<r be the first two positive exponents of T. To compute the three coefficients of C at s,r,s+r from
+```
+ C = v sum_{k=0}^q (-3/u)^k T^k mod 3^(q+1),
+```
+it suffices to take T=X^s+X^r+eps X^(s+r), eps=0 or 1. Any other exponent t>r and t<s+r cannot occur in a nonlinear monomial of degree <=s+r, because adding the smallest positive exponent s gives >s+r; it also is not itself one of the three requested exponents. Reduce each coefficient to its residue in [0,3^(q+1)-1], and require all three <=3^q. The coefficient at s+r of (u+3T)C must be exactly 3^(q+1), namely
+```
+ u C_(s+r) + 3(C_s+C_r+eps*v) = 3^(q+1).
+```
+There is no contribution from omitted t, as C_i=0 for 0<i<s. Positive cross terms ensure this coefficient is present. All coincidence patterns for these three selected coefficients are covered by taking s=1 and r=2,3,...,q, q+1 (the last is generic): a sum involving r and positive s has exponent >=r+s, and a pure sum of s terms can hit r or r+s only at the listed integer ratios. Thus this is a finite symbolic test independent of degree and of the support beyond its first two elements. For q=4, u=1,2 and v=1..80 units mod3, the previous leading congruence and first two linear coefficient equations leave 6 pairs; none pass this finite second-support test. Therefore all (1,4) denominators are also impossible or binomial, without a cost bound. An independent exact integer check found 2 candidates before and 0 after for q=3, 6 and 0 for q=4; q=5 and 6 have respectively 3 and 4 pairs surviving this *necessary* test. No claim those pairs are realizable.
+
+**Universal budget screen.** Repeat the integer enumeration of §17.9, now excluding the replacement shapes (1,3),(1,4) as well as their exchanges, with both general bounded coefficient equations imposed for every remaining (p,q). In pseudocode, for each allowable (a,x,y,p,q,u,v) after the constant digit-token, first-component, growth and addend-chain tests:
+
+```
+ rhs = 3^(p+q-1)
+ feasible = false
+ for i in 1..3^(p-1):
+    j = (rhs-v*i)/u
+    if j integral and 1<=j<=3^(q-1):
+       for I in 0..3^(p-1):
+          J = (rhs-3*i*j-v*I)/u
+          if J integral and 0<=J<=3^(q-1): feasible = true
+ retain iff feasible
+```
+
+For p=1 or q=1 additionally impose the leading congruence from §17.9. Exact enumeration yields zero survivors at each total budget18,19,20,21 even if (1,4) is NOT excluded. At total22 it retains nine tuples before excluding (1,4), six after, up to exchanging the two factors under their budget ordering. Hence every expression of normalized cost<=21 has only replaceable fractional splits. The induction in §17.6 proves
+
+```
+ G_st(P)=G(P)=R_direct(supp P) whenever R_direct<=22 .
+```
+
+In particular all monic unit-coefficient polynomials with at most 23 terms have the exact ordinary and stable asymptotic intercept given by the direct support recurrence. Strict weighted advantage now requires R_direct>=23, G_st>=22 and at least 24 terms. This is a universal extension of §17.9, not an empirical trend and not unrestricted support equality. The exact DP for small constant costs and finite enumeration are general symbolic-budget tests only.
+
+For the next boundary, after the (1,4) replacement the six budget-22 tuples, with exchanges identified, reduce to the four constant/budget sets (a,x,y,p,q,u,v)=(13,4,5,2,3,7,23),(13,4,5,2,3,7,25),(14,4,4,2,3,7,20),(14,4,4,2,3,8,19). They are necessary survivors, not certified realizations. This gives an explicitly bounded next proof obligation.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
