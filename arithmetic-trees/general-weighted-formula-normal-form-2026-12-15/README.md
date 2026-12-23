@@ -627,6 +627,41 @@ Every subsequent simultaneous one-digit lift remains all-active. Along descendan
 
 **Matched control.** For prime pairs (2,3),(3,5),(3,7),(5,7), radices 2,3,4,5,8,10,11 coprime to both, precisions 1 or2 satisfying the stable-order hypothesis, phase dimensions 2,3, three deterministic primitive weight rows and parent/target fixtures per choice, independently enumerated every e mod R obeying the weight row. Used F(X)=sum_j j X_j+product_j X_j (j indexed from one) with positive coefficients. Compare exact polynomial values modulo each new prime power with the local Taylor rule, and verify the Cartesian product of local outputs and constant witness multiplicity. All 101292 lifts and 5904 output-multiplicity checks matched across 336 tests including 72 tests with at least one inactive prime. The proof uses CRT and intrinsic row surjectivity for general multi-row resource matrices; the finite controls here use one primitive row. No unrestricted weighted-optimum or ordinary complexity bound follows without a justified phase cell.
 
+
+## Higher-precision Smith-linearization of regular coupled phase images (23 December 2026)
+
+**Overlap audit at 40b6159369ca55341cb287035f49de994c2323ea.** Checked THEORY.md, arithmetic-trees/index.md, W's constrained Jacobian lift, Smith-saturated rows, joint prime activation and coupled square-image counterexample, canonical state and structural-divisibility maps, profinite-defect lifting, critical-precision-and-uniform-stabilization and vector-cycle-lattice-quotient. The earlier full-rank condition was over F_p on a single digit and the resource Smith theorem concerns phase coordinates, not the higher valuation of the output Jacobian. This section gives an explicit deeper neighborhood on which a full-row-rank Q_p derivative, even if singular modulo p, determines the exact output lattice and witness counts. It is the elementary quantitative local inverse argument applied to the already established phase interface; no claim of novelty for general p-adic inverse function theory.
+
+**Local Smith image theorem.** Let G:Z_p^d -> Z_p^m be an integral polynomial map, or an integral Laurent polynomial map restricted to a neighborhood of a point a whose required inverse coordinates are units. Let J be its Jacobian at a, with full row rank m over Q_p. In Smith coordinates over Z_p, choose unimodular U,V with U J V=[diag(p^e_1,...,p^e_m) 0], e_i>=0. Write E=max e_i. For any integer k>E,
+```
+G(a+p^k Z_p^d)=G(a)+p^k J Z_p^d.
+```
+Moreover for any n>=0, reducing the right side modulo p^(k+n) gives exactly p^sum_i max(0,n-e_i) distinct output classes. Each class has exactly
+```
+p^(n*d - sum_i max(0,n-e_i))
+```
+input classes z modulo p^n in a+p^k z. These are local residue counts, not a global fiber count over several patches.
+
+Proof. Expand G(a+p^k Vw)=G(a)+p^k J Vw+p^(2k)R(w), where R is integral and 1-Lipschitz for the maximum p-adic norm. For ordinary polynomials this follows from their binomial expansion. For Laurent powers at unit a, the binomial series coefficients are integral and higher powers of p^k ensure convergence; after dividing by p^(2k), the remaining series still has integral coefficients tending to zero, hence is 1-Lipschitz. Apply U, divide coordinate i by p^(k+e_i), and obtain
+```
+Y_i=w_i+p^(k-e_i) R'_i(w),  1<=i<=m.
+```
+The perturbation is strictly contracting because k>e_i. Keeping the last d-m coordinates of w fixed, solve w_i=Y_i-p^(k-e_i)R'_i(w) by iteration; the maximum-norm error decreases by at least one p-adic digit each step. A unique solution exists for every Y in Z_p^m. Thus the map w -> (Y,w_(m+1),...,w_d) is a bijection preserving all residue partitions modulo p^n: the forward map is 1-Lipschitz, and the contraction proof digit by digit gives a 1-Lipschitz inverse. This establishes the image equality (and its inclusion follows already from k>=E). In transformed coordinates an output residue modulo p^(k+n) fixes Y_i precisely modulo p^max(0,n-e_i); all other coordinates are free. Counting independent choices modulo p^n gives both formulas, including n<=some e_i. The strict cutoff k>E rather than k=E is needed for the guaranteed contraction; no general converse below it is asserted.
+
+**Application to constrained phases.** At a compatible prime-unit phase point x=a_X in the saturated resource fiber, choose an integral basis matrix W of the kernel of its primitive resource rows (the free Smith-coordinate columns). The local free phase changes are independent principal units y_l near 1, with
+```
+x_i=a_(X,i) product_l y_l^(W_(i,l)).
+```
+Justification: for a stable-order phase neighborhood with h>=1 (h>=2 for p=2), powers of the common-order phase step are dense in 1+p^h Z_p when the prime is active, by the individual order growth formula. The primitive resource row kernel gives exactly the permitted p-adic exponent directions. Changing a free exponent by the corresponding principal-unit coordinate is therefore an independent parametrization; integer negative basis entries act by inversion on units. For the original output polynomial F the resulting map G in the free unit variables is a Laurent polynomial with integral p-adic coefficients. At y=1 its Jacobian is the original log-Jacobian J_log(a_X) W. If this has full row rank over Q_p, compute its Smith exponents; choose k>=h and k>max e_i. The local image and exact counts follow from the theorem. For a finite exact budget these counts additionally require the earlier lattice/affine-semigroup cutoff at the final common phase order. If the local prime is inactive at the parent, pass first to a stable active neighborhood; joint multi-prime statements require the common-order activation and CRT resource conditions already proved.
+
+In particular a zero or deficient first-digit rank does not force a singular map over Q_p. The previous coupled scalar example x+x^(-1) with x in 1+3Z_3 has derivative x-x^(-1) in the free multiplicative coordinate. At any x0!=1 in that domain, the valuation is e=v_3(x0-1), since x0+1 is a unit. For k>e, varying x=x0(1+3^k z) gives exactly the local ball
+```
+(x0+x0^(-1))+3^(k+e) Z_3.
+```
+The point x0=1 has derivative zero and is not covered by this theorem. Its square-image obstruction from the earlier section remains essential for the global image; a finite union of shallow linearized balls need not account for the accumulating singular region.
+
+**Matched controls.** For p=2,3,5, parameter dimensions d=2,3 and two outputs, construct the Jacobian rows [p^e1,2p^e1,0] and [p^e1,2p^e1+p^e2,2p^e2] truncated to d, where e1=0,1 and e2=e1 or e1+1. Integral row and column elimination gives precisely the stated Smith exponents e1,e2. Add fixed quadratic terms x_1^2+x_2*x_3 (replace x_3 with x_2 if d=2) and x_1*x_2+x_3^2 (replace x_3 with x_1 if d=2). At a=0 choose k=e2+1 or e2+2 and n=1..3, skipping p=5,d=3,n=3 to keep the enumeration compact. Independently enumerate all input residues, compare actual quadratic image with the linear image, and verify equal witness multiplicities. All 431608 input states and 47736 output-multiplicity checks matched in 136 fixtures. This includes genuinely nonunit Smith factors. The theorem is proved by contraction on Laurent unit neighborhoods; the finite controls use polynomial examples and are not evidence of unrestricted weighted or ordinary complexity optimality.
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
