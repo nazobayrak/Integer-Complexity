@@ -1828,6 +1828,49 @@ Indeed for powers Q=0; for nonpower first-band values Q=1 except the possible tw
 
 **Exact independent controls.** Computed ell recursively for all t<=250000 using successor and exhaustive proper divisors from a smallest-prime-factor table. Compared d(t)<2 via exact integer criterion t>2^(ell(t)-2) with exhaustive bounded generation of the displayed formula families and power-of-two shifts; 1,461 values satisfied the criterion and the family set matched exactly on all 250,000 inputs. Separately computed the lexicographic pair (ell,l) by the same recurrence to t<=100000; all 152 positive first-band values above 1 matched the stated closed onset (t=1 separately). These are finite confirmations of the proof, not ordinary-integer-complexity computations or fixed target solving. The 37-term intercept theorem and six budget-36 symbolic obligations are unchanged. Next: turn the unsimplified Q=3,4 structural patterns into a closed second-band onset formula and investigate the third defect band using the operand-cost exclusion ledger.
 
+
+17.37. Exact second-band support onset and binary stability below stable defect three (23 December 2026).
+
+**Overlap and literature audit at 56968782ec9fcd9e1202464f3b33d2146c42685f.** Checked THEORY.md, both indexes, §§17.22–25 and 17.35–36, fixed-defect-rank-shells.md, ranked-residue-window-counting.md, sparse-digit-chambers-and-cube-rigidity.md, and critical-precision-and-uniform-stabilization.md. §17.25 proved eventual binary stability in the auxiliary successor grade with a finite cutoff and demonstrated actual instability; §17.36 classified the second band and gave exact first-band support onset. The following strict deductions give the remaining second-band onset and prove an interval of automatic radial stability extending *beyond* the classified bands. Altman–Arias de Reyna's ordinary stability theorem (https://arxiv.org/html/2111.00671v6, Definition 1.12 and Theorem 1.13) is for literal-one complexity and ternary scaling. The result below concerns only the successor/multiplication grade and binary scaling in the exact constant-token support ledger, not the ordinary theorem; publication priority is not asserted.
+
+**Exact second-band onset.** For 1<=d(t)<2 let u be the odd part of t, and define q(u) by the following ordered test:
+```
+4 if u=81 or 135;
+3 if u=35, or if u belongs to any of
+    9*(2^a+1), 3*(3*2^a+1), 9*2^a+1     (a>=1);
+2 otherwise.
+```
+Then the exact first attaining budget for the eventual token-conditioned support maximum is
+```
+k(t)=2 ell(t)-q(u),
+M(B,t)=2^(B-ell(t)) iff B>=k(t).
+```
+For B<k(t) the exact table of §17.22 is still needed; there can be feasible, less efficient expressions. This is the onset of maximum efficiency, not the first feasible budget.
+
+Proof. The identity k(t)=2 ell(t)-max Q over reduced ell-optimal expressions was proved in §17.36. In the actual second band every supplied expression with defect <2 is optimal: a nonoptimal one costs at least one extra successor and would have defect >=2. Each unsimplified three- or four-correction pattern from the necessity proof of §17.36 is therefore an optimal witness when its value lies in the second band. Four corrections give precisely odd core 81 or 135. Three corrections with two operands 2 give the three indicated families: the a=0 cases of the latter two have odd core 3 or 5 and are first-band cases, so can be discarded here. Three corrections of the other allowed type have cores 75,135,35,65,33. The first is already in the three-correction family, the second has four corrections, 65 and 33 are first-band cores, and 35 supplies the additional three-correction case. These exhaust Q>=3; the remaining second-band values must have two corrections, since one correction or none is first-band. Multiplying any witness by an economical power of two does not add a positive-charge correction. This proves the ordered test and exact onset formula. It makes the second-band eventual support loss and its finite first attainment computable without a numerical DP over all smaller integers: use §17.36's family membership, then test the at most logarithmically many exponents in the two-binomial family (factor candidates 2^a+1 can be enumerated directly), and the closed ordered test above. No unrestricted optimum at larger defect is inferred.
+
+**Radial stability theorem (stronger threshold).** Define ell_st(t)=min_{j>=0}(ell(2^j t)-j) as in §17.25 and d_st(t)=ell_st(t)-log_2 t. Then
+```
+d_st(t)<3  =>  ell(t)=ell_st(t)
+            =>  ell(2^j t)=ell(t)+j for every j>=0.
+```
+Equivalently every unstable number in this auxiliary successor grade has stable defect at least three; a failure ell(2t)<ell(t)+1 has d(2t)>=3. In particular the complete first and second bands classify not only ordinary auxiliary defects below two but *all stable* auxiliary defects below two; no currently larger-defect number can later enter either band. The new theorem is not a proof of ordinary C(2^k)=2k.
+
+First establish a useful odd-half lemma: if x is positive odd and d(x)<2 then ell((x+1)/2)<=ell(x). For x=1 this is immediate. If x is in the first band, x=2^a+1 and the half is 2^(a-1)+1 (for a=1, the value is 2), with grade at most the original. Otherwise x is in the second band and every supplied witness from §17.36 with defect <2 has its optimal grade. Use binary Horner evaluation, which gives ell(y)<=floor(log_2 y)+s_2(y)-1: start at its top binary digit, multiply by two at one successor per position, and insert one for each other set bit.
+
+- For x=(2^a+1)(2^b+1) the half equals 2^(a+b-1)+2^(a-1)+2^(b-1)+1. It has at most four binary digits equal to one and highest occupied position at most a+b-1, except (a,b)=(1,1),(1,2),(2,1) whose half values are 5 or 8 and satisfy the claim directly. Thus ell(half)<=a+b+2, exactly the supplied witness cost of x. Carries only lower digit count.
+- For x=2^r(2^a+1)+1, oddness forces r>=1. The half is 2^(r-1)(2^a+1)+1, supplied at one fewer successor than the original.
+- For x=3^(2-i)(2^a*3^i+1), i=0,1,2, oddness requires a>=1. The three half values are 9*2^(a-1)+5, 9*2^(a-1)+2, and 9*2^(a-1)+1. Their highest bit is at most a+2 and their digit sums are at most 4,3,3 respectively. Horner gives grade <=a+5, which is precisely the supplied successor count of x in these patterns (two charged copies of 3 with total grade four, outer 2^a and one successor).
+- For x=135 the half is 68=4*17 with grade at most seven, below the supplied nine.
+
+The list covers all odd x in the second band; even base values of §17.36 do not matter since x is odd. This proves the lemma.
+
+Now prove by induction on even t with d(t)<3 that ell(t/2)=ell(t)-1. The reverse inequality ell(t/2)>=ell(t)-1 always holds by multiplying by two. At an optimal product root, at least one proper factor a is even; its defect is nonnegative and no greater than d(t) by exact defect additivity for optimal products. Apply induction to a and retain the other factor, giving the desired upper bound for t/2. A product by one may be discarded. At an optimal successor root t=x+1 with odd x, put j=ell(x). Since ell(t)=j+1 and d(t)<3, x+1>2^(j-2). For j>=3 that threshold is an even integer, so the even integer x+1 is at least two larger, giving x>2^(j-2) and d(x)<2. For j<=2 the same last inequality holds directly (x=1 or 3). The odd-half lemma yields ell(t/2)<=j=ell(t)-1. This closes the induction.
+
+Finally assume d_st(t)<3. Some finite radial shift 2^j t attains the stable minimum by §17.25, hence has d<3. Repeatedly halve along the proved even theorem: each step preserves defect exactly and reduces grade by one. It follows that d(t)=d_st(t). The nonincreasing integer sequence ell(2^j t)-j, already equal at j=0 to its stable minimum, must be constant. This proves the strong statement, including possible future entry into the sublevel. No finite enumeration is used in the stability proof.
+
+**Independent exact controls.** Through 500000 general auxiliary inputs, computed ell and minimum leaves among ell-optimal expressions by exhaustive proper-divisor/successor recurrence. All 1,530 second-band cases match the explicit onset formula, all 10,295 even cases with d<3 satisfy exact halving, all 258 odd cases with d<2 above 1 satisfy the odd-half lemma, and all 13,010 cases with d<3 have grade equal to the grade of their odd part plus the binary valuation (using exact integer sublevel comparisons). This finite replay tests all small inputs, not fixed-exponent targets, and does not give the universal proof by itself. Open: the first possible unstable stable-defect value at or above three, and explicit third-band families; observed failures are not a proof of a sharp threshold. The ordinary 37-term theorem remains unchanged.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
