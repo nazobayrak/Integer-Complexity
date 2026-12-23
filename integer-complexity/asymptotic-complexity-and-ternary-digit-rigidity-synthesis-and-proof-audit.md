@@ -1781,6 +1781,53 @@ The proof of the grid is unchanged: total carries (D-m)/2 can be no larger than 
 
 **Exact finite controls.** Independently enumerated sets of attainable total tokens by budget b=0,...,15 with base {1}, prior states, one-unit successors, and pairwise products from every positive budget split. Sizes are 1,2,4,7,12,21,35,60,100,174,296,511,868,1500,2577,4451. All 136 exact (b,s) maximal-value comparisons and all 10,619 reachable budget/count states satisfy the theorem. The distinct-support extremal constructions above establish sharpness for arbitrary budget and are not inferred from finite enumeration. The 37-term universal intercept result and six residual budget-36 symbolic obligations are unchanged. Next: combine this refined parity bound with fixed-t exact envelopes and the token-partition shape screen, preserving the same distinction between uncollected and canonical masses.
 
+
+17.36. Complete second defect band of the successor grade and exact first-band onset (23 December 2026).
+
+**Overlap and literature audit at 0329cb1d0291cd2f75a77e82fc63bc2cfaff376e.** Checked THEORY.md, both indexes, §§17.21–25,17.31–35, fixed-defect-rank-shells.md, canonical ternary digit/shell map, sparse-digit-chambers-and-cube-rigidity.md. The first defect band and finite bounded-charge catalogue of §17.23 are prior; the complete second band below replaces a generic finite-template search for these two bands by explicit families. Literature scope matrix: Altman's Integer defect (https://arxiv.org/abs/1804.07446) classifies small defect in ordinary literal-one complexity and compares addition chains, not the present successor-only price; his bounded-defect catalogue (https://arxiv.org/abs/1603.06122) concerns the base-three literal-one model. Dogra's Minimal Representations of Natural Numbers Under a Set of Operators (https://arxiv.org/abs/1801.01360) studies the same 1/successor/multiplication grammar but charges *all symbols*. For a tree with j successors and l leaves, its all-symbol price is j+2l-1, since there are l-1 products. That optimum is not our ell(t)=min j, nor the secondary minimum of j+l among ell-optimal trees. The following proof is an explicit repository extension; no priority claim is made for the wider subject.
+
+Use ell(t), d(t)=ell(t)-log_2 t, and c=log_2(4/3) from §17.23. Every successor with operand x>=2 costs positive defect 1-log_2(1+1/x)>=c, and every successor on 1 costs zero defect. For d(t)<2 an optimal expression has at most four positive-charge successors, because 5c>2. Every subtree is itself ell-optimal (otherwise replace it), a restriction that will remove certain numerical operand patterns.
+
+**Complete second-band theorem.** The following list, allowing multiplication of every listed value by an arbitrary nonnegative power of two, gives exactly the t>=1 with d(t)<2:
+```
+1;
+2^a+1                                     (a>=1);
+(2^a+1)(2^b+1)                             (a,b>=1);
+2^r(2^a+1)+1                               (a>=1,r>=0);
+3^(2-j)(2^a*3^j+1)                         (j=0,1,2; a>=0; require a>=1 if j=0);
+135.
+```
+Families may overlap; no claim they give unique expressions. Combined with the first-band theorem, this determines ell(t) exactly whenever d(t)<2: powers of two have ell=log_2 t; other first-band values have ell=ceil(log_2 t), and the remaining values in the displayed union have ell=ceil(log_2 t)+1. If t is outside the union, ell(t)>=ceil(log_2 t)+2 (t is necessarily not a power of two). Via M(B,t)=2^(B-ell_B(t)) and ell_B>=ell, this gives exact eventual support loss for the full second band and a strictly lower universal constant-token support ceiling outside it.
+
+Proof. Every pattern with at most two positive-charge successors has supplied defect <2, and after flattening zero-charge product regions is exactly one of the first four families (two successors can be independent or nested). Each member of the fifth family has a supplied expression with two independent successors on 2 making two copies of 3, of which j feed a further successor on 2^a*3^j and the rest multiply the output. Its supplied defect is at most 2c plus a quantity less than 1, hence <2. Finally 135=3^3*5 has a supplied representation with four charged successors on 2,2,2,4, respectively. Their defect is below two since (3/2)^3*(5/4)=135/32>4.
+
+For necessity, take an ell-optimal expression and let Q count its positive-charge successors. The cases Q<=2 are already done. Operand 3 is impossible in an optimum: ell(3)=2 but ell(4)=2, so that correction would waste one successor. Operand 5 is also impossible: ell(5)=3 and ell(6)=3, the latter by 3*2. For Q=3 let x<=y<=z be the three operands. The defect criterion is
+```
+(1+1/x)(1+1/y)(1+1/z)>2.
+```
+If x>=4 the product is at most (5/4)^3<2; therefore x=2 (3 is excluded). If y>=7 the product is at most (3/2)*(8/7)^2<2. Excluding 3 and 5, y is 2,4 or 6.
+
+- For x=y=2, their two corrected subtrees are disjoint since a corrected value is >=3. The third correction can contain j=0,1,2 of them and an arbitrary power of two, with all other copies of 3 and remaining powers outside; hence exactly the fifth family.
+- For x=2,y=4, the inequality implies z<15. The corrections on 2 and 4 cannot nest (3 does not divide 4, and a larger corrected value cannot occur within 2). They produce 3 and 5. The third operand is 2^a times a subset-product of 3 and 5; since z>=4 and z<=14, the possibilities are 4,5,6,8,10,12. Operand 5 is excluded by optimality. For z=4 or 8 neither small factor is inside, and the odd output core is respectively 75 or 135. For z=6 or 12 it consumes the copy of 3, so the core is 35 or 65. For z=10 it consumes the copy of 5, so the core is 33. All these are already in the list: 75=3*(3*2^3+1), 35=2*(2^4+1)+1, 65=2^6+1, 33=2^5+1, and the exceptional 135.
+- For x=2,y=6, the inequality forces z<7, hence z=6. Both operands 6 must include a charged correction producing 3, as the other available factors are powers of two. They cannot share a subtree in a formula, and cannot nest (a correction at 6 produces 7). Only one correction on 2 is available. This is impossible.
+
+For Q=4 the product of the four factors exceeds four. Each is <=3/2, so the largest operand z satisfies 1+1/z>4/(3/2)^3=32/27, forcing z<=5. Excluding 3 and 5, every operand is 2 or 4. At most one can be 4, since (3/2)^2*(5/4)^2<4. The four correction subtrees are disjoint (a 3 output cannot be part of an operand 4). Their outputs are either four copies of 3 or three copies of 3 and one of 5, giving odd core 81 or 135 times powers of two. The former equals (2^3+1)^2, already listed. This exhausts Q=3,4, proves necessity, and completes the theorem. The grade formulas then follow from integrality and the existing first-band theorem.
+
+**Exact onset in the first band.** In the notation of §17.22, k(t) is the minimum base budget j+l among ell-optimal expressions. For t>1 remove products by one from an optimum; each remaining literal leaf must be immediately used by a zero-defect successor (otherwise its parent is a product by one), and every such successor has a literal one child after this reduction. Thus l=j-Q, and
+```
+k(t)=2 ell(t)-max Q over ell-optimal reduced expressions.
+```
+This gives the following closed first-band onset:
+```
+k(1)=1;
+k(2^kappa)=2*kappa                         (kappa>=1);
+k(2^kappa*(2^a+1))=2*(kappa+a)+1           (a>=1,a!=3);
+k(2^kappa*9)=2*kappa+6.
+```
+Indeed for powers Q=0; for nonpower first-band values Q=1 except the possible two disjoint corrected 2's making 9, as classified in §17.23. For 9 both corrections maximize Q=2 and save one leaf relative to the single-correction representation. Thus the eventual support maximum at those constant-token counts is attained from the displayed exact budget, not merely at the coarser upper bound t. The theorem does not assert earlier budgets are infeasible; earlier ell_B may be greater than ell. For the full second band the k(t) DP of §17.22 remains the general exact onset procedure, because the simplified output families need not preserve the earliest base budget.
+
+**Exact independent controls.** Computed ell recursively for all t<=250000 using successor and exhaustive proper divisors from a smallest-prime-factor table. Compared d(t)<2 via exact integer criterion t>2^(ell(t)-2) with exhaustive bounded generation of the displayed formula families and power-of-two shifts; 1,461 values satisfied the criterion and the family set matched exactly on all 250,000 inputs. Separately computed the lexicographic pair (ell,l) by the same recurrence to t<=100000; all 152 positive first-band values above 1 matched the stated closed onset (t=1 separately). These are finite confirmations of the proof, not ordinary-integer-complexity computations or fixed target solving. The 37-term intercept theorem and six budget-36 symbolic obligations are unchanged. Next: turn the unsimplified Q=3,4 structural patterns into a closed second-band onset formula and investigate the third defect band using the operand-cost exclusion ledger.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
