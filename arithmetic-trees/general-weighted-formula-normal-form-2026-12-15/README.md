@@ -699,6 +699,63 @@ For the earlier example f(y)=y+y^(-1), critical point y=1 at p=3, the leading no
 
 **Exact controls.** For p=2,3,5, m=2..7, g=0..2, k=g+2v_p(m)+1 or one more, and normalized precision N=1..4, test the local polynomial f(h)=p^g h^m+h^(m+1)+2h^(m+2) at h=p^k z. Independently compare its normalized output histogram to z^m mod p^N, and verify the valuation-class size and witness formulas including zero. All 33480 input states and 15564 output-multiplicity checks matched across 432 fixtures, 144 of them with p dividing m. This is an exact test of the normalized image rather than extrapolation from numerical optima. The theorem does not assert an intrinsic integer-complexity lower bound.
 
+
+## Exact residue count for overlapping scalar phase images (23 December 2026)
+
+**Overlap audit at f81430c82f6d915c65f400b49728b9aba863a197.** Checked THEORY.md, arithmetic-tree index, W's independent unit images, coupled scalar square counterexample, regular Smith localization and one-dimensional singular power normal form, canonical state/divisibility maps, profinite-defect lifting and critical-precision-and-uniform-stabilization. The previous singular theorem supplies a finite union of balls and scaled power sets but expressly did not add counts of overlapping patches. The following is an exact disjoint counting synthesis with a rational measure and periodic finite-precision error. It concerns the scalar one-free-phase interface, not arbitrary higher-dimensional singular images or integer complexity values.
+
+**Power membership has a finite unit test.** For m>=1, put e=v_p(m), M=2e+1. Every unit in 1+p^M Z_p has an m-th root: the root-lifting computation of the preceding singular theorem with delta=M gives an m-th root 1+p^(M-e)u by contraction. Therefore the subgroup of m-th powers in Z_p^units is determined by its residues modulo p^M. For a scaled power patch
+```
+A_i=a_i+c_i (Z_p)^m_i,   c_i!=0,
+h_i=v_p(c_i), M_i=2v_p(m_i)+1,
+```
+take h_i>=0 and a_i∈Z_p as in a local integral output. Apart from its center a_i, membership of x is equivalent to
+```
+v=v_p(x-a_i)>=h_i, v=h_i mod m_i,
+(x-a_i)/p^v mod p^M_i belongs to U_i,
+```
+where U_i is the set of m_i-th power unit residues multiplied by c_i/p^h_i modulo p^M_i. All these sets are finite and exact. Proof: for a nonzero root with valuation t, v=h_i+m_i t, and the quotient is the indicated unit m_i-power coset. Conversely lift the unit using the root subgroup membership and take valuation t. This procedure works also when p divides m_i.
+
+**Disjoint center decomposition.** Let A be a finite union of such power patches and ordinary clopen balls in Z_p, as supplied by the one-free-phase normal form. The following assumes a finite list of patches/centers with their required exact residue data; it is not an additional critical-root isolation theorem. Choose M=max M_i, T=lcm m_i (or T=1 if there are no power patches). Let the distinct power centers be a_j. Choose K nonnegative at least every h_i and every ordinary ball precision, and so that
+```
+K>=v_p(a_j-a_i)+M_i
+```
+for every pair of distinct centers. Thus the center balls a_j+p^K Z_p are disjoint. Every patch centered elsewhere has constant membership on any one of these balls, by the valuation and finite unit test. Every ordinary ball also has constant membership there.
+
+If a center ball is fully included by an ordinary ball or a patch at a different center, put it into a covered clopen region. Outside all the remaining center balls, membership can be tested at precision H=K+M: outside all centers the relevant valuations are <K, so unit precision requires at most H digits. This clopen part is exactly a finite set of, say, C residues modulo p^H (counting covered center balls as well). On a remaining center ball j only its own centered power patches matter. The center belongs to their union. For each residue r mod T define U_(j,r) ⊆ (Z/p^M)^units as the union of the lifted unit sets U_i for patches centered there such that r=h_i mod m_i. For each valuation v>=K, the allowed unit residues are exactly U_(j,v mod T), because v already exceeds all the h_i. This gives disjoint shells and handles patch overlaps by taking a finite union of unit classes, rather than summing patch counts.
+
+**Exact count and eventual periodic correction.** Write N for precision, N>=H. The number C_A(N) of distinct residues of A modulo p^N is
+```
+C_A(N)=C*p^(N-H)
+   + sum_j [1 + sum_(v=K)^(N-1) |U_(j,v mod T) mod p^min(M,N-v)| * p^max(0,N-v-M)].
+```
+Here j runs only over the remaining center balls. In a shell with v<N the first nonzero digit position is fixed, the unit residues project as stated, and all further unrestricted digits multiply the count by the indicated power. The center plus all shells of valuation >=N contributes a single residue. Distinct center balls and shell residues do not overlap, so the formula is exact, even if the original patches overlapped extensively.
+
+The normalized Haar measure is rational:
+```
+mu(A)=C/p^H
+  + sum_j [ sum_(r=0)^(T-1) |U_(j,(K+r) mod T)| p^(-K-r-M) ]/(1-p^(-T)).
+```
+This follows by summing the disjoint valuation shell measures. More precisely there are rational constants beta_0,...,beta_(T-1) such that for all N>=H,
+```
+C_A(N)=mu(A)*p^N + beta_(N mod T).
+```
+To see this subtract the measure multiplied by p^N from the exact residue count. All full shells v<=N-M cancel exactly. The last M-1 shells contribute the difference between their truncated unit-class counts and their full measure times p^N; this depends only on N mod T. At each center the single residue representing the tail v>=N differs from the tail measure times p^N by a convergent geometric series with period T, again depending only on N mod T. The clopen part cancels. This proves both the common leading coefficient and the bounded periodic correction, not just a separate slope for each precision class. In particular
+```
+C_A(N+2T) - (p^T+1) C_A(N+T) + p^T C_A(N)=0   (N>=H).
+```
+One can compute the periodic corrections by evaluating the counting formula at one N>=H in each residue class. Empty power lists reduce to ordinary ball counting. This is an exact rational generating/counting law for the finite patch image. For a scalar one-free-phase Laurent polynomial the previous local theorem guarantees such a finite patch cover, but computing that cover from arbitrary coefficients is a separate task. Finite exact-resource outputs also require the earlier feasibility cutoff; this count describes the saturated phase image, not all finite-budget holes.
+
+**Matched controls.** Tested five overlapping patch lists, with power patches written (center,c,m) and ordinary balls (center,h):
+```
+p=2: [(0,1,2),(0,3,3),(1,1,2)], balls [(5,3)]
+p=3: [(0,1,2),(3,3,4),(0,2,3)], balls [(2,2)]
+p=3: [(0,3,2),(1,2,2)], balls [(1,1)]
+p=2: [(0,4,4),(0,3,2)], balls [(1,3)]
+p=5: [(0,1,2),(0,2,3),(1,5,2)], balls [(2,1)]
+```
+Use the finite unit residue test, center decomposition, and counting formula. Independently enumerate each patch modulo p^N and union its actual residues, comparing at every N>=H up to the smaller of 10 and the precision with p^N<=200000. All 27 full residue-union comparisons matched. In addition all 115 recurrence checks over N=H,...,H+2T+10 matched exact integer arithmetic. The fixtures exercise shared centers, covered centers, disjoint residual shells and ramified powers. This count law is derived directly from the finite normal form rather than assuming arbitrary p-adic definable images have that period or cutoff.
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
