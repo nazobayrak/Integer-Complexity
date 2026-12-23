@@ -1871,6 +1871,67 @@ Finally assume d_st(t)<3. Some finite radial shift 2^j t attains the stable mini
 
 **Independent exact controls.** Through 500000 general auxiliary inputs, computed ell and minimum leaves among ell-optimal expressions by exhaustive proper-divisor/successor recurrence. All 1,530 second-band cases match the explicit onset formula, all 10,295 even cases with d<3 satisfy exact halving, all 258 odd cases with d<2 above 1 satisfy the odd-half lemma, and all 13,010 cases with d<3 have grade equal to the grade of their odd part plus the binary valuation (using exact integer sublevel comparisons). This finite replay tests all small inputs, not fixed-exponent targets, and does not give the universal proof by itself. Open: the first possible unstable stable-defect value at or above three, and explicit third-band families; observed failures are not a proof of a sharp threshold. The ordinary 37-term theorem remains unchanged.
 
+
+17.38. Disjoint binary classification, exact census, and order type of the first two successor-defect bands (23 December 2026).
+
+**Overlap audit at 6a0ecd66dd8132663199ad54792f854814013c2c.** Checked THEORY.md, both topical indexes, this proof §§17.22–25,17.35–37, fixed-defect-rank-shells.md, ranked-residue-window-counting.md, the canonical ternary digit/shell map, and weighted normal-form README. The overlapping second-band expression families and radial stability below three are already established. The following strict synthesis converts those families into a disjoint exact binary-support classification, calculates both the value census and the distinct-defect census, and determines the accumulation layers. The ordinary base-three defect order type and closure are established in Altman (https://arxiv.org/abs/1310.2894) and Altman–Arias de Reyna (https://arxiv.org/html/2111.00671v6). These results are the analogous *first two bands only* for the distinct successor-only grade; they do not extend the ordinary paper's results or claim priority outside this repository.
+
+**Disjoint support classifier.** Write t=2^k u with u odd and use positions numbered from zero in the binary expansion of u. Then d(t)<2 if and only if the support of u is one of the following disjoint types:
+```
+{0};
+{0,a}                                      a>=1;
+{0,r,s}                                    1<=r<s;
+{0,a,b,a+b}                                1<=a<b;
+{0,1,a,a+3}                                a>=2;
+{0,1,2,7}.                                 (u=135)
+```
+In particular every integer with at most three binary ones belongs to the first two bands. Precisely the first two displayed types have d<1 (including d=0 for powers of two); in all the other types the grade is floor(log_2 t)+2. Any integer outside these types has d>=2. The support-loss theorem of §17.37 additionally determines the first budget attaining the eventual support maximum.
+
+Proof. Strip exterior powers of two using §17.37. In the overlapping list of §17.36, (2^a+1)(2^b+1) with a<b has four distinct bits at 0,a,b,a+b; equality a=b gives at most three bits after binary carrying. A nested expression 2^r(2^a+1)+1 with r>=1 gives exactly the three-bit family; r=0 reduces after stripping powers of two to a first-band core. Conversely every three-bit core is such a nested expression. Of the three-correction family, 9(2^a+1) is already a product of two binomials, and 9*2^a+1 for a>=1 already has three bits. The remaining 3(3*2^a+1)=9*2^a+3 has the four bits 0,1,a,a+3 when a>=2, has three bits when a=1, and reduces to a first-band core when a=0. These four bits never form a product rectangle, since a+3 is not 1+a. The a=0 case for 9*2^a+1 is also first-band. Finally 135 has support 0,1,2,7, separate from the rectangles and the a+3 family. Thus removing overlaps gives exactly the displayed types. First-band and grade statements follow from §§17.23,36.
+
+**Exact census in binary-length cutoff.** For integer N>=0 let
+```
+A(N)=#{t<=2^N : d(t)<2},
+B(N)=#{odd u<=2^N : d(u)<2}.
+```
+Since all such values are radially stable by §17.37, B(N) is also the number of distinct defects in this set whose odd representative is at most 2^N. Indeed two defects coincide only if the two integer values have ratio an integral power of two, by exponentiating the equality of their grade-minus-log values. Conversely scaling any one of these values by powers of two preserves defect.
+
+Use binom(n,k)=0 when n<k and write [P] for an indicator. The exact formulas are
+```
+A(N)=N+1 + binom(N,2)
+      + (3 binom(N,3) - floor((N-1)^2/4))/2
+      + binom(max(N-4,0),2) + max(N-7,0)       (N>=0),
+
+B(0)=1;
+B(N)=N + (3 binom(N-1,2) - floor((N-1)/2))/2
+       + max(N-5,0) + [N>=8]                 (N>=1).
+```
+To see the count by type, a nontrivial odd core with largest occupied bit h is in (2^h,2^(h+1)), so it admits exactly N-h nonnegative shifts for t<=2^N when h<N, and none otherwise. Powers of two contribute N+1. Two-bit cores have one at each h>=1, giving binom(N,2) shifted values; three-bit cores have h-1 at each h>=2, giving binom(N,3). Rectangles have floor((h-1)/2) distinct choices of a<b, a+b=h. To sum their shifted count, first count ordered a,b>=1 with a+b+k<=N-1, giving binom(N,3), then remove the diagonals. Their number is sum_{a>=1,2a<N}(N-2a)=floor((N-1)^2/4), also valid as zero for N=0. Halve to account for symmetry. The fourth-digit extra family contributes one core at each h>=5, hence shifted count binom(max(N-4,0),2). The exceptional 135 has h=7. The odd core formula follows by counting without exterior shifts: there are binom(N-1,2) ordered pairs a,b in the rectangle count, floor((N-1)/2) diagonal pairs, and binom(N-1,2) three-bit cores. All types are disjoint, so there is no multiplicity correction beyond the rectangle symmetry. In fact for h>=1 the number of odd cores with largest bit exactly h is simply h+floor((h-1)/2)+[h>=5]+[h=7].
+
+Consequently at arbitrary real X>=2,
+```
+#{t<=X:d(t)<2} = (1/4)(log_2 X)^3 + O((log X)^2),
+#{odd u<=X:d(u)<2} = (3/4)(log_2 X)^2 + O(log X).
+```
+Monotonicity sandwiches X between consecutive binary cutoff powers, whose counts differ by the displayed lower-order quantities. These are counts of auxiliary successor-cost values, not the cardinality of an ordinary fixed-defect shell. In the constant-token support interpretation they quantify exactly the prevalence of rounded losses of at most one extra successor beyond the logarithmic ceiling. No distribution claim is made for arbitrary optimal integer formulas.
+
+**Complete accumulation layers and order type.** Let E={d(t):d(t)<2}. Define d_a=1-log_2(1+2^(-a)), a>=1, the positive first-band values. The disjoint binary classification writes E as the union of {0}, these first-band values, the two two-parameter second-band families
+```
+2-log_2(1+2^(-g)+2^(-s))       (1<=g<s; g=s-r),
+2-log_2(1+2^(-a))-log_2(1+2^(-b))  (1<=a<b),
+```
+the extra one-parameter family 2-log_2(9/8+3*2^(-a-3)) (a>=2), and the isolated value 9-log_2 135. Consequently, using prime for topological derived set in R,
+```
+E' = {1,2} union {1+d_a:a>=1},
+E'' = {2},
+E''' = empty.
+```
+Proof. Each first-band sequence increases to 1. In either two-parameter family, keep the smaller gap/exponent fixed while the other tends to infinity; the limit is 2-log_2(1+2^(-a))=1+d_a, approached from below. If both parameters tend to infinity, the limit is 2. Any infinite sequence of distinct members has a subsequence in one of the finitely many displayed families, and its integer parameters either stabilize or go to infinity along a further subsequence; both fixed would contradict distinctness. This proves there are no other limits. The extra family has limit 2-log_2(9/8)=1+d_3, already accounted for. The sequence 1+d_a increases to 2, proving the remaining derived-set identities.
+
+Moreover E is well-ordered with exact order type omega^2. Here are explicit bounds independent of any general ordinal theorem. For any R<2, the portion E intersect (-infinity,R] in each two-parameter family comprises finitely many increasing sequences: if the smaller parameter is large, both exponents tend to infinity and the entire tail lies above R. For each fixed smaller parameter the other parameter runs over a strictly increasing sequence of defect values. Add the finite set of other one-parameter sequences and isolated points. A finite union of increasing omega-sequences and finite points is well-ordered and has order type below omega^2 (one may cut at their finitely many supremal limits; within each interval either finitely many terms or a finite merge increasing toward its upper endpoint). Hence every bounded initial segment of E below 2 has type <omega^2 and E has type at most omega^2 by exhausting it with such segments. Conversely the distinct accumulating limits 1+d_a below 2 form an increasing omega-sequence. In each disjoint interval between consecutive such limits, the sequence approaching the upper limit from below contributes an omega tail, after dropping its finite initial segment. Thus E contains ordered copies of omega times every finite positive integer, giving type at least omega^2. This also shows that the closure of E has order type omega^2+1 when including the terminal point 2: insertion of the intermediate accumulation points adds no additional omega block. The auxiliary full defect spectrum beyond these bands is not classified by this result.
+
+**Exact replay.** Independent successor/proper-divisor DP through 2^19=524288; every value agrees with the disjoint support classifier. All twenty binary cutoff counts N=0,...,19 agree with both closed census formulas. A(N) for N=0,...,19 is 1,2,4,8,16,29,50,80,122,176,244,327,427,545,683,842,1024,1230,1462,1721. B(N) is 1,1,2,4,8,13,21,30,42,54,68,83,100,118,138,159,182,206,232,259. These finite checks establish neither ordinal classification nor future growth on their own; the exact combinatorics and limits above do. The ordinary 37-term endpoint and six budget-36 obligations are unchanged. Next: classify the third-band fixed-defect binary support patterns, where the two-band disjoint description no longer suffices.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
