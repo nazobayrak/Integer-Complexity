@@ -1572,6 +1572,45 @@ Compute each lattice state by extended Euclid rather than looping over its recta
 
 **Matched exact replay.** For denominator pairs and degree ratios (p,q,h)=(1,1,1),(1,1,2),(1,1,3),(1,2,1),(1,2,2),(1,3,1),(2,2,1),(2,3,1),(3,3,1), degrees p h and q h, enumerate unit numerators satisfying u/P+v/Q>=1 and gcd(u,v)=1. Independently enumerate every pair of monic factor coefficient grids with those degrees; multiply exactly and collect all unit nonconstant products. Compare with the deterministic coefficient algorithm for every possible support of the prescribed total degree, including rejected cases. Across 192 constant pairs, 1,176,394 brute products and 4724 candidate target supports, there were 36 valid products and no disagreement or repeated valid factorization for the same constants and support. This is finite matched verification, not a degree bound on the proof. The exact universal 37-term result and arbitrary-cost denominator class results are unchanged; the new theorem simplifies their state checks and provides a direct method for arbitrary supplied supports.
 
+
+17.31. Exact joint total/constant-token support state and stronger factor-cost screen (23 December 2026).
+
+**Overlap audit at 651726b3b5dcc8e94d270d57d475da4431d77771.** Checked THEORY.md, both indexes, ordinary §§16.1–2,17.21–22,17.28,17.30, fixed-defect ranks, sparse-digit chambers, ranked-residue windows and weighted joint support/constant-digit price theorem. The existing support envelope retains only the constant-token count; the finite coefficient grid retains a total-token cap. The following is a strict joint-state refinement, exact for freely chosen exponents, and supplies a necessary test for reconstructed rational factors that separate univariate bounds miss. No prescribed-polynomial exactness is claimed from the envelope alone.
+
+**Exact joint support envelope.** In the ordinary normalized positive-degree grammar, after expanding constant addends into ternary tokens and distributing products, let D be the total uncollected token count and t the constant-token count. Let J_b(D,t) be the largest distinct support cardinality possible with at most b normalized addend units, zero for unattainable states. As before all supplied coefficients are <=1, and the exponent positions are free. The following finite transitions give exactly J_b:
+```
+initial state b=0: (D,t,M)=(1,0,1)
+unused budget: retain earlier states
+addition of q tokens at charge q>=1:
+   (D,t,M) -> (D+q,t+q,M+[t=0])
+product of states at positive budgets b1,b2:
+   (D1,t1,M1),(D2,t2,M2) -> (D1*D2,t1*t2,M1*M2)
+positive monomial shift:
+   (D,t,M) -> (D,0,M)
+```
+For each budget and coordinate pair D,t keep only the largest M; all D<=2^b, 0<=t<=D. The shift may be applied once after the addition/product and unused-budget updates at that budget, since it is idempotent on the stored coordinates and changes neither cost nor support size. Multiplication by a cost-zero positive-degree monomial is just a shift plus radix rescaling and need not be repeated in the product loop. These operations have monotone support bounds and exact token transformations; induction proves they upper-bound every normalized expression. For attainability of each maximizing transition, start with a primitive monomial. Implement q tokens by q successive unit additions at a sufficiently high leading ternary scale, so a nonleading constant remains strictly below one. At a product dilate the second factor's exponents beyond the first degree to make every pair sum distinct, preserving both token counts and cost. Products of normalized monic factors then keep all nonleading coefficients strictly below one. Positive monomial shifts preserve total tokens. Thus each maximizing state has a genuine witness with exactly the stored D and t and exactly the displayed support size. As in §17.22, free exponent positions are crucial; this is not exact attainability for a specified support or coefficient vector.
+
+**Independent carries in the constant and positive slices.** Let P be any supplied nonnegative monic ternary-rational polynomial with positive degree and normalized coefficients <=1, m=|supp P|. Write w0 for the canonical ternary digit mass of its constant (zero if absent) and w+ for the sum of canonical digit masses of its positive-degree coefficients. A necessary condition for normalized budget <=b is that there exists a joint state J_b(D,t)>=m satisfying
+```
+t>=w0,            t=w0 mod 2,
+D-t>=w+,          D-t=w+ mod 2.
+```
+If the constant is zero require t=0 exactly by positivity. Carrying within a coefficient reduces its token count by two and never moves tokens between distinct formal polynomial exponents. Therefore the constant mass and nonconstant mass must meet the two parity/size requirements simultaneously. They are stronger than separately optimizing total capacity and constant capacity, or even requiring total-token parity and the earlier M(b,t) support envelope. This is a useful exact finite rejection step for the rational factors returned by §17.30's deterministic reconstruction. Passing the step does not certify the factor cost, since it allows arbitrary support positions and coefficient values.
+
+For a concrete strict example at b=3 take P=X^2+(25/27)X+2/3. Here m=3,w0=2,w+=6 (middle coefficient digit mass five and leading mass one). Total mass eight meets the growth cap 2^3. The previous exact constant-token envelope M(3,2)=4 meets the support requirement, and the total mass eight is attainable at that budget with at least three support positions. But these achievements belong to different states. In the joint table no (D,t) with t>=2 even has both D-t>=6 even and J_3(D,t)>=3. Thus budget three is ruled out without factoring or considering any large evaluation argument.
+
+**Exact state and match counts.** The DP for b=0,...,6 has respectively 1,3,8,18,39,83,170 nonempty (D,t) states. For b=1,...,6 enumerate abstract canonical signatures (m,w0,w0+w+) with 2<=m<=2^b, w0>=1, w0+w+<=2^b and w+>=m-1; if m=2 require w+=1 (only the monic leading term). Compare the old independent tests (a state with sufficient support and total-token parity/mass, possibly different from the state satisfying the constant-token parity/mass and support) to the new joint test. Counts passing old versus new are
+```
+b   old   joint
+1     1      1
+2     5      5
+3    26     24
+4   153    120
+5   815    587
+6  4129   2735
+```
+Every abstract signature admitted for m>=3 can be realized as the canonical masses of some positive ternary-rational coefficient vector below one except its leading term (assign the extra mass to a nonleading coefficient with sufficiently deep distinct ternary places); this is not an assertion of its small-budget realizability. In addition, reconstruct a maximizing normalized polynomial for every stored state at b=0,...,6 using the witness transitions in the proof. All 322 state/budget witnesses and 3678 exact rational coefficient/scale-integrality checks matched. This independently verifies the attained envelope, rather than just its rejection direction. The new sieve is an exact finite state computation over general normalized formula structures, not a fixed-target solver. The universal 37-term intercept theorem is unchanged until the next complete budget screen.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
