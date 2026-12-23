@@ -831,6 +831,57 @@ G_st(P)=G(P)=R_direct(supp P) when R_direct<=30.
 ```
 Thus the exact ordinary and stable asymptotic intercept of **every monic unit-coefficient polynomial with at most 31 terms** is determined by the direct support recurrence, with the uniform sufficiently-dilated evaluation conditions from §13. Strict weighted advantage requires R_direct>=31, G_st>=30 and at least 32 terms. This does not give a universal undilated C(n) formula or any fixed numerical exponent certificate.
 
+
+17.17. Denominator-(1,6) rigidity via lattice support and exact prefix recursion (23 December 2026).
+
+**Overlap audit at 5707d0019ec2ff579a97ff7212c18368da37233c.** Checked THEORY.md, both topical indexes, §§10–11,16.3,17.1–16 of this canonical proof, fixed-defect-rank-shells.md, sparse-digit-chambers-and-cube-rigidity.md, saturated-forest-and-near-cube-gap.md, the canonical ternary digit map, and the weighted normal-form README. The second-support screen in §17.10 explicitly leaves four (1,6) constant pairs; the argument below eliminates all four without imposing a cost or degree bound. This is a strict extension, not a repeat of the finite binomial ratio tests. The literature input remains Altman's bounded-defect polynomial covers ([1603.06122](https://arxiv.org/abs/1603.06122)) and Altman–Arias de Reyna's stability framework ([2111.00671](https://arxiv.org/html/2111.00671v6), in particular Proposition 2.29 on polynomial complexity). Neither cited result supplies the following denominator obstruction; no priority assertion is made.
+
+**Theorem.** Under the hypotheses of §§17.1,17.9, every fractional split with denominator exponents (1,6) is replaceable by the binomial rule of §17.2 or impossible. This holds in the ordinary normalized literal-one grammar; no general weighted transfer is asserted.
+
+Proof. Write A=T+u/3, B=C/729, with T zero-constant unit-coefficient and C integer with coefficients in [0,729]. Both factors are monic. Set M=2187. The scaled product (u+3T)C has constant uv and all nonconstant coefficients 0 or M. By §17.9,
+```
+C = v sum_{k=0}^6 (-3/u)^k T^k (mod M).
+```
+Here u=1 or 2, v in [1,728], v=1 mod3 by the leading coefficient congruence. For a nonbinomial A, let s<r be the first two positive support exponents. The simultaneous first-two equations of §17.10 give 54 pairs before its second-support test: enumerate j=(729-v)/u in [1,243] integral and J=(729-3j)/u in [0,243] integral. Apply the exact second-support test with normalized s=1, r=2,...,7 (7 generic) and eps=0,1. The only surviving rows, with (r/s,eps) and C coefficients at s,r,s+r, are
+```
+u,v       r/s,eps     C_s,C_r,C_(s+r)
+1,505     4,0         672,24,99
+1,562     4,0         501,96,396
+2,379     3,0         525,66,207
+2,379     4,0         525,120,126
+2,559     3,0         255,282,288
+```
+These are necessary tests only.
+
+**Lattice-support lemma.** More generally, for any such scaled product with Q=3^q, M=3Q, if C_s>Q/2, every exponent of T belongs to s times the positive integers. Indeed if t were its first exponent not divisible by s, all earlier positive exponents would be multiples of s. No sum of two or more positive support exponents can equal t: it would either use t itself or only earlier multiples of s. Therefore the inverse congruence gives C_t=C_s, since both are least nonnegative residues at most Q<M. At s+t the two product contributions 3 T_s C_t and 3 T_t C_s sum to 6 C_s>M, contradiction. This lemma applies to the first three constant pairs, where C_s=672,501,525.
+
+With support in sZ, put e_n=T_(ns) in {0,1}, c_n=C_(ns). For n>=1 let
+```
+h_n=3 e_n v + 3 sum_{i=1}^{n-1} e_i c_(n-i)
+c_n=(-h_n/u) mod M, least nonnegative residue.
+```
+The prefix is feasible only if c_n<=729 and u*c_n+h_n in {0,M}. Enumerate e_1=1, and each subsequent e_n in {0,1}. The following table gives the unique feasible prefix and the two rejected final choices (c_n, product coefficient):
+```
+u,v       feasible e prefix    feasible c prefix     next e=0          next e=1
+1,505     101                 672,171,159           1881,4374         366,4374
+1,562     10010               501,684,135,96,396     1134,4374         1635,6561
+2,379     10100               525,306,66,207,324     1602,4374         2127,6561
+```
+All paths terminate by n=6, including any choice to end the positive support earlier (all subsequent e_n=0). For the last pair (2,559) the second-support test requires r=3s, so there is no other exponent below 3s; the prefix at s,2s has c=255,711. At 3s, e_3=1 requires c_3=282 and gives scaled product coefficient 4374, not 2187. Larger exponents cannot repair it. Thus every nonbinomial case is impossible, irrespective of degrees and cost. The binomial rule handles remaining cases.
+
+**Exact replay.** The first table is obtained from §17.10's modular coefficient calculation over 54 constant pairs and 12 choices of (r,eps) per pair. Expand powers truncated at r+1, reduce coefficients modulo M, test the three bounded residues and the exact product coefficient at r+1. In the second table compute the two branches at each successive n by the displayed recurrence; modular inverses modulo M are 1 and 1094. No floating point or bound on actual support exponents is used.
+
+**Budget consequence.** Applying this whole-class exclusion to the twelve necessary oriented budget-30 rows of §17.16 removes seven, including (u,v)=(1,547),(1,562),(1,565),(2,379),(2,415),(1,541),(1,544). The five remaining rows (necessary, not realizable) are
+```
+(a,x,y,p,q,u,v)
+(19,5,6,2,5,7,221)
+(19,5,6,2,5,7,239)
+(21,4,5,3,4,19,62)
+(22,3,5,2,5,4,167)
+(23,2,5,2,5,1,218)
+```
+The 31-term exact theorem is unchanged until these are excluded. The lattice-support lemma is independent of q and may reduce higher denominator classes to finite prefix obstructions where its threshold holds.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
