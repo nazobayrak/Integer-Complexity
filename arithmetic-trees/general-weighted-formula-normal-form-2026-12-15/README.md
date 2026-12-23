@@ -388,6 +388,46 @@ The explicit K_d,H may be very large; no polynomial-time claim. For positive F, 
 
 **Exact replay.** 72 deterministic signed integral polynomial fixtures with one or two variables and degree <=2, radices 2,3,6,10, supported prime p chosen among their factors, unit moduli 7,11, integer m from a degeneration or chosen small. Compute cap H and enumerate the complete finite exponent quotient for p^H Q: exponents below ceil(H/v_p B) and one entire unit-order cycle thereafter. Compare the actual Q-residue set among outputs m mod p^H with the predicted set from all bounded degenerations and independently varying divergent unit exponents. All 5,136,514 exact BigInt phase evaluations agreed; 280 qualifying bounded degenerations occurred, largest H=876. No extrapolation from finite replay is needed for the theorem, and no fixed-exponent numerical search was used.
 
+
+## Multi-factor lattice support forced by incompatible first coefficient states (23 December 2026)
+
+**Overlap audit at 80bf6a614c7b3d63e6dee99a164a1f43fb4086ba.** Checked THEORY.md, both topical indexes, this weighted README, the canonical general-tree state/feasibility and structural-divisibility maps, and the ordinary asymptotic complexity proof §§17.17–18. The latter's two-factor ternary-rational lattice obstruction supplies the specialization below. The weighted catalogue and residue state results do not impose a subgroup on support from incompatible coefficient states. This is a strict cross-lane extension to arbitrary finite coefficient alphabets, any number of factors, and ordered abelian exponent groups. It concerns a supplied normalized product node; transfer to unrestricted weighted formula cost requires a proved coefficient alphabet for every affordable factor.
+
+**Theorem (positive product state dichotomy).** Let G be a totally ordered abelian group, and let
+```
+F_i = f_i + sum_{g>0} a_(i,g) X^g   (1<=i<=m)
+```
+have finite supports and positive rational constants f_i. All other coefficients belong to specified finite sets E_i of nonnegative rationals containing zero. Suppose the coefficient of every positive exponent of the product belongs to a finite set D of nonnegative rationals containing zero. Define the candidate first-state set
+```
+K = { a in product E_i : a!=0, L(a) in D }
+L(a)=sum_i a_i product_(k!=i) f_k
+B(a,b)=sum_(i!=j) a_i b_j product_(k!=i,j) f_k.
+```
+If K is empty all factors are constant. Otherwise write s for the least exponent in the union of nonconstant supports. Suppose for every a,b in K there is no c in product E_i satisfying
+```
+L(c)+B(a,b) in D.
+```
+Then every support exponent belongs to the cyclic subgroup Zs. The stronger conclusion holds for any subgroup H containing s.
+
+Proof. The coefficient at s is L(a_s), because two positive support exponents cannot sum to s. Thus a_s belongs to K. If t is the least support exponent outside H, then t>s and the coefficient at t is L(a_t): any contribution using at least two positive exponents uses only smaller exponents in H, hence cannot sum to t. Thus a_t belongs to K. At s+t, a contribution with two or more positive exponents cannot consist only of exponents below t (their sum lies in H). Two exponents at least t already give sum at least 2t>s+t. So a contribution with at least two positives consists of one exponent at least t and at least one exponent at least s. Equality forces exactly the two exponents t and s, in distinct factors. All remaining factors contribute their constants. Therefore the product coefficient at s+t is exactly L(a_(s+t))+B(a_s,a_t), a contradiction. Taking H=Zs proves the theorem. This proof uses only the order, finite support, positivity and the coefficient alphabets; it does not require freeness of the group or any residue modulus.
+
+In Z^d with a translation-invariant total order, this is a rank-one exponent support theorem, not just an ordinary congruence restriction. For m=2 and the ternary-rational coefficient grids of the ordinary proof, K is the set of nonzero L(R) states after clearing denominators. The obstruction reduces to absence of a state at R-3(i j'+i' j), and the unique-state version coincides with §17.18. In particular, it works for several possible first states if **every ordered pair** is incompatible. Testing only the least-cost first state is not sufficient.
+
+**Finite prefix rejection.** Under the lattice conclusion all positive exponents have the form ns, n>=1. At stage n the coefficients of all product monomials involving two or more positive exponents are known from earlier states: their index sums equal n with every summand less than n. Call their sum h_n. The exact local extension test is
+```
+a_n in product E_i,  L(a_n)+h_n in D.
+```
+At n=1 require a nonzero state. If the finite branching prefix tree is exhausted by some horizon, no nonconstant product has the specified alphabets. This gives a degree-independent rejection certificate. Surviving prefixes need not extend to finite polynomials, and costs or global normalization constraints can only remove branches; the local recurrence does not give a converse to full arithmetic-tree feasibility. This is a direct multi-factor generalization of the two-factor replay in §17.18, not a solver for integer complexity.
+
+**Matched examples and exact controls.** For m=2,3,4 take f_i=1/2, E_i={0,1}, and let D be zero together with the nonconstant coefficients of (1/2+X)^m. The first-state set consists just of the all-ones state. Its B value is respectively 2,3,3, while the largest permitted positive coefficient is 1,3/2,2. Hence the theorem forces all exponents to lie in Zs; the equal-binomial product is a nonconstant realization, so the condition is not vacuous. Enumerating every subset of {1,2,3,4} for every factor, excluding the all-constant combination, independently check product coefficients after multiplying each factor by two. The allowed scaled values are respectively {0,4}, {0,6,12,8}, {0,8,24,32,16}. Exact convolution found:
+```
+m     nonconstant combinations   valid products    support violations
+2     255                        4                 0
+3     4095                       4                 0
+4     65535                      4                 0
+```
+The four valid combinations in each line are the common single positive exponent in {1,2,3,4}. These 69,885 finite controls verify the arithmetic examples, not the unrestricted proof. Any application to declared weighted arithmetic trees must first justify its alphabets from the declared label/operation menu and normalization constraints; the ordinary 32-term theorem is a specialization with separate cost arguments and is not automatically a weighted bound.
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
