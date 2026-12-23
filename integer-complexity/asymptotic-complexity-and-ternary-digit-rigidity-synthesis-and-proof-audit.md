@@ -504,6 +504,62 @@ Then L(S)≤H_st(S)≤H(S)≤R_direct(S). In particular matching the lower and u
 
 Independent small-control replay on 16,383 normalized supports of degree 1–14 returned matching L and R_direct; seven instances of the displayed family (5–35 terms) also matched. The small supports lie inside the existing theorem range, and the infinite-family claim is proved rather than extrapolated. No old proof or replay removed.
 
+
+17.9. Closing normalized budget nineteen: two leading-coefficient tests and a finite ratio check (23 December 2026).
+
+**Existing-idea audit at 4d39471224fd779fd7974bf2dfaf1a85c7b8df3e.** Reviewed THEORY.md, integer-complexity/index.md, this file §§10–11,16.3,17.1–8, sparse-digit-chambers-and-cube-rigidity.md and saturated-forest-and-near-cube-gap.md. §17.5 explicitly left five necessary survivors at budget18; §17.8 gives a support-dependent recursive lower bound, not a universal test at these budgets. The refinement here resolves the remaining cases through normalized budget19 by extra coefficient and exact addend constraints; it reuses the earlier replacement and valuation proofs and does not repeat them as new. No fixed-exponent certificate or priority claim.
+
+**New exact tests when one denominator exponent equals one.** If p=1 and q>=3, write d_A=h, d_B=qh, A=T+u/3 with T a zero-constant unit-coefficient polynomial of degree h and u in {1,2}. Indeed the valuation bound in §17.1 forces all positive-degree coefficients of A integral; they are <=1. Put B=C/3^q, with C integral, leading coefficient 3^q and constant v, 3 not dividing v. All coefficients of C lie in [0,3^q]. The scaled product is
+```
+ (u+3T)C = uv + 3^(q+1) times a zero-constant unit-coefficient polynomial.
+```
+Modulo 3^(q+1), u+3T is a unit, so
+```
+ C = v sum_{i=0}^q (-3/u)^i T^i  (mod 3^(q+1)).
+```
+The coefficient at degree qh on the right comes only from T^q and the left leading coefficient is 3^q. Therefore v=(-u)^q mod3, a necessary test (valid after swapping factors).
+
+Let s be the smallest positive exponent in A or B. As in §17.1 the product coefficient at s is one, forcing both A_s and B_s positive, hence A_s=1 and B_s=(1-g)/f where f=u/3, g=v/3^q. At degree 2s the positive contribution A_s B_s forces coefficient one; as no positive exponent below s exists, this is f B_(2s)+B_s+g A_(2s). If A_(2s)=1, the expression demands B_(2s)=(1-g-B_s)/f<0. Thus A_(2s)=0 and B_(2s)=(1-B_s)/f. Both B_s and B_(2s) must belong to Z[1/3] intersect [0,1]. The second test gives B_s>=1-f; equivalently g<=1-f+f^2=7/9. It can also impose an extra numerator congruence when u=2.
+
+**Exact addend-chain test.** With p,q>0, constants u/3^p,v/3^q, and summed addend budget a before the first split, let N=3^(p+q)-uv. Then N=sum_i c_i 3^(-j_i), j_i>=0, where c_i are integral addends: their actual scales were at least p+q by §16.3. If N>max_{1<=b<a}(E(b)+E(a-b)), the chain has only one addend. Otherwise partition its at least two addends into two nonempty groups with total budgets b,a-b; their unscaled sums have complexity at most those budgets, so their scaled sum is <=E(b)+E(a-b). In the one-addend case, if also 3N>E(a), j_i>0 is impossible, so the addend is N itself and C(N)<=a is necessary. Treat the empty max as 0. This uses only finite exact ordinary costs of small constant numerators, not the cost of the large polynomial evaluation.
+
+**Integer screen through budget19.** As in §17.5 require x,y>=2, x<=y, a+x+y=b, p,q>=1, p+q>=4, (p,q) not (2,2), and 3p,3q<a. Take E(1..4)=1,2,3,4 and E(j)=3E(j-3) for j>=5. Enumerate 1<=u<3^p, 1<=v<3^q, both units mod3, and require their digit sums <=T(x),T(y) from §17.5 (normalized constant token bounds). Require u*3^q+v*3^p>=3^(p+q) (§17.1), N<=E(a) (§16.3). If p=1 or q=1, orient p=1 (swap x,y,u,v,p,q as needed), impose v=(-u)^q mod3, and the exact first two coefficient constraints just proved. Finally impose the addend-chain test. The exact bounded loops yield the following numbers of surviving (a,x,y,p,q,u,v), with total budget fixed:
+
+| total budget | after original constants/budgets | after p=1 leading congruence | after first-two-coefficient tests | after exact addend test |
+|---|---:|---:|---:|---:|
+|18|13|7|1|0|
+
+The sole remaining numerator before exact addend test at budget18 is u=1,v=20,p=1,q=3,a=12,x=2,y=4, N=61. E(12)=81, the maximum two-group sum is E(11)+1=55 (check b=1..11), and 3N>81; an exact additive/factor-pair DP gives C(61)=13>a. Through budget17 the existing screen had no tuples. The new screen at total budget19 leaves exactly the two following oriented tuples:
+```
+ (a,x,y,p,q,u,v)=(12,3,4,1,3,2,13), (13,2,4,1,3,1,20).
+```
+For reproducibility, check the first coefficient by forming n1=3(3^q-v), d1=u*3^q and require 0<n1<=d1, u divides n1. Check the next by n2=3(d1-n1), d2=u*d1; require 0<=n2<=d2, u^2 divides n2. The denominators' remaining factors are powers of three. For exact C(N) in the chain test compute C(1)=1 and minimize all positive sums and proper products up to E(15)=243, since a<=15 when total<=19. All loops are finite integers. The counts classify necessary candidates, not realizability.
+
+**Both budget19 survivors impossible.** For either survivor A=T+u/3 is irreducible over Q by the very same valuation-degree argument in §16.3, applied to A itself (its constant denominator exponent is 1). Thus its normalized outer operation is not a nonconstant product. With x=2, u=1, a nontrivial product of two nonmonomial children under this outer addition would require at least 3 units of normalized addend budget. Hence T has exactly two monomials (the constant consumes at least one unit; A is nonbinomial). With x=3, u=2, the only possible nontrivial product of two nonmonomial children under an outer addition has budget 1 in each child and 1 in that outer addend, with no other paid additions. If that product has zero constant, the unit addend contributes a single power of three, not 2/3. If the product has positive constant, its two binomial children have constants powers of three <=1. The root addend is one power of three and these constants' product another; their sum 2/3 forces both contributions equal 1/3. Thus one child constant is 1 and the other 1/3. Distinct degrees yield a nonintegral positive-degree coefficient, equal degrees yield coefficient 4/3>1, and the outer constant add cannot repair either. (Monomial factors and scalar powers only shift/normalize; a nonzero monomial shift before the last single addend would have made the lower constant zero.) Therefore no such product occurs. On the remaining single positive-degree spine, the constant 2/3 has ternary digit mass two and consumes at least two units of addend cost (digit subadditivity under power-of-three scaling), leaving at most one nonleading positive monomial. Nonbinomial A again requires T=X^h+X^s with 0<s<h.
+
+Now q=3 in both survivors. The congruence above determines every coefficient of C uniquely in [0,27] from
+```
+ C = v sum_{i=0}^3 (-3/u)^i (X^s+X^h)^i mod81.
+```
+All other positions have residue zero and coefficient zero. To test feasibility, form this C (take residues 0..80; reject any >27), and compute (u+3T)C; reject any nonconstant coefficient not 0 or 81. All exponents in C and product are i h+j s for i,j>=0, i+j<=4. Coincidences between different pairs occur only when h/s=2,3,3/2,4,4/3 (derive by equating two such forms with h>s). For other ratios all distinct forms stay distinct, so one representative h=10,s=1 suffices. Exact modular convolution gives:
+
+| h/s | u=2,v=13 | u=1,v=20 |
+|---|---|---|
+| 2 | residue 30>27 | 39>27 |
+| 3 | 48>27 | 48>27 |
+| 3/2 | 36>27 | 36>27 |
+| 4 | product coefficient 162 | 36>27 |
+| 4/3 | product coefficient 162 | 36>27 |
+| generic | product coefficient 162 | 36>27 |
+
+Each entry supplies a forbidden coefficient; all checks use integer arithmetic and the ratio partition exhausts every h>s. Thus neither necessary survivor is realizable. This is a finite symbolic ratio classification, not bounded testing of h,s or extrapolation from small degrees.
+
+**Corollary (universal exact support range increases from 18 to 20).** Every normalized expression of cost at most 19 can have no non-replaceable fractional split at any recursion boundary: §§17.2–4 replace the excluded denominator shapes, §17.5 excludes ≤17, and the new tests exclude costs 18 and 19. The existing induction in §17.6 then gives R_direct<=its cost. Consequently
+```
+ G_st(P)=G(P)=R_direct(supp P) whenever R_direct<=20 .
+```
+In particular all monic 0/1 polynomials with at most 21 terms have exact ordinary and stable asymptotic intercept by the direct support recursion. A strict weighted advantage now needs R_direct>=21, G_st>=20 and at least 22 unit coefficients. The existing cost-18 theorem is a special case, and the prior five budget-18 survivors are resolved rather than retained as an active open obligation. At total budget20 the new necessary screen still has eight surviving tuples (not claimed realizable); the universal unrestricted support equality remains open. No ordinary numerical exponent test or claim about undilated values was made.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
