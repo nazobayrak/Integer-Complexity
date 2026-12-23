@@ -1654,6 +1654,63 @@ Once b-q>=K(t-q), it decreases with b; all earlier budgets are <=q+K(t-q)<=t. Ev
 ```
 In particular t=4 is more efficient than t=3 in total-token ratio, so one must not assume monotonicity in t when replacing a parity-constrained constant count by its canonical lower bound. Independently enumerate all attainable pairs (D,t) without support maxima for b<=8 using the joint token-state transitions, and compute the sharp plateau recurrence for t<=80. All 296 comparisons for t<=min(80,2^b) match exactly. The proof itself establishes the cutoff for every t. For weighted restricted monomial/correction grammars different token charges can change the exponent and stabilization argument; no such transfer is claimed without deriving the corresponding transitions. The universal 37-term polynomial theorem remains unchanged.
 
+
+17.33. Exact budget-36 screen and six remaining symbolic obligations (23 December 2026).
+
+**Overlap audit at 923e008b6ab0d5984f82a96b3952bb5cac170911.** Checked THEORY.md, both indexes, canonical §§17.21–32, fixed-defect ranks, canonical digit map and weighted normal-form README. This is a partial refinement, not an advance of the proven 37-term range. The earlier denominator class exclusions, universal singleton-state proof and early support/token tests simplify the next screen; the new small-budget exclusions below are strict extensions of previously budget-limited pairs.
+
+**Faster exact constant-cost replay.** Compute C(n) up to E(32)=118098 by the usual exact sum/product recurrence. If the current upper bound is b, any strictly improving sum with smaller numerical summand k<=n/2 must have C(k)<=b-1-lb(ceil(n/2)), where lb(z)=min{a:E(a)>=z}. Thus only k<=min(floor(n/2), E(b-1-lb(ceil(n/2)))) need be checked, interpreting negative budgets as no candidates. Reaching lb(n) permits early termination. This is justified by the growth bound, not empirical runtime pruning. It reproduces the same recurrence and only computes the finite constant numerators used in the symbolic screen.
+
+**Residual enumeration with completed denominator classes omitted.** At total budget36 orient p<=q before enumeration (for p=q require x<=y), omit p=1 and p=2,q<=6 by §§17.26,29. The bound 3max(p,q)<a ensures the omitted p=1 range is within the proved q<=15 range. Iterate remaining bounded numerators and previous cost/coefficient tests exactly; 5413 rows meet the raw screen, and 3521 remain after the high-addend test. These counts intentionally exclude the prior completed classes and are not directly the same raw count convention as §17.28. Remove known low-cost and arbitrary-pair exclusions, including all (3,4) symmetric pairs and the low-cost rows closed in §17.28; 2474 rows remain. The interval monoid eliminates 2200, early-overlap eliminates 101, and the generalized nonmultiple criterion of §17.29 admits lattice support for the remaining candidates except 17. For the lattice candidates the forced exact prefix excludes 141 and gives 15 binomial-gap replacements (several are repeated constant pairs at distinct budgets). Those gap rows have A_s=1, only B states above s until a forced zero state and no L(R-6ij), so §17.24 applies. This leaves the following 17 necessary rows (not realizable witnesses):
+```
+(a,x,y,p,q,u,v)
+(19,11,6,4,5,80,241)
+(22,7,7,5,6,242,727)
+(23,7,6,3,5,20,223)
+(23,8,5,3,5,26,191)
+(24,6,6,3,5,23,151)
+(25,5,6,3,5,10,233)
+(25,5,6,3,5,11,232)
+(25,5,6,3,5,14,187)
+(25,5,6,3,5,17,209)
+(25,5,6,3,5,22,155)
+(25,5,6,3,7,26,2107)
+(26,3,7,3,5,1,242)
+(26,4,6,3,5,2,241)
+(26,4,6,3,5,4,235)
+(26,4,6,3,5,5,223)
+(26,4,6,3,5,8,227)
+(26,6,4,4,5,80,163)
+```
+
+**Eleven further shape exclusions.** Use the token envelope M, early interval envelope H and Newton-line test of §§17.21,17.24,17.28. An outer product's denominator exponents must be positive and sum to p, so its reduced numerator is a product of numerators below the corresponding powers of three. A positive branch under a constant chain preserves its positive support, and a zeroed branch spends at least the canonical mass on the outer chain.
+
+- (5,6;242,727), x=7: constant 242/243 has mass ten; outer numerator 242 exceeds the maximum 8*26=208 (other split 2*80=160). Spine impossible. Only outer budget one with two cost-three children, each having three tokens, can reach ten. Both are binomial. The two nonleading coefficients 1/81,4/81 at s,2s force distinct exponents with degree 3s, contradicting the p=5 Newton slope at the fractional coefficient 4/81.
+- (3,5;14,187), x=5: mass four, outer numerator pair only 2,7, whose digit masses 2,3 require full budget five and force two binomial children. The first three A-coefficients at s,2s,3s are 1,5/9,1/3 (3s state unique by the interval equation), all nonleading, so support must be at least five. The branch-support envelope for mass four at budget five is at most four terms (outer b=1,2,3 all give <=4); a spine or zeroed branch is also impossible. Thus no product shape of sufficient size exists.
+- (3,5;17,209), x=5: mass five and numerator >16 preclude outer product. Branch envelope gives at most two first-interval positive exponents including s and at most four total support positions, with only outer budget one feasible. At 3s the possible A coefficients for m=0,1 are 4/9,2/9 (the m=2 state would be zero, but two distinct intermediate positions are unavailable). Hence three nonleading terms and a constant/leading require five support positions, contradiction. Spine and zeroed branch fail mass.
+- (3,5;22,155), x=5: mass four, numerator >16 precludes outer product. First coefficients 1,5/9,7/9 at s,2s,3s (the third state unique) demand at least five support positions, while every positive branch under the chain has at most four (same envelope as 14/27); spine and zeroed branch cannot provide them.
+- (3,7;26,2107), x=5: mass six, outer numerator >16, no positive branch or spine can supply the constant mass.
+- (4,5;80,163), x=6: mass eight, outer numerator >64, no positive branch or spine can supply the constant.
+- (3,5;5,223), x=4: mass three, possible numerator split 1,5 gives constants 1/3,5/9, sum <1 and hence cannot give first positive coefficient one. Positive branch envelope <=4 support and <=2 positive indices in [s,2s). If the intermediate pair count m=0 the 3s state gives A_3s=4/9 (nonleading), requiring five support positions. If m=1 there is an additional strictly intermediate exponent, again requiring five positions including s,2s and leading; m>=2 unavailable. Spine needs additional terms beyond its three constant tokens. Zeroed branch leaves at most one unit.
+- (3,5;8,227), x=4: mass four, outer numerator split 1,8 costs at least 1+4 tokens, exceeding budget; split 2,4 needs two tokens each, forcing binomial children. The two distinct nonleading coefficients 1,7/9 would require constants 1,7/9, but both child constants in such an outer split are fractional. Equal exponents cannot give the two positions. All positive branch masses under a chain fall short of four; spine impossible.
+
+**Three small symmetric-state cases.** For (3,5;1,242), x=3; (3,5;2,241), x=4; and (3,5;4,235), x=4, the first A coefficient is one and the second is respectively 8/9,8/9,7/9. Outer numerator splits for 1,2,4 give sums of child constants at most 4/9,7/9,8/9 respectively (denominator exponents 1,2); no outer product can have first coefficient one. The possible third A coefficients, by intermediate ordered count m, are respectively (7-m)/9, (7-m)/9, (5-2m)/9. The spines have at most two nonleading positions after paying constant mass, thus no intermediate positions, m=0, and the positive third fractional coefficient is a contradiction.
+
+If a branch constant vanishes, the outer chain needs at least the canonical constant mass (one,two,two respectively), leaving at most two units below. Its positive support has at most four positions. It already has s,2s and leading degree d_A>2s. More than one intermediate exponent is impossible by cardinality, and exactly one yields m<=1 and a further positive fractional 3s term, exceeding four. Thus m=0, and the four positions are exactly s,2s,3s,d_A. A zeroed size-four expression at budget two is a shifted direct product of two binomials, hence a parallelogram with d_A=4s. But A_3s has valuation -2, giving d_A>=9s by the Newton slope. Contradiction.
+
+In the positive-branch case for constant 1/27, budget three leaves only outer budget one and two cost-one children. Their product has one uncollected constant token, chain contributes one, total two has the wrong parity for canonical mass one. For constants 2/27 and 4/27 at budget four, outer budget two leaves two binomials; support <=4 whereas with at most two early indices m<=1 gives a positive fractional third coefficient and requires five positions. Outer budget one leaves 1+2 children, and canonical mass two forces product constant token count one (total two rather than odd three), so both constants are powers of three. Their sum must be >=1, requiring one constant 1, the other eta. Token partition without carrying forces eta<=1/9 (for 2/27, eta=1/27; for 4/27, eta is 1/9 or 1/27). One factor is binomial of budget one, the other support <=4. If the binomial constant gamma=eta<1 and other constant=1, A_s=1 requires its exponent r=s and the other s-coefficient zero; then A_2s<=gamma, impossible. Otherwise gamma=1 and H constant eta. Write branch (X^r+1)H. If r=s, H_s=1-eta>=8/9; for constant 4/27 this already exceeds 7/9, and for 2/27 it is 26/27>8/9. If r>s then H_s=1. An exponent r strictly between s and 2s would force A_(s+r)>=1, contradicting the symmetric state equation there: with v+k u=243, k=1 or2, residual 2187-243k m forces b=k a, a=9-km<9 for the two ordered contributions. r=2s similarly forces A_3s>=1. If r=3s, A_4s>=1 contradicts the earlier exact 4s interval equations (for 2,241 with m<=2 the A state at 4s is <=4/9, and for 4,235 it is at most 1/9). All other r>s force H to contain s,2s,3s, the latter fractional and nonleading, impossible with support <=4 including the constant. Thus these three rows are excluded.
+
+**Outstanding obligations only.** After the eleven exclusions, the six necessary rows left at budget 36 are
+```
+(19,11,6,4,5,80,241)
+(23,7,6,3,5,20,223)
+(23,8,5,3,5,26,191)
+(24,6,6,3,5,23,151)
+(25,5,6,3,5,10,233)
+(25,5,6,3,5,11,232)
+```
+These are not known factorizations. The universal 37-term theorem remains the proven endpoint; no 38-term claim. The next obligation is to extend the joint token-partition screen of §17.28 or derive a stronger coefficient obstruction for these six. All computations above were exact structural budget and coefficient tests, not fixed numerical exponent solving.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
