@@ -591,6 +591,42 @@ for normalized addend budget b, including uncollected constant tokens T. This co
 
 **Replay of the price proof.** In log-base-two units take (alpha,beta)=(1,1),(2,1),(1,2),(0,2),(3,1). For abstract token charges q=1..5 assign scalar cost ceil(beta log2 q) and correction cost max(ceil(alpha+beta log2 q),ceil(beta log2(1+q))). Generate 1000 deterministic-random support/token trees per price pair, including products of disjoint/repeated supports, monomial shifts that zero the constant, scalar multipliers and additions of constants. Track exact support sets by Minkowski sum, carry-free constant token counts by multiplication/addition, and supplied costs. All 5000 checks of M^alpha max(1,T)^beta<=2^cost match using integer powers (no floating comparisons), with maximum tested support size 29. These controls exercise the abstract local inequalities, not the attainability of the artificial price menus as actual weighted integer alphabets. The catalogue ledger proof supplies the stated actual weighted application.
 
+
+## Joint prime phase lifting: exact activation, CRT ranks, and eventual independent digit increments (23 December 2026)
+
+**Overlap audit at 75bcae3f11f80411bbfa68f487b1459d8cfa4c46.** Checked THEORY.md, arithmetic-tree index, this README's independent unit closure, exact common-order cost fibers, constrained Jacobian, Smith saturation, and finite facet cutoff, the canonical state and structural-divisibility maps, general-prime-exact-winding-counts/README.md, vector-cycle-lattice-quotient/README.md and profinite-defect-lifting-xxi.md. The preceding single-prime Jacobian theorem explicitly did not justify simultaneous lift independence. This extension identifies exactly when each next prime digit can vary in the common phase order and proves the CRT product rank formula under the saturated resource constraints.
+
+**Common-order lift activation.** Fix distinct primes p_i not dividing B and parent precisions h_i>=1 (>=2 for p_i=2), assume L_i=ord_(p_i^h_i)(B) with v_(p_i)(B^L_i-1)=h_i, so the next individual order is p_i L_i by the elementary binomial lifting argument above. Set
+```
+L=lcm_i L_i,
+L'=lcm_i (p_i L_i),
+I={i : v_(p_i)(L_i)=v_(p_i)(L)}.
+R=L'/L=product_(i in I) p_i.
+```
+This is an exact identity, because at prime p_i only its own order multiplies by p_i; if another order already has strictly larger p_i valuation the lcm does not grow in that direction. Call I the active primes for this lift. For every i put b_i=(B^L-1)/p_i^h_i mod p_i. Then b_i is nonzero exactly when i is active: the valuation of B^L-1 is h_i+v_(p_i)(L/L_i), by the same order-lifting property (or direct binomial expansion). At an inactive prime the next output digit is frozen from the parent phase tuple.
+
+**Saturated resource row and exact joint count.** Let the resource columns generate the intrinsic lattice Λ of rank r. Choose a Z-basis of Λ, so the coordinate matrix A0 is onto Z^r. Use resource target n0 in this lattice (or a compatible inverse-limit target in lattice coordinates). A parent tuple z mod L must solve A0 z=n0 mod L. Any child mod L' has form z+L e for e∈(Z/R)^d, and lattice-compatible children are exactly
+```
+A0 e = kappa := (n0-A0 z)/L mod R.
+```
+For finite resources the preceding facet-erosion cutoff at L' guarantees precisely these lattice-compatible states actually lift to nonnegative exponents; below the cutoff retain semigroup feasibility. Using ambient coordinate equations without intrinsic lattice normalization may admit spurious Smith torsion directions.
+
+CRT decomposes e and this system independently over the active distinct primes. At each active p_i let J_i be the log Jacobian of the prescribed integral polynomial vector F evaluated at x_j=B^(z_j) modulo p_i. Its exact output transition at p_i^(h_i+1) is
+```
+F(B^(z+L e))=F(B^z)+p_i^h_i b_i J_i e_i mod p_i^(h_i+1),
+```
+where e_i is the p_i component of e. This is the same Taylor expansion as before; at inactive primes b_i=0 and no e_i component is needed. Since A0 is primitive/onto, each local system A0 e_i=kappa_i is a nonempty affine space of dimension d-r. Set rho_i=rank_Fpi([A0;J_i])-r. Precisely p_i^rho_i next output vectors occur at each active prime; the local set is affine. These local choices occur **jointly** by CRT in e. Therefore the exact number of distinct joint next output tuples is the product over active primes of p_i^rho_i, and each joint output tuple has exactly the product of p_i^(d-r-rho_i) phase-representative witnesses. Inactive output digits are determined and contribute a factor one. This is a transition from a *fixed parent phase tuple*, not a count aggregated over several possibly overlapping parent images.
+
+**Effective activation horizon and full joint boxes.** Fix initial precisions h_i^0 satisfying the stable-order hypothesis and let L_i^0 be their orders. Since increasing h_j beyond its initial level multiplies L_j only by powers of p_j, the off-diagonal p_i valuations for j!=i do not change. Increasing h_i by a raises its own p_i valuation by a. Thus an explicit eventual all-active horizon is the first simultaneous increase a>=0 with
+```
+a >= max_i max(0,max_(j!=i) v_(p_i)(L_j^0)-v_(p_i)(L_i^0)).
+```
+Every subsequent simultaneous one-digit lift remains all-active. Along descendants of any fixed phase parent, x_j modulo each p_i and hence J_i are unchanged. If at an all-active parent rho_i equals the number m_i of requested output coordinates at every prime, the entire product of those local output boxes is realized by coherent compatible phase lifts. After k simultaneous increments, each specified joint output residue has product_i p_i^(k(d-r-m_i)) compatible phase witnesses. Finite exact resource states have the same count when the final common order satisfies the facet cutoff; otherwise use the exact semigroup test. Full local ranks before the all-active horizon do not make frozen digits vary. This theorem concerns joint compatible phase states, not independence of arbitrary unrestricted polynomial variables.
+
+**Example of the hidden delay.** B=2, unit primes 3,7, h_3=h_7=1: L_3=2,L_7=3 and L=6. The next individual orders are 6 and 21, common L'=42, so R=7: the next 3-adic digit is frozen even though the next 7-adic digit can vary. At h_3=2 its own order catches the cross-prime 3-part, and from there both primes are active under simultaneous refinement. This is exactly the obstruction to assuming independent lifts merely because output moduli are coprime.
+
+**Matched control.** For prime pairs (2,3),(3,5),(3,7),(5,7), radices 2,3,4,5,8,10,11 coprime to both, precisions 1 or2 satisfying the stable-order hypothesis, phase dimensions 2,3, three deterministic primitive weight rows and parent/target fixtures per choice, independently enumerated every e mod R obeying the weight row. Used F(X)=sum_j j X_j+product_j X_j (j indexed from one) with positive coefficients. Compare exact polynomial values modulo each new prime power with the local Taylor rule, and verify the Cartesian product of local outputs and constant witness multiplicity. All 101292 lifts and 5904 output-multiplicity checks matched across 336 tests including 72 tests with at least one inactive prime. The proof uses CRT and intrinsic row surjectivity for general multi-row resource matrices; the finite controls here use one primitive row. No unrestricted weighted-optimum or ordinary complexity bound follows without a justified phase cell.
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
