@@ -662,6 +662,43 @@ The point x0=1 has derivative zero and is not covered by this theorem. Its squar
 
 **Matched controls.** For p=2,3,5, parameter dimensions d=2,3 and two outputs, construct the Jacobian rows [p^e1,2p^e1,0] and [p^e1,2p^e1+p^e2,2p^e2] truncated to d, where e1=0,1 and e2=e1 or e1+1. Integral row and column elimination gives precisely the stated Smith exponents e1,e2. Add fixed quadratic terms x_1^2+x_2*x_3 (replace x_3 with x_2 if d=2) and x_1*x_2+x_3^2 (replace x_3 with x_1 if d=2). At a=0 choose k=e2+1 or e2+2 and n=1..3, skipping p=5,d=3,n=3 to keep the enumeration compact. Independently enumerate all input residues, compare actual quadratic image with the linear image, and verify equal witness multiplicities. All 431608 input states and 47736 output-multiplicity checks matched in 136 fixtures. This includes genuinely nonunit Smith factors. The theorem is proved by contraction on Laurent unit neighborhoods; the finite controls use polynomial examples and are not evidence of unrestricted weighted or ordinary complexity optimality.
 
+
+## One-dimensional singular phase normal form, including ramified powers (23 December 2026)
+
+**Overlap audit at 6c581010ff2a990694f9923e23be2139e0ef20db.** Checked THEORY.md, arithmetic-tree index, W's coupled scalar square-image example, constrained Jacobian and higher-precision Smith-linearization, canonical state/divisibility maps, profinite-defect lifting and critical-precision-and-uniform-stabilization. The regular theorem expressly excludes points whose derivative vanishes; the square-image example treats one critical point of order two. This is a strict extension to every finite critical order in a scalar one-free-phase Laurent polynomial, with exact local image and count formulas even when p divides that order. The root-extraction argument is standard elementary p-adic lifting, applied to the established constrained phase interface.
+
+**Local singular normal form.** Let f be an integral p-adic polynomial or Laurent polynomial on a unit neighborhood of a, and assume f is not locally constant. Expand
+```
+f(a+h)=f(a)+c_m h^m+c_(m+1) h^(m+1)+..., c_m!=0,
+```
+where m>=1 is the first nonzero derivative order in the power series (not the unscaled derivative), g=v_p(c_m)>=0, e=v_p(m). The Taylor coefficients are integral, including Laurent powers at units. For any k>=g+2e+1 (and k large enough to stay in the unit neighborhood), there is a bijection psi:Z_p->Z_p preserving every residue partition such that
+```
+f(a+p^k z)=f(a)+c_m p^(km) psi(z)^m.
+```
+In particular the local image is exactly the translate of a scaled m-th power set, rather than an assumed affine ball.
+
+Proof. Factor the lowest term:
+```
+f(a+p^k z)-f(a)=c_m p^(km) z^m (1+p^delta W(z)),   delta=k-g.
+```
+The remaining W has integral convergent power-series coefficients and is 1-Lipschitz: every higher Taylor order contributes at least k-g beyond the leading coefficient valuation. To extract an m-th root of the final unit, seek R(z)=1+p^(delta-e) u. Expanding the m-th power yields
+```
+( R(z)^m-1 )/p^delta = (m/p^e) u + P(u),
+```
+where P is an integral polynomial with all coefficients divisible by p, because every term of order >=2 has valuation at least 2(delta-e)>delta. The linear coefficient m/p^e is a unit. Solve this equation equal to W(z) by fixed-point iteration for u. The perturbation is contracting by a factor at most p^-1, so a unique solution exists and depends 1-Lipschitzly on W(z) and hence z. Thus R(z)^m=1+p^delta W(z). Put psi(z)=z R(z)=z+p^(delta-e) z u(z). This is the identity plus a strictly contracting perturbation and so is a bijection with a 1-Lipschitz inverse, again by fixed-point iteration. Both maps preserve all residue partitions. This proves the identity and the exact local image, without a restriction p not dividing m. When m=1 the result reduces to a scalar local ball, consistent with the preceding Smith theorem; the singular case is m>=2.
+
+**Exact finite counts.** Normalize the translated output by c_m p^(km). At normalized precision p^N, the image and multiplicities equal those of z->z^m on Z/p^N. Let phi(p^n)=(p-1)p^(n-1), K_m(p^n)=number of units u mod p^n with u^m=1. For each integer t>=0 satisfying mt<N, exactly phi(p^(N-mt))/K_m(p^(N-mt)) distinct outputs have valuation mt, and each has exactly
+```
+p^((m-1)t) K_m(p^(N-mt))
+```
+input witnesses modulo p^N. Indeed write z=p^t u, reduce the unit coordinate to p^(N-mt), use the multiplicative group homomorphism u->u^m, then count the extra (m-1)t digits of the original unit coordinate. The zero residue has p^(N-ceil(N/m)) witnesses. Thus the total image count is one plus the sum of the displayed nonzero valuation-class counts. K_m may be computed directly in the unit group; using its classical structure it is gcd(m,phi(p^n)) for odd p, and for p=2 respectively 1 (n=1), gcd(m,2) (n=2), gcd(m,2)*gcd(m,2^(n-2)) (n>=3). At precision p^(km+g+N) in the original output this gives the same count and the same partition of local input coordinates. At coarser precision the image is a singleton. These are counts in one local parametrized neighborhood, not necessarily distinct global outputs of multiple overlapping patches.
+
+**Application to a one-free-phase fiber.** In the saturated resource interface, if the kernel dimension is one, each fixed local phase component is parametrized by a single principal unit y, and the scalar output becomes a Laurent polynomial f(y) with integral p-adic coefficients; negative kernel coordinates give inverse unit powers. The local theorem applies at each point of that domain, including every finite critical order. A nonconstant Laurent polynomial has finitely many zeros of its derivative on the unit group (clear denominators, and use characteristic zero); thus on one closed principal-unit component its image is a finite union of regular ball images and finitely many singular scaled power images. To see this, choose one contained neighborhood as above at each critical point, then cover the compact complement by finitely many regular neighborhoods using the previous Smith theorem. This is a finite image description once the critical points/neighborhoods are specified, not a root-isolation or complexity-class algorithm; arbitrary overlaps must not be counted twice. If the Laurent map is constant use a singleton instead. Exact finite-budget applications still need the appropriate phase resource feasibility at the final order, and in multiple free phase directions this one-dimensional theorem alone does not classify singular image geometry.
+
+For the earlier example f(y)=y+y^(-1), critical point y=1 at p=3, the leading nonconstant coefficient has order m=2 and valuation g=0, e=0; the bound k>=1 gives exactly the square image 2+3^(2k){z^2}. This recovers the singular calculation, while the regular Smith result describes noncritical neighborhoods. The new form also covers e>0, where the stronger depth is essential to the elementary root extraction.
+
+**Exact controls.** For p=2,3,5, m=2..7, g=0..2, k=g+2v_p(m)+1 or one more, and normalized precision N=1..4, test the local polynomial f(h)=p^g h^m+h^(m+1)+2h^(m+2) at h=p^k z. Independently compare its normalized output histogram to z^m mod p^N, and verify the valuation-class size and witness formulas including zero. All 33480 input states and 15564 output-multiplicity checks matched across 432 fixtures, 144 of them with p dividing m. This is an exact test of the normalized image rather than extrapolation from numerical optima. The theorem does not assert an intrinsic integer-complexity lower bound.
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
