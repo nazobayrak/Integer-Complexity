@@ -2016,6 +2016,56 @@ There is no positive integer auxiliary defect in either set: integer d(n) forces
 
 
 
+
+17.41. Budget-six five-token branch obstruction: one fewer budget-36 obligation (23 December 2026).
+
+**Overlap audit at ada91d602476f43719bf9b8a3bb72a90a2b72261.** Checked THEORY.md, integer-complexity/index.md, this proof §§17.13,17.21,17.28,17.31,17.33 and the subsequent auxiliary successor sections, sparse-digit-chambers-and-cube-rigidity.md, saturated-forest-and-near-cube-gap.md, fixed-defect-rank-shells.md, ranked-residue-window-counting.md and the canonical ternary digit map. §17.28 excludes the pair (3,5;23,151) only at x<=5; it remains one of six explicit obligations in §17.33 at x=6. Below we close that row by exact token partitions and its forced four early coefficients. This is a strict extension of the small-budget exclusion, not the next universal term theorem. Published low-defect catalogue background remains Altman–Arias de Reyna [2111.00671](https://arxiv.org/abs/2111.00671), cited precisely in §17.13.
+
+Let A,B be a normalized fractional split with A(0)=23/27, B(0)=151/243, and A budget <=6. The first positive index is s. The coefficient state equation of §17.13 has R=2187, u=23, v=151, i in 0..9, j in 0..81. The exact first two states are (9,36),(5,20). The 3s equation admits only m=0 and state (2,35); the four-interval monoid has increments 648,360,72 and admits only state (1,25), with zero increment from that monoid. Thus
+```
+A_s=1, A_2s=5/9, A_3s=2/9, A_4s=1/9.
+```
+These are four nonleading coefficients: in particular the positive fractional last coefficient implies leading degree greater than 4s. Including the constant and leading term gives support size at least six.
+
+The constant has exact canonical ternary mass five and tokens with denominator exponents (1,1,2,3,3). An outer product is excluded by the positive denominator split p=1+2, whose reduced numerator is at most 2*8=16<23. An unbranched spine needs at least five constant tokens and four nonleading positive additions, beyond six. A chain with a zero-constant branch needs at least five outer units, leaving at most one unit and hence at most two branch terms; again impossible. Consider therefore a positive-constant product beneath a positive outer chain whose additions affect only the constant. Let b be the chain budget, x,y child budgets and k in 1..b the outer token count, u',v' positive child constant-token counts. Require x+y<=6-b, u'v'+k>=5 odd, M(x,u')M(y,v')>=6, where M is the exact upper envelope of §17.21. Enumerating these small integers gives, up to orientation, only
+```
+b,k,x,y,u',v', M(x,u')M(y,v')
+1,1,1,4,1,4,8
+1,1,2,3,2,2,8.
+```
+In both total constant-token count is exactly five, so no ternary carry is possible in that coefficient; the multiset of pairwise sums of denominator exponents plus the one outer exponent must be exactly (1,1,2,3,3). The following pseudocode is a complete finite partition calculation:
+```
+for each of the two budget/count rows:
+  for nondecreasing L1 of u' entries, L2 of v' entries in {0,1,2,3}:
+    P = multiset {a+b : a in L1,b in L2}
+    retain if P submultiset of (1,1,2,3,3)
+    gamma=sum(3^(-a) for a in L1), eta=sum(3^(-b) for b in L2)
+    retain if gamma<=1, eta<=1, gamma+eta>=1
+```
+The last condition follows from A_s=1: the first positive coefficient of a positive-constant product is at most the sum of its constants, since every supplied coefficient is <=1. Denominator indices need not exceed three because all pair sums are nonnegative and do not exceed three. The second budget/count row gives no partition passing these filters. The first gives exactly (gamma,eta)=(1,22/27),(1,20/27),(1,14/27), where gamma is the binomial constant (budget one), and the other factor H has support <=4 (budget four/count four). Interchanging which child is assigned to H in the algebra below is harmless; we also check the reversed constants explicitly.
+
+Write A's nonconstant part as that of (X^r+gamma) H with H(0)=eta. If eta=1 and gamma<1, the first coefficient one forces r=s and H_s=0: r>s would give A_s<=gamma<1, and r=s with H_s>0 would exceed one. Then H_2s=A_2s/gamma is 15/22,3/4, or 15/14, none a ternary rational. Thus only gamma=1 remains (indeed the actual budget-one binomial orientation already forces gamma=1).
+
+If r>s, then H_s=1. For s<r<2s, both the indices s and r have positive first-interval state (9,36), so the two ordered cross terms force residual at s+r at most 2187-6*9*36=243. Hence A_(s+r)<=1/9 from the state equation, whereas the branch factor contributes H_s=1 there, impossible. For r=2s the coefficient A_3s would be >=1; for r=3s the coefficient A_4s would be >=1, both contradictions. If 2s<r<3s or r>3s, the shifted branch contributes nothing at s,2s,3s (any prospective shifted positive index at 3s lies below s). Therefore H has nonzero coefficients at all three indices, with H_3s=2/9<1; together with its positive constant and a later monic leading term this exceeds the support bound four. These cases exhaust r>s.
+
+If r=s, the first three equations instead give
+```
+H_s=1-eta, H_2s=eta-4/9, H_3s=2/3-eta.
+```
+For eta=22/27 or20/27 the third is negative. For eta=14/27 all three are positive and H_3s=4/27 is nonleading, again requiring at least five support positions. Hence no positive branch survives.
+
+**Exact controls and endpoint.** Independent bounded-pair enumeration returns precisely the first, second, third and fourth states displayed above; the 3s admissible m list is {0} and the reachable four-interval monoid test leaves only (1,25). Independent integer loops over all outer/child budgets and counts with five-token parity return the two necessary rows, including the support bound eight; exact denominator multiset enumeration leaves the three constants listed, all ruled out by the symbolic coefficient argument. No arbitrary exponent truncation is used. Thus (24,6,6,3,5,23,151) is excluded from the budget-36 screen. The remaining five necessary rows are
+```
+(19,11,6,4,5,80,241)
+(23,7,6,3,5,20,223)
+(23,8,5,3,5,26,191)
+(25,5,6,3,5,10,233)
+(25,5,6,3,5,11,232)
+```
+They remain theoretical obligations, not counterexamples. The proven endpoint is still the universal 37-term result of §17.28. No ordinary fixed-exponent calculation has been performed.
+
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
