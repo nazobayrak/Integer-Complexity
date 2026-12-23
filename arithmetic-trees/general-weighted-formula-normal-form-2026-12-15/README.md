@@ -489,6 +489,47 @@ The formula is for a single prime. When several unit primes are constrained, the
 
 **Exact matched replay.** Across p=2,3,5,7, radices 3,4,5,8,10 coprime to p, precisions 1..3 (skip h=1 at p=2 and order steps without growth), dimensions 2..4 and six deterministic fixtures per choice, generated primitive positive weight rows, one- or two-output polynomials with four terms, exponents in 0..2, and positive coefficients. Enumerate all digit vectors satisfying the cost row. Independently evaluate actual powers and polynomial values modulo p^(h+1); compare the result to the Taylor/Jacobian formula and verify the affine-space cardinality and equal witness counts. All 46,872 digit lifts and 7,666 output multiplicity checks matched across 666 fixtures (552 full-rank and 114 deficient). This is finite verification of the exact transition, not a proof by sampling. The argument permits arbitrary positive arithmetic-tree template polynomials with the declared cost row and also general integral polynomial maps. It supplies an exact structural algorithm, not a lower bound on intrinsic literal-one complexity.
 
+
+## Smith-saturated phase constraints, exact lookahead and coupled vector lifting (23 December 2026)
+
+**Overlap audit at 6d95d870933a53b6b1e1b9194b2443c8c8859b94.** Checked THEORY.md, both topical indexes, this README's exact-cost phase threshold and constrained Jacobian lift, the canonical state and structural-divisibility maps, vector-cycle-lattice-quotient/README.md, orbit/derivative/relative Smith synthesis, profinite-defect-lifting-xxi.md and critical-precision-and-uniform-stabilization.md. The earlier Smith results describe integer charge lattices, tensor/relative images or unconstrained congruence fibers. The preceding constrained lift theorem handles a single primitive row. The following is a strict cross-lane synthesis: general phase rows must be Smith-saturated before linearized output ranks describe indefinitely extendable states.
+
+**Finite phase membership.** For an integral resource matrix A with columns a_i, exact total resource vector N, common order L, and free nonnegative phase exponents, a residue representative r in [0,L-1]^d lifts to an exact-cost realization if and only if
+```
+N-Ar belongs to L * {sum_i t_i a_i : t_i nonnegative integers}.
+```
+This follows by writing k=r+Lt. It generalizes the one-row conductor formula, but for multiple rows the affine-semigroup membership cannot in general be replaced by a one-dimensional conductor. The following saturation results concern the compatible profinite row fiber, not a guarantee of nonnegative finite resource feasibility.
+
+**Smith saturation.** Let A be q by d, with integral Smith form U A V = diag(s_1,...,s_r,0), where r is its rational rank, all s_i>0, and U,V unimodular. Let n be a target in Z_p^q. The full p-adic fiber is nonempty precisely when n'=Un has n'_i divisible by s_i in Z_p for i<=r and n'_i=0 for i>r. Assume this compatibility. In coordinates z=V^(-1) k, its exact equations are
+```
+z_i=b_i:=n'_i/s_i  (i<=r).
+```
+Write C for the first r rows of V^(-1), so the fiber is Ck=b, and C has row rank r modulo every prime. Let e_i=v_p(s_i), E=max e_i (E=0 if r=0).
+
+At phase precision p^a, a raw solution of Ak=n modulo p^a need not extend. The indefinitely extendable states are precisely Ck=b modulo p^a: necessity follows from the full equations; sufficiency follows by choosing the unconstrained Smith coordinates freely and lifting their specified residues. The count of extendable phase states is p^(a(d-r)), whereas the count of raw solutions is
+```
+p^(a(d-r)+sum_i min(a,e_i)).
+```
+For each nonzero diagonal row the raw equation merely fixes z_i modulo p^max(0,a-e_i), leaving p^min(a,e_i) choices. Thus the overcount factor is exactly the Smith torsion factor, not merely the rank deficiency modulo p.
+
+**Sharp common lookahead.** A state modulo p^a, a>=1, is indefinitely extendable exactly when it has a solution lift of the original equations modulo p^(a+E). For if such lift exists, its i-th constrained coordinate agrees with b_i modulo p^(a+E-e_i), hence modulo p^a. Conversely every saturated state lifts to a full p-adic solution. For E>0, lookahead E is sharp uniformly over states: choose an index with e_i=E and change b_i by p^(a-1) in that Smith coordinate, keeping the other coordinates fixed at a full solution. This is nonextendable modulo p^a, but satisfies the raw equations modulo p^(a+E-1); its raw lift can be chosen to be that very p-adic tuple. For E=0 no lookahead is needed. Global target compatibility in Z_p (including zero Smith rows) is essential; bounded lookahead cannot certify an arbitrary incompatible infinite target's zero rows.
+
+**Phase orders and saturated Jacobian.** Suppose the hypotheses of the preceding single-prime lifting theorem hold, so L=ord_(p^h)(B) and L grows by p at each finer precision. Write L=m0 p^a with p not dividing m0. The order inverse limit is a fixed cyclic m0 component and a Z_p component by CRT. For the fixed m0 component require the original congruence A k=n modulo m0, independently of the p-adic saturation. For the p component, retain only parent tuples satisfying Ck=b modulo p^a. Then a next phase digit e gives r+Le and must satisfy
+```
+C e = (b-Cr)/L mod p,
+```
+where the division is in Q_p and yields an element of Z_p because the parent is saturated. This affine system has exactly p^(d-r) solutions, since C has full row rank r modulo p. It is not generally equivalent to using the unsaturated equation A e=(n-Ar)/L mod p. The latter can admit extra directions whose phase digits fail at a later precision, precisely as the lookahead theorem predicts.
+
+For an m-output integral polynomial F, use the same log Jacobian J at the parent as in the preceding lift theorem. The output change at the new digit is p^h b0 J e with b0=(B^L-1)/p^h nonzero modulo p. Thus the exact indefinitely extendable next output digits have rank
+```
+rho=rank_Fp([C;J])-r,
+```
+number p^rho, and p^(d-r-rho) phase witnesses per output digit. All derivatives modulo p stay fixed on the descendant tree. Full rho=m is equivalent to the fixed parent fiber filling its full p-adic output box, and at depth j every output residue has exactly p^(j(d-r-m)) extendable phase residue witnesses. If rho<m the first precision already misses some output digits for that parent, while higher-order singular effects may still be nontrivial. For exact finite budgets keep the column-semigroup criterion at each final modulus; the infinite-fiber counts do not assert its automatic saturation.
+
+For instance A=[p,0], target zero, gives raw tangent rank zero modulo p and would treat both phase directions as unrestricted. Smith saturation instead fixes the first phase coordinate; F(X,Y)=X has rank zero on the true tangent and constant output on the appropriate phase component. Conversely F(X,Y)=Y has full scalar lift rank. The raw p-torsion direction can produce a spurious Jacobian rank. This explains precisely why the earlier relative Smith and constrained Jacobian interfaces must be combined rather than substituted for one another.
+
+**Exact replay.** Constructed test matrices A=diag(p^e_i) times the first r rows of the unimodular upper triangular map z_i=k_i+2k_(i+1) (last coordinate unchanged), with p=2,3,5, d=2,3, r=1..d, maximal Smith valuation E=0,1,2 (omit E=2 at p=5), a=1,2 and compatible target from k=(1,...,d). For each fixture enumerate every tuple modulo p^a, then enumerate independently every tuple modulo p^(a+E) and project its raw image fiber to precision p^a. Compare with the saturated equations and raw/extendable count formula. All 105,212 raw state evaluations, 7,737,164 lookahead evaluations, 105,212 projected membership comparisons and 50 sharp shorter-lookahead witnesses matched across 80 fixtures. The proof is by integer Smith form, not generalization from these samples. Weighted arithmetic-tree applications require the resource matrix and the polynomial interface to be justified; there is no automatic unrestricted integer-complexity bound.
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
