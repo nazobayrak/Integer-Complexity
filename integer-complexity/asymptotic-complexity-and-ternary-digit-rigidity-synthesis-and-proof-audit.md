@@ -1611,6 +1611,49 @@ b   old   joint
 ```
 Every abstract signature admitted for m>=3 can be realized as the canonical masses of some positive ternary-rational coefficient vector below one except its leading term (assign the extra mass to a nonleading coefficient with sufficiently deep distinct ternary places); this is not an assertion of its small-budget realizability. In addition, reconstruct a maximizing normalized polynomial for every stored state at b=0,...,6 using the witness transitions in the proof. All 322 state/budget witnesses and 3678 exact rational coefficient/scale-integrality checks matched. This independently verifies the attained envelope, rather than just its rejection direction. The new sieve is an exact finite state computation over general normalized formula structures, not a fixed-target solver. The universal 37-term intercept theorem is unchanged until the next complete budget screen.
 
+
+17.32. Sharp joint token price and exact total-token stabilization at fixed constant count (23 December 2026).
+
+**Overlap audit at b14d5a34e4eb00abf9ae6f287e030410c996cd97.** Checked THEORY.md, both indexes, canonical §§16.1,17.21–23,17.31, fixed-defect ranks, ordinary ternary-digit-defect proof and weighted joint support/constant-digit price section. The previous exact joint state retains total and constant tokens with support cardinality; the support projection has sharp successor-grade loss. The new theorem solves the *total-token* projection at fixed constant count and its eventual dyadic stabilization, and provides a different sharp joint inequality. It concerns supplied normalized expressions, not the asymptotic intercept of all fixed polynomials.
+
+**Sharp token price.** Let D be total uncollected tokens and t constant tokens in a normalized ordinary expression at addend budget b. Put gamma=log_2(4/3). Then
+```
+D * max(1,t)^gamma <= 2^b.
+```
+For t>=1 and equality, necessarily t is a power of two. The bound is attained at every t=2^r and b>=2r with b>=1 if r=0; the witnesses below also prove optimality of gamma.
+
+Proof. The base monomial has D=1,t=0. A radix-power rescaling preserves both counts; a positive monomial shift sets t to zero and cannot increase the potential. At a product both D and t multiply, so the potential is submultiplicative (including a zero-constant factor). An addend of q tokens at charge at least q can be treated as q single-token count increments. If t=0 then (D,0)->(D+1,1) increases potential by at most two, equality only when D=1. If t>=1, positivity of the degree gives D>=t+1; one increment increases potential by at most
+```
+(1+1/D) (1+1/t)^gamma <= (3/2)*2^gamma=2.
+```
+Equality here requires D=2,t=1. Thus the only equality-producing positive-token increment creates t=1 from a monomial, or t=2 from D=2,t=1. Equality everywhere under multiplication and additions forces positive t to be a power of two; a shift cannot introduce any different positive count. For t=2^r, take a direct product of r binomials each with two constant tokens (one positive-degree monomial, two unit constant insertions), then b-2r one-token binomials. This has D=3^r*2^(b-2r), t=2^r and exact budget b, yielding equality. For t=1 use b one-token binomials. A two-token binomial at b=2 shows a larger gamma cannot hold. The leading-scale/dilation construction is the same as §17.22. This is different from the prior M*t<=2^b bound (M is support cardinality, which can be much smaller than D). For a fixed polynomial the canonical digit mass w and constant digit mass w0 cannot exceed D,t respectively, giving the cheap necessary condition w*max(1,w0)^gamma<=2^b, independent of support arrangement.
+
+**Exact total-token projection and computable sharp onset.** For t>=0 define D_b(t)=max total tokens attainable with constant count t and addend budget at most b, zero when infeasible. Dropping support cardinality from the exact state of §17.31 gives D_b(0)=2^b and D_0(t)=0 for t>0. For t=1, D_b(1)=2^b for b>=1, attained by one-token binomials. For t>=2 use the exact recurrence
+```
+D_b(t)=max( 2 D_(b-1)(t) if feasible,
+            D_(b-q)(t-q)+q for 1<=q<=min(b,t) if feasible,
+            D_x(u)*D_(b-x)(v) over uv=t,u,v>=2,1<=x<b ).
+```
+The doubling term incorporates multiplying by an optimal t=1 factor and all unused-budget possibilities. A product with one such child cannot improve upon spending its budget on one-token binomial doubling; the other product cases are proper divisors. Unit additions and collision-free products attain the listed token counts with normalized coefficients <=1, using §17.31's construction. Consequently the recurrence is exact and independent of actual polynomial exponents.
+
+Write A(t)=sup_b D_b(t)/2^b, and K(t) the least budget attaining it. Then A(t) is attained and dyadic rational, K(t)<=t, and
+```
+D_b(t)=A(t)*2^b for every b>=K(t),
+D_b(t)<A(t)*2^b for b<K(t).
+```
+For t=0 take K=0,A=1; for t=1 take K=1,A=1. For t>=2 compute the finite recurrence only up to budget t and take the maximum normalized ratio, earliest maximizing index. This is already the global maximum. Proof by induction on t: by the preceding smaller-t plateaus, the addition candidate with q tokens has normalized value
+```
+2^(-q) [D_(b-q)(t-q)/2^(b-q) + q/2^(b-q)].
+```
+Once b-q>=K(t-q), it decreases with b; all earlier budgets are <=q+K(t-q)<=t. Every proper product's normalized ratio is at most A(u)A(v), which is attained at budget K(u)+K(v)<=u+v<=uv=t. Thus for b>t no new maximum can arise from addition or proper product, and the doubling step preserves but cannot raise the previous maximum. Induction on b proves the bound, and repeated doubling after the earliest maximum attains it forever. This gives an exact finite constant-token optimal-efficiency calculation, not a convergence claim inferred from experiments. It complements the separate successor-grade support stabilization of §17.22: maximizing total tokens and distinct support need not be the same joint state. To use both together, retain J_b(D,t) from §17.31.
+
+**Example and matched controls.** Write a plateau as (numerator D_(K(t))(t),K(t)) so A(t) is its numerator divided by 2^K(t). The first 16 pairs, t=1,...,16, are
+```
+(2,1),(3,2),(4,3),(9,4),(10,5),(12,5),(13,6),(27,6),
+(16,6),(30,7),(31,8),(36,7),(37,8),(39,8),(40,8),(81,8).
+```
+In particular t=4 is more efficient than t=3 in total-token ratio, so one must not assume monotonicity in t when replacing a parity-constrained constant count by its canonical lower bound. Independently enumerate all attainable pairs (D,t) without support maxima for b<=8 using the joint token-state transitions, and compute the sharp plateau recurrence for t<=80. All 296 comparisons for t<=min(80,2^b) match exactly. The proof itself establishes the cutoff for every t. For weighted restricted monomial/correction grammars different token charges can change the exponent and stabilization argument; no such transfer is claimed without deriving the corresponding transitions. The universal 37-term polynomial theorem remains unchanged.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
