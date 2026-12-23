@@ -639,6 +639,36 @@ G_st(P)=G(P)=R_direct(supp P) whenever R_direct<=23.
 ```
 Every monic unit-coefficient polynomial with at most 24 terms therefore has the exact ordinary and stable asymptotic intercept given by the direct recurrence; by §13 this transfers to all sufficiently dilated evaluations with exterior powers of three. A strict advantage requires R_direct>=24, G_st>=23 and at least 25 terms. This is not unrestricted support equality, an undilated integer-complexity formula, or a fixed-exponent certificate. Next: use constant-token saturation and the refined chain test to reduce the cost-23 survivors.
 
+
+17.12. High-addend bands and Newton-line saturation (23 December 2026).
+
+**Overlap audit at 169c5c4b5684d820f624fec89f299f77bcb3c58b.** Checked THEORY.md, both topical indexes, this file §§10–11,16.3,17.1–11, fixed-defect-rank-shells.md, the canonical ternary digit/growth map and the weighted normal-form README. This is a strict extension of §§17.9,17.11; the existing shell counts and weighted growth theorem do not classify scaled-addend chains or intermediate factors. No new exact support threshold is asserted yet.
+
+**High-addend band.** For an integer a>=4 put M(a)=max_{2<=b<=a-2}(E(b)+E(a-b)). If a positive integer N satisfies
+```
+N>max(M(a), E(a)/3, E(a-1)/3+1),
+```
+then N=sum c_i 3^(-j_i), j_i>=0, c_i positive integers, sum C(c_i)<=a, is feasible if and only if C(N)<=a.
+
+Proof. The reverse is a one-addend construction. For the forward direction, a single addend must have j=0 by the E(a)/3 bound. For multiple addends assign integral budgets summing to a, allocating unused allowance arbitrarily; no partition into two groups of budgets b,a-b with 2<=b<=a-2 is possible by N>M(a). Three or more addends would yield such a group (one intermediate-size addend or two budget-one addends; budget a-1 leaves room for only one other). Thus there are exactly two of budgets a-1,1. The large addend must be unscaled since N>E(a-1)/3+1. Integrality forces the unit addend to be unscaled too. Ordinary addition then constructs N in cost <=a. This generalizes the N=103 argument.
+
+**Newton-line factor test.** Suppose A has degree d, A(0)=u/9 with u prime to 3 and 0<u<9, monic nonnegative ternary-rational coefficients <=1, and v_3(A_i)>=-2+2i/d as in §17.1. If A is the product of two normalized nonconstant monic factors, both constants must have denominator 3. The extremal minimizing indices for the weighted valuation v_3(c_i)-2i/d are 0,d even if intermediate indices also minimize. The extremal-index argument of §16.3 applies to both factors, so v_3 of each constant equals -2d_i/d, a negative integer; both equal -1. Both constants are <=1 by positivity and A's coefficient bound. Their numerators are at most 2, so u is in {1,2,4}. Hence u=5,7,8 forbids an outer product at any budget. Further, if A's two smallest positive support positions are s,2s and the coefficient at 2s is strictly fractional, A cannot be a constant modification of a product of two binomials: distinct binomial exponents must be s,2s, and d=3s gives v_3(A_(2s))>=-2+4/3, hence integrality. Equal exponents have only one nonleading term, whereas both specified positions are nonleading.
+
+**Low-budget consequence.** Under these slope and first-two-position hypotheses, the following cases are impossible: u=5,7 with budget <=4; u=8 with budget <=5; u=1 with budget <=2. For u=5,7,8 their constant digit masses are respectively 3,3,4. An unbranched normalized spine spends at least this many units on constant terms and requires two more for the two positive nonleading terms. The Newton-line test rules out an outer product. Peel a maximal outer chain of budget a'>=1 to the first branching product; a'<= total budget minus two. A monomial shift zeroing the branch constant, or zero branch constant, would require the entire constant digit mass from the chain, impossible. Thus the branch has positive constant and the chain only adds normalized constants (scalar multipliers disappear under normalization).
+
+For u=5,7, a'=1 or 2. At a'=2 the children have budgets 1+1, both binomial. At a'=1 the split is at most 1+2; the branch must supply at least two uncollected constant tokens, so a cost-two child is binomial by §17.5's one-token bound for a nonbinomial factor. Both possibilities are excluded by the binomial-product Newton-line test.
+
+For u=8 at budget five, a'=3 gives children 1+1, and a'=2 gives at most 1+2 and requires at least two branch tokens, so both are binomial again. If a'=1, the branch budget is <=4; at most four tokens come from the branch product and one from the chain. Canonical digit mass four forces exactly four uncollected tokens (carrying decreases the count by two). Thus the branch has exactly three tokens, which cannot be a product of token counts in {1,2} from budgets 2+2. In a 1+3 split the cost-three factor must have three constant tokens, hence is binomial by §17.5. The shape test excludes this case. Lower budgets are included by the same upper bounds.
+
+For u=1 at budget two the unbranched spine needs one constant token and two more units, impossible. A branching product needs at least two units, so it must be an outer product of two budget-one binomials, also forbidden by the slope at 2s. All arguments use the normalized expression grammar, not unrestricted rational arithmetic circuits.
+
+**Exact budget-23 screen.** Reproduce §§17.9–10's finite loops at budget 23, orient p<=q with corresponding exchanges of budgets and deduplicate. The 29 budget-oriented rows are 20 distinct rows, all (p,q)=(2,3). The high-band test excludes (a,N)=(14,103),(14,107),(15,151),(15,131),(15,155),(16,167) with C(N)=15,16,16,16,16,17 respectively. Compute C by exact positive-sum/proper-factor DP through E(16)=324; M(14..16)=83,110,164; all inequalities are strict as required. Each other eliminated row meets the low-budget factor hypotheses. Only
+```
+(a,x,y,p,q,u,v)=(13,5,5,2,3,7,23),
+                 (13,5,5,2,3,7,25)
+```
+remains, with A_s,A_(2s)=(2/3,1/3) or (1/3,2/3), respectively. This reduction does not bound degree, does not assert realizability, and does not alter the current exact theorem R_direct<=23. The remaining proof obligation is a five-budget factor of constant digit mass three with these two early coefficients.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
