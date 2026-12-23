@@ -966,6 +966,55 @@ G_st(P)=G(P)=R_direct(supp P) whenever R_direct<=32.
 ```
 In particular all monic unit-coefficient polynomials with at most **33 terms** have exact ordinary and stable asymptotic intercept, with the uniform sufficiently-dilated evaluation conditions in §13. Strict advantage requires R_direct>=33, G_st>=32, and at least 34 terms. The support cascade does not by itself imply unrestricted support equality.
 
+
+17.20. Symmetric-state saturation at the fifth coefficient and exact support through 34 terms (23 December 2026).
+
+**Overlap and literature audit at 46e34fdc9cc3398abc6e9f6c822ff44b067afd9f.** Checked THEORY.md, both topical indexes, this proof §§10–11,16.3,17.1–19, fixed-defect ranks, the canonical ternary digit map, sparse-digit chambers and W's weighted normal form. The published low-defect covering and stabilization framework is Altman, [1603.06122](https://arxiv.org/abs/1603.06122), and Altman–Arias de Reyna, [2111.00671](https://arxiv.org/html/2111.00671v6), Theorems 1.18 and 1.20 on degree-one stable families. These concern prescribed substantial or nearly substantial polynomial representations; they do not provide the following arbitrary-support denominator obstruction. The prior infinite-support proof §17.19 handles a single symmetric constant pair. The new fifth-coefficient argument covers the full symmetric denominator subclass, and the budget-32 screen gives a strict extension. No priority, general weighted transfer or fixed numerical target claim.
+
+**The entire (3,4), u+v=81 subclass is impossible.** Here R=729, 1<=u<=26, v=81-u, both units modulo three. In the coefficient lattice
+```
+v i+u j=81i+u(j-i),  0<=i<=9, 0<=j<=27.
+```
+When the right side is divisible by 81, the congruence forces j=i because gcd(u,81)=1 and -9<=j-i<=27. Hence the first two states are (9,9),(6,6); all nonzero intermediate states in (s,2s) are (9,9). Exactly as in §17.19, possible 3s states are (5,5),(2,2), as the endpoint cross sum 108 plus 81m gives m=0 or1. For every t in (2s,3s), either the state is zero, or its equation has right side 729-243m, so the state is one of (9,9),(6,6),(3,3),(0,0). At 4s the endpoint cross sum is 126 or 72 and all extra contributions come in multiples of 54. Thus the required residual is 729-3*(126+54k) or 729-3*(72+54k), always 27 modulo81. The linear equation requires u(j-i)=27 mod81. If u=2 mod3 no solution exists in the allowed difference interval (the residue would be -27); if u=1 mod3, the only possible difference is 27, forcing (i,j)=(0,27).
+
+In that remaining case the cross sum at 5s is already greater than R/3=243: the pair (s,4s) contributes 9*27=243, and the pairs (2s,3s),(3s,2s) contribute strictly positively (the 3s state has both entries positive). No additional coefficients can reduce this positive sum. Thus the product cannot be unit-coefficient away from zero, regardless of budget or support degree. This excludes all 18 admissible symmetric numerator pairs. The single-pair cascade of §17.19 is retained as a different, more generalizable positivity argument, but this simpler fifth-coefficient proof already handles that pair.
+
+**Exact budget-32 screen.** Apply §17.19's raw loops at total 32, now evaluating exact small constant costs up to E(28)=26244. Raw budget-oriented survivors: 3701; after high-band test, denominator orientation and deduplication: 2515. Apply the prior class exclusions of §17.19, adding the previously eliminated (2,5;8,155),(3,4;13,76),(3,4;22,35),(3,4;19,62) globally, (3,4;13,68) for x<=4, (3,4;1,80) for x<=2, and (4,5;80,241) for x<=6. This yields 490 rows. The interval and overlap tests retain nine:
+```
+(a,x,y,p,q,u,v)
+(19,7,6,4,5,80,241)
+(21,5,6,3,4,17,79)
+(22,4,6,2,5,5,158)
+(22,4,6,2,5,5,197)
+(22,4,6,2,5,7,152)
+(22,5,5,3,4,13,68)
+(23,3,6,2,5,2,197)
+(23,3,6,3,4,1,80)
+(23,4,5,3,4,7,74)
+```
+Five satisfy the global lattice criterion L(R-6ij)=empty, and the recurrence of §17.18 gives these unique prefixes and impossible next residuals:
+```
+p,q;u,v       prefix                                  failing residual
+3,4;17,79     (6,15),(0,27),(2,5),(2,23)               63
+2,5;5,158     (3,51),(0,54),(1,17),(1,53)              -63
+2,5;5,197     (2,67),(1,26),(1,35),(0,48)              258
+2,5;7,152     (3,39),(0,54),(1,13),(1,49)              9
+2,5;2,197     (3,69),(0,54),(1,23),(1,59)              -171
+```
+All five are eliminated at arbitrary budget. The symmetric-state proof removes 13,68; 1,80; and 7,74 (and all other u+v=81 pairs), leaving only 80/81 at budget seven.
+
+**Eight-token constant at budget seven.** A(0)=80/81 in (4,5;80,241), first positive coefficients 1/27 and 4/27 at s,2s, has the same forbidden outer product and mass-eight constant as §17.19. Both specified fractional positive coefficients are nonleading. An unbranched spine would already need eight constant tokens. If an outer chain of budget b>=1 precedes a branching product, it has b<=5 and cannot supply the eight tokens alone, so the branch constant is positive. Parity of uncollected token mass is preserved under ternary carrying.
+- For b>=3 the maxima b+max E(i)E(7-b-i) over positive child budgets are <=7 (for b=3,4,5 they are 7,6,6). Impossible.
+- For b=2 the branch has at most budget five and contributes at most six tokens. Total mass must be at least eight, so both the two outer tokens and six product tokens are required. Only the child split 2+3 with token counts 2,3 works; both children are binomial by §17.5.
+- For b=1 the split 1+5 supplies at most six tokens before the chain. The split 2+4 supplies at most eight, with product of counts in [1,2] and [1,4]; the required odd product >=7 is impossible. The split 3+3 supplies at most nine; the only odd product >=7 is 9, requiring three tokens in each child, so both are binomial.
+Thus a possible branch consists of two binomials of positive constants. Equal exponents cannot give two nonleading positions; distinct exponents must be s,2s and give degree 3s. The Newton slope v_3(A_(2s))>=-4+8/3=-4/3 contradicts v_3(4/27)=-3. This excludes the last row. Integer token mass and the degree/valuation slope are the only assumptions beyond the normalized grammar.
+
+**Conclusion.** All 3701 raw budget-32 symbolic possibilities reduce to zero; the coefficient calculations are bounded integer lattice equations and the budget loop uses general constant-cost DP, not large argument evaluation. The §17.6 induction proves
+```
+G_st(P)=G(P)=R_direct(supp P) whenever R_direct<=33.
+```
+Every monic 0/1 polynomial with at most **34 terms** therefore has exact ordinary and stable asymptotic intercept through the direct support recurrence, including the sufficiently dilated evaluations of §13. A strict improvement requires R_direct>=34, G_st>=33 and at least 35 terms. The result is not unrestricted unit-support equality or an undilated formula for C(n).
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
