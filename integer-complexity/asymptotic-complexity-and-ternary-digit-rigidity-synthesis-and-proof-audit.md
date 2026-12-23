@@ -1015,6 +1015,61 @@ G_st(P)=G(P)=R_direct(supp P) whenever R_direct<=33.
 ```
 Every monic 0/1 polynomial with at most **34 terms** therefore has exact ordinary and stable asymptotic intercept through the direct support recurrence, including the sufficiently dilated evaluations of §13. A strict improvement requires R_direct>=34, G_st>=33 and at least 35 terms. The result is not unrestricted unit-support equality or an undilated formula for C(n).
 
+
+17.21. Constant-token-conditioned support bounds and exact support through 35 terms (23 December 2026).
+
+**Overlap audit at d55e42f44914ffdaae6562bcf089dfdd98a73df5.** Checked THEORY.md, both topical indexes, canonical asymptotic §§10–20, sparse-digit-chambers-and-cube-rigidity.md, fixed-defect rank shells, ranked residue windows and canonical digit map. The known total token bound 2^b (§16.1), low-budget constant token bounds (§17.5), and Newton-line restrictions are reused. The new two-parameter support envelope conditions on exact uncollected constant-token count; it supplies a genuinely stronger high-mass support restriction at budget eight. The budget-33 screen below closes the next exact range. No weighted-menu transfer or fixed numeric target.
+
+**Token-conditioned support envelope.** For any normalized positive-degree expression of addend budget at most b, let t be the uncollected number of ternary tokens at exponent zero after expanding integer addends and distributing products as in §16.1. Let M(b,t) upper-bound the number of its distinct support exponents, with value zero for impossible states. Set M(b,0)=2^b, build the other entries for t=1,...,2^b in increasing b, and take the maximum of the following (empty maximum zero):
+```
+M(b-1,t)                                    if b>=1
+M(b-q,t-q)+[t=q]                            1<=q<=min(b,t), M(b-q,t-q)>0
+M(x,u) M(b-x,v)                             1<=x<b, u,v>=1, uv=t
+```
+Use out-of-range entries zero. This is an upper envelope, not an exact attainability claim. Proof: normalized scalar factors disappear; a nonzero monomial shift zeroes the constant and is covered by M(b,0). An addend contributing q positive constant tokens costs at least q and increases the support size by at most one if the previous constant is zero, otherwise not at all. A positive-constant product has two positive-constant nonconstant factors after scalar removal, multiplying token counts and with support size at most the product of support sizes. Each factor requires at least one addend-budget unit. The monotone budget term allows unused capacity. This proves the bound by induction, using the total 2^b token envelope to make the recurrence finite. If the canonical digit mass of the constant is k, then t>=k and t=k mod2, because carrying three tokens into one lowers their count by two. Therefore this recurrence can be tightened further for a specified constant or structural coefficient target without testing support degrees.
+
+**Eight-token constant at budget eight, (4,5;80,241).** The constant 80/81 has canonical mass eight, and the same Newton-line test as §17.19 excludes an outer product. An unbranched spine has no budget to create a nonleading positive term after paying the constant mass eight. For a branch under a positive outer chain of budget b, 1<=b<=6, its constant must be positive and the chain only adds constants (otherwise the chain supplies all eight mass). Its two child budgets x+y<=8-b, counts u,v>=1 and chain count k∈[1,b] must satisfy uv+k>=8 and uv+k even. Compute the maximum of M(x,u)M(y,v) on this finite list. The exact upper bounds for b=1,2,3,4,5,6 are 8,8,4,4,0,0. This follows by the displayed recurrence through b=8; no optimization over exponents is required. The chain does not change the positive-constant branch support.
+
+On the other hand the first two states are (1,79),(4,67), R=6561. At 3s the endpoint cross sum is 383 and each ordered pair of strictly intermediate exponents contributes 79. The equation L(6561-3*(383+79m)) has a solution only for m=10,11,12, respectively states (2,32),(5,20),(8,8). Thus there must be at least ten distinct intermediate exponents: an exponent has at most one complement that sums to 3s, and every such exponent has positive A coefficient 1/27 (all states in (s,2s) equal the first state). Hence A has more than eight support terms. This contradicts the token-conditioned bound, excluding this row at x<=8. Earlier mass/valuation proofs remain valid for smaller budgets; this supplies the first support-count proof at eight.
+
+**Exact budget-33 replay.** The raw loops of §17.19, now with C(n) computed up to E(29)=39366, give 5546 budget-oriented rows. The high-band filter, denominator orientation and deduplication leave 3695. Apply the old replaceable pairs/classes and §17.20 exclusions, globally excluding (3,4;u,v) with u+v=81 and the five lattice-prefix rows, and the 80,241 row for x<=7. This yields 859 rows. The interval and overlap filters retain eleven:
+```
+(a,x,y,p,q,u,v)
+(19,8,6,4,5,80,241)
+(21,6,6,4,5,79,239)
+(22,5,6,3,6,26,703)
+(23,4,6,2,6,7,626)
+(23,4,6,3,4,5,71)
+(23,4,6,3,5,19,238)
+(23,4,6,3,5,20,223)
+(23,5,5,3,5,26,191)
+(24,4,5,3,5,19,200)
+(25,3,5,1,7,2,1621)
+(26,2,5,1,7,1,1622)
+```
+Five more pairs have empty L(R-6ij), thus §17.18 forces lattice support. Their unique prefix recurrence and impossible next residual are
+```
+p,q;u,v         unique prefix                                            residual
+2,6;7,626       (1,223),(2,38),(0,105),(2,56)                             51
+3,4;5,71        (9,18),(3,6),(5,10),(0,27)                               -180
+3,5;19,200      (4,73),(0,69),(1,61),(2,44)                              1014
+1,7;2,1621      (1,283),(0,669),(0,90),(1,148),(0,447)                    -1161
+1,7;1,1622      (1,565),(0,492),(0,711),(0,54),(1,403)                    -717
+```
+All five are excluded at arbitrary cost, independently of degree. Another lattice pair (3,6;26,703) has first state (9,9), second (0,243), and zero state at 3s. If any further positive state existed, at its least index t>=4s the cross sum would be zero (the only earlier nonzero support indices are s,2s), so the state is (9,9). At s+t the two ordered pairs s,t contribute 162; no other earlier pair can sum to s+t, since a pair using 2s would require t-s>=3s below t, where the support is absent. No later index gives a positive contribution as its complement is less than s. Thus the equation is L(R-486), empty. There is no such t, so A is binomial and §17.2 replaces the split at arbitrary budget.
+
+**Remaining small-budget rows.**
+- (4,5;79,239), x=6: canonical mass seven, numerator 79 exceeds the maximum denominator-split numerator product 64. An unbranched spine is impossible. Only the outer chain budget one with a 2+3 branch can reach seven uncollected tokens, requiring child counts 2,3; both are binomial. Here A_s=2/27,A_(2s)=8/27, both nonleading. Distinct exponents give degree 3s, where the Newton slope requires valuation >=-4/3 at 2s instead of -3. Equal exponents give only one nonleading term. Hence impossible.
+- (3,5;19,238), x=4: constant 19/27 mass three, prime numerator forbids outer product, unbranched spine cannot pay two nonleading terms. Exactly as in §17.18 a positive-constant branch beneath outer budget one/two has two binomial children, with distinct exponents s,2s and degree 3s. Here A_(2s)=2/9 contradicts the Newton slope >=-1 at 2s. Equal exponents are impossible.
+- (3,5;20,223), x=4: numerator 20 exceeds the maximal product 2*8=16 for positive denominator exponents summing to three. Mass four excludes unbranched support with two nonleading terms (1 and 8/9 at s,2s). Every branch beneath an outer chain has token count at most three (outer budget one leaves 1+2 children; two leaves 1+1). Impossible.
+- (3,5;26,191), x=5: mass six, prime-to-three numerator 26 exceeds 16, and a positive branch beneath an outer chain at budget five supplies at most five constant tokens including the chain. An unbranched spine supplies at most five as well. Impossible. This is the same constant-mass obstruction previously used for 26/27 independent of the other factor denominator.
+
+The final 80,241 row is excluded by the new envelope. Thus all eleven necessary boundary rows, and consequently all 5546 raw oriented candidates at normalized cost 33, are excluded or replaceable. The prior induction of §17.6 now proves
+```
+G_st(P)=G(P)=R_direct(supp P) whenever R_direct<=34.
+```
+Every monic unit-coefficient polynomial with at most **35 terms** has its exact ordinary and stable asymptotic intercept given by the direct support recurrence, including uniformly sufficiently dilated evaluations under §13. Strict advantage requires R_direct>=35,G_st>=34 and at least 36 terms. These remain general symbolic polynomial bounds, not a numerical exponent certificate.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
