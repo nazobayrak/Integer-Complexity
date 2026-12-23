@@ -1122,6 +1122,39 @@ and for every b<k(t) it is strictly smaller. This is a computable sharp onset, n
 ```
 Reconstructed maximizing ordinary successor/product witnesses for t=1,...,64 and budgets k(t),k(t)+1,k(t)+2. Use exact rational normalized coefficients with ternary denominators, choose sufficiently high scales before unit additions and direct products by exponent dilation. All 192 witnesses had the prescribed budget, constant-token count and support size; all 8190 normalized coefficient and scale-integrality checks matched (maximum support 256). These constructions verify the envelope arithmetic, not an unrestricted integer-complexity claim; the exact 35-term support intercept theorem of §17.21 remains unchanged.
 
+
+17.23. Sharp binary defect of the successor grade and complete near-maximum support rays (23 December 2026).
+
+**Overlap audit at 8c055129fa000d692908016a4574946485af389f.** Checked THEORY.md, both topical indexes, this proof §17.22's exact successor-grade envelope, fixed-defect rank shells, ordinary ternary-digit-sum-defect/README.md and the weighted normal-form README's sharp digit-defect and bounded catalogue sections. The ordinary digit-defect and finite-core approaches are established; the following is their explicit specialization to the auxiliary successor/multiplication loss from the exact free-support envelope. The auxiliary model is not ordinary integer complexity or a reuse-enabled addition chain.
+
+For an expression in literal ones, successor x->x+1 and multiplication, let j be its number of successors (leaves and products have zero loss price). As in §17.22, ell(t) is its minimal j for value t. Put
+```
+d(t)=ell(t)-log_2 t,       c=log_2(4/3)>0.
+```
+For a supplied expression of value t define its supplied defect with j instead of ell(t). At a product supplied defects add; a successor applied to x contributes exactly 1-log_2(1+1/x). This contribution is zero for x=1 and at least c when x>=2, with equality just at x=2. Call the latter successors positive-charge successors. Every unit leaf has zero defect, so this is a nonnegative exact ledger, even when an expression is not optimal.
+
+**Binary digit-defect bound.** If Q is the number of positive-charge successors in an optimal expression then d(t)>=c Q. Let s_2(t) denote binary digit sum. A zero-charge successor leaves digit sum one, a positive-charge successor increases it by at most one, hence by a factor at most two, and multiplication is digit-submultiplicative by positive binary convolution and carrying. Consequently s_2(t)<=2^Q and
+```
+ell(t)>=log_2 t+c log_2 s_2(t).
+```
+The coefficient c is sharp, since t=3 has ell=2 and s_2=2. Moreover equality holds precisely for t=2^k or t=3*2^k (k>=0). For positive-defect equality every positive-charge successor in an optimal expression must have operand 2 and the digit multiplication must have no carries. Flattening the product and contracting zero-charge 1->2 nodes leaves Q copies of 3 and a power of two. Two factors of 3 already yield a carry in binary convolution; with Q>=2 the digit count of their product is strictly less than 2^Q. Hence Q=1 in the positive case, while Q=0 yields powers of two. These stated families attain equality by the explicit successor construction and the universal lower bound. Applying §17.22 gives the support ceiling M(b,t)<=2^b/(t*s_2(t)^c), with the sharper exact successor recurrence available at finite budget.
+
+**Complete first defect band.** The following are equivalent:
+```
+d(t)<1;
+ell(t)=ceil(log_2 t);
+t=2^k or t=2^k*(2^a+1), with k>=0,a>=1.
+```
+The first equivalence is integrality of ell and its growth lower bound. For an optimal expression with d<1 there are at most two positive-charge successors because 3c>1. If there are none, t is a power of two. If there is one, its operand is a power of two >=2, and all remaining factors contribute powers of two, yielding the stated form. With two successors, if they are nested then the operand of the second is >=3. Their combined charge is at least c+1-log_2(4/3)=1, impossible. If disjoint, both operands are powers of two >=2. Should either be >=4 their combined charge is at least c+1-log_2(5/4)>1. Thus each operand is 2, giving t=9*2^k=2^k*(2^3+1), already in the family. Conversely the displayed representations use exactly ceil(log_2 t) successors, hence are optimal. This classifies all token counts for which the eventual support growth M(b,t)=2^(b-ell(t)) reaches the elementary rounded bound 2^(b-ceil(log_2 t)); the exact first attainment budget remains k(t) from §17.22.
+
+**Finite bounded-defect catalogue.** For every defect cap D>=0 an optimal expression of defect <=D has at most floor(D/c) positive-charge successors. Contract multiplications into product regions; every region has a zero-defect power of two and the corrected child regions, each with one positive-charge successor above it. There are at most floor(D/c)+1 regions, with finitely many rooted forest shapes and at most that many independent power-of-two exponent slots. Thus all such values are represented by a finite catalogue of positive read-once polynomial templates
+```
+E_v=2^(e_v) product_(w child of v)(E_w+1)
+```
+with nonnegative integral exponents e_v and each corrected operand E_w>=2; the supplied successor count is sum e_v plus the number of corrected edges. The count follows by assigning every zero-charge successor to exactly one product region. Conversely each template gives a genuine supplied expression with that count; the operand constraint ensures the reported positive-charge budget is exact. The catalogue with the additional test d_supplied<=D covers exactly the low-defect sublevel of the optimum, though not every supplied representation is necessarily optimal. This is an auxiliary successor-grade finite-core theorem with base two, not a finite catalogue assertion for unrestricted literal-one complexity. It gives a finite phase interface for stronger support-loss analysis using the already established residue and phase machinery after stating the new cost row.
+
+**Exact replay.** For t=2,...,100000 compute ell(t) by successor/proper-factor DP and Q(t) as the minimum count of positive-charge successors among ell-optimal expressions (lexicographic refinement). Compare first-band membership via the integer inequality t>2^(ell-1) with odd part either one or one plus a power of two. Also check the exact integer inequalities 2^ell*3^Q>=t*4^Q and s_2(t)<=2^Q. All 99,999 cases match, with 152 first-band values and 16 positive cases attaining both ledger and digit lower bounds; all of the latter have odd part three. t=1 separately satisfies both classifications. These finite controls are not the proof. The exact ordinary asymptotic 35-term support theorem remains unchanged; the new result concerns the exact freely chosen envelope of §17.22.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
