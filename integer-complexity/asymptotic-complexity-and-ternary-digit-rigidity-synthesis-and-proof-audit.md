@@ -1734,6 +1734,53 @@ Since c'<=b', both extra nonnegative terms are at least the corresponding terms 
 
 **Exact finite controls.** Independent complete (D,t)->max M table through b=10 has state counts 1,3,8,18,39,83,170,350,712,1471,3011. Across all 117 feasible (b,t) rows the separate D and M maxima happen to coincide in one witness, including the parity counterexample above. A second exact integer Pareto recurrence through b=40,t<=350 found no multi-point frontier; all 820 comparisons for 1<=t<=b<=40 and the trivial t=0 rows agree with the scaling theorem. This finite coincidence is an observation, not a universal simultaneous-maxima theorem. Replay pseudocode: for each increasing b set frontier[b,0]={(2^b,2^b)}; for each t>0 form the union of the previous budget frontier, {(D+q,M+[t=q]) from frontier[b-q,t-q]}, and pairwise coordinate products from frontier[i,u] and frontier[b-i,t/u] for every divisor u of t and 1<=i<b. Sort pairs by descending D, keep successively strictly increasing M. Compare to the scaled row at budget t. This is general symbolic arithmetic-tree count validation only; no fixed-exponent calculation or new 38-term intercept range is claimed. Next: prove or disprove universal coincident maxima and obtain a parity-aware finite-core formula.
 
+
+17.35. Sharp valuation-conditioned token growth and odd-support coefficient-grid reduction (23 December 2026).
+
+**Overlap audit at 95e9dd777d5895e59d8936b8196d5675c4421d8a.** Checked THEORY.md, both topical indexes, this proof §§16.1–2,17.21–25,17.28,17.31–34, fixed-defect-rank-shells.md, ranked-residue-window-counting.md, the canonical digit/shell map and weighted joint token/support menu theorem. The established 2^b token cap and exact carry parity of §16.1, and auxiliary successor grade of §§17.22–25, are prior work. The new result gives a sharp closed growth maximum at every binary valuation of the *total uncollected token count*, and tightens the actual finite coefficient grid for odd unit-support polynomials. This is not an assertion about v_2 of the integer represented by a polynomial. Low-defect polynomial context comes from Altman (https://arxiv.org/abs/1603.06122) and Altman–Arias de Reyna (https://arxiv.org/abs/2111.00671); the count argument is derived here from the normalized repository grammar.
+
+**Theorem (valuation-conditioned token envelope).** In the ordinary normalized free-exponent grammar let D>=1 be total uncollected ternary tokens and b an at-most normalized addend budget. For each integer s>=0 the exact maximum of D subject to v_2(D)=s is
+```
+infeasible                 if s>b,
+2^b                        if s=b,
+2^(b-1)                    if s=b-1 (b>=1),
+2^(b-1)+2^s                if 0<=s<=b-2.
+```
+Every maximum is attained with distinct support size equal to D, and can be achieved with all formal polynomial coefficients one (constant-token count is unrestricted). In particular any non-power-of-two D satisfies D-2^v_2(D)<=2^(b-1), not just D<=2^b.
+
+Proof. Every token count is obtained from primitive 1 by increments q at charge at least q and multiplication at additive budgets. Conversely q successive unit insertions realize the count at charge q. Ignore exponent shifts and normalize away radix powers, which do not change D. The earlier unrestricted cap 2^b already treats s>=b-1: there is no positive integer <=2^b of valuation greater than b, the only one of valuation b is 2^b, and the only one of valuation b-1 is 2^(b-1). Prove the remaining claimed inequality for every non-power D by induction on budget, with unused budget allowed.
+
+At a correction of charge at least q>=1, the child has D0<=2^(b-q), so
+```
+D<=2^(b-q)+q <= 2^(b-1)+1 <= 2^(b-1)+2^s.
+```
+The middle inequality holds because 2^(b-q)(2^(q-1)-1)>=q-1 for b>=q. At a product D=D1 D2, let s_i=v_2(D_i), b_i child budgets, and b1+b2<=b. If one child D1 is a power of two, then D1=2^s1<=2^b1; if the other is a nonpower use its induction bound to obtain D<=2^(b-1)+2^(s1+s2). The case of both powers gives a power. If both are nonpowers, b_i>=s_i+2, so x=2^(b1-s1-1), y=2^(b2-s2-1) are at least two. By induction,
+```
+D<=2^(s1+s2)(x+1)(y+1)
+ <=2^(s1+s2)(2xy+1)
+ <=2^(b-1)+2^s,
+```
+where x+y<=xy for x,y>=2. A zero-charge monomial product acts as a shift and can be removed; unused budget only increases the upper bound. This proves the inequality.
+
+For s<=b-2 first construct 2^(b-s-1) distinct monomials by multiplying b-s-1 unit-coefficient binomials at charge one each, separating exponent sums by dilation. Shift to strictly positive exponents, add the constant one at charge one, and multiply s further independent one-token binomials at charge s. This attains D=M=(2^(b-s-1)+1)2^s with every collected coefficient one and budget b. The power cases are shifted binomial products, using at-most budgets. Thus sharpness is joint and constructive. More generally the achievable total-token sets are exactly those of the auxiliary successor/multiplication grade ell(D)<=b of §17.22 with the leaf count discarded, since any successor can first shift to remove the constant and insert a new distinct monomial; collision-free products then keep D=M. This does not identify the grade with ordinary integer complexity.
+
+**Necessary extremal structure (nonpower).** Discard zero-charge shifts and unused product units. Equality at D=2^(b-1)+2^s forces every retained nonpower correction node that attains the inequality to have s=0 and either q=1 with maximal child or the special case b=q=2 (a two-token correction on a monomial). This follows from equality in the middle inequality above; if q=1 and b>=2 the child must have D0=2^(b-1). At a product with a power child acting as multiplier, the full power budget b_i=s_i is necessary and the other child must itself be extremal. In the two-nonpower case the equality condition x+y=xy forces x=y=2, so the two child odd parts are both three, their budget deficits b_i-s_i both two, and the combined deficit b-s is exactly four. The full extremal count architecture is therefore a single odd correction core and efficient power factors, or the exceptional two three-token odd cores with efficient power factors. This classification concerns the token count ledger; coefficients and numerical values may still differ, and it does not assert uniqueness of a normalized polynomial.
+
+**Odd canonical digit mass and stronger exact coefficient grid.** Ternary carrying reduces the total token count by two and never changes the formal polynomial exponent. Thus if the final canonical coefficient digit mass w is odd and w>=3, D is odd and nonpower, and any attainable normalized budget satisfies
+```
+w <= D <= 2^(b-1)+1,
+b >= 1+ceil(log_2(w-1)).
+```
+Apply this directly in the monic ternary-leading normalized theory when all scalar and correction hypotheses of §16.1 are met. In particular for a monic unit-coefficient polynomial with odd support size m>=3, its actual normalized addend intercept and stable intercept obey that bound with w=m. The old log_2(m) bound can be strictly smaller: for m=7 it gives 3 while the new bound gives 4, regardless of exponent separation. The maximum odd unit support at every b>=2 is exactly 2^(b-1)+1 by the constructive s=0 witness above.
+
+For testing an odd-support polynomial at budget B>=2, first reject if m>2^(B-1)+1. Otherwise replace the L in the existing exact grid §16.1–2 by
+```
+L_odd = floor((2^(B-1)+1-m)/2).
+```
+The proof of the grid is unchanged: total carries (D-m)/2 can be no larger than L_odd, every token depth is bounded by this number, and every intermediate token persists in a final token via the leading factors. Therefore all valid intermediate coefficient states and regrouped subproducts remain in the smaller finite grid {a/3^L_odd: 0<=a<=3^L_odd}. No valid factorization or scale-DP witness is removed. For example at B=6,m=17 the cap on L drops from 23 to 8, shrinking the per-coefficient grid from 3^23+1 to 3^8+1. This is a general exact screening improvement, not a runtime or certified-endpoint claim. When m is even use the original grid unless additional token state is known. Higher binary valuation of w is NOT generally preserved under ternary carries, so the full valuation bound applies only to the uncollected count D; using v_2(w) beyond parity would be unsound.
+
+**Exact finite controls.** Independently enumerated sets of attainable total tokens by budget b=0,...,15 with base {1}, prior states, one-unit successors, and pairwise products from every positive budget split. Sizes are 1,2,4,7,12,21,35,60,100,174,296,511,868,1500,2577,4451. All 136 exact (b,s) maximal-value comparisons and all 10,619 reachable budget/count states satisfy the theorem. The distinct-support extremal constructions above establish sharpness for arbitrary budget and are not inferred from finite enumeration. The 37-term universal intercept result and six residual budget-36 symbolic obligations are unchanged. Next: combine this refined parity bound with fixed-t exact envelopes and the token-partition shape screen, preserving the same distinction between uncollected and canonical masses.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
