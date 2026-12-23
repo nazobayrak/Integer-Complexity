@@ -920,6 +920,52 @@ G_st(P)=G(P)=R_direct(supp P) whenever R_direct<=31.
 ```
 In particular every monic unit-coefficient polynomial with at most **32 terms** has exact ordinary and stable asymptotic intercept from the direct support recurrence, and the evaluation conclusion holds for sufficiently dilated arguments under §13. Any strict advantage requires R_direct>=32, G_st>=31 and at least 33 terms. The proof supplies no fixed-exponent certificate and does not establish unrestricted support equality.
 
+
+17.19. Infinite support cascade and the 33-term exact support theorem (23 December 2026).
+
+**Overlap audit at c8c22b3e2da00b57498b78c5985b3c153d733fb4.** Checked THEORY.md, both topical indexes, canonical asymptotic §§10–11,16.3,17.1–18, fixed-defect rank shells, the canonical ternary digit map and weighted normal-form README. The new budget-31 enumeration uses the existing coefficient, high-addend, interval and lattice tests without claiming them as new. The new support cascade eliminates the previously budget-limited (3,4;19,62) case at all costs, and two small-budget token tests plus a high-mass obstruction close the next universal boundary. No weighted-menu or numerical fixed-exponent transfer.
+
+**An infinite-support obstruction for (3,4;19,62).** In the notation of §§17.13,17.18 let R=729, first state at s be (9,9), second at 2s be (6,6). Every nonzero state strictly between s and 2s is (9,9). For t strictly between 2s and 3s the linear row is L(729-243m), where m counts ordered positive-support representations of t with both indices in [s,2s). The possible states for m=0,1,2,3 are respectively (9,9),(6,6),(3,3),(0,0). At m=0 the all-zero state is also possible; m>=4 is impossible.
+
+At 3s the endpoint cross sum is 108. Intermediate pairs add 81m, so m=0 or 1; the resulting state is respectively (5,5) or (2,2), since L(405)={(5,5)}, L(162)={(2,2)}. At 4s, the endpoint cross sums are then 126 or 72 respectively. Every extra nonzero contribution from the complementary intervals (s,2s) and (2s,3s) adds 162,108 or 54. The exact residual equations show:
+```
+base 126: none of L(729-3*(126+54k)) nonempty for k>=0;
+base 72: only k=0 is possible, with state (0,27).
+```
+Check k only up to the nonnegative residual bound. Thus the 3s state must be (2,2), with exactly one intermediate ordered representation of 3s. A distinct pair would count twice, so there is a support exponent t_0=3s/2. Also every complementary position 4s-t, for t in the open interval (s,2s) belonging to the support, must have zero state: otherwise it contributes a forbidden positive increment at 4s.
+
+The zero state at 4s-t_0=5s/2 has at least the two ordered representations (s,t_0),(t_0,s). Its product coefficient is positive, hence one, so there must be exactly three ordered representations (each contributes 81 before the factor three). The third must be a diagonal; hence t_1=(4s-t_0)/2=5s/4 is also an intermediate support exponent. Inductively if t_n=(4s-t_(n-1))/2 is already in the open interval, the complement 4s-t_n equals t_(n-1)+t_n. The two distinct ordered representations force a third, diagonal one, so t_(n+1)=(4s-t_n)/2 is also in the support. Starting at 3s/2, these exponents stay in (s,2s), are pairwise distinct (the affine map is a strict contraction with fixed point 4s/3, and the initial point is not fixed), and never reach the fixed point. This contradicts finite polynomial support, even allowing rational exponents. Thus (3,4;19,62) is impossible at arbitrary budgets. This cascade is stronger than the budget-four Newton argument of §17.18.
+
+**Fresh exact budget-31 enumeration.** Use the same raw budget-ordered loops of §§17.9–10 (including the exact chain test), which return 1604 at 30 as a regression and 2479 at 31. Apply the high-band test of §17.12, orient by increasing denominator and remove duplicates: 1674 rows at 31. For reproducibility remove the previously excluded denominator classes (1,q<=6),(2,q<=4), complementary f+g=1; the already excluded pairs (2,5;7,221),(2,5;7,239),(2,5;4,167),(2,5;1,218),(2,5;8,235),(2,5;7,229); (3,4;26,79); and (3,4;19,62) only at x<=4 initially. This leaves 231 rows. Apply the interval monoid test of §17.13 and early-support overlap test of §17.16, yielding seven necessary rows:
+```
+(a,x,y,p,q,u,v)
+(19,6,6,4,5,80,241)
+(21,4,6,2,5,8,155)
+(21,5,5,3,4,19,62)
+(22,4,5,3,4,13,68)
+(22,4,5,3,4,13,76)
+(22,4,5,3,4,22,35)
+(23,2,6,3,4,1,80)
+```
+Apply the general lattice criterion of §17.18 to three of them, where each L(R-6ij) is empty. Their exact uniquely forced lattice prefixes and failing next residuals are:
+```
+p,q;u,v        prefix                                 failing next residual
+2,5;8,155      (3,33),(0,54),(1,11),(1,47)             45
+3,4;13,76      (6,21),(0,27),(2,7),(2,25)               -9
+3,4;22,35      (7,22),(7,1),(2,8),(6,9)                -30
+```
+The next state equation is empty in each case, with positive cross sum. These exclusions are independent of budget. The cascade above removes the 19,62 row, leaving three.
+
+**High token mass, (4,5;80,241), x=6.** A(0)=80/81 has ternary digit mass eight. An outer monic nonconstant product is impossible by the same Newton-line extremal-index argument as §17.12: denominator exponents sum to four and both are positive, so their numerators multiply to 80 but are at most 2*26=52 for exponents 1,3, or 8*8=64 for exponents 2,2. An unbranched spine contributes at most six constant tokens. If a branching product occurs beneath a nonempty outer chain of budget b, 1<=b<=4, it must have positive constant (a zeroed branch constant would require the chain to supply all eight tokens). The maximum uncollected constant-token counts from the branch and chain combined are, for b=1,2,3,4, respectively 7,6,5,5: use the maximal E(c)E(6-b-c) over positive child budgets and add b. None reaches eight. This excludes the row.
+
+**Two remaining small-budget cases.** Both (3,4;13,68) and (3,4;1,80) have unique first two states (9,9),(6,6), forcing A_s=1,A_(2s)=2/3, and both are nonleading. For 13/27 at budget four, its constant has three tokens, and the outer product is excluded by the prime numerator 13 with denominator exponents 1,2. The same token/branch argument as §17.18 for 19/27 forces a product of two binomials beneath an initial positive constant chain. Their distinct exponents are s,2s, with opposite constants 1 and 2/3. Their product constant is 2/3 already greater than 13/27, so cannot be increased to the latter. For 1/27 at budget two an unbranched spine needs three units (one constant and two nonleading monomials). A branch must be an outer product of two budget-one binomials, since any additional outer chain would exceed budget. Equal exponents have only one nonleading term; distinct exponents force one binomial constant 2/3, impossible at budget one (a power of three). Thus both rows are excluded.
+
+**Replay and exact theorem.** The raw enumeration loops over a,x,y,p,q,u,v with a+x+y=B, x<=y, x>=2, 3p,3q<a, p+q>=5 and excluding p=1 or q=1 with the other <=4, using exact ternary digit token bounds T(2)=1,T(3)=2,T(b)=E(b) otherwise. Require u,v units, u/P+v/Q>=1, N=PQ-uv<=E(a), the leading congruence for denominator one, the two bounded coefficient equations, and the chain check §§17.9–10. Compute C(N) by the usual exact sum/product recurrence up to E(27)=19683; this is a general constant-budget screen, not a numerical exponent certificate. Then replay the filters and small equations specified above. All 2479 raw oriented possibilities at budget31 reduce to zero, with the budget30 regression also reducing to zero. Every normalized expression of cost <=31 therefore has only replaceable fractional splits. The §17.6 induction now proves
+```
+G_st(P)=G(P)=R_direct(supp P) whenever R_direct<=32.
+```
+In particular all monic unit-coefficient polynomials with at most **33 terms** have exact ordinary and stable asymptotic intercept, with the uniform sufficiently-dilated evaluation conditions in §13. Strict advantage requires R_direct>=33, G_st>=32, and at least 34 terms. The support cascade does not by itself imply unrestricted support equality.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
