@@ -1126,6 +1126,81 @@ For a finite family sharing the identical normalized anchor and common center, c
 
 
 
+
+## Unequal-order singular anchors: gcd synchronization and bounded coarse-shell repair (23 December 2026)
+
+**Overlap audit at 2faaed03d3beeb75d2a128fda637715dd0c9459b.** Read THEORY.md, arithmetic-tree index, canonical state/feasibility and structural-divisibility maps, critical precision, profinite lifting, this README's scalar power-image membership, all-prime ramified vector state, common-center monomial union, regular and singular-regular overlap, and identical-anchor rotation contacts. The last theorem requires identical anchor order and scale. The present strict extension covers two normalized analytic curves with differing anchor orders, offsets and unit factors at a common output center. It supplies exact failure certificates, synchronized states and a fixed-state shell algorithm. General p-adic subanalytic counting is classical (Denef–van den Dries, https://annals.math.princeton.edu/1988/128-1/p04); the explicit gcd synchronization and finite-precision repair below are independently proved.
+
+**Setting.** Translate the common vector center to zero. Let
+```
+F(z)=(c_1 p^d_1 z^m, f_1(z),...,f_s(z)),
+G(w)=(c_2 p^d_2 w^l, g_1(w),...,g_s(w)),
+```
+with positive integral m,l, integral d_1,d_2>=0, units c_1,c_2, and every nonanchor function integral restricted with order at least m or l respectively and coefficients divisible by p^d_1 or p^d_2. Initially restrict inputs to deep balls with depths at least max(v_p(m),v_p(l),1). For a nonzero common anchor residue at precision N the anchor valuation V<N must satisfy
+```
+V=d_1+m t=d_2+l s,       t=v_p(z), s=v_p(w).
+```
+Set g=gcd(m,l), a=m/g, b=l/g, L=lcm(m,l)=m b=l a, e=v_p(g), H=2e+1. If g does not divide d_2-d_1 then there is no such shared shell at any precision; the intersection is the single central residue. Otherwise all shared shell pairs meeting the input depth restrictions have the form
+```
+t=t_0+b j,   s=s_0+a j,   V=V_0+L j,   j>=0,
+```
+where (t_0,s_0) is the smallest allowed solution in this progression and V_0=d_1+m t_0=d_2+l s_0. This is a one-dimensional integer Diophantine calculation. Unmatched shells cannot contribute noncentral output overlap (their anchor valuations differ); zero-anchor tails in both images represent only the center. Write n=N-V>0 for the remaining precision on each shared shell.
+
+**Finite precision repair and an exact compatibility interface.** If n>=H, the actual anchor congruence for unit inputs u,v is
+```
+c_1 u^m = c_2 v^l mod p^n.
+```
+It implies c_2/c_1 is a g-th power unit. Indeed u^m/v^l=(u^a/v^b)^g, and the remaining error belongs to 1+p^n Z_p, all of whose units admit g-th roots because n>=2v_p(g)+1 (the earlier scalar root contraction). Conversely unit compatibility means there is at least one exact anchor solution, computed by a g-th root gamma of c_2/c_1 and Bezout integers A m+B l=g: take u_0=gamma^A,v_0=gamma^(-B). It can be tested by the finite unit-membership rule modulo p^H; a missing class is a certificate of no overlap on any shell with n>=H.
+
+More strongly *every* approximate anchor pair at n>=H can be repaired to an exact anchor pair with unchanged vector residues modulo p^N. Choose the side whose anchor order has valuation e, which exists since e=min(v_p(m),v_p(l)). The residual unit quotient belongs to 1+p^n Z_p and has a root of this chosen order in 1+p^(n-e) Z_p by the same contraction (invert the quotient if needed). Multiply that input unit by the root. For the chosen side's nonanchor terms at its anchor order, the change is invisible modulo p^N by the lifting-the-exponent identity (at p=2 with even order use n-e>=2; for odd order a unit-linear product identity suffices). For higher degrees, the extra depth of at least e from one additional order gives valuation at least V+n=N even if their powers have no extra valuation. All coefficients are divisible by the declared p^d and the infinite sum preserves congruence. This is the principal-unit invisibility calculation of the previous all-prime state, applied now as a correction of one anchor rather than a self-partition. No separate repair of other coordinates is necessary, and no approximation of an arbitrary pair by a true contact point is asserted: we repair the anchor exactly, then still require the remaining difference congruences.
+
+For n<H we do not assert unit compatibility or exact repair. Instead enumerate all original unit pairs separately as sets of output residues, with each parameter taken modulo p^n, and intersect the two sets. Their values are constant on such unit residues since the original nonanchor orders and coefficient valuations are dominated by the anchor scale V. This costs at most two p^H-size enumerations per coarse shell, and there are at most H such shells at any N, independent of N. This bounded correction is essential. For example at p=2, m=l=2, c_1=1,c_2=3, the unit ratio is not a square but both anchors are identical modulo 2 on their first visible shell. An exact-unit-only intersection rule would miss it.
+
+**Simultaneous parametrization on high-precision shells.** Assume unit compatibility and fix u_0,v_0 as above. Every exact anchor unit pair can be expressed as
+```
+u=u_0*zeta^alpha*r^b,  v=v_0*zeta^(-beta)*r^a,
+zeta^g=1 in Z_p^units, r in Z_p^units, alpha a+beta b=1.
+```
+Proof: divide by u_0,v_0; the remaining pair satisfies (u'^a/v'^b)^g=1. Set this quotient to zeta. Divide u' by zeta^alpha and multiply v' by zeta^beta to obtain U^a=W^b. Then r=U^beta W^alpha gives r^b=U and r^a=W. Conversely direct substitution verifies the equality and quotient. This uses integral Bezout exponents on units only and includes every actual torsion branch, including p=2 signs.
+
+Absorb the shell depth j into q=p^j r. For each finite zeta define actual analytic pullback patches
+```
+F_zeta(q)=F(p^t_0 u_0 zeta^alpha q^b),
+G_zeta(q)=G(p^s_0 v_0 zeta^(-beta) q^a).
+```
+Both have precisely the same anchor c_1 u_0^m p^V_0 q^L, independent of zeta, because zeta^g=1. Their remaining orders are at least L and coefficient valuations at least V_0. A common unit scaling in the first coordinate normalizes this shared anchor to p^V_0 q^L. On every high-precision shell, the exact set of original common output residues is therefore the union over zeta of
+```
+{F_zeta(q) mod p^N : v_p(q)=j, F_zeta(q)=G_zeta(q) mod p^N}.
+```
+Necessity follows by repairing any approximate anchor match without changing outputs, then using the exact unit parametrization; sufficiency follows from evaluating original inputs. Crucially the two parameter orders a,b are synchronized, not selected independently. A single original image partition does not describe the image overlap.
+
+**Fixed-state contact algorithm.** For each zeta compare the actual nonanchor differences F_zeta-G_zeta. Every nonzero difference has first order K>=L and coefficient valuation W>=V_0. Choose a fixed J sufficiently deep that all these leading terms and the following finite states dominate for j>=J (e.g. greater than their leading valuations suffices); this restricts attention to the aligned deeper input balls t>=t_0+b J, s>=s_0+a J. The set reduction above remains valid even at earlier shells, but the following fixed-state threshold need not hold there. On a high-precision deep shell, zeta is active iff
+```
+j>=T_zeta(N)=max(J,max_(nonzero differences) ceil((N-W)/K)).
+```
+Thus each active zeta contributes its entire F_zeta image on that shell, not merely a subset of unit parameters. Compute the finite divisor-indexed monomial partition states for all F_zeta, and the finite rotation-contact thresholds for every ordered pair of F_zeta with the identical shared anchor (the preceding theorem). Enlarge J to meet their finite depth conditions. At a given j with V<N, all active pairs can be compared by their thresholds: the intersection of any nonempty subset of active images is the entire reference F_zeta shell image if j meets all its pair thresholds, and empty otherwise. This follows by restricting the identical-anchor theorem to that one shell, using the unique nonzero anchor valuation; the other inputs in pairwise matches can be chosen independently for a fixed reference output. Count the reference state shell by the exact monomial unit formula. Therefore the following finite algorithm gives the exact deeper-ball intersection cardinality at arbitrary precision:
+```
+count = 1  # central residue
+for j>=J with V_0+L*j<N:
+  n=N-V_0-L*j
+  if n<H: count += exact original unit-shell set intersection at precision n
+  elif unit ratio incompatible: continue
+  else:
+    active = {zeta : j>=T_zeta(N)}
+    for nonempty subset S of active:
+      choose reference zeta0 in S
+      if j meets all pair-contact thresholds from reference to S:
+        count += (-1)^(|S|+1) * exact F_zeta0 state shell count
+return count
+```
+Different j shells cannot overlap as their nonzero anchor valuations differ. In the low-n branch use the original coefficients evaluated after rescaling by p^V; the set test is finite integer arithmetic. There are O(N/L+1) shells and a fixed finite torsion/subset/state table independent of N. This is a mathematical counting bound for supplied exact analytic leading-order data, not a claim of a uniform bit-complexity polynomial in the description of arbitrary black-box series. Computing exact zero identities and sufficient depths must still be certified; for polynomial pullbacks this is explicit.
+
+**Contact exponent.** If unit compatibility fails, the overlap is bounded by the coarse-shell finite-state limit plus the center. If compatibility holds and some zeta makes every difference zero, the corresponding F_zeta deep patch supplies a positive-constant fraction of p^N residues and the entire overlap is Theta(p^N). Otherwise let K*=max_zeta min_(i:D nonzero) K_(zeta,i). The earliest active deep high shell has j=N/K*+O(1); if K*>L then it lies before the coarse-shell boundary for every sufficiently large N. Its anchor alone supplies a positive constant times p^(N-V_0-Lj) distinct residues. All other active shells have at most a constant multiple of that cardinality (unit inputs modulo p^(N-V) suffice), summing geometrically, with finitely many torsion branches. Therefore the overlap grows as Theta(p^((1-L/K*)N)). If K*=L, every active shell is within a bounded distance of the last nonzero anchor shell, so the overlap is bounded. This is the unequal-order counterpart of the previous identical-anchor exponent, using lcm of anchor orders, not their minimum. General unrelated output centers, absent common normalizable anchor coordinate, and several free phase variables still require further arguments.
+
+**Exact finite replay.** At p=2,3,5,7, anchor pairs (m,l) in {(2,3),(2,4),(3,6),(4,6),(6,9),(2,6),(3,4),(4,8)}, choose six deterministic cases of offsets making a common base valuation, depths at least one plus maximum ramification index, unit coefficients with a known compatible pair u_0,v_0 or a deliberately incompatible class found modulo p^H, and nonanchor three-term polynomial series with coefficients 0,1,2 at the first three orders. At N=V_0+U with U<=8,6,4,3 respectively, exhaustively enumerate both actual images using parameters mod p^U, then independently use the shell decomposition: at n<H direct low-precision unit sets; at n>=H the torsion-parametrized exact anchor pairs and actual vector comparisons (no leading-order threshold assumption in this finite replay). All 1,008 full set intersections matched, using 266,976 enumerated original parameter residues, 972 high shells and 108 coarse shells; 20 incompatible-unit fixture families were included. Summed common-residue counts were 1,114. The fixed-state acceleration for deeper balls follows from the analytic leading-term and identical-anchor theorems, not a numerical extrapolation. No literal-one complexity or numerical target conclusion follows.
+
+
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
