@@ -1275,6 +1275,71 @@ The no-exterior valuation envelope is sharp for supplied templates with Q>=2: ta
 
 **Exact controls.** Compute ell through 200000 with the successor/proper-factor recurrence; the first failure of ell(2n)=ell(n)+1 occurs at n=347, with 1853 observed failures in n<=100000. This is a statement about the auxiliary grade, not ordinary integer complexity. Among n for which the proven cutoff remained inside the DP range, 862 complete finite shift windows were available; all 5761 comparisons of their grades to the cutoff minimum agreed. Independently enumerate product-region templates with q<=5 positive-charge successors, parent labels ordered before children, fixed root exponent zero and each nonroot phase in 0..3; discard corrected operands below two. Exact counts per q=0,...,5 are 1,3,21,219,3045,52923, with maximal v_2 values 0,0,2,4,6,9 respectively, all below or equal to the theorem's bound. This is verification of the valuation mechanism; unrestricted optimal sharpness is not inferred from these finite tests.
 
+
+17.26. Complete denominator-one rigidity through opposing exponent fifteen (23 December 2026).
+
+**Overlap audit at 3c370732ddec1faaebdd3a1cd89b94b15a3136ef.** Checked THEORY.md, both topical indexes, canonical asymptotic §§17.1–25, fixed-defect ranks, sparse-digit chambers, ranked-residue windows, and canonical digit map. §§17.9–10,17.15,17.17 already resolve (1,q) for q<=6 and §17.24 excludes selected q=7 pairs. The new deduction closes nine whole opposing-denominator classes q=7,...,15 using an exact symbolic modular test and the existing lattice-support criterion. It is independent of normalized cost or polynomial degree. No assertion for q>=16, the unrestricted support conjecture, or fixed numeric exponents.
+
+**Closed coefficient formula for the second-support test.** Let p=1, q>=3, Q=3^q, M=3Q. As in §17.9 write A=T+u/3, 0<u<3, T unit-coefficient and zero-constant, B=C/Q with integral C coefficients in [0,Q] and constant v in [1,Q-1] prime to three. If A is nonbinomial, T has first two positive exponents s<r. Write
+```
+c_k = v(-3/u)^k mod M (least nonnegative residue), k=0,...,q;
+c_k=0 for k>q.
+```
+The inverse congruence of §17.9 determines C. The three coefficients in the §17.10 second-support test have the following especially simple form, after choosing a ratio representative h:
+```
+C_s=c_1;
+C_r=(c_1+c_h) mod M;
+C_(s+r)=(epsilon*c_1+2*c_2+c_(h+1)) mod M.
+```
+Here h=2,...,q for r/s equal to that integer, and h=q+1 for every other ratio; epsilon is 1 if T contains s+r and 0 otherwise. Proof: at r a nonlinear monomial contributing from the earlier support can only be a pure power of X^s; at s+r the only terms beyond the possible linear term are the two ordered s,r terms and a pure power of X^s. Any additional exponent strictly past r cannot enter a nonlinear contribution up to s+r, since adding even s is too large. Hence all rational ratios are covered by the stated finite representatives, without presuming integer support. Retain only if these three residues are <=Q and the exact product equation u C_(s+r)+3(C_s+C_r+epsilon*v)=M holds. This is algebraically equivalent to the earlier truncated convolution, but needs only O(q) modular checks per pair.
+
+**Exact exhaustive result.** For every 7<=q<=15, the finite numerator screen below leaves only pairs whose lattice L(Q-6j) is empty, where j=(Q-v)/u is the first scaled B coefficient. The general lemma of §17.18 then forces the entire positive support of both factors into sZ. Every such pair has a unique forced prefix in the lattice recurrence until an empty state equation at index at most 17; therefore no nonbinomial factor A is possible. In particular all these denominator classes are replaceable by §17.2 at any cost. The counts are
+```
+q      after first-two and leading       after second-support      max failing prefix index
+7             162                               22                      8
+8             486                               93                     12
+9            1458                              342                     10
+10           4374                             1184                     13
+11          13122                             4025                     12
+12          39366                            13425                     15
+13         118098                            43971                     14
+14         354294                           141942                     17
+15        1062882                           454036                     17
+```
+All 659040 retained constant pairs have the empty L(Q-6j) and fail their lattice-prefix equation. The initial 1594242 pairs arise from the first-two test over these nine q values. These are exact algebraic constant-pair exclusions, not tests of polynomial degrees or numeric target exponents.
+
+**Reproducible finite certificate algorithm.** The following pseudocode specifies every check; use exact integers and modular inverses.
+```
+for q=7,...,15:
+ Q=3^q; M=3*Q
+ for u in {1,2}, v=1,...,Q-1:
+   if v mod 3 != (-u)^q mod 3: continue
+   j=(Q-v)/u; J=(Q-3*j)/u
+   if j not integral in [1,Q/3] or J not integral in [0,Q/3]: continue
+   c=[v]; for k=1,...,q: c[k]=(-3*inv_mod(u,M)*c[k-1]) mod M
+   c[k]=0 for k>q
+   pass=false
+   for h=2,...,q+1, eps in {0,1}:
+     a=c[1]; b=(a+c[h]) mod M
+     d=(eps*a+2*c[2]+c[h+1]) mod M
+     if max(a,b,d)<=Q and u*d+3*(a+b+eps*v)==M: pass=true
+   if not pass: continue
+   L(z)={(i,(z-v*i)/u): i in {0,1}, (z-v*i)/u integral in [0,Q/3]}
+   assert L(Q-6*j)==empty
+   states=[(1,j)]
+   for n=2,...,17:
+     cross=sum(states[k-1].first*states[n-k-1].second for k=1,...,n-1)
+     opts=L(Q-3*cross)
+     if cross==0: opts=opts union {(0,0)}
+     if opts empty: record exclusion; break
+     assert len(opts)==1
+     append sole state
+   assert exclusion recorded
+```
+The first-two row is unique here because i=1. The leading congruence ensures v is a unit; the bounds on j and J encode the general first-two state equations. In the last loop an empty state is a degree-independent contradiction, and the zero state is allowed only when cross is zero, so no possibly valid prefix is lost. For these q the largest modular multiplication magnitude is bounded by 3*M*(M+1)/2<2^53, so the direct replay can use exact integer-valued binary64 arithmetic (or arbitrary-precision integers). The direct convolution method was separately matched at q=7 (22 pairs and all excluded), and the algebraic derivation justifies the faster formula at all q.
+
+This result closes denominator-one fractional splits against any opposing exponent through fifteen, independent of token or addition budget. The universal 36-term theorem of §17.24 is not automatically advanced: a fresh complete next-budget screen must also handle pairs with both denominator exponents >=2. No conjecture for all q is inferred from the finite table. The finite prefix certificate provides a precise reusable exclusion algorithm for extending the denominator range if needed.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
