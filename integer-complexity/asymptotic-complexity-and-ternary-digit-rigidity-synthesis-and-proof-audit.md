@@ -882,6 +882,44 @@ All paths terminate by n=6, including any choice to end the positive support ear
 ```
 The 31-term exact theorem is unchanged until these are excluded. The lattice-support lemma is independent of q and may reduce higher denominator classes to finite prefix obstructions where its threshold holds.
 
+
+17.18. Two-factor lattice-support rigidity and the 32-term exact support theorem (23 December 2026).
+
+**Overlap audit at 0ab43bff36fcc3dcee0e7b4a20db8f511bc627ca.** Checked THEORY.md, both topical indexes, the canonical asymptotic proof §§6,10–17.17, sparse-digit-chambers-and-cube-rigidity.md, fixed-defect-rank-shells.md, ranked-residue-window-counting.md and the canonical ternary digit map. §17.17 proved a lattice-support lemma for a unit-coefficient first factor and a large initial inverse coefficient. The new lemma applies to two arbitrary ternary-rational factors with uniquely determined initial coefficient state. The additional compatibility obstruction and budget-four argument below eliminate the five remaining budget-30 rows; this is a strict extension of §§17.16–17.17. No weighted-cost or undilated numerical extrapolation.
+
+**General lattice criterion.** Use the state lattice L(z) of §17.13, with R=3^(p+q-1). Suppose L(R)={(i,j)}, with both entries positive. If s is the first positive exponent in the union of supports, and L(R-6ij) is empty, every exponent of either factor is a multiple of s. Indeed, suppose t is the least exponent in the union which is not such a multiple. At t, there is no contribution from two positive indices: a pair of smaller indices would sum to a multiple of s. Thus the state at t is (i,j). At s+t, two positive indices can contribute only as (s,t),(t,s): two pre-t indices sum to a multiple of s; both indices >=t have sum >=2t>s+t; an index larger than t leaves a complement less than s. Consequently the coefficient at s+t must be one, with state in L(R-6ij), impossible.
+
+Once all exponents lie in sZ, the entire state prefix can be computed independently of the value of s. For each n>=1, define z_n=sum_{k=1}^{n-1} i_k j_(n-k). If z_n>0, the allowed states are precisely L(R-3 z_n). If z_n=0, (0,0) is also allowed. At n=1 choose the stipulated nonzero state. This is an exact necessary coefficient recurrence; no degree bound is introduced.
+
+Three surviving rows satisfy this criterion; their unique prefixes and impossible next residuals are
+```
+p,q;u,v       unique prefix states                          next residual
+2,5;7,221     (2,41),(0,69),(0,45),(1,34)                    402
+2,5;4,167     (3,57),(0,54),(1,19),(1,55)                    -99
+2,5;1,218     (3,75),(0,54),(1,25),(1,61)                    -207
+```
+In each case no state in L(next residual) exists (for the first, 221i+7j=402 has no bounded solution). Positive cross contributions prevent a zero product coefficient. This excludes all three constant pairs without a cost bound.
+
+**Stronger lattice obstruction for (2,5;7,239).** Here R=729, L(R)={(1,70)}, L(519)={(1,40)}, L(309)={(1,10)}, and L(99) is empty. The least nonmultiple t, if it exists, must have state (1,70) and s+t state (1,10) by the same argument. The 2s state is (1,40): only (s,s) contributes there. The four ordered pairs involving the endpoints s,t+s and 2s,t contribute 190 at 2s+t (before multiplication by three), leaving at most 243-190=53 for other cross contributions.
+
+If t>2s, no other ordered pair can contribute: two multiples of s cannot sum to the nonmultiple 2s+t; two nonmultiples are at least 2t>2s+t; one nonmultiple at least t leaves a multiple at most 2s, so only s or 2s. Thus the required state would lie in L(159), empty. If s<t<2s, any extra positive-index pair has one index strictly between s and 2s (two indices >=2s already exceed 2s+t) and its other index strictly between s and 3s. Every nonzero state in [s,2s) equals (1,70), since the positive cross sum is zero there. A state in (2s,3s) comes entirely from ordered positive pairs with indices in [s,2s); these each contribute 70. Its permitted nonzero states are therefore (1,70),(1,40),(1,10) by the displayed L-values; four or more cross pairs exceed R/3. At 2s itself the state is already (1,40). An extra diagonal pair hence contributes at least 70, or an extra distinct unordered pair at least 70+10=80. Either exceeds 53. Thus no extra pair can contribute, and L(159) again is empty. This rules out a nonmultiple t (equality t=2s would not be a nonmultiple).
+
+The lattice prefix is uniquely (1,70),(1,40),(0,57), then L(438) empty at 4s. Hence this pair is impossible at all costs as well.
+
+**Final row (3,4;19,62), A budget four.** Here the first two simultaneous states are (9,9),(6,6), so A_s=1, A_(2s)=2/3. Both precede its leading term: the latter is nonintegral and occurs at a larger index. Its constant 19/27 has ternary digit mass three. Apply the weighted valuation extremal-index argument of §17.12 to A itself: an outer nonconstant product would have two positive denominator exponents summing to three, hence 1,2, with numerator product 19. This is impossible because the reduced numerators are at most 2 and 8 and 19 is prime. An unbranched normalized spine requires at least three units for the constant plus two for the two nonleading positive terms. If branching occurs beneath an outer chain, the chain consumes one or two units, and the branch must have positive constant (otherwise the chain contributes all three constant tokens). Since primitive scalar factors disappear under normalization, no nonzero monomial shift can appear above this positive branch constant. As in §17.12, the two branch children are binomial: for outer budget two both have budget one; for outer budget one a cost-two child, if present, must contribute two constant tokens to obtain the three required in total, hence is binomial by §17.5. Equal exponents give only one positive nonleading term. Distinct exponents must be s,2s, so the branch product, after the outer chain modifies its constant, gives
+```
+A=X^(3s)+(2/3)X^(2s)+X^s+19/27.
+```
+All A exponents are multiples of s. All B exponents must be too: if t were the first positive nonmultiple in B, every previously appearing exponent in either factor is a multiple of s. No positive cross pair can sum to t, so its nonzero state must equal (9,9), contradicting A_t=0. But with the stated first two states, the 3s state must solve L(729-3*(9*6+9*6))=L(405)={(5,5)}. This gives A_(3s)=5/9 rather than 1, contradiction. This eliminates the last budget-four case, not the entire denominator-(3,4) class.
+
+**Replay and implication.** To reproduce the five state calculations, enumerate L(z) by looping i=0,...,3^(p-1), setting j=(z-v*i)/u, and retaining integral j in [0,3^(q-1)]. Iterate the prefix recurrence allowing the all-zero state only when the cross contribution vanishes. The first-pair lattice check was empty for 7,221; 4,167; 1,218. The 7,239 cross-overlap check gives L(159)=empty. For 19,62 the same prefix gives (9,9),(6,6),(5,5). All computations are exact bounded linear equations; the exclusion of nonlattice support is symbolic, not extrapolation from bounded degrees.
+
+Together with the prior raw enumeration of 1604 budget-30 rows and the seven eliminations of §17.17, all twelve necessary survivors at normalized cost 30 are excluded. The induction of §17.6 therefore advances the unconditional exact ordinary and stable asymptotic intercept theorem to
+```
+G_st(P)=G(P)=R_direct(supp P) whenever R_direct<=31.
+```
+In particular every monic unit-coefficient polynomial with at most **32 terms** has exact ordinary and stable asymptotic intercept from the direct support recurrence, and the evaluation conclusion holds for sufficiently dilated arguments under §13. Any strict advantage requires R_direct>=32, G_st>=31 and at least 33 terms. The proof supplies no fixed-exponent certificate and does not establish unrestricted support equality.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
