@@ -456,6 +456,39 @@ To prove this, square roots in 1+3Z_3 are unique: solve w^2=x starting at w=1 mo
 
 **Exact replay.** For normalized price vectors (1,1), (1,1,1), (2,3), (3,5), (4,7), (2,3,5), (3,4,7), (1,2,3,4), (4,5,7) and L=1,...,8, computed the semigroup conductor by exact integer reachability and compared the criterion with an independent budget/state DP. DP starts with zero residue tuple at cost zero, increments one coordinate modulo L for its price, and records all reachable tuples through N0+4. All 1,034,352 comparisons matched, with 72 cutoffs and 69 nonnegative sharp failure budgets. For the coupled example at h=1,...,9, enumerate each power of 4 modulo 3^h, sum it with the inverse power and compare with 2+z^2 for all multiples z of 3. Exact output counts 1,1,2,4,11,31,92,274,821 match both descriptions at every precision. The proofs are unrestricted in phase length, precision and polynomial degree. They concern a declared exact-cost cell, not an assumed lower bound on literal-one complexity.
 
+
+## Exact joint lift rank on a coupled phase fiber (23 December 2026)
+
+**Overlap audit at 3cdbaf1cbc04ce4bccc0f4889b47452ccdcc3bdc.** Checked THEORY.md, arithmetic-trees/index.md, the weighted catalogue, independent unit-prime closure and sharp exact-cost phase cutoff above, the canonical exact-state and structural-divisibility maps, critical-precision-and-uniform-stabilization.md, profinite-defect-lifting-xxi.md, vector-cycle-lattice-quotient/README.md, general-prime-exact-winding-counts/README.md, prime-resource-checkpoint.md, and the orbit/derivative/relative Smith reading map. Earlier derivative filtrations concern different tensor and orbit states; the independent scalar-ball theorem does not count lifts under an exact weighted phase row. This is a strict extension of the immediately preceding coupled phase theorem, giving an explicit linear-algebraic next-precision transition and a full-lift criterion for vector outputs.
+
+**Setup and exact one-step lift.** Fix an integer radix B, prime p not dividing B, a precision h>=1 (h>=2 when p=2), and L=ord_(p^h)(B). Assume v_p(B^L-1)=h. Then L grows by p at each subsequent precision: the binomial expansion of a p-th power increases the valuation exactly one under these hypotheses. Put b=(B^L-1)/p^h, nonzero mod p. Use positive gcd-normalized integral phase prices w=(w_1,...,w_d), a compatible exact-cost residue ν modulo pL, and a parent phase tuple r with 0<=r_i<L and w·r=ν mod L. Every lift of r modulo pL is r+L e with e in F_p^d. It satisfies the phase cost row exactly modulo pL precisely when
+```
+w·e = kappa := (ν-w·r)/L mod p.
+```
+This is a nonempty affine hyperplane because w is primitive. For an m-output vector F of integral polynomials set x_i=B^(r_i) modulo p^(h+1). Define its logarithmic Jacobian over F_p:
+```
+J_(a,i)=x_i (partial F_a / partial X_i)(x) mod p.
+```
+The exact change in output at the new digit is
+```
+F(B^(r+Le)) = F(x)+p^h b J e  (mod p^(h+1)).
+```
+Indeed x_i changes by p^h b x_i e_i modulo p^(h+1), and every term of Taylor order >=2 is divisible by p^(2h), hence by p^(h+1). No division by a possibly nonunit polynomial coefficient is used.
+
+Let rho be the dimension of J(ker(w)) over F_p, equivalently rank of the matrix formed by stacking w atop J minus one. For any one solution e0 of the cost row, the next output digits form exactly the affine space b J e0+b J(ker(w)), relative to the chosen base F(x). Thus precisely p^rho distinct output lifts arise from this parent, each with p^(d-1-rho) phase-digit witnesses. To reject a requested output lift, solve the stacked linear system; inconsistency yields a row-dependence witness. This is an exact statement for the compatible profinite cost fiber. For finite literal costs N, use ν=N mod pL and require the prior exact-cost cutoff at order pL for unrestricted lifting; below that cutoff retain only digit tuples satisfying the exact semigroup criterion. The linear system alone must not be used to erase finite holes.
+
+**Full rank yields a closed box with exact multiplicities.** At all finer precisions descending from this parent, x modulo p is unchanged, hence the same J and rank rho apply. Suppose rho=m. Then every target output vector in F(x)+(p^h Z_p)^m can be lifted recursively while obeying every successive compatible cost digit. Taking coherent phase lifts gives an actual point in the inverse-limit phase fiber; the output map has the entire box as its image. For precision h+a and a specified output vector in that box there are exactly
+```
+p^(a(d-1-m))
+```
+descendant phase tuples modulo p^a L. This follows by multiplying the constant number of choices for each newly specified output digit. At an exact finite cost N the same counts hold at precision h+a if N satisfies the sharp cutoff at order p^a L and the parent cost row. These are counts of residue phase tuples, not counts of unbounded integer exponents or distinct expressions. If rho<m, the entire box is already impossible from this particular parent at its first lift. The rank condition is therefore necessary and sufficient for a *full box at the parent precision*. Deficient rank does not imply a finite image, a singleton, or a particular eventual dimension; singular higher digits can vary.
+
+The formula is for a single prime. When several unit primes are constrained, their orders may share factors; apply the exact common-order phase constraint rather than treating the local lifts as independent. A larger parent state or simultaneous congruence system is needed for joint counts.
+
+**Structural examples.** With B=4,p=3,w=(1,1), and r=(0,0), F=X+2Y has Jacobian (1,2) modulo 3, nonzero on ker(w), so its coupled scalar fiber fills its parent ball. For F=X+Y the Jacobian is (1,1), zero on ker(w); the preceding exact square-image example shows why zero first-lift rank need not mean a constant map. With d=3, w=(1,1,1), F=(X,Y), the restricted Jacobian is onto both output coordinates and the joint 2-dimensional box is filled with exactly one residue phase witness per target lift. These statements use the same cost coupling rather than an assumption of independent x,y.
+
+**Exact matched replay.** Across p=2,3,5,7, radices 3,4,5,8,10 coprime to p, precisions 1..3 (skip h=1 at p=2 and order steps without growth), dimensions 2..4 and six deterministic fixtures per choice, generated primitive positive weight rows, one- or two-output polynomials with four terms, exponents in 0..2, and positive coefficients. Enumerate all digit vectors satisfying the cost row. Independently evaluate actual powers and polynomial values modulo p^(h+1); compare the result to the Taylor/Jacobian formula and verify the affine-space cardinality and equal witness counts. All 46,872 digit lifts and 7,666 output multiplicity checks matched across 666 fixtures (552 full-rank and 114 deficient). This is finite verification of the exact transition, not a proof by sampling. The argument permits arbitrary positive arithmetic-tree template polynomials with the declared cost row and also general integral polynomial maps. It supplies an exact structural algorithm, not a lower bound on intrinsic literal-one complexity.
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
