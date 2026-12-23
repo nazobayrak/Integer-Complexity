@@ -1155,6 +1155,95 @@ with nonnegative integral exponents e_v and each corrected operand E_w>=2; the s
 
 **Exact replay.** For t=2,...,100000 compute ell(t) by successor/proper-factor DP and Q(t) as the minimum count of positive-charge successors among ell-optimal expressions (lexicographic refinement). Compare first-band membership via the integer inequality t>2^(ell-1) with odd part either one or one plus a power of two. Also check the exact integer inequalities 2^ell*3^Q>=t*4^Q and s_2(t)<=2^Q. All 99,999 cases match, with 152 first-band values and 16 positive cases attaining both ledger and digit lower bounds; all of the latter have odd part three. t=1 separately satisfies both classifications. These finite controls are not the proof. The exact ordinary asymptotic 35-term support theorem remains unchanged; the new result concerns the exact freely chosen envelope of §17.22.
 
+
+17.24. Intermediate-support bound, gap rigidity and the 36-term exact support theorem (23 December 2026).
+
+**Overlap audit at 08c8270cdd0c1ae8ae34159d379990850faebe3d.** Checked THEORY.md, both topical indexes, canonical asymptotic §§10–17.23, fixed-defect shells, canonical digit map and weighted normal form. The exact token-conditioned support envelope of §§17.21–22 is prior. This extension strengthens its use for early support in a branch, generalizes the earlier binomial gap obstruction, and closes the next symbolic budget. No fixed-exponent or unrestricted weighted-cost claim.
+
+**Intermediate support from child cardinalities.** In a positive-constant branch A0=A1 A2 with both factors positive-constant and positive-degree, write s for the first positive exponent of A0. Neither child may have any smaller positive exponent, since it would survive multiplication by the other constant. Every term strictly between s and 2s therefore comes from a positive term of exactly one child times the other constant. Hence the number of intermediate support positions is at most (|supp A1|-1)+(|supp A2|-1). The same conclusion holds for A formed by an outer constant-addition chain above this branch. If the product of the two child support sizes is at most H and both sizes are >=2, their sum is at most 2+floor(H/2) (the convex maximum on the interval [2,H/2] is at an endpoint). Thus there are at most floor(H/2) intermediate positions. This uses the actual multiplicative branch bound, not the final cardinality of A; the support-size product itself may overcount collisions.
+
+For (4,5;79,239), A(0)=79/81 has mass seven, its numerator precludes an outer product, and the first two nonleading coefficients are 2/27,8/27. At x<=7 the unbranched spine cannot supply them. Reuse M(b,t) of §17.21; if outer chain budget b precedes the positive branch, enumerate child budgets h+k<=7-b, token counts u,v, and positive outer count z<=b with uv+z>=7 odd. The maxima of M(h,u)M(k,v) for b=1..5 are 8,4,4,0,0. But the 3s equation L(6561-3*(692+154m)) has a solution only for m=9 (state (0,3)); each of the m intermediate ordered representations uses a distinct first exponent with positive A coefficient. The intermediate support bound gives at most four, impossible. This improves the prior x<=6 exclusion.
+
+For (4,5;80,241), A(0)=80/81 has mass eight, forbids outer product as before, and the first two nonleading coefficients 1/27,4/27 preclude an unbranched spine at x<=9. Enumerate the same branch bounds at x=9, uv+z>=8 even: for b=1..7 the maxima are 16,16,8,8,4,4,4. Therefore there are at most eight intermediate A positions, whereas the 3s state requires m=10,11,12 by §17.21. This extends the exclusion to x<=9 without increasing the maximum-support envelope itself.
+
+**General binomial gap rigidity.** Suppose a fractional pair is lattice-supported by §17.18, and its unique prefix state at s has A_s=1. If until index k s (k>=3) every intermediate state above s has A coefficient zero, the k-th state is zero, and the earlier B support ends by (k-1)s, then A is binomial whenever L(R-6ij) is empty, with (i,j) the first state. Indeed any first later support exponent t>ks must have first state (i,j), because all earlier positive cross pairs sum to at most ks (only A_s is nonzero above its constant). At s+t the two pairs s,t are the only possible positive contributions; a later exponent leaves a complement <s, two exponents >=t are too large, and earlier pairs already end at ks. The new coefficient is positive, requiring a state in L(R-6ij), impossible. Thus no later support exists; replace the binomial by §17.2. Gap states do not by themselves imply the conclusion without the specified earlier support and empty row.
+
+**Fresh exact budget-34 screen.** The raw loops of §17.19, with C(n) up to E(30)=59049, yield 8259 oriented rows at budget 34. The DP may stop minimizing a constant's cost once the proven growth-envelope lower bound min{b:E(b)>=n} is achieved. High-band filtering, denominator orientation and deduplication leave 5458. Apply the previous class/pair exclusions, including §17.21's five global lattice cases, (3,6;26,703) replacement and five low-cost bounds. This leaves 1695, and the interval and early-overlap screens leave 45 rows. Of these 37 satisfy the lattice criterion. The following 33 have uniquely forced prefixes that fail at the indicated n and residual R-3 cross sum:
+```
+p,q,u,v      n   residual
+2,6,7,530   5   708
+2,6,8,475   5   741
+1,7,1,1691   8   -414
+1,7,1,1697   5   -429
+1,7,1,1700   5   -654
+1,7,2,1105   8   -1464
+1,7,2,1117   6   -537
+1,7,2,1153   5   459
+1,7,2,1165   5   1620
+1,7,2,1309   5   891
+1,7,2,1357   6   1215
+1,7,2,1405   5   405
+1,7,2,1525   6   -1242
+1,7,2,1573   5   993
+1,7,2,1669   5   795
+2,6,4,605   5   237
+2,6,5,526   5   366
+2,6,8,275   6   -1179
+3,5,11,184   5   897
+3,5,16,173   5   468
+3,5,19,176   8   795
+3,5,23,100   5   -324
+1,7,1,1526   5   1404
+1,7,1,1529   5   1080
+1,7,1,1625   8   -1647
+1,7,1,1628   5   1539
+1,7,1,1631   5   1296
+1,7,1,1634   5   1053
+1,7,1,1637   5   810
+1,7,1,1643   6   1215
+1,7,1,1685   6   -1269
+2,6,1,680   6   -339
+2,6,4,497   6   -921
+```
+To reproduce every table entry use the prefix recurrence §17.18 with initial L(R), allowing zero state only when the cross sum vanishes; each row is a single path until its empty L. No bound on actual degrees is used. Four other lattice cases satisfy the binomial gap rule:
+```
+p,q;u,v        first state    subsequent nonzero B-only states   first absent index k
+1,7;2,1261     (1,463)       399,495,351,567,243,729              8
+1,7;1,1640     (1,547)       546,549,540,567,486,729              8
+2,6;1,656      (3,219)       216,243                              4
+2,6;2,595      (3,201)       189,243                              4
+```
+Here B-only states are the scaled b_i values (a_i=0); first A_s=1 and the listed kth state is forced zero in every case. These four are replaceable at all costs.
+
+The eight remaining nonlattice necessary rows are
+```
+(a,x,y,p,q,u,v)
+(19,9,6,4,5,80,241)
+(21,7,6,4,5,79,239)
+(23,5,6,3,5,19,238)
+(23,5,6,3,5,20,223)
+(23,5,6,3,5,26,185)
+(23,6,5,3,5,26,191)
+(25,3,6,3,5,10,233)
+(25,4,5,2,6,8,331)
+```
+The first two are excluded by the intermediate-support bound above.
+
+**Stronger lattice criterion for (3,5;19,238).** R=2187, first two states (4,65),(2,49). If t is the least nonmultiple, its state is (4,65) and s+t has state (0,33), the unique L(R-6ij). At t+2s the four endpoint ordered pairs contribute 458; the extra allowance is 729-458=271. If t>2s, no extra pair is possible by the proof of §17.18 (two nonmultiples exceed t+2s; a smaller multiple must be s or 2s). If s<t<2s, an additional pair has one index in (s,2s), the other in (s,3s). Every early nonzero state is (4,65), and states in (2s,3s) are zero or (4,65),(2,49),(0,33), from L(2187-780m). Extra distinct unordered pairs contribute 520,326 or132, and an extra diagonal contributes 260. With allowance 271 only 0,132,260,264 can be added in total. The residual equations L(813),L(417),L(33),L(21) are all empty. Hence t cannot exist. The lattice prefix (4,65),(2,49),(5,1) then fails at 4s with L(906) empty. This pair is impossible at arbitrary budget, a strict extension of §17.21's low-cost argument.
+
+**Remaining token/shape exclusions.**
+- (3,5;20,223), x<=5: mass four, numerator 20 precludes an outer product and first two nonleading coefficients are 1,8/9. The spine needs six units. A branch beneath outer budget one may reach at most five total tokens, so by parity and mass it needs four, i.e. product count three; only split 1+3, child counts 1,3 can do this. Outer budget two needs four tokens, requiring split 1+2, both full counts. Outer budget three needs two child ones plus three outer budget, with child product count one and chain count three. In all allowed cases both children are binomial. Distinct exponents give opposite constants 1,8/9, product constant 8/9 already larger than 20/27; equal exponents contradict two positive nonleading positions.
+- (3,5;26,185), x<=5: mass six, numerator 26 precludes an outer product; spine has at most five tokens and every positive branch under a chain has at most five (§17.21's 26/27 argument, independent of B).
+- (3,5;26,191), x<=6: the same mass-six constant and two strictly fractional nonleading-coefficient argument of §17.15 applies with first coefficients 1,7/9 (the first is nonleading as the larger positive coefficient 7/9 lies after it). For clarity: a spine would need eight units. Outer chain b=1 leaves child budgets 1+4 or 2+3; total tokens even and >=6 would require product count five, impossible. b=2 needs product four, only 2+2 full token counts, hence binomial children. b>=3 cannot reach six. Distinct exponents s,2s give degree 3s and valuation at 2s >=-1, contradicting 7/9; equal exponents impossible.
+- (3,5;10,233), x<=3: constant 10/27 has mass two and A_s=1,A_(2s)=8/9. Outer product would have denominator exponents 1,2 and numerators 2,5, the only feasible factorization of 10 in their ranges. Those constants have canonical masses two and three, respectively, which exceed total budget three (if a child cost one its maximum count is one; a cost-two child maximum count two). Spine requires four units. Branch under positive outer chain leaves only two budget-one binomials; distinct exponents must give opposite constants 1,8/9, impossible at cost one and their product already exceeds 10/27. Equal exponents again impossible.
+- (2,6;8,331), x<=4: first two A coefficients are both 1/3, and §17.12's Newton-line/token consequence for constant 8/9 applies up to budget five independently of the other factor denominator.
+
+All 45 final symbolic rows are now excluded or replaceable. Consequently all 8259 raw normalized budget-34 candidates fail to yield strict improvement. By §17.6,
+```
+G_st(P)=G(P)=R_direct(supp P) whenever R_direct<=35.
+```
+Every monic unit-coefficient polynomial with at most **36 terms** has its exact ordinary and stable asymptotic intercept given by the direct support recurrence, with the sufficiently-dilated numerical evaluation conditions in §13. Strict advantage requires R_direct>=36,G_st>=35, and at least 37 terms. No undilated complexity claim, arbitrary weighted transfer or numerical exponent certificate.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
