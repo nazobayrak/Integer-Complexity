@@ -1340,6 +1340,45 @@ The first-two row is unique here because i=1. The leading congruence ensures v i
 
 This result closes denominator-one fractional splits against any opposing exponent through fifteen, independent of token or addition budget. The universal 36-term theorem of §17.24 is not automatically advanced: a fresh complete next-budget screen must also handle pairs with both denominator exponents >=2. No conjecture for all q is inferred from the finite table. The finite prefix certificate provides a precise reusable exclusion algorithm for extending the denominator range if needed.
 
+
+17.27. Shifted support compatibility and an unbounded exact family with a small complementary-degree ratio (23 December 2026).
+
+**Overlap audit at ef02ed491a1acafe1acef59469ffa9e05ec3e417.** Checked THEORY.md, both topical indexes, this canonical proof §§16.2–3,17.8 and §§17.18–26, sparse-digit chambers, fixed-defect ranks, weighted normal-form README and canonical structural-divisibility map. The complementary-degree lower recurrence and an earlier unbounded family with ratio 1:(d-1) are already in §17.8. The following is a strict support-only strengthening: mandatory shifted exponents and propagation eliminate candidates even when the complementary degree ratio is 1:1. The finite support compatibility step applies to positive product interfaces in general; the intrinsic complexity consequence uses the ordinary normalized grammar only.
+
+**Mandatory shifted support.** Let S be the support of a monic positive nonconstant unit polynomial, normalized to minimum zero, with maximum d and least positive exponent s. In a nonreplaceable fractional split its positive-constant product has the same support S and both factors have degrees j,d-j. By the first coefficient equation (§17.1), both factors have a positive coefficient at s. Thus
+```
+2s, s+j, s+(d-j) all belong to S
+```
+as well as j,d-j. More generally the possible supports of the two factors are contained in
+```
+Amax={a in S : 0<=a<=j, a+(d-j) in S, a+s in S}
+Bmax={b in S : 0<=b<=d-j, b+j in S, b+s in S}.
+```
+The inclusions follow from multiplying each positive coefficient by the other constant, leading term and s-term. The mandatory sets are A0={0,s,j}, B0={0,s,d-j}, with duplicate entries removed. In particular S must be contained in Amax+Bmax (coverage), and every pair from actual factor supports must sum to S (no cancellation). This is a support-level condition, independent of rational coefficients. For an arbitrary positive product the same reasoning applies whenever the stated constant, leading and shared-s terms are present; weighted costs need not be compared.
+
+**Finite compatibility propagation.** Start with possible sets A=Amax,B=Bmax and mandatory subsets U=A0,V=B0. Reject if a mandatory index is absent. Repeat until no change:
+1. Remove a from A if a+v lies outside S for some v in V, and remove b from B if u+b lies outside S for some u in U. Reject if this removes a mandatory index.
+2. For every t in S form P_t={(a,b) in A times B:a+b=t}. Reject if any P_t is empty; if P_t is a singleton, mark its two entries mandatory.
+Every step is sound by positivity or the necessity of covering t. Finite sets only shrink and mandatory sets only grow, so it terminates. If a stronger exact support test is desired, branch on inclusion/exclusion of undecided indices and repeat; a full assignment is accepted iff the two chosen supports sum exactly to S. Equivalently this is a finite Boolean feasibility problem, not a coefficient-factorization claim. Surviving support assignments are not proved realizable by coefficients. They may be passed to the exact coefficient lattice of §17.13 or the finite factor grid of §16.2.
+
+Replace F(S) in §17.8 by F_new(S), the minimum of
+```
+max(35,5+3 max(p,q))
+```
+over candidate complementary j,d-j that survive the support propagation, with p,q=k*(j/g,(d-j)/g), k>=1 and g=gcd(d,j). Discard the globally replaceable or impossible denominator classes from §§17.2–26; one can add their constant-pair exclusions by the finite coefficient screen as well. Empty minimum is infinity. The growth/axis bound is inherited from §17.8; the floor 35 uses §17.24's exclusion or replacement of all fractional splits of normalized cost <=34. A putative beneficial nonreplaceable split must satisfy every retained condition, so F_new is a valid stronger lower bound for that case. The identical recursive induction from §17.8 shows L_new<=G_st<=G<=R_direct, with equality whenever the new lower and direct recurrences match. Do not interpret the floor as a bound on an arbitrary replaceable factorization.
+
+**Infinite exact family invisible to the degree-ratio bound.** Let U_0={0,2}, U_(i+1)={0} union (M_i+U_i), M_i=2 max U_i+1. Every U_i has least positive exponent >=2, omits max U_i-1, and all positive exponents exceed half its degree (for i=0 the single exponent does too). These properties persist because M_i>max U_i, and the top gap is preserved. Hence no complementary degrees occur in U_i and repeated constant deletion gives exact ordinary and stable intercept |U_i|-1=i+1. Write D=max U_i (take i>=1) and set
+```
+S_i={0,1} union (D+U_i),   degree 2D,   |S_i|=|U_i|+2.
+```
+The only complementary pair of positive degrees in S_i is (D,D): the complement of 1 is 2D-1, absent since U_i omits D-1, and every other exponent above D has complement strictly below D distinct from 1. An integral monic direct product of degrees D,D is impossible since the two leading terms times opposite constants both contribute one to the same exponent D. A fractional product of degrees D,D is also impossible: s=1, but D+1 is absent, violating mandatory shifted support. Thus the root must delete its constant rather than multiply. After deleting 0 and shifting the minimum 1 to zero, the support is {0} union (D-1+U_i). Its degree is 2D-1; the complement of its least positive index D-1 is D, absent because 1 is absent from U_i. All other positive indices exceed D and their complements lie below D-1. So the second root also must delete its constant, leaving U_i after normalization. This proves
+```
+G_st(P_(S_i))=G(P_(S_i))=R_direct(S_i)=2+(|U_i|-1)=i+3.
+```
+For i>=40 the exact family lies beyond the universal 36-term range. Unlike the old 1:(d-1) family, the sole complementary degree ratio is 1:1 and the simple degree-ratio cost bound of §17.8 stays bounded. The new shifted support contradiction is responsible for exactness.
+
+**Exact support controls.** Enumerate all normalized supports of degree 2..14, i.e. 16382 sets. Of 51883 oriented complementary degree pairs, 14727 pass the mandatory shift test, 5502 pass coverage by Amax+Bmax, and 5403 survive mandatory-index propagation. For 12332 sets with an old complementary pair, no fractional-root support candidate remains after propagation. Separately enumerate all pairs of normalized positive supports of degrees 1..7 with the same least positive s and form their Minkowski sum; all 5461 products satisfy the mandatory shifts. These checks characterize the support filters, not rational coefficient realizability. The universal 36-term theorem remains unchanged; the new family provides exact intercepts for unbounded support under a different structural condition.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
