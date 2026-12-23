@@ -1060,6 +1060,72 @@ Here the unit coset is c_j/p^d_(f,j) times the m_j-th powers. With M=max_j(2v_p(
 **Matched finite controls.** First use F(z)=(p^d z^m, (p^d z^m)^2+H(z)) with H(z)=p^w z^k+z^(k+1) and graph (x,x^2), on z in p^(w+1)Z_p. At p=2,3,5,7, m in {1,2,3,4,6,8,9}, k in {m,m+1,2m,2m+3}, d in {0,1}, w in {d,d+1}, and N=d+m(w+1)+U for U=1..9,6,4,3 respectively, exhaustive input residues of the form p^(w+1)u with u mod p^U give the full anchor-contact set (all relevant polynomial terms are constant on these residues). Compare to the exact power-shell formula above; all 2,464 fixtures and 368,816 residues agreed (70,552 distinct common-residue counts summed). Second use anchor f(z)=z^m(z-1)^r and difference H(z)=z^k(z-1)^l with m,r,k,l in {1,2,3}, p=2,3,5,7, and N<=12,8,5,4 respectively; retain fixtures where ceil(N/k)>=2v_p(m)+1 and ceil(N/l)>=2v_p(r)+1. For k,l>=1 the contact condition is exactly the union of the two root balls (since consecutive z,z-1 cannot both be divisible by p). Both roots share anchor zero, with coefficients (-1)^r and 1 respectively. Exhaustively enumerate z mod p^N and compare the actual common anchor set size with the union-of-unit-cosets shell formula. All 1,973 fixtures and 1,980,345 input residues matched; in 170 fixtures even the noncentral shell overlap made addition of individual counts incorrect. These are exact finite polynomial controls; the proof uses local analytic root normalization and compactness. No integer-complexity lower bound or unrestricted singular-to-singular overlap follows. The remaining frontier is an exact overlap theorem for two singular curves without a regular graph coordinate, and general multivariate free phases.
 
 
+
+## Exact regular-patch intersections without a prescribed common anchor (23 December 2026)
+
+**Overlap audit at 0c61efbc403d8697f953b65ba881ab6870bfccb6.** Checked THEORY.md, arithmetic-trees/index.md, canonical state/feasibility and structural-divisibility maps, critical precision, profinite lifting, this README's Smith linearization, regular common-anchor analytic overlap and singular-to-regular contact reduction. The preceding regular theorem assumed all patches had the same cheapest anchor coordinate. This strict extension removes that condition for finite families of regular one-free-phase patches. Subanalytic rationality is classical (Denef–van den Dries, https://annals.math.princeton.edu/1988/128-1/p04); the following direct rank-one geometric decomposition gives explicit intersection counts rather than only rationality.
+
+After sufficiently deep local rescaling every regular analytic patch has the form
+```
+F_j(u)=a_j+p^d_j (v_j u+p R_j(u)),    u in Z_p,
+```
+where d_j>=0, v_j is an integral vector not zero modulo p, R_j an integral restricted vector series fixing zero. Indeed choose the ball depth greater than the minimum derivative valuation, absorb the linear coefficients and translate the base point, as in the preceding regular graph normalization. Define its tangent line over F_p to be the span of v_j mod p. For u!=u', the difference quotient of the normalized patch is v_j modulo p, because an integral restricted power series satisfies R(u)-R(u') divisible by u-u'. Hence
+```
+min_i v_p(F_j(u)_i-F_j(u')_i)=d_j+v_p(u-u').
+```
+This formula controls both the injection on visible parameter residues and the joint direction of each leading difference.
+
+**Two exhaustive cases for each subset J.**
+1. If all tangent lines agree, there is a coordinate i nonzero on that line and thus minimal-valuation derivative for every patch. After translating constants, its normalized scalar series is unit-linear plus p times an integral restricted series, so is a restricted analytic bijection Z_p->Z_p by the earlier contraction proof. Use i as the common graph coordinate and apply the exact regular common-anchor intersection formula to this subset, including distinct anchor balls or unequal centers and depths.
+2. If two patches have different tangent lines, for every N the intersection of their images modulo p^N contains at most one output residue. Proof: take two approximate matching parameter pairs (u,v),(u',v'). Then
+```
+F_1(u)-F_1(u') = F_2(v)-F_2(v') mod p^N.
+```
+If the smaller of d_1+v_p(u-u'), d_2+v_p(v-v') is less than N, unequal valuations contradict equality. Equal valuations below N also contradict it by reducing after dividing by that common power of p: the leading vectors are nonzero on distinct F_p lines. Thus both differences vanish modulo p^N and every matching pair yields the same output. Any larger subset containing this pair likewise has at most one common residue. By compactness, it is eventually empty unless there is an actual common point in all its patches: if approximate common residues exist at arbitrarily large precisions, a convergent subsequence of parameter tuples yields an exact common point. If that point exists, the count is one at every precision. An effective vanishing test when there is no true common point is to enumerate successive precisions until the count is zero; computing existence of a common point from black-box analytic data is a separate issue.
+
+Consequently an arbitrary finite family of such regular analytic patches has eventual exact union count by inclusion-exclusion. Apply case 1 to subsets whose tangent lines agree and case 2 to every other subset. Its step-period recurrence has roots among p^L, 1 and p^(L-L/k), where k runs over the finite contact orders actually arising in the regular common-anchor subsets and L is their lcm (take L=1 if none). A finite family of noncritical compact analytic parameter balls can first be divided into finitely many sufficiently small patches of this form, using compactness and the nonvanishing derivative hypothesis. No common original coordinate or tangent-line assumption across that family is needed. Singular parameter points are not covered by this regular theorem. Exact finite-resource phase applications must still verify saturation.
+
+**Matched controls.** For p=2,3,5,7, choose 160 deterministic pairs of primitive three-coordinate vectors (1,z mod p,floor(z/p) mod p) and (z mod p,1,floor(z/p^2) mod p), discarding proportional pairs. Use independent depths from 0..2, integral quadratic perturbations divisible by p, and either the same center or a translated center. Exhaustively enumerate actual output residues for precisions up to 9,6,4,3 respectively. All 2,880 comparisons (433,302 total distinct patch residues summed) had intersection size at most one; every shared-center fixture had size exactly one. This checks the independent-tangent argument; the common-line case reduces exactly to the previous graph theorem rather than a separate numerical hypothesis.
+
+
+## Singular-curve intersections with an identical ramified anchor: finite rotation contacts (23 December 2026)
+
+**Overlap audit at 0c61efbc403d8697f953b65ba881ab6870bfccb6.** Checked the same current front door, index, state/feasibility, structural-divisibility, critical-precision and profinite lifting sources above. Compared this README's all-prime divisor-indexed finite state, common-center monomial union theorem, regular overlap and singular-regular contact reduction. The monomial union theorem requires actual monomial coordinate maps, while separate local partition states alone cannot give any overlap between actual analytic outputs. The following handles genuine nonmonomial pairs or finite families with a common normalized singular anchor, by comparing their actual rotated analytic differences before using the existing finite state. This is a strict extension under the explicit identical-anchor hypothesis, not general unequal-order or unequal-center singular overlap.
+
+**Model.** Translate a common output center to zero. Fix p, m>=1,d>=0, and two normalized analytic vector germs
+```
+F(z)=(p^d z^m, f_1(z),...,f_s(z)),
+G(w)=(p^d w^m, g_1(w),...,g_s(w)),
+```
+where each nonanchor series is integral restricted, has all coefficients divisible by p^d, and has no terms below order m. Let H be the group of actual m-th roots of unity in Z_p, with h=gcd(m,p-1) for odd p and h=1 or2 for p=2 according to m odd/even. For each zeta in H and each coordinate i, form the actual restricted analytic difference
+```
+D_(zeta,i)(z)=f_i(z)-g_i(zeta z).
+```
+If nonzero, let k_(zeta,i)>=m be first order and w_(zeta,i)>=d its first coefficient valuation. Choose a common local depth t0>=1,v_p(m), greater than all these finite leading valuations and at least the sufficient depth for F's divisor-indexed partition state. For each precision N>=1 define
+```
+T_zeta(N)=max(t0, max_(i:D nonzero) ceil((N-w_(zeta,i))/k_(zeta,i))),
+T(N)=min_(zeta in H) T_zeta(N).
+```
+An empty inner maximum leaves t0. Then the exact intersection of the two images modulo p^N on their common domain p^t0 Z_p is
+```
+F(p^T(N) Z_p) mod p^N.
+```
+In particular this is an identity of actual output residue sets, not only an equality of cardinalities, and requires no inclusion-exclusion over rotations.
+
+**Proof including ramification.** A noncentral anchor residue of F comes from z=p^t u, t>=t0, n=N-d-mt>0. Any matching w has the same valuation t because the anchor fixes its nonzero valuation. Write w=p^t v. By the elementary root-kernel description in the all-prime state theorem, equality of anchors means v=zeta u mod p^R for some zeta in H, with R=max(1,n-e) for odd p (e=v_p(m)), R=n for p=2,m odd and R=max(2,n-e) for p=2,m even. At coarse precision where two signs or rotations cannot be distinguished, this formulation still allows every anchor match. By the principal-unit invisibility calculation in that theorem, for every nonanchor coefficient of degree k=m, LTE gives valuation at least d+mt+n=N for the difference between the evaluations at p^t v and p^t zeta u. For k>m, the extra factor (k-m)t>=e gives d+kt+R>=N; the p=2 odd case uses R=n directly. Therefore the actual value of G(w) modulo p^N equals G(zeta z), not merely its anchor. The congruence F(z)=G(w) is now equivalent to all D_(zeta,i)(z) vanishing modulo p^N. On each deep shell t>=t0 the leading difference coefficient dominates its higher terms strictly, so its valuation is exactly w_(zeta,i)+k_(zeta,i)t, independent of the unit u. Hence a matching w exists iff t>=T_zeta(N) for some zeta, equivalently t>=T(N); for sufficiency the exact w=zeta z works. The center and the entire zero-anchor tail have all coordinates zero modulo p^N by the coefficient/order assumptions. They are included by T(N), since every w>=d,k>=m. This proves the exact set identity for every N, including p=2 and ramified orders.
+
+**Cardinality and asymptotic law.** Apply F's existing finite divisor-indexed monomial partition state S (which includes (d,m)), but sum the exact unit-shell cardinalities only over t>=T(N) with d+mt<N, adding one for the center. No other change to the state is necessary. If some rotation gives all D=0, then T(N)=t0 and there is exact equality of the two full local images. Otherwise for each zeta let k_zeta=min k_(zeta,i), w_zeta the minimum valuation among differences of that order; put k*=max_zeta k_zeta and w*=max w_zeta among rotations attaining k*. For all large N,
+```
+T(N)=ceil((N-w*)/k*).
+```
+This follows by comparing the slopes of the finitely many affine functions and then intercepts. If k*=m the overlap is bounded; if k*>m it has growth Theta(p^((1-m/k*)N)). For the latter bound, at a shell t the anchor alone supplies at least a fixed positive constant times p^(N-d-mt) distinct residues, while every coordinate is insensitive to units modulo p^(N-d-mt) by the coefficient/order hypothesis. Sum the resulting geometric series from the first admissible t (or use the first shell as lower bound). Thus the largest contact order among actual root rotations determines the growth exponent. Neither the number of rotations nor separate local rank/partition profiles is a substitute for this compatibility test.
+
+For a finite family sharing the identical normalized anchor and common center, choose F as reference. Each additional patch has its own T_j(N) by the pair theorem; all congruence matches are independent given the reference input z, and membership of a reference output in another patch is independent of its chosen representative. Therefore the exact common output set is F(p^max_j T_j(N) Z_p) mod p^N. Apply this procedure to every nonempty subset for inclusion-exclusion. This extends beyond joint monomial patches without any assumption that nonanchor analytic functions are monomial. The case of different anchor orders or unrelated singular centers needs a further simultaneous parametrization or separate contact argument and is deliberately left open.
+
+**Exact matched controls.** At primes 2,3,5,7, anchor orders 1,2,3,4,6,8,9, offsets d=0,1, and 18 deterministic pairs of nonanchor three-term series p^d sum_(i=0..2) c_i z^(m+i) with c_i in {0,1,2}, lift all actual roots in H by the elementary unit-group method (odd p: unique lifts to roots of order dividing p-1; at 2 use the signs). Use depth greater than all finite leading-difference valuations and >=v_p(m). Determine the T(N) threshold, then independently enumerate both actual output sets of z=p^t0 u at N=d+mt0+U, U up to 7,5,4,3 respectively, and compare their actual set intersection to the image of F restricted to valuation at least T(N). The parameter modulo p^U is exhaustive by the coefficient/order assumption. All 2,394 fixtures, 452,592 enumerated input residues (both patches) and 8,995 summed common-output counts matched. This includes ramified powers and p=2 sign kernels, not just tame rotations. Roots and leading coefficient valuations were computed at precision p^128, more than the required tested output precision; the analytic proof itself uses exact p-adic coefficients. No intrinsic integer-complexity lower bound or numerical exponent result follows from either overlap theorem.
+
+
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
