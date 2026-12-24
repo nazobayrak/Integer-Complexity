@@ -5014,6 +5014,96 @@ For independent partial-sieve control, use both peaks, eta in {7/9,19/27,13/27,2
 
 **Endpoint.** Five numerator peaks remain: 80/241,20/223,26/191,23/151,22/155. The two latter positive-chain inventories have been substantially reduced, but the remaining count states are still only necessary possibilities. Universal40 terms remains established; 41 terms open.
 
+
+17.102. Exact finite prefix division with arbitrary token multiplicities and complete 23/151, 22/155 exclusion (24 December 2026).
+
+**Overlap audit at 3ab3deb3745eb1aea8796e5b67df3b2619c5cfff.** Checked THEORY.md (9f2b40d4b02a53dda9457754aa1c628163256905), both topic indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), canonical prior §§17.31,49,53,67,71,74–78,88,90–101 (d73959ba69f3584ddabfad2224658124a36e8ed7), sparse-digit chambers (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), fixed-defect shells (a946f416a68d1cc9d331c22075cde6c7ff7278c6), and ranked-residue windows (1432b8b7ea4df15b918179b1df49deea418edafa). The old exact midpoint and off-midpoint tests use a single reciprocal nonleading token of a unit trinomial. Constant-conditioned E traces and first-interval exact pair automata are prior; they do not test all coupled subsequent positive coefficients on a fixed nonlattice arrangement at every actual product node. This is a strict synthesis, extending the coefficient test to arbitrary positive raw multiplicities and recursively enforcing the entire exact known prefix at each positive-constant child. It closes two enlarged-budget symbolic peak groups, not a numerical target. The established low-defect polynomial context remains [Altman](https://arxiv.org/abs/1603.06122) and [Altman–Arias de Reyna](https://arxiv.org/html/2111.00671v6); no external priority claim is made.
+
+**General exact prefix division lemma.** Let a normalized positive product A=FH have constants alpha=F(0)>0 and beta=H(0)>0, each <=1. All coefficients are nonnegative ternary rationals <=1, all raw tokens reciprocal ternary powers. Suppose a finite ordered set I of positive exponent positions has known A coefficients and, for each y in I, every possible positive-positive decomposition i+j=y with both positions occupied in A is included in the supplied ordered pair list P_y, with i,j in I preceding y. Because constants are positive, every occupied positive position of either factor is occupied in A. Therefore these pair lists are sufficient for the exact restricted convolution in any positive factor of A, not just in the original product. Missing positive positions outside I are allowed but cannot affect these equations. Given earlier local F_i,H_j, put
+```
+B_y=A_y-sum_((i,j) in P_y) F_i H_j.
+beta F_y+alpha H_y=B_y.
+```
+Discard B_y<0; for B_y=0 force both zero. For positive B_y, let f,h be remaining positive raw-token caps of F,H and write d(t),s3(t) for reduced ternary denominator exponent and canonical digit mass, including d(0)=s3(0)=0. A nonzero canonical F_y with denominator exponent j has d(beta F_y)=d(beta)+j. If this exceeds d(B_y), then the two summands must share that deepest fractional place. Addition produces a carry across every column from that place to the last occupied column of B_y. Each carry decreases mass by two. Using s3(beta F_y)<=s3(beta) f and s3(alpha H_y)<=s3(alpha) h gives
+```
+j <= d(B_y)-d(beta)
+   + floor((f*s3(beta)+h*s3(alpha)-s3(B_y))/2).
+```
+When d(beta)+j<=d(B_y) use that simpler bound instead. Hence in all cases it suffices to enumerate canonical F_y with denominator exponents at most
+```
+J=max(0,d(B_y)-d(beta),
+        d(B_y)-d(beta)+floor((f*s3(beta)+h*s3(alpha)-s3(B_y))/2)).
+```
+Enumerate F_y=0,1 or ternary fractions with digits 0,1,2 at exponents -1,...,-J, mass<=f and beta F_y<=B_y. Solve exactly H_y=(B_y-beta F_y)/alpha; reject negative/nonternary values, H_y>1 or mass>h. For reduced alpha=u/3^d with u coprime to3, the division is ternary iff the reduced numerator of the residual is divisible by u (multiplying by a power of three cannot create divisibility by u). Deduct canonical masses from f,h; retaining extra unused raw tokens relaxes the genuine count, not strengthens it. At the end of I, if a factor has no counted positive coefficient or its last counted positive coefficient is not one, reserve at least one still available positive raw token for its monic leading term. This necessity holds with unbounded degrees and denominators. It gives a finite exact *necessary* prefix sieve; it does not demand that every passing prefix extends to a polynomial.
+
+**Recursive root sieve.** For a candidate raw state S=(b,D,t,c) and exact vector a=(a_y)_(y in I) of positive coefficients, use the actual constant-conditioned E trace of §§17.72,88,92 (record all feasible root alternatives, not only maximizing alternatives). Start by checking
+```
+sum_y s3(a_y)+leading_reserve <= D-t.
+```
+For t=0 retain the node conservatively after this test (the zeroed/shifted child may require a different arrangement); this cannot cause false exclusion. Otherwise require a feasible E(S) and the corresponding early sum bound on s,z. Each positive descendant is supported within the original A and hence has no earlier positive index below s; its sum over [s,2s) is bounded by the E envelope applied at its own first positive index, even when that index is later. For an unused-budget or constant-addition trace edge, keep exactly the same positive vector and recurse on its recorded child. For an actual product trace with child states S1,S2, orient the smaller positive cap as F and use the exact prefix division lemma, then recursively test *both* resulting child vectors in their own recorded states. Store a memo key containing the state and every exact coefficient in the ordered vector (including zeros and the arrangement's optional position). A node survives iff at least one edge has a passing pair of recursively compatible necessary vectors. Each recursive edge reduces budget. The root trace is exhaustive for the normalized grammar by the existing inverse-carry actual constant-partition proof; the new recursion never assumes that an arbitrary fractional profile is inherited unchanged through a product. Induction on supplied budget proves all exclusions sound. In particular the conservative zeroed terminal is not required to be realizable.
+
+**Application to both off-midpoint peaks.** Sections 17.98–101 leave only e=1 in the inventories of 185 and91 ordered states, respectively. With s<z<2s, z!=3s/2,4s/3 and 4s-z absent, use the exact geometry of §17.101:
+```
+I=(s,z,2s,s+z,[2z if z<3s/2],3s,4s).
+P_s=P_z=empty
+P_2s={(s,s)}
+P_(s+z)={(s,z),(z,s)}
+P_2z={(z,z)} if listed
+P_3s={(s,2s),(2s,s)}
+P_4s={(s,3s),(3s,s),(2s,2s)}.
+```
+These lists are complete on the known positions even for descendant factors because originally absent supporting positions stay absent. On I the A coefficients are respectively 1,1,5/9,1/9,[5/9],2/9,1/9 for23/151, and 1,1,5/9,1/9,[5/9],7/9,4/9 for22/155. Both arrangements are tested, with no unneeded restriction on the shape of F's positive terms. Orient the unit-constant child first and apply arbitrary-token prefix division at the original positive product; the supplied D_F,D_H and t_F,t_H give its caps. The resulting state inventory shrinks to:
+```
+peak       rows pairs ordered states   distinct (eta,Fcap,Hcap) tests
+23/151       3    7      26                       158
+22/155       2    4       4                        70
+```
+All residual unit-constant children are D_F=3,t_F=1. In the standard row order (outer budget, outer constant count, b_F,b_H,t_F,t_H,M_F,M_H,eCap), the complete residual inventory, with e=1 fixed, is:
+```
+23/151
+1,1,2,6,1,4,4,16,4: eta22/27 or20/27, D_H=14,15,16,17,18,20;
+                       eta14/27, D_H=15,16,17,18,20
+1,1,2,6,1,6,4,8,2: eta14/27, D_H=16,24
+2,2,2,5,1,3,4,8,3: eta7/9 or19/27, D_H=13,14,16;
+                      eta13/27, D_H=16
+22/155
+1,1,2,5,1,3,4,8,3: eta7/9,19/27,13/27, D_H=16
+2,2,2,4,1,2,4,8,3: eta2/3, D_H=10.
+```
+For every passing original exact prefix division, recursively test the resulting H vector at its actual state. No assumption on F beyond the preceding necessary sieve is needed for this last exclusion. There are 177 passing prefix choices (counted with repeated states and both arrangements) in the 23/151 inventory, and ten in the 22/155 inventory. Across these tests the exact H recursion visits 227 memoized state/vector keys and 291 deduplicated root alternatives after mass/E checks (217 keys/274 alternatives for the first group). None of their product-root coefficient divisions survives to two complete child prefix vectors, and no accepted zeroed terminal is reached. Thus all 187 remaining original prefix choices fail. The result closes the two peak groups at the enlarged symbolic budget without a bound on exponent gaps.
+
+**Replay pseudocode.**
+```
+PrefixPairs(a,alpha,beta,f,h):
+    visit y in I in order:
+        B=a[y]-sum(F[i]*H[j] for (i,j) in P[y])
+        if B<0: return
+        if B==0: candidates={(0,0)}
+        else:
+            J=bound above
+            candidates=all canonical F with <=f digits, denom<=J,
+                       0<=F<=1 and beta*F<=B
+            H=(B-beta*F)/alpha; retain ternary 0<=H<=1, mass(H)<=h
+        recurse with residual caps reduced by each canonical mass
+    yield exact (F,H) only when final leading reserves fit
+
+Test(S,a):
+    memoize by S, arrangement, and vector
+    reject if mass/reserve bound fails
+    if t=0: retain conservatively (mass/reserve only)
+    reject if E early-sum bound fails
+    for all distinct feasible constant-conditioned root trace edges:
+         unused/addition: if Test(child,a) retain
+         product: for all PrefixPairs(a,alpha,beta,D1-t1,D2-t2):
+                      if Test(S1,F) and Test(S2,H) retain
+    reject
+```
+For the original application use the §17.101 list and actual supplied root states, not just independent maximal D values. As in the earlier traces, raw positive cap is D-t, and exact ternary rational arithmetic is used throughout.
+
+**Independent controls.** For alpha in {1,1/3,2/3,7/9}, beta in {1,1/3,2/3,5/9}, B in {1,1/3,5/9,1/9,2/9}, f=1,2,3 and h=2,4, compare the coupled canonical exponent-bound choices restricted to both denominators <=5 with direct numerator enumeration on the denominator 3^5 grid and exact division. All 480 sets match. For the recursive sieve, s=4,z=5 or7, independently form (3^-d1+X^r1)(3^-d2+X^r2) with d1,d2=0,1,2 and r1,r2 in {4,z,8,4+z,12,16,19}. Discard products with coefficient>1 or occupied 4s-z. Compute exact known coefficient vectors by positive convolution. All 812 retained products are accepted in their actual (2,4,1,3^-(d1+d2)) states. These controls check the linear division enumeration and known feasible prefixes; the finite-denominator bound and budget induction, not these finite tests, justify general exclusion.
+
+**Endpoint.** The only remaining budget39 peak groups are (a,x,y,p,q,u,v)=(19,14,6,4,5,80,241), (23,10,6,3,5,20,223), (23,11,5,3,5,26,191). Both 23/151 and22/155 are fully closed in this symbolic screen; the universal40-term theorem remains the proved endpoint and universal41 terms remains open. The generic finite prefix-division recursion is reusable for any exact finite arrangement with a complete positive convolution list, even without an integral-lattice support hypothesis.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
