@@ -3907,6 +3907,95 @@ Change r=e^t u. If b1>b2, Q~Gamma(b2)Gamma(b1-b2) exp(-b2 t); if b1<b2, Q~Gamma(
 Rational price replay for b2=1..4, b1=b2+1,b2+2,b2+3, c2/c1 in {1,2,3,4,8,16,32,64}, 96 fixtures. With I(k,p)=int_0^1 u^(b2+k-1)(1+c2 u)^(-b1-p)du, compute p2=b1 c2 I(1,1)/I(0,0), p1=b1-p2, mu=b2-p2. Substitute 1+c2 u and integrate the finite polynomial expansion over negative integer powers exactly. All p2 strictly increased along the ordered ratios, remained below b2, p1>0, and mu=(1+c2)^(-b1)/I(0,0) exactly by boundary flux; 384 checks passed. In addition, exact rational primal/dual vertex enumeration on general row sets (1,j) with j in {0,1}, {0,1,3}, {0,2,4}, {0,1,2,4}, b1=1..3, b2=1..4, all v components in {-1,0,1}, matched all 1728 support values. In the primal evaluate y=0 or nonnegative pairwise row intersections, x=max_j(v_j-j y); in the dual evaluate single-support p with sum b1 and feasible j-weight, or two-support vertices of j-weight=b2. 171 controls exhibited a nontrivial optimal segment. These are exact model controls; uniform phase law and global calibration are proved above. They do not resolve signed monomial cancellation or intrinsic literal-one complexity, and no fixed numerical target is run.
 
 
+
+## Lexicographic coefficient-scale hierarchy and product face-band law (24 December 2026)
+
+**Overlap and literature audit at 5adff41863da8f1192953e6bffd17756cda51349.** Checked THEORY.md (5c6d345e6d0473876184910956f59ba516310e22), both indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), weighted canonical proof (f1d7896f4d45acc0afb27da254d9a8241f36b625) especially the hard two-scale precision-wall law and global single-ray coefficient calibration, literal-one canonical proof (6ee108d039726902dab4ea1422e5cf0bb7b5a9b8), state/reconstruction (959509a97cec8a9963960f4d73d6c201d4874a4a,655bf4ce0c512a835a984ef9d64d4792ea0050bd), critical precision (e87f9c8d7b83156fd0c6e5e7a175d75a81e5030b) and profinite XXI (f4c4eb87676bea0e8bfa34704716542ef306c33d). Earlier hard-cone wall asymptotics treat moving lattice offsets; the preceding continuous theorem treats one diverging coefficient scale with a bounded correction. The present strict extension permits any fixed finite number of independently diverging, separated coefficient scales, possibly with different optimal-face dimensions at each scale, and gives a **relative** prefactor and joint limiting law. Classical prior ingredients: [Hoffman error bounds](https://nvlpubs.nist.gov/nistpubs/jres/049/4/V49.N04.A05.pdf) and [Sherali, equivalent weights for lexicographic multiobjective programs](https://www.sciencedirect.com/science/article/abs/pii/0377221782902028). We prove the nested polytope/probability limit directly and do not claim novelty of lexicographic scalarization itself. This is the declared positive resource model, not intrinsic integer complexity.
+
+**1. Hierarchical normal-face state.** Keep the preceding coefficient model on W with monomial rows indexed by I, boundary coordinate constraints indexed by J, fixed b, f0 in W such that a_l·f0=1 for all l and (f0)_j=0 for j in J, and compact dual feasible price polytope Lambda. Write Q(theta)=int_K exp(-b·z-sum_l exp(theta_l-a_l·z)) dz. Fix k>=1 direction vectors v^1,...,v^k in R^I and real scales
+```
+t_1,...,t_k >0,   t_k→infinity,   t_(h+1)/t_h→0,
+theta = sum_h t_h v^h + delta.
+```
+The correction delta is allowed to vary in a fixed compact set. Initialize E_0=W, I_0=I,J_0=J. For h=1,...,k, solve the reduced hard problem in E_(h-1)
+```
+P_h = {x in E_(h-1): x_j>=0 for j in J_(h-1),
+       a_l·x>=v_l^h for l in I_(h-1)},
+sigma_h=min b·x, F_h=argmin b·x, d_h=dim F_h,
+V_h=span(F_h-F_h), E_h=E_(h-1) intersect V_h^perp,
+I_h={l in I_(h-1): a_l·x=v_l^h throughout F_h},
+J_h={j in J_(h-1): x_j=0 throughout F_h}.
+```
+Each problem has a nonempty compact optimal face: the projection of f0 to E_(h-1) has value one on every remaining monomial row and zero on remaining boundary coordinates, and the previous moving-coefficient/dual theorem supplies a strictly positive dual solution on those retained rows. In particular b annihilates each V_h. The decomposition W=V_1 direct-orthogonal-sum ... direct-orthogonal-sum V_k direct-orthogonal-sum E_k has dimension sum d_h+dim E_k. Repeated zero-dimensional faces are allowed.
+
+Define the final normal constant
+```
+K_k={w in E_k:w_j>=0 for j in J_k},
+Q_k(delta)=int_(K_k) exp(-b·w-sum_(l in I_k) exp(delta_l-a_l·w)) dw.
+```
+Then
+```
+Q(theta) ~ exp(-sum_h t_h sigma_h) *
+           product_h [ t_h^d_h Vol_(d_h)(F_h) ] * Q_k(delta).
+```
+This is uniform in compact delta and requires *only* consecutive ratios tending to zero, not t_(h+1)^2/t_h→0 or any power-law separation. Volumes and Lebesgue integrations are Euclidean in their indicated subspaces, point volume one. Moreover decompose z uniquely as
+```
+z = sum_h t_h x_h + w,  x_h in aff F_h, w in E_k.
+```
+The corresponding normalized density converges in total variation (uniformly in delta, using the delta-dependent limiting density) to independent uniform points x_h in the faces F_h and a final Gibbs w with normalizer Q_k(delta). In particular price moments converge to the final retained face, with zero means on dropped monomial rows and slack determined by the dual identity.
+
+**2. Exact lexicographic state and distortion bound.** Let Lambda_h successively maximize p·v^h on Lambda_(h-1), starting with Lambda_0=Lambda. By the preceding LP face equivalence, each Lambda_h is exactly the reduced dual feasible price set after eliminating inactive rows I_(h-1)\I_h and J_(h-1)\J_h, embedded by zero in the original coordinates. In particular its optimum at stage h is sigma_h. Since the original price polytope has finitely many vertices, sufficiently separated scales give exactly the lexicographic maximizing face Lambda_k for the objective sum_h t_h v^h. To see the finite criterion, compare the tuples (p·v^1,...,p·v^k) at each vertex to the lexicographic maximum tuple. If h is the first differing coordinate, its loss times t_h exceeds the sum of absolute possible gains at subsequent scales eventually. This argument also gives a direct finite certificate for any proposed positive weights by checking these vertex comparisons. Hence for the full hard problem
+```
+P(t)={z in K:A z>=sum_h t_h v^h},
+min_(P(t)) b·z = sum_h t_h sigma_h
+```
+for all sufficiently large t. Write F(t) for its optimal face.
+
+Crucially F(t) need not equal the Minkowski sum sum_h t_h F_h; inactive inequalities can trim or move endpoints. The following one-sided proximity estimate is sufficient and avoids assuming equality:
+```
+z' in F(t) with z'=sum_h t_h x'_h+w'
+ => w'=0, x'_k in F_k, and
+    dist(x'_h,F_h)<=C_h sum_(i>h) t_i/t_h  for h<k.
+```
+Proof by backward induction: for any h, each row in I_(h-1) has a_l·x'_i=v_l^i for all i<h, since it was retained at every earlier stage; boundary indices retained through h-1 have zero coordinates on every earlier affine face. Thus the residual z'-sum_(i<h)t_i x'_i in E_(h-1) satisfies the remaining hard inequalities with right-hand sides sum_(i>=h)t_i v_l^i. Its objective is sum_(i>=h)t_i sigma_i because b is constant at sigma_i on aff F_i. At h=k this residual belongs exactly to t_k F_k, so w'=0 and x'_k in F_k. If later x'_i are bounded (true by backward induction), the constraints on x'_h have violations bounded by C sum_(i>h) t_i/t_h; its objective equals sigma_h exactly. Hoffman's bound for the fixed system defining F_h gives the claimed distance estimate and therefore bounds x'_h as well. No assertion is made that a point in the product of faces necessarily belongs to F(t).
+
+**3. Relative prefactor and TV proof.** After the stated orthogonal affine change of variables the Jacobian is product t_h^d_h, and b·z=sum t_h sigma_h+b·w. At x_h in the relative interiors of all F_h, a monomial row dropped at stage h has a strict slack at that scale; its negative exponential exponent at order t_h dominates all subsequent scales. Boundary coordinates dropped at any stage similarly become strictly positive. The remaining rows contribute exp(delta_l-a_l·w). Therefore the scaled density tends to the product of relative-face indicators and the final Gibbs density on K_k. If a given x_h is the first relative-interior coordinate outside its face, an inequality violated there dominates every subsequent scale, giving a zero limit. Relative boundaries of the faces have their own affine-volume measure zero, even for point faces.
+
+For an integrable uniform majorant take z in K, set q=max(0,max_l(sum_h t_h v_l^h-a_l·z)), and shift q f0 into the full hard system P(t). Hoffman's bound with the objective inequality as in the preceding theorem gives
+```
+b·w >= kappa dist(z,F(t))-C q .
+```
+If q>0 the sum of exponentials in Q is at least exp(min delta+q); hence exp(C q-exp(min delta+q)) is bounded uniformly when delta stays compact. For q=0 use one. The backward proximity estimate and orthogonality imply
+```
+dist(z,F(t))^2 >= ||w||^2 +
+ sum_h t_h^2 (dist(x_h,F_h)-epsilon_h(t))_+^2,
+epsilon_h(t)=C_h sum_(i>h) t_i/t_h, epsilon_k=0.
+```
+All epsilon_h(t) are bounded and tend to zero. Since t_h>=1 eventually, the scaled density is dominated by an integrable constant times
+```
+exp(-kappa' ( ||w|| + sum_h (dist(x_h,F_h)-C')_+ )).
+```
+Every F_h is compact; thus this is integrable over all affine coordinates. Dominated convergence proves the exact prefactor, including relative rather than only additive error, and L1 convergence of normalized densities. For uniformity in compact delta use the same majorant and uniform pointwise convergence of the finitely many exponentials at relative-interior coordinates. For price moments, absorb any fixed power of the sum of exponentials into its halved exponential as before; the same uniform domination applies, giving convergence of p and boundary slack prices. The final model has compact dual price face Lambda_k, and the previous global calibration theorem applies to that exposed face. This resolves any finite nested series of price selections without assuming independence of elementary channels within the final normal geometry.
+
+**4. Controls: separated walls, shared-resource walls, and exact lexicographic replay.** For two independent pairs (x1,y1),(x2,y2) with P composed of monomial rows x1,x1 y1,x2,x2 y2, reference weights all one, Q for theta=(0,t,0,s) factors exactly as
+```
+[e^-t log(1+e^t)] [e^-s log(1+e^s)] ~ t s e^(-t-s),
+```
+when s→infty, s/t→0. Here d1=d2=1. A product of k such blocks similarly yields product of the k requested scales, not a single power of the largest one. Coefficients can be normalized by a common gauge for the original positive-cell model.
+
+For shared y instead, rows x1,x1 y,x2,x2 y with weights (1,1,b_y) and theta=(0,t,0,s), put A0=e^t,B0=e^s. Integrating the x normal variables gives Q=int_0^1 u^(b_y-1)/[(1+A0 u)(1+B0 u)] du. At b_y=1 it is exactly
+```
+[ log(1+A0)-log(1+B0) ]/(A0-B0) ~ t e^-t,
+```
+with d1=1,d2=0, sigma1=1,sigma2=0. At b_y=2 it is exactly
+```
+[ log(1+B0)/B0-log(1+A0)/A0 ]/(A0-B0) ~ s e^(-t-s),
+```
+with d1=0,d2=1, sigma1=1,sigma2=1. For the latter the primary optimum is the point y=0, x1=1,x2=0. Its secondary optimum is the segment in the normal coordinates with y ranging 0..1 and x2=1-y, x1=-y, so the smaller scale contributes the entire face power. These formulas demonstrate why simply using the power of the leading scale or multiplying independent-channel estimates is not valid in the shared-resource case.
+
+Independent exact rational vertex replay of the lexicographic state used the four row sets {(1,j): j in {0,1}, {0,1,3}, {0,2,4}, {0,1,2,4}}, b1=1..3,b2=1..4, boundary y>=0. The dual vertices have either one nonzero price with sum b1 and j-weight<=b2, or two nonzero prices with sum b1 and j-weight=b2. At each of the 48 models generate 40 deterministic two-/three-direction tuples (alternate lengths 2,3; seed 1234567, unsigned 32-bit LCG state←1664525 state+1013904223, each component state mod5 minus2). Compare sequential face-restricted exact maxima and maximizing vertex sets to a single combined objective with weights (10000,1) or (100000000,10000,1). All 1920 exact vertex checks matched, including 64 final non-singleton faces; identical maximal values and vertex sets were required. These finite controls test lexicographic state bookkeeping; the continuous relative limit is the proof above, with no finite numerical convergence assumed. The same positive selector-cell construction and sufficiently fine grid discrepancy from earlier sections transfers the phase law when the varying coefficients and exponents admit that construction (the grid error must be little-o of the corresponding normalizer, not merely absolutely small). We do not assert a uniform integer-grid law without this condition, nor any intrinsic literal-one effect.
+
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
