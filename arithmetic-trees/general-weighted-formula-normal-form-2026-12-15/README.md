@@ -2395,6 +2395,64 @@ This follows by expanding the weighted expectations of u,z,uz under independent 
 
 **Scope.** This covariance splitting can diagnose which linear declared resources fluctuate on macroscopic optimal-face scales and which only through discrete excess modes, provided the weighted arithmetic-tree interface has the stipulated exact affine/congruence state model. It is not a claim that unrestricted arithmetic-tree costs have such a joint distribution, nor an intrinsic literal-one lower bound.
 
+
+## Excess moment-generating domain, normal-fan growth transitions and critical tilts (24 December 2026)
+
+**Overlap and primary-literature audit at f895323a0925342d744928f5dd5f1cfbc2c21d5a.** Checked THEORY.md, both topical indexes, canonical state/feasibility (959509a9), critical precision (e87f9c8d), profinite XXI (f4c4eb87), monomial-cover, affine transverse, multivariate chamber, moving-offset wall and covariance-rank sections. Prior results cover polynomial moments at fixed objective and threshold perturbations but not the precise exponential-moment domain or changes of optimal face under objective tilts. Primary framework: [Normal cones to a polyhedral convex set and generating efficient faces in linear multiobjective programming](https://math.ac.vn/acta/2000-volume25/1/normal-cones-to-a-polyhedral-convex-set-and-generating-efficient-faces-in-linear-multiobjective-programming) relates linear objectives to polyhedral faces; [Szenes–Vergne](https://arxiv.org/abs/math/0202253) supplies exponential-polynomial lattice sums in parameter chambers, and [Baldoni et al.](https://arxiv.org/abs/1410.8632) treats sliced parametric weighted sums. The following is a strict synthesis for geometric-precision resource distributions, not a new general normal-fan theorem.
+
+**Setup and exact moment identity.** In the fixed-direction, fixed-offset version of the preceding weighted theory let P(t)={v:Bv>=Ct}, with pointed recession cone K0, objective ell strictly positive on K0 minus zero, reference optimum F of dimension d, value tau, quotient by V=span(F-F) denoted pi, and y0=pi(F). Let actual lattice states satisfy Bv>=R Ct+c and v in a+R Zt+Gamma, with full-rank Gamma and rational direction t chosen so the affine cosets are defined. Work along a viable congruence phase. Write S_ell(R)=sum q^ell(v), and let X_R be a state under the normalized weight. Its excess offset is W_R=pi(X_R)-R y0. For a rational linear functional g on the quotient (equivalently one vanishing on V when lifted), define M_R(g)=E[q^(-g(W_R))]. This is an exponential moment expressed in base q rather than e.
+
+Define the changed objective ell_g(v)=ell(v)-g(pi(v)). Then exactly
+```
+M_R(g) = q^(R g(y0)) S_(ell_g)(R) / S_ell(R).
+```
+If ell_g is not strictly positive on K0 minus zero, this moment is infinite for every viable R. Indeed K0 is rational pointed and there exists a rational extreme ray with ell_g<=0; a nonzero lattice multiple in Gamma of that ray may be added repeatedly to any feasible lattice point with weights not tending to zero. Conversely if ell_g>0 on K0 minus zero the moment is finite: vertex-ray decomposition gives at least linear growth of ell_g off a bounded set. This sharp finite-R domain need not be the domain of the limiting excess distribution.
+
+**Limit domain and three asymptotic phases.** Let K={w:B_i w>=0 for all rows i active on F} be the quotient's transverse recession cone. The limiting excess W0 exists on the viable affine quotient coset by the earlier theorem. Its moment E[q^(-g(W0))] is finite iff ell_g is strictly positive on K minus zero. The same ray argument applies using lattice L=pi(Gamma), and strict positivity gives geometric convergence. For ell_g positive on K0, let F_g be the (compact) minimizing face for ell_g on P(t), with dimension d_g and optimum tau_g. Refine the congruence period to the common lattice periods of F and F_g. Along each viable phase define C_0=vol_Lambda(F) T_0 and C_g=vol_(V_g intersect Gamma)(F_g) T_g using the preceding exact transverse constants for the corresponding objective and quotient face. Both are positive: empty projected cosets would imply no actual lattice point. Then
+```
+M_R(g) = (C_g/C_0) R^(d_g-d)
+           q^(R [tau_g-tau+g(y0)]) [1+O(1/R)].
+```
+Use exponential errors for zero-dimensional individual faces where applicable. This follows directly by applying the exact transverse asymptotic to numerator and denominator of the identity. The bracketed exponent is always <=0, since the original F is a feasible candidate for the new objective.
+
+There are exactly three alternatives within the finite-R domain.
+1. Interior: ell_g strictly positive on K minus zero. Every feasible point projects to y0 plus an element of K; because ell_g vanishes on V, exactly F minimizes, so tau_g=tau-g(y0), d_g=d. The ratio converges to the finite moment of W0, equal to T_h(ell_g)/T_h(ell) with the same offset coset.
+2. Boundary: ell_g nonnegative on K, zero on some nonzero w in K. The face F is still optimal, but a lift of w is feasible for a sufficiently small positive displacement from a relative-interior point of F (active inequalities nonnegative, inactive strict slacks). Thus F_g properly contains F, dimension d_g>d. In the finite-R domain the new face is compact; the same exponent is zero but the moment diverges polynomially as R^(d_g-d).
+3. Exterior: ell_g negative on some w in K. The same feasible-displacement argument proves tau_g<tau-g(y0); the moment grows exponentially, times the polynomial indicated above. If instead the finite-R positivity condition already fails, the infinite-moment alternative applies.
+
+Hence the precise limiting exponential-moment domain is the relative normal-cone interior given by strict positivity on K, while the larger finite-R domain can include both a polynomial transition and an exponential-growth region. This is stronger than a statement that covariance directions are bounded: bounded polynomial moments do not guarantee exponential integrability at all tilts.
+
+**Critical window of width 1/R.** Fix any rational g_* in the finite-R domain, in particular a boundary tilt where the optimal face grows. Let g_R=g_*+j/R, with j in a fixed compact bounded set of quotient linear functionals. The critical transition satisfies
+```
+M_R(g_R)/M_R(g_*)
+   = (1/vol(F_*)) int_(F_*) q^(-j(pi(x)-y0)) dvol(x)
+       + O(1/R),
+```
+where F_* is the minimizing face for ell_(g_*) and the probability uses relative normalized volume there (for a point, evaluate at the point). Indeed after extracting M_R(g_*), the remaining factor is the expectation of q^(-j(pi(X_R/R)-y0)) under the tilted law. Apply the same fiber-cell integration proof as in the preceding joint-moment theorem to this smooth test on bounded sets. On the tails its growth is at most exp(C||w_*||/R) times a bounded factor on the scaled face and dilation collar; strict positivity of the fixed tilted transverse objective gives uniform geometric domination for all sufficiently large R. Boundary and lattice-discretization errors are O(1/R), uniformly for compact j. Thus a whole near-critical exponential-moment crossover is described by the volume-Laplace transform of the newly optimal face, rather than a potentially nonuniform neighboring-chamber constant.
+
+**Exact triangle example with a finite critical tilt.** For independent Haar prime valuations x,y,z impose x+y,x+z,y+z>=N with N even, m=N/2, q=1/p. The original optimum is (m,m,m), tau=3m, d=0. Use g(w)=-alpha w_x, so the moment is E[q^(alpha(x-m)) | all three constraints]. The tilted objective is (1+alpha)x+y+z, strictly positive on K0=R^3_>=0 for alpha>=0. Its transverse cone at the original vertex has rays (-1,1,1),(1,-1,1),(1,1,-1). Their tilted costs are 1-alpha,1+alpha,1+alpha, giving boundary alpha=1. At alpha=1 the new optimum is the segment x in [0,m], y=z=N-x (dimension one); for alpha>1 optimum is the endpoint (0,N,N). This exhibits all three finite-moment phases.
+
+Condition on x. For x<=m the pairwise y,z constraint is automatic after imposing y,z>=N-x; for x>m use the ordinary two-geometric sum tail after shifting both lower bounds by max(0,N-x). The exact tilted numerator divided by q^(3m) is
+```
+(1-q) [ sum_(j=0)^m q^((1-alpha)j)
+    + sum_(j>=1) q^((1+alpha)j) (1+2 min(j,m)(1-q)) ].
+```
+The denominator divided by q^(3m) is C_even-3q^(m+1), C_even=1+3q, from the earlier exact triangle theorem. Thus for 0<=alpha<1 the moment tends to
+```
+(1-q)/C_even * [1/(1-q^(1-alpha))
+    + A/(1-A) + 2(1-q) A/(1-A)^2],
+A=q^(1+alpha).
+```
+At alpha=1 it is asymptotic to N(1-q)/(2 C_even). At alpha>1 it is asymptotic to [(1-q)/(C_even(1-q^(alpha-1)))] q^(-(alpha-1)N/2). The moment is finite at each finite N throughout these phases. Finally for alpha=1+s/N with real bounded s, the critical-window limit is
+```
+M_N(1+s/N)/N -> (1-q)/C_even * int_0^(1/2) q^(-s t) dt.
+```
+This follows directly from the Riemann sum in the first term and bounded second term, agreeing with the uniform-volume transform on the critical segment. It also specifies the continuous interpolation at s=0.
+
+**Exact independent controls.** For p=2,3,5,7, N=2,4,6,10,16,24 and alpha=0,1,2,3, evaluate the geometric finite-head and infinite-tail formula above over rational numbers. Independently sum over x,y=0,...,N-1 and their tails >=N, imposing x+y>=N and multiplying by the exact tail probability q^max(0,N-x,N-y) for z (with x or y replaced by N in that cap when its tail is used). The tilted x-tail weight is (1-q)q^((1+alpha)N-alpha*m)/(1-q^(1+alpha)), the ordinary y-tail q^N. All 96 exact numerators match. For p=2,N=10 the conditional moments at alpha0,1,2,3 are 1,1735/1256,1815113/140672,447328347/1607680. The primary proof is the objective geometry and exact lattice sums, not extrapolation from these fixtures.
+
+**Applicability.** This determines threshold-dependent exponential tails and the onset of new macroscopic resource modes in supplied positive arithmetic-tree valuation models with exact polyhedral/congruence states and geometric weights. It is not an assertion about unrestricted formula reachability or a literal-one integer complexity cost bound.
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
