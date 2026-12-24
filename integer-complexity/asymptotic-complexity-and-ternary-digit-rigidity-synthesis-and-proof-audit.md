@@ -2675,6 +2675,63 @@ These seven groups are necessary symbolic obligations, not known realizations or
 
 
 
+
+17.50. Joint partial token sieve and maximal-product early obstruction (24 December 2026).
+
+**Overlap audit at 3386e70a651946ac39ef0c7500fa948b1310efbe.** Checked THEORY.md, both topical indexes, canonical §§17.21–23,31,42–46,49, fixed-defect rank shells, ranked-residue windows, sparse-digit/cube rigidity, canonical ternary digit map and weighted normal form. The support-only budget-37 sieve of §17.49, exact joint free-support envelope of §17.31 and partial token states of §17.46 are prior inputs. Here we combine the latter two in the remaining budget modes and derive a new early coefficient obstruction for saturated products of one-token binomials. The ordinary low-defect cover and stability results of Altman [1603.06122](https://arxiv.org/abs/1603.06122) and Altman–Arias de Reyna [2111.00671](https://arxiv.org/abs/2111.00671) remain background. This is a strict extension of the partial budget-37 screen, not a complete next-term theorem or a weighted intrinsic cost assertion.
+
+**Joint partial lower-bound states.** For e<=2 use every exact passing signature/coefficient choice from §17.46, with its lower pair (S,w+) of total support (including constant) and positive-degree canonical token mass. For e>=3 use the bounded monoid of §17.49; its lower support S is as stated there. For each allowed third/fourth choice also keep the lower positive token bound
+```
+w+ = (e+1)*s3(i)+s3(I)
+     + e*m2 + s3(a3)+s3(a4) + L,
+```
+where m2 is the minimum s3(a) over all actual bounded coefficient states L(R-3*n*i*j), 2<=n<=e+1. If there are none, no e>=1 arrangement is possible, since each index s+z has such a state. The increment L=1 if the last positive among the specified 4s and 3s coefficients is fractional, zero otherwise. Every one of the e distinct shifted positions s+z is in (2s,3s) and contributes at least m2 canonical A tokens, even if the minimum is zero. The first interval, 2s, 3s and 4s are disjoint from these positions. If L=1 the leading monic coefficient is necessarily at a later index than all the positions counted. Thus each pair is a valid simultaneous lower bound; both its coordinates may be weak for e>=3. Remove coordinatewise dominated *larger* lower pairs for a conservative rejection test. Do not take separate coordinate minima and pretend they occur in one passing signature.
+
+**Exact joint budget screening.** Let J_b(D,t) be the exact maximum support at given total and constant token counts as in §17.31. For each child budget x and constant token count h, retain the Pareto-maximal pairs (D1,S1) with S1=J_x(D1,h); increasing either coordinate only improves the necessary bounds. In a positive branch with second child state (D2,S2), constant-only outer correction and child constant counts h,l, the branch has D1*D2 total uncollected tokens, h*l constant tokens. Thus the actual A support and positive canonical mass must satisfy
+```
+S_A<=S1*S2,     w+_A<=D1*D2-h*l,
+e<=min(previous H/mask cap, S1+S2-3).
+```
+The last bound follows because positive early support comes from one child's positive indices and there are at most (S1-1)+(S2-1) of them, including s. Outer constant additions do not affect positive-degree coefficients or add positive support. At a zeroed branch beneath an outer chain, peeling the chain back to zero constant shows the entire positive polynomial uses at most x-w0 budget after paying for the canonical constant mass w0. Hence D_positive<=2^(x-w0) and S_A<=1+2^(x-w0). To reject, test a common passing lower pair (S,w+) within both upper capacities, with the e cap; if no pair passes, discard the mode or child budget/token row. No parity condition is enforced on the partial w+ because unlisted positive terms can change the canonical mass. A child t may be a noncanonical uncollected count, so the constant parity constraints of §17.49 are retained separately.
+
+Replay the exact joint recurrence through b=12; the number of nonempty (D,t) states for b=0..12 is
+```
+1,3,8,18,39,83,170,350,712,1471,3011,6174,12626.
+```
+For each of the seven peak pairs of §17.49, apply the partial-lower pairs above to the previously retained modes and rows. The old/new positive-branch row counts and surviving zero mode are
+```
+p,q;u,v      old P   new P   zero mode after joint screen
+4,5;80,241     37      37       no
+3,5;20,223     26      24       yes
+3,5;26,191     17      17       no
+3,5;23,151     19      18       no
+3,5;10,233      1       1       yes
+3,5;11,232     15       5       no
+3,5;2,241       4       2       no
+```
+In particular the zero branches for 11/27 and 2/27 at budgets six and five respectively have positive token cap eight. The e<=2 exact passing choices have w+ minima 15,18 for the former at e=1,2, and 14,17 for the latter; e=0 is empty in both. For e=3,4,5 the bounded monoid lower mass minima paired with admissible support are at least 16,19,17 (former) and 17,19,17 (latter). Larger e already exceeds the total support cap nine. Thus both zeroed branches are impossible. The numbers are lower bounds, not exact realized masses. For reproduction use the §17.49 truncated e-fold increment sumset, loop over third/fourth rows, retain the simultaneous support/mass frontier, and compare all joint child state pairs as above. This does not require enumeration of numerical polynomial exponents.
+
+**Small-product coefficient obstruction.** Let a positive-constant branch be a product of at most five positive-degree one-token binomials (X^a+c), each c=3^(-g) with g>=0, and total constant eta=3^(-h)<1. Let s be its earliest positive exponent. If there are two or more occupied exponents in [s,2s) whose coefficients equal one, their index groups involve disjoint subsets of the binomial factors: at such an exponent only the corresponding single positive term from one factor can contribute, since two positive degrees sum to >=2s. Each contribution is the product of all opposite constants, itself a power of three no larger than one. A group of size two cannot sum to one (if either term equals one the sum is greater; otherwise both <=1/3). Any nonsingleton group that sums to one hence has size >=3. With at most five factors, two disjoint groups cannot both have size >=3. A singleton group summing to one requires every other constant equal one, so this singleton factor has constant eta. All contributions to any other group are then eta, and even using all other factors gives at most 4*eta. Therefore if eta<1/4, two occupied early unit coefficients are impossible. With at most four factors the same proof only needs eta<1/3. This is a prime-sensitive obstruction for maximal support factors; it is purely about supplied positive polynomials and does not assume a formula of prescribed exponents is cost-optimal.
+
+**Closing (3,5;2,241), x<=5.** The joint sieve leaves just two positive-branch rows, with outer chain b=k0=1, children (budget,constant count) either (1,1),(3,1) or (2,1),(2,1). The canonical two-token constant 2/27 has denominator indices (3,3), so both branch product and outer addend have constant 1/27. The children have one constant token each, thus their constants are pure powers of three. The exact e=0 signature screen is empty, hence there are at least two early coefficients equal one.
+
+In the 2+2 case the joint mass inequality requires D1*D2>=15 (minimum known positive mass14, plus the single product constant token), since e=1 by the H/mask bound. Both D_i<=4 by their budgets, so D1=D2=4. At budget two, raw token count four with positive constant requires the product of two one-token binomials: a constant addition to a budget-one child reaches at most three tokens, and shifts/scalar factors do not create more tokens. The branch is thus a product of four one-token binomials of total constant 1/27, excluded by the small-product lemma.
+
+In the 1+3 case write (X^r+gamma)H with |supp H|<=8. The early unit coefficients force gamma=1 by the §17.49 binomial lemma, so H has constant 1/27. The e cap is three. For all e<=3 the two endpoint states of A are 1,8/9, the third A numerator is 7-m with m<=e, and the fourth A numerator is <=4 (enumerate the increments of 18 at fourth; even m=3 has this bound). At s+z for intermediate z the count is 2..4 and the state is (9-n,9-n), hence positive fractional. The cross capacity for A=1 at 2s+z is 6, whereas iJ+jI=144. The binomial-position exclusions from §17.49 apply: r cannot lie in [s,2s], equal 3s or any s+z, so H inherits the mandatory positive indices up through 3s, including A3=(7-m)/9>0 fractional, plus its constant and a later leading term. This forces H support >=2e+5. If e>=2 it exceeds eight. If e=1 it is at least seven. A budget-three normalized polynomial of positive constant with at least seven support terms must be a product of three budget-one binomials: an outer addition to a budget-two child gives at most five support terms, and a nonconstant product split 1+2 must have a four-term budget-two factor (which itself must be a product of two binomials). The constant token count one implies each binomial contributes one. Hence H is a product of three one-token binomials of total constant 1/27. Its two inherited early unit coefficients are impossible by the same lemma. This exhausts both remaining modes of the pair.
+
+**Updated obligations.** Only six necessary peak rows remain at normalized budget37:
+```
+(19,12,6,4,5,80,241)
+(23,8,6,3,5,20,223)
+(23,9,5,3,5,26,191)
+(24,7,6,3,5,23,151)
+(25,6,6,3,5,10,233)
+(25,6,6,3,5,11,232)
+```
+The first two of these need budget12/8 refinements; the others use the reduced branch-row counts above. Only the rows 20/223 and10/233 still have a zeroed-branch mode. The universal 38-term result remains unchanged; no 39-term result until all six are excluded or replaceable. All proofs are symbolic in exponent positions and use exact finite structural budget states, not numerical target solving.
+
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
