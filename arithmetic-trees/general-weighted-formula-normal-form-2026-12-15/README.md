@@ -3609,6 +3609,60 @@ The log powers follow by direct substitution; floor rounding in the singleton fi
 **Controls.** Exact integer counting of the forbidden box complement via first-violating-coordinate disjoint cells for 556 output coordinate fixtures (four menus, R=2..5), and exact aggregate totals factorized over i via independent product sums, matched on all 16 grids. The finite n-order integrals and first moments were computed by exact rational alternating sums for four menus at n=16,64,256, including lambda=1,1/2,1/3,2 and m=1 or2; for the 1-xy case exact rational finite differences match H_(n+1)/(n+1) for n=0..50. As a numerical illustration rather than proof, at n256 the four means of n P are .83096,.32560,.30545,1.74174 heading toward the respective gamma means 1,.5,1/3,2; the anisotropic fast-coordinate limiting means follow the rate shifts above. Convergence in log factors is slow; no extrapolation used as a proof. All phase, resource and positivity hypotheses of this explicit model are kept separate from ordinary and stable literal-one complexity.
 
 
+
+## Positive monomial-sum deficits: fractional cover, exact transverse constants and universal Gamma law (24 December 2026)
+
+**Overlap and literature audit at 8d5909f54e39fc0a019ff4c84ff4ed144a58f4a8.** Checked THEORY.md (399b1c616809c51634ef319d28a4c269d0ab1683), both topical indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), this canonical file (510e347f3ab352f8f8725b1dd38c1e6417588062), the literal-one canonical asymptotic proof (f2e90702a551fd82bdbfad1ce355c208097a6699), state/feasibility and reconstruction maps (959509a97cec8a9963960f4d73d6c201d4874a4a,655bf4ce0c512a835a984ef9d64d4792ea0050bd), critical precision (e87f9c8d7b83156fd0c6e5e7a175d75a81e5030b), and profinite XXI (f4c4eb87676bea0e8bfa34704716542ef306c33d). The earlier singular monomial-graph and transverse lattice-cone results treat hard simultaneous valuation constraints, with phase-dependent lattice sums; the previous monomial-deficit escort theorem handles a single row, with explicit Gamma and Dirichlet laws. The present strict synthesis uses **any finite positive sum of monomials**, with a soft nonlinear joint boundary, and proves a continuous transverse integral, independence, and an exact Gamma law. Compare [Lin et al., Newton polyhedra and real log canonical thresholds](https://arxiv.org/abs/1209.0285) and [Hoffman, linear inequality error bounds](https://nvlpubs.nist.gov/nistpubs/jres/049/4/V49.N04.A05.pdf); Newton-polyhedron leading power/log exponents and Hoffman's bound are established literature, not project discoveries. Here the contribution is the exact joint escort limit and its transfer to the declared integer-cell resource model. No intrinsic literal-one bound or numerical exponent certification is inferred.
+
+**1. The exact normalizer and joint law.** Fix a finite matrix A with nonnegative real entries, k columns and nonzero rows a_l; c_l>0 with sum c_l<=1; b_i>0. On (0,1)^k use the product reference probability with density product b_i x_i^(b_i-1). Define
+```
+P(x)=sum_l c_l product_i x_i^(a_li),  f(x)=1-P(x),
+Z_alpha=E(f^alpha),   y_i=-log x_i,   t=log alpha,
+D={v>=0 : A v>=1}, lambda=min_(v in D) b·v,
+F={v in D : b·v=lambda}, d=dim F,
+T=span(F-F), W=T^perp, I={l:a_l·v=1 on all F},
+J={i:v_i=0 on all F}, K={z in W:z_i>=0 for i in J},
+H(z)=sum_(l in I)c_l exp(-a_l·z),
+B=product_i b_i, Q=int_K exp(-b·z-H(z)) dz.
+```
+D is feasible, lambda>0, F is a nonempty compact polytope (b strictly positive); I is nonempty, since otherwise a relative interior point could be scaled down. Integrals use orthonormal Euclidean volume in the indicated affine space, point volume one. Then Q is finite and strictly positive and
+```
+Z_alpha ~ B Vol_d(F) Q alpha^(-lambda) (log alpha)^d.
+```
+Under the escort law f^alpha/Z_alpha, decompose y uniquely as t v+z, v in aff(F), z in W. Then (v,z) converges in total variation to the product of the uniform probability on F and the probability with density exp(-b·z-H(z))/Q on K. Thus y/t tends to uniform F, while all transverse deviations have a finite joint law. This generalizes the earlier one-row tied-minimum result; the arithmetic valuation cover and this continuous escort have the same LP and optimal face, but different transverse constants.
+
+**Proof.** In y coordinates the reference density is B exp(-b·y) on y>=0. Orthogonal affine coordinates y=t v+z have Jacobian t^d, and b·v=lambda. Dividing the integral by B exp(-t lambda)t^d leaves
+```
+g_t(v,z)=1_(t v+z>=0) exp(-b·z)
+         [1-sum_l c_l exp(-t a_l·v-a_l·z)]^(exp(t)).
+```
+For v in relint F only I and J remain tight. As t grows, the bracket to the power tends to exp(-H(z)), and the indicator tends to 1_K(z). For v outside F in aff F at least one defining inequality fails; a negative coordinate eventually kills the indicator, and a violated row makes the bracket power tend to zero faster than exponentially. Relative boundary of F is null in dimension d (and d=0 simply has no relative boundary).
+
+For domination, put q=max(0,max_l(t-a_l·y)), on y>=0. Fix u>=0 with A u>=1. Then y'=y+q u lies in tD. Hoffman's error bound for the consistent system y'>=0, A y'>=t, b·y'<=t lambda gives dist(y',tF)<=L(b·y'-t lambda), with L fixed independently of t. Consequently for some kappa>0,C>=0,
+```
+b·z=b·y-t lambda >= kappa dist(y,tF)-C q.
+```
+For q>0, alpha P>=c_min exp(q) and f^alpha<=exp(-alpha P). The product exp(Cq-c_min exp(q)) is bounded uniformly; q=0 is bounded separately by one. Orthogonality gives dist(y,tF)^2=||z||^2+t^2 dist(v,F)^2. For t>=1 the entire integrand is bounded by a constant times exp(-kappa(||z||+dist(v,F))/sqrt(2)), integrable because F is compact. Dominated convergence proves the asymptotic and L1 convergence of normalized densities. K has positive W-volume: projecting an all-positive vector onto W preserves its coordinates in J (T has zero coordinates there). Therefore Q>0. This proof does not require integer exponents or genericity.
+
+**2. Universal Gamma boundary law, not restricted to a single monomial.** Let f0=projection onto W of any point of F. It is independent of the chosen point, b·f0=lambda, a_l·f0=1 for l in I, and (f0)_i=0 for i in J. Hence translation along f0 preserves K and H(z+s f0)=exp(-s)H(z). Let nu(dz)=1_K exp(-b·z)dz and M=nu{H<=1}. Translation proves nu{H<=u}=M u^lambda for every u>0. The same domination as above (replace f^alpha by 1_(alpha P<=1); then q is bounded) proves finiteness, or directly use M<=e Q. Positivity follows from translating an interior point of K along f0. Consequently Q=M Gamma(lambda+1) and the near-maximum threshold satisfies
+```
+Pr(P<=epsilon) ~ B Vol_d(F) M epsilon^lambda (log(1/epsilon))^d.
+```
+For the limiting transverse law, H has Gamma(lambda,rate 1) distribution. More strongly, H is independent of the shape mark z+log(H(z))*f0 on H=1: for any measurable set of shape marks, the same translation gives the cumulative measure of {H<=u, mark in set} as u^lambda times its value at one. Multiplying by exp(-H) proves independence. In the original escort, alpha P converges in distribution to this Gamma law jointly and independently of the uniform tangential point, because the inactive monomials vanish pointwise in the scaled coordinates and the densities converge in L1. It is a universal radial law for positive sums; cancellation in signed sums is not covered.
+
+**3. Exact constants for controls.**
+* P=(x+y)/2, b=(1,1): lambda=2, F={(1,1)}, d=0, Q=4 by substituting exp(-z_i)/2. Exact Z_n=4(1-2^(-n-1))/((n+1)(n+2)).
+* P=x(y+z)/2, b=(2,1,1): lambda=2, F={(s,1-s,1-s):0<=s<=1}, d=1. Its length is sqrt(3). The active linear coordinates z_x+z_y and z_x+z_z on W have Jacobian sqrt(3); b·z is their sum. Q=4/sqrt(3), B=2, so Z_alpha~8 alpha^-2 log alpha. The two active rows are jointly needed, and the tangential point is uniform along the whole segment.
+* P=(xy+xz+yz)/3, b=(1,1,1): lambda=3/2, F={(1/2,1/2,1/2)}, d=0. The three active row coordinates have determinant of absolute value 2; b·z is half their sum. Thus Q=(3 pi)^(3/2)/2, with three independent Gamma(1/2,1) contributions to H. This fractional exponent agrees with the earlier triangle valuation cover, but continuous Q is not the prime-dependent lattice constant.
+* P=(x+x^2)/2, b=1: lambda=1, F={1}, only the first row active; Q=2. The second row does not affect the leading constant.
+
+Exact rational replay for the first two examples at integer n: put m_j=(4-2^(1-j))/((j+1)(j+2)), the jth moment of (y+z)/2 with independent uniform coordinates. The binomial sums sum_(j=0..n)(-1)^j binom(n,j)m_j and sum_(j=0..n)(-1)^j binom(n,j)m_j*2/(j+2) are the respective exact normalizers. At n=8,16,32,64,128,256 all six first sums matched the displayed formula by rational integer arithmetic; scaled n^2 Z_n in the first model were 2.83889,3.34638,3.65062,3.81911,3.90793,3.95355 and n^2 Z_n/log n in the second 4.22086,5.09051,5.75531,6.22266,6.54372,6.76726, consistent with 4 and 8 and slow logarithmic convergence. Finite numerical convergence is a control only; the proof above supplies the limit.
+
+**4. Exact finite integer-cell realization.** For nonnegative integer a_li, positive integer b_i, rational c_l=m_l/L, use common source size L R^M, M=max_l sum_i a_li. At output u in {1,...,R}^k give each coordinate b_i-1 auxiliary independent variables in {1,...,u_i}, yielding multiplicity product_i u_i^(b_i-1). A selector in {1,...,L} has m_l slots for row l. In row l reject the box with a_li coordinates at most u_i for each i and the remaining M-sum_i a_li source coordinates unrestricted in {1,...,R}. Unassigned selector slots accept everything. Each rejection complement is a disjoint union of linear cells by its first failing inequality. The exact accepted fraction is 1-P(u/R) and thus realizes the given amplitude. Exhaustive enumeration of these cells versus the formula at R=2,3,4,5 in the four examples matched all 516 output-point counts. Replay: for each u, each selector slot and each source point in [1,R]^M, accept if the slot is unassigned or at least one of the corresponding constrained coordinates exceeds its u_i; compare the total to L R^M-sum_l m_l R^(M-sum_i a_li) product_i u_i^a_li.
+
+Normalize the finite weights and jitter each u/R uniformly in its grid cube. The reference polynomial density and f^alpha are Lipschitz with integral grid error O((alpha+1)/R) for alpha>=1, since |(s^alpha)'|<=alpha on [0,1]. The normalized jittered density differs from the continuous escort by O((alpha+1)/(R Z_alpha)) in L1; for alpha=O(log R) tending to infinity this tends to zero. The positive-sum Gamma/face law therefore transfers to this exact integer-cell model. If a point mass of relative amplitude K0>1 competes with the bulk at total unnormalized power R^D Z_alpha (with an explicit fixed prefactor), the rank-amplitude crossover has the same second and third logarithmic shifts as in the preceding section, using lambda and d of the fractional cover. The general signed or cancellation-bearing case, and application to intrinsic arithmetic-tree optimum rather than this supplied cell grammar, remain open; no fixed-target calculation is used.
+
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
