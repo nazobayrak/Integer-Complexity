@@ -2508,6 +2508,65 @@ since both must equal N/2 and the denominator is the two-geometric tail. It tend
 
 **Scope.** The rate and prefactors apply only when the actual declared arithmetic-tree valuation/resource states are exactly given by the stated polyhedral/congruence model with geometric weight, or a proved finite union of such cells. The latter can be handled phase by phase or by choosing the minimum component rate, but different viability must be accounted for before a single global rate is claimed. No claim of general formula-state semilinearity or new intrinsic literal-one cost bound is made.
 
+
+## Uniform projected local limit, face-volume density and excess-congruence phases (24 December 2026)
+
+**Overlap and primary-literature audit at 76470088afa3c5f16360a6c54f01561ede548618.** Checked THEORY.md, both topic indexes, canonical state and feasibility (959509a9), critical precision (e87f9c8d), profinite XXI (f4c4eb87), affine congruence/conditional face, multivariate chambers, moving wall, moment/tilt and large-deviation sections. Prior exact local prefactors treat one fixed resource slice; prior tangential residue law compares finite lattice classes conditional on an offset. The following strict extension is uniform over a compact continuum of projected face-interior locations, with a normalized face-spline density and exact joint congruence restriction on the offset, including across interior slice-chamber walls. Classical background: [Xu, Application of multivariate splines to discrete mathematics](https://arxiv.org/abs/math/0505129) relates relative polytope volume and continuous/discrete truncated powers; [Szenes–Vergne](https://arxiv.org/abs/math/0202253) gives chamberwise partition sums; [Baldoni et al.](https://arxiv.org/abs/1410.8632) gives parametric sliced sums. The deduction below isolates the geometric-normalizer and quotient-residue weight for the arithmetic-resource distribution, not a new general spline theory.
+
+**Setup.** Use the fixed-direction affine/congruence problem Bv>=R b+c, v in a_R+Gamma with fixed positive geometric weight q^ell(v), full-rank lattice Gamma, compact minimizing reference face F of dimension d, value tau, tangent V, Lambda=Gamma intersect V, quotient pi and y0=pi(F). Let K_c intersect Q be the fixed viable transverse offset coset along a congruence phase as in the earlier theorem. Its weight T=sum_(w in K_c intersect Q) q^ell(w). The full count is q^(R tau) R^d vol_Lambda(F) T [1+O(1/R)] (with the preceding exponential improvement for points).
+
+Let A be a rational linear map to R^k, 1<=k<=d, such that A(V)=R^k. Use any fixed image lattice coordinates so projected resource values lie in A(a_R)+A(Gamma). Define
+```
+L_A=A(Lambda),   Lambda_0=Lambda intersect ker A,
+F_z=F intersect {x:A x=z},   z in A(F).
+```
+Here L_A is full rank in R^k; Lambda_0 is full rank in the fiber tangent V intersect ker A of dimension d-k. On the relative interior of A(F), F_z has dimension d-k. Its normalized volume uses Lambda_0, and in zero dimension the volume is one.
+
+For each offset w in K_c intersect Q, choose *any* representative v_w in the original lattice coset with pi(v_w)=R y0+w; it need not yet be feasible. Define the reachable resource class rho_R(w)=A(v_w) mod L_A. This is well-defined, since another representative differs by Lambda. Differences between offsets induce a homomorphism pi(Gamma)->A(Gamma)/L_A; translating a_R or R y0 merely changes its affine origin. For a prescribed resource p_R set
+```
+T_R(p_R)=sum_(w in K_c intersect Q, rho_R(w)=p_R mod L_A) q^ell(w).
+```
+This is the exact compatible transverse residue weight. Since A(Gamma)/L_A is finite, along a fixed transverse phase its possible nonzero values belong to a finite positive set: a change of affine origin only permutes residue classes. If desired refine the rational affine lattice phase by the finite order of this class translation to keep all coefficients fixed.
+
+**Uniform local law.** For z=p_R/R in any compact subset of the interior of A(F), uniformly over these resource values, an empty compatible transverse sum implies Pr(A X_R=p_R)=0 exactly. Otherwise
+```
+Pr(A X_R=p_R)
+ = R^(-k) [vol_Lambda0(F_z)/vol_Lambda(F)]
+             [T_R(p_R)/T] [1+O(1/R)].
+```
+The formula uses local density on L_A, not on the possibly denser A(Gamma). Conditional on this exact resource value, the law of W_R=pi(X_R)-R y0 converges in total variation, uniformly over the same p_R, to probability proportional to q^ell(w) on the compatible set used in T_R(p_R), with error O(1/R). When d=k, the conditional offset error is exponentially small. Thus a microscopic class of a macroscopic resource may determine a nontrivial excess congruence even though their *scaled continuous* limits are independent. No assumptions of uncorrelated residue weights are used.
+
+**Proof.** Projection of any actual state gives exactly the offset condition and the indicated class, proving the zero alternative. For a compatible offset write v=R f_z+a_w+l_w+u, where f_z lies in the slice F_z, a_w is a bounded linear lift of w, l_w in V is chosen using a fixed right inverse of A restricted to V to cancel A(a_w), and u lies in V intersect ker A. The last affine fiber consists of a translate of Lambda_0 precisely because the resource class matches. Both lifts have norm O(||w||). At every z in the compact interior set one can choose f_z with uniformly positive slack in every row inactive throughout F. To construct it, choose f in relint F; for some fixed epsilon>0, write each z=epsilon A f+(1-epsilon)z' with z' in A F (compact interior distance allows this uniform interpolation) and lift z' to F. The same convex combination in F gives the desired slack. Slices have uniformly bounded diameter, uniformly positive relative inradius in V intersect ker A, and finite fixed facet directions. Inactive inequalities on u differ from R(F_z-f_z) by O(1+||w||); as in the earlier fiber proof, inner/outer dilations with error beta=C(1+||w||) sandwich the actual set. Counting its translated lattice by bounded fundamental cells gives
+```
+N_R(w,p_R)=R^(d-k) vol_Lambda0(F_z)
+            + O((R+beta+1)^(d-k-1)(beta+1))
+```
+when R>=beta and d>k, uniformly on the compact set. If d=k, exactly one lattice point is present when R>=beta. If R<beta use the upper dilation bound (at most one point for d=k). The previous geometric quotient tail estimate applies uniformly and the compatible mass is either zero or bounded below by a positive phase constant. Sum over the compatible cosets with q^ell(w) and divide by the full count. The same estimate with absolute errors inside the sum proves total-variation convergence of the conditional offset weights. This proof includes slice-combinatorial changes within the compact interior: no uniform lower slack is claimed at the outer boundary A(F).
+
+**Face density and normalized coarea.** On the macroscopic scale the pushforward of uniform normalized volume on F has density
+```
+f(z)=vol_Lambda0(F_z)/vol_Lambda(F)
+```
+relative to Lebesgue measure normalized by the image lattice L_A. Indeed the exact integer sequence 0->Lambda_0->Lambda->L_A->0 admits a basis built from a kernel basis and lifts of an image basis. In these coordinates normalized product Lebesgue measure is the original measure; ordinary Fubini gives the integral of slice volumes and shows that f integrates to one. On finitely many rational polyhedral cells of A(F) the fiber vertices are affine functions of z with constant feasible-basis combinatorics; barycentric triangulation and normalized determinant volumes give a polynomial of degree at most d-k on each cell. This is the standard polytopal spline interpretation. For the limit density, the sum of T_R(p_R)/T over the distinct reachable classes is one; all classes have the same macro mesh density. Thus the residue weights disappear under continuous integration but remain in individual exact values.
+
+**Parity example from the chain.** Let x+y>=2N, y+z>=N (independent Haar valuations). The optimal face is x+y=2N,z=0,y in [N,2N]. Take A=x-y. Tangential lattice generator (-1,1,0) maps to -2, so L_A=2Z whereas A(Gamma)=Z. Write u=x+y-2N. Target p'=x-y in [-2N,0] is compatible iff u congruent p' mod2. In the quotient limit u,z are independent ordinary geometrics, so the two conditional phase weights are 1/(1+q), q/(1+q). At these exact targets the normalized numerator is explicitly
+```
+Pr(x-y=p' and constraints)
+ = q^(2N) (1-q) q^parity(p')/(1+q)
+```
+since x=(2N+u+p')/2,y=(2N+u-p')/2 are nonnegative and y>=N, leaving z unrestricted. Divide by q^(2N)[1+N(1-q)+q(1-q^N)]. Thus N Pr(x-y=p'|constraints) tends to the corresponding parity weight, not to one half. The continuous (x-y)/N law is uniform on [-2,0] with ordinary density1/2 and L_A-normalized density1. Conditional on p', the limiting u is geometric restricted to its parity class and z remains independent geometric. This exhibits arithmetic phase information lost by the macroscopic limit.
+
+**A slice-wall example.** For two independent constraints x1+x2>=N,x3+x4>=N take A=x1+x3. The optimum face is a square in the coordinates x1/N,x3/N, and A(V) has lattice Z. The projected density is the triangular spline min(t,2-t) on [0,2]. For exact p' in [0,2N], the excesses u,v of the two constrained sums are nonnegative. The number of pairs x1+x3=p' given u,v is p'+1 for p'<=N, or p'+1-(p'-N-u)_+-(p'-N-v)_+ for p'>N. Under the base independent geometric excess law its mean is
+```
+C_N(p') = p'+1                                    if p'<=N;
+          2N-p'+1+2q(1-q^(p'-N))/(1-q)             if N<p'<=2N.
+```
+Thus the exact conditional atom is (1-q)^2 C_N(p')/[1+N(1-q)]^2. In particular the uniform local law crosses the interior slice wall p'=N without changing the projected lattice phase; the density's polynomial pieces meet there. The parity example and the square show respectively phase-refined and phase-trivial spline laws.
+
+**Independent exact replay.** For p in {2,3,5,7}, N in {1,2,3,5,8,13,21}, compare the chain numerator for every integer p' from -2N through0 to the independent y-sum with x=y+p', lower y=ceil((2N-p')/2), and unrestricted z. All452 exact rational values match. For the square, every p' from0 through2N was independently enumerated by x1=k,x3=p'-k and direct geometric lower-tail probabilities for x2,x4; all452 match. For p=2,N=5, chain atoms at -8,-7 are64/765 and32/765; square atoms at3,5,7 are4/49,6/49,11/98. These are 904 exact finite validations of the stated examples, not extrapolation for the local theorem.
+
+**Transfer limit.** For supplied arithmetic-tree resource models with exact affine/congruence feasible states, this gives the interior local probability, finite excess-class diagnosis and slice density simultaneously. Resource maps whose macroscopic rank is smaller than the ambient output require first separating the zero tangent directions (those are governed by the discrete excess law). The theorem does not assert exact polyhedral attainability of arbitrary formulas or transfer to literal-one cost lower bounds.
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
