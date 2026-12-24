@@ -2729,6 +2729,79 @@ Indeed Pr(U+Z=h)=(h+1)(1-q)^2 q^h, and conditional U is uniform on 0,...,h. The 
 
 **Transfer boundary.** The information rank and finite arithmetic residual are for supplied exact affine/congruence resource models with geometric weights and compact minimizing face. They provide a principled compression objective for simultaneous valuation/order resource interfaces. They do not prove exact semilinear attainability of arbitrary formula states, nor a new intrinsic literal-one complexity lower bound or a general computational complexity result.
 
+
+## Rényi spectrum, sharp maximal atom and optimal finite resource lists (24 December 2026)
+
+**Overlap and literature audit at a1b7a3d5a54b5b17a43f36739dc9ee3030094f93.** Checked THEORY.md (14b18cf8bcef9131a59d1d7f15a0d44a7f361dc9), both topic indexes (b70933db8e5da7efa6a17394567de4e3cfd70a4a,4402ce55a2b2423c89ae5041231e53142ad81d1c), exact state/feasibility (959509a97cec8a9963960f4d73d6c201d4874a4a), reconstruction (655bf4ce0c512a835a984ef9d64d4792ea0050bd), critical precision (e87f9c8d7b83156fd0c6e5e7a175d75a81e5030b), and canonical weighted proof (a6a08323d9f3542fdef0c1117d6dae31eecc30c3), particularly the projected interior/boundary laws, arbitrary-rank joint local law and information-rank/class entropy theorem. The preceding Shannon entropy law and pointwise interior probability do not control the largest atom, higher-order collision power sums, or best finite list capture across moving boundary slices. This is a strict synthesis spanning the full positive Rényi family, the supremum endpoint, and an optimal resource-list theorem. Background: [Rényi, On Measures of Entropy and Information (1961)](https://projecteuclid.org/euclid.bsmsp/1200512181) and [Entropy Density and Mismatch in High-Rate Scalar Quantization with Rényi Entropy Constraint](https://arxiv.org/abs/1108.1730). The independent argument here is for the varying geometric lattice distribution and its explicit class factor, not a novelty claim for standard quantization entropy.
+
+**Setup.** Use exactly the fixed viable phase and notation in the information-rank theorem: positive geometric weight q^ell, compact optimal reference face F of dimension d, tangent V, lattice Lambda, quotient geometric variable W and actual W_R, rational resource map A, tangent output space U=A(V) of dimension r, image lattice L_A, and exact class C_A(W) in G_A=A(Gamma)/L_A with chosen harmless affine base. Let pi_c=Pr(C_A(W)=c). Write f=f_A for the face-volume probability spline on U, with Lebesgue measure normalized by L_A, including the singleton point measure for r=0. Denote by p_R(p) the exact conditional probability of output p=A X_R. The earlier jitter construction gives mixed density g_R(c,t) equal to R^r p_R(p) on the class-specific cells of volume R^-r, converging almost everywhere to g(c,t)=pi_c f(t), and uniformly bounded by an integrable exponential envelope C exp(-delta(||c||+||t||)). All of these assertions use the original compact optimal-face and fixed-lattice geometric hypotheses; no arbitrary formula-state attainability is assumed.
+
+**Full positive-order power sum theorem.** For every fixed real alpha>0,
+```
+R^(r(alpha-1)) sum_p p_R(p)^alpha
+  -> [sum_c pi_c^alpha] [int_U f(t)^alpha dt].
+```
+For alpha!=1 take log divided by 1-alpha, and at alpha=1 use the previous Shannon theorem:
+```
+H_alpha(A X_R)=r log R+H_alpha(C_A(W))+h_alpha(f)+o(1).
+```
+Here H_alpha and h_alpha are respectively discrete and lattice-normalized differential Rényi entropy. The power formula is immediate from the exact cell identity int sum_c g_R^alpha=R^(r(alpha-1))sum p_R^alpha and dominated convergence by the alpha-th power of the exponential envelope; this is a valid integrable bound even for alpha<1. Neither the rank nor the finite arithmetic correction can in general be computed from independent coordinate entropies. For the joint law of (A X_R,W_R), label by w instead of its class: the same result replaces sum_c pi_c^alpha by sum_w Pr(W=w)^alpha. The pointwise limit and envelope for this density were proved in the Shannon section. We do not assert a finite order-zero entropy when the lattice output has infinite support.
+
+For alpha=2 the formula is the exact leading collision probability of two independent arithmetic-resource draws. More generally positive integral alpha is the probability all alpha such draws have the same output. The product form isolates the geometric collision integral and the genuinely discrete joint class collision probability. This interpretation uses independent draws from the same conditioned model, not independent resource coordinates.
+
+**Sharp maximal-atom theorem (order infinity).**
+```
+R^r max_p p_R(p) -> (max_c pi_c) ||f||_infinity.
+H_infinity(A X_R)=r log R+H_infinity(C_A(W))+h_infinity(f)+o(1).
+```
+The infinity norm is the essential supremum for L_A-normalized measure. This is not deduced just from L^alpha convergence for finite alpha: a moving boundary spike could invalidate that inference. Here the geometry rules it out.
+
+Proof. For the lower bound take a class attaining max pi_c and an interior continuity point of f whose value is arbitrarily close to its essential supremum. Its compatible class grids have mesh1/R. The interior local law gives the corresponding scaled atom tending to pi_c f(t), proving the lower bound. The r=0 case is the same statement for the singleton resource macro-coordinate. For the upper bound choose a sequence of near-maximal scaled atoms. The exponential bound for g_R makes classes escaping to infinity or macro-coordinates escaping to infinity negligible, and the lower bound is positive. Thus pass to a subsequence with fixed class c and Jp_R/R converging to z. Fix a compatible transverse offset w. The actual scaled fiber lies O((1+||w||)/R) from F by the outer dilation bound, and every point of this output fiber has J A value Jp_R/R. Any accumulation point of these bounded fibers therefore belongs to the reference slice F_z. In fixed coordinates along the kernel V intersect ker A (using affine lifts that converge after scaling), their lattice counts divided by R^(d-r) have limsup at most vol_Lambda0(F_z), or zero if the slice is empty. Indeed all scaled points eventually lie in any prescribed neighborhood of the limiting compact slice, and the contribution of the scaled fundamental cells is contained in a slightly enlarged neighborhood. Let the enlargement tend to zero. This works for a lower-dimensional limiting slice (zero relative volume), or for d=r where each fiber has at most one point.
+
+The previous uniform O((R+1+||w||)^(d-r)) fiber bound supplies a summable weighted dominator after scaling. Summing the limsup over w and dividing by the exact leading normalizer yields limsup scaled atom <= pi_c vol_Lambda0(F_z)/vol_Lambda(F). A boundary slice volume is no larger than the essential supremum of the interior volume spline: for a point z' in any open interior subset of the projected face, pick a lift to F; convex combinations with F_z embed a translated (1-epsilon)-dilate of F_z in the slice at (1-epsilon)z+epsilon z'. As z' varies over that open subset, the resulting slice-volume lower bound holds on a positive-measure interior set. Send epsilon down to zero. Thus the essential supremum bounds every boundary slice; for a point projection the claim is immediate. This proves the upper bound and the sharp law, including arbitrarily moving boundary targets. The same proof with fixed w as class gives the maximum of the joint law (A X_R,W_R), replacing max_c pi_c by max_w Pr(W=w).
+
+**Optimal finite output lists.** For r>0 let L_R(k) denote the largest probability that can be captured by a list of at most k exact outputs. Define for s>=0
+```
+M(s) = sup { int_S g dmu : mu(S)<=s },
+mu = counting measure on G_A times normalized volume on U.
+```
+Equivalently M(s) is the integral of the decreasing rearrangement of g over its first s units of measure (include a fractional level set if needed). For any integer k_R with k_R/R^r -> s<infinity,
+```
+L_R(k_R) -> M(s).
+```
+Proof. The mixed space is nonatomic since r>0. The cells of g_R all have measure R^-r, so the supremum of its integral over sets of measure <=k_R R^-r is exactly the sum of its k_R largest atom masses: whole cells can be chosen after sorting, and partially selecting equally dense cells cannot improve the total. Dominated convergence gives ||g_R-g||_1->0, so the two supremums for the same measure budget differ by at most this L1 error. The value function M is Lipschitz with constant ||g||_infinity (remove/add at most the extra requested measure), proving the limit at varying s. For a fixed desired capture 1-epsilon in (0,1), the smallest required list size divided by R^r converges to the unique s with M(s)=1-epsilon. Indeed M is continuous, tends to1, and is strictly increasing until it reaches1: while uncaptured positive density remains, a positive-measure portion of it can be added. One can justify optimal sets by superlevel sets and a fractional boundary level, using nonatomicity. Squeezing at s plus/minus any small positive number gives the inverse limit. For r=0 the previous class distribution convergence in total variation directly gives optimal fixed integer list capture; no nonatomic interpolation is asserted.
+
+This identifies not just an entropy scaling but a sharp operational state-compression constant at any fixed allowed missing mass. It can distinguish two resource systems with the same tangent rank and the same continuous volume law but different arithmetic class distribution.
+
+**Exact parity fixture.** Take two independent Haar valuations x,y constrained by x+y>=N, with q=1/p and D=1+N(1-q). Let A=x-y. Then the optimum segment gives r=1, lattice L_A=2Z, normalized projected spline f=1 on [-1,1] (normalized measure of this interval is one). Its limiting class probabilities are pi_even=1/(1+q), pi_odd=q/(1+q), after translating the phase by N. For an exact integer j=x-y let
+```
+m_j=|j|+2 max(0,ceil((N-|j|)/2)), K=(1-q)/[(1+q)D].
+p_N(j)=K q^(m_j-N).
+```
+This follows by summing the geometric tail over the smaller valuation with x+y>=N. For |j|<=N there are N+1 outputs of parity N with mass K, and N of opposite parity with mass K q. Outside this interval the two tails each have masses K q^k, k>=1. Consequently every alpha>0 has the exact finite-N formula
+```
+sum_j p_N(j)^alpha
+  = K^alpha [(N+1)+N q^alpha+2 q^alpha/(1-q^alpha)],
+max_j p_N(j)=K.
+```
+Thus N^(alpha-1)sum p_N^alpha -> (1+q^alpha)/(1+q)^alpha, and N max p_N ->1/(1+q), exactly the class factors. The optimal finite-list capture at scale k/N->s is
+```
+M(s)=pi_even min(s,1)+pi_odd min(max(s-1,0),1).
+```
+In particular a list of roughly N outputs captures only pi_even, not all the mass, despite the normalized continuous support having volume one. The optimal use of the list depends on arithmetic parity. This is not a claim that the exterior tails have zero mass at finite N.
+
+For joint A'=(x+y,x-y), r remains one, but its class now records the entire geometric excess u=x+y-N (parity is determined). The N+u+1 split positions have equal mass K' q^u, K'=(1-q)^2/D. Exactly
+```
+sum_p p_N(p)^alpha=(K')^alpha
+    [(N+1)/(1-q^alpha)+q^alpha/(1-q^alpha)^2],
+max_p p_N(p)=K'.
+```
+The limiting scaled power constant is (1-q)^alpha/(1-q^alpha), and maximal constant1-q, matching the often more informative joint class. Both maps have identical macroscopic tangent rank; their collision and finite-list precision differ for purely arithmetic reasons.
+
+**Exact controls.** For p=2,3,5,7, N=1,2,4,8,16,32, alpha=1,2,3,4, sum the directly computed exponent weight p^(-alpha*(m_j-N)) for j from -N-12 to N+12, append the exact two geometric tails, and compare to the displayed bracket. All96 rational power-sum brackets match. For the joint map, independently count all splits x=0,...,N+u for u=0,...,12, append the exact arithmetic-geometric tail and compare its displayed bracket; all96 match. For alpha=1 verify that the maximal normalized exponent weight in each finite window equals1 and that the tail only decreases; all24 pass. Total216 exact checks. The controls concern these example power sums; the general power, supremum and list limits follow from the dominated local law and geometric slice upper bound proved above.
+
+**Transfer boundary.** These results give sharp resource collision/guessing and optimal list-compression bounds when an arithmetic-tree state is described by the verified affine/congruence geometric model. They do not imply arbitrary formula states satisfy that model, nor imply an intrinsic integer-complexity or computational-complexity lower bound.
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
