@@ -3808,6 +3808,37 @@ There is no feasible unused-budget transition at either state with bound >=5. In
 The universal 39-term statement of §17.57 remains the proved endpoint. The 40-term statement awaits these three groups; do not interpret the reduced symbolic list as a numerical complexity certificate.
 
 
+17.74. Sixth-index nonlattice obstruction and joint-mass reduction of 23/151 (24 December 2026).
+
+**Overlap audit at 7fe9d46d74b42119d573e0ccbe656fcde4d76ba4.** Checked THEORY.md, both topical indexes, canonical §§17.28,31,46,49–74 (through 73 before this addition), especially §17.54's smaller-budget version of this peak, §17.71's nonlattice method for a different numerator pair, and §§17.72–73's constant-specific mass recursion; checked sparse-digit rigidity, ranked-residue counting, general weighted form and the two canonical structural state maps. This is a strict synthesis: the sixth lattice residual is incompatible with every possible nonlattice increment, independently of tree budget, and the joint E-state screen then applies to the positive-intermediate modes. No numerical exponent evaluation.
+
+**No zero-intermediate mode at any budget.** For (p,q;u,v)=(3,5;23,151), use L(z)={(a,b):151a+23b=z,0<=a<=9,0<=b<=81}, R=2187, and scale exponents by the first positive exponent s. If e=0 there is no occupied index in (1,2). The first four lattice states (from base crosses 0,324,360,487) are (9,36),(5,20),(2,35),(1,25). At a nonlattice position in (2,3) the only possible nonzero state is (9,36); in (3,4) the state is either (9,36) or (1,4), the latter arising from the two directed terms 1+(position-1), with cross648. At lattice index5 the known cross is476, leaving slack253. Additional nonlattice pairs must lie in (2,3) on both sides; their contribution is at least324 even for a self-pair. Thus none occurs, and the fifth state is (0,33). At index6 the lattice cross is512, leaving slack217. Every extra nonlattice pair must have one index in (2,3), the other in (3,4). Its directed contribution is either648 or72. The former is impossible, and the only total extra candidates are 0,72,144,216. But
+```
+L(651-3j)=empty for j=0,72,144,216.
+```
+Contradiction. This rules out e=0 at arbitrary normalized budget, without ever declaring the whole support lattice.
+
+**All intermediate-count modes.** Any e>=1 has first/second states (9,36),(5,20), all e intermediate states (9,36), and the only third state is (2,35) at complement count m=0. Every s+z from an intermediate z has exactly two ordered contributing first-interval pairs: larger counts are impossible by L(R-3*324*n), whose only nonempty values are n=0,1,2 with states (9,36),(5,20),(1,4). The same list exhausts all nonzero states in (2s,3s). At 4s the lattice cross is487; extra nonlattice pairs couple an intermediate first-state index with one in (2s,3s). Their cross is648,360 or72. With slack242 only totals 0,72,144,216 need checking. L(726-3j) has only the state (1,25) at j=0, so all four lattice coefficients are forced for arbitrary e. A has positive canonical mass at least 2e+8: e+1 early units, mass3 at 2s, e shifted coefficients of mass1, mass2 at 3s, mass1 at 4s, and a separate leading unit. This count does not assume there are no further support positions.
+
+For a monic binomial factor in the positive branch, its constant must be one because there are at least two early units (one would otherwise be exclusive to the opposite child). It obeys the previous positional obstruction r>2s, r!=3s,s+z: the early-unit overlaps and fractional A2/A3/A4 forbid r<=2s or r=3s, and r=s+z gives A_(2s+z)>=1, contradicted by the directed (z,2s) cross360>276. Hence the opposite child inherits all e+1 early units and positive mass at least 2e+7, omitting A4. A saturated budget-two count-one D=4 factor with constant one is two unit binomials and satisfies the same inheritance argument. Any factor with strictly subunit constant must have positive support at every early unit of A, giving D_i-t_i>=e+1.
+
+**Exact joint screen.** Start with §17.64's 48 nonempty constant-filtered rows (193 row/constant pairs) for this peak at x<=8. For each retained pair, e=1,...,eCap, and both exact J(D,t) states, require D_F D_H-h*l>=2e+8 and the preceding subunit-support test. When either factor is a binomial (D=t+1) or the specified saturated unit-constant D4 factor, require the opposite child's positive mass >=2e+7 and E>=e+1. Otherwise require beta E_F+alpha E_H>=e+1, using the actual constants alpha,beta in §17.72. These are conservative tests, not joint realizability assertions. The complete retained list, after all e=0 cases are removed, is:
+```
+b,k0,x,y,h,l,M1,M2,eCap      ordered constants
+1,1,1,6,1,4,2,16,4        (1,22/27),(1,20/27),(1,14/27)
+1,1,1,6,1,6,2,8,2         (1,14/27)
+1,1,2,5,1,4,4,8,2         (1,22/27),(1,20/27),(1,14/27)
+1,1,2,5,1,6,4,4,1         (1,14/27)
+1,1,3,4,2,3,4,4,1         (2/3,7/9)
+2,2,1,5,1,3,2,8,3         (1,7/9),(1,19/27)
+2,2,2,4,1,3,4,4,1         (1,7/9),(1,19/27),(1,13/27),(1,11/27),(1,5/27)
+3,3,1,4,1,2,2,8,3         (1,2/3)
+3,3,2,3,1,2,4,4,1         (1,2/3),(1,4/9),(1,10/27),(1,4/27),(1,2/27)
+4,4,2,2,1,1,4,4,1         (1,1/3),(1/3,1)
+```
+The numbers of retained (e,D_F,D_H) states per constant pair, in the displayed row order, are (7,7,3),(2),(8,8,5),(1),(11),(4,4),(4,4,4,4,1),(1),(3,3,3,1,1),(1,1); total91. Only the third row's first two constants retain e=2; all other retained states have e=1. These counts were generated with exact rational inverse-carry and factor partitions of §17.72, and full J states, no exponent truncation. The row count is ten and constant-pair count24. Thus this peak is reduced but remains open, with the original three total peak groups still outstanding. The universal 39-term theorem remains the endpoint.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
