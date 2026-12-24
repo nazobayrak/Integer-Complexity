@@ -7808,6 +7808,58 @@ R_direct(S)<=R_weak(S)+11 ==> G_st(P_S)=G(P_S)=R_direct(S).
 The exact geometric progression and interval-block families from §17.143 extend to auxiliary successor defect <12, with guaranteed lengths through 2^N having leading 13^11/(12!*13!)*N^13 (odd lengths 13^11/(12!^2)*N^12). No assertion that every progression has low auxiliary defect or that the universal 42-term theorem is complete. The nine symmetric group exclusions in part1 are independent of the zero-budget classification and preserve the remaining thirteen groups. All replay and proofs concern general positive arithmetic formula structure; no fixed target calculation or certificate was changed.
 
 
+
+17.149. Catalan-unit obstruction for infinitely many symmetric denominator classes in every odd prime radix (24 December 2026).
+
+**Overlap and literature audit at 6835ef3092b5000af187071869f94ef87c1bc28a.** Checked THEORY.md (d9c975de93daed036a3e42648bb8ef6167d11f07), both topical indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), this canonical proof (adc70d5dde6ab7d1486196046e62f819662f8340) §§17.1–5,9–10,13,19–20,26,30,138–148, fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6), sparse-digit/cube rigidity (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), ranked-residue windows (1432b8b7ea4df15b918179b1df49deea418edafa), digit/shell map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), weighted normal form (32379f79456f956f1df301500a11161250286c79) and state/reconstruction (959509a97cec8a9963960f4d73d6c201d4874a4a,655bf4ce0c512a835a984ef9d64d4792ea0050bd). Classical reference: [Granville, binomial coefficients modulo prime powers, Kummer carry theorem](https://www.cecm.sfu.ca/organics/papers/granville/paper/binomial/html/node2.html); positive low-defect extraction background [Altman](https://arxiv.org/abs/1603.06122), [Altman–Arias de Reyna](https://arxiv.org/abs/2111.00671). §§17.20 and17.148 prove symmetric (3,4),(4,5) obstructions via explicit low-interval convolutions; §§17.9–10 give a one-denominator linear inverse, not a Catalan expansion for two diagonal factors. The new synthesis recovers both symmetric theorems as specializations of a single formal-square-root coefficient and noncanceling endpoint obstruction, valid for an infinite arithmetically classified set of opposing depths and every odd prime radix. Catalan series and Kummer's theorem are prior, not project discoveries. This is a strict extension of denominator classes, not a claim that the remaining Universal42 groups are closed.
+
+**1. General Catalan obstruction.** Let B be an odd prime, n>=2, Catalan number Cat_n=binom(2n,n)/(n+1), and assume B does not divide Cat_n. There do not exist monic nonconstant polynomials A,H with nonnegative coefficients in Z[1/B], constants
+```
+A(0)=u/B^n,   H(0)=v/B^(n+1),
+0<u<B^n, 0<v<B^(n+1), gcd(uv,B)=1,  u+v=B^(n+1),
+```
+whose product has only coefficients zero or one at every positive exponent and its indicated subunit constant at zero. In particular no ternary symmetric denominator-(n,n+1) fractional split exists at any supplied cost/degree when Cat_n is a 3-unit. This statement is in the normalized reciprocal polynomial model; for B=3 it feeds directly into the ordinary extraction established earlier. No automatic weighted or intrinsic cost extension to other radices is asserted.
+
+Put m=B^(n-1), Q=B^(n+1)=B²m, R=Q m. The denominator-ray lemma §17.141 (prime B) and positivity give scaled positive coefficients i_t=m A_t in [0,m] integral, j_t=B m H_t in [0,Bm] integral. Let U(X) be the zero-constant positive-coefficient part of A H, so U_t is zero or one. For every t>0 the exact equation is
+```
+Q i_t+u(j_t-i_t) = R U_t - B sum_(r+s=t,r,s>0) i_r j_s.
+```
+When the right side is divisible by Q, gcd(u,Q)=1 forces j_t=i_t since their difference lies in [-m,Bm], strictly shorter than and inside (-Q,Q).
+
+Let s be the least positive occupied exponent of the product (also of the union of factor supports by positivity). In the ring of rational formal power series let f be the unique zero-constant solution of
+```
+f+f²/B=U,
+f = sum_(k>=1) (-1)^(k-1) Cat_(k-1) B^(-(k-1)) U^k.
+```
+This follows by formal quadratic inversion or Catalan's recurrence. For t<(n+1)s the series coefficient f_t has denominator dividing B^(n-1)=m, because U has least degree s and k<=floor(t/s)<=n. We prove by induction on exponents that in this entire range i_t=j_t=m f_t. Indeed substituting the already-diagonal earlier rows into the exact coefficient equation makes its right side Q m f_t, an integer multiple of Q. Thus the current row is forced diagonal with value m f_t. In particular at s the row is (m,m), since U_s=1. If at any stage this coefficient is out of bounds the hypothesized factorization already fails.
+
+At t=(n+1)s the sole contribution of U^(n+1) occurs from choosing s every time, with coefficient one. All lower powers in the inverse series have denominator dividing B^(n-1). Hence
+```
+B^n f_((n+1)s) == (-1)^n Cat_n mod B.
+```
+The right side is a unit, so m f_t has denominator exactly B. The lattice residual at this exponent is still Q m f_t because all earlier states are diagonal. Modulo Q it is a nonzero multiple of Q/B. Consequently j_t-i_t must be a nonzero multiple of Q/B=Bm, after taking the inverse of u modulo Q. Within [-m,Bm] the only possible nonzero multiple is +Bm. If the required congruence does not permit it, contradiction; otherwise the row is forced (i_t,j_t)=(0,Bm).
+
+At the next multiple (n+2)s, the cross term (s,(n+1)s) alone contributes m*(Bm)=B m²=R/B, exactly the entire unit capacity. If there is a complementary Catalan-unit pair of indices r,n-r with 1<=r<=n-1, then f_((r+1)s) and f_((n-r+1)s) are both nonzero: their leading inverse-series terms have respective unit Catalans Cat_r,Cat_(n-r) and strictly deeper denominators than all lower powers. These two indices lie strictly below (n+1)s, have actual diagonal rows, and are therefore positive by nonnegativity. Their cross contributes strictly positively at (n+2)s, distinct from the saturated endpoint (even when the indices coincide with each other). This contradicts the coefficient cap. The complementary pair always exists for an odd prime B and Cat_n a unit, as proved next. This algebra holds even with arbitrary intermediate positive exponents; no assumption that the support is an s-lattice is made.
+
+**2. Exact prime-digit criterion and complementary Catalan-unit splitting.** By Kummer's theorem v_B(Cat_n) equals the number of carries in n+n in radix B, minus v_B(n+1). Put d=(B-1)/2 and let k be the number of trailing digits B-1 of n (including zero such digits). The first k positions produce exactly k compulsory carries; there may be additional carries thereafter. Thus Cat_n is a B-unit iff:
+* k=0 and every digit of n lies in {0,...,d}; or
+* k>=1, the digit immediately preceding the trailing run (implicit leading zero if the entire expansion is such a run) is in {0,...,d-1}, and every higher digit is in {0,...,d}.
+
+Indeed the first digit beyond the run receives one incoming carry; no outgoing carry requires 2 digit+1<B, and later digits require 2 digit<B. This is the complete criterion, including n=0.
+
+Every such n>=2 is the sum of two strictly positive smaller Catalan-unit indices. If no trailing high run occurs and there are at least two nonzero radix digits, split off one nonzero digit-position and leave the others; both numbers have only permitted low digits. If the sole nonzero digit is d0>=2, split that digit into1 and d0−1 at its position. The remaining case of one digit1 is n=B^a with a>=1 (since n>=2); split as 1+(B^a−1), the latter having an entirely trailing high run. If there is a trailing high run of length k>=1 and a nonzero part above it, split as (B^k−1)+(n−(B^k−1)); both obey the criterion. If n consists wholly of high digits, it is even since B is odd, and n/2 has only digit d, so use the equal split. This proves the complementary property used above.
+
+For a digit window 0<=n<B^L the exact number of Catalan-unit indices is
+```
+a^L + a^(L-1),  a=(B+1)/2, L>=1.
+```
+No-high-run numbers contribute a^L. Runs of length k=1..L−1 contribute (a−1) a^(L−k−1), and the all-high-digit word contributes one, giving the formula. Subtract two to count the denominator classes of part1 (exclude depths0,1). In ternary the excluded symmetric classes thus number 3*2^(L−1)−2 through depths<3^L, including n=2,3,4 and infinitely many larger n such as 3^k and 3^k−1 (k>=1, depths>=2). This is a new explicit sparse infinite family beyond the finitely verified denominator classes. If Cat_n is divisible by B this particular first-off-diagonal argument need not work; no assertion is made for such depths. For B=2 the complementary index argument fails in general, since the odd Catalan indices are binary all-ones; the theorem here is for odd primes only.
+
+**3. Matched exact controls.** Independently compute Cat_0=1 and Cat_(h+1)=Cat_h*2(2h+1)/(h+2) by exact integer division through h=1600. Compare the radix criterion and complementary pair search for B=3,5,7,11,13; also compare all complete windows B^L<=1601 to the counting formula. All 9593 controls matched, with respective unit-index totals through1600 of 191,323,319,356,391. A second exact rational test constructs synthetic unit-support polynomials U with least exponent s in {1,2,3}, arbitrary later occupied positions through (n+1)s, for B=3,5,7,11, n=2..20 satisfying the Catalan unit criterion. For each pair take six deterministic supports (s cycles1..3, unsigned 32-bit LCG seed991, state←1664525 state+1013904223, occupy each later index if state mod3=0). Recursively compute f_t=U_t−(1/B) sum_(r+s=t)f_r f_s. Check denominators at t<(n+1)s, the endpoint residue B^n f_(n+1)s modulo B, and both selected complementary unit-index endpoint residues. All 5604 checks in252 synthetic fixtures matched. These test the formal inverse independently of numerical complexity and do not assume arbitrary synthetic U is factorable.
+
+The established general exactness endpoint remains R_direct<=R_weak+11 from §17.148 and the 42-term inventory remains its thirteen unresolved non-symmetric groups. In the future screen symmetric prime-radix denominator classes by this digit rule before any coefficient or constant-factor iteration; if it fails, preserve those classes for further analysis.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
