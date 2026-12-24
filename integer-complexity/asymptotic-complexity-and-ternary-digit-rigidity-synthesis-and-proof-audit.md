@@ -2066,6 +2066,58 @@ They remain theoretical obligations, not counterexamples. The proven endpoint is
 
 
 
+
+17.42. Saturated early-interval support and two further budget-five fractional exclusions (24 December 2026).
+
+**Overlap audit at b8aebc5f50dd2ace7a92e41b2cfbe07acaabefe4.** Checked THEORY.md, integer-complexity index, this proof §§17.13,17.21,17.28,17.31,17.33,17.41, fixed-defect rank shells, ranked-residue windows, sparse-digit-chambers-and-cube-rigidity and canonical ternary digit map. §17.28 excludes the pairs (3,5;10,233),(3,5;11,232) at budget four, but both were retained at budget five in §17.41. The new proof tightens the positive-branch early-support test at saturation and uses the exact constant-token partitions, a strict extension of these earlier exclusions. The ordinary low-defect background remains as cited from Altman–Arias de Reyna [2111.00671](https://arxiv.org/abs/2111.00671) in §17.13. It does not assert weighted transfer or a fixed numerical certificate.
+
+**Saturated early-interval lemma.** In the normalized positive-constant branch P=A_1 A_2 below an outer chain which changes only the constant, let s be the first positive support exponent of P, and suppose each occupied coefficient with index in [s,2s) equals one. Every such exponent arises from the nonconstant support of one or both children in that interval, with no positive-positive convolution. For child budgets x,y and constant-token counts u,v, their early exponent counts are at most H(x,u),H(y,v) by §17.28. If the branch has exactly H(x,u)+H(y,v) distinct occupied early indices and both bounds are positive, then both children attain their bound and their early supports are disjoint. At an exponent exclusive to one child the branch coefficient is that child's coefficient times the opposite constant. Both factors are positive and <=1 by the normalized grammar and coefficient bounds, so the opposite constant must be one. Each child has an exclusive exponent, hence both constants are one. This is impossible if the original constant is less than one, since the outer chain only adds nonnegative constant terms. Thus at least one early-support unit is lost at saturation in this setting. The same proof works whenever all occupied early coefficients are one, not only for these denominator pairs.
+
+**Case (3,5;10,233), budget <=5.** The first and second states (9,9),(8,8) give A_s=1,A_2s=8/9. The 3s states are (5-m,59-m), m=0..5, where m counts ordered contributing pairs of strictly intermediate indices in (s,2s). The four-interval monoid has increments {18,36,54,72,90,108,126,144,162}; the only surviving triples (m,increment,4s state) are (4,0,(1,25)) and (5,18,(1,25)). Thus A_4s=1/9, and at least four distinct strictly intermediate indices are necessary. At every occupied early index the coefficient of A is one, since the unique first-state A component is 9. All these positive early positions are nonleading because A_4s is fractional and positive.
+
+Constant 10/27 has mass two. The outer product denominator split 1+2 must have numerator factors 2,5 (the alternative 1,10 exceeds the second numerator cap eight), giving constants 2/3,5/9 with masses two and three. These exhaust the whole budget and force both factors to be binomial (M(2,2)=M(3,3)=2). They cannot have five early positive indices. A spine pays two constant tokens and at least five early nonleading terms, impossible. A zero-constant branch beneath a chain consumes at least two units for the constant, leaving at most eight positive support terms. But m=4 requires s, four intermediates, 2s,3s (A_3s=1/9),4s and the leading term of degree >4s, nine terms. With m=5, s, five intermediates,2s,4s and the leading term again give nine. Both are impossible.
+
+For a positive branch beneath a chain, let b be chain budget, k outer constant-token count, x,y child budgets and u,v child uncollected constant-token counts. Necessarily b>=1,1<=k<=b,x+y<=5-b, u v+k>=2 even. Require H(x,u)+H(y,v)>=5. Exact enumeration with H from §17.28 (impossible states excluded) leaves only
+```
+(b,k,x,y,u,v,H(x,u),H(y,v))=(1,1,1,3,1,1,1,4)
+```
+and orientation reversal. Hence m=5 is impossible by cardinality (six early positions would be required); m=4 forces all five early positions and saturates the sum of child bounds. The saturated early-interval lemma excludes this because A(0)=10/27<1. No additional token partition is necessary. Thus this entire budget-five row is impossible.
+
+**Case (3,5;11,232), budget <=5.** First and second states are again (9,9),(8,8). At 3s states are (6-m,33-m) for m=0..6. A_3s=(6-m)/9; when m<=2, the same four-interval monoid test shows A_4s<=2/9 (including potential zero). Constant mass three, and the reduced prime numerator eleven cannot be an outer product of numerators of positive denominator split 1+2 (1*11 exceeds cap eight). The spine can pay at most two nonleading terms after constant mass, so A_s,A_2s exhaust these, no intermediate term occurs, m=0, and A_3s=2/3 would require the third nonleading term. Impossible.
+
+A zero branch constant leaves at most two units below and hence at most four positive support terms. There are s,2s and a strictly later leading term since A_2s=8/9. If two or more intermediate indices occur, there would already be at least five positions. With exactly one, m<=1 and A_3s>0 fractional adds a further nonleading position, again five. Thus m=0 and A_3s=2/3; the four positive positions are s,2s,3s and leading. At budget two the unique support-size-four shape is a shifted product of two binomials, whose four positions form a parallelogram. Its degree must be 4s. But the Newton-line slope from §17.1 is v_3(A_t)>=-3+3t/d_A; at t=3s and d_A=4s the lower bound is -3/4 whereas v_3(2/3)=-1. Contradiction.
+
+For a positive branch beneath the chain, the H test alone gives at most three early indices (and hence m<=2). A_s,A_2s,A_3s are now three positive nonleading terms, so total support size at least five. The exact loops over b,k,x,y,u,v with u v+k>=3 odd and M(x,u)M(y,v)>=5 give only, up to orientation,
+```
+b,k,x,y,u,v,child support bounds
+1,1,1,3,1,2,2,4
+1,1,2,2,2,1,2,4
+2,2,1,2,1,1,2,4.
+```
+All have exactly three uncollected constant tokens, so the denominator exponent multiset is exactly (1,3,3). Independently enumerate nondecreasing exponent lists of lengths u,v with entries 0..3; their pair-sum multiset must be a submultiset of (1,3,3) with complement size k. Require factor constants <=1 and their sum>=1 from A_s=1. The complete possibilities in the binomial orientation (support bound two first) are
+```
+(gamma,eta) = (1,10/27),(1,2/27),
+              (10/27,1),(2/27,1),
+              (1,1/3),(1,1/27),(1/3,1),(1/27,1).
+```
+There are 16 actual budget-oriented multiset rows before deduplicating constants. Write the nonconstant branch as (X^r+gamma)H, H(0)=eta, |supp H|<=4. If gamma<1,eta=1 then r=s and H_s=0 necessarily, for otherwise A_s would be smaller or larger than one. This implies A_2s<=gamma<8/9, impossible.
+
+For gamma=1, if r>s then H_s=1. If s<r<2s, both s,r are occupied early states (9,9); the two ordered cross terms force residual at s+r <=2187-6*81=1701 and hence its A component strictly below 9, contradicting A_(s+r)>=H_s=1. If r=2s then A_3s>=1, impossible. If r=3s then A_4s>=1, contradicting the m<=2 monoid bound. For 2s<r<3s or r>3s the three positive nonleading coefficients at s,2s,3s must all lie in H (shifted terms at these positions vanish), and H_3s<1, requiring five support terms with constant and later leading. Thus r=s. The first three positive equations give
+```
+H_s=1-eta, H_2s=eta-1/9, H_3s=(6-m)/9-H_2s.
+```
+For eta=2/27 or1/27 the second is negative. For eta=10/27 or1/3 the first two are positive and the third is strictly between zero and one for m<=2 (its lower bound is 4/9-7/27=5/27). All three are nonleading, giving five support terms including H's constant and leading; contradiction. This closes the second budget-five row.
+
+**Replay and updated endpoint.** Independently enumerated bounded L states and the monoid for both pairs, H and M tables through budget five, child budget/token rows, and the exact three-token partitions; they return the lists above. No finite bound on polynomial exponents was used. The now-remaining three obligations from §17.33 are
+```
+(19,11,6,4,5,80,241)
+(23,7,6,3,5,20,223)
+(23,8,5,3,5,26,191).
+```
+These are only necessary rows, not counterexamples. The existing 37-term theorem remains the proven universal endpoint; 38 terms require resolving all three.
+
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
