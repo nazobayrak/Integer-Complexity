@@ -3704,6 +3704,53 @@ For the remaining low states D_H<=8, an early overlap for eta1/27 requires mass 
 **Endpoint.** 10/233 is entirely excluded, as is the zeroed mode of 20/223. Five peak groups remain: 80/241,20/223,26/191,23/151,22/155. All remaining groups are now positive-chain modes. The established universal theorem remains 39 terms; the 40-term extension remains open. The ordered pair-count lower digit-mass price is generic whenever the second-interval coefficient states and first-interval ordering are known.
 
 
+
+17.71. Seventh-index nonlattice multiplicity obstruction and complete 22/155 exclusion (24 December 2026).
+
+**Overlap audit at 370454a008ca408501da39692f64e84901b29a39.** Checked THEORY.md, both topical indexes, canonical §§17.21,28–31,46,49–70, fixed-defect ranks, ranked residue windows, sparse-digit rigidity, canonical ternary digit map and weighted normal form. §17.67's fifth-index zero, §17.69's near-unit overlap and §17.70's ordered pair bounds are prior; the new lattice-prefix argument detects the forced *multiplicity* of nonlattice coefficients from the seventh cross residual, rather than testing only absence/presence or a bounded gap. It excludes every e=0 row of 22/155 in one step; then a tiny second-interval cross price finishes its remaining nonbinomial e=1 modes. Background [Altman 1603.06122](https://arxiv.org/abs/1603.06122) and [Altman–Arias de Reyna 2111.00671](https://arxiv.org/html/2111.00671v6). Strict general symbolic extension, no numerical exponent evaluation.
+
+**Generic prefix/multiplicity method.** At a nonlattice exponent between two small lattice levels, first enumerate exactly the possible bounded states from earlier interval states and the directed pair contributions. At a subsequent integral lattice exponent, compute the known lattice cross base. The residual equation restricts the sum of nonlattice pair increments; if the required sum is small, large pair types are forbidden and its congruence can force many repetitions of a small specific pair type. Each such pair requires distinct supporting exponents (except the unique possible midpoint), and tracing each state to a predecessor can give a much larger total mass than the prefix alone. This method does not declare the entire support lattice just because its initial coefficients are lattice; it explicitly accounts for off-lattice pairs.
+
+**22/155, e=0.** Put L(z)={(a,b):155a+22b=z,0<=a<=9,0<=b<=81}, R=2187. The first four lattice states at ns are (9,36),(5,20),(7,1),(4,22). For clarity use interval units s=1, without assuming integral exponents. There are no occupied positions in (1,2). At a noninteger position in (2,3) the only possible nonzero state is (9,36) (no earlier pair can contribute there). At a noninteger in (3,4), possible states are (9,36) (no earlier pair) or (1,4) from the two directed pairs 1+(position-1), provided the preceding noninteger in (2,3) is occupied. Two positive noninteger positions >=2 cannot yet sum below4. Whenever we describe a possible nonzero state, the position may instead be absent if its equation permits; this only weakens our necessary tests.
+
+At the fifth coefficient the lattice base487 leaves slack242 below the maximum cross729. Any extra noninteger pair must lie in (2,3) on both sides; it contributes at least 324, even at a self-pair. Hence no such pair occurs at5, and the state is (0,33), in particular A5=0, as in §17.67.
+
+At the sixth lattice coefficient the known base is 494. Any additional nonlattice pair has one position in (2,3) and the other in (3,4), because their sum is6. Their directed combined contribution is either 648 (both first states) or72 (first and small state); the available slack235 excludes648 and bounds the count of72 increments to three. The exact L equations for total extra 0,72,144,216 give respectively (1,25), empty, empty, empty. Hence sixth state (1,25), A6=1/9. This conclusion uses the nonlattice-state restrictions just proved, not a hypothetical continued lattice support.
+
+At a noninteger position in (4,5), possible prior crosses are a=0,72,648 from the pair with 1; b=0,360 from the pair with 2; and 324c from ordered pairs of noninteger positions in (2,3), with c=0,1,2 since higher cross yields negative residual. The full possible nonempty states are obtained by
+```
+(a,b,c)      L(R-3*(a+b+324c))
+(0,0,0)      (9,36)
+(0,0,1)      (5,20)
+(0,0,2)      (1,4)
+(0,360,0)    (7,1)
+(648,0,0)    (1,4)
+```
+All other listed combinations are empty. This local table allows any incidence even if incompatible globally; that is conservative.
+
+Now at7 the lattice base is584 (using all six states above). Iterate integer extra cross C=0,...,145 and retain exactly the values with L(R-3*(584+C)) nonempty:
+```
+5,13,20,27,35,42,57,64,79,86,101,123,145.
+```
+An extra noninteger pair is either one position in (2,3) with its complement in (4,5), or two positions in (3,4). Using the state tables, a directed combined cross of the first kind is 648,360,72 or261; it must be72 or is forbidden by slack145. In the second kind, first/first gives648, first/small gives72, and small/small gives8. The only possible self-pair is at position 7/2 in (3,4). Its first state produces324>145; its small state (1,4) requires the predecessor5/2 in (2,3). But that predecessor would have a forbidden self-pair at5, contribution324>242. Thus no self-pair can occur at7.
+
+Every allowed extra cross is now a multiple of eight (72 or8), so the residual list permits only64. In particular there is no 72 increment and there must be **eight distinct unordered small/small pairs**, using sixteen distinct positions in (3,4), because each position has a unique complement. Each of these small states has A coefficient1/9 and requires its distinct predecessor exactly one unit earlier in (2,3) with first state A=1. This gives 32 distinct additional positive coefficient tokens, none at a lattice position. The lattice coefficients 1,5/9,7/9,4/9,1/9 at1,2,3,4,6 have mass 1+3+3+2+1=10, and the last is fractional, giving a separate later leading term. Total positive canonical mass >=43. But the maximum raw positive count over the 22 positive-chain rows of §17.58 is29: direct J table evaluation max(D1*D2-h*l), or read the row list in §17.64 and the J recurrence. Thus no e=0 formula is possible, regardless of either branch's shape.
+
+**Remaining e>=1 modes.** Section 17.67 already excludes all binomial-cap-two rows at e>=1. The only other retained rows in §17.64 with eCap>=1 are, in its 22/155 order, rows5,15,22, with eCap=1:
+```
+1,1,2,4,1,3,4,4,1     (1,E), E={7/9,19/27,13/27}
+2,2,2,3,1,2,4,4,1     (1,J), J={2/3,4/9,10/27,4/27}
+3,3,2,2,1,1,4,4,1     (1,U) or reversed, U={1/3,1/9,1/27}.
+```
+Orient unit-constant factor F of budget2,t1; H has strict subunit constant eta. If F D=2 or4 it consists of unit binomial(s), already covered by the §17.67 inheritance argument (apply it to each binomial, as their degrees >2s cannot combine below4s). In particular H would need the early,2s,s+z,3s and leading mass, exceeding caps8,6,4 respectively. Thus F D=3 is 1+lambda X^a+X^b with a<b, reciprocal power lambda. There is one intermediate z and A_(s+z)=1/9. H_s,H_z>=1-eta>1/9 (all eta<=7/9). If F has both positive positions in the early interval, its leading unit at one forces a cross with the opposite H early coefficient at the other >1/9, impossible at s+z. If F has exactly one early position, it must be the middle term, and the H coefficient at the other early position is one. Then the cross at s+z includes lambda, forcing lambda<=1/9, i.e. its denominator exponent j>=2.
+
+By §17.53 the overlapping H coefficient then has canonical mass s3(1-eta)+2j. For E this is >=2+4=6, plus the other early unit and three constant tokens gives >=10>J(4,3) max8. For J the price is >=1+4=5, plus the other unit and two constant tokens gives >=8>J(3,2) max6. For U the price is >=2+4=6, above budget2's total cap4 alone. Thus no early overlap is possible in any of these rows. H inherits both s,z as units.
+
+For row5, eta in E, H2s and H_(s+z) are both positive fractional: with F absent early there is no positive-positive cross at these positions, and neither eta F_2s=5/9 nor eta F_(s+z)=1/9 can hold since the reduced numerator of eta is 7,19 or13, not dividing 5 or1. If F_2s is zero, H2s=5/9 of mass3. If it is one, then eta>5/9 impossible, or eta=13/27 gives H2s=2/27 mass2. If fractional reciprocal, F_2s<=1/3 gives H2s in [8/27,5/9], so the only potential single-token coefficient is1/3. That would require eta F_2s=2/9, excluded by the same numerator divisibility. Thus H2s mass>=2, and H requires two early units, positive mass>=2+1 at the two shifted indices, its three constant tokens and distinct later leading: D>=9>8. For row15 the numerators 2,4,10,4 similarly cannot divide5 or1. H2s and H_(s+z) positive fractional, hence D>=2+1+1+2+1=7>6. For row22 eta in U is at most1/3, so H2s=A2s-eta F2s is positive fractional, requiring two early units, one constant, this later coefficient and distinct later leading: D>=5>4. All remaining modes fail.
+
+**Endpoint.** 22/155 completely excluded. Four peak groups remain: 80/241,20/223,26/191,23/151 (all positive-chain only). Universal 39-term theorem remains the proved endpoint; 40 terms still open. The high-multiplicity lattice residual method is independent of degree and can be reused to screen any rational factor with bounded coefficient equations.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
