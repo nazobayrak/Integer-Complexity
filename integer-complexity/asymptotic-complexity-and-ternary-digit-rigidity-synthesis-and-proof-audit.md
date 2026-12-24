@@ -5198,6 +5198,64 @@ Indeed the opposite raw count is (6/2)*32=96 or (12/2)*16=96, its budget is 3+6-
 
 **Endpoint.** Three symbolic peak groups 80/241,20/223,26/191 remain. The 20/223 e2 arrangement is fully closed, leaving only e>=3 in that group. The universal40-term theorem is established; 41 terms remains open. The complete digit-path transducer and associative rejection certificate are reusable exact structural algorithms for general positive normalized arithmetic trees satisfying the stated raw-token and convolution hypotheses.
 
+
+17.105. Complete enlarged 26/191 exclusion by nested unit counts, exact trinomial overlap and reassociation (24 December 2026).
+
+**Overlap audit at 4b924c1ff07143d03d23de6c40a957535cca502e.** Checked THEORY.md (adf0784d782053ceedd0543d650bddb0782e73d6), both topic indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), canonical §§17.31,52–53,62,67,72–73,85,89,90–92,98–104 (d62519695f4cf7f099ac6bc7cef39cb33c260ef1), sparse-digit chambers (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), fixed-defect shells (a946f416a68d1cc9d331c22075cde6c7ff7278c6), ranked-residue windows (1432b8b7ea4df15b918179b1df49deea418edafa). Earlier §§17.72–73 close this peak at x<=10, not the enlarged x<=11. Previous nested count/actual-mass screens treat other first fractional and shifted-state values. The new strict synthesis uses the actual 26/191 directed cross caps and an exact common little-token coefficient equation, then reassociates its only remaining saturated high shape into a proved impossible profile. No exponent target.
+
+**Inherited profile and stronger cross cap.** In the 26/191 peak, the first/second states are (9,18),(7,14), so A_s=1,A_2s=7/9. As in §§17.72,85 every passing signature has e>=4, every early occupied coefficient is one, every shifted s+z has state (9-2n,18-4n) for n=2,3,4 and hence coefficient5/9,1/3,1/9 respectively. The first shifted coefficient is5/9. The third states are (3,33) or (1,29), so A3s<=1/3 and is positive fractional. At every sum of two early occupied positions, even the self-pair's cross162 exceeds the coefficient-one capacity156, so its A coefficient is strictly less than one. At2s+z the directed pair (2s,z) contributes252, and the distinct directed pair (s,s+z) contributes at least36 because the latter state has numerator>=1 and companion numerator twice that. Their sum>=288 implies A_(2s+z)<=6/9=2/3 (a numerator7 would already cost 7*191+3*288>2187). At4s the lattice cross from (s,3s) in both orders and (2s,2s) is at least 9*29+18+7*14=377, hence A4s<=5/9. Extra nonlattice crosses can only lower these upper bounds.
+
+Any unit binomial in a positive product carrying this profile has degree strictly above2s and unequal to every s+z and3s. Indeed an early shift would produce a unit at a sum with another inherited early unit; at2s it would produce a unit at3s, at s+z it would do so at2s+z, and at3s at4s. The specific upper bounds above forbid all. The opposite factor inherits the early positions,2s,all shifted s+z and3s (shifted positive terms from a degree>2s cannot reach <=3s); its positive coefficients are <=A. This also permits successive removal of saturated unit-binomial products. Counting mass e+1 at the early positions,3 at2s, at least e+2 from the shifted positions,1 at3s, plus a later monic leading gives w=2e+8. On a zeroed child carrying this profile, monomial extraction gives constant one, all earlier occupied coefficients integral, and first fractional coefficient7/9 of mass3. The any-budget above-half prefix theorem (§17.89) excludes D>2^(b-1), not just for small budgets. Use this necessary cap at every such terminal.
+
+**Unit-trinomial coarse price.** Let F=1+lambda X^r+X^R, lambda reciprocal, H(0)=eta. At least e+1>=5 early units, so one early location exclusive to H exists even if both positive F positions are early. The lead cannot be early because pairing with another exclusive H unit would yield coefficient>=1 at a forbidden early pair sum. If r is early, lambda<=1/3 by the same argument with the small term, H_r=1-eta lambda, and all other early H coefficients equal one. Thus the exact early sum is >=e+1-eta/3 and the positive raw count before any later position is >=e+M, where M=2(d+1)-s3(u-1) for eta=u/3^d in reduced form; §17.53 supplies the formula. In the overlap case R cannot be2s because H_s>=1-eta/3>=2/3>A3s, and H2s>=4/9, mass>=2. A later leading unit gives H positive mass >=e+M+3. Without overlap all early units are inherited, the lead is excluded from2s, all shifted s+z and3s. If r=2s then lambda<=1/3 from A3s and all shifted coefficients are inherited; otherwise H2s is unchanged and at most one shifted coefficient loses mass (drop that coefficient's lower bound entirely, losing at most three from the mass lower bound e+2, whose first summand is3 and all others1). Including the later lead yields at least2e+4. Therefore impose the minimum of the two mass bounds and the exact rational early-sum lower bound, even when the profile is inherited after a positive constant addition or integral factor removal. The lead-at2s argument in the overlap case does not require ruling out all other lead positions yet.
+
+**Actual recursive replay.** Start from §17.91's 26/191 ordered inventory of21 rows,101 actual constant pairs,2608 ordered (e,D1,D2) states, with e=4,...,14. Retain the exact actual raw/count J/E/P trace and the paired digit-price/leading-reserve automaton for repeated early units, with diagonal/pair caps7/9,5/9. At every root apply the nested t2,t4 count bounds of §17.98 (for l=e+1 early units, D<=2^(b-1)+[b>=l+1]2^(b-l-1) at t2, D<=2^(b-1) at t4), plus the preceding trinomial price in either orientation. Recurse on the same inherited profile at unused/constant-addition steps and after removing a unit binomial or saturated unit-binomial product; use w=2e+8 and the any-budget zeroed cap. Do not recurse as if the full profile were preserved across an arbitrary nonintegral product; retain it conservatively if all pair tests pass.
+
+The result is2230 memoized inherited-profile states, with exactly four top rows, eight actual row/constant pairs, and sixteen ordered states, all e=4. Orient F with constant one first; the complete inventory, in row notation of §17.98, is:
+```
+b,k0,x,y,h,l,M1,M2,eCap  eta        (D_F,D_H)
+1,1,2,8,1,5,4,32,8      25/27      (3,16),(3,17),(3,18),(3,30)
+                         23/27      (3,16),(3,17),(3,18)
+                         17/27      (3,31)
+1,1,3,7,1,5,8,16,4      17/27      (4,19),(5,19),(6,19)
+2,2,2,7,1,4,4,32,8      8/9        (3,15),(3,16)
+                         22/27      (3,16)
+                         8/27       (3,30)
+3,3,2,6,1,3,4,16,7      7/9        (3,14).
+```
+
+**All thirteen trinomial states fail.** In a unit trinomial H must have at least four early units, even when its little token overlaps. Compute the exact actual-count pure-unit envelope P(H;1) of §17.91: it equals three at the three high-count opposite states (8,30,5,25/27),(8,31,5,17/27),(7,30,4,8/27), so these fail immediately. In every other listed trinomial state it equals four, so there must be exactly one early overlap; the case of five exclusive H units is impossible. Write lambda=3^-j,j>=1. Now eta<1 implies H_s>2/3. The *stronger* directed cap established above forbids the lead at every s+z, and the fourth cap forbids it at3s. In particular neither the lead nor a second little token can alter the following two exact equations:
+```
+H2s = 7/9 - [r=s] lambda (1-eta lambda),
+H_(s+z1) = 5/9 - [r=s or r=z1] lambda.
+```
+For the first shifted sum there is no earlier intermediate pair: the known ordered pair is (s,z1) and its reversal, and if F_r occurs there the opposite early index is exclusive to H, hence has coefficient one. Both displayed H coefficients remain positive fractional. Let C=D_H-t_H, E=E(H) its actual early mass envelope, and c=1-eta lambda. Enumerate j=1,...,C (s3(c)>=2j, so this includes every allowed denominator). Require e+s3(c)<=C and e+c<=E. For each of r=s,z1,later intermediate, the following is a necessary raw mass:
+```
+e+s3(c)+s3(H2s)+s3(H_(s+z1))+1+[j>=3](e-1).
+```
+The extra unit counts the later monic leading term, since H2s and the first shifted coefficient are fractional. At j>=3 every other shifted coefficient remains positive after subtracting at most lambda<=1/27 (all A_(s+z)>=1/9 and the lead is excluded), which justifies the final term. At j=1,2 omit all these additional coefficients conservatively. This is an unbounded-denominator proof, not an approximate token test.
+
+Using the exact E values from the root traces gives the following per-group minimum under the early tests (a smaller possible mass is not inferred from an unrealizable coefficient arrangement):
+```
+eta      b_H,t_H   D_H           caps C       minimum necessary mass
+25/27      8,5     16,17,18      11,12,13           14,14,14
+23/27      8,5     16,17,18      11,12,13           14,14,14
+8/9        7,4     15,16         11,12              13,13
+22/27      7,4     16            12                 15
+7/9        6,3     14            11                 14
+```
+Every one exceeds the corresponding cap. As an independent exact arithmetic replay, clear denominators directly: c=(3^(d+j)-u)/3^(d+j); for r=s use numerator 7*3^(d+2j-2)-(3^(d+j)-u) at denominator 3^(d+2j), and for r=s,z1 subtract 3^-j from 5/9; otherwise use the unchanged coefficient. Exact integer scaling of the early E inequality and canonical digit extraction agree on all33 admissible location/token test cases with the rational computation. No empirical cutoff is needed.
+
+**The remaining three states.** They share opposite state H=(7,19,5,17/27), cap14, whose actual P(H;1)=2. For F with D_F=4 or5,t_F=1 there are at most three or four positive raw tokens, so among five early units at least one is exclusive to H. The lead cannot be early (it would pair with another exclusive unit), leaving at most two or three nonleading tokens. With D_F=4 there must be at least three exclusive H early units, contradiction. With D_F=5 exactly three distinct early F overlaps are required, all three nonleading tokens occurring singly there. Each is <=1/3 by pairing with an exclusive H unit; its matching H coefficient has canonical mass >=2*(3+1)-s3(16)=4. The two remaining H units plus these three fractional coefficients consume at least14 positive raw tokens. The single F lead cannot be2s because H_s>=1-17/81>2/3 while A3s<=1/3. Thus H2s>=7/9-1/3=4/9 is a further distinct positive coefficient, contradiction.
+
+For D_F=6 and b_F=3 the exact constant-one state is a unit binomial times a b2,D3,t1 unit trinomial (complete root trace; see §17.104). Reassociate without changing the required whole prefix via the general associative rejection theorem, yielding
+```
+(1,2,1,1) * (9,57,5,17/27).
+```
+This exact pair is present at e=4 in the original row (1,1,1,9,1,5,2,64,16). Its opposite P(H;1)=4<5, but the unit-binomial degree restriction forces inheritance of all five early units. The regrouped profile is therefore impossible (independently its recursive profile test returns false). This excludes the last state.
+
+**Endpoint.** The complete 26/191 group at x<=11 is closed, as are its already established zeroed modes. Every higher e was included in the actual-count replay, not removed by assuming small gaps. Only two budget39 peak groups remain: (19,14,6,4,5,80,241) and (23,10,6,3,5,20,223). Universal40 terms remains proved; universal41 terms is open until both symbolic groups close. The new directed-cross-plus-common-overlap pricing and exact inherited raw-count recursion are reusable in general normalized polynomial formulas, with no numerical exponent computation.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
