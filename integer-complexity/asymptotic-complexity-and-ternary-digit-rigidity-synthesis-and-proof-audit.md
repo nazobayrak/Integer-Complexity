@@ -3839,6 +3839,56 @@ b,k0,x,y,h,l,M1,M2,eCap      ordered constants
 The numbers of retained (e,D_F,D_H) states per constant pair, in the displayed row order, are (7,7,3),(2),(8,8,5),(1),(11),(4,4),(4,4,4,4,1),(1),(3,3,3,1,1),(1,1); total91. Only the third row's first two constants retain e=2; all other retained states have e=1. These counts were generated with exact rational inverse-carry and factor partitions of §17.72, and full J states, no exponent truncation. The row count is ten and constant-pair count24. Thus this peak is reduced but remains open, with the original three total peak groups still outstanding. The universal 39-term theorem remains the endpoint.
 
 
+17.75. Two-early-unit cross price, trinomial exclusion and complete 23/151 group (24 December 2026).
+
+**Overlap audit at ac50a4a12077f7e8f6204418afa897216f9ac015.** Checked THEORY.md, both topical indexes, canonical §§17.54,55,56,65,67,69–74, fixed-defect ranks, sparse-digit/cube rigidity, ranked residue counting and weighted normal form. Earlier near-unit overlap bounds (§17.65) and low-budget shifted-block examples (§17.69) did not combine the two early coefficient equations with their actual fractional sum-index coefficient in a general product. The cross price below is a direct strict synthesis; the trinomial case and exact E-transition backtracking close the residual §17.74 states, not a numerical target.
+
+**Two-early-unit cross price.** Let a normalized positive-coefficient branch be F H, with positive constants alpha,beta<=1, and least positive exponent s. If two distinct early positions s,z in [s,2s) have coefficient one, then for r=s,z
+```
+beta F_r+alpha H_r=1,
+F_r >= (1-alpha)/beta,   H_r >= (1-beta)/alpha.
+```
+There are no positive-positive contributions to these early coefficients. At s+z the two distinct products F_s H_z+F_z H_s therefore give the universal lower bound
+```
+(F H)_(s+z) >= 2(1-alpha)(1-beta)/(alpha beta).
+```
+An outer constant addition does not alter it. For the residual 23/151 group we have alpha=2/3,beta=7/9 in the only both-subunit row; the bound 2/7 exceeds the required 1/9. This excludes the entire fifth row of §17.74. The same inequality can be used at a nested product after removing constant additions and unit-constant binomials, provided the necessary early and sum-index coefficients have been inherited.
+
+**Trinomial obstruction.** Use the full §17.74 coefficient requirements, in particular e>=1, A_s=A_z=1, A_2s=5/9,A_(s+z)=1/9,A_3s=2/9,A_4s=1/9, and A_(2s+z)<1 (the directed (z,2s) cross360>276). Suppose one factor F has constant one, D=3,t=1. Its two positive raw tokens occur at distinct positions r1<r2: the leading coefficient one cannot be the sum of two reciprocal powers of three. Write F=1+lambda X^r1+X^r2 with lambda a reciprocal ternary power, 0<lambda<=1. The other factor H has constant eta in (0,22/27]. Assume every positive contributing index lies in the ordinary normalized grammar, so both r_j>=s. We claim H needs **at least seven positive raw tokens**.
+
+If the leading r2 is early, it cannot equal s (r1 precedes it). If r1 is not s, H_s=1 forces A_(s+r2)>=1, contrary to A_(s+r2)=1/9. If r1=s and r2 is an intermediate z, the early equations give H_s=1-eta*lambda and H_z=1-eta, and the cross at s+z is at least 1+lambda(1-2eta). This is bounded below by min(1,2(1-eta))>=10/27>1/9. So the leading r2 cannot be early.
+
+If r1 is early and r2 is not, choose another early position from s and an intermediate z (including r1 if it is not s). H has coefficient one there, while H_r1=1-eta*lambda. Their cross at s+z forces lambda<=1/9. Thus H_r1>8/9 and <1, so its canonical ternary digit mass is at least five (the first two digits are 2,2, with a nonzero later digit). The other early unit has mass one. Also r2 cannot equal 2s, since this would give A_3s>=H_s>8/9. At 2s the only possible shifted contribution from F is lambda H_s if r1=s, of size <=1/9. Hence H_2s lies in [4/9,5/9], with mass at least two. This already requires at least eight positive raw tokens.
+
+Otherwise r1>=2s, so H inherits all early units. The unit leading r2 cannot be 2s, s+z or 3s because of A3, A_(2s+z), A4, respectively. If r1=2s, the coefficient at 3s gives lambda<=2/9, hence lambda<=1/9; H2 is in [4/9,5/9] and H3 in [1/9,2/9]. H_(s+z)=1/9 unchanged. Two early units, these three fractional coefficients of combined mass at least four, and a separate monic leading term require at least seven tokens. If r1=3s, H2 and H_(s+z) are unchanged, with masses3 and1; again two early units and the separate leading term require at least seven. If r1=s+z, H2 and H3 are unchanged, with masses3 and2, already giving at least eight including early units and separate leading. In the remaining case H2,H_(s+z),H3 are all unchanged: no r1>2s can combine with an occupied index >=s to reach 3s, and the other direct shifts are excluded by the cases. These give an even larger mass. In all cases where a separate leading token is counted, the last counted positive fractional coefficient is distinct from it. This proof applies also if there are further intermediates; use any one z as required, and A_(s+z)=1/9 for each. It uses no arbitrary bound on exponent gaps.
+
+All remaining nonbinomial rows of §17.74 except the both-subunit row have a D=3,t=1 unit-constant child (possibly after swapping). The opposite positive raw counts in the recorded joint states are <=6: for the third/fourth rows <=6, seventh <=5, ninth <=4, final row <=3. The preceding lemma excludes them all, including the only e=2 states. We are left solely with binomial modes at e=1.
+
+**Binomial inheritance and exact terminal states.** Use H for the factor opposite the unit binomial, with eta among retained E={22/27,20/27,14/27}, or 7/9,19/27,2/3; in particular eta>1/9. Section 17.74 already excluded binomial degrees r<=2s, r=3s and r=s+z. In addition r=4s gives A4>=eta>1/9; r=4s-z gives A4>=H_z=1. No other positive shifted term can contribute at 4s, since for r>2s such a contribution requires an occupied positive index <2s, namely s or z. Thus H also inherits A4=1/9. Its positive mass is at least ten: two early units, masses3,1,2,1 at 2s,s+z,3s,4s, and a separate leading token. Apply D_H-t_H>=10 to the §17.74 binomial states. The remaining complete list, in (b,D,t,c) notation, is:
+```
+b=6,t=4,c=22/27 or20/27   D=14,15,16,17,18,20
+b=6,t=4,c=14/27            D=15,18,20
+b=6,t=6,c=14/27            D=16
+b=5,t=3,c=7/9 or19/27      D=13,14,16
+b=4,t=2,c=2/3              D=12
+```
+These 23 states are closed under all surviving addition/unused transitions with raw E>=2 (here no unused transition survives). Run the exact §17.73 root backtracking with threshold two early units, retaining every qualifying uncapped bound. There are thirteen additive transitions and twenty-five distinct ordered product transitions (duplicates from raw partitions removed, symmetric child orientations generated in the same normalized h<=l convention; for equal counts both orientations may occur). Every additive transition goes to another listed state; positive coefficients remain unchanged. The product transitions are exhaustively summarized as follows:
+- At b6,t4,D18,14,16,20 where a product is allowed, the first child can be a unit-constant budget-one binomial; the other has budget5,t4 and D equal to half the parent count. Its positive raw mass <=6. At D15 the allowed product uses a b2,D3,t1 unit-constant trinomial and a b4,D5,t4 child (only one positive token). At D20 a further product uses a saturated b2,D4,t1 unit-constant factor and the same b4,D5,t4 child. Constants of that smaller opposite child are the parent constants.
+- At b6,t6,D16,c14/27 the sole retained product is (3,4,2,2/3)*(3,4,3,7/9).
+- At b5,t3,D14 or16 the allowed products are a unit binomial with a b4,t3 child of D7 or8; at D16 there is also the saturated b2,D4,t1 product with a b3,D4,t3 child. At D13 there is only an additive transition.
+- At b4,t2,D12,c2/3 the products are a unit binomial with b3,D6,t2 child, or two unit binomials (saturated b2,D4,t1) with b2,D3,t2 child. There are no other product forms in the recorded list.
+
+Every qualifying root with a strictly subunit child of just one positive token contradicts the two inherited early units. The strict two-subunit product is excluded by the cross price above. For the unit-binomial and two-unit-binomial products, apply the same positional restriction inside the residual H, including A4: at each positive index the residual polynomial has coefficient <=A, since only positive constant additions were removed and all exterior binomials have constant one. Its two early unit and four fractional coefficients remain the same. Thus the forbidden degree arguments still use the global A upper restrictions, and the opposite child must inherit all ten positive tokens; for two unit binomials apply the argument successively (their shared shift cannot affect these inherited indices). Every listed residual child has positive raw mass <=6. This is impossible. By decreasing-budget induction over the additive transitions all 23 states fail.
+
+**Endpoint.** Exact J/E backtracking generated the 23 nodes and 13+25 transitions from the §17.74 row table, using the same inverse-carry constants and exact rational arithmetic as §17.72. The inequalities above prove their exclusion without exponent enumeration. The entire 23/151 peak at x<=8 is closed. Only two positive-chain groups remain at symbolic budget38:
+```
+(a,x,y,p,q,u,v)
+(19,13,6,4,5,80,241)
+(23,9,6,3,5,20,223)
+```
+The universal 39-term result remains established; 40 terms await these two groups. No new fixed numerical result or priority claim.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
