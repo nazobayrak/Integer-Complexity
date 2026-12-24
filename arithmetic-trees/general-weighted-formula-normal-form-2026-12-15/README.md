@@ -3826,6 +3826,87 @@ E X_i X_j=b1(b1+1)D_i D_j I(i+j,2)/I(0,0).
 All 96 fixtures passed: exact sum means=b1, positive boundary slack, zero curvature row sums, and exact symmetric elimination with nonnegative pivots/zero-pivot row checks giving rank n. This totals 624 matched rational controls, including rank four cases. Retain the earlier 1166 Dirichlet-multinomial power-family controls and full exact relative curvature spectrum. The proof here does not extend to signed polynomial cancellation or automatically price intrinsic complexity. Integer coefficients/exponents with the earlier positive selector-cell construction realize these boundary statistics in finite supplied arithmetic resource models.
 
 
+
+## Global dual-price calibration and exact moving-coefficient face law (24 December 2026)
+
+**Overlap and primary-literature audit at 7b81dc2efa83875e2e9cd5d2c4ddced0df2b7cde.** Checked THEORY.md (342b3f85b2bd6ecc8dac7a12dc339d3f41542770), both indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), this weighted canonical proof (875e35d5f58797479788ba7241411878f44d1667), literal-one canonical proof (6ee108d039726902dab4ea1422e5cf0bb7b5a9b8), canonical state and reconstruction (959509a97cec8a9963960f4d73d6c201d4874a4a,655bf4ce0c512a835a984ef9d64d4792ea0050bd), critical precision (e87f9c8d7b83156fd0c6e5e7a175d75a81e5030b) and profinite XXI (f4c4eb87676bea0e8bfa34704716542ef306c33d). Prior weighted lattice precision chambers resolve moving *hard* constraints; earlier positive-sum normalizer considers one fixed coefficient vector; immediately preceding dual-price and curvature results give a local positive dual vector and exact gauge rank, but not the attainable global range of prices or a convergent calibration. Compare [Hoffman's linear-inequality error bound](https://nvlpubs.nist.gov/nistpubs/jres/049/4/V49.N04.A05.pdf), [Rockafellar's Legendre correspondence](https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/conjugates-and-legendre-transforms-of-convex-functions/F9219E5217EF6A1BE90CFAF8B9D43694) and [Wainwright–Jordan, convex mean parameterization](https://people.eecs.berkeley.edu/~jordan/sail/readings/wainwright-jordan-fnt.pdf). The classical duality and general gradient-map principles are not new claims. The strict synthesis identifies the exact dual price polytope of the supplied positive monomial model, provides a uniform recession bound and a bijective calibration, and resolves every exposed price face with the correct soft-boundary constant. No unrestricted literal-one cost claim.
+
+**1. Complete feasible price polytope.** Retain W, W0, I, J, A, K and b of the preceding two sections. Use a real vector theta in R^|I| for log positive coefficients, and define
+```
+Q(theta)=int_K exp(-b·z-sum_l exp(theta_l-a_l·z)) dz,
+Phi(theta)=-log Q(theta),  p(theta)=grad Phi(theta)=E X,
+Lambda={p>=0 : b=A^T p+sum_(j in J) mu_j e_j for some mu>=0}.
+```
+Let G=A(W0) be the coefficient translation gauge and U=G^perp. The previously proved positive dual representation (all p_l>0 and all mu_j>0) implies that Lambda has full relative interior in the affine space defined by (A^T p)|_W0=b|_W0, whose tangent is U. The mu variables are uniquely determined by p, namely mu_j=b_j-(A^T p)_j. Since a fixed f0 in W0 has A f0=all-ones and b·f0=lambda>0, all feasible p satisfy sum p_l=lambda; hence Lambda is a compact polytope. Its relative interior is exactly the solutions with every p_l and mu_j strictly positive: a positive simultaneous feasible point exists, so none of those inequalities is identically tight on the affine hull.
+
+The moment map is a global smooth bijection
+```
+R^|I| / G   →   relint Lambda,   [theta] ↦ p(theta)
+```
+with smooth inverse. This identifies the exact feasible dual-price range, rather than merely giving sufficient lower or upper price constraints. Boundary prices cannot be attained by any finite log-coefficient vector; they are approachable, with explicit face laws below.
+
+**2. Uniform recession support estimate.** For arbitrary v in R^|I| define the hard polyhedron P_v={z in K:A z>=v}, its minimum and optimal face
+```
+sigma(v)=min_(z in P_v) b·z = max_(p in Lambda) p·v,
+F_v=argmin_(z in P_v) b·z.
+```
+Feasibility follows by translating along f0; recession vectors in K with A w>=0 have strictly positive b·w unless zero, by the positive dual representation and injectivity of the active matrix M. Thus the minimum is attained with compact face, and LP duality gives the displayed support function. Fix any positive dual prices p0,mu0. At any z in F_v, the identity b·z=p0·Az+mu0·z_J and the bounds Az>=v, z_J>=0 imply every Az and z_J component is bounded in absolute value by a constant times ||v||, because |sigma(v)|<=lambda||v||_infinity. Injectivity of M gives ||z||<=C||v||. This also covers v=0, for which F_0={0}.
+
+Uniformly for all theta, with r=dim W and constants depending only on the fixed row geometry and b,
+```
+sigma(theta)-C-r log(1+||theta||) <= Phi(theta)
+                                       <= sigma(theta)+C.
+```
+For the upper bound on Phi choose any z0 in F_theta and integrate over z0 plus a fixed compact full-dimensional subset of K. The nonnegative-coordinate constraint is preserved, b·w is bounded there and each theta_l-a_l·z0-a_l·w<=-a_l·w; hence Q>=c exp(-sigma(theta)) for fixed c>0.
+
+For the opposite bound, for z in K let q=max(0,max_l(theta_l-a_l·z)); z'=z+q f0 belongs to P_theta and b·z'=b·z+lambda q. Hoffman's estimate with fixed inequality matrix on the system defining F_theta gives dist(z',F_theta)<=C0(b·z'-sigma(theta)), and the triangle inequality gives
+```
+b·z >= sigma(theta)+kappa dist(z,F_theta)-C1 q.
+```
+For q>0 the sum of exponentials in Q is >=exp(q), so exp(C1 q-exp q) is uniformly bounded; for q=0 use one. Thus the integrand is bounded by C exp(-sigma(theta)) exp(-kappa dist(z,F_theta)). Since F_theta lies in the ball of radius C||theta||, integration on W is at most a constant times (1+||theta||)^r. This proves the uniform estimate. It also proves the exact recession support law lim_(t→infty) Phi(t v)/t=sigma(v) for all v. No lattice discretization or signed cancellation is assumed.
+
+**3. Calibration and rigorous optimization certificate.** By the previous universal curvature theorem the Hessian of Phi is positive definite on U, and the gauge identity is Phi(theta+A w)=Phi(theta)+b·w for w in W0. For a requested p* in relint Lambda, minimize
+```
+J_(p*)(theta)=Phi(theta)-p*·theta   over theta in U.
+```
+The function is gauge-invariant in the full coefficient space. There is an affine ball of some radius epsilon>0 centered at p* inside Lambda, so for theta in U, sigma(theta)-p*·theta>=epsilon||theta||. The uniform bound in part 2 implies J grows at least epsilon||theta||-C-r log(1+||theta||) and is coercive. It is strictly convex on U; a minimizer exists and is unique. Its projected derivative is zero, and p(theta)-p* lies in U, so this is exactly the moment equation p(theta)=p*. Conversely all finite theta have p(theta) in relint Lambda by the earlier positive dual theorem. Smooth local inverse follows from the positive definite Hessian on U. The degenerate zero-dimensional quotient has the single feasible price and requires no inversion.
+
+Implementation-ready calibration is therefore:
+```
+1 test A^T p* on W0 equals b on W0;
+  compute mu_j=b_j-(A^T p*)_j; test p*,mu strictly positive.
+2 project theta to U (ordinary orthogonal nullspace computation).
+3 choose a sublevel-containing ball from the coercive lower bound
+  and the value J(0); compute Q and moments by integration over
+  compact boxes, with exponential tail bounds from part 2.
+4 solve the strictly convex problem on the ball (gradient or Newton
+  steps with a descent line search and compact constraints).
+5 report coefficient vector c_l=exp(theta_l) up to gauge.
+```
+The membership test is exact for rational inputs. The inversion is an analytic convex problem, not asserted to return symbolic algebraic coefficients. On any fixed containing ball the previous quantitative curvature bound gives a uniform kappa_*>0 on U; then a certified projected-gradient residual <=eta bounds the parameter error by eta/kappa_* via strong monotonicity. Moments can be evaluated to prescribed accuracy by bounded-box quadrature with certified tail control: polynomial factors in X are absorbed by replacing the sum of exponentials with half that sum, and the same distance bound applies uniformly to compact theta. Thus the procedure has a finite approximation check rather than a guessed local root. If normalization requires sum c<=1, shift all log coefficients by a common constant, a gauge since A f0=1; the calibrated prices are unchanged.
+
+**4. Exact approach to every exposed dual face, including moving coefficient walls.** For any fixed direction v, consider theta=t v+delta with t→infty and delta in a fixed compact log-coefficient box. In W let T_v=span(F_v-F_v), W_v=T_v^perp (within W), d_v=dim F_v, I_v the inequalities a_l·u>=v_l tight throughout F_v, and J_v the original active-zero inequalities u_j>=0 tight throughout F_v. Put
+```
+K_v={w in W_v:w_j>=0 for j in J_v},
+Q_v(delta)=int_(K_v) exp(-b·w-sum_(l in I_v) exp(delta_l-a_l·w)) dw.
+```
+Then the exact asymptotic, uniformly for delta in compact sets, is
+```
+Q(t v+delta) ~ exp(-t sigma(v)) t^d_v Vol(F_v) Q_v(delta).
+```
+In the orthogonal decomposition z=t u+w, u in aff F_v, w in W_v, the normalized law converges in TV to independent uniform u on F_v and density proportional to the displayed integrand on K_v. To prove this, write the integral in these coordinates with Jacobian t^d_v and b·u=sigma(v). At relative interior points exactly I_v,J_v remain tight, so all other exponentials vanish and other coordinate constraints disappear. Outside F_v in its affine hull a violated row or a negative coordinate drives the integrand to zero. Repeat part 2 with q=max(0,max_l(t v_l-a_l·z)), shift by q f0, and use Hoffman's estimate for tF_v; bounded delta replaces exp(q) by at least exp(min delta+q). Orthogonality expresses dist(z,tF_v)^2=||w||^2+t^2 dist(u,F_v)^2. The resulting integrable majorant, independent of t>=1 and bounded delta, proves the prefactor and TV law, as in the earlier fixed-coefficient theorem. Boundary of F_v has relative volume zero; the normal integral is positive because K_v has interior in W_v. This proof allows negative components of v and covers zero-dimensional faces and ties.
+
+It follows by moment domination (absorb powers of the sum of exponentials into a halved sum) that p_l(t v+delta) tends to the corresponding boundary mean from Q_v for l in I_v and to zero otherwise. Boundary slack prices converge by the dual equality. The exposed dual face Lambda_v={p in Lambda:p·v=sigma(v)} is precisely the set of dual representations supported on I_v and J_v: complementary slackness against every point of F_v proves necessity, and conversely a supported representation has equality when tested at any such point. The projected f0 in W_v has all active monomial row values one and boundary coordinates zero, so the reduced system satisfies the same hypotheses, including positive dual prices via its Gibbs integration identity. Its feasible price polytope is exactly Lambda_v. Apply the calibration theorem to the reduced model, choosing delta on I_v and arbitrary finite values outside. This realizes every point of relint Lambda_v as the limit of p(t v+delta). Every face of a polytope is exposed, so this describes all boundary points by a ray plus a genuinely lower-dimensional calibrated correction. It supplies complete attainability of price states, with each phase's exact leading constant and the polynomial factor determined by the *primal* optimal-face dimension. There is no assertion that a price vector alone uniquely identifies any arbitrary original arithmetic tree.
+
+**5. Matched exact controls and a wall family.** Take two active rows (1,0),(1,1), with y boundary coordinate and weights b=(b1,b2). Then Lambda is p1+p2=b1, 0<=p2<=min(b1,b2); mu=b2-p2. For coefficient ratio c1=1,c2=e^t,
+```
+Q=Gamma(b1) int_0^1 u^(b2-1) (1+e^t u)^(-b1) du.
+```
+Change r=e^t u. If b1>b2, Q~Gamma(b2)Gamma(b1-b2) exp(-b2 t); if b1<b2, Q~Gamma(b1)/(b2-b1) exp(-b1 t); if b1=b2, Q~Gamma(b1)t exp(-b1 t). The corresponding F_(0,1) is (0,1), (1,0), or the full joining segment, respectively. For the tie the volume sqrt(2) cancels the normal coordinate Jacobian 1/sqrt(2); the linear t factor is real. This is the soft moving-coefficient analog of the earlier two-scale hard precision wall.
+
+Rational price replay for b2=1..4, b1=b2+1,b2+2,b2+3, c2/c1 in {1,2,3,4,8,16,32,64}, 96 fixtures. With I(k,p)=int_0^1 u^(b2+k-1)(1+c2 u)^(-b1-p)du, compute p2=b1 c2 I(1,1)/I(0,0), p1=b1-p2, mu=b2-p2. Substitute 1+c2 u and integrate the finite polynomial expansion over negative integer powers exactly. All p2 strictly increased along the ordered ratios, remained below b2, p1>0, and mu=(1+c2)^(-b1)/I(0,0) exactly by boundary flux; 384 checks passed. In addition, exact rational primal/dual vertex enumeration on general row sets (1,j) with j in {0,1}, {0,1,3}, {0,2,4}, {0,1,2,4}, b1=1..3, b2=1..4, all v components in {-1,0,1}, matched all 1728 support values. In the primal evaluate y=0 or nonnegative pairwise row intersections, x=max_j(v_j-j y); in the dual evaluate single-support p with sum b1 and feasible j-weight, or two-support vertices of j-weight=b2. 171 controls exhibited a nontrivial optimal segment. These are exact model controls; uniform phase law and global calibration are proved above. They do not resolve signed monomial cancellation or intrinsic literal-one complexity, and no fixed numerical target is run.
+
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
