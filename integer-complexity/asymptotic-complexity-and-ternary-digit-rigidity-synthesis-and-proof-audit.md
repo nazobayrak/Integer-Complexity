@@ -7911,6 +7911,58 @@ For the current ternary denominator-(3,5) symmetric subfamily use d=2,a=2,h=0,n=
 **4. Matched exact controls.** Compute integer Catalans through1600 via Cat_0=1,Cat_(j+1)=Cat_j*2(2j+1)/(j+2). For B=3,5,7,11,13 and every a=2..1600 independently search a complementary unit pair; all7995 checks pass, including nonunit Cat_a. For each of those bases, d=1..4,a=2..15 with h<d, each n in the displayed window, enumerate unit residues modulo B^rho and verify the permitted count (1 if rho=1, otherwise (B−1)B^(rho−2)); all599 checks match. Independently for each of these599 cases and least exponents s=1,2, generate a synthetic U with unit least coefficient, arbitrary later unit positions through (a+1)s (seed5521, same unsigned32-bit LCG as preceding section, occupy later index when state mod3=0). Recursively compute f_t=U_t−B^(-d) sum f_x f_y by exact reduced rational arithmetic. Check every denominator grid before (a+1)s, the endpoint residue modulo B^rho, and both selected unit-Catalan complementary endpoint residues. All19181 checks in1198 fixtures match. Total27775 exact controls; none are claims of factorability of the synthetic supports. No older proof is deleted: the adjacent digit count and the stronger specific Universal42 closure remain canonical. Uniform ternary exactness gap11 and thirteen still-open Universal42 symbolic groups are unchanged.
 
 
+17.151. Exact raw-depth/divisor state for composite-radix constant forests (24 December 2026).
+
+**Overlap and literature audit at 4362356ce73a007cb27d8ceea3bc68021c804ae1.** Checked THEORY.md (0a566522ade9b791e7daeb5a05b2afcedb003a10), both topical indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), this canonical proof (a685b711d9d7864bd0456d1fcbb5c0e9224432f2) §§17.128,137,140–147,150, digit/shell map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6), ranked residue windows (1432b8b7ea4df15b918179b1df49deea418edafa), weighted normal form (32379f79456f956f1df301500a11161250286c79) and state/reconstruction maps (959509a97cec8a9963960f4d73d6c201d4874a4a,655bf4ce0c512a835a984ef9d64d4792ea0050bd). Primary context: [Altman, bounded-defect polynomials](https://arxiv.org/abs/1603.06122) and [Altman–Arias de Reyna, stability](https://arxiv.org/abs/2111.00671). §17.128 already supplies a finite clipping method for arbitrary radix, §17.140 gives the active-zero constant recurrence with prime-radix reduced-divisor splitting, and §17.147 supplies grammar-level modular raw caps. Strict extension: retain **actual maximum uncollected exponent**, not the reduced denominator, as one additional exact state. Then divisor splitting becomes lossless for every composite radix without enumerating all primitive assignments or using primality of the radix. This is a constant-only algorithm for the specified reciprocal grammar, not a full positive-profile decision or a claimed intrinsic weighted integer-complexity bound.
+
+**1. Depth-state theorem.** Fix an integer radix B>=2 and the compressed active-zero grammar of §17.140. All primitive constants are B^-j, j>=0, all actual zero roots add a strict primitive (j>=1), every intermediate constant is in (0,1], and a positive-root exit or product of such exits is compressed to a reciprocal scale B^-r. Expand the constant without carrying as a multiset of powers B^-j (multiply by convolution of multisets). Write t for its raw count, d for its largest actual exponent, and a=sum B^(d-j) for the positive integer numerator at that exact depth. Thus c=a/B^d but this numerator is deliberately **not reduced**. Define F(z,t,d,a) for a forest with z active zeros and A(z,t,d,a) for one active zero root without an exterior reciprocal scale.
+
+Let d0 be the least radix depth representing c, and w the canonical digit mass of a (the same as the digit mass at depth d0). Every state has
+```
+0<a<=B^d,    1<=t<=min(a,2^z),
+t=w mod(B-1),    t>=w+(B-1)(d-d0).
+A additionally has z>=1, t<=1+2^(z-1).
+```
+For the depth lower bound, carrying the raw multiset to canonical digits takes exactly (t-w)/(B-1) carries; reverse those carries, each increasing maximum depth by at most one. The t<=a bound holds because every summand of a is a positive integer. For arbitrary bags of t reciprocal terms (ignoring the tree grammar), these conditions except the z caps are also sufficient at the specified depth: split a deepest canonical token d-d0 times to reach depth d, then continue splitting any token above depth d until the target count is attained. At the final all-depth-d bag the count is a, and each split increases the count by B-1. Retaining the maximum depth is automatic once first attained, including d=d0. Thus these inequalities are sharp raw-bag tests, not a replacement for the structural recurrence.
+
+**2. Exact decision and reconstruction.** Use invalid-state rejection above and the recurrences:
+```
+F(0,t,d,a) iff t=1 and a=1.
+A(0,t,d,a)=false.
+A(z,t,d,a), z>=1:
+    for 1<=j<=d, 0<=e<=d, max(j,e)=d:
+        b0=a-B^(d-j)
+        if b0>0 and B^(d-e) divides b0:
+            accept if F(z-1,t-1,e,b0/B^(d-e)).
+F(z,t,d,a), z>=1:
+    for 0<=r<=d:
+        accept if A(z,t,d-r,a).
+    for 1<=z1<z, t1 divides t, 0<=d1<=d, a1 divides a:
+        accept if F(z1,t1,d1,a1)
+              and F(z-z1,t/t1,d-d1,a/a1).
+    reject otherwise.
+```
+Divisor enumeration may restrict a1<=B^d1 and a/a1<=B^(d-d1). No factorization assumption about B is used. The A update is exactly the multiset union of its root primitive at depth j with its child forest at depth e, expressed at their maximum d. The first F update shifts every raw exponent by r, so the exact-depth numerator is unchanged. The binary product update convolves two nonempty bags: their maximum exponent is exactly d1+d2 because both maximal-exponent terms exist and are positive. Their unreduced numerators multiply exactly. That last identity is the reason the reduced-denominator obstruction disappears. At any fixed z only F-to-A calls keep z; all A-to-F and binary product calls decrease it. Thus memoization terminates. For a given c,t only d0<=d<=d0+(t-w)/(B-1) need be considered, and the corresponding numerators are forced. All operations are exact integer arithmetic; trial divisors suffice even without a fast factorization oracle. The minimum active-zero price follows by scanning z from ceil(log2 t) for a forest (or the rooted cap for A) and finite allowed t under any supplied upper budget. Store successful transitions to return an expression; cache failed states to certify impossibility.
+
+Necessity follows from cutting an actual active skeleton at its first zero root, outside scale or a binary split of its active components. Sufficiency follows by induction, using the same constructions as §17.140: realize a reciprocal exit by a positive-shift monic binomial (or empty forest for exponent zero); concatenate products with degree supports separated by appropriate variable substitutions; add the strict constant at a zero root. The intermediate constant check a<=B^d ensures positivity and the coefficient cap at that root; separated supports ensure the cap in products. No actual zero count is added by the positive-root exits. This constructs the required constant profile without claiming that a separately prescribed full polynomial can be realized. If an actual fixed degree support is required, the coefficient-path/position machinery is still necessary.
+
+For example B=4, two one-active-zero factors each of constant 1/4+1/4=2/4 produce c=1/4, t=4, z=2, d=2, a=4. Their least radix depths are both one while the product's least depth is one, not two. A reduced-depth partition would miss this genuine state. The unreduced split is a1=a2=2, d1=d2=1, which is accepted exactly. Prime-radix §17.140 can remain in use for its cheaper reduced-state implementation; the present theorem can additionally report the entire uncollected-depth spectrum even there.
+
+**3. Exact resource refinements.** A finite menu of permitted zero primitive exponents or aggregate scales can be enforced by restricting j or r in the recurrence. Any prescribed additive cost on these compressed grammar events and on the binary product nodes can be minimized by replacing Booleans with min-plus values (base costs specified; impossible values +infinity), with exactly the same proof. This is exact for the *declared compressed grammar*; an exit aggregate with an arbitrary fee must not be identified with actual leaf/operation costs of all its possible uncompressed realizations. If the true exit price is supplied as a separate optimal-cost table, substitute that table for the aggregate-scale fee. The nonnegative support construction likewise does not produce a minimal degree or minimal intrinsic one count.
+
+**4. Exact controls.** Independent forward enumeration stored the full sorted raw exponent bags, not just the four integers. Starting from one-term bags [0],...,[D], generate A_z by adjoining one j in [1,D] to a bag of F_(z-1); generate F_z by shifting A_z by every admissible r and by convolving every pair F_i,F_(z-i), 1<=i<z. Discard bags with max>D or sum B^(D-j)>B^D. Deduplicate bags literally. Project to (t,d,a) only after generation, and compare every Boolean decision in both A and F against membership of that projection, over 0<=z<=Z, 0<=d<=D, 1<=a<=B^d, 1<=t<=2^z. The table is:
+```
+B    Z  D   tested states  accepted states  mismatches
+2    4  5            3906              621           0
+3    4  4            7502              495           0
+4    4  4           21142              568           0
+6    4  3           16058              210           0
+10   3  3           33330               93           0
+total                 81938             1987           0
+```
+This is finite matched replay; the general necessity/sufficiency proof is above. Existing 41-term universal and gap+11 theorems are unchanged, as are the 13 open Universal42 symbolic groups. This closes the algorithmic composite-radix caveat in §17.140, not a numerical exponent problem.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
