@@ -2948,6 +2948,59 @@ The normalized power sum is B_alpha/B_1^alpha and the maximum atom is (1+q)/B_1.
 
 **Transfer boundary.** This provides the previously missing leading coefficient for finite-order resource collisions/entropies under a verified common phase and exact supplied affine/congruence cells. It handles coincident arithmetic phases, distinct affine spans and nested rank strata without double-counting. It is not a proof that unrestricted arithmetic formula reachability is semilinear, or an intrinsic integer-complexity lower bound.
 
+
+## Stratified Shannon constants and optimal mixed-rank resource lists (24 December 2026)
+
+**Overlap and literature audit at c307854a70acf7eaea38d03af1b6780faa306cb2.** Checked THEORY.md (04bd76af5de8afac8f4eec0c07eb292cca7b1660), both topic indexes (b70933db8e5da7efa6a17394567de4e3cfd70a4a, 4402ce55a2b2423c89ae5041231e53142ad81d1c), exact state/feasibility (959509a97cec8a9963960f4d73d6c201d4874a4a), structural-divisibility/reconstruction (655bf4ce0c512a835a984ef9d64d4792ea0050bd), critical precision (e87f9c8d7b83156fd0c6e5e7a175d75a81e5030b), and the canonical weighted proof (5be530dd5bf8e5826de7442a2f5d682cae8df2f5), specifically the individual entropy/list laws, varying-mixture rank theorem and immediately preceding tied-phase power theorem. The previous Shannon mixture theorem gives only a bounded remainder; the previous list theorem is for a single cell (or one overwhelmingly dominant cell). This is a strict synthesis giving the *exact* finite entropy correction and the entire mixed-rank list-capture staircase. Related primary literature: [Wu–Verdú, Rényi Information Dimension](https://www.stat.yale.edu/~yw562/reprints/renyidim.pdf) for mixture information dimension, and [Vigneaux, On the entropy of rectifiable and stratified measures](https://arxiv.org/abs/2306.00305) for entropy of geometric strata and the entropy chain rule. The discrete lattice-class corrections and varying arithmetic-model list law below are derived from our established local estimates, not claimed as priority over general information or stratification theory.
+
+**Setup.** Retain the exact finite disjoint affine/congruence input cells and fixed common viable phase of the preceding theorem. Write p_R for the projected output distribution, I for the latent cell index, and w_i,R for its weight. Let D be the cells with positive limiting weight a_i; all others have exponentially small or O(1/R) weight and each H(p_i,R)=O(log R). The phasewise count gives w_i,R=a_i+O(1/R) for i in D. Partition D by identical projected optimal affine spans S_i, and let G denote a group, r_G its tangent rank, A_G=sum_(i in G) a_i. Refine the image lattices to their common intersection L_G, using the common translation and phase of the preceding tied-power theorem. Let g_i^G(c,t) be its normalized mixed class/spline density on the common refined class lattice and L_G-normalized volume space. Define the **unnormalized** density
+```
+G_G(c,t)=sum_(i in G) a_i g_i^G(c,t),    sum_c int G_G=A_G.
+```
+For all integrals below a rank-zero tangent is a singleton with measure one. Write S(G)=-sum_c int G log G, even for an unnormalized density, and define 0 log 0=0.
+
+**Exact Shannon constant and latent information.**
+```
+H(p_R) = (sum_G A_G r_G) log R + sum_G S(G_G) + o(1).
+I(I;Y_R) -> sum_G S(G_G) - sum_(i in D) a_i S(g_i^G).
+```
+The second expression equals H((A_G)_G) plus the weighted within-group Jensen–Shannon information of the refined class/spline mixtures. In particular the affine-span group can be decoded from one exact output with error tending to zero, but the original cell label within a coincident group need not be identifiable. Rare cells with vanishing weights contribute neither a rank coefficient nor a finite Shannon correction even when they dominate the min-entropy.
+
+Proof. The finite label entropy identity bounds the change from dropping and renormalizing the vanishing-weight cells by their total weight times the individual O(log R) entropy bounds, plus O(epsilon log(1/epsilon)) for the binary selector, where epsilon=O(1/R). Both terms vanish. Inside a surviving group, jitter the normalized conditional output onto the common class-specific cells of L_G/R. Its density converges almost everywhere to G_G/A_G and is bounded by the integrable exponential envelope established in the individual and tied-power laws. The entropy integrand is dominated by a constant times the square root of that envelope. Hence
+```
+H(Y_R|G) = r_G log R + S(G_G/A_G)+o(1).
+```
+To decode G, take bounded macro/class cores for each group as in the preceding tied-power theorem. Restrict the cores to distinct sets by assigning every overlap to the smallest tangent rank (breaking equal-rank ties in a fixed order). For a larger-rank conditional law, a smaller-rank core has O_M(R^r_small) atoms with O(R^-r_large) mass each. The lost conditional mass tends to zero. For different equal-rank affine spans, the overlapping core in one span is contained in a shrinking neighborhood of a strictly lower-dimensional intersection, or is eventually empty. Dominated convergence using its jittered density makes that loss tend to zero too. Let the core bound M grow after R. The total decoding error tends to zero. Since the group label is finite, its conditional entropy given the output tends to zero (binary error entropy plus error probability times log(number of groups), by conditioning on the error indicator). The Shannon chain identity is therefore additive across the distinct groups, including the finite label entropy. Replacing the group weights by A_G changes the rank term by O(log R/R), and
+```
+H((A_G)_G)+sum_G A_G S(G_G/A_G)=sum_G S(G_G).
+```
+Finally subtract sum_i w_i,R H(p_i,R) from H(p_R). Refinement leaves an individual cell's entropy correction invariant: the m_i class copies increase discrete class entropy by log m_i, while the normalized volume density rescales by m_i and decreases differential entropy by log m_i. This establishes the stated information formula without equating a common-lattice class with a hidden original cell label.
+
+**Mixed-rank optimal list theorem.** Let B_R(k)=max_{|E|<=k} Pr(Y_R in E). For any positive integer r, and k_R/R^r->s with 0<s<infinity, define the disjoint mixed-volume space Q_r as the union of the rank-r groups' class/volume spaces, equipped with their respective L_G-normalized measures. Write g_r on Q_r for G_G on each group, and M_r(s)=sup_{measure(E)<=s} int_E g_r (equivalently the integral of the decreasing rearrangement over [0,s]; zero if no such group). Then
+```
+lim B_R(k_R) = sum_(G:r_G<r) A_G + M_r(s).
+```
+Thus each rank threshold has its own capture curve; lower ranks consume o(R^r) list entries and higher ranks contribute vanishing mass. In particular the smallest rank with cumulative limiting mass strictly exceeding a desired capture fraction determines its list exponent, provided the fraction is strictly above the preceding cumulative mass. At boundary fractions the theorem alone does not determine a finer scaling; s=0, diverging s, and rank-zero discrete quantiles should not be inferred by substituting into this fixed-positive-s statement.
+
+Proof. Removing cells of vanishing weight changes any list mass by o(1), uniformly over lists. For r_G>r, the individual maximum-atom bound gives O(k_R/R^r_G)=o(1), and the number of groups is finite. For smaller ranks collect the entire bounded cores, which cost O_M(R^(r-1)) entries and capture arbitrarily close to their total mass as M grows. For groups of the chosen rank, use the disjoint-core construction above: their overlap errors tend to zero in probability. On each group's jitter space every exact output atom has measure R^-r; its unnormalized jittered density is R^r times its probability, converges in L1 to G_G by dominated convergence, and has the stated exponential bound. The union density on the disjoint group spaces tends in L1 to g_r; deleting same-rank overlaps changes its total mass by o(1), after taking M large. Thus the resulting uniform list objective differs by at most the L1 error from the continuum density objective. For the upper bound every k_R-cell list has measure at most k_R/R^r. For the lower bound, the exact jittered density is constant on cells of equal measure, so taking the highest-density cells is optimal among all sets of measure floor(s R^r)/R^r (a partial final cell changes the value by O(R^-r)). The decreasing-rearrangement integral is continuous in positive s because g_r is integrable and bounded. Including the o(R^r) lower-rank entries does not alter s; let the core truncation mass tend to zero. This proves the formula, using exact lattice membership and not just weak convergence of scaled outputs.
+
+**Sharp two-rank fixture with true overlap.** For nonnegative integer x,y,z,w and selector t define exact disjoint input cells (both dimension one):
+```
+t=0: x+y=N, z=w=0;
+t=1: x=y=0, z+w=N.
+```
+Use weight q^(x+y+z+w+t), q=1/p, p prime, and output Y=x. Both cells have leading dimension one, equal exponential cost, weights a=1/(1+q), b=q/(1+q), projected ranks one and zero. The first conditional law is uniform on {0,...,N}, the second a point at zero. Exact output p_0=b+a/(N+1) and p_j=a/(N+1) for 1<=j<=N. Thus
+```
+H(Y)=a log(N+1)+H(a,b)-p_0 H(b/p_0,(a/(N+1))/p_0),
+B_N(k)=b + a min(k,N+1)/(N+1),   k>=1.
+```
+In particular H(Y)-a log N->H(a,b) (both normalized group splines are constant one), I(t;Y)->H(a,b), and B_N(floor(sN))->b+a min(s,1) for s>0. The rank-one list has an atom-mass intercept b, even though the mean information dimension a is strictly between zero and one and the max atom stays bounded away from zero. For coincident affine groups, the immediately preceding parity example instead has a single rank with Shannon correction -log 2+H(class vector); the cell label is not decoded perfectly. These distinguish rank averaging, coarse geometric strata, and the exact residue class corrections.
+
+**Controls.** For p=2,3,5,7 and N=4,8,16,32,64,128 independently enumerate every input state in the two-rank fixture with integer relative weights p and 1. For list lengths 1,2,3,floor(N/2),N,N+1,N+2, sort the exact output weights and verify the displayed list formula (168 integer comparisons). Compare output entropy from the enumerated distribution with the exact chain formula (24 numerical comparisons, maximum absolute difference 7.993605777301127e-15). All 192 matched. The general result follows from the preceding proved local bounds and the disjoint-core argument, not from these finite controls.
+
+**Scope.** This is a resource-information and compression theorem for supplied exact finite affine/congruence state models with compact optimal faces, uniform local envelopes and a verified common phase. It does not assert that unrestricted arithmetic trees admit such models, that arbitrary integer complexity can be computed by a list of this size, or any polynomial algorithm for general integer complexity.
+
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
