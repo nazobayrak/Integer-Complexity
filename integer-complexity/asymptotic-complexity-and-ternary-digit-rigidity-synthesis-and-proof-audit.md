@@ -2732,6 +2732,92 @@ The first two of these need budget12/8 refinements; the others use the reduced b
 
 
 
+
+17.51. Three-dimensional exact interval signatures and nonsaturated token ceiling (24 December 2026).
+
+**Overlap audit at 213e782b7e8ad24c26f357e73301b70dc5bb6abf.** Checked THEORY.md, integer-complexity/index.md, canonical §§17.21–22,31,42–46,49–50, sparse-digit/cube rigidity, fixed-defect ranks, ranked residue windows, canonical ternary digit map and weighted normal form. The finite e<=2 arrangement screen and its partial token prices in §17.46 are prior, as are the unrestricted and bounded interval monoids, free-support/token joint envelope and the one-binomial and small-product exclusions. This section replaces the large rational grid by a finite vertex-barycenter replay for three intermediate positions, proves a sharp *second* total-token ceiling and uses both to close another budget-37 pair and tighten two others. General rational hyperplane arrangements are standard (Stanley [lecture notes](https://math.mit.edu/~rstan/arrangements/arr.html)); the ordinary cost background remains Altman [1603.06122](https://arxiv.org/abs/1603.06122) and Altman–Arias de Reyna [2111.00671](https://arxiv.org/abs/2111.00671). The specific incidence signature and budget constraints here are strict extensions of our previous symbolic screen. No ordinary 39-term theorem or numerical exponent certificate yet.
+
+**Exact e=3 signatures without a denominator-grid scan.** Use the full arrangement of §17.46, including simplex boundaries, ordered 1<x1<x2<x3<2. Every face closure is a compact convex polytope. If its dimension is d in {0,1,2,3}, it contains d+1 affinely independent vertices; their barycenter is in its relative interior because a proper supporting hyperplane containing their barycenter would contain every chosen vertex. Thus enumerate all intersections of three independent primitive integer hyperplanes within the *closed* simplex, retaining their exact rational coordinates as vertices. Take the barycenters of every combination of one through four distinct vertices of this global list, rather than determining which belong to each face: the set is finite, contains a sample of every feasible face, and any extra barycenter that satisfies strict order is itself an actual admissible normalized exponent tuple. Dependent combinations can be included harmlessly. For each strict sample compute the §17.46 signature of its ordered first-interval pair histogram. Hence the replay is exhaustive even on singular collision faces, contains no fictitious signatures and introduces no degree bound.
+
+Exact Cramer's-rule enumeration produces 40 distinct primitive hyperplanes, 71 distinct vertices in the closed simplex, with reduced coordinate denominator list {1,2,3,4,5,6,7,8,9,10,11,12,15}. Use their common denominator 27720 to add coordinates as integers; a barycenter of m vertices then has denominator 27720*m. The counts:
+```
+m chosen vertices        combinations      satisfying strict order
+1                             71                    33
+2                           2485                  2128
+3                          57155                 55527
+4                         971635                966818
+```
+The resulting samples have exactly 178 distinct incidence signatures. Reproduction pseudocode:
+```
+forms={x_a+x_b:0<=a<=b<=3} union {4-x_i:1<=i<=3} union {2,3}; x0=1
+planes=primitive nonconstant pairwise equalities of forms
+        plus simplex boundary planes
+vertices=unique rational solutions of every independent triple of planes,
+         retaining 1<=x1<=x2<=x3<=2
+for m=1..4 for m-element subset of vertices:
+  y=mean(subset); if 1<y1<y2<y3<2:
+    histogram of all ordered pair sums of (1,y1,y2,y3)
+    collect (count at3, counts at4-y_i, sorted counts at other distinct sums in (2,3))
+```
+This is the same mathematical certificate as §17.46's arrangement argument but an exact replay of dimension three that avoids the much larger uniform denominator grid. The resulting signature table applies universally to the bounded coefficient rows of that section.
+
+For the residual budget-37 pairs, use each of these signatures to enumerate allowed second-interval, third and fourth states, and the associated joint partial (support,positive canonical token mass) vector. The exact passing-choice counts and nondominated lower vectors at e=3 are:
+```
+p,q;u,v      choices       nondominated (S,w+)
+4,5;80,241      0            none
+3,5;20,223      6            (12,24)
+3,5;26,191      0            none
+3,5;23,151      8            (12,14)
+3,5;10,233      0            none
+3,5;11,232     70            (11,18)
+```
+In particular (26,191) requires at least four intermediate exponents. Replacing only e=3 in the §17.50 joint sieve by the exact table (retain the relaxed monoid for larger e) drops positive-branch budget/token rows for (20,223) from24 to20 and for (26,191) from17 to3; the other row counts are unchanged. The three for 26/191 are, in order b,k0,x1,x2,h,l,M1,M2,eCap:
+```
+1,1,1,7,1,5,2,16,4
+2,2,1,6,1,4,2,16,4
+2,2,2,5,2,2,2,16,7
+```
+In the last row the support-two child is binomial and has two uncollected constant tokens, of even canonical mass parity. At least five early unit coefficients are required, so one is exclusive to its opposite factor, forcing the binomial constant to be one. That has odd mass, impossible. Thus only the first two rows remain. These are not yet excluded.
+
+**Sharp nonsaturated total-token ceiling.** In the positive normalized addition/product grammar of §§17.21,31, at budget b>=2 the total uncollected token count D either attains 2^b or obeys
+```
+D<=3*2^(b-2).
+```
+Proof by induction. At budget zero the only reduced expression is a monomial with one token; at budget one the token count is at most two (the nonmaximal case at most one). Monomial shifts and efficient scalar normalization preserve counts. If a terminal or maximal outer addition supplies q>=1 tokens costing at least q then
+```
+D<=2^(b-q)+q <= 2^(b-1)+1 <= 3*2^(b-2)
+```
+for b>=2. The middle inequality follows, for instance, by decreasing differences in q or comparing all integers 1<=q<=b. If the root is a product with positive child budgets x,y summing to <=b, unused budget gives D<=2^(b-1); else a nonsaturated child of budget>=2 and the induction bound give the stated bound after multiplication by the other child's 2^budget. If a nonsaturated child has budget one, its count<=1 gives D<=2^(b-1) as well. Budget-zero products are just monomial scalings. The only remaining case is that all branches saturate their budgets in products, down to budget-one binomials. Thus equality D=2^b requires a product of b budget-one binomials, up to monomial shifts/scalar normalization. The nonsaturated ceiling is sharp as a *free supplied count*: a two-addition spine with three tokens multiplied by b-2 independently chosen one-token binomials has exactly 3*2^(b-2) raw tokens.
+
+If the normalized polynomial has constant exactly one and some nonintegral coefficient, the saturated case is impossible: positive constant eliminates overall monomial shift and forces every binomial factor to retain a positive constant. Each child's normalized constant <=1, since normalization makes its leading coefficient one and that constant occurs along with the other leading coefficients among nonnegative terms of the final product. More explicitly, positivity and the common weighted leading normalization imply every supplied child coefficient <=1 by the global normalized cap. Their constants multiply to one, hence all equal one. Then every coefficient is integral. We may therefore use D<=3*2^(b-2) instead of 2^b in this case. In zero-constant branch applications below we shift the positive polynomial by its first exponent to obtain normalized constant one, which preserves its budget and raw token count. This is a sharp-gap bound on supplied positive formulas under the stated normalization, not on general arithmetic circuits or arbitrary weighted fees.
+
+**Both residual zeroed-branch modes fail.** For (3,5;20,223) at x<=8, constant 20/27 has digit mass four. For (3,5;10,233) at x<=6, constant 10/27 has mass two. In each zeroed mode the remaining positive polynomial uses budget <=4. Its coefficient at s is one, whereas at 2s it is 8/9 strictly fractional. Shift by s; the resulting normalized polynomial has constant one and a fractional coefficient. By the nonsaturation theorem it has at most 12 total raw tokens, so its canonical mass across the original positive coefficients is also at most 12 and its positive support at most 12 (we conservatively keep the old total support cap17 below).
+
+For these pairs, evaluate the exact e<=2 signatures and the §17.50 lower partial mass formula with bounded monoid for e>=3, requiring simultaneous support S<=17. The minimal positive mass over remaining passing choices (infinity for no compatible lower state):
+```
+e       0  1  2   3   4   5   6   7   8   9  10  11  12  13
+20,223  -  -  23  16  19  15  17  -   13  14  15  16  17  18
+10,233  -  -  -   -   20  18  -   -   15  16  17  18  19  -
+```
+The table uses the relaxed e=3 row for conservatism. Larger e violate S>=e+4. Every finite lower mass is greater than12. To reproduce each e>=3 entry take the e-fold increment set of §17.49, iterate m<=e and all third/fourth row choices, compute the support lower bound of that section and mass lower bound of §17.50 for the same choice, retain S<=17 and minimize mass. Thus the old support-only zero-branch modes are rigorously eliminated. No assumption about exact cancellation or attaining a joint envelope is used.
+
+**Closing (3,5;10,233), x<=6.** Its only retained positive-chain row in §§17.49–50 has b=k0=1, child budgets 1+4, both constant-token counts one, M bounds2,16 and early cap e<=7. The exact e<=3 signature screens are empty, so 4<=e<=7. Write branch (X^r+gamma)H, H budget<=4. The early unit coefficients force gamma=1 as in §17.49. (The canonical two-token constant 10/27 forces H constant 1/3 or1/27, but only positivity is needed.) For each intermediate z the second-interval ordered count at s+z is 2..e+1<=8, and the A numerator there is 9-n in [1,7], strictly fractional. The third A numerator (5-m) and all possible fourth A states are strictly below9; the unrestricted fourth-interval test in §17.42 in fact forces fourth A=1/9. Also the cross sum at 2s+z from 2s,z alone is144>30=(2187-9*233)/3. Apply the binomial-position obstruction of §17.49: r cannot be in [s,2s], at3s or at any s+z. Hence H inherits all e+1 early coefficients one, the 2s coefficient 8/9, and all e positive fractional s+z coefficients. Their canonical token masses alone total at least (e+1)+4+e=2e+5>=13, and its positive constant adds at least one more. Therefore H has at least14 raw total tokens. By the nonsaturation ceiling at budget4, its count must be16, and H is a product of four budget-one binomials of positive constants. Since H inherits the least positive exponent s, none of these binomial degrees is smaller than s; there are at most four distinct occupied indices in [s,2s), all from individual binomials, since sums of two degrees are >=2s. But H has e+1>=5 such occupied indices. Contradiction. This closes the sole positive-branch mode, and the preceding proof closed the zeroed mode. The 10/233 group is entirely excluded through x=6.
+
+**Two further saturated rows removed for (3,5;11,232), x<=6.** Among its five retained positive-branch rows after §17.50, consider outer b=k0=2 with child counts h=l=1, budgets either1+3 or2+2. The constant product is a single power of three eta, and two outer tokens complete the canonical mass three of 11/27. There is no carry, so eta is 1/3 or1/27. The actual e=0 screen is empty, and e<=3 by the early cap. Positive raw count at most15: product total count<=16, constant count1. The exact e=1 lower mass is15, e=2 min18, e=3 min18. Thus e=1, moreover the exact joint capacity forces full saturation D1*D2=16. Both factors are products of one-token binomials by the preceding theorem, so the whole branch is a product of four. If eta=1/27 it is excluded by §17.50's small-product obstruction. If eta=1/3, two early coefficients one still require a singleton group since two powers of three cannot sum to one and two disjoint nonsingleton groups would require at least six factors. That singleton has its opposite constants all one; its own constant is eta=1/3. To achieve the second coefficient one the three remaining binomials must all have their degree equal to the second occupied early index. The sole exact e=1 signature passing for this pair has m=1, so its two early indices are s,z=3s/2. If the singleton has degree s and the triple degree z, no term can appear at 2s. If the singleton has degree z and the triple degree s, the coefficient of 2s is 3*eta=1. Neither equals A_2s=8/9. This eliminates both two-token-outer rows. The other three positive-chain budget/token rows for this pair are not settled by this proof.
+
+**Current endpoint and next obligations.** Only five distinct peak rows remain at budget37:
+```
+(19,12,6,4,5,80,241)
+(23,8,6,3,5,20,223)
+(23,9,5,3,5,26,191)
+(24,7,6,3,5,23,151)
+(25,6,6,3,5,11,232)
+```
+All are now **positive-branch modes beneath an outer constant-addition chain**; no remaining spine, outer product or zeroed branch. Their retained positive-branch row counts after the current screens are 37,20,2,18,3 respectively (prior to any further exact token partition filtration). The 38-term theorem remains the universally proved endpoint. The 178 exact three-dimensional signatures, stronger free-token ceiling and reduced mode list are general symbolic advances and do not settle the full next budget. No ordinary fixed numerical exponent was evaluated.
+
+
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
