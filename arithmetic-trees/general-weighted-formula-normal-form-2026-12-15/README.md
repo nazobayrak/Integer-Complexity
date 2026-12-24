@@ -3532,6 +3532,83 @@ Indeed K^alpha=N^2 (log log N)/(log N) K^gamma, while bulk asymptotic is N^2(log
 
 **Controls.** For N=16..512 by doubling and s in {.0001,.001,.003,.01,.025,.05,.1,.2,.5,.75}, independently count grid entries ij/N²<=s via exact integer/rational row floors; compare to s+s log(1/s). All60 satisfy discrepancy<=2/N (maximum scaled discrepancy1.937), as required by monotonicity. At shifted third-order window for N=64..1024 by doubling, q=.5,1,2 and gamma=-1,0,1, compute45 direct power brackets. For q=1,gamma0 the point weights at N64 and1024 are .549307 and .599606, with asymptotic .742626; convergence is very slow due to log alpha, not a finite equality. The exact integral proves the prefactor; no extrapolation from these controls is used as proof. Existing weighted resource theorems preserve phase and positivity assumptions, and no implication to intrinsic literal-one complexity or fixed-exponent certification is asserted.
 
+
+## Monomial deficit mixtures: exact power-log constants, Dirichlet escape and Gamma boundary law (24 December 2026)
+
+**Overlap and primary-literature audit at 7b9789e202602c5df86f742a875b01d6f5e357f7.** Checked THEORY.md (33c4285301ef97572ef5a93e3a943430ec4520be), this weighted canonical file (549fb756f5e8c44a00b81b2ea8c77369c295ab17), both indexes (b70933db8e5da7efa6a17394567de4e3cfd70a4a,4402ce55a2b2423c89ae5041231e53142ad81d1c), state and reconstruction maps (959509a97cec8a9963960f4d73d6c201d4874a4a,655bf4ce0c512a835a984ef9d64d4792ea0050bd), critical precision (e87f9c8d7b83156fd0c6e5e7a175d75a81e5030b) and profinite lifting (f4c4eb87676bea0e8bfa34704716542ef306c33d). The three preceding Rényi sections prove rank-amplitude competition, conditional Laplace prefactors and general semialgebraic power-log exponents, including the concrete mixed slice 1-xy and its third-logarithmic crossover. The new result solves an entire anisotropic monomial-deficit class, including its exact asymptotic constants, local *joint* scaled law and integer-grid realization. Compare [Cluckers–Miller, stability under integration](https://arxiv.org/abs/0911.4373) for the general power-log context, [Cluckers et al., power-constructible Fourier/Mellin transforms](https://arxiv.org/abs/2308.15958), and [Barroero–Widmer, definable lattice estimates](https://arxiv.org/abs/1210.5943) for uniform grid counting from the preceding section. The probability change of variables used below is elementary; no literature priority claim. The theorem concerns a declared positive source-fiber counting model, not unrestricted literal-one complexity or a fixed exponent.
+
+**1. Exact anisotropic local amplitude and its threshold.** Let k>=1, a_i,b_i>0 be fixed real parameters, and use the product probability measure on x in (0,1)^k with marginal densities b_i x_i^(b_i-1). Set
+```
+P=product_i x_i^a_i, f=1-P,
+lambda_i=b_i/a_i, lambda=min_i lambda_i,
+I={i:lambda_i=lambda}, m=|I|, J=complement I,
+A=lambda^m/(m-1)! * product_(j in J) lambda_j/(lambda_j-lambda).
+```
+For escort power alpha>0 use the probability law proportional to f^alpha against this reference measure and normalizer Z_alpha=E(f^alpha). Then as alpha grows,
+```
+Z_alpha ~ A Gamma(lambda) alpha^(-lambda) (log alpha)^(m-1).
+```
+Equivalently the unweighted-in-escort-power near-max threshold law in the preceding section is
+```
+Pr(-log f <= t) ~ (A/lambda) t^lambda (log(1/t))^(m-1), t down to0.
+```
+When a_i,b_i are rational, the exponent lambda is rational and log exponent m-1 integral, as expected from the semialgebraic theorem. Here both and the leading constant are explicit. The number of co-minimal exponent ratios, not the ambient dimension alone, determines the logarithmic correction.
+
+Proof of the threshold: z_i=-a_i log x_i are independent exponential variables of rate lambda_i. Write U=sum_(i in I) z_i, V=sum_(j in J) z_j, so P=exp(-U-V), U has Gamma(m,rate lambda) density lambda^m u^(m-1) exp(-lambda u)/(m-1)!, and M_V(lambda)=product_(j in J) lambda_j/(lambda_j-lambda)<infinity. For large s, Pr(U+V>=s) ~ (A/lambda) s^(m-1) exp(-lambda s): apply the exact integer-shape Gamma tail e^(-lambda(s-v)) sum_(i=0)^(m-1)(lambda(s-v))^i/i! when v<=s, divide by s^(m-1)e^-lambda s, and use dominated convergence with dominating constant times exp(lambda V). The remaining v>s term is negligible by some finite exponential moment at lambda+epsilon (if J empty it is zero). The threshold -log f<=t is equivalent to U+V>=-log(1-e^-t)=log(1/t)+o(1), proving the CDF.
+
+**2. Joint boundary law, not just radial concentration.** Under the escort, define
+```
+T_alpha=alpha P,  Z_J=(z_j:j in J),  W=(z_i/U:i in I).
+```
+Then jointly as alpha->infinity,
+```
+(T_alpha, Z_J, W)
+ -> (Gamma(lambda,rate 1), independent Exponential(lambda_j-lambda) for j in J,
+     independent Dirichlet(1,...,1) on the (m-1)-simplex).
+```
+All three blocks on the right are independent; when m=1 the simplex is a point. Convergence for this transformed joint density is in total variation. In particular U/log alpha->1 in probability, so (z_i/log alpha:i in I) converges to the same uniform-simplex direction vector, while fast coordinates z_j remain order one and have the tilted exponential laws above. The limiting escape in the original coordinates is therefore logarithmically anisotropic, e.g. -log x_i/log alpha tends to W_i/a_i for slow coordinates. This explicitly resolves the multi-axis tie that the macro concentration theorem leaves undecided.
+
+For proof, the simplex direction W is independent of (U,Z_J) before tilting: write z_i=u w_i, whose independent equal-rate exponential density times Jacobian u^(m-1) factors into the Gamma density and constant simplex density. The escort weight depends only on U+V, so this independence is exact at every alpha. In the remaining density change variable t=alpha exp(-U-V), hence U=log alpha-log t-V. On 0<t<alpha exp(-V), after removing the positive scale alpha^-lambda (log alpha)^(m-1), the unnormalized density is
+```
+lambda^m/(m-1)! *
+t^(lambda-1) (1-t/alpha)^alpha *
+(1-(log t+V)/log alpha)^(m-1) *
+product_(j in J) lambda_j exp(-(lambda_j-lambda) z_j).
+```
+For alpha>=e the bracket is nonnegative on its domain and is at most (1+|log t|)^(m-1), since V>=0. Use (1-t/alpha)^alpha<=e^-t. This gives an integrable dominating density on (0,infinity) times the positive Z_J orthant, and the pointwise limit is the stated product density before normalization. Dominated convergence proves the constant in part1 and total-variation convergence after normalization. Joint tightness of log T_alpha and V proves U/log alpha->1. This proof includes unequal lambda_i and coincident minima without requiring an isolated nondegenerate maximum.
+
+For explicit integer-n moments (n is an escort order, not a fixed numerical complexity target), the unnormalized moments also have an exact arithmetic representation. Expand (1-P)^n and integrate exponentials:
+```
+Z_n=sum_(h=0)^n (-1)^h binom(n,h) product_i b_i/(b_i+a_i h).
+E[P^q f^n]=sum_(h=0)^n (-1)^h binom(n,h) product_i b_i/(b_i+a_i(h+q)).
+```
+A factor z_j in the numerator multiplies its term by a_j/(b_j+a_j(h+q)); higher nonnegative integer moments insert the corresponding factorial and power. For rational a_i,b_i integer-order integrals and moments are exact rationals. The density proof, not these finite alternating sums, establishes the limits.
+
+**3. Explicit fixed linear-lattice realization and discrete transfer.** Suppose now a_i,b_i are positive integers, R a positive integer, d=sum b_i and a=sum a_i. Make output states consist of i=(i_1,...,i_k) with 1<=i_i<=R and b_i-1 auxiliary output coordinates each in [1,i_i] for coordinate i. (When b_i=1 there are none.) For each output state attach a source cell of a auxiliary input coordinates in [1,R], grouped into a_i coordinates with forbidden box where all coordinates in group i are <=i_i. The allowed fiber is the complement of this box. It is a finite disjoint union of fixed linear lattice cells, according to the first offending coordinate in a fixed order. Its exact count is
+```
+R^a-product_i i_i^a_i = R^a f(i/R).
+```
+There are exactly product_i i_i^(b_i-1) output states above i; this produces the reference weights without inventing a continuous density outside the model. Give all allowed input/output pairs equal weight. On escorting the distribution of individual output states, and aggregating to i, the unnormalized weights are precisely product_i i_i^(b_i-1) f(i/R)^alpha (a common R^(a alpha) cancels). With the product base density normalizer, the continuous tilted law above is the scaling limit. Every count is positive/nonnegative and defined by fixed integer cells; zero counts are excluded.
+
+For alpha=O(log R) tending to infinity, the weighted Riemann sum after R^-d scaling differs from the integral of product x_i^(b_i-1) f(x)^alpha by O((1+alpha)/R): the function is bounded, and each partial derivative on the closed box is bounded by a constant times 1+alpha (alpha>=1). This absolute error is o(Z_alpha) by part1. More precisely jitter each grid atom to its adjacent coordinate cube with independent uniform jitter; the piecewise constant unnormalized density differs in L1 by the same bound, so the normalized laws differ in total variation by o(1). Comparing logarithmic variables at the grid and jitter points poses no boundary problem: the probability that any coordinate is below R^-1/2 is O(R^-1/2/Z_alpha)=o(1) under the continuous tilted law, and the L1 coupling gives the same bound up to o(1) for jitter. On the complement the change in each log coordinate is O(R^-1/2), and in alpha P it is O(alpha/R), since the exponents are positive integers. It follows that the grid-escort transformed (T_alpha,Z_J,z_I/log alpha) converges jointly in distribution to the law in part2. This is stronger than just an asymptotic count of near-max grid points. No inference about intrinsic arithmetic formula cost is licensed by a supplied counting model.
+
+**4. Full crossover with any anisotropic monomial bulk and a singleton.** Add a separate distinguishable output point with source count asymptotic to K R^a for a fixed K>1; for rational K this is realized by a box with one integer coordinate up to floor(KR) and a-1 coordinates up to R. Both bulk and singleton counts are normalized by the same total. Write
+```
+C0 = (product_i 1/b_i) * A Gamma(lambda),  theta=d/log K.
+```
+The bulk/point power ratio, with common R^(a alpha) removed, is the comparison of C0 R^d alpha^-lambda (log alpha)^(m-1) to K^alpha. Thus at
+```
+alpha_R = (d log R - lambda log log R + (m-1) log log log R)/log K + gamma
+```
+with fixed real gamma and R large, the limiting point weight in the escort is
+```
+pi = [K^gamma theta^lambda] / [C0 + K^gamma theta^lambda].
+```
+The log powers follow by direct substitution; floor rounding in the singleton fiber incurs relative O(1/R), negligible at logarithmic orders. Adding any divergent positive/negative shift to alpha_R that is o(log R) forces point/bulk domination respectively. Conditional on the bulk, the joint boundary law of part2 remains unchanged. For a_i=b_i=1 and k=2, lambda=1,m=2,C0=1, this specializes to the earlier 1-xy mixed-cell logloglog crossover, with the additional log-uniform escape direction and Gamma boundary fluctuation. When exactly one minimum exponent ratio occurs (m=1), no third logarithm is needed; when several minima occur, log order changes despite each individual cell being polyhedral.
+
+**Controls.** Exact integer counting of the forbidden box complement via first-violating-coordinate disjoint cells for 556 output coordinate fixtures (four menus, R=2..5), and exact aggregate totals factorized over i via independent product sums, matched on all 16 grids. The finite n-order integrals and first moments were computed by exact rational alternating sums for four menus at n=16,64,256, including lambda=1,1/2,1/3,2 and m=1 or2; for the 1-xy case exact rational finite differences match H_(n+1)/(n+1) for n=0..50. As a numerical illustration rather than proof, at n256 the four means of n P are .83096,.32560,.30545,1.74174 heading toward the respective gamma means 1,.5,1/3,2; the anisotropic fast-coordinate limiting means follow the rate shifts above. Convergence in log factors is slow; no extrapolation used as a proof. All phase, resource and positivity hypotheses of this explicit model are kept separate from ordinary and stable literal-one complexity.
+
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
