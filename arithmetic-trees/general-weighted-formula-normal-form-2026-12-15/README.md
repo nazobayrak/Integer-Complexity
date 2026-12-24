@@ -2115,6 +2115,69 @@ For y-valuation >=N the constraints vanish; for y<N, both other valuations must 
 Independent replay for the last two examples: enumerate all truncated valuation triples 0<=v_i<=N, weighted by (p-1)p^(N-v_i-1) if v_i<N and by one at v_i=N. Apply the respective linear constraints and sum exact BigInt products. For p=2,3,5,7 and N=1..20,29,30,49,50, all 192 counts match the two exact formulas. The analytic formula is proved above; the controls are not its proof. No fixed integer-complexity targets or unsupported cost transfers.
 
 
+## Affine valuation offsets, moving congruence lattices and conditional optimal-face laws (24 December 2026)
+
+**Overlap and literature audit at a3496803b20a932fa3a22a5dd67dffc418e37eae.** Checked THEORY.md, both indexes, canonical state/feasibility and structural-divisibility maps, critical precision, profinite XXI, and the immediately preceding transverse lattice cone theorem, finite multi-resource phase saturation, exact-cost phase fibers and Smith-lattice lifting sections. Previous transverse result treats NP on the full integer lattice, with no precision offsets and no valuation congruences. The following strict extension treats fixed affine offsets and moving full-rank congruence cosets simultaneously, and identifies conditional excess-cost and tangential residue laws. Presburger-definable lattice counts and rational generating functions are classical ([Woods, Presburger arithmetic, rational generating functions, and quasi-polynomials](https://arxiv.org/abs/1211.0020)); fixed-polyhedron rational enumeration is also established ([Barvinok–Woods](https://arxiv.org/abs/math/0211146)). The weighted leading coefficient and independence of the two limiting coordinates are derived here from the existing quotient-face proof. No claim to general cost realizability or all singular polynomial cancellations.
+
+**Affine congruence tail theorem.** Retain the preceding notation: full-dimensional nonempty rational P={v:Bv>=b}, rational linear ell strictly positive on nonzero recession directions, compact optimum F of value tau and dimension d, V=span(F-F), pi the quotient by V and y0=pi(F). Let c be a fixed rational row-offset vector, Gamma a full-rank sublattice of Z^r, and a,z in Z^r. Count the weighted valuation/resource states
+```
+S_N(c,a,z,Gamma) =
+ sum_(v in a+N z+Gamma, Bv>=N b+c) q^ell(v),    0<q<1.
+```
+Define Lambda_Gamma=V intersect Gamma, L_Gamma=pi(Gamma), I the rows tight throughout F, and the transverse polyhedron
+```
+K_c={w in R^r/V : B_i w>=c_i for i in I},
+C_j=vol_Lambda_Gamma(F)
+   * sum_(w in K_c intersect [pi(a)+j(pi(z)-y0)+L_Gamma]) q^ell(w).
+```
+Tautological zero constraints with b_i=0 must either be removed if c_i<=0 or declared infeasible if c_i>0; assume they are removed. An integer M>=1 with M(pi(z)-y0) in L_Gamma exists because V,y0 are rational and L_Gamma is a full lattice. For N=j mod M,
+```
+q^(-N*tau) S_N = C_j N^d + O((N+1)^(d-1))    if d>=1,
+q^(-N*tau) S_N = C_j + O(q^(epsilon N))         if d=0.
+```
+Here C_j is finite strictly positive; vol is lattice-normalized and equals one in dimension zero. In particular neither fixed precision offsets nor full-rank valuation congruence restrictions change the leading exponential exponent or polynomial degree, though they can change the leading constant and its period. The quotient determines a leading-period bound, not necessarily the least period. For rational data and q the constants are computable by rational polyhedron enumeration, with an algebraic phase factor when ell on the coset is fractional. For rank-deficient Gamma or lower-dimensional P the assertion is not made: some phases may become infeasible, or the optimum may change.
+
+**Proof.** All active rows B_i annihilate V. The recession cone of K_c is the former transverse cone K, on which ell is strictly positive except at zero by the relative-interior feasible-direction argument. Nonzero active rows have a common strict positive direction obtained by projecting a direction from an optimal relative-interior point toward an interior point of P. Moving sufficiently far in that direction satisfies any fixed offsets c_i with arbitrarily large slack. Thus K_c is full dimensional and meets every translate of the full quotient lattice (bounded rounding). Its recession cone is pointed and ell-positive, so by vertex/ray decomposition ell(w)>=c_0||w||-C_0 on K_c for fixed c_0>0,C_0. The weighted coset sums converge with exponentially small tails.
+
+Write v=N f+a_w+u, f in relative interior F, a_w any bounded linear lift of w=pi(v)-N y0, u in V. The coset condition on v is soluble in this affine fiber exactly when w belongs to pi(a)+N(pi(z)-y0)+L_Gamma; its solutions are a translate of Lambda_Gamma. The active inequalities are precisely K_c. For an inactive row with delta_i=B_i f-b_i>0, the remaining condition is
+```
+B_i u >= -N delta_i+c_i-B_i a_w.
+```
+Choose alpha=A(||w||+1) large enough for all inactive rows, so |c_i-B_i a_w|<=alpha delta_i. The fiber slice is sandwiched by (N-alpha)(F-f) and (N+alpha)(F-f) when N>=alpha, with the upper containment always. The earlier fixed-polytope, arbitrary-lattice-translate discrepancy bound therefore gives a main count vol_Lambda_Gamma(F) N^d and error O((N+alpha+1)^(d-1)(alpha+1)); dimension zero is exactly one point for N>=alpha. The lattice weight in the fiber is constant q^(N tau+ell(w)). Sum as in the preceding theorem: ell(w)>=c_0||w||-C_0 makes the complementary N<alpha tail exponentially small. This proves the assertions, preserving full affine offsets in the transverse region instead of rounding them away. For computation, K_c plus the rational coset representative is a rational pointed polyhedron; use its homogenized cone's height-one coefficient as before, with any integral basis of L_Gamma. Fixed height and ell-positive recession give a rational series up to the phase scalar. When c or a,z are nonzero, this is a genuine affine-cone section, not in general a translation of K by a single common active-row solution.
+
+**Conditional law and tangential congruence equidistribution.** Sample v from the weighted admissible lattice points with probability proportional to q^ell(v). At fixed N phase, the pair (W_N,v/N) with W_N=pi(v)-N y0 converges to an independent pair:
+- W has the discrete law on the displayed transverse coset in K_c, with probabilities proportional to q^ell(w).
+- the normalized location on F is uniform with respect to relative lattice-normalized Lebesgue measure (a point mass if d=0).
+
+To prove this, for each fixed w the same lattice sandwich shows the fiber's normalized counting measure converges to the uniform measure on F. One can compare fundamental cells intersecting the scaled slice and a bounded continuous test function on F (or on a compact neighborhood); after division by N the lift and boundary discrepancy vanish. The fiber weight is constant. Truncate the transverse lattice at a finite radius, sum its finite set of limits, then remove the truncation with the uniform exponential tail proved above. This proves joint convergence and independence, including the exact limiting law of the additive excess ell(v)-N tau=ell(W_N), rather than just its exponential rate. Because the tail is exponential, all fixed polynomial excess moments converge by the same uniform-tail argument. These statements concern the counted weighted lattice model, not a guessed distribution over optimal arithmetic formulas.
+
+A useful special case separates prime valuation phases in a finite full-rank congruence quotient. On the unrestricted Z^r model with fixed affine c, let Q=Z^r/Gamma. The quotient map Q -> L/L_Gamma is surjective, with kernel Lambda/Lambda_Gamma, where Lambda=V intersect Z^r. Indeed if the projected residue lies in L_Gamma, subtract a Gamma element of the same projection and obtain a vector in Lambda; the kernel and its index follow. Hence each fixed projected congruence class contains exactly J=[Lambda:Lambda_Gamma] ambient classes. These classes have the same transverse coset sum, and vol_Lambda_Gamma(F)=vol_Lambda(F)/J. They contribute identical leading masses. **Conditional on the projected congruence class, the tangential residues are asymptotically uniform** over the J classes, although the projected residues themselves may have strongly unequal leading probabilities. This is the precise scope of equidistribution; claiming independent uniform valuations in all coordinates would in general be false. The full-rank assumption and retained quotient are essential.
+
+**Exact controls and phase examples.**
+1. Affine offset triangle: valuation constraints v1+v2>=N+1, v1+v3>=N, v2+v3>=N, v>=0. The optimum of the underlying P is the former singleton (1/2,1/2,1/2). The active offset admits shift u=(1/2,1/2,-1/2) with ell(u)=1/2; K_c=u+K. For even N, subtract u from integral transverse coordinates to obtain the odd half-integer coset of the preceding triangle, and conversely for odd N. With q=1/p and normalized Haar measure mu_N for independent p-adic valuations,
+```
+q^(-3N/2) mu_N =
+    C_phase - 2q^(N/2+2)-q^(N/2+1),
+C_even=q(3+q), C_odd=q^(1/2)(1+3q).
+```
+The finite correction arises because K has at most one strictly negative coordinate; after the shift the lower bounds on the three coordinates are -(N+1)/2,-(N+1)/2,-(N-1)/2. The geometric tails omitted past these three bounds give the displayed correction. This is exactly a congruence cylinder mod p^(N+1), not mod p^N. Its integer count at depth N+1 is p^(3(N+1)) mu_N. At even N this equals 3p^(3N/2+2)+p^(3N/2+1)-2p^(N+1)-p^(N+2); at odd N it equals p^((3N+5)/2)+3p^((3N+3)/2)-2p^(N+1)-p^(N+2). Independently enumerate all three truncated valuations through N+1 with their exact residue multiplicities and compare. At p=2,3,5,7 and N=1..20,29,30,49,50, all 96 counts match.
+2. Moving parity total: constraints 2v1+2v2>=N and v1+v2 congruent N mod2, v>=0. Here tau=1/2,d=1, projected coordinate y=v1+v2, y0=1/2, L_Gamma=2Z and Lambda_Gamma=Lambda. Normalize vol(F)=1/2. The transverse gap g_j from zero is respectively 0,1/2,1,3/2 when N=0,1,2,3 mod4. The leading Haar coefficient relative to N q^(N/2) is (1-q)^2 q^g_j/[2(1-q²)]. If instead the total valuation is always even, the gaps are 0,3/2,1,1/2. In both cases let T be the first integer >=N/2 of the required parity. Direct convolution gives the exact **true valuation** probability, not a finite residue-cylinder count:
+```
+mu_N=(1-q)^2 q^T [(T+1)/(1-q²)+2q²/(1-q²)^2]
+     = [(p²-1)(T+1)+2]/[(p+1)^2 p^T].
+```
+As exact controls, the difference of this expression at T and T+2 matches (T+1)(1-q)^2 q^T, independently the mass for the single total valuation T; the base probabilities for T=0 and1 are respectively (p²+1)/(p+1)^2 and 2p/(p+1)^2 from the two independent parity distributions. All 96 recurrence controls and eight base checks at the same p range match. This illustrates a leading phase period four, larger than the denominator-two optimal value, arising purely from a moving congruence sublattice.
+3. Tangential parity: v1+v2>=N and v1 even. Here the projected lattice is unchanged (sum coordinate), but the tangential index J=2. Thus the leading probability is half the unrestricted probability. In fact conditioning on v1<N or v1>=N gives exactly
+```
+mu_even=q^N [(1-q) ceil(N/2)+q^delta/(1+q)],
+delta=0 for N even, 1 for N odd;
+mu_all=q^N [1+N(1-q)].
+```
+Their ratio tends1/2 with O(1/N) error. In contrast example 2 has a restriction entirely on the projected lattice, and phase amplitudes genuinely vary. This distinguishes uniform tangential residue fibers from nonuniform excess-cost phases.
+
+**Transfer boundary.** The affine congruence count applies to supplied arithmetic-tree valuation interfaces whose feasibility is expressed by these actual resource inequalities and linear congruences with full-rank lattice and the stated weight q^ell (for Haar independent p-adic valuations normalizing constants must also be included). It allows simultaneous upper-budget and shifted lower-precision rows through arbitrary rational B. It does not certify that such a model describes all attainable expressions, nor apply to a rank-deficient congruence fiber without redoing its dimension and optimum. True-valuation parity constraints need not be finite-depth residue cylinders, as explicitly distinguished in example 2. No direct integer-complexity lower bound or fixed exponent solve is claimed.
+
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
