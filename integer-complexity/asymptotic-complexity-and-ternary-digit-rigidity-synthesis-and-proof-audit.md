@@ -3505,6 +3505,46 @@ Each budget3,count2 factor has possible D=3,4,5,6 by the exact J recurrence. At 
 **Endpoint.** All seven surviving row/constant classes of 17/209 are excluded. Eight peak groups remain, while the proved universal endpoint is still 39 terms. The simultaneous near-unit lemma applies to arbitrary early normalized products and is independent of numeric exponent gaps.
 
 
+
+17.66. Fractional first-coefficient obstruction and all modes of (3,5;8,227) (24 December 2026).
+
+**Overlap audit at d3f7d717047b0380c075b24df319166cbf066c8c.** Checked THEORY.md, both topical indexes, canonical §§17.21,28–31,46,49–65, fixed-defect ranks, ranked residue windows, sparse-digit rigidity, canonical ternary digit map and weighted normal form. Prior §17.65 simultaneous near-unit overlap considered two early occupied indices. New here is the analogous obstruction at a single first positive coefficient and a zero fourth coefficient quotient test, including all outer-product modes of this peak. Background [Altman 1603.06122](https://arxiv.org/abs/1603.06122), [Altman–Arias de Reyna 2111.00671](https://arxiv.org/html/2111.00671v6). This is a strict extension of the degree-independent symbolic split screen, not numerical exponent verification.
+
+The first/second states are (9,18),(7,14), A_s=1,A_2s=7/9. Second-interval states (9-2n,18-4n) n=0,...,4 and third states (5-2m,37-4m) m=0,1,2, are unique when nonempty. For e=0 the third is (5,37), and the fourth state L(R-3*(9*37+18*5+7*14))=L(624)=(0,78): A_4s=0. The coefficient-one cross capacity is48, less than iJ+jI=252 and IJ=98.
+
+**Positive-chain modes.** The conservative constant screen in §17.64 retains the five rows and pairs
+```
+1,1,1,4,1,3,2,4,1        (1,7/27),(1,5/27),(1/3,7/9)
+1,1,2,3,1,3,4,2,1        (1,7/27),(1,5/27),(1/3,7/9)
+2,2,1,3,1,2,2,4,1        (1,2/9),(1,4/27),(1,2/27),(1/3,2/3)
+2,2,2,2,1,2,4,2,1        (1,2/9),(1,4/27),(1,2/27),(1/3,2/3)
+2,2,2,2,2,1,2,4,1        reversed pairs of preceding row
+```
+Each has one child of support cap2, i.e. monic binomial X^r+gamma; H is its opposite child, constant eta>0, support cap <=4. At e=1 there are two early units, so at least one is exclusive to H and forces gamma=1. Every s+z has state (5,10), hence A_(s+z)=5/9. The position test of §§17.49,65 excludes r in [s,2s), at2s or at3s, and at s+z (cross252>48). Thus H inherits s,z,2s,s+z, all positive with the latter two fractional, plus its constant and separate later leading, exceeding cap4. For e=0, gamma=1 and r>s, positivity and absence of other early indices imply r>=2s. At r=2s, A3>=1 is impossible; at r=3s, A4>=1 is impossible. Thus H inherits s,2s,3s, the last fractional, and needs at least five terms. At gamma=1,r=s, write H_j=H_(js). Coefficient matching gives H_1=1-eta, H_2=eta-2/9, H_3=7/9-eta. But eta<=8/27<7/9 and A4=0 forces H_3=0, impossible.
+
+For any gamma<1, r=s is necessary when A_s=1 because r>s forces A_s<=gamma<1. The four exact coefficient equations at e=0 are
+```
+gamma H_1+eta=1
+gamma H_2+H_1=7/9
+gamma H_3+H_2=5/9
+gamma H_4+H_3=0
+```
+Nonnegativity gives H_3=H_4=0, H_2=5/9, H_1=7/9-5gamma/9, so eta=1-7gamma/9+5gamma^2/9 is necessary. Orient each of the above pairs so gamma is the support-two child's constant; for gamma<1 the distinct pairs (gamma,eta) are
+```
+(1/3,7/9),(7/27,1),(5/27,1),(7/9,1/3),
+(1/3,2/3),(2/9,1),(4/27,1),(2/27,1),(2/3,1/3).
+```
+None satisfies the displayed quadratic identity (direct rational substitution); hence all positive-chain modes fail.
+
+**Outer-product modes.** These are genuinely different from the positive-chain proof. The 22 outer rows of §17.58 have constants in either orientation (1/3,8/9) or (2/3,4/9). To reproduce the possibilities, split p=3 into positive denominators p1,p2, split u=8 into positive numerator factors prime to3, require each constant <1, sum>=A_s=1, then use the joint screen. In the first case the child of constant1/3 has budget <=2 and t=1; in the second both child budgets <=4 summing <=6, their canonical masses two and raw counts even. These facts follow directly from the outer row enumeration; a superset allowing every such budget and parity suffices below.
+
+For (1/3,8/9), write F constant1/3, H constant8/9. The first-coefficient equation (8/9)F_s+(1/3)H_s=1 requires F_s>=3/4. At F budget<=2,t1, D<=4. If binomial, its positive exponent must be s (otherwise F_s=0), then F_s=1,H_s=1/3; the second coefficient would be A_2s=H_s+(1/3)H_2s<=2/3<7/9. If D=3, F has one additional pure reciprocal positive coefficient and its separate leading term; the first coefficient must be one because it is >=3/4. The only remaining positive exponent, at the leading term, either is2s or is not. At2s it makes A_2s>=8/9>7/9. Otherwise F_2s=0, forcing H_2s=4/3 as before. If D=4, saturation forces F=(1+X^r)(1/3+X^d) (constants product1/3). To have F_s>=3/4, d=s and r>s, since r=s=d would give coefficient4/3 and r<d gives 1/3. Then F_s=1,H_s=1/3. If r!=2s, F_2s=0, again impossible. If r=2s, the whole outer product A is divisible by unit binomial 1+X^(2s) in the positive grammar; its opposite factor has coefficient one at s, forcing A_3s>=1, contrary to all third states. Thus the first constant pair is impossible.
+
+For (2/3,4/9) the first coefficient inequalities of §17.65 give F_s>=3/4,H_s>=5/6. If either factor has budget<=2, its raw count two is necessary (higher even counts leave no positive degree), and it is a binomial. If F_s=1 then H_s=5/6, not in Z[1/3]; if H_s=1 then F_s=3/4, not in Z[1/3]. The only other budget possibility is 3+3. Both have raw constant count2 (count4 positive degree impossible at b3 in J). Their possible raw total counts are 3,4,5,6, as §17.65. With D<=4, a fractional first positive coefficient can use at most one raw token, since a separate monic leading token is needed; hence any first coefficient >2/3 is one. At D=5 the only root is one-token addition over a saturated budget2,t1 child. The first positive coefficient of the two-binomial product is one reciprocal power, or when their degrees tie a sum of two reciprocal powers, still <=1. A strictly fractional sum of at most two reciprocal powers is <=2/3, so again the required first coefficient >2/3 is one. At D=6 the only root is product of a unit-constant binomial and a budget2,count2 binomial (the one-token constant must be one as actual factor constant is >1/3). The first coefficient is either one, the two-token constant <=2/3, or the inadmissible sum one plus that constant. Thus at least one (indeed each) first coefficient is one, forcing the opposite to be 5/6 or3/4, impossible in the ternary rationals. Both outer pairs fail, including all raw-budget orientations.
+
+**Endpoint.** The 8/227 peak is completely excluded, including both remaining modes. Seven peak groups remain: 80/241,20/223,26/191,23/151,10/233,11/232,22/155. The 39-term theorem is the established result; 40 terms remain open. First-coefficient near-unit obstruction now handles a single early occupied position and is not limited to multiple early units.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
