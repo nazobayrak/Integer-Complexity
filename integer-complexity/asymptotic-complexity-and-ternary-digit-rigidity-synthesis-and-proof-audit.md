@@ -5495,6 +5495,137 @@ C(3^j P(3^k))=3*k*deg(P)+3*j+R_direct(supp P)
 ```
 for all sufficiently large k, simultaneously for j>=0; these evaluations are stable. This is the next universal finite symbolic range in the repository's established normalized polynomial theory. It is not an unrestricted integer-complexity formula, does not assert equality for small k or nonunit coefficients, and is independent of numerical dyadic certification. This closes symbolic budget39; the next undecided budget is40. The matching-relaxation and joint target-dominance tools are reusable for general positive normalized arithmetic products. No publication-priority claim is made.
 
+
+17.110. Opening symbolic budget40: exact constant-cost replay, joint mode census and a forced-spine obstruction (24 December 2026).
+
+**Overlap and literature audit at 5e46aa4905c61b4d7788dd9c8b11a94f8062bdff.** Checked THEORY.md (258487103d28ecda1ebb7f8e2d7f557ff1bb762f), both topic indexes (b70933db8e5da7efa6a17394567de4e3cfd70a4a, 4402ce55a2b2423c89ae5041231e53142ad81d1c), canonical polynomial proof (75f5ce75062ce53fdab1b2c5b7eec62d8f458641) especially §§17.9–13,16,21,24,28–31,33,46,49,51,58,72–80,107–109, weighted normal form (ff1cb172af53be3f5b6317c74da91c293bdcc6f3), fixed-defect rank shells (a946f416a68d1cc9d331c22075cde6c7ff7278c6), ranked residue counting (1432b8b7ea4df15b918179b1df49deea418edafa), sparse-digit/cube rigidity (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), ternary digit canonical map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), and exact state/feasibility and structural reconstruction (959509a97cec8a9963960f4d73d6c201d4874a4a, 655bf4ce0c512a835a984ef9d64d4792ea0050bd). §17.109 proves the 41-term universal range. This is its strict next symbolic range, reusing earlier proved constraints and *not* treating budget-39 case exclusions as automatically valid at budget40. Background: [Altman, bounded-defect representations](https://arxiv.org/abs/1603.06122) and [Altman–Arias de Reyna, stability and self-similarity](https://arxiv.org/abs/2111.00671). No published 42-term theorem is asserted, nor a fixed-exponent computation or an unrestricted weighted-tree transfer.
+
+**Raw exact state replay.** Extend the ordinary exact constant-cost DP of §17.33 from E(35)=354294 to E(36)=531441, using every proper factor pair, successor, and each potentially strictly improving split k<=min(floor(n/2),E(b-1-lb(ceil(n/2)))) with the current best b, stopping at lb(n). This makes 835988 non-successor sum tests and 1075711 divisor-pair relaxations; C(531441)=36. Previous C values are unchanged. The following symbolic budget uses the lossless numerator bounds, raw cost tests and high-addend band of §§17.58,80 without changing their meaning. Orient p<=q and x<=y when p=q, a+x+y=40, x,y>=2, 3p,3q<a; the proved omitted denominator classes (p=1 and p=2,q<=6) cover this range. Enumerate u,v prime to 3 as before using P=3^p,Q=3^q,R=PQ/3, N=PQ-uv<=E(a), uQ+vP>=PQ, T(2)=1,T(3)=2 and T(x)=E(x) otherwise; require first two compatible coefficient states and exact preceding chain/high band tests. The resulting count is
+```
+raw rows                         32342
+after high-addend band           21364
+equal-complement removals         1556
+symmetric (3,4) removals           1018
+after classes                    18790
+third-state failures             10748
+fourth-state monoid failures      4446
+early-overlap failures             809
+forced-lattice prefix failures    1818
+binomial-gap replacements          181
+nonlattice residual rows           788
+distinct maximal-x peak pairs       85
+```
+For all 85 peaks the first/second exact L states are unique, both first entries are positive, second B entry is positive, and the second A entry is strictly fractional and positive. The bounds requiring a later leading token are therefore applicable. No nonunique or unfinished lattice prefix was encountered. As regression, the same screen on the stored exact budget39 rows reproduces the entire previous residual set, not merely its count.
+
+**Joint mode replay.** Use the exact prior J_b,H_b tables through b=14 and the §17.80 partial lower-vector generator for e<=3 (exact signatures) or e>=4 (conservative bounded monoid). The new maximum A budget is 15; positive-chain child budgets are at most 13, and outer-child or shifted budgets at most 14. No new J truncation is needed. The following terminal logic uses joint lower vectors and does not merge separately minimal support/mass coordinates:
+```
+pass(eCap,S,D):
+  if S<4 or D<2: return false
+  top=min(eCap,S-4,floor((D-s3(I)-1)/s3(i))-1)
+  for e in [0,top]:
+    if any (s,w) in low(e) with s<=S and w<=D: return true
+  return false
+```
+Here i,I are the first and second A numerators, and the last bound follows from w>=(e+1)s3(i)+s3(I)+1. Apply the exact same four mode loops of §§17.58,80, including the raw-count parity test in positive chains, and rational opposite-constant divisibility and sum checks in outer products; larger factor budget does not justify reusing previous constant-partition exclusions. Replay at budget39 gives exactly the same modes and positive/outer row counts for every one of its 81 groups (45 survivors), including rejected groups. At budget40 twelve of 85 groups fail all four modes, leaving 73 necessary groups.
+
+**Two further zeroed-mode removals.** Use §17.81's shifted constant-count refinement rather than the unconditioned zeroed capacity. For a peak with original constant mass w0=s3(u), let b=x-w0 and t0=s3(i). For every J_b actual constant-count slice t>=t0 of matching parity and each nondominated upper pair (D,S), if i=P/3 impose D<=3*2^(b-2) by the nonleading fractional A2 nonsaturation theorem §17.51. Also S<=D-t+1 since the shifted constant collects t raw tokens into one. For e=0,...,S-3 require some (s,w) in low(e) with s<=S+1 and w-t0<=D-t. Here the additional one support position is the *outer* constant. No restriction on the shifted polynomial's relative first-positive index is inferred from the original early interval. This removes the Z mode of (2,7;5,1807) and (2,7;7,1471); both still have positive-chain rows.
+
+**General exhausted-spine obstruction.** Suppose that the normalized spine has exhausted all its nonleading raw tokens in prescribed coefficients with exponents in s Z up to k s. If the valuation slope forces its leading exponent to be greater than m s, m>=k, then the entire A prefix up through m s is determined, zeros included. If u does not divide R, the first hypothetical nonlattice B exponent below or at m s is impossible: A has no term there, and every preceding B term has exponent in s Z, so no cross at that first nonlattice index can exist. The unit-coefficient product would require u B_t=R with integer B_t, a contradiction. Consequently the exact lattice recurrence for B is necessary at each n<=m even though the *general*, non-exhausted prefix test may have retained nonlattice states. Where A_n or the cross is nonzero the product coefficient is positive, so
+```
+B_n=(R-v A_n-3 sum_(j=1..n-1) A_j B_(n-j))/u
+```
+must be an integer in [0,Q/3]. Where both are zero, B_n may be zero, but if nonzero must solve u B_n=R, again impossible. This is a stronger mode-specific reduction, not an assertion that all surviving peak shapes are lattice.
+
+The sole surviving spine in the current joint replay is (3,7;26,2107), x=9. The first two numerators are A1=A2=1, i.e. both coefficients 1/9. The only allowed early count for the spine is e=0: at x-w0=3, pass uses at most five support positions and four positive raw tokens including the leading token, and the explicit e=1 lower vector is (7,6), while e>=2 already needs at least six support positions. Its first two B states are 676 and 598; the e=0 third state is (1,529), uniquely. Thus the 6 raw constant tokens and three 1/9 nonleading coefficients exhaust x=9. The Newton valuation slope at 3s, v3(A_3s)=-2, implies deg(A)>=9s (since p=3). The leading term cannot intervene through 5s. The forced A prefix is [1,1,1,0,0] and u=26 does not divide R=19683. The exact recurrence then demands
+```
+n     cross    R-v A_n-3 cross      B_n
+1         0            17576        676
+2       676            15548        598
+3      1274            13754        529
+4      1803            14274        549
+5      1676            14655        noninteger
+```
+The contradiction at 5s removes the spine, leaving only Z/P at this peak. This argument follows from actual exhausted tokens and the strict valuation horizon; it is valid with arbitrary positive exponents and does not merely assume lattice positions.
+
+**Complete current necessary survivor census.** Each row is p,q,u,v, maximum x, surviving modes, number of positive-chain upper-state rows and outer-product upper-state rows after the joint replay (not actual constant assignments). Z and S removals above are incorporated in the mode column; the row counts of P/O are unchanged.
+```
+4  5  80  241  15  ZP  1223  0
+5  6  242  727  11  P  152  0
+3  5  20  223  11  ZP  452  0
+3  5  26  191  12  ZP  294  0
+3  5  23  151  10  ZP  388  0
+3  5  10  233  9  ZP  44  0
+3  5  11  232  9  ZP  207  0
+3  5  14  187  9  ZP  24  0
+3  5  17  209  9  ZP  160  0
+3  5  22  155  9  ZP  168  0
+3  7  26  2107  9  ZP  87  0
+3  5  1  242  7  ZP  3  0
+3  5  2  241  8  ZP  72  0
+3  5  4  235  8  ZP  15  0
+3  5  5  223  8  ZP  111  0
+3  5  8  227  8  ZPO  69  64
+4  5  80  163  10  P  128  0
+2  7  7  1667  7  ZP  48  0
+2  7  7  1669  7  ZP  3  0
+4  5  61  182  8  P  62  0
+4  5  62  181  8  P  25  0
+4  5  64  179  7  P  22  0
+4  5  65  178  8  P  62  0
+4  5  67  176  8  P  62  0
+4  5  68  175  8  P  25  0
+4  5  70  173  8  P  25  0
+4  5  71  172  9  P  90  0
+4  5  73  170  8  P  62  0
+4  5  74  169  8  P  25  0
+4  5  76  167  8  P  25  0
+4  5  77  166  9  P  90  0
+4  5  79  160  7  P  5  0
+4  5  79  164  9  P  90  0
+2  7  5  1807  6  P  3  0
+2  7  7  1471  7  P  14  0
+2  7  7  1520  6  ZP  15  0
+4  5  31  212  6  P  13  0
+4  5  32  211  6  PO  5  4
+4  5  34  209  6  P  5  0
+4  5  35  208  7  PO  18  4
+4  5  37  206  6  P  13  0
+4  5  38  205  6  PO  5  4
+4  5  40  203  6  PO  5  2
+4  5  41  202  7  P  18  0
+4  5  43  200  7  P  18  0
+4  5  44  199  7  PO  3  6
+4  5  46  197  6  P  5  0
+4  5  47  196  7  P  18  0
+4  5  49  194  7  PO  18  2
+4  5  50  193  7  PO  3  2
+4  5  52  191  7  PO  3  2
+4  5  53  190  8  P  24  0
+4  5  55  188  6  P  13  0
+4  5  56  187  6  P  5  0
+4  5  58  185  6  P  5  0
+4  5  59  184  7  P  18  0
+4  5  2  241  5  P  2  0
+4  5  4  239  5  P  2  0
+4  5  5  238  5  P  3  0
+4  5  7  236  5  P  3  0
+4  5  8  235  5  O  0  2
+4  5  10  233  5  P  2  0
+4  5  11  232  5  P  3  0
+4  5  13  230  5  P  3  0
+4  5  17  226  6  P  2  0
+4  5  19  224  5  PO  3  4
+4  5  20  223  5  O  0  6
+4  5  22  221  5  O  0  2
+4  5  23  220  6  PO  2  2
+4  5  25  218  6  PO  2  2
+4  5  26  217  6  O  0  6
+4  5  28  215  5  P  2  0
+4  5  29  214  5  P  3  0
+```
+Exactly 73 groups remain, with no spine mode. The increased budget adds 28 pairs relative to the prior joint sieve and permits additional shapes in older pairs, so earlier budget-39 exclusions may only be reused after checking their exact budgets or genuinely uniform hypotheses. Next apply §§17.81,89,102,107–109 actual constant partitions using the direct divisor/denominator splitting and exact raw-count S/P/E states, then joint prefix geometry, not another independent catalogue. The proved endpoint remains universal41; universal42 is open. All finite tests here concern general symbolic resource states, not any target exponent.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
