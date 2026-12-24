@@ -1536,6 +1536,66 @@ For N sufficiently large, writing q=lcm(a,b), the limiting density is (1-1/p)/(p
 **Practical boundary.** For rational coefficients, kernels and normalization can be certified by exact polynomial/rational identities: compute a polynomial or rational Lüroth generator and an inverse expression in the coordinates, express H in that generator, and verify compositions with each F_i. The projective form deals with infinitely many exceptional *domain values* only by regular charts; algebraic poles, critical points and collisions remain finite. The finite local state computation still needs actual branch leading and identity information, not merely a common curve equation. This is a structural result for the one-free-phase rational maps appearing in weighted arithmetic-tree models after their resource-specific full residue realization hypotheses hold. No intrinsic weighted or literal-one cost lower bound follows from image count alone.
 
 
+
+## Finite algebraic contact-jet certificates for rational phase recurrences (24 December 2026)
+
+**Overlap and literature audit at 76fe09d84e1d81d2c449a21a1d180b6c9da2f2a0.** Checked THEORY.md, both indexes, structural-divisibility/reconstruction and state/feasibility maps, profinite lifting XXI, critical precision and this README's divisor-indexed vector state, common-center synchronization, closed shell sums, global elimination-Hensel cutoff and projective rational normalization. These prior algorithms require exact nonzero leading orders and zero-identity data of normalized analytic differences; even the rational one-phase theorem explicitly left that data to be certified. The following strict extension provides a finite algebraic jet cutoff for every such contact and rotation difference, without guessing whether an indefinitely vanishing Taylor prefix is an identity. Classical background includes resultant bounds and elimination (van der Hoeven–Lecerf et al., [Elimination ideal and bivariate resultant over finite fields](https://arxiv.org/abs/2302.08891), and [Bivariate polynomial reduction and elimination ideal](https://www.sciencedirect.com/science/article/abs/pii/S0747717124000713); the elementary degree estimate used below follows directly from the Sylvester determinant), and contact order of formal plane branches ([On the intersection multiplicity of plane branches](https://arxiv.org/abs/1710.05346)). General p-adic cell/decomposition and rationality are prior, not asserted as new. This is a constructive specialization to the repository's synchronized rational one-phase state; no unrestricted analytic identity test or cost transfer.
+
+**Finite contact bound for a branch of an anchor equality.** Let K be a field of characteristic zero. Let two rational vector functions F(t),G(u) have coordinates finite at t=a,u=b, with specified common output center and a shared nonconstant anchor coordinate. Write their anchor equality after clearing denominators as A(t,u)=0, and a selected other coordinate difference as D(t,u) divided by its nonzero denominator product. Here A,D are polynomials over K; A is nonzero as a bivariate polynomial since the two anchor functions in independent variables are nonconstant. If D is identically zero there is of course no contact difference to compute.
+
+Suppose exact formal series t(z),u(z) over an extension of K satisfy
+```
+t(0)=a, u(0)=b,
+ord_z(t-a)=r>0, ord_z(u-b)=s>0,
+A(t(z),u(z))=0.
+```
+These are precisely the synchronized source parameters produced by the rational normalized common-anchor construction: r=L/m_i and s=L/m_j (or those orders multiplied by a common substitution power). All formal orders below are orders in z, not p-adic valuations. On the specified branch D(t(z),u(z)) is either zero identically or its order k obeys
+```
+k <= min(r,s) * (deg_t(A)*deg_u(D)+deg_u(A)*deg_t(D)).
+```
+The rational coordinate difference has the same order because its denominator is a unit in the formal series ring. The bound applies to a branch on an anchor equation with multiple components, including diagonal or other coincident-image components. Removing factors rather than taking a possibly identically zero resultant is crucial.
+
+Proof. Remove the vertical content of A in t (factors independent of u), and remove repeated irreducible factors. Then remove every irreducible factor shared with D, obtaining A_* (over the exact coefficient field; equivalently use a primitive squarefree part and polynomial gcd). Assume D(t(z),u(z)) is not the zero series. Every removed common factor is then nonzero on the branch, and vertical content is nonzero because t(z) is nonconstant. The formal series ring is an integral domain, so A_*(t(z),u(z))=0. In particular A_* cannot be a nonzero constant or a nonconstant polynomial in t only. It is relatively prime to D over K(t)[u]. The Sylvester resultant R_t(t)=Res_u(A_*,D) is nonzero, with an exact identity
+```
+R_t(t)=U(t,u) A_*(t,u)+V(t,u) D(t,u)
+```
+for polynomial U,V (the adjugate construction, or the constant-in-u resultant identity when D is independent of u). The determinant has deg_t at most deg_u(A_*) deg_t(D)+deg_u(D) deg_t(A_*), since each term uses the corresponding numbers of coefficient entries from each polynomial. Substitution gives R_t(t(z))=V(t(z),u(z))D(t(z),u(z)), so
+```
+k <= ord_z R_t(t(z)) = r * mult_a(R_t).
+```
+The last equality is exact by factoring the root (t-a) in the nonzero univariate polynomial, with all remaining factors nonzero at a. In particular this is <=r times the displayed determinant degree bound. Repeat with t and u swapped and horizontal content removed, yielding k<=s times the same coarse bidegree combination. Taking the minimum proves the theorem. A shared component cannot be silently removed on the assumption that the selected branch lies elsewhere: the nonidentity hypothesis in the proof is what legitimizes removing it.
+
+One may compute and keep the sharper local bound min(r mult_a(R_t),s mult_b(R_u)) using the actual nonzero resultants after removal. If one residual anchor polynomial is constant, all nonvertical/nonhorizontal anchor branches are common factors and the coordinate difference is an identity on the given nonconstant branch. If a resultant root multiplicity is zero and the two center coordinates agree, the nonidentity alternative would give k<=0, impossible, so the branch difference is an identity. Thus even the coarse degree bound is a finite *zero-identity certificate*: a jet vanishing through that bound (inclusive) proves equality of the full normalized rational analytic germs on the branch. It is not an approximate equality test.
+
+**Degree form for original rational phase maps.** Write F_anchor=f_1/f_0 and G_anchor=g_1/g_0, with degrees bounded by M_F,M_G respectively across their numerator and denominator. Then A=f_1(t)g_0(u)-f_0(t)g_1(u) has bidegree at most (M_F,M_G). If the selected other coordinate uses numerator/denominator degrees at most N_F,N_G, its cleared D has bidegree bounded by (N_F,N_G). It follows that the sufficient jet depth for this pair is
+```
+J_jet = min(r,s)*(M_F*N_G+M_G*N_F).
+```
+Affine source translation/scaling preserves these degree bounds; using rational Laurent functions includes clearing unit powers with denominators nonzero at the specified center. In a common-center family with L least common multiple of anchor orders, r=L/m_i,s=L/m_j; compute a separate bound for each pair and coordinate, or take their maximum. No denominator-degree factor from the full normalized algebraic series is required. Degree bounds are algebraic, independent of p-adic precision N; large L or original degrees can still make the bound large.
+
+**Exact implementation interface.** On a sufficiently deep normalized source ball, the anchor is factored as leading monomial times a unit with constant one. Obtain the root correction R(z) with R(0)=1 by recursively solving R^m=unit: over characteristic zero its coefficient at degree k is linear with nonzero coefficient m, so each truncated root coefficient is determined by earlier ones. Invert z R(z) by formal coefficient recursion (linear coefficient one). Substitute the finitely many exact synchronized unit/root-of-unity constants and powers z^r. All these computations take place in a finite algebraic extension of the original exact coefficient field when centers, anchor-unit roots and torsion elements are specified algebraically. The convergence and integral Gauss-norm properties are the previous normal-form theorem, not assumed from a formal computation alone.
+
+For each required pair of normalized branches and each nonanchor coordinate:
+```
+compute M = min(r,s)*(anchor_degree_F*coord_degree_G
+                     +anchor_degree_G*coord_degree_F)
+form exact original-source normalized jets through M
+form coordinate differences through M
+if every coefficient is zero: record identity
+else record first nonzero order k and exact coefficient c_k
+     compute W=v_p(c_k) in the specified p-adic embedding
+```
+For rational/algebraic input, equality and valuation of these finitely many algebraic numbers can be checked by the usual exact algebraic operations and local root-isolation/valuation certificates. Numerical p-adic near-zero approximations alone do not certify zero. The sole formal-order upper bound does not bound W (leading coefficients can have arbitrarily large p-adic valuation at fixed degree). If the synchronized difference series have integral coefficients as in the normalized theorem, then for v_p(z)=j>W each higher term has valuation >=(k+1)j>W+kj. Thus J>=W+1 suffices for the actual leading-valuation threshold of the closed-shell algorithm (as well as its other anchor/ramification depth conditions). If the series all share a known p^D scalar divisor, apply this bound to the normalized series and restore D. This gives a concrete effective separation between the algebraic jet depth and the p-adic shell depth.
+
+The same theorem supplies the divisor-indexed vector state: for each divisor order of the finite anchor root group choose a root zeta of that order and compare a branch at z and zeta*z using its original rational source parameters. Anchor equality is automatic. The first nonzero difference has the first degree not fixed by zeta; divide its coefficient by zeta^k-1 to recover the original normalized component coefficient and its valuation. Take the minimum across components at the first degree, or omit the divisor if every component has identity. This finite procedure also applies to every reference-branch comparison in inclusion-exclusion. The previously required nonzero/identity *local* contact data are therefore finitely computable for rational maps with exact algebraic inputs. Global root/collision-list completeness and resource-specific coverage remain the separate certified tasks identified in the global theorem.
+
+**Exact jet controls.** First use nonmonomial polynomial anchors F_a(t)=(t+t^2)^m,G_a(u)=(u+u^2)^n, with respective other coordinates t^r+(t+t^2)^2 and u^s+(u+u^2)^2. Synchronize by t=T(z^(L/m)),u=T(zeta*z^(L/n)) with T the inverse of x+x^2 and zeta=1, or -1 when n is even. Exact coefficients are signed Catalan numbers: T(x)=sum_{j>=1}(-1)^(j-1) Cat_(j-1) x^j. For each m,n in 1..4, r,s in {2,3,5}, and the stated sign choices, compute the difference through the degree bound above, then independently extend the exact jet through twice the bound. All 216 comparisons matched: 12 identities, 204 finite first orders (max six), largest coarse bound210. This checks algebraic inverse branches, not just normalization of monomial anchors.
+
+Second use rational anchors (t/(1+t))^m,(u/(1+u))^n, with coordinates t^r+(t/(1+t))^2 and u^s+(u/(1+u))^2. Inverse t=z^(L/m)/(1-z^(L/m)), u=zeta*z^(L/n)/(1-zeta*z^(L/n)) gives geometric series. The cleared degree bounds of the nonanchor coordinates are r+2,s+2. Repeat the exact finite-jet versus double-jet comparison at m,n=1..4, r,s in {2,5,12}, same sign choices. Again all 216 matched, 12 identities and 204 finite orders, max13, largest degree bound294. Combined 432 controls include actual coincident branches and cancellation, and test that no arbitrary truncation is required. The independent proof by nonzero resultant, rather than the double-jet comparison, certifies all higher coefficients of an identified identity.
+
+For a simple sharp order witness, common anchor t^m=u^m and nonanchor t^k versus u^k+t-independent coefficient times u^M with M>k, same rotation t=u=z, has order exactly M. Its primitive branch elimination detects that order rather than declaring equality from a long common prefix. A coefficient p^W in the extra term demonstrates why a formal degree bound cannot alone control shell threshold. No intrinsic integer-complexity bound is implied.
+
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
