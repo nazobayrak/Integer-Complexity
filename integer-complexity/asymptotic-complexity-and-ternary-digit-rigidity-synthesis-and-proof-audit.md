@@ -3179,6 +3179,108 @@ C(3^j P(3^k)) = 3*k*deg(P) + 3*j + R_direct(supp P)
 for all sufficiently large k under the stated uniform dilation hypotheses (for nonconstant P), simultaneously for j>=0. These evaluations are stable. The same proof does not assert equality at small k, for nonunit coefficients, or arbitrary positive integers. A strict improvement requires R_direct>=39, G_st>=38 and at least 40 unit coefficients. Next open symbolic budget is 38. The row enumeration is exact and finite in supplied budgets and coefficient constraints; actual exponent gaps are never enumerated. The pure-power multiplier test and high-cardinality root sieve are useful independently of this endpoint.
 
 
+
+17.58. Budget-38 exact joint screen and a uniform four-coefficient binomial obstruction (24 December 2026).
+
+**Overlap audit at 4699728ae4717cd56f03eedf2dde3c857f0a8acd.** Checked THEORY.md, both topical indexes, canonical §§10–13,16.3,17.21,28–29,31,33,45–57, fixed-defect rank shells, ranked residue windows, sparse-digit/cube rigidity, canonical ternary digit map and weighted normal form. The universal 39-term theorem in §17.57 is prior. This extends the exact symbolic enumeration one budget further and combines the earlier shape/interval/positive-mass filters *before* the former per-pair exclusions. A new four-coefficient obstruction uses the Newton valuation slope to prevent a possible fourth-index leading coefficient, eliminating eight groups uniformly without enumerating their constants. Literature background: Altman [1603.06122](https://arxiv.org/abs/1603.06122), Altman–Arias de Reyna [2111.00671](https://arxiv.org/abs/2111.00671). The 40-term theorem is **not** proved here; no fixed-target or arbitrary weighted-cost assertion.
+
+**Exact budget replay and regression.** Extend the exact ordinary constant-cost DP of §17.33 from E(33)=177147 to E(34)=236196, checking divisors up to sqrt(n), the successor, and only 2<=k<=n/2 with k<=E(b-1-lb(ceil(n/2))) for any improving sum, stopping at lb(n). Here b is the current best cost, updated on finding a smaller one. The extension uses 282154 non-successor sum tests and 336080 divisor-pair relaxations before early termination; C(236196)=34. All previous constants unchanged. Use the §17.49 raw enumeration exactly, with a+x+y=B, x,y>=2, 3p,3q<a, p<=q, x<=y if p=q, omitting p=1 and p=2,q<=6 (their complete proofs already apply throughout this bounded denominator range). Use T(2)=1,T(3)=2,T(x)=E(x) otherwise; enforce digit mass, sum-of-constants, growth, exact two coefficient states and chain test, then the high-addend band. Restrict numerator loop lower bounds to
+```
+u>=max(1,ceil((P Q-E(a))/(Q-1))),
+v>=max(1,ceil((P Q-E(a))/u),ceil((P Q-u Q)/P)),
+```
+with u<P,v<Q and units mod3. These follow from N=P Q-uv<=E(a) and uQ+vP>=PQ; they are lossless. Bounded linear equations can be checked by extended Euclid: with g=gcd(u,v), solve a0≡(z/g)*(v/g)^(-1) mod (u/g) when g divides z; restrict to ceil((z-u Q/3)/v)<=a<=floor(z/v), 0<=a<=P/3. This finds all states, and avoids scanning the whole larger denominator for every equation.
+
+For each distinct remaining constant pair, apply the §17.13 Boolean monoid screen (first two states unique), early-overlap and nonmultiple test of §§17.16,29, and exact lattice prefix through 64; reject only an empty state equation or the §17.24 certified binomial-gap condition (A_s=1, zero A above until zero prefix state and L(R-6ij) empty). Stop on any branch or unclosed prefix, conservatively retain it. The full counts, including regression:
+```
+B raw   high  equal complements  symmetric 3,4  after classes  interval/lattice residual  peak groups
+37 8688 5591        747             526           4318           145                       34
+38 13588 8914       992             672           7250           277                       61
+```
+At B=38 the staged rejection counts are 4108 at the third equation,1922 at the fourth via unrestricted interval monoid,883 by an empty exact lattice equation,60 by the binomial-gap replacement,277 nonlattice necessary rows. No unclosed lattice branch or nonunique first/second state occurs in these candidates. Group by (p,q,u,v) and take largest A-budget x as before. This does not imply any residual row is realizable.
+
+**Joint partial-mass screen (reusable implementation).** Use the exact signature lists of §§17.46,51 for e<=3 and enumerate actual complement and O states for each signature, including absent zero-multiplicity positions. Keep simultaneous lower support S and positive canonical token mass w of A, as in §17.46; where a leading position is justified add it. For e>=4 retain the bounded monoid of §17.49 and simultaneous lower vectors of §17.50, with e-fold sumset (including zero increments), third/fourth equations and minimum possible A digit mass over second-interval counts 2..e+1. These are conservative bounds in the relaxed cases. Do not independently combine minima from different passing signatures. Pareto-delete dominated larger lower vectors. Use the following common terminal check:
+```
+pass(eCap, Smax, Dplus):
+  for e=0..min(eCap,Smax-4):
+    if any (S,w) in lower_vectors(e) with S<=Smax and w<=Dplus:
+      return true
+  return false
+```
+All peak pairs here have positive A_s and strictly fractional positive A_2s, so the e+4 minimum support and the later-leading rule apply. Test each of the four possible normalized shapes:
+- Spine with constant mass w0: eCap=x-w0-2, Smax=x-w0+2, Dplus=x-w0+1 (sum nonleading positive raw tokens plus leading).
+- Zeroed branch: x-w0>=2 is necessary for a genuine branch, use Smax=1+2^(x-w0), eCap=2^(x-w0)-2 conservatively, Dplus=2^(x-w0).
+- Positive branch under a constant chain: enumerate b>=1, 1<=k0<=b, child budgets x1<=x2, x1+x2<=x-b, positive raw counts h,l satisfying hl+k0>=w0 with parity equality. As in §17.49 use eCap=H1+H2-1, or max(H1,H2)-1 if A_s=1. For every pair of nondominated joint upper states (D1,S1) from J_(x1)(D1,h) and (D2,S2) similarly, test pass(eCap,S1*S2,D1*D2-h*l). A single successful simultaneous comparison retains the row. J is the exact free-position support envelope of §17.31; it remains a necessary capacity test for prescribed positions, not an attainment theorem.
+- Outer nonconstant product: enumerate p1+p2=p, u1*u2=u, 0<u_i<3^p_i, child budgets summing <=x and raw counts >=canonical respective masses, with parity. Require constant sum>=A_s; use exact exclusive masks based on divisibility of the reduced numerator of A_s by the opposite numerator and coefficient quotient <=1 (if only one permitted use the corresponding H, if neither use min). Apply identical joint state capacity test.
+
+One may memoize lower_vectors(e) per numerator pair. The support recurrence and token state dominate the old unconditioned shape bound; no degree truncation is added. At B=37, prior to pair-specific exclusions this replay retains eleven groups, including 80/241 with its previous 37 positive rows and the exact e<=3 refinement of the 20/223 and 26/191 row counts; later §§17.52–57 are not reapplied automatically to the new budgets. At B=38 it reduces 61 peak groups to the following 24 (Z zeroed, P positive-chain, O outer product; column P is the surviving budget/token rows):
+```
+(a,x,y,p,q,u,v)               modes     P     O
+19,13,6,4,5,80,241              P       162    0
+22,9,7,5,6,242,727              P         7    0
+23,9,6,3,5,20,223              ZP        70    0
+23,10,5,3,5,26,191             ZP        27    0
+24,8,6,3,5,23,151              ZP        62    0
+25,7,6,3,5,10,233              ZP         4    0
+25,7,6,3,5,11,232              ZP        26    0
+25,7,6,3,5,17,209               P        15    0
+25,7,6,3,5,22,155               P        22    0
+25,7,6,3,7,26,2107              P         3    0
+26,5,7,3,5,1,242                Z         0    0
+26,6,6,3,5,2,241               ZP         6    0
+26,6,6,3,5,4,235               ZP         1    0
+26,6,6,3,5,5,223                P        13    0
+26,6,6,3,5,8,227               PO         5   22
+26,8,4,4,5,80,163               P         8    0
+27,5,6,2,7,7,1667               P         4    0
+27,6,5,4,5,61,182               P         2    0
+27,6,5,4,5,65,178               P         2    0
+27,6,5,4,5,67,176               P         2    0
+27,7,4,4,5,71,172               P         5    0
+27,6,5,4,5,73,170               P         2    0
+27,7,4,4,5,77,166               P         5    0
+27,7,4,4,5,79,164               P         5    0
+```
+All other groups are excluded by this joint necessary screen. No spine survives. These row counts are capacities, not examples of compression.
+
+**Uniform binomial-cap-four exclusion for symmetric (4,5) pairs.** For the eight displayed pairs with p=4,q=5 and u+v=243, each retained positive row has one child with support cap two, the other cap four, and early cap e<=1. This is directly checked by the recurrence above: for u=61,65,67,73 the two rows are
+```
+1,1,1,4,1,4,2,4,1
+1,1,2,3,2,2,2,4,1
+```
+for u=71,77,79 the five rows are
+```
+1,1,1,5,1,6,2,4,1
+1,1,2,4,2,3,2,4,1
+1,1,2,4,2,4,2,4,1
+1,1,3,3,2,3,4,2,1
+1,1,3,3,3,2,2,4,1
+```
+and for u=80,v=163 the eight rows are
+```
+1,1,1,6,1,7,2,4,1
+1,1,1,6,1,9,2,4,1
+1,1,3,4,3,3,2,4,1
+2,2,1,5,1,6,2,4,1
+2,2,2,4,2,3,2,4,1
+2,2,2,4,2,4,2,4,1
+2,2,3,3,2,3,4,2,1
+2,2,3,3,3,2,2,4,1
+```
+In every row the branch is (X^r+gamma)H with H positive constant eta and support <=4. The state lattice gives (i,j)=(27,27),(I,J)=(18,18), so A_s=1,A2=2/3. For e=0, m=0, the third and fourth states are (15,15),(13,13), giving A3=5/9,A4=13/27. For e=1, A_(s+z)=1/3 from n=2, third state is (15,15) or (6,6) according as m=0 or1. The fourth A coefficient cannot be one: at m=0 the endpoint cross is 1134>9u (9u is the capacity for A4=1), and at m=1 the single intermediate is z=3s/2, so its complement is s+z, adding 486 to the endpoint base648, again >9u. The binomial lemma §17.49 therefore applies at e=1: A3,A4<1, 2s/z cross972>9u, and s+z fractional. H needs at least 2e+3=5 support terms, impossible.
+
+For e=0 with r>s, gamma must equal one since A_s=gamma H_s=1. By positivity r>=2s; r=2s or3s forces A3 or A4>=1, impossible. Thus H inherits s,2s,3s (shifted positive terms start above3s and r is not3s). The last is fractional, so including H constant and later leading requires >=5 support. For r=s put H_n=H_(ns). The four coefficient equations are
+```
+gamma H1+eta=1
+gamma H2+H1=2/3
+gamma H3+H2=5/9
+gamma H4+H3=13/27 .
+```
+If eta=1, H1=0 and H2=2/(3 gamma)>=2/3>5/9, contradiction to nonnegative H3. Otherwise H1>0. If H2=0, then H3=5/(9 gamma)>=5/9>13/27, contradiction to nonnegative H4. Hence H1,H2 are both positive. At least one of H3,H4 is positive by the last equation. Now the outer factor A has v_3(A4)=-3 with Newton slope from §17.1, hence -3>=-4+4*(4s)/deg(A), equivalently deg(A)>=16s. Since r=s, deg(H)=deg(A)-s>=15s: none of H1,H2,H3,H4 can be its leading coefficient even if equal to one. H thus has at least three positive nonleading terms, constant and separate leading, more than four. This excludes every possible constant pair, including subunit gamma and eta, without a partition scan. The mechanism generalizes: a declining positive four-coefficient prefix can force the first two quotient coefficients nonzero and one of the next two nonzero, while a valuation slope rules out folding any into the leading position.
+
+**Current budget38 obligations.** Exactly sixteen of the above 24 peak groups remain in this conservative screen after removing the eight symmetric groups, with preliminary row counts as displayed. The generalized theorem is still at 39 terms (§17.57); none of these sixteen is claimed realizable, nor is the 40-term extension proved. The uniform first-four-equation obstruction and joint state pipeline are reusable for larger budgets, independent of numeric exponent gaps.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
