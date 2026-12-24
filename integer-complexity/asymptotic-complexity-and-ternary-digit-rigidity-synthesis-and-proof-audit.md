@@ -4132,6 +4132,82 @@ C(3^j P(3^k))=3*k*deg(P)+3*j+R_direct(supp P)
 for all sufficiently large k under the uniform dilation hypotheses, simultaneously for j>=0; these evaluations are stable. This establishes a new universal finite *symbolic* support range, not a classification of small-k evaluations, nonunit coefficients or general integer complexity beyond those hypotheses. No dyadic certificate or priority claim. The first remaining budget is now 39. The raw partition replay, exact pure-coefficient root recurrence and the final two-interval occupancy argument above are standalone tools for any further symbolic range.
 
 
+17.80. Opening symbolic budget39: exact constant/interval replay and conservative joint shape sieve (24 December 2026).
+
+**Overlap audit at a3a5a63c0d849ad9fabe2c79457a426f45f264d5.** Checked THEORY.md, both topical indexes, canonical §§17.9–13,16,19,21,24,28–29,31,33,46,49,51,58,72–79, fixed-defect ranks, sparse-digit rigidity, ranked residue counting and weighted normal form. §17.79 is the established 40-term universal theorem. This is the next symbolic budget enumeration and a reproducible conservative shape screen, not a 41-term claim. Existing general constraints are applied rather than re-proved; the raw parameter range and remaining-group census are a strict extension. All computations are on bounded symbolic constants and resource states, not fixed numerical exponent targets.
+
+**Exact raw recurrence.** Extend C through E(35)=354294 from E(34)=236196, using the exact improving-sum bound of §17.33, successor and every relevant divisor pair; stop at the ordinary growth lower bound. The extension uses 585,880 tested non-successor sum candidates and 692,905 proper divisor-pair relaxations; C(354294)=35. Use §17.58's raw loops and numerator lower bounds: orient p<=q, x<=y when p=q, a+x+y=B, x,y>=2, 3p,3q<a, omit p=1 and p=2,q<=6 by the completed classes (p=1 here remains within proved opposing range). For numerators coprime to three, apply T(2)=1,T(3)=2,T(x)=E(x) otherwise, the digit-mass and growth conditions, first positive and second coefficient equations, exact addend-chain test and high band. In the high band, C(N)<=a is necessary; outside it do not infer a chain impossibility from C(N)>a. Fresh replay at B=38 reproduces 13,588 raw and 8,914 high-band rows. At B=39:
+```
+raw                         21016
+after high band             13873
+equal complement removals    1239
+symmetric (3,4) removals      836
+after classes               11798
+third-state failures         6700
+fourth-state monoid failures 2941
+early overlap failures        492
+lattice prefix failures      1066
+binomial-gap replacements     109
+nonlattice residual rows      490
+distinct peak pairs            81
+```
+Use exact L rows, monoid sums bounded by R/3, and §17.29's first-nonmultiple monoid including the diagonal ij; if forced lattice, iterate the unique exact prefix until actual failure, binomial gap or index64. No nonunique or unclosed lattice prefix was encountered. Stage order differs from the prior aggregate lattice label: at B=38 this replay produces 4,108 third failures, 1,922 fourth failures, 294 early overlap plus 589 lattice failures, 60 binomial gaps, 277 residual rows and exactly the prior 61 groups. All early/second A states at the new peak pairs are positive, A2 fractional, and their B2 states are positive, as verified by direct L tests, so zero fourth total cross is not an omitted case.
+
+**Conservative joint shape replay.** Extend nondominated joint upper (D,S) states J_b(t) to budgets13,14 from the prior exact transitions of §17.31. The numbers of nonempty constant-count slices at b=0..14 are 1,2,3,4,5,7,10,12,18,24,31,45,61,81,115. Extend H with its earlier count-conditioned early-support recurrence. For each of the 81 peak pairs, and each e requested by the structural capacity, compute lower vectors as follows. Base lower (support,positive mass) is (e+4,(e+1)s3(i)+s3(I)+1), counting constant, early positions, fractional second coefficient and a later leading token. At e<=3 use the exact arrangement signatures of §§17.46,51. Include positive fractional A states at O positions and complement positions, third/fourth if fractional. For O positions (which do not enter the fourth cross) taking separate minima of support and mass over an ambiguous coefficient state is conservative. For complement choices retain the fourth cross and both lower counts jointly. At e>=4 use the bounded e-fold monoid of §17.49, and add e shifted fractional terms only when every nonempty L(R-3n ij), 2<=n<=e+1, has strictly positive fractional A component; use its minimum mass. Include fractional third/fourth states from the actual compatible monoid choice. Ignore additional unit coefficients unless the counted leading requires one. Pareto-delete dominated larger lower vectors. All these bounds deliberately overcount possible realization.
+
+Apply the four modes of §17.58: spine, zeroed branch, positive-chain branch and outer product. For positive chain enumerate b,k0, child budgets a<=f, a+f<=x-b, counts h,l with hl+k0>=s3(u) and matching parity; test the same upper J state's support product and raw positive mass D_F D_H-hl against a single lower vector. At initial A_s=1 use max child H rather than sum. For outer products enumerate actual denominator/numerator factors, admissible child count mass/parity and reciprocal divisibility masks; unused budget may be assigned to either child since upper states are monotone. No exact constant-pair partition has yet been run at this budget. This is a conservative sieve; surviving shapes are **necessary possibilities**, not actual formula realizations.
+
+Exactly 45 of the 81 peak groups survive this replay (36 rejected). The following is the complete surviving list, with grouped max x, modes S/Z/P/O, count of positive-chain rows and count of outer-product rows:
+```
+4,5;80,241  14  ZP  504  0
+5,6;242,727  10  P  41  0
+3,5;20,223  10  ZP  194  0
+3,5;26,191  11  ZP  102  0
+3,5;23,151  9  ZP  172  0
+3,5;10,233  8  ZP  15  0
+3,5;11,232  8  ZP  81  0
+3,5;14,187  8  ZP  5  0
+3,5;17,209  8  P  56  0
+3,5;22,155  8  ZP  69  0
+3,7;26,2107  8  ZP  26  0
+3,5;1,242  6  Z  0  0
+3,5;2,241  7  ZP  25  0
+3,5;4,235  7  ZP  4  0
+3,5;5,223  7  ZP  44  0
+3,5;8,227  7  ZPO  22  34
+4,5;80,163  9  P  37  0
+2,7;7,1667  6  ZP  15  0
+2,7;7,1669  6  Z  0  0
+4,5;61,182  7  P  18  0
+4,5;62,181  7  P  3  0
+4,5;64,179  6  P  5  0
+4,5;65,178  7  P  18  0
+4,5;67,176  7  P  18  0
+4,5;68,175  7  P  3  0
+4,5;70,173  7  P  3  0
+4,5;71,172  8  P  24  0
+4,5;73,170  7  P  18  0
+4,5;74,169  7  P  3  0
+4,5;76,167  7  P  3  0
+4,5;77,166  8  P  24  0
+4,5;79,164  8  P  24  0
+2,7;7,1471  6  P  3  0
+2,7;7,1520  5  P  4  0
+4,5;31,212  5  P  3  0
+4,5;35,208  6  P  2  0
+4,5;37,206  5  P  3  0
+4,5;41,202  6  P  2  0
+4,5;43,200  6  P  2  0
+4,5;44,199  6  O  0  2
+4,5;47,196  6  P  2  0
+4,5;49,194  6  P  2  0
+4,5;53,190  7  P  5  0
+4,5;55,188  5  P  3  0
+4,5;59,184  6  P  2  0
+```
+No spine survives. The remaining 36 fail all four mode tests. In particular the new budget is not merely the old pair list with one more unit; new p,q groups and previously lower-budget exclusions return at increased factor budgets. Exact constant partitions, pure-coefficient state bounds of §17.79, and new near-unit and Newton-binomial exclusions are the next tests. The universal 40-term endpoint remains the proved result; symbolic budget39 is open.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
