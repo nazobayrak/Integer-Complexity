@@ -7403,6 +7403,72 @@ More generally form a direct Minkowski sum of arbitrarily translated/stretched i
 **Exact controls and limitations.** Independent successor/proper-product grade DP through 2^18, and fresh direct versus weak support recurrence on the complete interval supports of length1..10, agree with the displayed interval identities. Strict bands r=1..4 have odd counts 18,232,2278,16038 and total counts 172,1462,10303,52508 at N=18. Independently enumerate all unlabelled r-vertex forest types (1,2,4,9), positive weights of total<=17 and actual values <=2^18: the odd generated union counts are 17,201,1707,10309 and their radial union counts are 153,1203,7494,34644; all produced members are inside the corresponding strict cap. Nongeneric and lower-rank values account for finite differences; these small N counts are not fitted leading coefficients. For 9000 independent randomized parent-before-child forests of size1..9, positive weights1..12, exact integer n_F computations satisfy the largest nonleading-term bound from part2. Independent enumeration of all Prüfer sequences through r=5 agrees with the leaf formula, and summing all leaf counts through r=8 gives (r+1)^(r-1). At r8 the leaf counts in increasing l are 40320,564480,1787520,1764000,571536,54096,1016,1. These are checks of exact deductions, not numerical fixed-exponent search or evidence about the still-open 42-term universal theorem.
 
 
+
+17.144. Complement-depth clipping of first branches and weak/direct+8 exactness (24 December 2026).
+
+**Overlap and literature audit at 62f7c1624d66f3a66cb760f621a618092db50ea8.** Read THEORY.md (b9d9b2e6d00bd38ecd5a8bcb41bdca1d7a68ed52), both topical indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), canonical proof (5614a667c560e498802473679c4c8c679edd58e0) §§10–11,17.2–4,17.10,17.13,17.15,17.130,17.137–143, sparse-digit/cube rigidity (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), saturated forest gap (b11bbbebfec9ad1fc9a5b5c20aae269219ba86e7), first cube collision/reflection (bc5b6d536aed03730ed0a5f31d35eabf616cb492), fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6), ranked residue windows (1432b8b7ea4df15b918179b1df49deea418edafa), weighted normal form (549fb756f5e8c44a00b81b2ea8c77369c295ab17) and structural state/reconstruction maps (959509a97cec8a9963960f4d73d6c201d4874a4a,655bf4ce0c512a835a984ef9d64d4792ea0050bd). Primary context: [Altman bounded-defect representation](https://arxiv.org/abs/1603.06122), [Altman–Arias de Reyna ordinary stability](https://arxiv.org/abs/2111.00671). Prior §17.142 uses a symbolic six-zero first-branch classification and a bounded depth-tuple check; previous denominator classes (2,3), (1,4), (1,5) are already resolved by other proofs. The strict extension here is an **unbounded-exponent finite enumeration for any fixed zero budget**, its complete seven-zero application, and the resulting larger exactness domain. No fixed-target result.
+
+**1. General complement clipping.** In the normalized ternary forest, consider a first nontrivial product reached after L unary zero-shift ancestors of a unit root as in §17.142. Its almost-unit constant is c=a/3^d in lowest terms, 0<a<3^d, 3 not dividing a, and 1-c is a sum of L primitive strictly subunit reciprocals. We use s_3 for canonical ternary digit mass of an integer. Since collecting reciprocal tokens decreases the raw count by an even number,
+```
+s_3(3^d-a)<=L,    L-s_3(3^d-a) even.
+```
+These conditions are also sufficient for the complement constant alone: start with its canonical reciprocal digits (all negative positions since 1-c<1), then split any token into three of one greater depth until the desired count is reached. They do not guarantee a polynomial factorization. Crucially
+```
+s_3(a)+s_3(3^d-a)=2d+1.
+```
+To see this, the digits of 3^d-1 are all two, and its digitwise complement of a is 3^d-a-1; since a is prime to 3, adding one to that complement creates no carry. This identity refers to the *collected* d, NOT to the largest original primitive exponent, which is allowed to be larger than d. If the raw constant-token cap of the child product is M, then
+```
+d <= floor((M+L-1)/2).
+```
+Deleting all hidden zeros, a subunit root with z active zeros has at most M_z=2^z raw constant tokens (a stronger bound M_z=1+2^(z-1) holds for z>=1). Proof by induction: every zero node contributes one primitive token plus a product over its children's tokens; positive roots contribute a single pure reciprocal. The child active budgets sum to z-1; the product is <=2^(z-1). Thus for any supplied total zero budget Z, the first-branch product has M<=2^(Z-L), yielding a finite collected-denominator bound without imposing any original depth cutoff. Sharper M follows by partitioning Z-L across child roots and using §17.141's pairwise coprimality, which excludes two one-active-zero factors. Every denominator factor partition is now finite: h_i>=1 integer, sum h_i=d, reduced numerators a_i>=1, product a_i=a, pairwise coprime, with a_i<3^h_i. Test their complement, raw count, active-zero and first-positive-coefficient constraints, then apply the exact coefficient-row transducer of §17.141 if needed. This is a sound finite necessary screen for the first true branch, not complete feasibility of positive profiles. In particular a bounded enumeration is now a valid proof when every surviving row has an independent replacement or exclusion theorem.
+
+**2. Maximum subunit constant for four active zeros.** Refine §17.142's caps. If a four-active-zero root has two or more immediate active-zero child factors (three remaining active zeros), their constant product is <=max((2/3)(7/9),(2/3)^3)=14/27, and the root contributes <=1/3, so the constant is <=23/27. Its raw cap is nine. If at most one child has active zeros, it has at most three and raw count<=5; the root adds one, so the constant is a sum of <=6 reciprocals and, being <1, is <=26/27 by the greedy canonical digit bound. Thus the uniform four-zero subunit cap is 26/27 (an upper bound, not an assertion of attainment). Hidden zeros and additional pure reciprocal scales cannot increase it. The minimum necessary active-zero price of a subunit reduced constant u/3^h can therefore be relaxed to
+```
+0    if u=1;
+1    if s_3(u)=2 and 3u<=2*3^h;
+2    if s_3(u)<=3 and 9u<=7*3^h;
+3    if s_3(u)<=5 and 9u<=8*3^h;
+4    if s_3(u)<=9 and 27u<=26*3^h;
+infinity otherwise,
+```
+evaluating the cases in displayed order. If the actual active budget is <=4 then it is at least this price; the converse is not needed. The price-zero case is deliberately relaxed even if the subunit factor has a zero root.
+
+**3. Complete collected-constant replay for Z=7.** L=1 is impossible by §17.141's unit-root unary theorem; pure reciprocal c is always impossible. For L=2 the only c below5/9 is1/3 (pure), so all child factors have zero roots (a positive-root subunit has constant <=1/3<c). With at most five active zeros left there are at least two factors, no one-zero pair, and the only maximal raw-cap partitions are 1+4, 2+3, 1+2+2, giving caps 18,15,18. Every individual active budget is at most4. For L>=3 the remaining active budget <=4 already implies the same individual bound. Include arbitrary zero-budget pure factors, with raw count one. With at most one one-zero factor, the maximal product raw caps for remaining active budgets4,3,2,1,0 are respectively 10,6,3,2,1 (allow unused zeros). The resulting collected-depth limits and exact counts are:
+```
+L  M   dmax   complement-eligible constants    price+coprime partitions   first-sum survivors
+2  18    9                 44                              1                       1
+3  10    6                 55                              7                       7
+4   6    4                 27                              4                       2
+5   3    3                 12                              5                       1
+6   2    3                 10                              0                       0
+7   1    3                 12                              0                       0
+```
+For reproduction, for each L=2..7 and each d=2..dmax, loop a from2 through 3^d-1 with a%3 !=0. Reject unless w=s_3(3^d-a)<=L and L-w even. Enumerate compositions h_i of d into r>=2 positive parts in nondecreasing order, and numerator divisor partitions u_i with product a, 1<=u_i<3^h_i, gcd(u_i,u_j)=1 (order equal-depth numerators nondecreasing). Reject if sum of relaxed prices >7-L, or if L=2 and any price is zero (proof above). Test first positive coefficient by the necessary integer inequality sum_i (a/u_i)*3^h_i>=3^d. The following is the **entire** retained set (h depths, u numerators):
+```
+L    a/3^d     h        u
+2    161/243   (2,3)    (7,23)
+3    2/9       (1,1)    (1,2)
+3    8/27      (1,2)    (1,8)
+3    14/27     (1,2)    (2,7)
+3    26/81     (1,3)    (1,26)
+3    26/81     (1,3)    (2,13)
+3    134/243   (1,4)    (2,67)
+3    242/729   (1,5)    (2,121)
+4    7/27      (1,2)    (1,7)
+4    23/81     (1,3)    (1,23)
+5    2/9       (1,1)    (1,2)
+```
+All eleven also pass the exact first coefficient equation from §17.141, so no false claim is made that checking that equation alone solves them. Instead apply **existing arbitrary-budget symbolic replacements/exclusions**: (2,3)=(7,23) is impossible by §17.13; total depths2 and3 are impossible or yield unit three/four-term geometric progressions once the unit constant is restored (§17.3); (1,3) and (1,4) are impossible or have a binomial factor by §17.10; (1,5) is impossible or has a binomial factor by §17.15. In every binomial case §17.2's rational-root argument forces a progression whose length after the unit constant is restored is at most d+1<=7 (the smaller denominator depth is one). Every such progression has a direct realization using at most four insertions: lengths 2,3,4,5,6,7 have auxiliary grades 1,2,2,3,3,4, respectively, and §17.143 proves this equals interval direct-support cost. The original subtree has at least L+2>=4 nodes. Thus **every actual retained branch is impossible or directly replaceable at no greater cost**. Unlike the earlier finite tuple check of §17.142 or a bounded depth experiment, part1 proves this enumeration covers arbitrarily deep primitive assignments at the specified zero budget.
+
+**4. Ordinary/stable consequences.** Complete the same induction as §17.142: unit products and positive-shift unit roots recurse into integral unit subproblems; zero-root unary chains ending at a positive-shift child collapse into one unit insertion; all first true branches have been exhausted. Any normalized ternary unit expression with at most seven zero shifts can be made collision-free direct without increasing its supplied budget. Hence any genuine fractional improvement requires at least eight zeros and q>=R_weak(S)+8. Under the canonical intrinsic extraction of §§10,13,17.130,
+```
+R_direct(S)<=R_weak(S)+8  ==>  G_st(P_S)=G(P_S)=R_direct(S).
+```
+This expands +7 uniformly in cardinality and rank. By §17.143, the explicit interval/direct-box family now works at auxiliary successor defect <9 (or total block defect <9), not merely <8. The guaranteed lengths up to 2^N have sharp count 10^8/(9!*10!)*N^10+O(N^9), and odd 10^8/(9!^2)*N^9+O(N^8), using that section's generic forest census at r=9. No assertion that all lengths satisfy the auxiliary cap, nor that 42-term universal coverage follows.
+
+**Validation.** The exact denominator/partition/first-row replay above has 160 complementary constants in total and 17 relaxed numerator-depth partitions, with 11 retained. Independent bounded enumeration of nondecreasing original primitive depths 1..10 at each L=1..7 found exactly the same eleven distinct first-sum survivor shapes. The bounded enumeration is a control, not the completeness argument. The clipping proof works for all Z; a further Z=8 necessarily needs additional constant shape or coefficient arguments, rather than assuming the depth-seven-plus classes are already solved. Retain the existing 22 Universal42 groups, all certificates, all prior proofs and controls.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
