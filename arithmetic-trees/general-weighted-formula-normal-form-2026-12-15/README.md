@@ -3741,6 +3741,91 @@ The nonzero curvature has rank one; the relation X_(1,1)^2=4 X_(2,0) X_(0,2) ill
 **Exact controls.** For k=2,3,4 and n=1,2,3,4 with b=(1,...,1) or (1,2,...,k), 24 rational fixtures were checked. Enumerate |a|=n; Dirichlet monomial moment M(a)=product (b_i) rising(a_i)/(B0) rising(|a|). Compute mean_a=lambda multinomial(n;a) M(a) and E X_a X_b=lambda(lambda+1) multinomial(n;a) multinomial(n;b) M(a+b). Exact reduced integer fractions verify sum means=lambda, sum a_i mean_a=b_i, each covariance row sum=mean_a, every D gauge matrix entry vanishes, and exact symmetric elimination with nonnegative pivots and zero-pivot row checks verifies PSD. All 1166 checks passed; ranks in the 24 fixtures equal binom(n+k-1,k-1)-k (up to 31). These are matched exact controls, not the proof of the spectral classification. For integer exponents and rational coefficients the preceding selector-cell construction transfers the entire boundary law to the corresponding finite arithmetic resource models. No fixed numeric exponent or intrinsic integer-complexity claim is made.
 
 
+
+## Universal curvature rigidity and quantitative active-relation rank (24 December 2026)
+
+**Overlap and literature audit at b148750a901963ad8ee5e84140eb2d0a2f62a848.** Checked THEORY.md (a5b782e54cfd8321366689e1f2d76490515193df), both indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), this canonical weighted file (bfecf88dacc6b38ddb93fefe44445f7051041891), literal-one canonical proof (6ee108d039726902dab4ea1422e5cf0bb7b5a9b8), state and structural reconstruction (959509a97cec8a9963960f4d73d6c201d4874a4a,655bf4ce0c512a835a984ef9d64d4792ea0050bd), critical precision (e87f9c8d7b83156fd0c6e5e7a175d75a81e5030b) and profinite XXI (f4c4eb87676bea0e8bfa34704716542ef306c33d). The immediately preceding theorem proves covariance domination, identifies the coefficient-translation gauge, and identifies the exact nullspace for powers of positive linear forms only. We now resolve the exact curvature kernel for **every positive monomial-sum active configuration** (even dependent rows and active coordinate boundaries), with a quantitative bound on its quotient. The proof adapts the classical weighted Bochner/Reilly method: see [Brascamp–Lieb 1976](https://doi.org/10.1016/0022-1236(76)90004-5) and [Kolesnikov–Milman, boundary Brascamp–Lieb inequalities](https://arxiv.org/abs/1310.2526). Those inequalities are prior; the new deduction identifies the exact rank with active linear relations and gives a direct usable resource-price conditioning bound. No literal-one complexity or fixed-target inference.
+
+**1. Universal rank theorem.** In the positive monomial-sum boundary model use the preceding notation W,T,K,J,I, b, Q, X_l=c_l exp(-a_l·z), H=sum X_l. Let A denote the matrix of active monomial rows restricted to W (rows a_l, l in I), W0={w in W:w_j=0 for j in J}, and let M stack A and the active coordinate rows. Put
+```
+D = diag(E X) - Cov(X),    V(z)=b·z+H(z),    g(z)=exp(-V(z)).
+```
+Here E is under g/Q on K. Then
+```
+ker D = A(W0),
+rank D = |I|+|J|-dim W = |I|+|J|-rank M.
+```
+Thus the number of genuinely distinguishable coefficient directions is *exactly* the number of independent linear relations among all active rows (including the boundary coordinates), for arbitrary positive coefficients. This closes the exact-nullspace question left open by the preceding theorem. It is distinct from the earlier count of dimension of the optimal face. In particular D is zero exactly when the active rows are linearly independent, precisely the independent-channel case of the constrained Gamma representation.
+
+There is an explicit positive lower bound. Use orthogonal coordinates on W=W0 plus span of the coordinate vectors e_j, j in J, and let
+```
+Omega = [-1,1]^(dim W0) × [0,1]^|J|,
+g_min = min_(z in Omega) g(z)>0,
+x_min = min_(z in Omega,l in I) X_l(z)>0,
+kappa = vol(Omega) g_min / [Q (x_min^(-1/2)+||A||)^2],
+```
+where ||A|| is the Euclidean operator norm. Then for every real coefficient direction v in R^|I|,
+```
+v^T D v >= kappa dist(v,A(W0))^2.
+```
+In particular the normalized log-Q objective, after subtracting its known linear gauge drift, is strictly concave on the coefficient quotient with positive curvature at every point, uniformly on compact positive coefficient sets (the displayed quantities may be bounded uniformly there). The power-of-linear-form spectral formula remains the stronger explicit spectrum in that special case; this is a universal rank and lower bound.
+
+**2. Exact finite-box energy identity.** Exhaust K by boxes Omega_R=[-R,R]^(dim W0) × [0,R]^|J|, R>=1, and normalize the smooth positive density g on each box by Q_R. Use E_R for this probability and D_R=diag(E_R X)-Cov_R(X). Fix a real v and f=v·X-E_R(v·X). The operator L=Delta-grad V·grad has a mean-zero Neumann solution u_R of -L u_R=f on the box. Here existence follows from the ordinary Poincare inequality and Lax–Milgram on mean-zero H1: on a fixed compact box the weight has a positive lower bound and finite upper bound. The weak equation with test psi/g gives the ordinary weak Neumann Laplacian equation -Delta u_R=f-grad V·grad u_R with L2 right-hand side. The standard cosine expansion on a rectangle now gives u_R in H2 with zero normal derivative traces. In particular one has H2-approximations by finite Neumann cosine sums. This avoids assuming a global spectral gap, strong convexity, or smoothness at the corners.
+
+For a smooth Neumann function u on a rectangular box, integration by parts and the commutation of its coordinate derivatives with L give
+```
+E_R (L u)^2 =
+ E_R ||Hess u||_F^2 + E_R grad u^T (Hess V) grad u.
+```
+Indeed (-grad u)·grad(Lu) integrates to the left side. Replace grad Lu by L grad u minus Hess V grad u. The boundary term from integration of each gradient coordinate vanishes on every flat facet: for the normal gradient coordinate the coordinate itself is zero, for a tangential coordinate its normal derivative is a tangential derivative of the zero Neumann trace. This holds directly for the smooth cosine approximations; the identity passes to the H2 solution since the coefficients and weight are bounded on the box. At the solution u_R, testing its weak equation with f also gives
+```
+Var_R(v·X)=E_R grad f·grad u_R
+          =-E_R sum_l X_l v_l (A grad u_R)_l.
+```
+Since Hess V=A^T diag(X) A, substitute in the first identity and complete squares to obtain the exact nonnegative decomposition
+```
+v^T D_R v = E_R ||Hess u_R||_F^2
+            + E_R sum_l X_l [v_l+(A grad u_R)_l]^2.
+```
+No invertibility of Hess V is required. This is the crucial stronger statement compared with just applying Prékopa or an inverse-Hessian variance bound. It also retains the effect of boundary coordinates in the Neumann condition.
+
+**3. Quantitative passage to the full cone.** All first and second X moments are integrable by the earlier Gamma and exponential-tail bounds, so D_R→D. On the fixed Omega, Q_R<=Q implies density g/Q_R>=g_min/Q. Thus the energy identity yields
+```
+int_Omega ||Hess u_R||^2 <= (Q/g_min) v^T D_R v,
+int_Omega ||v+A grad u_R||^2 <= (Q/(g_min x_min)) v^T D_R v.
+```
+Let w_R be the unweighted average of the W0 components of grad u_R on Omega, regarded as a vector in W0. For those components the ordinary rectangular Poincare bound is <=4/pi^2 times the squared derivative norm (largest side length two). For each boundary normal component partial_j u_R, its trace at z_j=0 is zero. The one-dimensional identity partial_j u_R(t)=int_0^t partial_jj u_R(s) ds, followed by Cauchy–Schwarz, gives its squared L2 norm on Omega bounded by one half the squared L2 norm of partial_jj u_R. Summing the componentwise inequalities, and using both constants <=1, gives
+```
+int_Omega ||grad u_R-w_R||^2 <= int_Omega ||Hess u_R||^2.
+```
+By the triangle inequality in L2(Omega),
+```
+sqrt(vol(Omega)) dist(v,A(W0))
+ <= ||v+A w_R||_L2(Omega)
+ <= (x_min^(-1/2)+||A||) sqrt((Q/g_min) v^T D_R v).
+```
+Pass to the limit, proving the claimed lower bound and kernel inclusion. The reverse inclusion follows from the exact coefficient gauge Q(c_l exp(a_l·w))=exp(-b·w)Q(c) for w in W0 proved previously. Finally M is injective on W and A is injective on W0 because the coordinate rows vanish there. Therefore dim A(W0)=dim W-|J|, giving the exact rank. All arguments are finite-box energy estimates, so no unexplained boundary equality case at infinity is used.
+
+**4. Exact dependent-boundary controls beyond the full-simplex power family.** Consider
+```
+P(x,y)=x (d1+d2 y)^n,
+b=(b1,b2), d1,d2>0, n>=1.
+```
+Scale both d's by a common factor to make the coefficient sum <=1 when realizing f=1-P. The common rescaling of all monomial coefficients does not affect X moments. All n+1 monomial rows (1,j), j=0..n, are active at F={(1,0)}, and J consists of the y coordinate. Consequently dim W=2, gauge consists of constant coefficient directions only, and D has exact rank n. For the Gibbs boundary, substitute u=exp(-z_y) and integrate out z_x. Then H~Gamma(b1,1) independent of u with density proportional to u^(b2-1)(d1+d2 u)^(-n b1) on (0,1), and
+```
+X_j/H = binom(n,j) d1^(n-j)d2^j u^j/(d1+d2 u)^n.
+```
+For integer b2>=1, b1>=b2+1 and integer d1,d2, all means and second moments reduce to exact rational integrals by t=d1+d2 u, expand (t-d1)^k, integrate negative integer powers with no logarithmic exception in the specified first and second moments. This is a genuinely boundary-active family, unlike the previous simplex-power examples; its coefficient gauge dimension is one rather than two, and the nonnegative slack price b2-sum j E X_j is strictly positive.
+
+Exact rational replay at n=1..4, b2=1..3, b1=b2+1 or b2+2, d1,d2 in {1,2}: for each fixture let D_j=binom(n,j)d1^(n-j)d2^j and
+```
+I(k,p)=int_0^1 u^(b2+k-1)(d1+d2 u)^(-n(b1+p))du.
+E X_j=b1 D_j I(j,1)/I(0,0),
+E X_i X_j=b1(b1+1)D_i D_j I(i+j,2)/I(0,0).
+```
+All 96 fixtures passed: exact sum means=b1, positive boundary slack, zero curvature row sums, and exact symmetric elimination with nonnegative pivots/zero-pivot row checks giving rank n. This totals 624 matched rational controls, including rank four cases. Retain the earlier 1166 Dirichlet-multinomial power-family controls and full exact relative curvature spectrum. The proof here does not extend to signed polynomial cancellation or automatically price intrinsic complexity. Integer coefficients/exponents with the earlier positive selector-cell construction realize these boundary statistics in finite supplied arithmetic resource models.
+
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
