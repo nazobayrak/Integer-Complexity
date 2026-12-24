@@ -2406,6 +2406,100 @@ For the earlier two actual residual pairs in §17.45, the screen shows (3,5;26,1
 
 
 
+
+17.47. Exact auxiliary polynomial-ray intercepts, uniform radial profiles, and support lower bounds (24 December 2026).
+
+**Overlap and primary-literature audit at d9e73e73b9b87e607f97bfeb3e006efb254ff6bb.** Checked THEORY.md, both topical indexes, §§10–15 (ordinary ternary polynomial model, weak/direct support and signed rays), §§17.22–25,36–40,44 (auxiliary forest, stabilization, rank and degree-one theorem), fixed-defect rank shells, ranked-residue windows, sparse-digit chambers, canonical ternary digit map, and weighted normal-form README's weighted polynomial-ray geometry. Ordinary low-defect polynomial and stability theorems are established in Altman [1603.06122](https://arxiv.org/abs/1603.06122) and Altman–Arias de Reyna [2111.00671](https://arxiv.org/abs/2111.00671); our ordinary polynomial atlas and the weighted declared-menu version are prior repository results. For the auxiliary successor/multiplication grade, §17.44 proves an effective degree-one result and closure self-similarity, but does not identify the intercept on every fixed nonnegative polynomial ray and its entire radial profile. The new theorem is that exact binary auxiliary analogue, with an explicit finite symbolic catalogue and a support-sensitive lower bound linked to the existing weak support recurrence. This is not an ordinary C(n) theorem under powers of two.
+
+**Theorem.** Use the same auxiliary grade ell(n), stable grade ell_st(n) and c=log_2(4/3). For every nonnegative integer-coefficient polynomial P(X)=sum_{i=0}^d a_i X^i, d>=1, a_d>0 and a_0>0, there is a computable integer K and a finite table of integer intercepts gamma_h (or infinity for absent states) such that, for every k>=K and every j>=0,
+```
+ell(2^j P(2^k)) = d*k+j+min_(0<=h<=min(U,j+r)) gamma_h,
+ell_st(P(2^k)) = d*k+min_(0<=h<=U) gamma_h,
+r=v_2(a_0).
+```
+Here U is the bound in §17.25 for a defect cap determined from P as below. In particular the first radial stabilization shift of P(2^k) is **eventually constant in k**, equal to max(0,min{h:gamma_h=min gamma}-r). If P has a factor X^s, first remove it and restore the radial multiplier 2^(sk); the formula gives the corresponding eventual exact intercept (indeed the radial threshold is then reached for large k when s>0). Constant polynomials reduce to the existing radial stability theorem. All these statements are for positive numerical evaluations and a fixed input polynomial, not arbitrary varying coefficient/exponent sequences.
+
+**Finite bounds and normal form.** Choose an integer B for which the supplied grade at P(2^k) is at most d*k+B uniformly in k>=1. For instance B=ell(a_d)+sum_{i<d} a_i via Horner evaluation using multiplication by 2^k and repeated successors, with zero coefficients skipped. Any proved cheaper uniform expression may replace this B. For every radial shift j, the ordinary optimum then has defect at most B-log_2(a_d), by P(2^k)>=a_d*2^(dk). Let
+```
+Q=floor((B-log_2 a_d)/c),
+U=U(Q) from §17.25,
+C0=2^Q-1,
+A=max_(a_i>0) floor(log_2 a_i),
+E=r+C0+U+A.
+```
+Q can be computed without floating point: the admissible nonnegative q satisfy 4^q*a_d<=3^q*2^B. The finite bounds may be very large; the theorem does not promise efficient enumeration.
+
+Take an optimal expression of 2^j P(2^k). By §17.23 it has a product-region forest with q<=Q corrected vertices (positive-charge successors), a nonnegative exterior phase and nonnegative internal phase exponents e_v. Strip its exterior binary factor, leaving value M with v_2(M)=h<=U by §17.25. For k>r the valuation of P(2^k) is exactly r, so
+```
+M=2^(h-r) P(2^k),     exterior phase=j+r-h>=0.
+```
+The remaining supplied grade is sum_v e_v+q. There is one raw token for each ancestor-closed ideal of the forest, with binary exponent sum_(v in ideal) e_v; at least the empty ideal, every ancestor path, and the full ideal occur. The token count is <=2^Q and every raw token moves upward at most C0 positions in binary carrying, since each merge reduces the total count by one and leaves no token unaccounted for.
+
+For k>A+r+1 the binary digit blocks of the a_i*2^(ik+h-r) are disjoint (the lowest block is integral, and others start at nonnegative exponents); each final digit lies within some interval [i*k-r,i*k+U+A] for i in supp P. Thus each path-ideal raw exponent is i*k+beta for some i in supp P and -r-C0<=beta<=U+A. The empty path uses i=0,beta=0. Subtracting the parent path from the child path shows
+```
+e_v=lambda_v*k+c_v,   lambda_v integer in [-d,d], |c_v|<=E.
+```
+For k>E, nonnegative e_v forces lambda_v>=0, and if lambda_v=0 then c_v>=0. This is a uniform finite list of possible affine phases, independent of the radial shift j and of the size of k. It derives from actual binary carries, not a conjectured polynomial formula.
+
+**Exact symbolic table and cutoff.** Enumerate all rooted forests of q<=Q corrected vertices, and all assignments
+```
+0<=lambda_v<=d, -E<=c_v<=E,
+c_v>=0 when lambda_v=0.
+```
+Represent its normalized expression as the dyadic-rational polynomial
+```
+F(X)=sum_(I ancestor-closed) 2^(sum_(v in I)c_v) X^(sum_(v in I)lambda_v).
+```
+For each h=0..U test the exact polynomial identity F(X)=2^(h-r)P(X). Nonmatching templates cannot evaluate equally for all sufficiently large k: clear a common denominator in each nonzero difference and use the elementary polynomial root bound |x|<=1+max(abs(nonleading coefficient))/abs(leading coefficient). The maximum of these finitely many bounds gives a computable K (also require 2^K above all of them and K>max(E,A+r+1)). Equivalently take a larger bound 1+max absolute integer coefficient after denominator clearing. In an identity the full ideal has maximal degree=sum lambda_v because coefficients are positive, so necessarily sum lambda_v=d. Use the full finite assignment list to compute the nonidentity root cutoff; for computing the table itself only total lambda=d can match. For a matching identity store
+```
+gamma_h = min (sum c_v+q+r-h)
+```
+over all such forests/assignments. If desired require actual corrected operands>=2; even allowing operand=1 is safe for the upper bound because the supplied grade still charges its successor exactly once, and all true optima are retained. Every phase e_v is nonnegative for k>E.
+
+For a matching h with h<=j+r the expression evaluated at 2^k supplies M, and multiplying by 2^(j+r-h) supplies the target with grade d*k+j+(sum c_v+q+r-h). Conversely every optimum for k>=K and every j has the proved affine phases and one of the polynomial identities, because nonidentities no longer evaluate equally. Its intercept is therefore in the indicated minimum. This proves the exact ordinary formula uniformly in all j, not just after a separate limiting argument for each j. Taking the attained stable minimum over j gives the stable formula; the smallest h attaining that minimum yields the claimed shift threshold. In particular the profile of grade drops over j is a finite prefix-minimum function with no dependence on k beyond the effective cutoff. This extends §17.44 beyond two blocks even when the stable product cost is not additive.
+
+**Leading-coefficient and support lower bound.** Use R_weak(S) and R_direct(S) of §11, for normalized support sets S containing zero: the weak recurrence permits all Minkowski-sum factorizations, the direct recurrence only injective sums. Equivalently R_weak is the smallest number of vertices of a positive-integer-weighted forest whose ancestor-ideal weight sums have support S without imposing distinctness; R_direct additionally requires distinct ideal sums. To prove equivalence, a single root gives {0} union (lambda+support of its children forest) and a forest product gives the Minkowski sum. Minimize these operations recursively; conversely each recurrence step builds the corresponding forest, with the singleton as empty forest. All nonempty shifts are positive because the support is normalized and finite. In particular R_weak>=ceil(log_2 |S|).
+
+In any matching catalogue identity let Lset be the ancestor closure of vertices with lambda_v>0, and let t=|Lset|. The degree support is the ideal-sum support on the induced forest of positive-lambda vertices, assigning a vertex its nearest positive-lambda ancestor when present. Indeed the restriction of every original ideal is an ideal there; every ideal there extends to the original by adjoining its ancestors, with the same degree. Therefore t>=number of positive-lambda vertices>=R_weak(supp P). To obtain the leading coefficient force every vertex of Lset to be included. All remaining vertices have lambda=0, form fixed off-path corrected subtrees, and their expression gives a positive integer Z of supplied grade sum_(v outside Lset)c_v+q-t, since those c_v are nonnegative. Comparing leading coefficients gives
+```
+2^(sum_(v in Lset)c_v)*Z = 2^(h-r)*a_d.
+```
+Even if the displayed scaling has negative exponent, Z and a_d are positive integers on the same radial binary orbit; stable grades differ by precisely the integer power relating them. Thus
+```
+ell_st(a_d)+h-r-sum_(v in Lset)c_v
+ =ell_st(Z) <= sum_(v outside Lset)c_v+q-t.
+```
+Rearrange to obtain the promised sharp structural lower bound
+```
+gamma_h >= ell_st(a_d)+t >= ell_st(a_d)+R_weak(supp P).
+```
+The cutoff formula therefore yields, uniformly in j>=0,
+```
+ell(2^j P(2^k)) >= d*k+j+ell_st(a_d)+R_weak(supp P)
+                                      (k sufficiently large).
+```
+This uses the actual long-slot support and the leading coefficient's stable grade, not just the digit count or real growth estimate. In particular for P=a*P_S with unit-coefficient polynomial P_S and scalar a>=1, the direct forest construction gives the stable upper bound ell_st(a)+d*k+R_direct(S). If R_weak(S)=R_direct(S) (e.g. the progression-free class of §11), the bounds coincide; if a is stable, the ordinary grade and all radial shifts coincide as well. For a=1 this reproduces the weak/direct support sandwich in the *auxiliary* binary-ray setting. No inference of ordinary literal-one complexity from this auxiliary grade is intended.
+
+**Signed boundary.** If a fixed integer polynomial has positive leading coefficient but any negative coefficient, the auxiliary stable defect along P(2^k) tends to infinity at least logarithmically in k. To see this take base B0=2^k larger than twice the maximum absolute coefficient plus two; normalize the signed coefficient digits by processing from low to high, with incoming carry always 0 or -1. At any negative coefficient a_i the adjusted integer is negative, leading to a base-B0 digit B0+a_i+carry=B0-c_i where 1<=c_i<=|a_i|+1. Its binary block has at least k-O_P(1) ones (use B0-c_i=(B0-1)-(c_i-1)). The positive leading coefficient ensures no negative terminal carry, for large k. Thus s_2(P(2^k))>=k-O_P(1). The inequality d(n)>=c log_2 s_2(n) of §17.23 passes to stable defects because every binary shift has the same digit sum. This proves the lower divergence c log_2(k-O_P(1)) and rules out a bounded auxiliary affine intercept for signed inputs. The argument is an auxiliary counterpart to the existing ordinary signed polynomial bounds, not a claim of a matching upper rate.
+
+**Exact controls.** Independently computed ell through 524288 by the successor/proper-factor DP. For nine small polynomials enumerate the matching dyadic-coefficient identities using q<=Q, |c_v|<=E, parent-before-child forests and sum lambda=d (safe for the identity catalogue); keep the minimum intercept by h. Here a list gives coefficients in increasing degree, infinity shown as "-":
+```
+coefficients  B Q   gamma by h=0..U
+1,1           1 2   1,1,-
+1,0,1         1 2   1,1,-
+1,2           2 2   2,2,-
+1,4           3 2   3,3,-
+1,3           3 3   3,3,4,-,-
+3,3           3 3   3,3,-,-,-
+3,0,3         3 3   3,3,-,-,-
+2,2           2 2   2,2,-
+4,0,4         3 2   3,3,-
+```
+The cheaper B values for common scalar factors use a supplied binomial product rather than the naive Horner bound. For each available k>=1 and radial shift j<=U+1 with value within the DP range, compare the exact numeric grade with the table. All 524 tests matched, including small k well below the deliberately conservative proved cutoff. The table enumeration counts 5,5,5,5,11,21,21,5,5 matching forests/phase assignments respectively, including all parent-before-child labelings and harmless operand-one corrections. These finite controls test the actual symbolic identity and radial minimum calculation; no empirical small-k cutoff is asserted. The general proof covers higher degrees and arbitrary positive integer coefficient patterns, not just these binomials. The auxiliary intercept is relevant to the precise support-envelope loss in §17.22; the ordinary 38-term theorem in §17.45 remains unchanged.
+
+
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
