@@ -7642,6 +7642,74 @@ This improves the exact progression and direct interval-block families of §17.1
 **Validation.** Exact constant filter reproduced the 35 eight-zero survivor rows and gave 57 nine-zero rows using 11296 distinct F and 1627 A memoized states (evaluation order dependent). The maximum actual numerator sent to factorization within the nine-zero mu replay was 423644301440, in the deterministic 64-bit range. All 149 first-row compatibility checks are exact integer congruence/bounded-composition calculations. The two new eliminated types require the internal numerator-prime argument, not an assumed extension of global denominator-class tables; retain all earlier controls and proofs. No fixed-target certificate is changed.
 
 
+
+17.147. Modular raw-token algebra and sharp parity-conditioned complement depth (24 December 2026).
+
+**Overlap and literature audit at e2f44cc734fecfa950d24286193caf6b76b09f74.** Checked THEORY.md (8fd0c1d4bcd65a3c1a75bf84aaa424348a2e161f), both topical indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), this canonical proof (9eb26e1eb466b8967aadf28adc9cc2b0f92cd1f1) §§10–11,17.128–146, fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6), sparse-digit chambers (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), ranked residues (1432b8b7ea4df15b918179b1df49deea418edafa), digit/shell map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), weighted normal form (7bfb619096fc5e8e9fe59f1b198595061ce4d737) and state/reconstruction (959509a97cec8a9963960f4d73d6c201d4874a4a,655bf4ce0c512a835a984ef9d64d4792ea0050bd). Primary low-defect and stability context is [Altman](https://arxiv.org/abs/1603.06122) and [Altman–Arias de Reyna](https://arxiv.org/abs/2111.00671). Earlier §§17.140,144–146 use raw caps 1+2^(z-1), collected-complement clipping and at most one one-active-zero factor. The new deduction computes exactly the *grammar-level modular raw-count envelope*, including the closed-form parity cap in the ternary case. This is a stronger necessary screen for every zero budget, not exact feasibility of the constants or a claim of ten-zero closure.
+
+**1. Raw counts are a recursive arithmetic grammar.** For any radix B>=2 in the canonical reciprocal-coefficient normalized formula model, let R_z denote possible raw constant-token counts at an active zero root with exactly z active zeros, and use R_0={1} to denote a pure positive-root exit. Then for z>=1
+```
+R_z = {1+product_i t_i : z_i>=1, sum_i z_i=z-1, t_i in R_(z_i)}.
+```
+Empty product is one. This counts raw tokens before base-B carrying and is independent of primitive exponents. Necessity follows from the sum/product expansion of constants at active vertices; the aggregate of any positive-root exits has one raw token. Every rooted combinatorial skeleton in this recursion can be realized with sufficiently small primitive reciprocals and separated positive degrees to maintain the coefficient cap (as in §17.140), although a specified constant and full polynomial profile impose further restrictions.
+
+Let a/B^d be the subunit constant of a first genuinely branching product after L unary zero ancestors of a unit forest. Use least radix depth d, so B does not divide a. Each primitive reciprocal maps to 1 in Z/(B-1) through the canonical homomorphism from Z[1/B], also for composite B. Thus the constant of a factor with raw count t_i maps to t_i, and the branch constant, being 1 minus L primitive reciprocals, satisfies
+```
+product_i t_i == a == 1-L mod (B-1).
+```
+Moreover for every prime l dividing B-1, **at most one t_i is divisible by l**. If two were, the internal numerator-prime prefix obstruction of §17.146 would force the product's first positive coefficient divisible by l, whereas it is one. This argument uses the ring homomorphism rather than factorization of reduced rational denominators, so it works for composite radices too.
+
+For an available active-zero budget m=Z-L, compute the sharp relaxed raw product cap by a finite max-product DP. Let q=B-1, P its distinct prime divisors, mask(t) the subset of P dividing t. State (j,r,S,n), where j is allocated active-zero count, r raw-product residue modulo q, S union of used prime masks, n active factor count truncated at2. Initialize (0,1 mod q,empty,0) with product1. For each z>=1 with j+z<=m and t in R_z, allow the transition iff S and mask(t) are disjoint, next state (j+z, r*t mod q,S union mask(t),min(2,n+1)), value multiplied by t. Retain only the maximum value per state, since every future constraint depends on these coordinates and multiplication by a positive integer preserves order. When all factors are active, accept states n=2; if pure positive-root factors are allowed, arbitrary t=1 zero-cost factors can complete the arity, so accept any n. In both cases require r=1-L mod q and j<=m. Empty acceptance means no such branch; otherwise the maximum M bounds its raw token product. The DP exactly enumerates this relaxed skeleton class, not the constant/product feasibility class. For q=1 take the sole residue zero and empty prime set.
+
+If the branch constant c>1/B, all factors must be active: each subunit pure reciprocal is <=1/B, and every other factor is <=1. More generally any valid upper value bound for a rooted z-factor less than or equal to c rules it out in a genuine multibranch product. This additional optional screen need not be imposed for the modular cap's validity.
+
+The collected-complement digit identity in base B is
+```
+s_B(a)+s_B(B^d-a)=(B-1)d+1.
+```
+It holds because the least digit of a is nonzero, so subtraction from B^d complements every preceding digit after the unit borrow. Since s_B(a)<=M by raw carrying and s_B(B^d-a)<=L by its sum of L reciprocals, we get
+```
+d <= floor((M+L-1)/(B-1)).
+```
+This is independent of original primitive depths and applies even when the radix is composite. The finite exact constant/profile inversion remains a separate step.
+
+**2. Closed-form ternary cap.** Define g(z)=1+2^(z-1) for z>=2. The maximum odd count in R_z is g(z) for z>=2, with no odd count at z=1. The maximum even count is
+```
+e(1)=2, e(2) unavailable, e(z)=2+2^(z-2) for z>=3.
+```
+The odd maximum is the unrestricted raw bound, attained by a root with z-1 singleton zero children. An even rooted count requires all its child counts odd, so each child uses at least two active zeros. For a,b>=2,
+```
+g(a)g(b)<=g(a+b)
+```
+by direct expansion (equality at a=b=2). Consequently merging odd children never lowers the maximum product; for z>=3 one child of size z-1 gives the maximum odd child product g(z-1), proving e(z). For z=2 the single child has even count2 and gives odd count3. The same product inequality aggregates any collection of odd factors.
+
+For B=3, if L is even then the raw product is odd: no one-zero factor and no even rooted count can occur. If L is odd it is even, with exactly one even-count factor, since two even factors violate the prefix-prime obstruction. Let m=Z-L. The exact relaxed cap (write 0 for no feasible skeleton) is
+```
+                 pure factors permitted          all factors active
+L even       1 if m<2, else g(m)              0 if m<4, else 3*g(m-2)
+L odd        0 if m=0; 2 if m=1,2;           0 if m<3,
+             else 2*g(m-1)                   else 2*g(m-1)
+```
+Proof in the odd-product case: with pure factors permitted one may place the entire budget into one maximum odd factor and complete arity with pure exits; merging shows this wins. If all factors active, merge until two factors remain, and for fixed sum of two sizes a,b>=2, the expansion of g(a)g(b) shows that it is largest at a=2,b=m-2 (or reversed). In the even-product case keep the sole even factor and merge all odd active factors. If possible, choose the singleton even factor t=2 and one odd maximum of size m-1. Any alternative even factor of size z>=3 and nonempty odd active factor of size m-z>=2 has product at most
+```
+(2+2^(z-2))(1+2^(m-z-1))
+=2+2^(z-2)+2^(m-z)+2^(m-3) <= 2+2^(m-1).
+```
+Here z-2<=m-4 and m-z<=m-3; the bound is strict in this alternative. With pure factors and no odd active factor, e(z) also never exceeds the stated cap. Unused budget cannot enlarge these increasing maxima. Small m exceptions follow directly from R_0,R_1,R_2. Thus the closed forms are exact for the relaxed parity-conditioned skeletons.
+
+In particular for L=2 either the complement is pure reciprocal (already excluded as a true branch in ternary), or c>=5/9>1/3 so all factors are active. Here the new M=3(1+2^(Z-5)) for Z>=6 replaces the earlier 2(1+2^(Z-4)) bound that allowed a one-zero factor. For Z=8 the depth bound drops 17 to14, for Z=9 drops33 to26, and for Z=10 drops65 to50. In the last case if neither unary primitive is 1/3, then c>=7/9, so no two-zero factor (max7/9) can occur in a true product of at least two subunit factors; the largest odd raw product with m=8 and sizes>=3 is g(3)g(5)=85, and d<=43. These are meaningful uniform search-space reductions. They do not close the remaining higher-budget polynomial branches.
+
+For the ten-zero case the exact relaxed M and depth bounds at L2..10 are respectively
+```
+L     2  3  4  5 6 7 8 9 10
+M    99 66 33 18 9 6 3 2  1
+dmax 50 34 18 11 7 6 5 5  5
+```
+The raw-count/complement theorem thus keeps all candidate reduced ternary numerators below 3^50, permitting an exact bounded primality routine, e.g. the first 13 prime bases by [Sorenson–Webster](https://arxiv.org/abs/1509.00864), whose least strong pseudoprime bound exceeds 3^50. Actual polynomial feasibility still requires completion of every divisor and coefficient state; no incomplete factorization is treated as a rejection. General asymptotic exactness remains the established R_direct<=R_weak+10 from §17.146, and Universal42 is unchanged.
+
+**Validation.** Independent exact integer raw-set enumeration through z=14 (rooted counts at z=1..14 have respective set cardinalities 1,1,2,4,8,16,29,53,92,165,286,500,856,1487) checked both maximum parities and every all-active/pure branch cap for budgets 0..14, 88 matched checks. A separate residue/mask DP compared to brute nondecreasing rooted-size product lists for B=2..10, budgets0..9, L=1..2(B-1)+2, and both arity modes matched all 2160 controls, including q=1 and composite q. Replay by building forest raw-count sets F_0={1}, R_z=1+F_(z-1), F_z=R_z union union_(i=1..z-1) R_i F_(z-i); then traverse the displayed states and brute size partitions. All checks concern general grammar counts, not any fixed-exponent or certificate computation.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
