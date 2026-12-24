@@ -4969,6 +4969,51 @@ Finally all remaining e2 states are in the first row, H D12,t2 cap10. The eight 
 
 **Endpoint.** The prior zeroed-mode exclusion stands, no outer or spine mode remains, and every positive-chain state is now impossible. This closes 11/232 at x<=8, reducing budget39 from six groups to five: 80/241,20/223,26/191,23/151,22/155. Universal 40 terms is still proved, 41 terms open. The low-cap complement and exact midpoint lattice quotient are general reusable finite tests with explicit denominator and support hypotheses.
 
+
+17.101. Off-midpoint lattice quotient and ninth-fraction complemented mass sieve (24 December 2026).
+
+**Overlap audit at 67ec9fc6baede07b1ae0c6ce6a7946a97c551dd2.** Checked THEORY.md, both indexes, canonical §§17.31,49,53,67,71,74–78,81,90–100, sparse-digit chambers (747a2dcc), fixed-defect shells (a946f416), ranked-residue windows (1432b8b7). Section 17.100 gives the exact midpoint lattice quotient; §§17.74,75,78 give earlier small-target overlap and actual rational mass tests. This strict synthesis treats the two off-midpoint position regimes and uses the specifically smaller first shifted coefficient1/9 to force a stronger rational mass and raw-count bound at every retained trinomial root. It shrinks the two largest remaining nonlattice positive-chain inventories but does not claim their closure. No fixed numerical target.
+
+**Shared profiles and exact e=1 geometry.** The peaks 22/155 and23/151 have all first-interval occupied coefficients one, A2=5/9, and A_(s+z)=1/9 for every intermediate z (exactly two ordered pairs). At 22/155 A3=7/9 and at23/151 A3=2/9. The fourth coefficients are strictly below one, and the directed cross360 at2s+z implies A_(2s+z)<=7/9 (the coefficient-one capacities are264 and276; for numerator8 the capacities are also <360). These properties pass as equalities for the inherited coefficients and as upper inequalities for the omitted positions under the unit-factor root descent.
+
+For e=1 replay the four exact arrangement signatures and complement states of §§17.46,51. In both groups the only passing choices have m=0, complement count zero and the complement 4s-z *absent* (both A and B zero); the other pair counts are either (1,2) or (2). Thus z!=3s/2, and z!=4s/3 (otherwise 4s-z=2z would have a forced self-pair state). Exact lattice A4 is4/9 for22/155,1/9 for23/151. For z<3s/2 there is a distinct forced coefficient A_(2z)=5/9 in (2s,3s), from one ordered diagonal pair. For z>3s/2 omit this coefficient from the finite sieve rather than assume its value.
+
+**Trinomial leading and ninth-fraction price.** Let F=1+alpha X^r+X^R, reciprocal alpha, H(0)=eta<=22/27. For e>=2 the lead cannot be early: an early lead shares a sum with at least one other early position exclusive to H, forcing a forbidden unit (all directed early pair counts >=2 and those second-interval positions, when below3s, equal1/9; in particular if the lead is not at s, pair with s, and if both F positions cover s and its lead then an exclusive intermediate can be used with s or the cross of s and the lead as below). More directly for any e>=1, if the lead is early at z, its directed cross with the required position s is at least min(1,2-2eta)>=10/27>1/9, using H_s=1-eta F_s and H_z=1-eta. The lead cannot be at s because r precedes it. Thus this argument handles every e>=1 without assumptions about other pair sums above3s. If the little token is early, its coefficient <=1/9 by pairing with the other early unit at s or some z (the lead is already late). Consequently H has at least e+1 positive early positions, all but at most one units, and its actual first-interval coefficient sum satisfies
+```
+E_H >= e+1-eta/9.
+```
+In case of overlap the complemented coefficient has canonical mass >=M=2(d+2)-s3(u0-1), for eta=u0/3^d reduced, by §17.53 and alpha<=1/9. H_s>=1-eta/9>8/9, so the lead cannot be2s,3s or s+z, as it would violate A3,A4 or A_(2s+z)<=7/9. In the overlap case H2>=5/9-1/9=4/9, fractional mass>=2; H3>=A3-1/9 is positive fractional mass>=1 for23/151 and>=2 for22/155. A separate later leading is required. Total H positive raw mass bound is e+M+4 or e+M+5 respectively.
+
+Without overlap F has no early positive index, H inherits all e+1 early units. The lead again avoids2s,3s,s+z. If r=2s, all shifted terms are inherited; for23/151 alpha<=1/9 from A3=2/9, so H2 mass>=2 and H3=A3-alpha positive mass>=1; for22/155 alpha<=1/3, H2 is positive fractional (at least one token) and H3>=4/9 mass>=2. If r=3s, H2 mass3, all shifted terms inherited, and H3 nonnegative (for22/155 actually mass>=2). If r is one of the shifted s+z, only that one direct term can reduce or erase a shifted coefficient and H2,H3 are inherited; otherwise those coefficients and all s+z are inherited. In every case the total with distinct later leading is >=2e+5. Therefore use the minimum of this and the overlap price, as well as the exact E lower rational sum above, at any original or inherited-profile root with unit D3 child. These are conservative necessary bounds and remain valid when A4 has decreased by peeling a factor, hence unlike the exact lattice test below they can propagate through the full positive-prefix root recursion.
+
+**Exact off-midpoint lattice test for the original positive product.** At e=1, consider separately z<3s/2 and z>3s/2. Required positions are s,z,2s,s+z,3s,4s, and in the first case also2z; their exact A coefficients were given above. The ordered decompositions contributing at these positions are:
+```
+2s : (s,s)
+s+z: (s,z),(z,s)
+2z (if below3s): (z,z)
+3s : (s,2s),(2s,s)
+4s : (s,3s),(3s,s),(2s,2s).
+```
+The omitted complementary pair z+(4s-z) is absent by exact signature; any other earlier nonlattice in (s,2s) is absent, and two terms strictly above2s cannot sum to4s. The two special coincidences z=3s/2,4s/3 were excluded. Hence the deterministic quotient equations H_y=A_y-eta F_y-sum F_i H_(y-i) over precisely these pairs are exact at the listed positions. A lead at forced2z in the first regime is also impossible: its cross with H_s>8/9 would make A_(s+2z)>8/9, while the directed A,B contribution360 from (s,2z) bounds that coefficient<=7/9. Thus the lead is allowed only at4s or outside the listed positions; the little token may be at any one of them or outside. If a little token is outside the list it gives no direct or cross term in the displayed equations; their exact pair enumeration proves this (rather than assuming absence of all nonlattice support). For a counted token at y, its denominator exponent j is bounded by
+```
+j <= d(A_y)+floor((C+s3(eta)-s3(A_y))/2)-d(eta),
+```
+where C is opposite positive raw cap, by the earlier inverse-carry proof: at that earliest F positive index the equation is A_y=H_y+eta alpha. At counted early indices require j>=2. Enumerate each allowed r,j and lead choice (when both counted respect r<R), reject negative or >1 H coefficients, and add their canonical masses plus one leading reserve if the last counted positive H coefficient is fractional. Use exact ternary rational arithmetic. This allows other F or H positions outside the list, so is a necessary sieve.
+
+**Replay and controls.** Start with §17.98's 23/151 26 rows/93 pairs/639 states and22/155 14 rows/48 pairs/282 states. Applying the exact e1 lattice test to original ordered unit-trinomial states only decreases the lists to:
+```
+23/151   15 rows 56 pairs 392 ordered states (136 distinct constant/cap tests)
+22/155    9 rows 34 pairs 174 ordered states (62 distinct constant/cap tests).
+```
+Recompute the inherited-profile root descent with the new ninth-fraction rational and raw-price rule at all unit-trinomial product nodes (keep the existing nested count t2/t4, exact P/E, pair-price, and integral-factor peeling). Intersect with the above original e1 quotient states; no exact 4s test is applied to a peeled factor whose fourth coefficient may have changed. The resulting inventories are
+```
+23/151    9 rows 29 actual pairs 185 ordered states; 273 memoized inherited states
+22/155    6 rows 18 actual pairs  91 ordered states; 109 memoized inherited states.
+```
+For independent partial-sieve control, use both peaks, eta in {7/9,19/27,13/27,2/3,4/9,10/27,1/3,1/9,1/27,22/27}, C in {5,8,11,14,17,20}, and compare the exact denominator-bound output of passing coefficient choices to direct enumeration j=0..20. All120 exact comparisons agree. Finiteness for unrestricted denominators follows from the inverse-carry proof, not the numerical cutoff in the control.
+
+**Endpoint.** Five numerator peaks remain: 80/241,20/223,26/191,23/151,22/155. The two latter positive-chain inventories have been substantially reduced, but the remaining count states are still only necessary possibilities. Universal40 terms remains established; 41 terms open.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
