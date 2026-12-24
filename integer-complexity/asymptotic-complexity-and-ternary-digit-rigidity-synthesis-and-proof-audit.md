@@ -3572,6 +3572,54 @@ For a binomial gamma=1 and r=s, the e0 quotient recursion forces H_s=1-eta, H_2s
 **Endpoint.** Seven peak groups remain after §17.66. This section narrows the 22/155 binomial modes and proves a general high-state early-unit price applicable to all residual groups. No 40-term universal claim is made.
 
 
+
+17.68. Exact reciprocal-token early packing and removal of 11/232 binomial modes (24 December 2026).
+
+**Overlap audit at aa09406d9bd919d6d75520b555a56ba1c9837f01.** Checked THEORY.md, both indexes, canonical §§17.21,28–31,46,49–67, fixed-defect ranks, ranked residue windows, sparse-digit rigidity, canonical ternary digit map and weighted normal form. §17.55 early-unit packing and §17.67 high-count nested unit price are prior; here the actual two-token constant fixes the entire first-level coefficient-weight menu of the above-half unshifted block, allowing a finite exact set-packing test independent of exponents. Strict extension with an application eliminating a large class of rows for 11/232. Background [Altman 1603.06122](https://arxiv.org/abs/1603.06122), [Altman–Arias de Reyna 2111.00671](https://arxiv.org/html/2111.00671v6). No fixed numerical target.
+
+**Exact weight menu and necessary packing for a high-count raw-two-constant block.** Consider the sole above-half shape with t=2 and at least two early unit coefficients in the supplied polynomial itself, by §17.67: one unshifted block of budget k>=2 in total budget b, times b-k reciprocal-constant binomials. Write
+```
+H=(delta+product_(j=1)^(k-1)(X^(a_j)+gamma_j))
+     *product_(j=1)^(b-k)(X^(r_j)+beta_j)
+```
+with all constants positive reciprocal powers. Let B0=product beta_j and theta=B0 product gamma_j. Then the given constant eta=theta+B0*delta has exactly two raw reciprocal tokens, so their exponents are the two canonical denominator exponents of eta, in either order (no carries with two tokens). Put theta=3^-t0, B0*delta=3^-t1. Write gamma_j=3^-d_j,beta_j=3^-f_j. The complete constant assignments satisfy
+```
+d_j,f_j >=0 integers,
+sum f_j <= min(t0,t1),
+sum d_j = t0-sum f_j,
+delta=3^(-(t1-sum f_j)).
+```
+For a first-interval index only a single positive binomial exponent can occur (every positive exponent is >=s by positivity), so its coefficient is the sum of the weights of those binomials at that index, with weights
+```
+interior j: theta*3^d_j
+exterior j: eta*3^f_j .
+```
+Even an exterior weight includes two uncollected tokens; in this exact coefficient calculation it is treated as a single labeled summand that cannot split between different exponent indices. A unit coefficient requires a subset of these labeled weights summing exactly to one, and distinct first-interval unit positions require pairwise disjoint such subsets. Thus, for each assignment, enumerate all subsets summing to one and solve a tiny exact disjoint-subset packing problem. Maximizing over the finite assignments is an explicit upper bound on the number of early unit positions. It may be unattainable when later convolution creates coefficients exceeding one, so use it only as necessary bound, not formula construction.
+
+**Exact controls at eta=10/27 and2/27, b=5.** For each order of the two canonical exponents, every integer total f in [0,min(t0,t1)], and all labeled compositions f_j and d_j realizing their displayed sums, enumerate the 2^(b-1)-1 nonempty weight subsets; use units of 1/27 and recursively pack disjoint subsets. Keep repeated assignments for equal t0,t1 in the reported counts. Results:
+```
+eta      k=2 assignments/max     k=3        k=4        k=5
+10/27             8/1           14/1       20/1       24/2
+ 2/27            40/1           40/1       40/1       40/1
+```
+The four assignments reaching two units for 10/27,k=5 have theta=1/3, delta=1/27, no exterior binomial, and the internal exponents (0,0,0,1) in any permutation. The raw first-level weights are (9,9,9,27) in units of 1/27. Its positive part is a product of three unit binomials and a single binomial of constant1/3. The unit-binomial product has coefficients <=1 because its shifted copy with the subunit binomial's leading term occurs positively in the final polynomial. Its coefficients are therefore exactly one on the support. Every nonintegral positive coefficient of the product is consequently a single 1/3, since fractional and integral contributions cannot overlap without exceeding one, and no two shifted fractional terms can collide. It cannot contain a positive coefficient 8/9. This explicit later-coefficient test shows why packing alone can retain unrealizable cases.
+
+**Application to 11/232.** The first/second states are (9,9),(8,8), A_s=1,A_2s=8/9. Second-interval states are (9-n,9-n), n=0,...,9 (last zero), third states (6-m,33-m), m=0,...,6. The coefficient-one cross capacity is33. Exact e=0 fails by §17.58. At every retained row with a support-two child, since e>=1 its binomial must have gamma=1. For e<=7, all s+z coefficients are positive fractional because 2<=n<=e+1<=8. The prior position test excludes r in [s,2s), r=2s or3s (A3<1 and A4<1 from IJ=64>33), and r=s+z (cross iJ+jI=144>33). Thus H inherits s,E,2s,s+E,3s when positive, and a separate monic leading. At e<=3 it inherits every positive first-interval pair sum in (2s,3s), not only s+z: if r=z_i+z_j for two intermediate positions, the directed cross at s+r from z_i and s+z_j alone is at least 18*(9-n)>=90>33 since n<=4. That prohibits A_(s+r)>=1.
+
+For e=1 the exact signatures require m=1 and z=3s/2, state A3=5/9,A4=2/9 (only complement n=2 yields nonempty fourth equation). There is no alternative passing signature. All retained binomial opposite constants are in {10/27,2/27,8/27,32/81,98/243,1/3,1/27}; r=4s either makes A4>=eta or subtracts eta at that coefficient in H. If eta>2/9 it is impossible, if eta=2/27 or1/27 then H_4s=2/9-eta has mass2 or3 (eta=1/9 is not in the list). If r!=4s, shifted positive terms cannot affect 4s: the only occupied H indices below2s are s,z, requiring r=3s or r=s+z, both excluded. With H_4s positive fractional mass>=2, the inherited positive canonical mass is at least 2+4+3+3+2+1=15 (early,2s,s+z,3s,4s,leading). No counted coefficient can be the later leading unit.
+
+For e=2,3 use the exact signature procedure from §§17.46,51, with complement count n states (9-n,9-n) and n0 optional absent/first; other pair counts similarly; test third and fourth states. There are respectively 8 and70 passing (signature,complement,state) choices. Take inherited mass excluding all n0 optional positions and excluding A4 altogether:
+```
+e+1 + 4 + s3(6-m) + 1
+   + sum_(n_i>0) s3(9-n_i) + sum_(n in O) s3(9-n).
+```
+The minima are17 and18, respectively. All pair-sum states in this formula are justified by the previous cross test; the leading token is distinct from the last fractional inherited position. This is an exact enumeration of incidence signatures, not sampled exponent values. At e=4, shifted s+z masses are >=2 (n<=5), so the early,2s,shifted and leading alone give >=5+4+8+1=18; at e=5..7 using just one token per shifted index gives >=2e+6>=16.
+
+These lower masses rule out every binomial row with H budget<=4 except possibly budget4,raw constant count one at e=1: then D>=16, requiring saturation. For eta=1/27 the two early units prohibit saturation by §17.61, and eta=1/3 forces exactly one subunit binomial of constant1/3 in the saturated product, hence no fractional coefficient other than1/3 as proved above. Both contradict A_2s=8/9. For e>=2 the mass lower bound plus any positive constant exceeds16. The H budget5,t4,6 rows have e<=2 and lower mass plus constant >18 or12, respectively, exceeding J's respective cap. Hence only H budget5,t2, eta=10/27 or2/27 could remain among binomial modes. For e=1 the mass gives D>=17; e=2,3 gives >=19,20; e>=4 gives >=18. Every one of these exceeds half =16. By the exact packing menu above, eta2/27 cannot provide two early units in a high shape, and eta10/27 can do so only at k=5 with the three unit-binomials/one 1/3-binomial structure, which cannot contain the inherited8/9 coefficient. Thus every support-two child mode of 11/232 is excluded. The surviving rows have two nonbinomial children; they need separate analysis. No claim that the whole group fails.
+
+**Endpoint.** Seven peak groups remain, but 11/232 now has no surviving binomial mode. This section's exact constant-conditioned early weight menu applies generically to any above-half t2 block, across all exponent choices, and is stricter than the uniform k-1 bound of §17.67. The universal endpoint remains 39 terms.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
