@@ -4384,6 +4384,49 @@ This counts the five early units, A2s=7/9 of mass3, the four s+z_j terms (first 
 
 **Endpoint.** Fourteen symbolic peak groups remain (the latest exclusions concern zeroed branches within existing groups). The 40-term universal theorem remains proved. The truncated-additive lemma is a reusable exact way to enforce the equality case of coefficient-mass lower bounds: a completely occupied mandatory list cannot silently omit extra pair sums.
 
+
+17.87. High-count small-constant prefix packing closes 4/235 at budget39 (24 December 2026).
+
+**Overlap audit at ef76dbfabdc3866f98878ff14765f562a647e49a.** Checked THEORY.md, both indexes, canonical §§17.49,51,53,55,61–64,68,79–81,85–86, sparse-digit chambers (747a2dcc), fixed-defect shells (a946f416) and ranked residue windows (1432b8b7). Prior small-constant saturation and high-count shapes are established; the strict synthesis below handles every high-count shape at budget five under a five-unit prefix, then excludes the remaining actual constant-conditioned rows by early overlap pricing. No fixed numerical exponent evaluation.
+
+**High-count small-constant lemma.** Let H be a supplied normalized positive formula of budget<=5, constant eta=3^-d, d>=2, with at least five distinct unit coefficients at occupied positions in its first positive interval [s,2s). If its raw count D>16, H has no strictly fractional positive coefficient other than eta (in particular none equal to7/9).
+
+By §17.63 all high-count addition blocks are shifted: unshifted would require two raw constant tokens and a numerator greater than one, whereas the constant is a single reciprocal power; equivalently a two-token block cannot be part of a product with pure reciprocal constant. Thus high shapes are products of reciprocal-constant monic binomials and zero, one, or two shifted K blocks. At a first-interval index only one positive factor position can contribute. For a product with all constants positive and at least one subunit, if the required early units exhaust the sum of the factors' positive support capacities, they must use disjoint exclusive positions and exhaust each factor's capacity. An exclusive unit in one factor forces every other factor's constant to be one. If there are at least two such factors, this implies all constants one, contradiction. This observation excludes:
+* D32: five binomials, early capacity5.
+* D24: one shifted K_2 plus three binomials, capacity2+3=5.
+* D18 in the two-K_2 alternative: two shifted K_2 plus one binomial, capacity2+2+1=5.
+
+At D20 the shape is one shifted K_3 times two binomials. The block has at most four positive positions. Among at least five early units there is a unit with no contribution from the block, hence from one or both outside binomials only. Those two contributions (opposite constants) are each single reciprocal powers, and two strictly positive reciprocal powers cannot sum to one. Therefore that unit must be contributed by just one binomial with every opposite constant one. All the subunit constant eta is in that binomial. At any other early position it contributes nothing, and the shifted block and other binomial together contribute at most 2 eta<=2/9, contradicting five early units.
+
+At D18 in the remaining alternative write H=(gamma+X^r F)(beta+X^a), F a saturated product of three monic reciprocal-constant binomials. Since there are at least five early units, at least one has no contribution from the outside binomial's sole positive exponent; it forces beta=1 and gamma=eta. The coefficient at the first positive exponent is the first block contribution t=F(0) if r<a, eta if a<r, or t+eta if r=a. The latter cannot equal one (both reciprocal powers), and eta<1. Thus r<a and t=1. Every constant in F is one, so all coefficients of its product with (1+X^a) are nonnegative integers. The strict coefficient cap at one prohibits collision of the fractional eta contribution with a positive integer term. Hence the only possible strictly fractional positive coefficient is eta, at a. Finally at D17 the sole shifted K_5 block has constant eta and positive part X^r F with four saturated binomials. Its first coefficient one forces F(0)=1 and all F coefficients integral. These cases exhaust the above-half count list (17,18,20,24,32); the lemma follows. This is stronger than just bounding the count of early unit positions.
+
+**Exact row inventory.** Section 17.80 has only zeroed and four positive-chain rows for (3,5;4,235), max x=7; §17.86 closed the zeroed mode. Replaying the full constant multiset partitions and rational-target mask of §17.81 leaves precisely these four ordered rows, each with F(0)=1, H(0)=eta in {1/9,1/27}:
+```
+b,k0,x1,x2,h,l,M1,M2,eCap
+1,1,1,4,1,1,2,16,7
+1,1,1,5,1,1,2,32,15
+1,1,2,4,1,1,4,16,7
+2,1,1,4,1,1,2,16,7
+```
+Thus the root above the constant is F H, the two child raw constants have count one, and F budget<=2, H budget<=5. Exact e<=3 signatures are empty. For e>=4, as in §§17.61,85, all first interval e+1 coefficients are one, A2s=7/9, all s+z strictly fractional with first5/9, and A3s has numerator 5-2m, m=0,1,2. Also A4s<1 because IJ=98 exceeds the coefficient-one cross capacity (R-v*9)/3=24 (R=2187,v=235); furthermore iJ+jI=252>24, ruling out a coefficient one at 2s+z. These are the necessary bounded-coefficient equations, not a claim that every retained shape is realizable.
+
+**Binomial or saturated F.** If F is a unit binomial, its shift is not early: a shift at s or an intermediate z would force A_(s+z)>=1 via the other early unit of the opposite factor. It cannot be 2s or3s (A3,A4<1), or any s+z (a unit at 2s+z is forbidden by the stated directed cross). Therefore H inherits the early units, A2s, all s+z and A3s, and has a distinct later leading unit. If F has budget2 and D4, it is two unit binomials; apply the same restriction to each factor in the total product. After removing the first, the residual product inherits the same specified coefficients, and any unit at a forbidden higher position would also be a unit or larger in A by positivity. Thus both can be removed without changing the counted coefficients. In either case H's positive mass is at least
+```
+(e+1)+3+(3+e-1)+1+1=2e+8>=16.
+```
+Including its actual constant gives D_H>=17. Budget4 cannot supply this, and budget5 contradicts the high-count small-constant lemma with H2s=7/9, not eta. All binomial cases and saturated budget-two F are closed.
+
+**Remaining budget-two D3 case.** Write F=1+lambda X^r+X^R, 0<r<R, lambda a reciprocal power. The opposite H has budget4. At every early unit H's coefficient is at least1-eta>=8/9, so H has at least five early positive positions. At above-half count16 H is four binomials, early support<=4; at12 it has shifted K_2 and two binomials, also early support<=4. The exact count list §17.63 therefore gives D_H<=10. The lead of F cannot occur early: its directed cross with the opposite H's first or intermediate unit-position coefficient is at least8/9>5/9, contradicting the corresponding A_(s+z). The same forbids lambda=1 at an early index. If the little token occurs early, lambda<=1/3, and the overlapping H_r=1-eta lambda has canonical mass at least six (it is at least26/27 and less than one), plus at least four other early positive coefficients and the constant token. This requires D_H>=11, impossible.
+
+Consequently F has no early position and H inherits all five or more early units. If D_H=10, its shape is shifted K_3 times one binomial, positive first-interval support capacity at most4+1=5. Exactly five early units would require disjoint exclusive positions in both factors, forcing both constants one; this contradicts eta<1. Hence D_H<=9. But H2s=A2s-eta F2s is positive fractional in [2/3,7/9], of canonical mass at least two; similarly H_(s+z_1)=5/9-eta F_(s+z_1)>0 is fractional, since F has no exponent before2s and any positive-positive cross reaches at least3s. Counting five early units, these two masses, a separate later leading unit and constant gives D_H>=5+2+1+1+1=10. Contradiction. This exhausts the budget-two F possibilities (unused/budget-one/binomial, D3 or saturated D4).
+
+**Controls and endpoint.** Exact J and constant partitions give the four specified rows and eight row/constant pairs. As an independent necessary-state control, recursively retain actual D,t,c in the S/P support/matching recurrence of §17.81 (additions subtract raw q from both D and t; products multiply both counts; zero constant uses S<=D). For each eta=1/9,1/27 at budget4,t=1 the ordered D,S,P_unit values are
+```
+(2,1,1),(3,2,2),(4,3,3),(5,4,4),(6,5,5),(7,6,6),
+(8,4,3),(9,8,8),(10,5,4),(12,4,3),(16,4,3).
+```
+This independent finite bound confirms the high-count support exclusions; no assertion of joint shape attainment. The algebraic proof closes every 4/235 mode, reducing the budget39 list from fourteen to thirteen groups. Universal 40 terms remains proved.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
