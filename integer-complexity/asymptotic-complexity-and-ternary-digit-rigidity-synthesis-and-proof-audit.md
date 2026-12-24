@@ -4053,6 +4053,85 @@ Peel each such unit binomial successively. The residual polynomial is coefficien
 The universal 39-term support theorem remains established; the proposed 40-term theorem requires this final group. The complemented early-mass inequality is useful for any constant-conditioned E sieve with only a small finite number of possible nonunit early tokens.
 
 
+17.79. Exact pure-reciprocal first-interval backtracking and the universal 40-term theorem (24 December 2026).
+
+**Overlap and proof-chain audit at 1f2da8ef2d51cb3a918a435d0a79bf1b31f6da77.** Checked THEORY.md, both topical indexes, canonical §§10–13,16.3,17.6,17.21,28,31,42–46,49–78, especially §17.57's smaller-budget version of the last 80/241 group, the actual constant/high-count screens of §§17.63–64, and §§17.72–73,76's E/early-count backtracking. Checked sparse-digit/cube rigidity, fixed-defect ranks, ranked residue counting, and general weighted normal form. The early mask for a pure reciprocal coefficient is prior (§17.57); the new recursion retains its exact coefficient target and actual rational constant recursively through every root (including nonunit pure denominators), and uses a finite root-transition proof rather than treating a large free-support envelope as attainable. Ordinary low-defect background remains [Altman](https://arxiv.org/abs/1603.06122) and [Altman–Arias de Reyna](https://arxiv.org/html/2111.00671v6). It closes the final symbolic budget-38 group, not a numerical exponent target or an unrestricted complexity formula.
+
+**Exact constant-conditioned support and pure-coefficient envelope.** In the normalized nonnegative monic grammar, let S(b,t,c) bound the number of occupied positive indices of the first positive interval [s,2s), at supplied budget<=b, raw constant count t and actual constant c. Let P_k(b,t,c) bound the number of those indices with coefficient exactly 3^-k, where k is a nonnegative integer. Impossible states have bound zero. For a zero-constant child use S=P_k=2^b when t=0 (whole support), and for k<0 use P_k=0 since coefficients are <=1. For a positive constant require at least one raw expansion of c into t reciprocal ternary tokens and a possible positive-degree H(b,t) state. Use exact inverse-carry partitions of c and the exact pair-sum factor decomposition of §17.72. Thus all transitions below use actual constants, not arbitrary rational choices.
+
+Unused budget and a constant addition of q raw tokens propagate the child's S and P_k, with the same positive positions and coefficients, using the child constant c' given by the raw partition. For a product with child constants a,d>0, let S_F,S_H be their support envelopes. Its S upper bound is S_F+S_H. For P_k, let lambda=3^-k, and define masks X=(d is a reciprocal power >=lambda), Y=(a is a reciprocal power >=lambda). An exclusive F coefficient of value lambda requires d to divide lambda in Z[1/3] and lambda/d<=1, exactly X. The symmetric condition is Y. In any first-interval coefficient the only possible contributions are d F_r+a H_r, since positive-positive products begin at 2s; occupied child positions there are within that child's own first interval. The complete conservative product bound is
+```
+X and Y:  S_F+S_H
+X only:   min(S_F, P_(k-log_3(1/d))(F) + S_H)
+Y only:   min(S_H, P_(k-log_3(1/a))(H) + S_F)
+neither:  min(S_F,S_H).
+```
+In the second line every target index must be in F, and an exclusive one requires coefficient lambda/d in F. Other such positions are bounded by the occupied positions of H. The third line is symmetric; neither mask requires both. Cap S by H(b,t), and P_k by S. Take maxima over all exact root choices. All steps decrease supplied budget. This proves the bounds inductively and gives a finite rational recursion; no claim of simultaneous free-support attainment is made. An early coefficient target count L can be backtracked retaining every root transition with bound >=L, not merely one maximizer. Because constant additions preserve all positive coefficients, a forced chain ending at c'=t'=0 and budget b' proves that the entire positive part has at most 2^b' raw tokens and hence at most that many occupied positive positions. This last deduction is stronger than a cap on the first interval alone.
+
+**Final peak constants and root filtration.** The sole remaining group is (a,x,y,p,q,u,v)=(19,13,6,4,5,80,241). From §§17.57–58,64,78 it has 162 positive-chain budget/token rows, all other modes excluded. Initial bounded states are (1,79),(4,67); the third equation forces m=10,11,12 as previously shown. Therefore e>=10 and at least eleven distinct occupied first-interval coefficients of A are all 1/27. The relevant exact second-interval states are
+```
+n=0,1,2,3,4,5,6:
+(a,b)=(1,79),(4,67),(7,55),(10,43),(13,31),(16,19),(19,7);
+n>=7: impossible.
+```
+Every s+z for an intermediate z has ordered count at least2, so A_(s+z) is positive and >=7/27; rescaling by any reciprocal power preserves positivity. There are at least ten distinct such shifted positions strictly between 2s and3s.
+
+Use §17.57's exact outer constant partition on each of 162 rows. From canonical 80/81, the counts of distinct inverse-carry expansions of lengths 8,10,12,14,16,18 are 1,4,11,22,43,83. For each sorted expansion and each (h,l,k0) from a row, enumerate the two factor-denominator multisets whose pair sums are contained in the expansion leaving exactly k0 outer tokens. Normalize the first multiset minimum to zero, construct the second one exponent at a time subtracting all corresponding pair sums from the available multiset, restoring exactly the removed tokens after each candidate; shift any common nonnegative denominator from the second to first, restoring all orientations. This is exact exhaustive enumeration by the same normalization argument as §17.72. Require each constant <=1, sum >=1/27. Deduplicate rational constants and apply §17.57's first-interval mask using H capacity at least eleven. There are 1,028 row/constant pairs before the mask and 199 after, in eighteen rows. The complete retained row/pair counts are:
+```
+b,k0,x,y,h,l,M1,M2,eCap     pair count
+1,1,1,10,1,7,2,64,17          4
+1,1,1,10,1,9,2,64,17          5
+1,1,1,11,1,7,2,128,33         4
+1,1,1,11,1,9,2,128,33         5
+1,1,2,10,1,7,4,64,18          4
+1,1,2,10,1,9,4,64,18          5
+2,1,1,10,1,7,2,64,17          4
+2,1,1,10,1,9,2,64,17          5
+2,2,1,9,1,6,2,64,17          11
+2,2,1,10,1,6,2,128,33        11
+2,2,1,10,1,8,2,128,18        16
+2,2,2,9,1,6,4,64,18          11
+3,2,1,9,1,6,2,64,17          11
+3,3,1,9,1,5,2,64,17          19
+4,4,1,8,1,4,2,64,17          26
+5,5,1,7,1,3,2,32,16          25
+6,6,1,6,1,2,2,32,16          20
+7,7,1,5,1,1,2,32,16          13
+```
+All first-child constants gamma are reciprocal powers >=1/27. For x=1 the first child is a monic binomial X^r+gamma; its opposite H has constant eta. If eta>1/27 no early shift r is possible because its single leading token itself contributes eta>1/27. Hence H must have at least eleven first-interval coefficients equal to 1/(27 gamma)=3^-(3-log_3(1/gamma)). If eta<=1/27 at most one early position can overlap or be exclusive to the small child, so at least ten such coefficients of H are necessary. For x=2 the supplied count-one child is either a binomial, a trinomial with only one nonleading positive raw token, or a saturated product of two positive-constant budget-one binomials. Its eta>1/27, in fact eta*gamma>1/27 for all three retained x2 row types. The leading term of any binomial or trinomial cannot be early; at most one position of a trinomial can overlap. In the saturated product the two factor constants are reciprocal powers >=gamma, and each factor's opposite constant in A exceeds 1/27; neither binomial can shift early. Thus ten pure coefficients of H are necessary in all x2 cases. All these positions in the parent interval lie inside H's own first interval, even if its first index is later.
+
+For each retained ordered pair now compute P_(3-log_3(1/gamma))(y,l,eta) and apply this threshold of eleven or ten. The recursion keeps just 118 pairs in seven rows, each with x=1:
+```
+b,k0,x,y,h,l,M1,M2,eCap     pair count
+1,1,1,11,1,7,2,128,33         4
+2,2,1,10,1,6,2,128,33        11
+3,3,1,9,1,5,2,64,17          19
+4,4,1,8,1,4,2,64,17          26
+5,5,1,7,1,3,2,32,16          25
+6,6,1,6,1,2,2,32,16          20
+7,7,1,5,1,1,2,32,16          13
+```
+Every upper bound in these rows equals16. Next backtrack each of these exact states with its required threshold (retaining the original threshold at each constant addition or unused state). The full deduplicated walk over (b,t,c,k,L) has 128 states: 1,362 qualifying additive/unused edges counted with source and deduplicated transition, **zero qualifying product edges**, and six terminal states with the sole shape (b=4,t=0,c=0) (varying k,L). Thus in every retained case H is a constant chain above a zeroed child of supplied budget at most four. In particular H has at most sixteen occupied positive indices. The backtracking is finite because b decreases; it uses neither arbitrary exponent truncation nor a conjectural support realization. This is also a useful termination certificate in general normalized formula theory: the high pure-coefficient count can force a root mode even when the numerical values of the coefficients are small.
+
+**Contradiction from inherited shifted positions.** In every remaining ordered pair F=X^r+gamma with positive constant eta of H. If r>=2s, all eleven or more early positive positions belong to H. For any y=s+z<3s, no shifted *positive* H term from X^r can contribute, since every positive H position is >=s. The only possible shift contribution is eta at y=r. Therefore H contains the positive coefficient at all but at most one of the e>=10 shifted positions, independently of any collisions at other sums. There are at least eleven+9=20 distinct positive H positions, contradicting the cap16.
+
+If r<2s, positivity requires eta<=1/27. In the seven retained rows precisely these ordered pairs are possible under that necessary condition:
+```
+(gamma,eta)=(1,2/81),(1,1/27),(1,1/81),(1/3,1/27).
+```
+In particular gamma>=1/3. At every early positive H index, its coefficient is <=1/(27 gamma)<=1/9 because the product has nonnegative coefficients and constant gamma at F. There are at least ten such H indices, since the binomial can contribute its constant-shift to at most one early position. For y=s+z in (2s,3s), r>=s and r<2s, so y-r<2s and may be absent or an early H index (it cannot be zero since y>2s). Thus the contribution H_(y-r) is <=1/9. But A_y>=7/27>1/9. The coefficient gamma*H_y must be positive, so H contains every one of the ten or more shifted positions. Again at least twenty positive positions are required, contradiction. This covers every surviving constant/shape pair and finishes the final 80/241 group without any degree cutoff.
+
+**Universal ordinary and stable theorem through 40 terms.** The budget-38 complete symbolic replay in §17.58 started from 13,588 raw tuples, 8,914 high-band tuples, 7,250 after the general classes, 277 necessary residual rows in 61 peak groups. Its shape and symmetric exclusions and §§17.59–79 eliminate/replace every one of the groups at its largest factor budget. All smaller symbolic budgets were proved in §17.57. Therefore the exact same induction over integral products, full constant deletions, shifts and fractional splits of §17.6 now gives
+```
+G_st(P)=G(P)=R_direct(supp P) whenever R_direct<=39.
+```
+In particular **every monic unit-coefficient polynomial with at most 40 terms** satisfies the direct support recurrence. Together with §§10,13, for nonconstant such P,
+```
+C(3^j P(3^k))=3*k*deg(P)+3*j+R_direct(supp P)
+```
+for all sufficiently large k under the uniform dilation hypotheses, simultaneously for j>=0; these evaluations are stable. This establishes a new universal finite *symbolic* support range, not a classification of small-k evaluations, nonunit coefficients or general integer complexity beyond those hypotheses. No dyadic certificate or priority claim. The first remaining budget is now 39. The raw partition replay, exact pure-coefficient root recurrence and the final two-interval occupancy argument above are standalone tools for any further symbolic range.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
