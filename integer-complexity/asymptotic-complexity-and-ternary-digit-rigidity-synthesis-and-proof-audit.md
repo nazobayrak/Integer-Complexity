@@ -7571,6 +7571,77 @@ under the established extraction hypotheses. This is a new uniform domain, indep
 **Validation.** Independent exact rational active-state replay uses only 349 distinct F states and 109 distinct A states after prefiltering the 51 rows (cache hits may depend on evaluation order). The 10 constant-price failures and six exact-row failures above were obtained by integer operations, not floating-point limits. For each surviving binary type we cite its existing universally applicable proof. The new triple pair-contribution contradiction is symbolic. The complement-depth cutoff and exact mu recursion make the enumeration complete despite unbounded possible original primitive depths; no fixed-target experiment or prior certificate was changed. The tool pipeline extends to any fixed Z, but no assertion of nine-zero elimination is made here.
 
 
+
+17.146. Internal numerator-prime prefix obstruction and complete nine-zero elimination (24 December 2026).
+
+**Overlap and literature audit at 6c598d22a9f97026b230a023002cc2169fa5128d.** Checked THEORY.md (38632353c7eeb7ee68ac45ee43d60173f67c8d39), both indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), this canonical file (f2e90702a551fd82bdbfad1ce355c208097a6699) §§10–11,17.2–4,17.10,17.13,17.26,17.29,17.128–145, canonical digit/shell map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), sparse-digit/cube rigidity (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6), ranked residue windows (1432b8b7ea4df15b918179b1df49deea418edafa), weighted normal form (7bfb619096fc5e8e9fe59f1b198595061ce4d737) and state/reconstruction maps (959509a97cec8a9963960f4d73d6c201d4874a4a,655bf4ce0c512a835a984ef9d64d4792ea0050bd). Primary background: [Altman, bounded-defect polynomials](https://arxiv.org/abs/1603.06122), [Altman–Arias de Reyna stability/self-similarity](https://arxiv.org/abs/2111.00671), [Altman, integer defect](https://arxiv.org/abs/1804.07446). These concern actual integer complexity and low-defect extraction, not the new finite zero-shift theorem. §17.141 establishes pairwise coprimality at the first almost-unit product; §17.145 gives the complete eight-zero theorem. We now apply that local prime obstruction **inside a constant-visible skeleton**, even where the internal product is not almost unit. This is a strict extension and closes all nine-zero branches. No change to the 22 open Universal42 groups, no fixed numerical exponent search.
+
+**1. Internal numerator-prime obstruction.** In the coefficient ring Z[1/B], fix a prime l not dividing B. If at least two factors of a positive polynomial product have nonzero constants divisible by l in that ring, its first positive-degree coefficient is divisible by l. Indeed at the least positive exponent s of the union of factor supports every nonconstant contribution chooses exactly one positive term from one factor, so at least one of the two divisible constants occurs in each summand. Extra factors of unit constant do not change the argument. A unary chain of zero-shift vertices adds constants and hence does not change the first positive coefficient. Thus a first-unit coefficient cannot pass through that architecture. Unlike the outer pairwise-coprime numerator test, this does not require the internal product to have unit coefficients at every positive exponent. It also works for any number of extra factors, arbitrary positive exponent positions and arbitrary descendants.
+
+In particular **a normalized ternary zero-rooted factor A of constant 26/27 with at most four active zeros and positive coefficients in (1/9)Z cannot have a unit first positive coefficient. The last hypothesis is automatic when A is a factor of an almost-unit product by §17.141.** The canonical constant digit mass is six. At z<=3 the rooted raw cap is five, so z=4. At z=4 the possible raw counts are exactly among 5,6,7,9: each active vertex adds one to the product of the raw counts of its active children, a positive exit contributing one; the active child partitions of three are (3), (2,1), (1,1,1), and the z=3 rooted counts are four or five. Since raw count is >=6 and even, it must be six. The active skeleton is therefore precisely one zero root above one zero root with two one-zero children. Let their constants be c1,c2<=2/3. By the constant-skeleton formula,
+```
+26/27 = 3^-j + 3^-r (3^-k + 3^-t c1 c2),
+j,k>=1, r,t>=0.
+```
+If r>=1 the right side is <=2/3; if t>=1 and r=0 it is <=2/3+4/27=22/27. Hence r=t=0. If either j or k is at least two, the sum is at most 1/3+1/9+4/9=8/9<26/27. Thus j=k=1 and c1 c2=8/27. Both one-zero constants have exactly two raw reciprocal tokens and hence even reduced numerator (reduction by three does not change parity); more precisely prime denominator split and c_i<=2/3 force {c1,c2}={2/3,4/9}. All positive-root extras on the two ancestor levels have constant one because r=t=0. Write A=1/3+L U, where L is the lower zero root with constant17/27 and U is the product of upper-level constant-one extras. By §17.138's additive content and highest-minimum-index argument, applied to L U with constant valuation -3 and every positive coefficient of valuation at least -2, U is integral and every positive coefficient of L has denominator dividing nine. If A has first positive coefficient one at s, then positivity forces no earlier positive coefficient of either L or U. At s,
+```
+1 = L_s + (17/27) U_s .
+```
+Multiplying by 27 and reducing modulo3 forces U_s divisible by3. Any positive such coefficient contributes at least 17/9>1, impossible. Thus U_s=0 and L_s=1. But L=1/3 plus the inner product of the two even-constant children and any lower-level constant-one extras. The first positive coefficient of that product is divisible by two in Z[1/3] by the internal numerator-prime lemma, and cannot equal one. This proves the desired obstruction, including arbitrary invisible unit factors at both ancestor levels.
+
+**2. Complete denominator clipping and finite replay at Z=9.** Use the first branch argument of §§17.141,144–145. Six-active-zero rooted factors have raw cap33 from 1+2^5; for this size we use only the safe value cap1, without asserting an attained strict subunit maximum. The relaxed price table is now raw caps (1,2,3,5,9,17,33) and respective upper value bounds (pure reciprocal,2/3,7/9,8/9,26/27,242/243,1). Choose the smallest qualifying price (u=1 has price0). For L=2, pure reciprocal child constants cannot branch; all genuinely branching children have active zeros and at most one one-zero factor. The maximum raw product is 66 (1+6); all other partitions of the at-most-seven active zeros have product <=66. For L>=3 permit pure factors, retaining the one-one-zero cap. The resulting upper product caps and collected-complement depth bounds are:
+```
+L     M    dmax    constants   relaxed partitions  relaxed first sum   exact row  +mu
+2    66     33         560             3                 3                 2      1
+3    34     18        1140            74                74                60     21
+4    18     10         668            50                40                28      6
+5    10      7         350            92                59                51     26
+6     6      5         102            29                 7                 7      2
+7     3      4          40            15                 1                 1      1
+8     2      4          36             0                 0                 0      0
+9     1      4          40             0                 0                 0      0
+```
+The constant column deliberately includes a broad superset prior to L=2's c>=5/9 genuine-branch test: generate b=3^d-a with lowest ternary digit nonzero, mass<=L, mass congruent L modulo2, a>1. The same implementation on Z=8 reproduces exactly the 92 partitions, 51 relaxed first sums and 35 final rows of §17.145, although this broad constant counter is slightly larger. Completeness uses necessary bounds only. For reconstruction:
+```
+for L=2..9 and d=1..dmax[L]:
+  for each ternary digit vector b of length d, least digit 1 or 2,
+      digit mass <=L and same parity:
+    a=3^d-b; skip a<=1 or (L=2 and 9*b>4*3^d)
+    enumerate ordered-by-depth-then-numerator lists (h_i,u_i)
+      length>=2, sum h_i=d, product u_i=a, 0<u_i<3^h_i
+      using actual divisors, gcd(u_i,a_remaining/u_i)=1 at each step
+    retain relaxed price sum<=9-L, at most one price1,
+      and for L=2 no price0
+    require sum (a/u_i)3^h_i>=3^d
+    enumerate exact first-row states via §17.141:
+       w_i=a/u_i; r_i=(3^(d-1)*w_i^-1 mod u_i), r_i=0 if u_i=1
+       k_i in [0,floor((3^(h_i-1)-r_i)/u_i)]
+       sum k_i=(3^(d-1)-sum w_i*r_i)/a; b_i=r_i+u_i*k_i
+    require sum mu(u_i,h_i;9-L)<=9-L via §17.145
+```
+The exact computation uses BigInt and divisor factorization, all enumerated a<3^33<2^64. A deterministic 64-bit Miller–Rabin test with bases 2,325,9375,28178,450775,9780504,1795265022 and Pollard-rho divisor splitting (checking actual divisibility recursively) supplies divisors; alternatively use exact trial division. There are 2936 broad complement constants, 263 relaxed partitions, 184 relaxed first sums, 149 exact first-row-compatible partitions and 57 final partitions after the exact constant-price filter. All exact first rows are singletons. The final set, grouped by L (h:u), is:
+```
+2: (2,3):(7,23)
+3: (1,1):(1,2); (1,2):(1,8); (1,2):(2,7); (1,3):(1,26); (1,3):(2,13); (1,3):(2,25); (1,4):(1,80); (1,4):(2,67); (2,3):(8,19); (1,4):(2,79); (1,5):(1,242); (1,5):(2,121); (1,5):(2,229); (1,6):(1,728); (2,5):(8,91); (1,6):(2,607); (3,4):(26,55); (1,7):(2,1093); (1,9):(2,9841); (3,7):(26,757); (1,11):(2,88573)
+4: (1,2):(1,7); (1,3):(1,23); (1,3):(1,25); (1,4):(1,71); (1,4):(1,77); (1,4):(1,79)
+5: (1,1):(1,2); (1,2):(1,8); (1,2):(2,7); (1,2):(2,5); (1,3):(1,26); (1,3):(2,13); (2,2):(1,8); (1,1,2):(1,2,7); (2,2):(2,7); (1,3):(1,20); (2,2):(4,5); (1,3):(2,19); (1,3):(2,17); (1,3):(1,22); (1,3):(2,11); (2,3):(1,26); (1,4):(1,62); (1,4):(2,31); (1,4):(1,74); (1,4):(2,37); (1,4):(1,70); (1,4):(2,35); (2,3):(4,19); (1,5):(2,121); (1,6):(2,283); (1,6):(2,355)
+6: (1,2):(1,7); (1,3):(1,19)
+7: (1,1):(1,2)
+8: 
+9: 
+```
+
+**3. Nine-zero closure.** All (2,3),(2,5),(2,2), total depth<=3, and (1,q) q<=11 types are resolved by the earlier universal binary classes §§17.2–4,13,26,29. The (1,q) binomial outcomes are geometric progressions of length at most 13, whose direct auxiliary grades are at most five (lengths 10,11,12,13 have grades 4,5,4,5 respectively). At L>=3 the original L+2 budget is at least five; the sole L=2 row is excluded by §17.13. The earlier ternary-arity row at L5 (1,1,2):(1,2,7) is excluded by §17.145's second coefficient argument. Only the two new cases at L3 with h=(3,4),u=(26,55) and h=(3,7),u=(26,757) are not covered by those classes. Their exact first rows are (9,9) and (9,495) respectively, in the coordinates of the preceding formula. Hence the first factor has a unit first positive coefficient. Its exact constant price is four and the second factor's price is two, exhausting the six remaining zero slots, so the first factor meets the four-active-zero condition. The outer almost-unit product supplies the positive denominator bound 9. Part 1 excludes both.
+
+Thus the same normalization induction as §§17.144–145 converts every normalized ternary unit forest with at most nine zero shifts to a direct unit forest of no larger budget. Every genuine fractional improvement needs at least ten zeros. Under the canonical extraction hypotheses,
+```
+R_direct(S)<=R_weak(S)+10 ==> G_st(P_S)=G(P_S)=R_direct(S).
+```
+This improves the exact progression and direct interval-block families of §17.143 to auxiliary successor defect <11. The guaranteed family of progression lengths up to 2^N has leading 12^10/(11!*12!)*N^12, odd 12^10/(11!^2)*N^11, with lower-order error. The grade is the specified auxiliary successor grade, not ordinary complexity of the length. This is a uniform exactness domain, not a claim that every length has such defect or that Universal42 is solved.
+
+**Validation.** Exact constant filter reproduced the 35 eight-zero survivor rows and gave 57 nine-zero rows using 11296 distinct F and 1627 A memoized states (evaluation order dependent). The maximum actual numerator sent to factorization within the nine-zero mu replay was 423644301440, in the deterministic 64-bit range. All 149 first-row compatibility checks are exact integer congruence/bounded-composition calculations. The two new eliminated types require the internal numerator-prime argument, not an assumed extension of global denominator-class tables; retain all earlier controls and proofs. No fixed-target certificate is changed.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
