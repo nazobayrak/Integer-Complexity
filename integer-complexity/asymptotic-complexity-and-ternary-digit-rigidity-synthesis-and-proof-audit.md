@@ -3421,6 +3421,57 @@ The numerical product-ratio argument from §17.62 now applies unchanged: no nont
 **Application and boundary.** In a candidate fractional split whose child constant is known, a proposed token state D above half its budget cap can immediately be tested with this spectrum. For example, c=22/27 is not Type I or II; its numerator22 cannot be a product of two (1+3^j) factors, so no high state exists at any budget. Likewise c=20/27, although 20=2*10, fails Type III at d=3 because j=0,l=2 requires d>=4. The earlier §17.54 excluded particular t=4 high states at b=4,5; here these constants are excluded from the entire high band at every budget regardless of t. The difference from integer complexity in the cited literature matters: this supplies a reusable normalized-grammar lower-bound test, to be applied only after the supplied expression or low-defect reduction hypotheses have been established. The 40-term universal extension remains open with ten remaining peak groups after §§17.61–62.
 
 
+
+17.64. Exact constant-conditioned row screen and the (3,5;5,223) exclusion (24 December 2026).
+
+**Overlap audit at c2400f5788331d1d835ca96bbbd7ad0af5531e87.** Checked THEORY.md, both topical indexes, canonical §§17.21,28–31,46,49–63, fixed-defect ranks, ranked residue windows, sparse-digit rigidity, canonical ternary digit map and weighted normal form. Exact constant partitions, joint J state, early-mask sieve, small-constant unit packing and high-count constant spectrum are prior. This is a strict synthesis applying actual constant-conditioned high counts to every retained joint state without incorrectly deleting smaller dominated states; then one additional peak group is completely eliminated. Background: [Altman 1603.06122](https://arxiv.org/abs/1603.06122), [Altman–Arias de Reyna 2111.00671](https://arxiv.org/html/2111.00671v6). No fixed numerical target.
+
+**Reproducible conservative refinement.** For each row (b,k0,x1,x2,h,l,M1,M2,eCap) of §17.58, generate all partitions by inverse carrying from the canonical denominator multiset U to exactly hl+k0 entries, and enumerate both nondecreasing child denominator lists whose pair-sum multiset is contained in U, restoring the same pair-sums during backtracking as corrected §17.59. Deduplicate reduced rational constant pairs c1,c2, retaining only each <=1 and c1+c2>=lambda=A_s. For each joint upper state (D,S) from the existing J at budget x and raw count t, replace D by the largest number <=D in the conservative union of all integers <=2^(x-1) and the high spectrum of §17.63 with these additional token constraints:
+```
+2^x                 requires Type I, t=1
+half+2^(x-k)        requires (Type I,t=1) or (Type II,t=2)
+9*2^(x-4)           requires (Type I,t=1), (Type II,t=2), or (Type III,t=4)
+```
+These follow from the block shapes. Replace S by min(S,D-t+1) with the new D, since there must be t raw constant tokens. This is a conservative cap of a Pareto upper state, not a deletion of the state if its original D is forbidden. The latter could incorrectly discard some smaller D that was dominated. For reduced lambda, a child1-exclusive early term is permitted only if the reduced numerator of c2 divides that of lambda and c2>=lambda; symmetrically for child2. Bound the number e+1 of early positions by H1+H2 if both permitted, H1 or H2 if only the corresponding one permitted, min(H1,H2) if neither. Intersect eCap with that bound minus one. Apply existing simultaneous partial support/mass lower vectors from §17.58, using the trivial lower vector (e+4,e+3) conservatively for any e not already computed by its prior short-circuit replay. For every allowed e, the upper comparison is S<=S1*S2, w<=D1*D2-h*l. This procedure depends only on raw counts and rational constants, not on numerical exponent gaps.
+
+The exact partition and conservative row-filter counts at the indicated eight groups:
+```
+(u,v)    original rows   all constant-pair combos   retained rows/combos
+20,223       70                    385                    41/175
+26,191       27                    137                    14/71
+23,151       62                    241                    48/193
+11,232       26                    125                    20/54
+17,209       15                     49                     7/24
+22,155       22                    104                    22/86
+5,223        13                     68                     7/17
+8,227         5                     29                     5/18
+```
+The 8/227 outer-product modes have not been re-filtered. This table is a necessary screen only, and is deliberately conservative at uncached e.
+
+**Close 5/223 at x<=6.** Its seven remaining rows (same notation) and constant pairs are
+```
+1,1,1,3,1,2,2,4,1       (1,E)
+1,1,1,4,1,2,2,8,3       (1,E)
+1,1,1,4,1,4,2,4,1       (1,E union {14/81})
+1,1,2,3,1,2,4,4,1       (1,E)
+2,1,1,3,1,2,2,4,1       (1,E)
+2,2,1,3,1,1,2,8,3       (1,J)
+2,2,2,2,1,1,4,4,1       (1,J), (J,1)
+E={4/27,2/27}; J={1/9,1/27}.
+```
+There is no zeroed or outer-product mode in §17.58. Exact e=0 fails, and the first states are (9,36),(5,20), giving A_s=1,A_2s=5/9 (mass3). Every s+z must have n=2 and state (1,4), coefficient1/9. Third states are (4,43) at m=0 or (0,27) at m=1, otherwise empty. The coefficient-one cross capacity is60, while iJ+jI=360 and IJ=100.
+
+For rows1,2,3,5,6 write the branch (X^r+1)H, since its binomial constant is one. The binomial-position argument of §§17.49,56 excludes r in [s,2s), r=2s (A_3s<1), r=3s (A_4s<1 from IJ>60), and r=s+z (360>60 at 2s+z). Therefore H inherits the e+1 early units, A_2s, each s+z, and a separate later leading term; its positive mass is at least 2e+5. For row1 and5 H budget3,count2, D<=6 from J, while the positive mass plus two constant tokens gives >=9. Row3 H budget4,count4, constant in E union {14/81}. §17.63 gives D<=9 (even for 4/27, the only Type III candidate), versus >=11 required. Row6 H budget3,count1 with small constant in J. At e=1 D>=8, requiring saturation, prohibited by §17.61 two early unit lemma; e>=2 gives D>=10>8.
+
+For row4 F(0)=1,H(0) in E, budget3,count2. At an early unit any positive F contribution forces H_r=1-eta F_r in [23/27,1), with mass >=4. Along with another early H unit-position contribution and the two constant tokens, this requires D_H>=7, exceeding J's cap6. Thus F is absent at every early position. H inherits the early units and at 2s has coefficient between 5/9-4/27=11/27 and5/9 inclusive, fractional mass>=2, since there is no earlier positive F exponent. Counting at least two early units, this coefficient, later leading and two constant tokens gives >=7 again. For row7 orient H as strict-subunit constant in J, F(0)=1, both budget<=2. Any early overlap forces H_r>=8/9 below one, mass>=4, exceeding D_H<=4 with even one further positive or constant token. H inherits early units, and H_2s in [4/9,5/9] has mass>=2, hence D_H>=2+2+1+1=6>4.
+
+Only row2 is left (H budget4,count2, constant in E). By §17.63 its high-count options with t=2 are 9,10,12; if D=12 it must be an **unshifted** K_2 block (a positive-constant binomial with one added constant token, hence one positive exponent) times two reciprocal-constant binomials. Every early unit must occur in that K_2 block's positive support because the block constant has reduced numerator >1 (outside-only early terms are multiples of that constant); the block has just one such position. At least two early units are required, so D=12 is impossible. We now force D>=11 in all cases. For e>=2 the inherited lower mass plus its constant is already 2e+7>=11.
+
+For e=1 put the intermediate exponent z. If z<3s/2, the distinct pair sum 2z in (2s,3s) has n=1, A coefficient5/9, mass3. It must also be inherited: r=2z would force A_(s+2z)>=1, while the directed cross between z and s+z contributes i*4+j*1=72>60. For these z, m=0 and A_3s=4/9 is inherited as well; total D>=2+3+1+3+2+1+2=14. If z>3s/2, m=0 and fourth base i*b3+j*a3+IJ=631; L(R-3*631)=L(294) empty. Complement 4s-z has n=0, whose optional first state adds648, yielding negative residual. Thus impossible. At z=3s/2, m=1, third=(0,27), fourth cross243+100+72=415, L(942)=(4,10), so A_4s=4/9. H_4s is either4/9 or4/9-eta: the only possible shifted terms at 4s would require r=4s (constant), r=3s (excluded), r=4s-z=s+z (excluded), or r=2s (excluded); other positive H indices below2s do not exist. In either case H_4s is positive fractional mass>=2 (eta=4/27 or2/27), implying a separate later leading. Total D>=2+3+1+2+1+2=11. Thus it exceeds 10 with 12 prohibited, closing row2. All seven rows fail.
+
+**Endpoint.** Nine peak groups remain after eliminating (3,5;5,223). The universal result stays at 39 terms; 40 terms remain open. The exact constant-aware high-count cap and row sieve are generic, and the small third-factor high-count shape exclusion can be reused without numerical instance solving.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
