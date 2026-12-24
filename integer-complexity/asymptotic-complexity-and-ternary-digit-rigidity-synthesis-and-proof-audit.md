@@ -4427,6 +4427,64 @@ Consequently F has no early position and H inherits all five or more early units
 ```
 This independent finite bound confirms the high-count support exclusions; no assertion of joint shape attainment. The algebraic proof closes every 4/235 mode, reducing the budget39 list from fourteen to thirteen groups. Universal 40 terms remains proved.
 
+
+17.88. Raw-count-conditioned prefix state synthesis and complete 14/187 exclusion (24 December 2026).
+
+**Overlap audit at e272c1f04dc851968666e15b47291bb23a7badfd.** Checked THEORY.md, both indexes, canonical §§17.31,46,49,51,54,58,63,72–79,80–81,85–87, sparse-digit chambers (747a2dcc), fixed-defect shells (a946f416) and ranked residue windows (1432b8b7). The joint J state, exact E(b,D,t,c) first-interval mass, and arbitrary rational-target S/P recursion without D are prior. Here their exact raw-count states are synchronized rather than maximizing each separately. The result is a strictly stronger necessary screen: actual count states can be discarded while still retaining every smaller state. It closes one full enlarged-budget peak. No numerical exponent search.
+
+**Exact-count S/P state recursion.** Fix supplied budget b, uncollected total count D, raw constant count t, actual rational constant c and target coefficient lambda in Z[1/3] intersect (0,1]. Let S(b,D,t,c) upper-bound the number of positive first-interval positions, and P(b,D,t,c;lambda) upper-bound the number of these whose coefficient is lambda. These are computable necessary bounds, not assertions of realizability. Set both to zero (no positive-degree state) when D<=t, (D,t) not in exact J_b, the constant is invalid, or b<0. For t=0 require c=0 and use S=P=D (all D raw tokens may be in the shifted interval). For positive constant, enumerate precisely the finite raw reciprocal-token partitions of c with t entries using inverse carries, as in §§17.72,79. Apply the following root recursion:
+```
+unused:         (b-1,D,t,c)
+constant add:   (b-q,D-q,t-q,c'), q>=1, c' from retained tokens
+product:        (x,D1,h,a), (b-x,D2,l,d), x=1..b-1,
+                D1 D2=D, h l=t, a d=c,
+                both children nonconstant, both constants positive.
+```
+For products enumerate exact constant factor token lists from the full raw multiset, using the corrected pair-removal/restoration of §17.59. Both orientations are enumerated (h<=l and x varies, all nontrivial factor D1 from2..D/2; ordered actual constants retained). Take the maximum over unused/addition/product roots, capping S by min(H_b(t),D-t), and P by S. At a product let f=S(child1),g=S(child2), both positive. The candidate S is f+g. The candidate P is the exact-rational quotient mask bound of §17.81:
+```
+both quotients valid:           f+g
+only lambda/d valid:            min(f, P(child1;lambda/d)+g)
+only lambda/a valid:            min(g, P(child2;lambda/a)+f)
+neither valid:                  min(f,g).
+```
+A quotient is valid when it is ternary-rational and <=1. The proof is exactly the first-interval exclusive-position argument, except that every root now preserves D as well as t. Raw count never decreases upon collecting polynomial coefficients because the retained tokens are uncollected; at genuine product nodes it multiplies, at constant addition it increases by the number of supplied tokens. This is why D cannot be replaced by a separately maximized count. The earlier §17.72 recursion E with exact D measures the total positive coefficient mass in the first interval, not digit mass; keep both S/P and E.
+
+**Synchronized shape replay.** Start with every row/constant pair after the actual-constant rational-target mask of §17.81. For each actual raw count D1,D2 from the exact J states with the specified t1,t2, compute S,P and E on both actual child states. Reject absent states. For each allowed e in the prior cap range require all of:
+```
+e+1 <= product P bound on the same child states at target lambda,
+lambda*(e+1) <= c2 E1+c1 E2,
+some lower vector (S0,w0) of §17.80 satisfies
+    S0 <= min(M1,D1-t1+1) min(M2,D2-t2+1),
+    w0 <= D1 D2-t1 t2.
+```
+Here M1,M2 retain the original row's support caps. Use all e from the earliest compatible lower signature through min(old cap,P-1). This keeps all exact possibilities, even if the separately maximal S/P and mass values are attained by different expressions (so passing is still only necessary). Reproduced the following complete positive-chain census at the twelve remaining small/medium peaks; the 80/241 large partition is not included. Counts are rows, actual constant pairs, and ordered (e,D1,D2) states:
+```
+20,223      95  255 10994
+26,191      21  101  2608
+23,151     129  568  6179
+10,233      10   24   963
+11,232      51  115  1490
+14,187       3   10    34
+17,209      20   56   280
+22,155      68  308  2502
+26,2107     24   96   443
+2,241       13   22   246
+5,223       14   34   212
+8,227       22   76   305
+```
+The replay deliberately does not apply independent subsequent nonlattice exclusions to these counts (e.g. §17.74), and does not alter outer-product modes. They are conservative inventories of exact-count necessary states using the earlier row data and the new joint budgets, not counts of formulas.
+
+**Complete 14/187 at x<=8.** Section 17.81 removed its zeroed mode. There is no spine or outer-product mode. The exact lower signatures forbid e<=3; the three retained positive-chain rows are:
+```
+(b,k0,x,y,h,l,M1,M2,eCap)  actual constants (1,eta), common (e,D_H) list per eta
+1,1,1,6,1,3,2,16,7      eta=13/27,11/27,5/27: (4,9),(4,11),(5,11),(6,11)
+2,2,1,5,1,2,2,16,7      eta=4/9,10/27,4/27,2/27: (4,8),(4,10),(5,10),(6,10)
+3,3,1,4,1,1,2,16,7      eta=1/3,1/9,1/27: (4,9),(5,9)
+```
+The 34 states follow directly from the preceding recurrence (F always raw count2 and unit constant). In fact their positive raw caps D_H-l are <=8 in every row, so a weaker lower bound than the complete inherited profile already suffices. At e>=4, a unit binomial (1+X^r) times H must inherit all e+1 early units because r cannot be in [s,2s): a shift at any early position forces a unit at a shifted early pair sum. To spell out the equations, first/second states are (9,36),(5,20); every s+z has ordered count2 and state(1,4), so A_(s+z)=1/9. All higher ordered counts impossible. Third state is (3,39), possible only for complement count m=0, giving A3s=1/3. The capacity for A coefficient one is168, less than iJ+jI=360, and the fourth lattice base i*39+j*3+5*20=559>168. Thus r=2s or3s (would force a unit at 3s or4s) and r=s+z (forces a unit at 2s+z) all fail. H inherits 2s (mass3), every s+z (mass1), 3s (mass1), and a distinct later leading unit. Consequently its positive raw count must be at least (e+1)+3+e+1+1=2e+6>=14, contradicting every actual count even without the remaining fourth-interval mass. This closes the entire group.
+
+**Endpoint.** Twelve peak groups remain in budget39 after the strict raw-count-conditioned state refinement. Universal 40 terms remains proved, 41 terms open. The count-conditioned quotient recursion is reusable for any actual rational early target and positive formula root; no transfer to arbitrary weighted grammar without corresponding raw-state axioms.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
