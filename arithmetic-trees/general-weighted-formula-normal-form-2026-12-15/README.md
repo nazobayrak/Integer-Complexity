@@ -2453,6 +2453,61 @@ This follows directly from the Riemann sum in the first term and bounded second 
 
 **Applicability.** This determines threshold-dependent exponential tails and the onset of new macroscopic resource modes in supplied positive arithmetic-tree valuation models with exact polyhedral/congruence states and geometric weights. It is not an assertion about unrestricted formula reachability or a literal-one integer complexity cost bound.
 
+
+## Polyhedral resource large deviations and arithmetic local prefactors (24 December 2026)
+
+**Overlap and literature audit at 9318a066c640a4577a0e5ec8b511f77fbecccbab.** Checked THEORY.md, both topical indexes, state/feasibility and structural-divisibility maps (959509a9,655bf4ce), critical precision (e87f9c8d), profinite XXI (f4c4eb87), monomial covering and all transverse, chamber, wall, covariance and exponential-moment sections. Prior work provides the conditional face law, exact geometric count prefactors and objective-tilt growth, but does not establish a full large-deviation law with moving affine/congruence restrictions or distinguish its continuum rate from exact local atom support. Standard background: [Dembo–Zeitouni, Large Deviations Techniques and Applications](https://link.springer.com/book/10.1007/978-3-642-03311-7); [Mörters, Large deviation theory and applications](https://www.mi.uni-koeln.de/~moerters/lectures/LDP.pdf), contraction and exponential tightness; [Szenes–Vergne](https://arxiv.org/abs/math/0202253), exponential-polynomial lattice sums. We derive the following directly from the supplied polyhedral model. It is a strict synthesis of the previous sections, not a priority claim about general large-deviation theory.
+
+**Setting and good rate.** Let P={x:Bx>=b} be any nonempty rational polyhedron in R^r, not necessarily full dimensional, with ell a linear functional strictly positive on every nonzero recession direction. Let tau=min_P ell. For R tending to infinity, actual feasible states are
+```
+A_R={v : Bv>=R b+c_R, v in a_R+Gamma},
+c_R=O(H_R), H_R=o(R),
+```
+with fixed full-rank lattice Gamma and any translated cosets a_R+Gamma. Take only a viable subsequence, A_R nonempty. Give its points probability proportional to q^ell(v), 0<q<1, and put Y_R=X_R/R. Then Y_R satisfies the large-deviation principle with speed R and good rate
+```
+I(x)=(-log q) [ell(x)-tau]    for x in P,
+     +infinity               otherwise.
+```
+Specifically for open G and closed C, the lower/upper limits of R^-1 log P(Y_R in G or C) are bounded respectively by -inf_G I and -inf_C I. This is uniform in the sense that every viable moving sequence satisfying the stated o(R) offset hypothesis obeys the same rate. No common arithmetic phase or fixed direction in the offset is needed. Goodness follows because ell has compact sublevels on P.
+
+**Proof of support approximation even for thin P.** Let V=span(P-P) and pi the quotient, y0=pi(P). The rows I0 tight throughout P have a common relative-interior point of P at which every other row is strictly slack. The cone of w in the quotient satisfying B_i w>=0 for i in I0 has no nonzero vector: any bounded lift would give a feasible sufficiently small relative-interior displacement not in V, contradiction. Thus the projected offsets pi(v)-R y0 of actual feasible points lie in a bounded polyhedron of norm O(H_R+1) (fixed row normals and right sides O(H_R+1); use the independent vertex bases, or compactness of the zero-recession cone). For each R choose one such offset from any actual feasible point, which exists by viability. The affine fiber has a translated lattice Gamma intersect V acting in V, of full rank there since V is rational. For any fixed x in the relative interior of P, approximate R x plus a bounded linear lift of the chosen offset by a point in this fiber's lattice, within its fixed covering radius. The active rows stay feasible; the other rows have slack of order R, dominating O(H_R+1). Thus the resulting point is feasible and differs from R x by O(H_R+1). This also works when V=0 with a single fiber point. For boundary x, take a relative-interior x' arbitrarily near it before passing to large R. This constructive approximation is why thin limiting polytopes and moving congruences cannot simply be ignored.
+
+**Proof of exponential bounds.** Pointedness and fixed rational constraint normals give every vertex of the shifted real polyhedron norm O(R+H_R+1). Its recession rays are fixed; ell is strictly positive on all of them, so vertex-ray decomposition gives ell(v)>=c||v||-C R for constants c>0,C along large R. The lattice translate has uniformly O((T+1)^r) points in a norm ball of radius T; hence the total weight of ||v||>M R is at most a polynomial factor times q^((c' M-C')R), with c'>0 (take half the coercivity to sum the geometric tail). This proves exponential tightness after normalization. On any compact scaled set the number of lattice points is polynomial in R, and every limit point of feasible scaled states belongs to P because c_R/R tends to zero. Therefore the logarithmic upper bound for the unnormalized sum over a compact set is log(q) times the minimum ell on its intersection with P (or eventually absent for a disjoint compact set). Tail control extends this to closed sets. The support-approximation construction above gives, in any open set meeting P, an actual lattice point with scaled value arbitrarily close to any chosen relative-interior x in that set. Its individual weight proves the matching logarithmic lower bound. Applying these same estimates to the whole space gives log S_R/R -> tau log q, including the moving offsets and empty-phase exclusion. Division by this normalizer proves the rate. This proof does not need differentiability of the limiting moment function; such differentiability fails at the previously derived normal-fan walls.
+
+**Contraction, polyhedral rate and tilted dual.** For any fixed rational linear resource map A, the scaled resource AY_R has good rate
+```
+J(z)=(-log q) [tau_z-tau],
+tau_z = min{ell(x): x in P, A x=z},
+```
+with infinity for an empty slice. This follows by the continuous contraction principle (or directly by taking inverse images of open and closed sets). The epigraph of tau_z is the linear projection of the rational polyhedron {(x,h):Bx>=b, h>=ell(x)} under (x,h)->(Ax,h), hence is polyhedral; the lower function is attained when finite by coercivity. Therefore J is a closed convex piecewise-affine function on its polyhedral domain, even when the domain is lower dimensional. Its zeros are exactly the image of the original optimal face.
+
+For a real resource tilt theta, the convex dual J*(theta) is sup_(x in P)[theta dot Ax-(-log q)(ell(x)-tau)]. When the modified objective ell-theta A/(-log q) is strictly positive on K0 minus zero, the exact weighted-tail argument gives this dual as the scaled log moment E exp(R theta dot AY_R) limit. For a negative recession direction the dual and finite-R moment are infinite. At a boundary with zero recession direction the LP dual may be finite (all modified recession costs nonnegative), while the actual unbounded lattice moment is infinite for every viable R by the infinite-ray argument in the prior section. The good rate is nevertheless recovered by taking the Legendre transform over the *strict* finite-moment domain: for a boundary finite dual approximate theta by (1-epsilon)theta, using the strictly positive original ell. Convexity gives limsup of the dual values at most the boundary value, lower semicontinuity gives the converse. Values at infinite dual cannot raise its Legendre supremum. This identifies exactly why a naive use of pointwise moment convergence at the boundary is not valid.
+
+**Exact local rare-event prefactors.** For a rational specified resource z and affine local tolerance written as an equality A v=R z+d, add this to the original inequalities as two signed rows. The exact event is empty if its actual quotient coset is empty, even if z belongs to the continuum domain and J(z)=0. With fixed offsets and along a common viable arithmetic phase for the event and original model, let F_z be the minimum-ell face of P intersect {Ax=z}, with dimension d_z, and C_z its positive transverse leading constant from the earlier thin-fiber theorem. Then
+```
+Pr(A X_R=R z+d)
+ = (C_z/C_0) R^(d_z-d) q^(R(tau_z-tau)) [1+O(1/R)].
+```
+The prefactor theorem follows by exact ratio of the two weighted counts and includes all lower-dimensional congruence constraints; zero-dimensional factors admit the stronger prior error. In a moving o(R) deviation from a reference slice, the same ratio uses its two moving transverse sums, not fixed-phase constants. Exact affine inequalities for rare regions are handled by adding their rows similarly. This refines the logarithmic LDP, which alone cannot guarantee positive atoms or determine their powers of R.
+
+**Exact triangle projected-resource example.** For x,y,z independent Haar valuations conditioned on x+y,x+z,y+z>=N, project to x/N. In the normalized LP, for x=t>=0, minimizing y+z gives max(1,2-2t). The full optimum is3/2, so J(t)=(-log q)|t-1/2| for t>=0, infinite otherwise. The continuum rate is symmetric about1/2 within its domain, but the exact local prefactors are asymmetric. For even N=2m and integer k>=0, conditioning on x=k gives the unnormalized atom
+```
+Pr(x=k and constraints)
+ = (1-q) q^(3m+|k-m|)             for k<=m,
+ = (1-q) q^(3m+k-m) [1+min(2(k-m),N)(1-q)] for k>=m.
+```
+Indeed the conditional two-variable lower bounds are both max(0,N-k), and either imply the third sum requirement automatically or leave an ordinary shifted two-geometric tail. Divide by the exact original triangle probability q^(3m)[1+3q-3q^(m+1)]. At fixed t=k/N<1/2 the prefactor is bounded and positive; at fixed t>1/2 it is linear in N, because the optimum in the slice has a one-dimensional free segment. Both sides have the same absolute rate slope even though exact atoms differ by a polynomial factor.
+
+**Thin-phase counterexample at zero rate.** For x+y>=N among two independent Haar valuations, the event x+y=N and x=y has perfectly valid continuum resource (1,0) for A(x,y)=(x+y,x-y) after scaling; its rate is zero. Nonetheless it is empty for all odd N. For even N its conditional probability is exactly
+```
+(1-q)^2 / [1+N(1-q)],
+```
+since both must equal N/2 and the denominator is the two-geometric tail. It tends to zero polynomially of order1/N on the even phase. Thus the continuous LDP and its zero set do not imply existence of a local exact value, even arbitrarily far along a parameter sequence.
+
+**Independent exact controls.** For primes2,3,5,7 and even N=2,4,6,10,16, enumerate k=0,...,2N; independently condition on y=0,...,N-1 and its tail>=N, imposing k+y>=N and integrating z's exact lower bound max(0,N-k,N-y). All 324 atom numerators match the triangle formula. For p=2,N=10, conditional atom probabilities at k=2,5,8,11 are 4/157,32/157,16/157,3/157. For p=2,3,5,7,N=1..20, enumerate finite depth-N truncated valuation pairs and count x+y=N,x=y; all 80 exact counts equal zero for odd N and (p-1)^2 p^(N-2) for even N. These controls validate explicit atoms and phase support, not a numerical extrapolation of the general LDP.
+
+**Scope.** The rate and prefactors apply only when the actual declared arithmetic-tree valuation/resource states are exactly given by the stated polyhedral/congruence model with geometric weight, or a proved finite union of such cells. The latter can be handled phase by phase or by choosing the minimum component rate, but different viability must be accounted for before a single global rate is claimed. No claim of general formula-state semilinearity or new intrinsic literal-one cost bound is made.
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
