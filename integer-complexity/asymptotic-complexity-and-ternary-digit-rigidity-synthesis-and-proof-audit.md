@@ -4654,6 +4654,45 @@ If F has no early positive index H inherits the two early units. Its leading can
 
 **Endpoint.** The zeroed and outer-product modes of 17/209 were already absent. All its enlarged-budget positive-chain modes are now closed, reducing the symbolic budget39 list from eleven to ten peak groups. The universal 40-term theorem remains established, 41 terms open. The co-product ideal rule is a general prime-resource obstruction for normalized arithmetic products and may be used beyond the three-token examples; no transfer to arbitrary weighted expression costs without corresponding hypotheses is asserted.
 
+
+17.93. Zero-fourth inherited-profile descent closes 8/227, including outer modes (24 December 2026).
+
+**Overlap audit at 23d4dd7ddf891cbd50f69a44371a2dbc5ce11469.** Checked THEORY.md, both indexes, canonical §§17.31,49,53,54,58,63,65–67,72–79,81,85–92, sparse-digit chambers (747a2dcc), fixed-defect shells (a946f416), ranked residue windows (1432b8b7). Prior §17.66 proves the smaller budget's binomial and outer-product exclusions, and §17.92 establishes the general inherited-profile descent with two early units. The strict refinement extends the root descent to the single-early-unit case using an exact zero fourth coefficient, and handles the new budget-two nonbinomial states and newly available outer split. This closes the entire enlarged-budget group. No fixed numerical exponent solving.
+
+**Single-unit profile with a zero fourth coefficient.** For (3,5;8,227), first/second states (9,18),(7,14) give A_s=1,A2s=7/9. At e=0, A3s=5/9,A4s=0 by §17.66; the absence of off-lattice terms in (s,2s) makes these lattice equations exact through4s. The positive profile then needs raw mass >=1+3+3+1=8 (including distinct later leading). For e=1 use w=10: two early units, A2 mass3, shifted A_(s+z)=5/9 mass3, A3 at least1/3 or5/9 of mass>=1, and later leading. Exact residual §17.91 states have only e=0,1. All positive-chain actual constant products are <=8/27.
+
+The inherited-profile recursion of §17.92 applies with two changes. At e=0 use only the diagonal cross bound, not a distinct early-pair minimum, and treat a subunit binomial X^r+gamma by its exact quotient rather than rejecting it for two early units. In the e=0 case gamma<1 forces r=s, and A4=0 forces H3=H4=0 in the lattice quotient. As §17.66 derives, its opposite constant eta must satisfy
+```
+eta = 1-7 gamma/9+5 gamma^2/9.
+```
+Require this exact identity and otherwise reject; if it holds leave the case conservative. A unit binomial at r=s would require eta=7/9 by matching H1,H2,H3 and using A4=0, impossible because the actual constant of the positive-chain product is <=8/27. At r>s the shift is at least2s; r=2s or3s would force a unit at3s or4s, impossible. Thus H inherits s,2s,3s exactly and also has A4=0 by positivity. This justifies peeling every unit binomial, including the factors of a saturated unit-constant child. Constant additions decrease the actual constant, preserving all positive coefficients and the upper bound8/27, so all these arguments remain valid through recursive root descent. For e=1 the earlier two-unit binomial restrictions preserve the counted positive profile and A4<1. A zeroed child after shifting has constant1 and first fractional coefficient7/9 (mass3), so at b<=4 impose D<=2^(b-1) by §17.89. Use w=8 or10, exact P/E states, repeated-target digit-price/support with leading reserve, and all compatible root traces as in §17.92; leave other root shapes conservative. In the single-unit case the exact quadratic binomial condition is tested at all recursive and initial product nodes.
+
+**Exact residual positive-chain inventory.** Starting with §17.91's 21 rows/61 constant pairs/249 ordered states, the above recursion visits 91 inherited-profile memo states and leaves only:
+```
+row b,k0,x,y,h,l,M1,M2,eCap   constants (a,b) and (e,D_F,D_H)
+1,1,2,4,1,3,4,4,1:
+ (1,7/27),(1,5/27)   (0,3,5),(1,3,5),(0,3,6),(0,3,7),(0,3,8)
+ (1/3,7/9)          (0,D,B), D=3,4; B=6,7,8
+2,2,2,3,1,2,4,4,1:
+ (1,2/9),(1,4/27),(1,2/27)  (0,3,B), B=4,5,6
+3,3,2,2,1,1,4,4,1:
+ (1,1/9),(1,1/27)   (0,3,3),(0,3,4)
+ reversed constants  (0,3,3),(0,4,3).
+```
+These are 3 rows,10 actual pairs,33 ordered states; inherited-profile pruning alone does not claim realizability.
+
+**Unit-constant trinomial obstruction.** Except for (a,b)=(1/3,7/9), orient the residual unit-constant b2,D3 factor as F=1+alpha X^r+X^R with alpha reciprocal, r<R, and H(0)=eta<=7/27, support<=4. At e=1 the actual H raw positive cap is only2. Both early units require positive H coefficients >=1-eta>=20/27; with only one raw token available per occupied position, both H coefficients must equal one. Therefore F is absent at every early position and H has no additional positive coefficient. A2s can then be at most eta F2s<=eta<7/9, contradiction.
+
+Now e=0. If r>s, no intermediate occupied positions imply r>=2s, and H_s=1. For r=2s, A4=0 forces H2s=0 via the positive cross alpha H2s. Then A2s<=eta alpha<=eta (R>r), contradiction. For r>2s, H2s=7/9. No F positive exponent can be3s because its cross with H_s would violate A4=0. Thus H3s=5/9 too. Three positive positions including the fractional last one and a distinct later leading, together with H's positive constant, exceed support4.
+
+If r=s then H_s=1-eta alpha>=20/27 and A4=0 implies H3s=0. The lead R cannot be2s (A3 would be >=H_s>5/9) or3s (A4 would be positive). So A3s=alpha H2s=5/9. Because H2s<=1, alpha>=5/9 forces alpha=1. Then H2s=5/9,H_s=1-eta, and A2s=14/9-eta>7/9. This is a contradiction. The proof uses only the fixed prefix and small opposite constant, not any inner H shape.
+
+**Remaining (1/3,7/9) pair.** Its e=0 states have F of budget2,const1/3,t1,D3 or4 and H const7/9. The first coefficient equation gives F_s>=6/7. At D3 a strictly fractional F_s must be a single reciprocal token (a distinct leading unit is required), hence F_s=1. At D4 the saturated form is two binomials with constants1 and1/3; the first coefficient can be1,1/3, or an inadmissible collision above one. Thus again F_s=1 and H_s=2/3. Matching A2s gives remaining amount1/9=(7/9)F2s+(1/3)H2s. At D3 any positive F2s is a unit since the first positive coefficient equals one and its only other term is the lead. At D4 possible positive coefficients are at least1/3; any would contribute >1/9. Thus F2s=0,H2s=1/3. Now A4=0 forces H3s=F3s=0 by the positive first coefficients of the other factor. Consequently A3s=F_s H2s+F2s H_s=1/3 instead of5/9. All 33 residual positive-chain states are excluded.
+
+**Outer product at enlarged budget7.** The original §17.80 outer enumeration has 34 ordered rows, with constant pairs (1/3,8/9) or (2/3,4/9) and their swaps. The latter has shared even numerators and is immediately excluded by §17.90's ideal condition on the first unit, regardless of larger child budgets. For (1/3,8/9), the constant1/3 child has budget<=3; when its budget<=2, §17.66's proof needs no upper bound on the other child and still applies. The only new case has budgets3+4 and second constant8/9 raw count4 (verify the two listed outer rows and swaps; first t=1 or3). The budget4, raw-constant4, actual-constant8/9 child has raw D<=5: D9 requires Type III constant numerator8=2*4, whose minimum denominator exponent is3, not2 (recall §17.63 and complete J slice {5,9}). Hence it is a binomial. At the first occupied exponent s this child's coefficient is zero or one. In the first case the coefficient-one equation forces the opposite coefficient9/8, exceeding one; in the second it forces3/4, not a ternary rational. Thus every outer-product orientation fails.
+
+**Endpoint.** The zeroed mode was already excluded in §17.81. The positive-chain and outer-product arguments above close the whole (3,5;8,227) group at x<=7. Nine peak groups remain toward symbolic budget39. The universal 40-term theorem stands, 41 terms open. The zero-fourth profile and the small-opposite-constant trinomial test are reusable positive-coefficient root obstructions that do not rely on numerical exponent sampling.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
