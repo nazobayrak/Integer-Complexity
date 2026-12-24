@@ -2234,6 +2234,80 @@ Independent controls use truncated valuation multiplicities (p-1)p^(K-v-1) for v
 **Arithmetic-tree transfer.** This theorem applies when the actual attainable weighted phase-resource states (including valuations or costs that are integer parameters) admit a Presburger description and the weighting is the stated independent geometric/product weight. It includes arbitrary finite unions and Boolean linear constraints/congruences, exact-rank restrictions and affine budgets. It does not assume arbitrary expression-tree reachability is Presburger; nonlinear multiplication of variable integer states or genuine cancellation may defeat this description. Any transfer to observed formula costs requires a supplied exact phase model, not just a semilinear relaxation. No intrinsic literal-one bound or fixed numerical exponent verification is claimed.
 
 
+## Multivariate precision chambers and exact unequal-triangle crossover (24 December 2026)
+
+**Overlap and primary-literature audit at 89c99610d7f886334cfce722c13ecf8872d59004.** Checked THEORY.md, both indexes, canonical state/feasibility, structural-divisibility maps, critical precision, profinite XXI, prior exact-cost phase fibers, multi-resource facet saturation, the monomial fractional-cover theorem, transverse constant, affine moving-congruence and thin Presburger phase laws. Those results give sharp one-parameter scaling or finite resource-state descriptions. The following strict extension treats multiple separately growing precision/resource thresholds, with a uniform chamber-wise leading formula and explicit wall crossover. Chamber-wise exponential-polynomial lattice sums are established theory, notably [Szenes–Vergne, Residue formulae for vector partitions and Euler-Maclaurin sums](https://arxiv.org/abs/math/0202253) and [Woods, Counting with rational generating functions](https://arxiv.org/abs/math/0504059). We use the elementary vertex-chamber construction together with the existing transverse-face proof; no priority claim to multiparametric polyhedral counting. The specific normalized valuation-interface formula and exact unequal triangle examples connect those tools to the canonical arithmetic-tree theory without assuming arbitrary formula attainability.
+
+**Parametric setup and chamber construction.** Let n in Z_{>=0}^k be independent precision/resource parameters, B,C fixed rational matrices, c a fixed rational offset, Gamma a full-rank lattice in Z^r, and a,Z integral affine-lattice data (Z an r-by-k matrix). Consider
+```
+P(t)={v in R^r : Bv>=C t},
+W(n)=sum_(Bv>=C n+c, v in a+Z n+Gamma) q^ell(v),   0<q<1.
+```
+Here ell is a fixed rational linear objective strictly positive on every nonzero recession direction Bv>=0. Thus there are no lines and whenever a limiting P(t) is nonempty it has vertices and a compact optimal face F(t), with minimum tau(t). This includes nonnegative monomial valuation variables with positive cost weights. Allow lower-dimensional P(t).
+
+There is a finite rational polyhedral cone decomposition of the direction parameter space such that on the relative interior of each cone where P is nonempty:
+1. the feasible vertex bases and their coincidences are constant, and the optimal vertices are fixed rational linear functions of t;
+2. the optimal face's affine dimension d, active rows I (those tight throughout F), tangent space V and quotient pi:R^r -> R^r/V are constant;
+3. y0(t)=pi(F(t)) and tau(t)=ell(y0(t)) are rational linear functions, and the Lambda_Gamma-normalized volume vol(F(t)) is a homogeneous rational polynomial of degree d on that cone, with Lambda_Gamma=V intersect Gamma.
+
+For construction enumerate independent r-row bases of B and their candidate vertices v_J(t)=B_J^-1 C_J t. Subdivide by the signs of every original inequality at every candidate, the coordinate differences of candidate pairs (to detect coincidences), and the objective differences between feasible candidates; this is a finite homogeneous rational arrangement. A pointed nonempty polyhedron has a vertex, so feasibility and the minimizing vertex set are exactly determined. Its compact optimal face is their convex hull. Face incidence is fixed by the active constraint sets. In the relative interior of the optimum, the directions annihilating I are feasible in both signs for small displacement; optimality then forces ell to vanish on them and they span precisely V. The average of all distinct minimizing vertices gives a rational linear relative-interior section f(t). For volume use the barycentric triangulation of the fixed face lattice in an integral Lambda_Gamma basis: its simplex vertices are rational linear functions of t, and their oriented determinants are homogeneous polynomials of degree d with sign constant in the connected chamber. Sum their absolute normalized volumes. In dimension zero volume is one. This construction is finite, not an efficiency claim for growing dimension.
+
+**Uniform transverse law inside a chamber.** Fix a compact set D of normalized parameters within the relative interior of one such cone, using R=||n||_1>0 and t=n/R. Let L_Gamma=pi(Gamma). Set
+```
+K_c={w in R^r/V : B_i w>=c_i for i in I},
+Q(n)=pi(a)+pi(Z n)-y0(n)+L_Gamma.
+```
+There is a finite-index period lattice in parameter space such that Q(n) is constant on each congruence class: clear the denominators of the rational linear map pi Z-y0 in an L_Gamma basis. A positive integer M with M times each column in L_Gamma suffices for a rectangular period. On a fixed chamber and congruence class, put
+```
+T_phase(q)=sum_(w in K_c intersect Q(n)) q^ell(w).
+```
+If this intersection is empty, W(n)=0 exactly on that chamber/class (even for finite n with the stated active I). Otherwise T_phase is finite positive and, uniformly for n/R in D,
+```
+q^(-tau(n)) W(n)
+   = vol_Lambda_Gamma(F(n)) * T_phase(q)
+     + O((R+1)^(d-1))                                  if d>=1;
+   = T_phase(q) + O(q^(epsilon R))                     if d=0.
+```
+This is stronger than a direction-by-direction limit. Since vol(F(n))=R^d vol(F(t)) with vol(F(t)) bounded below away from zero on D, the relative error is O(1/R) in a positive-dimensional chamber. The formula also includes moving congruences and thin limiting faces: positivity is determined by the actual offset-lattice intersection, not by full dimension. For rational q the phase transverse constants are computable by the earlier rational-polyhedron series after removal of the rational phase shift.
+
+Proof. The active rows I and their annihilator V do not vary in the chamber. At f(t) every inactive inequality has a positive slack delta_i(t)=B_i f(t)-C_i t, bounded below on D by some delta>0. The transverse recession cone is independent of t; the same relative-interior direction argument gives ell strictly positive on its nonzero directions and a bound ell(w)>=c0||w||-C0 on nonempty K_c. The projected offset of every feasible v is in K_c intersect Q(n). Conversely fix such w and a bounded linear lift a_w. Write v=R f(t)+a_w+u, u in V. The lattice points in the affine fiber are a translate of Lambda_Gamma, and inactive inequalities become
+```
+B_i u >= -R delta_i(t)+c_i-B_i a_w.
+```
+Choose alpha=A(||w||+1) using the uniform lower bound on all delta_i(t). The fiber slice is sandwiched between (R-alpha)(F(t)-f(t)) and (R+alpha)(F(t)-f(t)) when R>=alpha, with upper containment always. Over D the normalized faces are bounded, have fixed finite facet directions and bounded diameters; the fixed-radius lattice-cell boundary estimate is uniform, giving count vol(F(n))+O((R+alpha+1)^(d-1)(alpha+1)) for d>=1 and R>=alpha. Dimension zero has exactly one lattice point in that fiber once R>=alpha. As before the tail R<alpha is exponentially small because ell(w) grows linearly off the origin on K_c. Summation proves the result. This also gives uniform conditional independence of the scaled face position and the offset lattice law along compact chamber directions; the face distribution is uniform on F(t), which varies with t, not a fixed universal face.
+
+For any finite disjoint union of prescribed such resource cells, refine the chamber arrangement by all the comparisons of their linear tau and refine the congruence period simultaneously. On a compact direction subset of a resulting relative-interior chamber, the viable cells are fixed; among them choose smallest tau(t) then largest d. Any strict tau difference is bounded below on D before multiplication by R, so competing cells with larger exponent are exponentially smaller. Equal-exponent cells with lower dimension give the lower-order polynomial error, and equal leading cells add their positive volume polynomials times phase constants. This is a multivariate extension of the one-parameter Presburger synthesis for fixed cells and directions; it does not assert a uniform asymptotic across changing affine cell applicability on a chamber boundary.
+
+**Exact two-threshold wall crossover.** For independent Haar valuations x,y,z and constraints x+y>=m, y+z>=n, assume integers m>=n>=0 and write q=1/p. The optimum has value m; for m>n its face is the segment y in [n,m], x=m-y,z=0, dimension one and normalized length m-n; at m=n the face collapses to a point. Quotient coordinates are u=x+y and z, with unit lattice, ell=u+z, active constraints u>=m,z>=0 in the open chamber. The transverse sum is 1/(1-q)^2 and geometric Haar normalization (1-q)^3, giving leading mass q^m(m-n)(1-q). Conditioning on y gives the exact formula
+```
+mu(m,n) = q^m [1+(m-n)(1-q)+q(1-q^n)].
+```
+Indeed for y<n both outer valuations are constrained, giving a geometric total q^(m+1)(1-q^n); for n<=y<m each such layer has mass (1-q)q^m; for y>=m the total is q^m. This shows wall behavior explicitly: when m-n is fixed as n grows the constant term is comparable to the volume term; when m-n grows proportionally to m the chamber's relative error is O(1/m). A single leading degree is not uniform through the collapsing face.
+
+**Exact unequal triangle thresholds.** For x+y>=a, x+z>=b, y+z>=c with positive integer a,b,c, the chamber transition is determined by triangle inequalities on these three thresholds. If they are all strict, the unique LP optimum is
+```
+v* = ((a+b-c)/2,(a+c-b)/2,(b+c-a)/2),
+tau=(a+b+c)/2.
+```
+The objective lower bound follows by summing the three constraints, and the displayed point attains it. All coordinates are strictly positive, the transverse cone comprises w_i+w_j>=0, and the lattice offsets are either integral in all three coordinates or half-integral in all three, according to the parity of a+b+c. The exact Haar volume is
+```
+mu(a,b,c)=q^tau [
+  C_phase - q^(v*_1+1)-q^(v*_2+1)-q^(v*_3+1)],
+C_even=1+3q, C_odd=q^(1/2)(3+q).
+```
+This is the earlier triangle coset sum with the exact truncation: at most one transverse coordinate can be negative; the omitted geometric tail for coordinate i starts at magnitude v*_i+1 and contributes q^(v*_i+1) after Haar normalization. In the strict chamber the error is exponentially small in the smallest triangle slack, uniformly controlled on compact directions.
+
+If c>=a+b (or permute labels to place a dominant threshold in this slot), LP minimum is c. For c>a+b the optimum segment is x=0,y>=a,z>=b,y+z=c, with normalized length c-a-b; at equality it is a singleton. For all such integer thresholds the exact Haar volume is
+```
+mu(a,b,c)=q^c [1+(c-a-b)(1-q)+q(2-q^a-q^b)].
+```
+To prove it condition on x=t. The new lower bounds for y,z are A=max(a-t,0), B=max(b-t,0), with A+B<=c. Use the ordinary two-geometric tail after shifting by A,B: probability q^c[1+(c-A-B)(1-q)]. Average the independent geometric x, observing E[(a-x)_+]=a-q(1-q^a)/(1-q), and similarly b. At the wall c=a+b, both expressions agree: the third formula yields q^c[1+2q-q^(a+1)-q^(b+1)], while the strictly triangular expression extended to v*_1=0 subtracts the extra q from C_even. This is a concrete exact higher-dimensional singular crossover, including a face-dimension jump and a nontrivial parity phase in the interior.
+
+**Exact controls.** The actual vanishing constraints are residue cylinders at depth K=max(a,b,c), so multiply Haar probability by p^(3K). Enumerate all truncated valuation triples 0<=x,y,z<=K with exact multiplicities (p-1)p^(K-v-1) for v<K and one at v=K. Use all a,b,c in {1,...,5}, plus triples (20,20,20),(10,20,30),(1,17,19),(6,13,20),(9,11,19),(9,11,20),(9,11,21),(19,19,2),(15,13,28),(15,13,29),(17,18,25), and p=2,3,5,7. All 544 BigInt counts match (276 strict-interior,132 boundary,136 outside). To implement the half-integral phase exactly, note that tau+v*_i is one of a+b,a+c,b+c, so every exponent in the scaled integer formula is integral after the phase factors. These finite controls are not a proof of the general chamber theorem.
+
+**Arithmetic-tree scope.** Multiple prime-power precision requirements or shared declared-resource budgets naturally induce several independent linear threshold parameters. When the actual attainable valuation/resource state has the stipulated affine polyhedral/congruence description and geometric weight, the chamber construction yields its leading exponent, polynomial factor, period and constants simultaneously, with explicit error away from walls. Nonlinear carry effects, cancellation, and unsupported tree-state realizability still require separate modeling. The exact wall formulas show why no uniform single leading exponent/dimension can be assumed at chamber transitions. No fixed integer-complexity exponent or direct cost lower bound is inferred.
+
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
