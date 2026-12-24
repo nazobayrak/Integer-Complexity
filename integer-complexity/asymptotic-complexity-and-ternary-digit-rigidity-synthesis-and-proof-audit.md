@@ -4005,6 +4005,54 @@ b,k0,x,y,h,l,M1,M2,eCap  eta        e : D_H
 These are eighteen states, not realized examples. The full 20/223 peak remains open, but the binomial, D4, D5, D6 and D8 top modes are now excluded. Two peak groups remain toward the universal 40-term statement; the universal 39-term theorem is unchanged.
 
 
+17.78. Complemented early-mass lower bound and complete 20/223 exclusion (24 December 2026).
+
+**Overlap audit at c2bae657b3d0982eb033bfa5b8f3212fd37d8d55.** Checked THEORY.md and both indexes, canonical §§17.31,46,51,55–56,67,72–77, fixed-defect rank shells, sparse-digit rigidity, ranked-residue counting and weighted normal form. Section 17.76's E is an upper bound on a child's early coefficient mass; §§17.75–77 use early overlap counts, canonical digit masses and inherited support. The new lower bound on the *actual rational sum* of the trinomial's opposite early coefficients, together with the retained witnesses of §17.77's exact partial sieve and recursive binomial peeling, closes the remaining eighteen joint states. No numerical target.
+
+**Actual complemented mass.** Let F=1+lambda X^r+X^R be the unit-constant D3,t1 factor in the 20/223 branch, and H(0)=eta. The strict first-pair bound already proved that its unit leading position cannot be early (there are e+1>=3 early units). If its little token is early, lambda<=1/3, and exactly one of the e+1 early coefficients of H is 1-eta lambda while the others equal one. If no overlap they all equal one. In particular
+```
+E_H >= e+1-eta/3
+```
+is necessary. This inequality is on the child's coefficient mass, not its canonical raw token count; unlike simply requiring at least e unaltered units it detects a large fractional coefficient. The conclusion also holds for any analogous two-positive-token factor where an independent strict-pair bound excludes the unit token from the first interval.
+
+For the e>=3 states of §17.77 the exact E upper values (in listed D order) are:
+```
+b6,t3,eta19/27, e=3:
+D=21,22,24,25,26,28,32
+E=83/27,73/27,28/9,3,82/27,83/27,28/9
+b5,t2,eta2/3,e=3:
+D=18,20,24
+E=3,8/3,3
+b6,t3,eta19/27,e=4: D=20, E=103/27.
+```
+All are strictly below e+1-eta/3, so every such state is impossible. This is a direct exact rational test without a further arrangement enumeration.
+
+**The e=2 partial coefficient witnesses.** Reuse exactly the raw-token denominator and the five-pair DP of §17.77 with k=1. In addition to the minimum mass, record which early-token assignment passes the cap. At eta19/27 and11/27 use C=29; at eta2/3 use C=22, covering all surviving states. Every passing assignment has all f0,f1,f2 equal zero, and F2=0. The deduplicated assignment/count states are two for each of 19/27 and11/27 (no counted pair token, or one counted noncomplementary pair token, minimal masses23 and22), and one for 2/3 (one such pair token, minimum21). There is **no passing early overlap**; this is exhaustive by the inverse-carry bounds and actual coefficient equations of §17.77, not a heuristic assertion that the cheapest overlap is absent. Hence H inherits all three early units, H2=8/9,H3=4/9 and H4=0, along with all its five necessary pair coefficients (at most one is reduced by a direct lambda term). Its counted positive mass is >=22 for eta19/27 or11/27, >=21 for eta2/3, and these lower bounds are entirely in the specified coefficients and a distinct later monic leading token.
+
+For eta11/27 the two remaining b6,t3 states D28,32 have E=59/27,20/9, both <3, impossible. For eta19/27 and2/3 root backtracking with the now exact three-unit requirement yields precisely:
+```
+(b,D,t,c)=(6,25,3,19/27): add one token, child (5,24,2,2/3).
+(6,26,3,19/27): unit binomial * (5,13,3,19/27).
+(6,28,3,19/27): unit binomial * (5,14,3,19/27),
+                or two unit binomials * (4,7,3,19/27).
+(6,32,3,19/27): unit binomial * (5,16,3,19/27),
+                or two unit binomials * (4,8,3,19/27),
+                or three unit binomials * (3,4,3,19/27).
+(5,24,2,2/3): unit binomial * (4,12,2,2/3),
+              or two unit binomials * (3,6,2,2/3),
+              or three unit binomials * (2,3,2,2/3).
+```
+These are the nine distinct qualifying product transitions and the single additive transition of the exact §17.72 E backtracking, after discarding uncapped mass bounds <3. Every displayed saturated count-one first child of constant one is the indicated product of unit binomials. The sole additive transition preserves all positive coefficients; no unused state or zeroed child survives.
+
+Peel each such unit binomial successively. The residual polynomial is coefficientwise <=A at positive indices because only constant additions or unit-constant binomial factors have been removed. Any early binomial degree would pair with another one of the three inherited early units and create a forbidden unit at their sum. Its degree cannot equal 3s (A4=0), nor any forced pair position y in [2s,3s): pairing with s gives a unit at s+y, contradicted by the directed cross of the original A,B states 18(9-n(y))>=126>60. Thus the binomial degree is above2s and avoids every counted pair position and3s. Its shifted terms cannot affect any counted positive coefficient below/at3s (smallest positive residual exponent >=s). The opposite factor inherits the three early units and all five counted H pair coefficients and H3, plus a later monic leading (the inherited H2,H3 are fractional). The exact partial raw-mass lower bound of 22 or21 therefore remains valid, even if an earlier outer addition changes its constant. Yet every terminal child displayed above has D-t<=13 (for the 2/3 states <=10). All product transitions are impossible, and the additive parent fails by its impossible child.
+
+**Endpoint.** This closes all eighteen residual states, hence the complete 20/223 peak at x<=9. Only one positive-chain group remains at symbolic budget38:
+```
+(a,x,y,p,q,u,v)=(19,13,6,4,5,80,241).
+```
+The universal 39-term support theorem remains established; the proposed 40-term theorem requires this final group. The complemented early-mass inequality is useful for any constant-conditioned E sieve with only a small finite number of possible nonunit early tokens.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
