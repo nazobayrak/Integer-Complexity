@@ -2862,6 +2862,42 @@ The budget-one binomial child yields positive branch (X^r+gamma)H. Since there a
 All are positive-branch modes only, with pre-further-screen row counts 37,20,18,3. The universal 38-term theorem of §17.45 remains the established endpoint. This is general symbolic theory building, not a 39-term claim or any fixed numerical exponent certificate.
 
 
+
+17.53. Early-unit overlap digit price and a near-saturated constant-two obstruction (24 December 2026).
+
+**Overlap audit at 0766c0c0daed161bdce93b353fda2301a259e144.** Checked THEORY.md, both topical indexes, canonical §§17.21,28,31,42–43,49–52, fixed-defect rank shells, ranked-residue windows, sparse-digit chambers, canonical ternary digit map and the weighted normal form. The constant-token-conditioned joint count, first-interval exclusive masks, binomial position lemma, strict early-unit envelope and saturated raw-count rigidity are prior. This is a strict joint refinement: an overlap can be allowed by an early support mask yet cost more digits than the *entire opposite factor* can supply. We also classify the near-saturated budget-three constant-two unit state. Background is Altman's low-defect cover [1603.06122](https://arxiv.org/abs/1603.06122) and stability with Arias de Reyna [2111.00671](https://arxiv.org/abs/2111.00671); no external priority claim for the internal normalized-token screen.
+
+**Overlap price.** For an ordinary normalized product F H with F(0)=1, H(0)=eta=v/3^d in (0,1), v integral prime to three, an early unit coefficient at r in [s,2s) satisfies H_r=1-eta F_r. If F_r=3^{-j}, j>=0, then the exact canonical ternary mass of H_r is
+```
+s3(3^(d+j)-v)=s3(3^d-v)+2j.
+```
+Indeed 3^(d+j)-v=(3^j-1)3^d+(3^d-v) is a disjoint high block of j twos followed by the d-digit complement. Thus if this mass plus the canonical constant mass of H already exceeds its raw-token cap, this particular overlap is impossible, even when the exclusive-mask test alone permits overlap. The argument is only about the early linear convolution; for a later interval positive-positive products must be included and the formula is not valid without modification.
+
+**A budget-three constant-two near-saturation obstruction.** Let H have supplied budget <=3, raw constant count two and normalized constant strictly between zero and one. If two distinct early coefficients equal one, then its raw total count D<=4. In fact J_3(D,2) from §17.31 has maximum D=6. To prove the claimed refinement, suppose D>=5. A product root must split budgets 1+2, and counts 1*2, because budget one has at most one constant token when the polynomial has positive degree. The early support counts from H(1,1)=H(2,2)=1 sum to two. Both distinct unit coefficients then require disjoint supports at saturation, forcing both constants one by §17.42, contradiction. An outer addition of q=2 tokens gives D<=2+2=4, and q=1 has a positive child of budget two, constant count one, D>=4, hence D=4. The child is a product of two one-token binomials by §17.51's saturation theorem, and its constant remains positive subunit. Both early unit coefficients are unchanged and require saturation of the two separate early supports, again impossible. Unused budget <=2 has D<=3 at constant count two by §17.31. These exhaust the nonconstant reduced grammar. The bound is sharp as a supplied state, e.g. positive constant 2/3 plus X^s+X^z for s<z<2s, with two outer constant tokens and a shifted unit binomial, uses three addend units.
+
+**Closing (3,5;11,232) at x<=6.** The three residual positive-chain rows from §17.51 are
+```
+b,k0,x1,x2,h,l,M1,M2,eCap
+1,1,1,4,1,2,2,8,3
+1,1,2,3,1,2,4,4,1
+1,1,2,3,2,1,2,8,3
+```
+The first interval is unit at occupied indices; the e=0 screen is empty. A_2s=8/9, each A_(s+z)=(9-n)/9 for 2<=n<=e+1, and A_3s=(6-m)/9 with m<=e. The exact e<=3 states have A_4s<1 (also the cross capacity for A_4s=1 is 33, already exceeded by the contribution from the first/third interval). The cross iJ+jI=144>33. For the two support-two child rows apply the one-binomial lemma §17.49: at least two early unit indices imply binomial gamma=1, and H inherits all e+1 early unit positions, 2s, every s+z and 3s. The last inheritance holds because r>2s, r!=3s, so the shifted positive terms cannot reach 3s. A_3s is positive fractional for every e<=3. This requires at least 2e+5 distinct terms in H including constant and later leading unit. If e>=2 the cap8 fails. If e=1 the unique signature m=1 has A_s=A_z=1, A_2s=8/9, A_(s+z)=7/9, A_3s=5/9. Their positive masses sum to 1+1+4+3+3=12, plus the necessarily later leading token. This already exceeds D<=12 for budget4,count2 and D<=8 for budget3,count1 (the latter row also cannot have binomial constant one of even raw-token parity). Thus both support-two rows fail.
+
+For the middle row only e=1 is permitted, and that exact partial state requires positive canonical mass at least15. The constant product before the outer one-token addition has exactly two raw tokens. Total raw constant count is three, equal to the canonical mass of 11/27; hence there is no carry, and the product constant eta is either 10/27 or2/27. Denote F the budget-two count-one child and H the budget-three count-two child. Since the single token F(0) is a power of three, F(0)H(0)=eta and each constant <=1, enumerate possible F(0). For eta=10/27 only F(0)=1 is possible. For eta=2/27, F(0)=1,1/3,1/9 are possible; the last two have constant sums 5/9,7/9, too small for unit early coefficient. Thus F(0)=1, H(0)=eta in every surviving partition. The joint count table gives D_F<=4,D_H<=6, while D_F D_H>=15+2=17, since the product contains the same positive coefficients as A and two raw constant tokens. Hence D_F>=3 and D_H>=5. If D_F=4 saturation and constant one imply F has all integral coefficients, which must be one on its support. If D_F=3 the single raw constant token and two positive tokens include the monic leading term, necessarily from a single unit token (two ternary powers cannot sum to one); all other positive coefficients are single ternary powers. Thus every nonzero early F coefficient has the form 3^{-j}.
+
+For eta=10/27 or2/27 the complementary canonical mass s3(27-27eta) equals five (17 and25, respectively). The overlap price above rules out every early F contribution at a unit index because H would then need at least five positive tokens plus its two constant tokens, exceeding D_H<=6. Therefore both unit positions are exclusive to H, with H_s=H_z=1 and its first positive index s. By the near-saturation obstruction H has D_H<=4, contradiction. All three rows are now excluded at the peak budget, which covers lower budgets as well.
+
+**New state of the ordinary symbolic bound.** Three grouped peak rows remain:
+```
+(a,x,y,p,q,u,v)
+(19,12,6,4,5,80,241)
+(23,8,6,3,5,20,223)
+(24,7,6,3,5,23,151)
+```
+Positive-chain row counts before further filtration are 37,20,18. The exact J table checks used here are Dmax(2,1)=4, Dmax(3,1)=8, Dmax(3,2)=6, Dmax(4,2)=12; these follow from §17.31's finite recurrence (and the small proof above). The complement formula is exact for every nonnegative j and can be used for arbitrary ternary constant fractions in the same grammar. Neither the remaining groups nor the universal 39-term statement are settled; the 38-term endpoint remains unchanged. No fixed numerical targets, weighted fees or sharing models are implied.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
