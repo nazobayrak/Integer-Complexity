@@ -3001,6 +3001,94 @@ In particular H(Y)-a log N->H(a,b) (both normalized group splines are constant o
 **Scope.** This is a resource-information and compression theorem for supplied exact finite affine/congruence state models with compact optimal faces, uniform local envelopes and a verified common phase. It does not assert that unrestricted arithmetic trees admit such models, that arbitrary integer complexity can be computed by a list of this size, or any polynomial algorithm for general integer complexity.
 
 
+
+## Critical-order Rényi crossover and stratified information fluctuations (24 December 2026)
+
+**Overlap and literature audit at 51e6b7dd203a0bb7fa07b859ed6f0b2b57fcd880.** Checked THEORY.md (b8296678e5e237ba22ecbc3d05bfbfae0f9af1a8), both topic indexes (b70933db8e5da7efa6a17394567de4e3cfd70a4a, 4402ce55a2b2423c89ae5041231e53142ad81d1c), general-tree state/feasibility (959509a97cec8a9963960f4d73d6c201d4874a4a), structural divisibility/reconstruction (655bf4ce0c512a835a984ef9d64d4792ea0050bd), critical precision (e87f9c8d7b83156fd0c6e5e7a175d75a81e5030b), and canonical weighted proof (ff1cb172af53be3f5b6317c74da91c293bdcc6f3), particularly the arbitrary-rank local/entropy law, fixed-order Rényi spectrum, finite-mixture power transitions, common-lattice tied constants, and stratified Shannon/list theorem. Earlier results distinguish the Shannon rank average from the fixed-order Rényi extreme ranks but do not give a uniform moving-order transition or information-fluctuation law. This is a strict synthesis from the established local densities, their exponential envelopes and the affine-stratum decoder. Relevant primary work: [Wu–Verdú, Rényi Information Dimension](https://www.stat.yale.edu/~yw562/reprints/renyidim.pdf), [Vigneaux, On the entropy of rectifiable and stratified measures](https://arxiv.org/abs/2306.00305), and [Śmieja–Tabor, Weighted approach to Rényi entropy](https://ww2.ii.uj.edu.pl/~smieja/science/renyi.pdf). The rank averaging and mixed-measure interpretation are classical; the following explicit transition and finite corrections concern our varying exact arithmetic state distributions, not an assertion of priority over general information-spectrum theory.
+
+**Assumptions and limiting marked law.** Use exactly the preceding finite disjoint affine/congruence input-cell model, a fixed common viable rational phase, compact optimal faces, and the previously established uniform local-density envelope. The weights of positive-limiting cells are a_i+O(1/R), and the remaining weights are O(1/R) or exponentially small. Group the positive-limiting cells by identical projected optimal affine spans, refining their image lattices as in the tied-power theorem. Let G denote such a group, r_G its tangent rank, and G_G(c,t) its unnormalized common-class spline density, of mass A_G>0. Thus sum_G A_G=1. Use counting measure on the common residual classes and the L_G-normalized tangent volume, point measure if the rank is zero.
+
+Define a limiting random pair (D,K) by first sampling G and (c,t) with joint density G_G(c,t):
+```
+D = r_G,                K = -log G_G(c,t),
+S_G = -sum_c int G_G log G_G,
+E K = sum_G S_G .
+```
+A zero-density point has probability zero and its logarithm is irrelevant. The density is unnormalized within a group, so K includes the group-probability correction as well as the exact residual class and macro density. Logs are natural. For the actual finite-R output law p_R let I_R=-log p_R(Y_R) denote self-information. Attach to the sampled output its actual latent group label, grouping only the positive-limiting groups as above and treating each vanishing cell as its own additional finite label with its geometric rank. Use D_R for the rank of this latent label. Put L=log R.
+
+**Information-fluctuation theorem.** Jointly,
+```
+(D_R, I_R - D_R L)  converges in distribution to (D,K),
+```
+with convergence of all finite absolute moments of the centered information and uniform exponential moments for it in some neighborhood of zero. In particular I_R/L converges in distribution and in every finite L^p moment to the finite rank law: Pr(D=r)=sum_(G:r_G=r) A_G (distributional moment convergence, not a claim of a fixed coupling). Distinct ranks give a genuinely nonconcentrated single-output self-information rate even though its expectation has a well-defined coefficient.
+
+Proof. For a finite latent label G, let w_G,R be its true probability and p_G,R the normalized conditional output law. On the appropriate jittered lattice space, write g_G,R=R^{r_G} w_G,R p_G,R at the atom represented by that cell. For persistent groups this density converges almost everywhere to G_G, and for a vanishing cell it equals its weight times a normalized density satisfying the same fixed-cell envelope. All have an exponential envelope of the form C exp[-delta(||c||+||t||)], before multiplication by their group weights if normalized. This is the earlier local-law bound, not an assertion that p_R is a common-rank density across different strata.
+
+Let C_R=-log(R^{D_R} w_G,R p_G,R(Y_R)), the conditional unnormalized jitter self-information. Sampling the jittered cell yields exactly C_R with the density just described. Dominated convergence of g_G,R phi(-log g_G,R) for bounded continuous phi gives the limiting marked law; at zeros, the product tends to zero. Likewise for each finite integer k, |x log^k x| on a uniformly bounded interval is dominated by a constant times sqrt(x). The class lattice has polynomial count growth and the exponential envelope is integrable, so all such moments converge. More strongly, for fixed 0<epsilon<1,
+```
+E exp(epsilon |C_R|) <= sum_G sum_c int [g_G,R^(1-epsilon)+g_G,R^(1+epsilon)]
+```
+is uniformly bounded. For vanishing labels their contribution to a smaller exponential moment goes to zero, because the two integrals are bounded by constants times w_G,R^(1-epsilon) and w_G,R^(1+epsilon). This also handles very small, exponentially vanishing weights without expanding their logarithms incorrectly.
+
+The posterior q_R(G|Y)=w_G,R p_G,R(Y)/p_R(Y) is defined on the actually sampled label-output pair. The true centered information satisfies the exact identity
+```
+I_R-D_R L = C_R + log q_R(G|Y_R).
+```
+The preceding distinct-span decoder, assigning overlapping bounded cores to the smallest rank first, has error tending to zero for the persistent group labels, and all vanishing labels together have probability tending to zero. Thus H(G_R|Y_R)=E[-log q_R(G|Y_R)] tends to zero by the finite-label error entropy bound. Moreover for every 0<a<1,
+```
+E exp(a |log q_R(G|Y_R)|)
+= E_Y sum_G q_R(G|Y)^(1-a) <= m^a,
+```
+where m is the finite number of labels (by concavity or Hölder). The posterior logarithm therefore tends to zero in every finite L^p, with uniform smaller exponential moments. Cauchy–Schwarz combining the two exponential bounds yields a uniform exponential moment of the true centered information J_R=I_R-D_R L for some epsilon'>0. It follows that adding the posterior log preserves the limiting joint law and convergence of moments. This also justifies later uniform Taylor estimates; merely having convergence of entropy alone would not justify them.
+
+**Critical-order crossover.** For real theta in any fixed compact interval, set alpha_R=1+theta/L, positive for large R, including alpha_R=1 at theta=0. Define
+```
+Z(theta) = sum_G A_G exp(-theta r_G),
+T(theta) = sum_G S_G exp(-theta r_G),
+d(theta) = -log Z(theta)/theta     (theta!=0),
+d(0) = sum_G A_G r_G .
+```
+Then, uniformly on that compact interval, the *exact two-term crossover* is
+```
+H_{1+theta/log R}(Y_R)
+   = d(theta) log R + T(theta)/Z(theta) + o(1).
+```
+In particular it interpolates the positive-limiting minimum rank for theta tending to +infinity and maximum rank for theta tending to -infinity at the level of the limiting function d; this is not uniform in unbounded theta and does not claim that far-from-one fixed orders cannot be governed by rare phases. At theta=0 it recovers exactly the stratified Shannon constant. The finite correction is a rank-tilted weighted sum of the unnormalized group entropies, not the entropy of independent coordinate marginals.
+
+Proof. Use the identity sum_y p_R(y)^{1+theta/L}=E exp(-theta I_R/L). With J_R=I_R-D_R L, expand the last exponential in J_R. By the uniform exponential moment,
+```
+E exp(-theta I_R/L)
+ = sum_G exp(-theta r_G) [w_G,R - (theta/L) E(J_R 1_G)]
+   + O(theta^2/L^2),
+```
+uniformly for bounded theta, where the sum temporarily includes vanishing labels. Indeed |e^{-x}-1+x|<=x^2 e^{|x|}/2, and ranks are bounded. The persistent expectations converge to S_G; the vanishing expectations converge to zero by the moment/envelope proof. Their total weighted error is o(|theta|/L). Also *all* weights differ from their limiting weights by O(1/R), and the differences sum to zero. Subtract 1 from each e^{-theta r} in the weight error, giving O(|theta|/R) uniformly, including theta arbitrarily close to zero. Consequently,
+```
+sum_y p_R(y)^{1+theta/L}
+   = Z(theta) - theta T(theta)/L + o(|theta|/L).
+```
+On a bounded theta interval Z is bounded away from zero. Take the logarithm and multiply by -L/theta when theta!=0; the error remains o(1) uniformly even along nonzero theta_R tending to zero. At theta=0 use the already proved expectation expansion or the identically continuous Shannon limit. This proves the full statement without exchanging fixed-order and resolution limits. In particular d'(0)=-Var(D)/2 follows by the finite cumulant expansion of log Z; it detects the sharp strength of the rank-mixture effect.
+
+**Varentropy and information quantiles.** The preceding joint moment law and O(1/R) rank-weight approximation imply
+```
+Var(I_R)= (log R)^2 Var(D)
+           + 2 log R Cov(D,K) + o(log R).
+```
+Here Cov(D,K)=sum_G r_G S_G - (sum_G A_G r_G)(sum_G S_G). When all persistent groups have the same rank r, the stronger finite limit Var(I_R)->Var(K) holds: the rare ranks contribute O(log^2 R/R), and the mixed term tends to zero by Cauchy–Schwarz and the same bound. In particular the leading variance scale uses the actual distribution of ranks rather than the rank of any union of spans. For any fixed integer r and real z that is a continuity point of the conditional K laws at rank r, the threshold probability obeys
+```
+Pr(I_R <= r log R + z)
+ -> Pr(D<r) + sum_(G:r_G=r) sum_c int_(K<=z) G_G(c,t) dt .
+```
+This follows from bounded-moment tightness of J_R and the diverging separation of the distinct rank levels. It is an information-spectrum complement to the optimal list-capture theorem: at a rank jump, the finite threshold correction depends on the same exact lattice-class density, not merely the rank.
+
+**Fixtures and numerical controls.** In the preceding exact two-rank selector example let a=1/(1+q), b=q/(1+q). D is one with mass a and zero with mass b; K=-log a or -log b respectively. The critical-order rank is -log(b+a exp(-theta))/theta, with finite constant [-a exp(-theta) log a-b log b]/[b+a exp(-theta)]. The actual weight at zero is p0=b+a/(N+1), with N other atoms u=a/(N+1). The exact power sum is p0^alpha+N u^alpha, and exact varentropy p0(1-p0) log(p0/u)^2. The leading variance is ab log^2 N, the next term 2ab log(b/a) log N. The rank jump persists despite positive overlap at zero.
+
+For a polynomially rare rank-zero phase take disjoint cells t=0, x+y+z=N, w=0, and t=1, x=y=0,z+w=N with weights q^(N+t), output (x,y). There are K0=(N+1)(N+2)/2 uniform heavy atoms, and the rare selector adds q(N+1) relative weight at the origin. Exact p0=(1+q(N+1))/(K0+q(N+1)), all K0-1 other atoms 1/(K0+q(N+1)). Only rank2 persists, normalized triangular density is2, so critical entropy is 2 log N-log2+o(1) for every bounded theta, even though high fixed Rényi orders can emphasize the rare atom.
+
+Numerically compare the two exact power sums (or the exact Shannon formula at theta=0) to the two-term critical formulas for p=2,3,5,7, N=10^3,10^6,10^9,10^12, theta=-2,-1,-1/2,0,1/2,1,2; compute logs using expm1/log1p for small power perturbations. There are 224 comparisons. Maximum absolute discrepancy across theta and p, in order of increasing N, is 0.14476, 0.068438, 0.045657, 0.034250 for the persistent two-rank case, and 0.013388, 0.000035261, 5.7247e-8, 7.9389e-11 for the rare-phase case. No monotonicity of individual errors is required. Sixteen additional numerical checks of the exact two-rank varentropy give maximal |(Var(I_N)-ab log^2 N-2ab log(b/a) log N)/log N| at those N of 0.063550, 0.029986, 0.019985, 0.014989. These numerical convergence controls are not exact finite equalities; the uniform moment and Taylor proof establishes the limit. The variance and critical-order effects characterize the *actual* supplied state distribution, rather than an independent-coordinate surrogate.
+
+**Transfer boundary.** The result requires the previously proved exact affine/congruence local law, uniform exponential envelopes, and finite fixed-common-phase mixture. It is not a theorem that unrestricted arithmetic-tree reachability has this structure, a shortcut to intrinsic literal-one complexity, or an unrestricted polynomial-time inference algorithm.
+
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
