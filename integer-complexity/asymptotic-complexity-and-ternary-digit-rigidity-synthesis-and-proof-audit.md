@@ -7469,6 +7469,108 @@ This expands +7 uniformly in cardinality and rank. By §17.143, the explicit int
 **Validation.** The exact denominator/partition/first-row replay above has 160 complementary constants in total and 17 relaxed numerator-depth partitions, with 11 retained. Independent bounded enumeration of nondecreasing original primitive depths 1..10 at each L=1..7 found exactly the same eleven distinct first-sum survivor shapes. The bounded enumeration is a control, not the completeness argument. The clipping proof works for all Z; a further Z=8 necessarily needs additional constant shape or coefficient arguments, rather than assuming the depth-seven-plus classes are already solved. Retain the existing 22 Universal42 groups, all certificates, all prior proofs and controls.
 
 
+
+17.145. Exact constant-visible first-branch algorithm and complete eight-zero elimination (24 December 2026).
+
+**Overlap and literature audit at 96f62fef4117886cc33c93d49327ed9a7aeea742.** Read THEORY.md (b8b7715e270c569036a98c212fe26c52316eeb06), both topical indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), canonical (2d85af01fedbe4ad8f91d19d33d1d8be87c4e045) §§10–11,17.2–4,17.10,17.13,17.26,17.29–30,17.128–130,17.137–144, sparse-digit/cube rigidity (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6), ranked residue windows (1432b8b7ea4df15b918179b1df49deea418edafa), weighted normal form (510e347f3ab352f8f8725b1dd38c1e6417588062) and structural feasibility/reconstruction (959509a97cec8a9963960f4d73d6c201d4874a,655bf4ce0c512a835a984ef9d64d4792ea0050bd). Primary background [Altman, bounded-defect polynomials](https://arxiv.org/abs/1603.06122), [Altman–Arias de Reyna stability](https://arxiv.org/abs/2111.00671). The exact active-zero forest-state recurrence itself is established in §17.140; §17.144 adds complete collected-complement enumeration and the seven-zero theorem. The strict extension is a complete composition of those interfaces with the arbitrary-arity coefficient-row transducer and a new triple-branch obstruction, which eliminates **all** first branches through eight zeros. No unsupported general support theorem or fixed exponent search.
+
+**1. Exact constant-price subroutine within the first-branch screen.** For every subunit constant u/3^h in lowest terms, define mu(u,h) as the minimum number of active zeros of a normalized nonconstant factor that can have that constant, without imposing its positive-degree coefficient profile. A pure reciprocal u=1 can occur at a positive-shift root with zero active zeros. Otherwise its root must be zero-shift. Invoke §17.140's exact constant-visible rooted state A(z,t,u,h) and forest state F(z,t,u,h), where t is raw constant-token count, and use mu=min z such that some A(z,t,u,h) holds. This is an exact constant-only price, not a full polynomial-feasibility test. For clarity the implementation-ready recursive decision below applies to ternary reduced constants 0<u<=3^h (including constant one). Let mass=s_3(u); reject states with t<mass, t-mass odd, or invalid u,h. Use t bound2^z for F and 1+2^(z-1) for A. Then
+```
+F(0,t,u,h) = (t==1 and u==1)
+F(z>0,t,u,h):
+  for r=0..h with u<=3^(h-r):
+     accept if A(z,t,u,h-r)                 # product with pure reciprocal scale 3^-r
+  for z1=1..z-1, t1|t, u1|u, h1=0..h:
+     u2=u/u1, h2=h-h1, z2=z-z1, t2=t/t1
+     if u1<=3^h1 and u2<=3^h2 and F(z1,t1,u1,h1) and F(z2,t2,u2,h2):
+        accept
+  reject
+A(z>=1,t>=2,u,h):
+  for j=1..h+(t-s_3(u))/2:
+     c' = u/3^h - 3^-j
+     if c'>0: reduce c' to (u',h')
+              accept if F(z-1,t-1,u',h')
+  reject
+mu(u,h;Zmax):
+  if u==1: return 0
+  for z=1..Zmax:
+     if any t in [2,1+2^(z-1)] has A(z,t,u,h): return z
+  return infinity
+```
+Restrict the product routes to their raw-token caps, and memoize exact reduced states separating A from F. The root loop depth cutoff is inverse-carry exact: collecting t tokens to canonical mass s_3(u) uses (t-mass)/2 carries, so reversing those cannot introduce a primitive deeper than h+(t-mass)/2. The positive-root aggregate scale can be represented by a single reciprocal binomial. Prime-radix subunit denominator/numerator factorizations are lossless because each reduced numerator is prime to three; no cancellation across factors is possible. With positivity and separate auxiliary degree positions the root/forest rules realize every accepted constant state, as proved in §17.140. All recursive calls either enter A then decrease z or split z into smaller positive parts, so the algorithm terminates. Hidden zeros cannot improve the active-constant price. Thus at the first-branch stage, sum mu(u_i,h_i)<=Z-L is a necessary exact constant feasibility condition. We then require the exact first coefficient row
+```
+sum_i (a/u_i) b_i = 3^(d-1),    0<=b_i<=3^(h_i-1),
+a=product u_i, d=sum h_i.
+```
+The earlier relaxed first-sum inequality may be used before this exact row. Numerator coprimality permits the CRT bounded-composition enumeration of §17.141, or a small direct finite loop over all but one of the b_i. The combined algorithm is an exact filter on constant plus first-row data, not on all later coefficients. A rejected root never needs a full polynomial expansion.
+
+**2. Five-active-zero constant upper cap.** Extend the raw/value screening ledger before invoking mu. A zero root with five active zeros and >=2 active-zero child factors has their total active budget <=4, and largest possible product of their constants is (7/9)^2=49/81 (compare 1+3 and partitions into more factors). Adding its reciprocal <=1/3 gives <=76/81. If instead there is at most one active-zero factor, its raw count is at most9, and adding one gives <=10 raw tokens. A strict subunit sum of at most10 ternary reciprocal terms is <=1-3^-5=242/243 by greedy canonical digit mass. Thus for five active zeros the global upper cap 242/243 and general raw cap17 are valid (not asserted simultaneously attained). Append to the relaxed price table of §17.144 the case 5 if s_3(u)<=17 and 243u<=242*3^h, evaluating preceding cases first. This is safe for pruning before the exact mu subroutine. A factor with pure reciprocal may still be priced zero; all exact branch budgets are upper bounds.
+
+**3. Exhaustive first-branch replay for Z=8.** By §§17.141,144 we exclude L=1, pure reciprocal c, and two one-active-zero factors. For L=2 all factors need active zeros, since the child constant is either pure1/3 or >=5/9. At most six active zeros remain, so the largest possible individual zero budget is five. Allowing all partitions of six with at most one one-zero part gives maximum product raw cap34 (1+5; competitors 2+4,3+3,1+2+3,2+2+2 give27,25,30,27). For L>=3 there are at most five active zeros, and allowing pure factors plus at most one one-zero gives product caps18,10,6,3,2,1 as the remaining budgets decrease from five to zero. By §17.144's collected-complement identity this bounds d, *independently of primitive depth*, as follows:
+```
+L  M  dmax   complement-eligible c   relaxed partitions   relaxed first sum
+2 34   17          152                      1                 1
+3 18   10          219                     20                20
+4 10    6          109                     14                10
+5  6    5           85                     31                17
+6  3    4           36                     11                 2
+7  2    4           39                     15                 1
+8  1    4           36                      0                 0
+```
+For exact reproduction, rather than scanning all a up to 3^d, generate b=3^d-a by a length-d digit vector over {0,1,2} with final low-order digit1 or2 and total mass<=L, same parity as L. For each b set a=3^d-b, reject a<=1. This enumerates all complementary constants once in reduced form. Continue exactly as §17.144 (unordered-by-depth, then numerator-order divisor partitions) with the new five-zero relaxed price row. All h_i sum d, u_i product to a, pairwise coprime, 0<u_i<3^h_i. Require sum of prices<=8-L; for L=2 no price zero. Require sum_i (a/u_i)*3^h_i>=3^d. This gives 676 reduced constants, 92 relaxed partitions, 51 rows surviving the relaxed first-unit inequality. The exact mu subroutine rejects these ten rows:
+```
+L       h      u         individual mu (99 = unavailable within cap 8-L)
+3      (1,5) (1,242)      (0,99)
+3      (1,5) (2,229)      (1,5)
+3      (1,6) (2,607)      (1,5)
+3      (1,7) (2,2065)     (1,99)
+3      (1,8) (2,5467)     (1,99)
+3      (1,9) (2,9841)     (1,5)
+4      (1,4) (1,71)       (0,99)
+4      (1,4) (1,77)       (0,99)
+4      (1,5) (1,215)      (0,99)
+4      (1,5) (1,233)      (0,99)
+```
+Among the remaining 41 the exact first-row test excludes six more:
+```
+L       h      u
+3      (2,3) (5,16)
+3      (3,4) (13,56)
+4      (2,2) (5,7)
+4      (2,3) (7,11)
+4      (2,3) (7,19)
+5      (2,3) (7,10)
+```
+For example (3,4;13,56) demands 56b_1+13b_2=729, b_1<=9,b_2<=27, whose bounded row is empty. The entire final set of 35 first-row-compatible cases, grouped by L, is below (each item h:u):
+```
+2: (2,3):(7,23)
+3: (1,1):(1,2); (1,2):(1,8); (1,2):(2,7);
+   (1,3):(1,26); (1,3):(2,13); (1,3):(2,25);
+   (1,4):(1,80); (1,4):(2,67); (2,3):(8,19);
+   (1,5):(2,121); (2,5):(8,91); (1,7):(2,1093)
+4: (1,2):(1,7); (1,3):(1,23); (1,3):(1,25)
+5: (1,1):(1,2); (1,2):(1,8); (1,2):(2,7); (1,2):(2,5);
+   (1,3):(2,13); (2,2):(1,8); (1,1,2):(1,2,7); (2,2):(2,7);
+   (1,3):(1,20); (2,2):(4,5); (1,3):(2,19); (1,3):(1,22);
+   (1,3):(2,11); (1,4):(2,31); (1,4):(2,37); (2,3):(4,19)
+6: (1,2):(1,7); (1,3):(1,19)
+7: (1,1):(1,2)
+```
+Every row here has exactly one exact first coefficient state; treating those as actual polynomial realizations would still be wrong.
+
+**4. Resolution of all remaining rows.** All binary types above with h=(2,3) are impossible by §17.13; the type (2,5) is impossible by §17.29 (zero binomial gaps in the q=5 row). Binary total depths2 or3 and equal (2,2) are impossible or directly replaceable by §§17.3–4. All types (1,q), q<=7, are impossible or necessarily contain a binomial factor by §§17.10,15,17,26 (the last resolves the opposing depths7..15). In the binomial case §17.2 forces a geometric progression once the unit constant is restored, of length d+1<=9. This can be directly realized at cost at most four insertions by §17.143: the auxiliary grades of lengths2 through9 are 1,2,2,3,3,4,3,4. This is no more than the original L+2>=4 node budget. Thus no new binary polynomial screen is needed beyond exploiting the already-established global classes.
+
+The one ternary-arity row L5, h=(1,1,2), u=(1,2,7) is impossible by a general equality argument. For r positive monic factors with constants c_i, at the first positive exponent s of their union, the coefficient in the product is sum_i (product of all other c_j) times A_{i,s}. If the sum of those complementary constant products is exactly one then all the A_{i,s} must equal one (all coefficients <=1, constants positive). At 2s the contribution from every pair of factors choosing s is therefore sum of products of all the remaining constants; if that exceeds one the almost-unit hypothesis is contradicted. For the row here c_i=(1/3,2/3,7/9), the first sum is 2/9+7/27+14/27=1, forcing all first coefficients one, while the second pair contribution is 1/3+2/3+7/9=16/9>1. This excludes the entire row for all exponents and costs, and is a reusable multi-arity equality endpoint test.
+
+By the same normalization induction as §17.144, every normalized ternary unit forest with at most eight zero shifts can be directly realized without increasing supplied budget: in unit products and positive-shift unit roots reduce integral child subproblems, collapse a unary zero chain ending in a positive-shift subunit child, and use the exhaustive first-branch exclusions/replacements above otherwise. Hence any genuine fractional advantage needs at least nine zeros, giving
+```
+R_direct(S)<=R_weak(S)+9  ==>  G_st(P_S)=G(P_S)=R_direct(S)
+```
+under the established extraction hypotheses. This is a new uniform domain, independent of rank/cardinality. The exact progression and direct interval-block families of §17.143 now extend to auxiliary defect <10 (total defect <10 for the block sums). Their guaranteed length census up to 2^N has leading term 11^9/(10!*11!)*N^11, odd 11^9/(10!^2)*N^10, with the corresponding one-degree-lower error bounds. No implication to all 42-term supports is claimed without an additional universal weak/direct-gap bound.
+
+**Validation.** Independent exact rational active-state replay uses only 349 distinct F states and 109 distinct A states after prefiltering the 51 rows (cache hits may depend on evaluation order). The 10 constant-price failures and six exact-row failures above were obtained by integer operations, not floating-point limits. For each surviving binary type we cite its existing universally applicable proof. The new triple pair-contribution contradiction is symbolic. The complement-depth cutoff and exact mu recursion make the enumeration complete despite unbounded possible original primitive depths; no fixed-target experiment or prior certificate was changed. The tool pipeline extends to any fixed Z, but no assertion of nine-zero elimination is made here.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
