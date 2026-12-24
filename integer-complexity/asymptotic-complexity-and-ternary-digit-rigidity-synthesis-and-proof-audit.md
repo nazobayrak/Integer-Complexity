@@ -5626,6 +5626,95 @@ The contradiction at 5s removes the spine, leaving only Z/P at this peak. This a
 Exactly 73 groups remain, with no spine mode. The increased budget adds 28 pairs relative to the prior joint sieve and permits additional shapes in older pairs, so earlier budget-39 exclusions may only be reused after checking their exact budgets or genuinely uniform hypotheses. Next apply §§17.81,89,102,107–109 actual constant partitions using the direct divisor/denominator splitting and exact raw-count S/P/E states, then joint prefix geometry, not another independent catalogue. The proved endpoint remains universal41; universal42 is open. All finite tests here concern general symbolic resource states, not any target exponent.
 
 
+
+17.111. Canonical carry-split transducer and uniform symmetric binomial screen (24 December 2026).
+
+**Overlap and literature audit at 8e5cfd47a97b7da54395f3179de6e33aeab46ad2.** Checked THEORY.md (55235b2a6b89e52b25141420984854d53388fd24), both topic indexes (b70933db8e5da7efa6a17394567de4e3cfd70a4a, 4402ce55a2b2423c89ae5041231e53142ad81d1c), this canonical proof (5144f1d88282d2855a9266452917a6310c5ee66b) especially §§17.31,46,49,51,54,58,72,79–81,89,102,104,107–110, weighted normal form (ff1cb172af53be3f5b6317c74da91c293bdcc6f3), fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6), ranked residue windows (1432b8b7ea4df15b918179b1df49deea418edafa), sparse-digit rigidity (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), canonical digit map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), and state/feasibility (959509a97cec8a9963960f4d73d6c201d4874a4a). The inverse-carry partitions and direct product divisor split of §17.107 already characterize attainable constant pairs; §17.104 gives a finite *linear coefficient* transducer. The new result is the exact **canonical two-summand digit split**, with a polynomial-size count/feasibility DAG that does not enumerate raw multiset partitions, and its general radix scope. The binomial-cap-four obstruction of §17.58 is reused and extended to arbitrary first-interval cardinality. Background: [Altman, low-defect representations](https://arxiv.org/abs/1603.06122) and [Altman–Arias de Reyna](https://arxiv.org/abs/2111.00671); ordinary base-digit addition with carry is classical. No priority claim for arithmetic automata or a polynomial test of unrestricted integer complexity.
+
+**Canonical additive split in any integer radix B>=2.** Let c in (0,1] be a B-adic rational in reduced form u/B^d, and write s_B(u) for its canonical digit mass. A raw token has value B^-j for integer j>=0. For m,k>=1 consider all ordered splits c=a+z with a,z>0 admitting exactly m and k raw tokens, respectively, not necessarily collected canonically. Put
+```
+T=m+k, s=s_B(u), L=d+(T-s)/(B-1).
+```
+If T<s or T-s is not divisible by B-1, there are none. Otherwise a and z both have canonical denominator exponent <=L. Indeed collecting the union of their raw multiset representations requires exactly (T-s)/(B-1) carry operations. Reversing these from the canonical c representation increases the largest exponent by at most one per operation. The complement requires no additional unexplained precision. Conversely a positive canonical value with digit mass h admits exactly n raw tokens iff n>=h and n-h is a multiple of B-1: repeatedly split any token into B tokens one level deeper. This is valid even for composite B and when c=1. Zero has precisely zero raw tokens.
+
+Use the digits d_i of u B^(L-d), least significant first for i=0,...,L (the integer position is included because c can equal1). Maintain (i,r,A,Z), where r in {0,1} is the incoming carry and A,Z are the digit sums already allocated. Start (0,0,0,0). For every x,y in {0,...,B-1}, allow the exact transition iff
+```
+x+y+r=d_i+B r',  r' in {0,1},
+A+x<=m, Z+y<=k.
+```
+Advance to (i+1,r',A+x,Z+y). Accept at i=L+1, r=0, A,Z positive, A<=m,Z<=k and m-A,k-Z divisible by B-1. Each accepted digit path reconstructs exactly one split; conversely every allowed split has precisely one padded canonical digit path. Thus the exact count of *distinct numerical splits* is the number of paths, not the multiplicity of raw representations. The correctness follows from the horizon, canonical uniqueness and digit-mass criterion in both directions. Values with m=0 or k=0 use the unique zero summand and the same one-value compatibility test; c=0 only when both counts are zero.
+
+The graph has O((L+1)(m+1)(k+1)) states with at most B^2 transitions per state. Feasibility or the exact split count can be computed in O(B^2(L+1)(m+1)(k+1)) arithmetic operations, with rolling-layer O((m+1)(k+1)) state storage; exact counts have at most O((L+1)log B) bits because a determines z. To list only distinct splits, memoize suffix viability then reconstruct the accepted paths, without raw-token ordering or repeated inverse-carry histories. At most O(B^2(L+1)) edge tests per output are needed after the viability table is built: every visited viable prefix extends to an output, and each output has L+1 prefixes. This count complexity is parameterized in raw budgets m,k and precision, not a claim that enumeration has polynomial output size. It can directly replace prior addparts(c,T,k) in the S/P/E constant-state recursion. No factorization complexity is hidden in this additive claim; product screening still uses the exact divisor/denominator split of §17.107.
+
+In the normalized literal-one case B=3, at a positive branch under k0 constant tokens with child constant counts h,l, apply this transducer with m=h*l,k=k0 to obtain reduced residual a; enumerate direct factor pairs of a with h,l raw counts. Require their sum >= the first target, and the exact opposite-numerator gcd condition before recursion. Use the constant-specific free-position S, rational-target P and prodCap recurrences of §§17.81,107–108 with this additive transition. The old additive partition may produce many raw histories for the same residual; no information about feasible actual constants is lost by the new merge, while different numerical residuals are never identified. For general declared-weight trees this transfer is valid only when the supplied coefficient grammar uses positive unit radix tokens with declared raw multiplicity; arbitrary operation fees need not equal m or k.
+
+**Matched controls.** The ternary digit transducer and the prior inverse-carry/subset implementation return identical numerical split sets on 800 positive-count controls with denominators through 3^4 and 783 controls including unit and zero-summand cases through 3^3. Independently compare the generic radix digit recurrence with direct enumeration of the entire finite denominator grid for B=2,...,7, d<=2, m,k<=4 whenever the total mass congruence holds. All 460 equal; largest checked grid numerator192. These 2043 comparisons establish implementation agreement on the stated controls, while the carry proof establishes general exactness.
+
+**Budget40 actual-constant replay.** From §17.110 take each retained J upper pair whose support capacity matches the retained row (use its greatest D when tied, so this remains a conservative necessary screen). For each positive-chain row with h*l+k0<=24, enumerate the numerical residuals with the new transducer, direct divisors and denominator splits, and require constant sum >= target. For each pair compute prodCap (including the numerator-gcd test), reduce the early bound to min(previous eCap,prodCap-1), then test the simultaneous support and positive-mass lower vectors within that bound. Do not infer the actual realization of a row merely from a nonzero upper bound. Of 4597 positive-chain rows, 106 exceed the count cutoff and are retained unchanged. The other rows give 35687 actual row/constant pairs after the constant-sum test; 11621 pass the recursive early/mass sieve. 2315 positive rows survive including the untouched ones. All 114 outer-product rows are tested with their prescribed actual constants and the same target-specific recursion; 50 survive. The (4,5;79,160) group loses all five positive rows (four constant pairs reached the sum test, none passed recursion) and has no other mode. This gives 72 groups before the following uniform geometric exclusion.
+
+**All-cardinality symmetric binomial obstruction.** For the 51 symmetric peaks p=4,q=5,u+v=243 (u<=80, v>=163), replay the exact first/second L states (27,27),(18,18). At e=0 the third/fourth states are uniquely (15,15),(13,13) in every one of the 51 groups. Thus A_s=1,A_2s=2/3; for e=0 A_3s=5/9,A_4s=13/27. We now remove the e<=1 restriction in §17.58 for a product (X^r+gamma)H of positive monic factors with the opposite support cap at most four.
+
+For e>=1 there is another early position z in (s,2s), and every coefficient at an occupied early position has A value1 by the unique first L state. At s+z the obligatory ordered early cross has at least 2*27^2; the residual R-3*2*27^2=2187, smaller than 27 v (>=4401). Therefore A_(s+z)<1, regardless of any other intermediate pairs. At 3s the endpoint cross is at least 2*27*18=972; R-3*972=3645<27 v. Thus A_3s<1 as well, including zero if appropriate. If r<s the positive coefficient at r contradicts the first occupied position. If r=s then for another z<2s the coefficient is gamma H_z=1 (any H term at z-s<s is impossible), so gamma=1 and H_z=1, forcing A_(s+z)>=1, contradiction. If s<r<2s, A_s=gamma H_s=1 forces gamma=H_s=1, and r is another occupied early position; A_(r+s)>=1 again contradicts the same bound. Hence r>=2s and gamma=H_s=1. If r=2s, A_3s>=H_s=1, impossible. For r>2s, H inherits all e+1 early unit positions and A_2s=2/3, a fractional nonleading coefficient. Including its constant and separate leading coefficient, H has >=e+4>=5 support positions. This proves the obstruction for every e>=1, without assumptions on the full interval arrangement.
+
+At e=0 the proof of §17.58 is unchanged: if r>s then gamma=1, r cannot be between s and2s or equal2s,3s because A_3s,A_4s<1. Thus H inherits s,2s,3s and needs five positions including constant and later leading. If r=s its first four coefficients H_j satisfy gamma H1+eta=1, gamma H2+H1=2/3, gamma H3+H2=5/9, gamma H4+H3=13/27, eta=H(0). Nonnegativity excludes H1=0 (then H2>=2/3>5/9), H2=0 (then H3>=5/9>13/27), and H3=H4=0. The Newton slope for the fractional A_4s gives deg(A)>=16s, hence deg(H)>=15s and these counted positions are distinct from its monic leading term. The resulting five support positions contradict the cap four. Thus the binomial obstruction is uniformly valid for the entire symmetric class at arbitrary budget, provided one actual support cap is two and the other at most four.
+
+Apply to every retained positive or outer product upper-state row with min(S1,S2)=2,max<=4 in that class, including unpartitioned rows where these exact support caps hold. This removes 405 positive and 28 outer rows after the constant sieve. A total of 23 additional symmetric groups lose all modes. The remaining 49 groups have 1910 positive rows (including 105 still-unpartitioned rows above cutoff) and 22 outer rows, all outer rows belonging to (3,5;8,227). Of the processed positive rows there are 9530 necessary row/constant pairs. These are not witnesses of actual realizability.
+
+**Current complete mode census.** Columns are p,q,u,v,max x, modes, remaining positive rows, remaining outer rows, unpartitioned positive rows.
+```
+4  5  80  241  15  ZP  186  0  90
+5  6  242  727  11  P  7  0  7
+3  5  20  223  11  ZP  280  0  4
+3  5  26  191  12  ZP  117  0  1
+3  5  23  151  10  ZP  298  0  3
+3  5  10  233  9  ZP  39  0  0
+3  5  11  232  9  ZP  147  0  0
+3  5  14  187  9  ZP  14  0  0
+3  5  17  209  9  ZP  87  0  0
+3  5  22  155  9  ZP  153  0  0
+3  7  26  2107  9  ZP  65  0  0
+3  5  1  242  7  ZP  2  0  0
+3  5  2  241  8  ZP  63  0  0
+3  5  4  235  8  ZP  14  0  0
+3  5  5  223  8  ZP  72  0  0
+3  5  8  227  8  ZPO  64  22  0
+4  5  80  163  10  P  46  0  0
+2  7  7  1667  7  ZP  48  0  0
+2  7  7  1669  7  ZP  2  0  0
+4  5  61  182  8  P  17  0  0
+4  5  62  181  8  P  4  0  0
+4  5  64  179  7  P  9  0  0
+4  5  65  178  8  P  21  0  0
+4  5  67  176  8  P  18  0  0
+4  5  68  175  8  P  4  0  0
+4  5  70  173  8  P  4  0  0
+4  5  71  172  9  P  13  0  0
+4  5  73  170  8  P  17  0  0
+4  5  74  169  8  P  4  0  0
+4  5  76  167  8  P  4  0  0
+4  5  77  166  9  P  12  0  0
+4  5  79  164  9  P  10  0  0
+2  7  5  1807  6  P  2  0  0
+2  7  7  1471  7  P  11  0  0
+2  7  7  1520  6  ZP  15  0  0
+4  5  31  212  6  P  5  0  0
+4  5  35  208  7  P  2  0  0
+4  5  37  206  6  P  5  0  0
+4  5  41  202  7  P  2  0  0
+4  5  43  200  7  P  2  0  0
+4  5  47  196  7  P  2  0  0
+4  5  49  194  7  P  2  0  0
+4  5  53  190  8  P  6  0  0
+4  5  55  188  6  P  5  0  0
+4  5  59  184  7  P  2  0  0
+4  5  2  241  5  P  2  0  0
+4  5  4  239  5  P  2  0  0
+4  5  10  233  5  P  2  0  0
+4  5  28  215  5  P  2  0  0
+```
+The next tasks are actual-count conditioning (J_b, constant-specific E) and full prefix mass/division for the remaining symmetric medium-budget cases, and contracted partition or a stronger joint state bound for the high-count 80/241,242/727,20/223,26/191,23/151 rows. The previous 41-term result is still the established endpoint; universal42 remains open. No fixed numerical target has been solved.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
