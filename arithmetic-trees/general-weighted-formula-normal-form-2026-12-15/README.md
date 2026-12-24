@@ -3370,6 +3370,91 @@ Independent direct log-sum evaluations of every output versus the closed grouped
 
 **Transfer boundary.** This is a general resource-interface uncertainty law in the supplied finite exact affine/congruence geometric cell mixture. It does not deduce unrestricted arithmetic-expression reachability or intrinsic literal-one complexity from entropy. It separates arithmetic viability, geometric intersection dimension and maximal local mass in a regime not determined by fixed finite-order formulas.
 
+## Log-order escort concentration, macro large deviations, and second-scale rank ties (24 December 2026)
+
+**Overlap and literature audit at fa03ee5593e1f14c84ee5c29023d7e6c7bc4695f.** Checked THEORY.md (10427974328253e36e09c3c04c10fa2d54993ced), both topical indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), this canonical weighted proof (165894ac0e913054bf1bdff5ca500233775deb25) especially local slice/boundary laws, finite-order escort and critical Rényi windows, exact boundary-offset maximal atoms and the preceding log-order rank-amplitude law, exact state/feasibility (959509a97cec8a9963960f4d73d6c201d4874a4a), structural reconstruction (655bf4ce0c512a835a984ef9d64d4792ea0050bd), critical precision (e87f9c8d7b83156fd0c6e5e7a175d75a81e5030b), profinite XXI (f4c4eb87676bea0e8bfa34704716542ef306c33d), and ordinary forest synthesis (4298c78810d867ce792051456b20d7c95bfc1c56) for the distinction between geometric mixture counting and intrinsic formula reachability. Background [Rényi](https://projecteuclid.org/euclid.bsmsp/1200512181), [Dembo–Zeitouni](https://link.springer.com/book/10.1007/978-3-642-03311-7) on large deviations and exponential tilting, and [Xu](https://arxiv.org/abs/0806.1127) for slice geometry. Classical Laplace/tilt methods are not a novelty claim. The preceding log-order law gives a scalar upper envelope but no macro rate, amplitude concentration, escort entropy rank, or second-scale tie formula. The strict extension supplies these, with the fine logarithmic correction explicitly conditional on quantitative near-maximum counting.
+
+**1. Macro rate function in the fixed affine/congruence mixture.** Retain exactly the preceding log-order model, notation h_R(y)=R^m p_R(y), feasible finite offset sets W and cell set I, Q_I compact rational common projected support, d_I=dim Q_I, and local amplitude V(W,z). Along the refined admissible phase take alpha_R/log R->theta>0. Define the escort probability law
+```
+E_R(y) = h_R(y)^alpha_R / Z_R(alpha_R),
+Z_R(a)=sum_(y:p_R(y)>0) h_R(y)^a.
+```
+For any macro point z put
+```
+ell_theta(z)=sup_{W viable : z in Q_I, V(W,z)>0}
+                      [d_I+theta log V(W,z)],
+I_theta(z)=L(theta)-ell_theta(z).
+```
+An empty supremum is -infinity, so the rate is +infinity there. The dimension in this local rate is the full dimension d_I of the common support, not the dimension of a singleton z or of an exact lattice event. The function is upper semicontinuous and its effective domain lies in a finite union of compact tied-cell support polytopes.
+
+To justify upper semicontinuity, each full-kernel fiber volume g_i on its projected face is upper semicontinuous: for z_n->z, use continuous affine representatives of the output and translate fibers into the fixed kernel. Compactness forces every limiting point into the fiber at z; the translated sections are contained in arbitrarily small neighborhoods of that compact section, whose full-kernel volume tends down to its volume. This covers lower-dimensional sections (volume zero). The fixed offset weights and finitely many cells then give this property for each V(W,z). Although there can be infinitely many W, by the preceding uniform exponential offset-tail bound the contribution from offsets outside a fixed cutoff is uniformly <=epsilon_M->0 even after taking macro limits. Along any sequence of finite-rate candidates with ell bounded below, amplitude is bounded uniformly away from zero since d_I is bounded. Drop those tail offsets; the subset of cells can only enlarge Q_I and increase its dimension, and log amplitude changes by at most o_M(1). The smaller offset subset is viable (the original seed suffices); from finitely many retained subsets choose a subsequence with constant subset, then pass to the compact support limit and use upper semicontinuity. Let the cutoff grow. This proves the desired assertion, also at points where ell=-infinity by contradiction with any finite lower bound.
+
+**Macro large-deviation theorem.** Under E_R the macro output Y_R/R obeys a good large-deviation principle at speed log R and rate I_theta: for every closed C and open O in the ambient Euclidean output space,
+```
+limsup_R log Pr_E(Y_R/R in C)/log R <= -inf_C I_theta,
+liminf_R log Pr_E(Y_R/R in O)/log R >= -inf_O I_theta.
+```
+In particular E_R concentrates on the compact nonempty maximizing set {z:ell_theta(z)=L(theta)}, with polynomially small mass outside any open neighborhood (there is a strictly positive rate gap on the closed complement). This makes no assumption that a maximizing set is a smooth manifold.
+
+Proof: use the exact same finite-offset partition and high/low amplitude cutoff of the preceding proof, now restrict the high amplitude outputs to macro points in C. Every infinite occurrence of a nonempty offset subset W has a seed; the O(1)-thick neighborhood bound around RQ_I gives O(R^d_I) such outputs. Their compact macro subsequences in C have limits in C intersect Q_I. The uniform fiber upper bound thus uses sup_(z in C intersect Q_I)V(W,z), not the global maximum. If this intersection is empty no arbitrarily large R can have those outputs. Low amplitude outputs contribute at most R^m delta^(alpha_R-1) even if the restriction is unbounded, so choose delta arbitrarily small. The rest of the fixed-offset upper argument gives numerator log-rate <=sup_C ell_theta. For any viable W and z in O intersect Q_I, the small full-dimensional relative convex patch in the preceding seed lower proof may be chosen wholly inside O; relative openness is guaranteed even when z is on a boundary. It supplies Omega(R^d_I) outputs of amplitude arbitrarily close below V(W,z). Hence the numerator log-rate is at least the supremum over z in O and viable W. Divide by Z_R(alpha_R), whose rate is L(theta). Compactness and upper semicontinuity give a good rate function. This proof is direct and does not require a pre-existing smooth density LDP. In particular a rare singleton can have zero rate for its *neighborhood* because it shares the macro position of a bulk cell, even when the exact singleton atom is negligible under E_R.
+
+**2. Amplitude selection and escort Shannon dimension.** For a sampled escort atom define A_R=log h_R(Y_R). For every fixed t> -theta (so that the new exponent is positive eventually), an exact moment identity gives
+```
+lim_R [log E_E exp(t log R A_R)]/log R
+                = L(theta+t)-L(theta).
+```
+Indeed the expectation is the ratio Z_R(alpha_R+t log R)/Z_R(alpha_R); apply the log-order law at the two positive limits. Thus if L is differentiable at theta, A_R converges in probability to L'(theta), with polynomially small deviation probability at any fixed tolerance. At a tie, write s_-=L'_-(theta), s_+=L'_+(theta); A_R concentrates in arbitrarily small neighborhoods of the closed interval [s_-,s_+]. To prove this, choose a sufficiently small t>0 within the adjacent linear segment and use exponential Markov for A_R>s_++eps; the log probability rate is at most -t eps. Similarly choose negative t> -theta for the lower tail using s_-. Away from a tie the slopes coincide. The convex function is a finite maximum of lines, so these adjacent segments exist (or L is affine).
+
+Expectations also obey the corresponding limits/interval bounds. There is a uniform deterministic upper bound on h_R from the max-atom theorem, and the negative log tail is uniformly integrable as R grows: fix t in (0,theta) and use the preceding moment identity with -t. For R sufficiently large, Pr_E(A_R< -M-u)<=R^(C-t(M+u)) with a finite C independent of u>=0. Integrating this bound on u makes the expected negative tail tend to zero as M grows. Thus the escort Shannon entropy satisfies
+```
+H(E_R)/log R = log Z_R(alpha_R)/log R
+                   - (alpha_R/log R) E_E A_R.
+```
+At differentiability this tends to L(theta)-theta L'(theta), precisely the integer dimension of the dominant rank-amplitude line. At a tie every subsequential limit lies between L(theta)-theta s_+ and L(theta)-theta s_-, the minimum and maximum dimensions of the exposed maximizing lines. No unique tie mixture is asserted without second-scale data. This is an information-dimension result for the *escort*, distinct from the original p_R's Shannon rank and from the moving finite-order critical law.
+
+**3. Conditional logarithmic prefactor and tie mixture.** Here impose additional quantitative assumptions, not automatic in the general fixed-cell model. Suppose the relevant atom set is disjointly partitioned into finitely many strata j of counts on scale R^d_j, with a positive amplitude function f_j(z) on their macro coordinates and supremum K_j>0. Assume uniformly h_R(y)=f_j(y/R)(1+o(1/log R)) on these strata (zero-amplitude or otherwise omitted atoms must have negligible power sum at the orders under consideration). Put deficit t_j(z)=log(K_j/f_j(z))>=0. Suppose their normalized counting distributions satisfy the uniform discrepancy
+```
+sup_(t>=0) | R^(-d_j) # {y in stratum j : t_j(y/R)<=t}
+                                  - F_j(t) | = O(R^-eta)
+```
+for some eta>0, where F_j is bounded nondecreasing and as t decreases to zero,
+```
+F_j(t) ~ C_j t^kappa_j,   C_j>0, kappa_j>=0.
+```
+The case kappa=0 includes a plateau of positive measure or a singleton stratum. These hypotheses isolate the local near-maximal-volume behavior; no assertion of a specific power for arbitrary singular polyhedral mixtures is being made.
+
+Uniform relative amplitude errors raised to alpha_R=O(log R) are 1+o(1). The Laplace-Stieltjes integral of exp(-alpha t) against the limiting deficit distribution equals alpha times the integral of exp(-alpha t) F_j(t) over t>=0, including any atom at0. The uniform discrepancy changes it by O(R^-eta) by the same integration-by-parts identity. By substituting u=alpha t, the latter limiting integral is asymptotic to C_j Gamma(kappa_j+1) alpha^-kappa_j. This follows by the near-zero power comparison on a fixed small interval and exponential suppression beyond it; dominated convergence on u with polynomial bounds proves the factor. The discrepancy error is negligible relative to any fixed power of 1/log R. We obtain the stratum power sum:
+```
+Z_{j,R}(alpha_R) ~ R^d_j K_j^alpha_R C_j Gamma(kappa_j+1) alpha_R^-kappa_j.
+```
+
+Now take alpha_R=theta log R+beta log log R+gamma+o(1). Let L=max_j[d_j+theta log K_j] and keep just the primary ties. Among those set M=max_j[beta log K_j-kappa_j]. Then the total power sum is asymptotic to
+```
+R^L (log R)^M sum_(primary and secondary ties)
+       C_j Gamma(kappa_j+1) theta^-kappa_j K_j^gamma.
+```
+The escort probabilities of these surviving strata converge to weights proportional to the displayed positive constants, all others to zero. In particular at beta=0 a primary rank-amplitude tie can resolve entirely toward the stratum with the smaller near-maximal decay exponent. A flat stratum and a nonflat cusp maximum of the same primary exponent do not generally retain a positive mixture at fixed gamma. For finitely many flat amplitude classes, F_j(0)=C_j and kappa_j=0, so the formula reduces to the finite soft-max weights C_j K_j^gamma at a constant offset from theta log R.
+
+For a smooth isolated nondegenerate interior maximum on a regular d_j-dimensional macro patch, ordinary local quadratic expansion and volume counting (if the stipulated uniform discrepancy holds) give kappa_j=d_j/2. A one-sided or nonsmooth linear cusp in one dimension instead has kappa=1. These examples do not assert the regularity needed at all cell boundaries. Arbitrarily slow o(1) amplitude errors, unquantified offset-tail interference, or changing phase weights can destroy the constant-prefactor law while leaving parts1–2 intact.
+
+**4. Exact cusp-plus-singleton model and checks.** Let the ordinary cell have N^2 inputs from two independently uniform integers in {0,...,N-1}, output their sum. At x=N-1 its count is N, and at displacements +/-j for 1<=j<N the count is N-j. Give a rare cell with N inputs and fixed output at x=N-1 relative weight q>0. Put K=1+q and theta_c=1/log K. The shared normalizer N^2+qN cancels in the escort; the relevant unnormalized bracket is exactly
+```
+K^alpha + 2 sum_(j=1)^(N-1) (1-j/N)^alpha.
+```
+The macro bulk density has a triangular linear cusp, one-dimensional rank, with g(z)=1-|z-1| on [0,2]. Its near-max cumulative volume is 2(1-exp(-t))~2t, giving C=2,kappa=1; the point has C=1,kappa=0. Alternatively monotonicity yields the integral test
+```
+2 sum_(j=1)^(N-1) (1-j/N)^alpha = 2N/(alpha+1)+O(1),
+```
+uniformly for alpha>0. At alpha=theta_c log N+gamma the point wins despite the primary tie. At the shifted critical window
+```
+alpha=theta_c(log N-log log N)+gamma
+```
+the point mass under the escort converges to K^gamma/(K^gamma+2/theta_c), the nontrivial mixture. The conditional bulk variable (log N)(Y-(N-1))/N converges to the centered Laplace law of density theta_c/2 times exp(-theta_c |u|): for j log N/N in a bounded interval, (1-j/N)^alpha tends uniformly to exp(-theta_c |u|); Riemann sums and the integral tail bound give weak convergence. Thus the scaled macro fluctuation is a mixture of that bulk law and an atom at zero. This example is an allowed fixed affine-cell mixture, with the step N inputs and fixed rare output; no intrinsic numerical complexity is inferred. It proves that a universal unshifted tie-mixture formula without counting prefactors would be wrong.
+
+For the preceding square-plus-lines example all three competing amplitude classes are flat: counts (N-1)^2,2(N-1),1; amplitudes 1,1+q,1+2q up to a shared normalizer 1+O(1/N). At the first rank tie of q=1/2, alpha=theta_c log N+gamma, bulk/line weights are proportional to 1 and 2(1+q)^gamma. At the second tie line/point weights are proportional to 2(1+q)^gamma and (1+2q)^gamma. Unlike the triangular example no loglog correction is needed for these flat classes.
+
+**Controls.** For square-plus-lines N=4..64 by doubling, q=.25,.5,1,2 and theta=.5,1,2,3,5, direct log-sum over each atom matched the grouped power bracket in all100 cases (max absolute error3.6e-13). For triangular-cusp mixture N=1024..262144 by factors4, q=.5,1,2, gamma=-2,0,2, compute the exact finite bracket at shifted critical order. All45 comparisons to the integral estimate obey its O(1) error (max relative error <.00747); conditional bulk moments and point mixture approach their limits slowly, as expected with alpha proportional to log N. For q=1,gamma=0 the finite point weights at N=1024 and262144 are .372796 and .381005, with limit .419060, not an assertion of finite equality. The analytic integral and Riemann-sum arguments prove the respective limiting laws. No fixed numerical exponent solve, and no identification of a resource-cell entropy with intrinsic literal-one complexity.
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
