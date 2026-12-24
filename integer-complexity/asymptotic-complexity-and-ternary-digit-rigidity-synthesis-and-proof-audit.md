@@ -5149,6 +5149,55 @@ There are 8+2+10+24=44. Every other e2 state in the actual input is rigorously e
 
 **Endpoint.** Three symbolic peak groups remain, 80/241,20/223,26/191. The universal40-term endpoint remains proved; 41 terms open. This result narrows 20/223's e2 part from1369 to44 unresolved actual count states, with no false elimination due to computational limits.
 
+
+17.104. Exact coefficient-path transducer and associative rejection certificates: complete e=2 closure for 20/223 (24 December 2026).
+
+**Overlap audit at 3499369613fcfc1227ad0f7b7d8e1323070ca17a.** Checked THEORY.md (ed4c09e486e8759c1eec7455536d4762884aec40), both topic indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), canonical §§17.31,72,77–79,91,92,99,102–103 (8bf6fb57626ad4e3ebee6e3699a23a6afec82f65), sparse-digit chambers (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), fixed-defect shells (a946f416a68d1cc9d331c22075cde6c7ff7278c6), ranked-residue windows (1432b8b7ea4df15b918179b1df49deea418edafa). Section 17.91 uses a finite remainder automaton for Pareto digit-mass prices, not complete rational coefficient reconstruction. Section 17.102 reconstructs all actual coefficients but enumerates bounded digit vectors before checking the opposite coefficient. Section 17.103 retains resource-exhausted states without treating them as false. The strict synthesis here is to recover every accepting labeled value path with a joint finite-horizon automaton, and then handle the last incomplete computations by a distinct exact reassociation witness into already rejected states. This is a general finite-state theory and closes a bounded symbolic arrangement; no fixed numerical exponent.
+
+**Finite coefficient-path theorem.** For positive constants a,b<=1, target B>=0 and canonical positive mass caps f,h, consider b F+a H=B, 0<=F,H<=1, ternary rational F,H. For B=0 only F=H=0 is possible. For B>0 use §17.102's carry bound for the deepest denominator of either coefficient. Define
+```
+L0=floor((f*s3(b)+h*s3(a)-s3(B))/2)
+J_F=max(0,d(B)-d(b),d(B)-d(b)+L0)
+J_H=max(0,d(B)-d(a),d(B)-d(a)+L0)
+L=max(J_F,J_H).
+```
+Clear the denominators of a,b,B with D=max(d(a),d(b),d(B)), setting U=3^D b,V=3^D a,W=3^D B, positive integers U,V and nonnegative integer W. Use canonical integer flags i,j in {0,1}, consuming i,j units of the caps. If i=1 then every fractional F digit is zero, and if j=1 the same for H. Otherwise digits are in {0,1,2}. The initial residual is r_0=W-U i-V j. After choosing fractional digits x_k,y_k at position k, update
+```
+r_k=3 r_(k-1)-U x_k-V y_k,
+remaining budgets (f',h')=(f'-x_k,h'-y_k).
+```
+Forbid x_k>0 at k>J_F and y_k>0 at k>J_H. Require r_k>=0 and no greater than U+V, dropping the corresponding coefficient from the bound if its integer flag is one, its denominator limit is exhausted, or its remaining mass is zero. These bounds follow from the remaining fractional tail of each number being in [0,1); permitting equality is conservative for intermediate states. Accept as soon as r_k=0; positivity ensures that every subsequent digit must then be zero. After k=L reject every nonzero residual.
+
+This is exactly equivalent to the coupled coefficient equation: by prefix expansion r_k is the remaining weighted fractional tail rescaled by 3^k. Every canonical solution gives a valid path satisfying the denominator bounds, and every accepted path telescopes to bF+aH=B. Distinct accepted digit paths (with trailing zeros truncated at acceptance) reconstruct distinct rational pairs, including integer flags. There is no Pareto deletion of values: if their masses match but coefficients differ, later convolutions can distinguish them and both are retained. The previous mass-only automaton is recovered by projecting these paths and Pareto-minimizing (where that weaker output is sufficient).
+
+**Constructive algorithm and bounds.** For fixed integer flags, memoize Boolean viability by (k,r,f',h'), reject over-budget or out-of-horizon states, and evaluate the at most nine digit transitions. Then traverse only viable edges, carrying digit-prefix numerators to reconstruct actual coefficient choices. This is a finite DAG. Per integer-flag pair it has at most (L+1)(U+V+1)(f+1)(h+1) states. The bound is pseudopolynomial in cleared integer constants, not a bit-polynomial guarantee; the number of output pairs can also be large. Once viability is known, enumeration visits at most O(L) labeled prefixes per emitted pair (plus constant work per considered branch). All integer arithmetic can use arbitrary precision. In the outer prefix recursion of §17.102 preserve the actual pair of reconstructed coefficients and its two masses; no unproven quotienting across histories is used.
+
+The two exact tests therefore agree on the full set, not merely the best digit price:
+```
+Direct: enumerate canonical F of denominator <= J_F, set H=(B-bF)/a,
+        test ternary divisibility, unit bound and both mass caps.
+Transducer: use the two flags and bounded residual digit paths above,
+             output every accepted rational (F,H) with canonical masses.
+```
+The transducer integrates the joint equation before each digit choice, can share precisely equivalent suffix computations even when prefixes differ, and still preserves those distinct prefixes for actual later coefficients.
+
+**General reassociation rejection certificate.** Suppose a normalized positive product F H with declared budgets b_F,b_H, exact raw states of both factors, and a fixed required whole-polynomial prefix could exist. If an exhaustive constant-conditioned root classification says F is a product F1 F2 of positive-constant factors, then both parenthesizations F1(F2 H) and F2(F1 H) have exactly the same product polynomial. The new budget bound is the sum of the regrouped budgets; raw total and raw constant counts multiply, actual constants multiply, and no digit-collision assumption enters because the raw counts are before composition/carries. All new positive factors obey the coefficient cap <=1: e.g. every coefficient of F2 H appears shifted by the monic leading term of F1 in their product, so positivity forces it <=1. Thus an exact rejection certificate for either regrouped state at the same whole-polynomial prefix also rejects the original possibility. If every alternative of the exhaustive F root trace admits such a rejected regrouping, the original state is impossible, regardless of any bounded computation that failed to finish on that state. This is a strict extension of merely peeling a unit binomial when inherited coefficients remain fixed: it reuses the *same whole product* prefix, not a guessed child prefix, so it needs no additional inheritance assumption. It also does not rely on the absence of a state from an incomplete inventory: use an actual proved rejection of each regrouped state.
+
+**20/223 e2 replay.** Retain §17.103's exact complete ten-position prefix, zero-complement forward restrictions, exact root traces and safely identified shifted-terminal bound. Among the 44 resource-exhausted states listed there, replace only the inner exact coefficient enumeration by the transducer. Evaluate each with a cap of two million recursive work units (digit viability and reconstruction calls, prefix walk and state tests); completed Boolean memo/cache results are reusable, while an interrupted top-level pair remains unresolved. Of the44, forty computations complete with false and four hit the cap. There are no completed true states. The four incomplete pairs are:
+```
+F=(3,6,1,1),  H=(6,32,3,eta), eta=19/27 or11/27
+F=(4,12,1,1), H=(5,16,3,eta), eta=19/27 or11/27.
+```
+No exclusion is inferred from the cap. At F=(3,6,1,1) the only exact root is the product of a unit binomial of state (1,2,1,1) and state (2,3,1,1) (both orientations). At F=(4,12,1,1) the only roots are (1,2,1,1)*(3,6,1,1) or (2,3,1,1)*(2,4,1,1), both orientations. The latter budget-two D4,t1 constant-one factor is saturated, hence a product of two unit binomials by §17.51. These lists follow from the complete exact J/E constant-conditioned trace; neither unused nor constant-addition roots attain the indicated counts. Therefore every one of the four possibilities admits a unit-binomial reassociation with factor states
+```
+(1,2,1,1) * (8,96,3,eta), eta=19/27 or11/27.
+```
+Indeed the opposite raw count is (6/2)*32=96 or (12/2)*16=96, its budget is 3+6-1=8 or4+5-1=8, and its constant data stay t=3,c=eta. These two exact pairs already appear and were fully rejected (not cutoff) in §17.103's first row (1,1,1,8,1,3,2,64,31). Independently rerun both exact regrouped pairs with the new transducer and two-million-unit cap; both complete with false. By the reassociation certificate all four incomplete original pairs are excluded. This closes every e=2 state at 20/223, including the enlarged x<=10 budget. The remaining higher-cardinality inventory, unchanged by this replay, is 797 ordered states: e3=484,e4=154,e5=74,e6=42,e7=38,e8=2,e9=2,e10=1.
+
+**Independent exact controls.** For a in {1,1/3,2/3,7/9}, b in {1,1/3,2/3,5/9,19/27}, B in {1,1/3,5/9,1/9,2/9,8/9}, f=1,2,3,4 and h=2,4,6, compare the full sets of canonical rational coefficient pairs and both masses from direct denominator-bounded enumeration and the labeled transducer. All1440 match exactly; no bounded comparison is used to justify the general horizon, which follows from the carry theorem. Recheck §17.103's independently constructed binomial product prefixes on the complete ten-position geometry; all1034 known feasible product controls are accepted, including792 with fourth coefficient zero. These are distinct exact equation and recursive fixture controls, not tests of an exponent frontier.
+
+**Endpoint.** Three symbolic peak groups 80/241,20/223,26/191 remain. The 20/223 e2 arrangement is fully closed, leaving only e>=3 in that group. The universal40-term theorem is established; 41 terms remains open. The complete digit-path transducer and associative rejection certificate are reusable exact structural algorithms for general positive normalized arithmetic trees satisfying the stated raw-token and convolution hypotheses.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
