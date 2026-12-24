@@ -2618,6 +2618,56 @@ The conditional atom is (1-q)^2 C_N(h)/[1+N(1-q)]^2. The first formula is the ea
 
 **Scope.** This result separates boundary resource scarcity arising from a shrinking optimal-face slice (power m), excess cost beyond the face (inner exponent), and actual congruence viability (phase amplitude). It is applicable to exact declared arithmetic-tree valuation/resource models satisfying the affine/congruence hypotheses. It does not infer unrestricted formula-state attainability or new literal-one cost bounds.
 
+
+## Rank-deficient joint resource local law with exact transverse output (24 December 2026)
+
+**Overlap and literature audit at deffbc6a0445ce0ad437348087a4b28922df4d81.** Checked THEORY.md (a18e6d0a14e2314ce0a45b3e3407743c73852038), both topic indexes (b70933db8e5da7efa6a17394567de4e3cfd70a4a,4402ce55a2b2423c89ae5041231e53142ad81d1c), state/feasibility (959509a97cec8a9963960f4d73d6c201d4874a4a), critical precision (e87f9c8d7b83156fd0c6e5e7a175d75a81e5030b), and the canonical weighted proof (5b5137cffd95b7106af081eaf0b0b08907341792), especially exact affine/congruence, two-scale wall, covariance splitting, projected interior and projected boundary laws. The earlier projected interior theorem requires surjective tangential resource map and mentions the rank-deficient case without its joint formula. Covariance splitting and weak independence do not determine exact atoms or conditional phase viability. The result here is a strict synthesis: resolve joint exact output into its macroscopic tangential slice and a possibly growing transverse equality in the geometric quotient. It specializes to the prior interior local theorem at full tangential rank. Classical [Xu, Multivariate splines and polytopes](https://arxiv.org/abs/0806.1127) identifies slice volumes, and [Baldoni–Berline–Köppe–Vergne, Intermediate sums on polyhedra](https://arxiv.org/abs/1011.6002) studies lattice-projected slice integrals. We derive the following geometric-weight conditional local law, not a claim of priority for lattice coarea or spline theory.
+
+**Setting.** Retain the fixed-reference affine/congruence model and hypotheses: actual states Bv>=R b+c, v in a_R+Gamma, geometric weight q^ell(v), compact optimal reference face F of dimension d with value tau, rational tangent V=span(F-F), Lambda=Gamma intersect V, quotient pi by V, y0=pi(F). The original transverse set is K_c intersect Q_R, with the same definitions as in the preceding interior theorem; it is viable and in a fixed original congruence phase, with weight T>0. Let A be an arbitrary rational linear map, taking its actual linear image as output space E. Define
+```
+U=A(V),  r=dim U,  bar pi:E->E/U,
+bar A(pi(v))=bar pi(A v), L_A=A(Lambda),
+Lambda_0=Lambda intersect ker A.
+```
+Choose any rational linear projection J:E->U which is identity on U. For an exact prescribed output p_R, write z=J(p_R)/R and h=bar pi(p_R)-R bar A(y0). The reference slice F_z=F intersect {J A x=z} has dimension d-r whenever z is in relint J A(F); its volume uses Lambda_0. Interpret the statement with dimension zero when r=0, or d=r. Assume z stays in a compact subset of that relative interior and H=1+||h||=o(R).
+
+For each w in the original quotient lattice coset Q_R choose any v_w in a_R+Gamma with pi(v_w)=R y0+w. (Feasibility is not required.) Define the exact affine compatibility set
+```
+S_R(p_R)={w in K_c intersect Q_R : A(v_w)-p_R in L_A},
+T_R(p_R)=sum_(w in S_R(p_R)) q^ell(w).
+```
+Representative independence follows by subtraction in Lambda. This condition simultaneously enforces bar A(w)=h and the residual integral class within U; neither may be dropped. On any nonempty S_R, differences belong to the lattice M=pi(Gamma intersect ker A), because a difference gamma whose A-image lies in A(Lambda) can be corrected by subtracting the corresponding element of Lambda. Conversely that lattice preserves compatibility. M spans ker bar A: for any rational w in the kernel a rational lift can be corrected by a rational vector in V to land in ker A, then cleared into the full-rank rational Gamma. Thus S_R is precisely K_c intersect the affine slice bar A(w)=h intersect a translate of M, not a product of independently compatible coordinate classes.
+
+**Joint local law.** If T_R(p_R)=0, the exact output event is impossible. Otherwise, uniformly in this two-scale regime,
+```
+Pr(A X_R=p_R)
+ = R^(-r) [vol_Lambda0(F_z)/vol_Lambda(F)]
+             [T_R(p_R)/T] [1+O(H/R)].
+```
+Conditional on this exact output, the law of the transverse offset W_R=pi(X_R)-R y0 differs in total variation by O(H/R) from the normalized weights q^ell(w) on S_R(p_R). If d=r, the *numerator* count and conditional offset law have exponential relative/TV error O(q^(epsilon R)); the full atom ratio retains the original denominator's O(1/R) unless d=0. This relative statement includes exponentially rare compatible transverse targets, not only fixed h. The power is the tangential rank r, not the ambient resource dimension dim E.
+
+Proof. The geometry of K_c intersect {bar A(w)=h} has fixed rational row normals and RHS O(H). Its recession cone is contained in that of K_c, where ell is strictly positive off zero. Its compatible lattice is a translate of M in its affine equality space; if additional inequalities make a thin face, no full-dimensional point assumption is needed. Each vertex is O(H) by the fixed row system. Recession rays admit fixed integral multiples in M. Applying the vertex-ray floor subtraction argument from the two-scale wall theorem to any compatible lattice point gives another of norm O(H). Hence T_R(p_R)>=q^(C H), and ell(w)>=alpha||w||-C' H on the sliced polyhedron. Uniform polynomial lattice counts yield E[(1+||w||)^j]=O(H^j) for its normalized weights and exponentially small weighted polynomial tails beyond epsilon'R, exactly as in the earlier moving-wall proof. This argument is needed because a fixed absolute bound on rare-event errors does not establish relative convergence.
+
+Choose a reference anchor f_z in F_z with uniform positive slack for every row inactive throughout F. The interpolation argument of the surjective interior proof applies to J A restricted to V, including r=0. Every compatible w admits an affine lift v=R f_z+a_w+l+u, with a_w a bounded linear lift of w, l in V chosen by a fixed right inverse of J A|V to enforce J A v=J p_R, and u in V intersect ker A. Since bar A(w)=h, this equality enforces the whole real output. The correction l has norm O(||w||): J p_R=R z, so only J A(a_w) needs canceling. The affine output fiber is a translate of Lambda_0 precisely by the integral class condition. Its inactive inequalities differ from the reference R(F_z-f_z) by O(1+||w||); its uniformly positive slack and bounded facet geometry give the prior dilation sandwich and lattice cell count. In positive dimension d-r the resulting fiber count is R^(d-r) vol_Lambda0(F_z) plus O((R+beta+1)^(d-r-1)(beta+1)) for beta=O(1+||w||) and beta<=R; use the upper dilation bound otherwise. In dimension zero the count is exactly one for beta<=R and at most one otherwise. Sum weighted errors relative to T_R(p_R) using the conditional moments above. Divide by the original normalizer. Summing the absolute fiber errors before normalization also proves the conditional total-variation bound. Projection of any actual state must satisfy the compatibility condition, proving the exact-zero assertion. The volume is uniformly positive on the chosen compact interior. This completes the proof.
+
+**Mixed discrete/continuous limit.** For fixed quotient output h and phase, the image of the exact transverse lattice W in E/U is discrete. Jointly the macroscopic J A X_R/R tends to the face-volume spline with density vol_Lambda0(F_z)/vol_Lambda(F) relative to L_A-normalized Lebesgue measure on U, while bar pi(A X_R)-R bar A(y0) tends to bar A(W). These two limits are independent by the preceding tangential/transverse moment theorem (or by summing the local formula over the residual class for each w). Nonetheless individual exact outputs have the coupled class condition above. It is possible for an exact interior macro location and individually viable quotient output to be jointly impossible.
+
+**Exact arithmetic-chain family.** For three independent Haar valuations x,y,z, constrain x+y>=2N,y+z>=N. As before the optimum face is the segment x+y=2N,z=0,y in [N,2N], d=1. For a in {1,2}, use the two-output map A_a(x,y,z)=(x-y,a(x+y)+z), with tangent rank r=1, L_A=2Z in the first component. Write the exact output as (j,2aN+h), where -2N<=j<=0 and j,h integral. In quotient coordinates u=x+y-2N,z, compatibility is
+```
+u,z>=0, a u+z=h, u congruent j mod 2.
+```
+Any compatible pair gives exactly one actual state, x=(2N+u+j)/2,y=(2N+u-j)/2, so x>=0,y>=N; no additional clipping is needed even when h is large. The exact atom is
+```
+Pr(A_a=(j,2aN+h) | constraints)
+ = (1-q)^3 q^h [sum_(0<=u<=floor(h/a), u congruent j mod2) q^(-(a-1)u)]
+   / [1+N(1-q)+q(1-q^N)]
+```
+with empty sum zero, including h<0. This follows by the exact state weight (1-q)^3 q^(2N+h-(a-1)u), summed and divided by the existing chain normalizer. For a=1 the quotient weights are equal within the h slice; the number is floor(h/2)+1 for even j and floor((h+1)/2) for odd j. For a=2 the weights are genuinely geometric and the dominant compatible u lies as near floor(h/2) as its parity permits, exhibiting both shrinking excess mass and a finite residue phase. At h=0 an odd j is impossible though the exact quotient h=0 is individually viable and the macro j/N lies in the segment. At h>=0 growing, the leading scale is R^-1 times this discrete geometric sum, not R^-2.
+
+**Exact replay.** For p=2,3,5,7, N=1,2,4,8,16, h in {-2,-1,0,1,2,3,5,8,13}, a=1,2 and each j=-2N,...,0, independently enumerate nonnegative x,y with z=2aN+h-a(x+y)>=0 and test both constraints and x-y=j. Compare integer-scaled weights p^(K-x-y-z), K=2N+max(0,h)+3, to p^(K-2N-h+(a-1)u) summed over the displayed compatible u. All 4824 exact comparisons matched, including 1444 exact empty slices. For p=2,N=4,a=2,j=-3,h=0,3,8, the scaled numerator weights are respectively 0,16,80 (K=11,14,19). The finite controls validate these explicit joint outputs, not the general asymptotic proof.
+
+**Transfer boundary.** This gives a compact resource-interface state for exact affine/congruence valuation models on supplied arithmetic trees: macro rank, kernel lattice, and one simultaneous quotient class/weight, with a uniform local error even when the transverse resource grows sublinearly. Independent coordinate feasibility and ambient-dimensional density are insufficient. No general unrestricted formula-reachability or intrinsic integer-complexity cost claim is made.
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
