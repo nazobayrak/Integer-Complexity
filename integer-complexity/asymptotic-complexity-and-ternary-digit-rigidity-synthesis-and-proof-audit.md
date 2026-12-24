@@ -2818,6 +2818,50 @@ All are now **positive-branch modes beneath an outer constant-addition chain**; 
 
 
 
+
+17.52. Strict early-unit envelope for subunit constants and the fourth remaining numerator-group screen (24 December 2026).
+
+**Overlap audit at 7800f3e5819689149fbc2e38fa0cee9749596dfc.** Checked THEORY.md, both topical indexes, canonical §§17.21,28,31,42–43,46,49–51, the canonical ternary digit map, fixed-defect rank shells, ranked residue windows, sparse-digit chambers and the weighted normal form. The ordinary H(b,t) early-support envelope and the two-child exclusive-mask test are prior results. The following is their strict recursive synthesis: retain the strict constant inequality through every outer addition, and propagate the unit-coefficient obstruction to the *interior* child, rather than throwing it away after a single root. The low-defect framework of Altman [1603.06122](https://arxiv.org/abs/1603.06122) and Altman–Arias de Reyna [2111.00671](https://arxiv.org/abs/2111.00671) is background; the specific normalized early-unit bound below is independently derived within the existing grammar. It does not assert a weighted intrinsic-cost transfer.
+
+**Recursive unit-coefficient envelope.** In the normalized supplied grammar of §§17.21,28, all coefficients are nonnegative and <=1. For a nonconstant polynomial F with constant strictly between zero and one, let s be its first positive exponent and let U(b,t) bound the number of indices in [s,2s) with coefficient exactly one at budget <=b and uncollected constant-token count t. This need not count *all* occupied early indices. For t=0 use U(b,0)=2^b as a conservative bound on all support of a zero-constant child. For t>0 define by increasing budget, with value zero for impossible/out-of-range states:
+```
+U(b,t)=max(
+  U(b-1,t),
+  U(b-q,t-q)                  (1<=q<=min(b,t)),
+  max(H(x,h),H(b-x,l))        (1<=x<b, h,l>=1, hl=t,
+                                both H states positive)
+).
+```
+The H transition and monomial conventions are exactly those of §17.28. To prove the added bound, a positive constant addition has no effect on positive exponents or their coefficients; if its child constant is positive it too is strictly less than one, and if it is zero use total support. At a nonconstant product F=G K with positive constants g,k, gk<1 forces at least one strictly subunit constant, say g<1. For every index r in [s,2s), the coefficient is g K_r+k G_r (there are no positive-positive products). If G_r=0 then this coefficient is <1. Thus every early unit coefficient lies in the early support of the child G, and its count is at most H(x,h). If instead k<1 use the other child. If both are subunit, either bound applies. This proves the conservative maximum in the recurrence by induction; unused budget and scalar removal are as in H. In particular, an outer chain does not reset the refined early price back to H while the constant remains subunit. No exact attainment claim for U is necessary.
+
+For a direct finite control, building H and U through budget7 gives the following:
+```
+(b,t)     H    U   H at unused budget    addition H-values by q=1,...,t
+(6,4)     5    4       3                4,4,4,4
+(7,5)     5    4       3                5,4,4,4,4
+```
+For (6,4), the only unordered product attaining H=5 has child budgets 2,4 and counts 2,2, with H values 1,4. All product maxima of individual H values are <=4. For (7,5), all product *sums* are <=4, and its only potentially too-large addition is q=1 with child (6,4), now bounded by U=4. These are exact finite recurrence evaluations, not exponent searches. Equivalently one can verify these two bounds using just the displayed H rows and §17.42's disjoint early support saturation lemma.
+
+**Excluding (3,5;26,191) at x<=9.** By §17.51 only the two positive-chain rows survive, in its notation b,k0,x1,x2,h,l,M1,M2,eCap:
+```
+1,1,1,7,1,5,2,16,4
+2,2,1,6,1,4,2,16,4
+```
+All e<=3 exact interval signatures fail (the e=3 replay is §17.51), hence e=4. The first and second bounded coefficient states are (i,j)=(9,18),(I,J)=(7,14), so A_s=1, A_2s=7/9. Every one of the four intermediate positions z has A_z=1. At s+z the ordered pair count n is between two and five; L(R-3nij) has unique states (5,10),(3,6),(1,2) respectively at n=2,3,4 and is empty with negative residual at n=5. Thus each A_(s+z) is strictly between zero and one.
+
+The budget-one binomial child yields positive branch (X^r+gamma)H. Since there are five early unit indices and a binomial has just one positive index, at least one early unit is exclusive to H, forcing gamma=1. If r=s then H_z=1 at every intermediate z and A_(s+z)>=1. If s<r<2s, H_s=1 and z=r is an occupied intermediate, giving A_(s+r)>=1. Both contradict the second-interval fractions. Since r>=s by positivity, r>=2s is necessary. Therefore H inherits every one of the five early unit coefficients, with the same first positive exponent s. Its constant is positive and strictly less than one because the branch constant gamma*H(0) plus the outer positive addend is 26/27<1. But the two retained rows give H budget/count (7,5) or (6,4), and either has U<=4. Contradiction. This removes both rows, including all smaller x in the same peak group. No assumptions about actual gaps or the fourth-interval geometry are needed for this last step.
+
+**Endpoint.** Four distinct peak groups remain:
+```
+(a,x,y,p,q,u,v)
+(19,12,6,4,5,80,241)
+(23,8,6,3,5,20,223)
+(24,7,6,3,5,23,151)
+(25,6,6,3,5,11,232)
+```
+All are positive-branch modes only, with pre-further-screen row counts 37,20,18,3. The universal 38-term theorem of §17.45 remains the established endpoint. This is general symbolic theory building, not a 39-term claim or any fixed numerical exponent certificate.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
