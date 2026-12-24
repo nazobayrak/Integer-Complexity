@@ -3889,6 +3889,60 @@ Every qualifying root with a strictly subunit child of just one positive token c
 The universal 39-term result remains established; 40 terms await these two groups. No new fixed numerical result or priority claim.
 
 
+17.76. Joint early-support/unit envelope and a strict first-pair growth obstruction (24 December 2026).
+
+**Overlap audit at 5d19b695ce74b4a709236a809d134a66f13aa089.** Checked THEORY.md, both topical indexes, canonical §§17.28,31,52,55–56,67,70,72–75, fixed-defect rank shells, sparse-digit rigidity, ranked residue counting and weighted normal form. The H/U envelopes discard the actual raw total count/constant; §17.72's E retains those but counts coefficient mass, not the number of truly unit positions. The following recursion is a strict joint-state refinement and includes the full high-intermediate range of the still-open 20/223 peak. The first-pair growth obstruction adapts §17.75's trinomial proof to coefficients that need not be as small as 1/9. No numerical exponent tests.
+
+**Joint support/unit state.** For every feasible E-state (b,D,t,c) of §17.72, retain two more upper bounds S and U for the number of occupied positions and the number of exact unit coefficients in its own first positive interval. At c=t=0 take S=U=D (whole support). At c>0 use all feasible root transitions of E. At unused-budget or constant addition use the child's S,U. At a positive product with child constants a,d and bounds S_F,U_F,S_H,U_H, set S'=S_F+S_H. For U' use
+```
+a=d=1:             S_F+S_H
+a=1, d<1:          min(S_H,U_H+S_F)
+a<1, d=1:          min(S_F,U_F+S_H)
+a<1, d<1:          min(S_F,S_H).
+```
+Cap S' by H(b,t) and D-t, and U' by S' and the integer floor of the *same transition's* uncapped E upper bound. Take maxima separately over all feasible root transitions; impossible states omitted. This is a finite exact rational **necessary envelope**, not a joint assertion of attainability. Proof: every first-interval coefficient of a product is d F_r+a H_r; both child indices are in their own first intervals when occupied. If a=d=1 the union bounds all units. If a=1,d<1 each unit requires H_r>0, and any such unit exclusive to H must be a unit of H itself; others require distinct F positions. This proves the second line, and symmetrically the third. If both constants are subunit, every unit requires both positions. The remaining caps are coefficient positivity, raw-token counting and the coefficient-mass inequality. This maintains the strict subunit obstruction under nested root transitions at specified constants and D, rather than resetting to a free-support bound.
+
+**20/223 full initial screen, including high e.** Start from §17.64's 41 nonempty rows and 175 constant pairs, with eCap up to 15. The bounded states are (9,9) at every early position, (8,8) at 2s, (9-n,9-n) at s+z for ordered count n in [2,9], and (5-m,27-m) at 3s (m<=5). The third state is fractional or zero on A. For a positive first-interval pair sum (including a self-pair), its cross is at least81, exceeding the coefficient-one capacity60 (R=2187, v=223, max a=9). Thus **every sum of two early occupied positions has A coefficient strictly less than one**, even if its bounded state is zero. This also excludes an early shift of any unit binomial whose opposite factor has another early unit. The other binomial position tests r>2s,r!=3s,s+z follow from the fractional/zero A3,A4 and cross144>60, as in §§17.55–56. The fourth-state capacity is exceeded by the third-to-first and second-to-second cross even when the third A coefficient vanishes.
+
+For e=2,3, the exact earlier signatures give positive mass at least 23,24 respectively, both for A and for a binomial's opposite factor by §17.56. For e>=4 use an ordered z_j list: n(s+z_j)<=j+1, so the canonical masses of the first seven shifted coefficients are bounded below, in order, by 3,2,2,2,1,1,1. For j>=8 use zero lower bound, since n=9 may give an absent state. Set W(e)=e+1+4+1+ the sum of the first min(e,7) entries of that list, plus one when e=4 (m<=4 then leaves 3s positive fractional). This lower bound uses only the early units, 2s, the specified shifted positions and a later monic leading; at e=4 also 3s. It is valid for A and for the opposing factor after a unit binomial, or two unit binomials, are peeled. No e>7 is discarded by assuming shifted positivity.
+
+For each actual constant/row, exact J state of both factors and all e=2,...,eCap, require D_F D_H-h*l>=W(e). For each strictly subunit child require min(H(b,t),D-t)>=e+1. Apply E>=e+1 and positive-mass W(e) to the opposite factor if there is a monic binomial (D=t+1), or the saturated b2,D4,t1 constant-one factor; a subunit binomial cannot satisfy the early-unit count. Otherwise apply d E_F+a E_H>=e+1. The exact §17.72 recurrence retains 17 rows,36 constant pairs and553 (e,D_F,D_H) states, **none with e>=8**: this is a consequence of the bound and actual constants, not a truncation. Now use the new U recursion on the opposite factor for binomial cases and the four-line product U on the two factors otherwise. This gives 16 rows,30 constant pairs and460 joint states.
+
+**Trinomial first-pair price.** Suppose F=1+lambda X^r1+X^r2 has D3,t1, 0<lambda<=1 a reciprocal ternary power. Suppose H has eta=u/3^d strictly subunit, reduced, and eta<=19/27 (all surviving constants to which the following test is applied meet this bound). There are e+1>=3 early units of A. The leading r2 cannot be early: F's two positive positions leave at least one other early unit exclusive to H. Its product with the leading token forces a unit at the sum of two early indices, contrary to the strict first-pair bound. If r1 is early, the same argument forces lambda<1 and hence lambda<=1/3. At that index H_r1=1-eta*lambda, and every other early unit is exclusive to H. The canonical mass of this complemented coefficient is at least
+```
+M(eta)=2(d+1)-s_3(u-1).
+```
+Indeed if lambda=3^-j, j>=1, then s3(3^(d+j)-u)=2(d+j)-s3(u-1), increasing with j. Also r2 cannot be 2s: H_s>=1-eta/3>5/9 would give A3>5/9. At 2s the only possible contribution from lambda is lambda H_s (when r1=s), so H2 lies between 5/9 and8/9 with mass at least two. It requires a separate later monic leading token. The positive raw mass of H is at least e+M(eta)+3.
+
+If r1 is not early either, all e+1 early units are inherited. Now r2!=2s,3s,s+z by the same fractional and cross tests as above, because H inherits H_s=1. If r1=2s, A3<=5/9 implies lambda<=1/3, hence H2 has mass>=2 and every s+z is inherited (all are below 3s). Otherwise H2 is unchanged with mass4 and at most one of the s+z coefficients is affected by a direct lambda shift; positive-positive shifts cannot reach these indices. Since e<=7 by the preceding exact screen, all e shifted positions are positive. Let R_e be the sum of the ordered mass lower bounds [3,2,2,2,1,1,1] through e; omitting one position reduces this **lower bound** by at most three. The lower mass in the no-overlap case is therefore
+```
+e+2+min(2+R_e,4+R_e-3).
+```
+The extra one counts a separate leading token because H2 is fractional and positive. Both cases yield a single necessary lower bound using their minimum. The proof concerns positive raw mass, never assumes a specified degree gap, and does not require H2 to be an exact attained minimum.
+
+Apply this test to every unit-constant D3,t1 child of the current joint-state list, swapping orientation when appropriate. For each row the number of retained constant pairs and states is:
+```
+b,k0,x,y,h,l,M1,M2,eCap      pairs  states
+1,1,1,6,1,3,2,16,7            1      3
+1,1,1,7,1,3,2,32,15           2     46
+1,1,2,5,1,3,4,8,3             1      3
+1,1,2,6,1,3,4,16,7            2     47
+1,1,2,6,1,5,4,8,2             1      1
+1,1,3,5,1,3,8,8,3             2     83
+2,1,1,6,1,3,2,16,7            1      3
+2,1,2,5,1,3,4,8,3             1      3
+2,2,1,6,1,2,2,32,15           2     16
+2,2,2,4,1,2,4,8,3             1      2
+2,2,2,5,1,2,4,16,7            3     27
+2,2,3,4,1,2,8,8,3             3     60
+3,2,2,4,1,2,4,8,3             1      2
+3,3,1,5,1,1,2,32,15           1      1
+3,3,2,4,1,1,4,16,7            1      2
+3,3,3,3,1,1,8,8,3             4     42
+```
+Totals 16 rows,27 pairs,341 states. Only e=2,3,4 survive in this final list. Replay uses exact J through budget7, exact E as in §17.72, and the new transition S/U caps above; all counts are symbolic resource-state enumerations. These remaining states are not claimed feasible. Two peak groups remain; universal 39 terms is still the established endpoint.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
