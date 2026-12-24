@@ -2047,6 +2047,74 @@ Replace the last coordinate of F_1 by v-u^4+u². The relative difference at alig
 **Scope boundary.** With F_0(t)=(0,t,0) and F_1(u,v)=(u²,v,u³), every integral preimage of the reference has u=0, and every rank-two minor of the larger map vanishes there. Any critical-value polynomial for any admissible projection must vanish identically on the projected reference by its determinant identity. The theorem therefore deliberately does not cover this relative singular intersection, even though the true intersection is easy in this example. A resolution/stratification with a controlled fiber valuation and local Jacobian is needed there. The mixed-rank theorem applies to distinct phase-interface maps from weighted trees only after their full-rank parameter models and actual attainable source domains are supplied. It gives a common residue census, not an intrinsic literal-one cost or dyadic certificate.
 
 
+## Exact singular leading constants via transverse lattice cones (24 December 2026)
+
+**Overlap and literature audit at b489a6aea7486d90ab1b7bd135d38c115c50f03a.** Checked THEORY.md, both indexes, canonical state/feasibility and structural-divisibility maps, critical precision, profinite XXI, and the preceding monomial-graph fractional-cover, rational recurrence, mixed-dimensional regularity and one-phase contact sections. In the monomial-graph theorem the prior sharp order is Theta(N^d p^((r-tau)N)); no general leading coefficient was computed. The following strict extension gives every leading constant and an error, with period controlled by the quotient of the optimal affine face. The classical background is the rational Newton-polyhedron method for local zeta functions ([Denef–Hoornaert](https://doi.org/10.1006/jnth.2000.2606)) and rational lattice-point generating functions ([Barvinok–Woods](https://arxiv.org/abs/math/0211146)); the latter explicitly handles projections in fixed dimension. We use elementary fixed-polytope lattice discrepancy and cone decomposition, not a claim to a new general local-zeta rationality theorem. The new deduction is the volume-times-transverse-coset formula in the phase-overlap framework, with exact simpler fixtures and period information. General polynomial cancellation is not included absent an actual monomial atlas.
+
+**General weighted lattice-tail theorem.** Let P={v in R^r : Bv>=b} be a nonempty full-dimensional rational polyhedron, ell a rational linear functional strictly positive on every nonzero recession direction, and 0<q<1. Suppose the minimum tau of ell on P is finite and achieved, with compact optimal face F, affine dimension d. The assumption on recession directions ensures the compactness when the minimum is finite. Consider
+```
+S_N = sum_(v in NP intersect Z^r) q^ell(v),  N>=1.
+V = linear span(F-F),   Lambda=V intersect Z^r,
+pi:R^r -> R^r/V,   L=pi(Z^r).
+```
+V is rational, Lambda is saturated and L is a full lattice in the quotient. Normalize d-dimensional volume in V by giving a Lambda fundamental cell volume one (volume of a point when d=0 is one). Choose f in relative interior F; the point y0=pi(f) is rational and independent of f. It has ell(y0)=tau, where ell descends to the quotient because it annihilates V. Let I be the inequality indices tight throughout F. Their rows B_i annihilate V, so define the transverse rational cone
+```
+K = {w in R^r/V : B_i w>=0 for every i in I}.
+```
+The covectors in this expression are the descended rows. Let M be any positive integer with M y0 in L. Define, for N congruent to j mod M,
+```
+C_j(q) = vol_Lambda(F) * sum_(w in K intersect (L-j*y0)) q^ell(w).
+```
+Then every C_j is finite and strictly positive, and
+```
+q^(-N*tau) S_N = C_j(q) N^d + O((N+1)^(d-1))   (d>=1).
+q^(-N*tau) S_N = C_j(q) + O(q^(epsilon*N))        (d=0)
+```
+for some epsilon>0 in the latter case. Constants depend on P,ell,q, not N. This is a sharper phase period for the leading coefficient than an arbitrary lcm of all integer ray heights in a full rational recurrence. The period may divide M; no claim that M is always least. For rational q,ell integral on Z^r, q^(j*tau) C_j(q) is rational and computable by rational cone enumeration and rational normalized volume. For rational ell one may clear its denominators first.
+
+**Proof: quotient positivity and lattice fibers.** Every active B_i annihilates V because it is constant throughout F. For each nonzero w in K, choose a lift a in R^r. At f, every inactive inequality has positive slack, so f+epsilon*a belongs to P for all sufficiently small positive epsilon. Hence ell(w)>=0 by minimality. If equality held, that point would lie in F, forcing w=0, a contradiction. Thus ell is strictly positive on K minus zero; compactness of its intersection with the unit sphere gives ell(w)>=c||w|| for a constant c>0. Full-dimensional P also makes K full-dimensional in the quotient: the projected direction from f toward an interior point is strictly positive on all nonzero active descended rows (ignore tautological zero rows). Thus every lattice coset L-j y0 meets K, by translating along an interior rational direction and rounding with bounded lattice error. Positivity and convergence of the sum follow immediately.
+
+For each integer v in NP, the projected offset w=pi(v)-N y0 lies in K and in L-N y0, and ell(v)=N tau+ell(w). Conversely fix one such offset. Choose any linear right inverse a(w) of pi, bounded in norm by a constant times ||w||. The affine fiber above N y0+w has the form N f+a(w)+V, and its integer points, before imposing inequalities, form a translate of Lambda because the projected point belongs to L. For active inequalities the required condition is exactly w in K. For each inactive row let delta_i=B_i f-b_i>0. Writing a point as N f+a(w)+u, u in V, the remaining inequalities are
+```
+B_i u >= -N delta_i-B_i a(w).
+```
+The centered face F-f in V is exactly the polytope given by B_i u>=-delta_i over those inactive rows. Choose a fixed A>=0 such that |B_i a(w)|<=A||w|| delta_i for every inactive row (take any positive A when there are none), and set alpha=A||w||. When N>=alpha, the fiber slice in V lies between (N-alpha)(F-f) and (N+alpha)(F-f); the upper containment also holds when N<alpha. This is a direct inequality sandwich independent of the lattice translate or the chosen lift. Consequently, for each fixed w in the phase coset, its integer-point count L_N(w) is vol_Lambda(F) N^d+O((N+1)^(d-1)(||w||+1)) for bounded w, and uniformly for N>=alpha it differs from vol N^d by at most
+```
+O((N+alpha+1)^(d-1)(alpha+1)).
+```
+For justification in d>=1, a fixed d-dimensional rational polytope dilated by t and intersected with any translate of Lambda has count vol*t^d+O((t+1)^(d-1)): compare the union of fundamental cells to the polytope, bounding their symmetric difference by a fixed-radius neighborhood of the finitely many facets. The same uniform bound works at t=0. The two dilate counts sandwich the fiber count, and the binomial expansion bounds their volume differences. For d=0, the fiber lattice is a singleton and both bounds show L_N(w)=1 whenever N>=alpha; it is always 0 or1.
+
+Now sum
+```
+q^(-N*tau) S_N = sum_(w in K intersect (L-j*y0)) q^ell(w) L_N(w).
+```
+For N>=alpha, the error series is O((N+1)^(d-1)) by ell(w)>=c||w|| and the polynomial lattice-ball count in the quotient. For N<alpha, the upper sandwich gives L_N(w)=O((N+alpha+1)^d), so the omitted weighted tail is exponentially small in N (absorb its polynomial factor in a smaller positive exponential exponent). The same tail estimate for d=0 proves the displayed exponential remainder. This yields both formulas without an exchange of unbounded limits justified only heuristically.
+
+**Exact computation of the coefficient.** Work in any integral basis of L and represent the rational vector j y0; the sum over K intersect (L-j y0) is q^(-j*tau) times the ordinary lattice generating function of the translated rational cone K+j y0, specialized by X^ell with X=q. One elementary construction homogenizes this translated cone at height one, triangulates its pointed rational cone by integer rays and uses fundamental parallelepiped enumeration with face inclusion-exclusion. Extract the coefficient of height one; only finitely many positive-height ray multiples can enter this coefficient, and the height-zero rays give denominators 1-q^ell(ray) which are nonzero. Thus the weighted sum after the phase factor is rational for rational q and integral ell. Compute vol_Lambda(F) by rational triangulation in a Lambda basis. This is exact but makes no claim of efficient unbounded-dimension enumeration. A useful consequence is that phase dependence of the leading constant comes only from the translation of the image lattice coset; different denominators among individual optimal vertices do not force a longer leading period when they disappear in the quotient.
+
+**Application to the monomial graph count.** Use P={v>=0,Av>=1}, ell(v)=sum v_j, q=1/p, for the previous singular monomial-graph overlap. Its full-dimensionality follows by taking v with sufficiently large positive coordinates (all rows nonzero). Then I(N)=p^(rN)(1-q)^r S_N. The leading constant on N=j mod M, relative to N^d p^((r-tau)N), is exactly (1-q)^r C_j(q). The absolute error after dividing by p^((r-tau)N) is O(N^(d-1)) for d>=1 and exponentially small for d=0. The weighted-tail theorem also allows unequal positive integer valuation costs ell, if the actual phase resource distribution is proportional to q^ell on the independent lattice states. It is not a statement that arbitrary arithmetic-formula costs have that distribution.
+
+**Checks and exact formulas.**
+1. For the single product of r variables, tau=1, d=r-1, F the unit simplex and quotient ell, Lambda-normalized volume is 1/(r-1)!. K is the nonnegative ray and y0=1 in the quotient lattice. Hence the leading constant for I(N) is (1-q)^(r-1)/(r-1)!, in agreement with the earlier exact negative-binomial polynomial.
+2. For triangle monomials xy,xz,yz, F is the singleton (1/2,1/2,1/2), tau=3/2, d=0. K comprises w_i+w_j>=0. For even N the offset lattice is Z³, for odd N the half-integer coset. Either all coordinates are nonnegative, or exactly one is negative and the others at least its magnitude. Geometric summation gives
+```
+even leading constant: 1+3q
+odd leading constant:  q^(1/2)(3+q).
+```
+Moreover the exact finite sum restricts the single negative coordinate to magnitude <=N/2 (the original nonnegativity constraints). Its omitted tail is 3q^(N/2+1) from either coset after multiplication by (1-q)^3. Thus for N>=1
+```
+I(N) = p^(3N/2) * [C_phase - 3q^(N/2+1)].
+```
+Equivalently this is p^(3N/2)+3p^(3N/2-1)-3p^(N-1) for even N; for odd N it is 3p^((3N-1)/2)+p^((3N-3)/2)-3p^(N-1). These are integer-valued exact recurrences with a nontrivial leading phase, not just the earlier order estimate.
+3. For x²y,yz² the face is the segment (x,z)=(1-y)/2, 0<=y<=1. Its primitive direction is (-1,2,-1), so Lambda-normalized length is 1/2. Use projection pi(v)=(2x+y,y+2z): its image lattice consists of integer pairs of equal parity, y0=(1,1) belongs to it, ell=(z1+z2)/2 in quotient coordinates, and K is the nonnegative quadrant. Its geometric series is (1+q)/(1-q)^2. The leading coefficient for I(N) is (1-q²)/2 with no phase dependence, although the face vertices have denominator two. Indeed conditioning on valuation of y gives the exact formula
+```
+I(N) = p^(2N) [1+(1-q)(floor(N/2)+q ceil(N/2))].
+```
+For y-valuation >=N the constraints vanish; for y<N, both other valuations must be at least ceil((N-v_y)/2), giving q^(2 ceil((N-v_y)/2)) in the conditional probability. Sum by parity to obtain the stated expression. This illustrates a shorter leading period than the full recurrence.
+
+Independent replay for the last two examples: enumerate all truncated valuation triples 0<=v_i<=N, weighted by (p-1)p^(N-v_i-1) if v_i<N and by one at v_i=N. Apply the respective linear constraints and sum exact BigInt products. For p=2,3,5,7 and N=1..20,29,30,49,50, all 192 counts match the two exact formulas. The analytic formula is proved above; the controls are not its proof. No fixed integer-complexity targets or unsupported cost transfers.
+
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
