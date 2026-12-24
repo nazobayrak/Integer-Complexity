@@ -3076,6 +3076,109 @@ For eta=11/27 both beta+eta<1, impossible. For eta=19/27, even the larger beta g
 **Current ordinary endpoint.** All four rows in §17.55 for (3,5;20,223) fail, including every smaller x covered by that peak. Only the (a,x,y,p,q,u,v)=(19,12,6,4,5,80,241) group remains for the symbolic budget-37 proof, with 37 preliminary branch rows, not necessarily realizable. The universal 38-term result remains unchanged. A 39-term theorem requires complete elimination or replacement of this final group. The nested inheritance, unit-token cap and exclusive-position numerator rule are general necessary conditions in the stated ordinary normalized grammar; no fixed numerical exponent, weighted intrinsic cost or unrestricted sharing claim is made.
 
 
+
+17.57. Internal pure-power multiplier obstruction and the universal 39-term support theorem (24 December 2026).
+
+**Overlap and proof-chain audit at 45cc763be6b592179cf6a425a68064e7a691867e.** Checked THEORY.md, both topical indexes, canonical §§10–13,16.3,17.6,17.21,28,31,42–45,49–56, the canonical ternary digit map, fixed-defect rank shells, ranked-residue windows, sparse-digit/cube rigidity and weighted normal form. The ordinary 38-term theorem (§17.45), first-interval mask, inverse-carry partition and H/M recurrences are prior. The new strict synthesis uses *internal* support-root decomposition at the three surviving high-count states and the fact that an exclusive coefficient with unit reduced numerator imposes a pure-radix multiplier regardless of how small that coefficient is. This closes the final budget-37 group of §17.56. The ordinary low-defect and stabilization background remains Altman [1603.06122](https://arxiv.org/abs/1603.06122) and Altman–Arias de Reyna [2111.00671](https://arxiv.org/abs/2111.00671). The particular finite symbolic support theorem here is internal work; no unrestricted support or literature-priority claim, no fixed numerical target.
+
+**Last group and exact constants.** For (p,q;u,v)=(4,5;80,241), the peak row (a,x,y)=(19,12,6) is the only remaining budget-37 group by §§17.49–56. The first state (i,j)=(1,79), second (I,J)=(4,67) and R=6561 are obtained by the bounded linear equations of §17.13. The third-state equation L(R-3*(383+79m)) has solutions only at m=10,11,12, giving (2,32),(5,20),(8,8) respectively. Since m<=e, the first positive interval [s,2s) contains at least eleven distinct occupied indices, each with A coefficient lambda=1/27. This is independent of the structural budget. From §17.50 the last numerator group has 37 positive-chain budget/token rows, before the full constant filtration.
+
+For each row b,k0,x1,x2,h,l,M1,M2,eCap enumerate exact constant-token partitions using the initial multiset (1,1,2,2,3,3,4,4) for 80/81. Inverse-carry refinement replaces one denominator d by three d+1, deduplicates sorted lists, and stops at h*l+k0 tokens. For each multiset enumerate all nondecreasing h- and l-tuples of nonnegative denominators no larger than the largest entry. Keep them if their cross pair-sum multiset is contained in the refined list, leaving k0 outer tokens; require child constants c1,c2<=1 and c1+c2>=lambda (the coefficient cap). Deduplicate rational pairs at a common denominator. Exact arithmetic gives 148 distinct row/constant pairs across the following 37 rows. The table records prior rows, number of exact constant pairs, and number after the early mask.
+```
+b,k0,x1,x2,h,l,M1,M2,eCap         pairs  kept
+1,1,1,10,1,7,2,64,17               4     4
+1,1,1,10,1,9,2,64,17               5     5
+1,1,2,9,1,7,4,32,10                4     0
+1,1,2,9,1,9,4,32,10                5     0
+1,1,3,7,3,3,2,32,16                0     0
+1,1,3,8,3,3,2,64,32                0     0
+1,1,4,7,1,7,16,8,10                4     0
+1,1,4,7,1,9,16,8,10                5     0
+1,1,4,7,3,3,4,32,17                0     0
+1,1,5,6,1,7,32,4,17                4     0
+1,1,5,6,1,9,32,4,17                5     0
+1,1,5,6,3,3,8,16,11                0     0
+2,1,3,7,3,3,2,32,16                0     0
+2,2,1,9,1,6,2,64,17               11    11
+2,2,1,9,1,8,2,64,10               16     0
+2,2,2,7,2,3,2,32,16                1     0
+2,2,2,8,1,6,4,32,10               11     0
+2,2,2,8,2,3,2,64,32                1     0
+2,2,2,8,2,4,2,64,17                1     0
+2,2,3,6,3,2,2,32,16                1     0
+2,2,3,7,2,3,4,32,17                1     0
+2,2,3,7,2,4,4,32,10                1     0
+2,2,3,7,3,2,2,64,32                1     0
+2,2,4,6,1,6,16,8,10               11     0
+2,2,4,6,1,8,16,8,10               16     0
+2,2,4,6,2,3,8,16,11                1     0
+2,2,4,6,3,2,4,32,17                1     0
+2,2,4,6,4,2,4,32,17                1     0
+2,2,5,5,1,6,32,4,17               11     0
+2,2,5,5,2,3,16,8,11                1     0
+2,2,5,5,2,4,16,8,10                1     0
+2,2,5,5,3,2,8,16,11                1     0
+2,2,5,5,4,2,8,16,10                1     0
+2,2,5,5,6,1,4,32,17               11     0
+3,2,2,7,2,3,2,32,16                1     0
+3,2,3,6,3,2,2,32,16                1     0
+4,4,2,6,2,2,2,32,16                9     0
+```
+For the early mask, the exclusive support of child 1 is permitted only if lambda/c2 is a ternary rational <=1, equivalently the reduced numerator of c2 is one and c2>=lambda. The analogous test holds for child 2. When both exclusive masks are permitted, the first-interval count is <=H1+H2; if only one is permitted it is <=the corresponding child's H; if neither, it is <=min(H1,H2). Keep only capacity >=11. These are necessary upper bounds on the actual union of occupied early indices. They use no assertion about simultaneous attainment of coefficient values. The mask leaves three row types with twenty distinct constant pairs:
+```
+b,k0,x1,x2,h,l   c1          c2
+1,1,1,10,1,7    1           {79,77,71,53}/81
+1,1,1,10,1,9    1           {79,77,71,53}/81 or 239/243
+2,2,1,9,1,6     1           {78,76,74,70,68,62,52,50,44,26}/81
+2,2,1,9,1,6     1/3         26/27
+```
+The third line contains 78/81=26/27. The raw constant count of the second child is 7,9,6 respectively; its canonical mass is seven in the first line, seven or nine in the second, six in the last two. Thus no surviving constant has canonical mass <=3.
+
+For exact reproduction the partition loop is the same as §17.54:
+```
+for U in refinements(canonical80, h*l+k0):
+  for sorted I length h, sorted J length l with entries 0..max(U):
+     V=multiset(i+j for i in I for j in J)
+     if V is not contained in U: continue
+     c1=sum 3^(-i); c2=sum 3^(-j)
+     if c1>1 or c2>1 or c1+c2<1/27: continue
+     retain reduced pair
+for each reduced pair:
+  a = (reduced numerator c2 ==1 and 27*c2>=1)
+  b = (reduced numerator c1 ==1 and 27*c1>=1)
+  Hcap=H1+H2 if a and b else H1 if a else H2 if b else min(H1,H2)
+  retain if Hcap>=11
+```
+All arithmetic is bounded integer arithmetic at common powers of three, and every supplied raw token has nonnegative denominator exponent since the corresponding normalized coefficient is <=1.
+
+**General internal binomial multiplier test.** Suppose a positive normalized polynomial P has a first interval [s,2s) containing at least two occupied indices with the same coefficient lambda=3^{-k} (other indices in that interval may be absent). If P=(X^r+delta)K with positive constants and K nonconstant, at least one such occupied coefficient is exclusive to K's positive support because the binomial child has only one positive index. For t in [s,2s) the term X^r K_t cannot combine two positive exponents since each is >=s. At the exclusive index, lambda=delta K_t. Because K_t is a ternary rational, the reduced numerator of delta must divide one, hence delta is a power of three. Consequently
+```
+s3(P(0))=s3(K(0)) <= t_K
+```
+where t_K is the supplied raw constant-token count of K. This useful condition depends on the reduced numerator, not on lambda being exactly one. It applies equally after an outer constant addition (to its positive child) or an overall power-of-three rescaling of the relevant coefficient. It does not say that every fractional coefficient must have a pure-power opposite multiplier, only the stated exclusive unit-numerator position.
+
+**Internal high-cardinality root sieve.** In each of the three surviving types, the count-one budget-one factor is binomial (X^r+gamma). Write H for its opposite factor, with constant eta from the table. Since eta>1/27 and r>=s by positivity, r cannot occur in [s,2s): there it would itself contribute eta, larger than the required A coefficient 1/27. Hence r>=2s. The first interval of H is exactly the same occupied set as A, and each coefficient there is 1/(27*gamma), a reciprocal power of three for both gamma=1 and gamma=1/3. Thus H has at least eleven early coefficients of the same pure reciprocal-power value; its constant is strictly positive. The possible high-cardinality root modes of H are completely determined by the existing H recurrence. Evaluate the addition, product and unused terms of §17.28 keeping only upper early count >=11:
+```
+budget,count     unused H   permitted additions (q,child b,t)   permitted products (b1,b2,t1,t2)
+9,6                  9     none                                  (2,7,2,3),(3,6,3,2)
+10,7                 9     (1,9,6)                               none
+10,9                 9     none                                  (3,7,3,3)
+```
+Product orientations are unordered. For reproducibility loop q=1..min(b,t), require H(b-q,t-q)>=11; for products loop 1<=x<b, positive h|t, require both H states positive and H(x,h)+H(b-x,t/h)>=11. Using full b in the product split covers unused child budget by monotonicity. The single allowed additions and four allowed product shapes above follow without factor-value searches. The small factors in every product have support bound M(2,2)=2 or M(3,3)=2, so each is a normalized monic binomial. Opposite constant-token count is at most three.
+
+For state (9,6) every allowed product therefore gives a pure-power binomial constant by the internal multiplier test; the constant of the entire product has canonical mass <=3. But the actual constant eta in this state has canonical mass6. Contradiction. For state (10,7) the sole outer addition supplies one raw token leaving a positive-constant child with budget9,count6. Its first interval remains unchanged, and since eta has canonical mass7, that child has mass6: subadditivity of canonical digit mass under the outer one-token addition gives a lower bound six while raw count gives the upper bound. Thus the already excluded state (9,6) applies to this child. Finally for state (10,9) the only possible product has small binomial count3 and opposite child count3. The same multiplier test forces canonical constant mass <=3, contrary to its actual mass seven or nine. This eliminates every one of the twenty last row/pair possibilities. No use of approximate early coefficient positions, max-degree cutoff or unsupported realization assumption is made.
+
+**Universal theorem through 39 terms.** The exact symbolic replay in §17.49 begins with 8,688 raw budget-37 tuples, 5,591 in the required high-addend band; removing globally treated classes gives 4,318, and interval/lattice filtering gives 145 rows in 34 distinct numerator groups. The succeeding general shape, joint support/token, exact interval signature, constant partition, and nested coefficient arguments of §§17.49–57 either replace or exclude every group at its peak factor budget, hence also at smaller budgets of that pair. In particular the sole final group 80/241 is now excluded as above. All lower budgets were covered by §17.45 and earlier. Applying the same induction over integral products, full constant deletions, shifts and fractional splits as §17.6 to budget<=37 therefore gives
+```
+G_st(P)=G(P)=R_direct(supp P) whenever R_direct<=38.
+```
+In particular **every monic unit-coefficient polynomial with at most 39 terms** satisfies the support recurrence. By §§10,13 the corresponding ordinary and stable asymptotic formula is
+```
+C(3^j P(3^k)) = 3*k*deg(P) + 3*j + R_direct(supp P)
+```
+for all sufficiently large k under the stated uniform dilation hypotheses (for nonconstant P), simultaneously for j>=0. These evaluations are stable. The same proof does not assert equality at small k, for nonunit coefficients, or arbitrary positive integers. A strict improvement requires R_direct>=39, G_st>=38 and at least 40 unit coefficients. Next open symbolic budget is 38. The row enumeration is exact and finite in supplied budgets and coefficient constraints; actual exponent gaps are never enumerated. The pure-power multiplier test and high-cardinality root sieve are useful independently of this endpoint.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
