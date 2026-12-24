@@ -4516,6 +4516,63 @@ At D15 both children are single shifted K-blocks of budgets2 and3, by their abov
 
 **Endpoint.** Twelve peak groups remain, with two more zeroed modes closed and two others tightened. The 40-term theorem remains proved; universal 41 terms is not claimed.
 
+
+17.90. Common-numerator ideal screen and short nonlattice prefix close 26/2107 (24 December 2026).
+
+**Overlap audit at e8bf2917e423572f13c7616d201830a6253b145d.** Checked THEORY.md, both indexes, canonical §§17.28–31,49,58,71,74,79–82,85–89, sparse-digit chambers (747a2dcc), fixed-defect shells (a946f416), ranked-residue windows (1432b8b7), structural-divisibility map (655bf4ce). The earlier exclusive quotient masks and nonlattice prefix tests are prior. The strict refinement is the simultaneous-overlap ideal test at every recursive product, combined with a small-target constant-divisibility prefix that forces support inheritance even in the presence of a trinomial. Exact short lattice equations then close the remaining budget39 denominator-(3,7) peak. No fixed numerical exponent target.
+
+**Common-numerator necessary ideal.** In the normalized grammar write F(0)=a=A/3^p, H(0)=d=B/3^q, with reduced numerators A,B prime to three. At any occupied exponent in the first positive interval of F H, the coefficient is a H_r+d F_r (there is no positive-positive contribution below twice the first exponent). It belongs to the ideal (a,d) in Z[1/3], namely (gcd(A,B)) since three is a unit. Thus a target lambda=L/3^k is impossible unless gcd(A,B) divides L, including when *both* exclusive masks fail and a simultaneous overlap was formerly allowed. This is a linear ideal obstruction, not a sufficient nonnegative feasibility test. In the exact-count target recursion §17.88 add the gcd check at every product node before any of the four quotient mask cases. All old upper bounds remain sound; the modified P is no larger.
+
+**Replayed count-conditioned screen.** Start with §17.88's exact states, omit already closed 14/187, and re-evaluate the product P bound recursively with the new common-numerator ideal test. The complete resulting positive-chain inventory (rows, actual constant pairs, ordered e,D1,D2 states) is:
+```
+20,223      94  253 10945
+26,191      21  101  2608
+23,151     124  555  6060
+10,233      10   24   963
+11,232      46  107  1448
+17,209      16   47   231
+22,155      64  304  2461
+26,2107     19   87   353
+2,241       13   22   246
+5,223       14   34   212
+8,227       21   74   299
+```
+These counts remain conservative: independent prior nonlattice and binomial restrictions are not silently folded into the census. Outer-product modes and 80/241 are not included.
+
+**Small-target prefix of (3,7;26,2107).** Put R=19683, L(z)={(i,j):2107i+26j=z, 0<=i<=9,0<=j<=729}. First state (1,676). At any occupied index in [2s,3s), earlier terms give exactly n ordered first-interval pairs, and L(R-2028n)={(1,676-78n)} for n=0,...,8, empty for n>=9. Thus every positive A coefficient below 3s is 1/9 and each corresponding B numerator is divisible by26; at absent product indices both coefficients are zero by positivity. At an exponent below4s all cross terms use indices below3s (least positive index s). Their B numerators are divisible by26; hence for any occupied index the L equation modulo26 gives i=1 since 2107=26*81+1 and R=1 mod26, 0<=i<=9. Therefore throughout [s,4s) every occupied A coefficient is exactly lambda=1/9 and no nonzero B coefficient can occur without it. In particular the A prefix includes the three sets E, s+E, 2s+E, where E consists of the e+1 occupied early exponents in [s,2s), because each shifted position has a positive cross term. These disjoint sets supply 3(e+1) specified coefficients.
+
+**No e=0 at any budget.** If E={s}, the first four lattice states at ns are (1,676),(1,598),(1,529),(0,549). The fourth equation has no nonlattice cross (there is no positive index in (s,2s), and two indices in (2s,3s) cannot sum to4s). At5s the lattice base1676 can have extra nonlattice crosses only from (2s,3s) on both sides, whose occupied states are both (1,676), with each ordered contribution676. Thus extra cross is 676n with 0<=n<=7, since R/3=6561. Direct L(R-3(1676+676n)) is empty for all eight values. The contradiction is degree-independent and does not assume lattice support. Removing e=0 from the earlier §17.88 counts leaves at most14 rows/48 constant pairs/139 states; the recursively augmented gcd test removes more (including the both-subunit 2/3,4/9 pairs whose reduced numerators share 2).
+
+**Full-prefix transfer.** In a binomial product (X^r+gamma)H with H(0)=eta>lambda, positivity forces r>=4s: an earlier positive exponent r would contribute eta>lambda to the small-target prefix. Thus H inherits all 3(e+1) specified coefficients as lambda/gamma, and gamma>=lambda is necessary. When gamma>lambda they are fractional and require a separate later monic leading. Counting H's constant, the necessary support is >=3(e+1)+2 and its positive raw count >=3(e+1)+1 in this case (omit the last unit when gamma=lambda). If e=1 and the intermediate z is not3s/2, the pair sum2z supplies one additional distinct positive coefficient below4s, not in the three specified shifted sets. Hence any H of support cap8 with gamma>lambda, e=1, eta>lambda must have z=3s/2 and *exactly* the six indicated positive nonleading prefix positions, one constant and its later leading term.
+
+For the retained nonbinomial unit-constant budget-two F (D3 or4), the opposite eta>lambda has reduced numerator>1 and H support cap4. If F is saturated D4, it is two unit binomials and any positive exponent in F below4s would contribute at least eta, impossible. If it is D3, write F=1+alpha X^r+X^R with alpha a reciprocal. The unit lead of F cannot be below4s. If the middle token is there, alpha<1; at r its exclusive contribution eta alpha cannot equal lambda (numerator divisibility), and at any other index its shifted H contribution is strictly less than lambda because H's earlier coefficient is <=lambda. Thus every occupied A index below4s requires a positive H coefficient, including all 3(e+1)>=6 positions. The cap4 fails. This proof uses the constant-one F condition; the remaining both-subunit cases are removed instead by the ideal test.
+
+The retained binomial cases with eta<=lambda are only the budget1+2 single-constant rows and the eta=2/27 unit-binomial case with H support cap4. In the latter, at s,z,2s the H coefficients must all be positive fractional: for r=s, H_s=lambda-eta>0,H_z=lambda,H_2s=eta>0; for r>s, the first two inherit except a possible subtraction eta at z, and H_2s=lambda unless r=2s when it is lambda-eta. No other shifted positive term reaches these indices. Together with constant and later leading the support exceeds4. In the budget1+2 rows, the exact remaining H count is4,t1 (saturated two binomials) and F is a single binomial. The product of three reciprocal-constant binomials has at most eight raw terms. Six specified positive fractional prefix coefficients, a positive constant and a later leading unit require all eight terms at distinct positions. Thus the six nontrivial proper subset coefficients of the three constants must all equal1/9, impossible: the three singleton constant products would be1/9 but their pairwise products would be1/81.
+
+**Remaining six states, final contradiction.** Apply these explicit tests to the gcd-filtered count rows; exactly two rows/4 actual constant pairs/6 ordered states remain:
+```
+1,1,1,6,1,5,2,8,3:
+  (1,25/27): (e,D_F,D_H)=(1,2,12)
+  (1,23/27): (1,2,12)
+  (1,17/27): (1,2,12),(1,2,19),(1,2,20)
+2,2,1,5,1,4,2,8,3:
+  (1,8/27): (1,2,18).
+```
+All have eta>lambda, gamma=1, H support<=8. Full-prefix transfer forces z=3s/2 and H positive prefix exactly at 2t,3t,4t,5t,6t,7t where t=s/2. The leading cannot be below4s, since all such A coefficients are smaller than one. No other occupied A or B coefficient below4s is possible. The exact lattice recurrence from k=2 through8 gives:
+```
+k     cross     (i,j)
+2       0       (1,676)
+3       0       (1,676)
+4     676       (1,598)
+5    1352       (1,520)
+6    1950       (1,451)
+7    2470       (1,391)
+8    2921       (0,420)
+```
+At9t every contributing pair has exponents between2t and7t, where all occupied positions have been pinned; nonlattice positions at >=8t cannot contribute. The cross is3312 and L(R-3*3312) is empty. This contradicts the full normalized coefficient equations for every remaining row.
+
+**Endpoint and replay.** All arithmetic was bounded numerator equations, exact raw-count state filters, and finite coefficient-case proofs. The zeroed mode was already closed in §17.85 and there are no other modes in §17.80. Hence 26/2107 is completely excluded, reducing the symbolic budget39 list from twelve to eleven peak groups. The ordinary universal 40-term theorem stands; 41 terms is not yet proved. The common-numerator ideal condition is independently valid for every target in the positive first interval of any supplied normalized product.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
