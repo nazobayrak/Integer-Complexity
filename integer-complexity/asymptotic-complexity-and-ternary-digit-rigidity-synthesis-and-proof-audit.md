@@ -5820,6 +5820,72 @@ The lists are identical across the 28 groups by direct L/ordered-complement chec
 All counts are conservative symbolic necessities, not counterexamples or completeness of the remaining formula search. Next exploit exact high-count root descent and pair-price/cut constraints with actual coefficient vectors, particularly on the large 80/241 and 20/223 groups; retain all unpartitioned rows until exact partition or a proven alternative exclusion. Universal41 remains established; universal42 remains open. No fixed numerical exponent or arbitrary-weight complexity bound follows without further hypotheses.
 
 
+
+17.113. Recursive first-target feasibility, saturated unit stripping and small symmetric root exclusions (24 December 2026).
+
+**Overlap and literature audit at 7031ab1824233b2c80aadbb849d766cd320694dd.** Checked THEORY.md (f3d744805cf8b94dc22e6934e3c4f89b67bad1d5), both indexes (b70933db8e5da7efa6a17394567de4e3cfd70a4a, 4402ce55a2b2423c89ae5041231e53142ad81d1c), this canonical proof (4cd01378544accf3477d8df9c335549796cf4850) especially §§17.31,51,58,62–63,72,76–81,87–101,104–112, weighted normal form (ff1cb172af53be3f5b6317c74da91c293bdcc6f3), fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6), ranked residues (1432b8b7ea4df15b918179b1df49deea418edafa), sparse-digit chambers (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), ternary map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), and state/feasibility (959509a97cec8a9963960f4d73d6c201d4874a4a). Prior work includes the top-level sum-of-constants test, actual-count root traces, unit-binomial peeling for specific early profiles and small-constant trinomial lower bounds. This is a strict refinement: impose the sum condition at every recursive target-specific product node, and use the symmetric A2/A3/A4 profile for sequential saturated-factor stripping and the exact two-binomial raw-count root. Published context [Altman](https://arxiv.org/abs/1603.06122), [Altman–Arias de Reyna](https://arxiv.org/abs/2111.00671); no new claim of external priority.
+
+**Recursive target-sum test.** In the constant-conditioned P recursion of §§17.81,107–112, at a positive-constant product F H with constants gamma,eta>0, any occupied position in its first interval [s,2s) has coefficient eta F_i+gamma H_i, because no positive-positive cross can reach it. Both F_i,H_i are at most1. Thus if lambda>gamma+eta, the target-specific prodCap is zero, even when numerator gcd divides the target and the two separate support envelopes are positive. Apply the test only to the first-interval target count, not to unrestricted later coefficients or to the S support recursion. It is needed inside the exact raw-state recursion as well as at its top-level rows. The arithmetic test is just gt(lambda,add(gamma,eta)) in reduced ternary rationals.
+
+**Saturated unit stripping.** Consider the symmetric profile of §17.112: all e+1 occupied positions of [s,2s) are units, A2=2/3, A3 is 5/9 or2/9 (e=0: 5/9), A4<=13/27, and for each intermediate early z the coefficient at s+z is <=1/3. Consider removing a unit binomial 1+X^r while the residual polynomial has constant eta. When e>=1 the previous early-pair proof forbids r in [s,2s); r=2s or3s is forbidden by the bounds A3<1,A4<1 and the inherited first unit. Thus r>2s,r!=3s, and the quotient inherits all first-interval units,A2,A3. Its A4 and shifted coefficients can only decrease. If e=0 and eta<=1/3, no r=s is possible: H1=1-eta, H2=eta-1/3. For eta<1/3 the latter is negative; for eta=1/3 it is zero, forcing H3=5/9 and then H4<=13/27-5/9<0. There are no exponents r in (s,2s) by positivity and e=0; r=2s or3s again forces a forbidden unit at A3 or A4. Hence the same inheritance holds. Crucially at e=0 this stripping argument is *not* asserted for eta>1/3.
+
+Each subsequent unit-binomial removal satisfies the same profile (an upper bound on A4 suffices), so it can be repeated. A saturated unit-constant budget-b child is exactly a product of b unit binomials by §17.51; its entire contribution can be stripped. The opposite H then has at least e+5 support positions (constant, e+1 early units, A2,A3, separate monic lead), at least e+6 positive raw tokens (e=0: seven), and P_H(1)>=e+1. If the opposite H is also saturated with constant 3^-d, it consists of b_H reciprocal binomials at most d of which are subunit. Strip all its unit binomials, leaving support at most 2^min(b_H,d); the same lower bounds apply. These are necessary statements for the supplied normalized grammar, not cost equalities for arbitrary evaluations.
+
+**Small opposite raw-cap lemma.** Let F have unit constant, H have constant eta in (0,1/3], and H have at most three positive raw tokens. At e>=1 every early H coefficient is at least 1-eta>=2/3. If there are at least three early positions then a fractional one, of mass>=2, would exceed the cap. If all early coefficients are units, F is absent there. If e=1 and one early H is fractional, the other must be a unit since two fractions would cost at least four tokens. The directed cross with that exclusive H unit at s+z forces the corresponding F coefficient <=1/3. Hence the fractional H coefficient is >=8/9 and has digit mass>=4, contradiction. Thus all early coefficients are units, F is absent there, and A2=H2+eta F2 forces H2>=1/3. It is also <=2/3, so is fractional and needs a distinct later monic lead. This costs at least two additional raw positive tokens beyond two or more early units, exceeding the cap.
+
+At e=0 suppose F is a budget-two, D3,t1 unit-constant trinomial F=1+rho X^r+X^R with reciprocal rho and 0<r<R, the exact small root shape. If r=s and eta rho<1/3, then H_s=1-eta rho>2/3, whose canonical mass is at least three; it is fractional and a later monic lead gives at least four. If eta rho=1/3, necessarily eta=1/3,rho=1, H_s=2/3 consumes two tokens, leaving only its monic lead. A2 forces R!=2s and H2=0. Then A3 can receive only a direct eta at R=3s or a monic H lead at3s (the latter exceeds 5/9), or no term: the earlier shifted contributions vanish. None equals5/9. If r>s then H_s=1. Since no occupied term lies in (s,2s), R>2s, r>=2s. For r>2s, H2=2/3 needs two tokens and later lead, impossible. For r=2s, rho H_s<=A3=5/9 forces rho<=1/3, and H2=2/3-eta rho lies in [5/9,2/3), which has canonical digit mass at least three (two reciprocal tokens are at most4/9 unless both equal1/3). Once again H_s and the separate later lead contradict the cap. Thus all these e=0 unit-trinomial states fail. Saturated unit F is instead handled by stripping, with no special trinomial assumption.
+
+**Exact small-root classification.** A positive normalized state b=4,D=9,t=4 must have a product root: an unused or add-one route requires b3,D>=8 with t>=3 (D8 saturated has t1), and any larger constant addition exceeds the remaining growth cap. Factor counts must be 3*3 and budgets2+2, each child t=2 from t1*t2=4 and positive degree (t<=D-1). Both children are monic binomials with two raw reciprocal constant tokens, hence their constants are at most2/3 and neither is one. If their degrees coincide, their only positive positions are the common exponent and its double, with the latter coefficient one. Otherwise their first positive coefficient is one of the constants, at most2/3. In particular the first positive coefficient cannot be one: a coincident first value is a sum of four reciprocal tokens, with even digit-mass parity, not one. For b=5,D=10,t=5 product roots are impossible: t=5 prime forces one child t=5 whose D must be at least6, but the only nontrivial factors of10 are2,5. No unused b4,D10,t5 exists (exact J), and the only possible addition is one token to b4,D9,t4 (q=2 would require b3,D8,t3, impossible by saturation; larger q violate growth). Hence this state has exactly the same positive coefficient profile as the two-binomial product above. This classification is based on the actual counts, not the previous upper envelope alone.
+
+**Replay and closure of seven groups.** First apply the small-opposite cap and saturated stripping/support tests to the 44-group §17.112 census. They delete respectively 332,451,9 (D,E,e) alternatives in stage order. The four groups (4,5;2,241),(4,5;4,239),(4,5;10,233),(4,5;28,215) are entirely excluded. Then replay the strengthened recursive target-sum test on all remaining raw states: 108 additional alternatives fail; using inherited P_H and positive mass after complete unit peeling excludes another 560. High-count unpartitioned rows are kept unchanged.
+
+For (4,5;35,208),(4,5;43,200),(4,5;47,196), only two branch rows survive each. Either F is unit trinomial b2,D3,t1 and H=(4,9,4,eta), eta=8/81,16/81,20/81 respectively; or F is unit binomial b1,D2,t1 and H=(5,18,4,eta) with e=0. In the first case eta<1/3, H_s>=1-eta>2/3 forces its two binomial shifts to coincide at s. Then H2=1, contradicting A2=2/3. In the second case peel the exterior unit binomial (eta<=1/3), preserving the unit first coefficient. Exact target-conditioned edges for each H give only (1,2,1,1)*(4,9,4,eta): its possible subunit-factor route at eta8/81 is excluded by the new gamma+eta sum test (1/3+8/27<1). Peeling this second unit binomial also preserves the first unit, but the exact b4,D9,t4 product cannot have a first unit. All three groups fail.
+
+In the related (4,5;62,181),(4,5;70,173),(4,5;74,169) groups the low rows from the same three constants are likewise removed. A higher row has F b2,D3 or4,t1,c=1 and H=(5,10,5,eta) with eta=35/81,43/81,47/81. By the classification H's positive part equals that of a product of two binomials with two-token constants. Since H positive coefficients cannot occur below s and H cannot have a first unit, A_s=1 requires F_s>0. For the trinomial F the only possibility is rho at s (its lead cannot be the first positive exponent), and for saturated F the coefficient at s must be one (two coincident unit shifts would give forbidden coefficient2). If rho<=1/3, H_s=1-eta rho>2/3, requiring coincident binomial shifts, which force H2=1. If F_s=1, H_s=1-eta is respectively46/81,38/81,34/81, all canonical digit mass4 by direct base-three expansion. No such value is a single raw two-token binomial coefficient; coincidence again forces H2=1. Thus this higher nonbinomial row fails in each group. **Retain** the other higher row, exterior unit binomial with H b6,D16/19/20,t5 and eta>1/3: e=0 stripping was not justified for those constants. Do not claim complete closure of these three groups.
+
+After these tests the 37 remaining groups contain 1657 positive rows (including 105 unpartitioned), 7569 positive row/constant pairs and317812 necessary positive raw-count/early alternatives, with22 outer rows unchanged. The full census lists p,q,u,v,max x,modes,positive rows,outer rows,processed positive pairs,positive (D,E,e) states,unpartitioned positive rows:
+```
+4  5  80  241  15  ZP  170  0  1444  122251  90
+5  6  242  727  11  P  7  0  0  0  7
+3  5  20  223  11  ZP  258  0  1104  78888  4
+3  5  26  191  12  ZP  87  0  429  27120  1
+3  5  23  151  10  ZP  290  0  1484  33924  3
+3  5  10  233  9  ZP  31  0  84  7342  0
+3  5  11  232  9  ZP  143  0  546  13361  0
+3  5  14  187  9  ZP  12  0  40  1015  0
+3  5  17  209  9  ZP  77  0  304  3583  0
+3  5  22  155  9  ZP  152  0  808  14915  0
+3  7  26  2107  9  ZP  65  0  328  3080  0
+3  5  1  242  7  ZP  2  0  2  5  0
+3  5  2  241  8  ZP  59  0  120  2426  0
+3  5  4  235  8  ZP  14  0  31  1118  0
+3  5  5  223  8  ZP  66  0  184  3006  0
+3  5  8  227  8  ZPO  64  22  252  2485  0
+4  5  80  163  10  P  24  0  65  385  0
+2  7  7  1667  7  ZP  47  0  94  1118  0
+2  7  7  1669  7  ZP  2  0  4  34  0
+4  5  61  182  8  P  6  0  26  225  0
+4  5  62  181  8  P  1  0  1  3  0
+4  5  64  179  7  P  4  0  14  103  0
+4  5  65  178  8  P  10  0  30  259  0
+4  5  67  176  8  P  6  0  36  317  0
+4  5  70  173  8  P  1  0  1  3  0
+4  5  71  172  9  P  8  0  18  53  0
+4  5  73  170  8  P  6  0  26  231  0
+4  5  74  169  8  P  1  0  1  3  0
+4  5  77  166  9  P  6  0  10  27  0
+4  5  79  164  9  P  6  0  16  43  0
+2  7  5  1807  6  P  2  0  4  22  0
+2  7  7  1471  7  P  7  0  9  91  0
+2  7  7  1520  6  ZP  15  0  36  289  0
+4  5  31  212  6  P  2  0  6  28  0
+4  5  37  206  6  P  2  0  6  28  0
+4  5  53  190  8  P  2  0  2  8  0
+4  5  55  188  6  P  2  0  4  23  0
+```
+The alternative counts are structural necessities, not attainable witnesses. The next tasks are to finish direct constant partitions for the 105 high-count rows and sharpen actual-count terminal/profile tests. Universal41 remains the established theorem; the 42-term extension remains open. No fixed numerical exponent was solved.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
