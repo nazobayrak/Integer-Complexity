@@ -7860,6 +7860,57 @@ No-high-run numbers contribute a^L. Runs of length k=1..L−1 contribute (a−1)
 The established general exactness endpoint remains R_direct<=R_weak+11 from §17.148 and the 42-term inventory remains its thirteen unresolved non-symmetric groups. In the future screen symmetric prime-radix denominator classes by this digit rule before any coefficient or constant-factor iteration; if it fails, preserve those classes for further analysis.
 
 
+
+17.150. Arbitrary denominator gaps: Catalan valuation windows, residue compression and complete saturation endpoints (24 December 2026).
+
+**Overlap and literature audit at 033c5f45d228bb1212f47addc8a8c623efb6451b.** Checked THEORY.md (e931e3e602609dce1f4ba1a4711bbfc9a66c8c56), both indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), this canonical proof (4718c2e5051a157e6706b6fe9996389c66b3a977) §§17.1–5,13,19–20,26,30,138–149, fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6), sparse-digit/cube rigidity (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), ranked residues (1432b8b7ea4df15b918179b1df49deea418edafa), digit/shell map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), weighted normal form (32379f79456f956f1df301500a11161250286c79), and state/reconstruction (959509a97cec8a9963960f4d73d6c201d4874a4a,655bf4ce0c512a835a984ef9d64d4792ea0050bd). The normalized coefficient interfaces are the shared ordinary/declared-weight structure; no cost transfer is assumed without their hypotheses. §17.149 covers adjacent denominator depths and Catalan-unit indices. The new strict extension allows arbitrary gap d, nonzero Catalan valuations below d, and a whole interval of smaller denominator depths for each Catalan coefficient. It gives a closed residue compression rule for the first non-diagonal row and universal impossibility at the saturated endpoint. Classical inputs [Granville's account of Kummer's carry theorem](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/granville.pdf) and [Altman–Arias de Reyna low-defect/stability framework](https://arxiv.org/abs/2111.00671) are prior; the gap-dependent coefficient window is derived below. No fixed numerical exponent, no assertion of the remaining Universal42 groups.
+
+**1. Every integer a>=2 splits into two positive Catalan-unit indices in an odd prime radix.** This strengthens the complementary property used in §17.149: the integer a itself need not have unit Catalan. Let B be an odd prime and m0=(B−1)/2. If any radix-B digit of a exceeds m0, split each digit e as min(e,m0)+(e−min(e,m0)). Both resulting integers are strictly positive (the large digit ensures this), have every digit <=m0, and add without carry to a. Their Catalan numbers are B-units by the Kummer criterion in §17.149. If all digits <=m0 and at least two nonzero positions, split one position off; if a has just one nonzero digit >=2 split that digit into1 and the remaining digit. The only remaining case is a=B^h, h>=1, which splits as 1+(B^h−1), the latter having a purely trailing run of high digits. Thus we can always choose 1<=r<=a−1 with both Cat_r and Cat_(a−r) B-units, constructively in the radix digit length.
+
+**2. Gap-dependent congruence window.** Let B be an odd prime, d>=1 the denominator gap, and n>=1 the smaller depth. Consider a hypothetical product of the canonical monic nonconstant positive polynomials over Z[1/B] with constants
+```
+u/B^n, v/B^(n+d), 0<u<B^n,0<v<B^(n+d),
+gcd(uv,B)=1, u+v=B^(n+d),
+```
+whose nonconstant coefficients are zero or one. These assumptions are about the normalized polynomial structure and apply regardless of assigned operation costs. For any a>=2 write h=v_B(Cat_a). Assume h<d and choose n in the nonempty integer window
+```
+d(a−1)+1 <= n <= d a−h.
+rho = d a−h−n+1 ∈ {1,...,d−h},
+gamma = (-1)^a Cat_a/B^h  (a B-unit).
+```
+Necessary for such a factorization is
+```
+c = least positive residue of gamma*u^(-1) modulo B^rho,
+1 <= c <= B^(rho−1).
+```
+If rho>=2 this leaves exactly 1/B of unit numerators u in the full interval 1..B^n−1 (a necessary residue filter, not a sufficiency result). If rho=1, then **every numerator in the symmetric class is impossible**, including the nominally surviving residue. This last condition is n=d a−v_B(Cat_a); it gives infinite complete classes even when the relevant Catalan is divisible by B, provided that valuation is smaller than d.
+
+Proof: put m=B^(n−1), Q=B^(n+d), R=Qm, and let U be the zero-constant positive support polynomial of the product, with unit occupied coefficients. The denominator-ray and positivity bounds yield integral scaled rows (i_t,j_t) with 0<=i_t<=m, 0<=j_t<=B^d m=Q/B. The equation is
+```
+Q i_t+u(j_t-i_t) = R U_t - B sum_(x+y=t,x,y>0) i_x j_y.
+```
+A right side divisible by Q forces i_t=j_t, since gcd(u,Q)=1 and -m<=j_t-i_t<=Q/B gives no other multiple of Q. Let s be the least positive occupied exponent. In the diagonal regime the normalized coefficient series is now the formal inverse
+```
+f+B^(-d) f²=U,
+f=sum_(k>=1) (-1)^(k-1) Cat_(k-1) B^(-d(k-1)) U^k.
+```
+For t<(a+1)s, all powers have k<=a and denominator dividing B^(d(a−1)), which divides m by the lower window bound. Inductively the coefficient lattice forces the exact diagonal state i_t=j_t=m f_t: earlier diagonal cross terms give right side Q m f_t, divisible by Q. At s the row is (m,m).
+
+At t=(a+1)s, choosing s from each factor gives the sole term of U^(a+1) at that exponent, with coefficient one. All lower powers again become integral on multiplication by m. Thus the first forced non-diagonal residual satisfies
+```
+B^rho m f_t == gamma mod B^rho
+```
+where the left-hand expression is an integer and gamma is prime to B. Consequently the linear row congruence requires j_t-i_t ≡(Q/B^rho)c mod Q. Since rho<=d, a negative nonzero multiple of Q/B^rho has magnitude at least Q/B^d=B m>m. The only possible representative in [-m,Q/B] is positive and satisfies c<=B^(rho−1). For rho>=2, multiplication and inversion by gamma permute the unit residue classes modulo B^rho, and the number of admissible c is (B−1)B^(rho−2), exactly 1/B of all unit classes. Since n>=d+1>=rho, the full numerator interval contains whole residue systems and the count is exact: (B−1)B^(n−2) numerators survive this congruence test out of (B−1)B^(n−1).
+
+At rho=1 the allowed c is only one. The forced difference is Q/B, hence the row (0,Q/B). At (a+2)s the cross term from s and (a+1)s already contributes m*(Q/B)=R/B, the entire allowed cross capacity. By part1 pick complementary Catalan-unit indices r,a−r. At the earlier exponents (r+1)s and (a-r+1)s, the series coefficients have exact denominator exponents d r and d(a−r), respectively, because their deepest inverse-series terms have unit Catalans, and all lower powers have strictly smaller denominator depths. They are nonzero, and as actual diagonal positive coefficients they must be positive (or the hypothetical product would already be impossible). Their cross contribution at (a+2)s is strictly positive in addition to the saturated endpoint, contradiction. This proves full exclusion for rho=1. The mechanism uses only positive coefficients and the denominator grid; arbitrary intermediate exponent positions do not weaken it.
+
+**3. Consequences and applicability.** For d=1 and h=0 the window has n=a, rho=1 and recovers §17.149. For every fixed gap d>=1 and every odd prime B there are infinitely many complete classes n=d a−v_B(Cat_a), h<d: for example a=B^k has h=0 so n=d B^k. If h is positive but <d the class is genuinely new beyond simply stretching the adjacent unit-depth result. For example B=3,d=2,Cat_5=42 has h=1, so n=9 and the symmetric denominator-(9,11) class is impossible.
+
+For the current ternary denominator-(3,5) symmetric subfamily use d=2,a=2,h=0,n=3,rho=2,gamma=2. The residue rule reduces to u==1 or2 mod9. Indeed allowed c=1 or2, and u c==2 mod9. This recovers the observed restriction on the still-open symmetric groups u=2,10,11,20, and excludes all other unit classes at that row, but does **not** close those four groups. Their remaining positives, shape costs and interval overlaps still need proof. At n=4 of the same window rho=1, the entire symmetric denominator-(4,6) class is impossible. The new theorem can be applied as a finite initial residue gate in the normalized factor state grammar before expanding any support or checking cost. For arbitrary weighted trees a transfer requires an actual representation whose normalized product has the reciprocal prime-radix denominator ray and unit positive coefficients; nothing here asserts such a representation for every arbitrary-menu minimum.
+
+**4. Matched exact controls.** Compute integer Catalans through1600 via Cat_0=1,Cat_(j+1)=Cat_j*2(2j+1)/(j+2). For B=3,5,7,11,13 and every a=2..1600 independently search a complementary unit pair; all7995 checks pass, including nonunit Cat_a. For each of those bases, d=1..4,a=2..15 with h<d, each n in the displayed window, enumerate unit residues modulo B^rho and verify the permitted count (1 if rho=1, otherwise (B−1)B^(rho−2)); all599 checks match. Independently for each of these599 cases and least exponents s=1,2, generate a synthetic U with unit least coefficient, arbitrary later unit positions through (a+1)s (seed5521, same unsigned32-bit LCG as preceding section, occupy later index when state mod3=0). Recursively compute f_t=U_t−B^(-d) sum f_x f_y by exact reduced rational arithmetic. Check every denominator grid before (a+1)s, the endpoint residue modulo B^rho, and both selected unit-Catalan complementary endpoint residues. All19181 checks in1198 fixtures match. Total27775 exact controls; none are claims of factorability of the synthetic supports. No older proof is deleted: the adjacent digit count and the stronger specific Universal42 closure remain canonical. Uniform ternary exactness gap11 and thirteen still-open Universal42 symbolic groups are unchanged.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
