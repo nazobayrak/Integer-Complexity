@@ -3089,6 +3089,99 @@ Numerically compare the two exact power sums (or the exact Shannon formula at th
 **Transfer boundary.** The result requires the previously proved exact affine/congruence local law, uniform exponential envelopes, and finite fixed-common-phase mixture. It is not a theorem that unrestricted arithmetic-tree reachability has this structure, a shortcut to intrinsic literal-one complexity, or an unrestricted polynomial-time inference algorithm.
 
 
+
+## All-order collision crossover and escort information spectrum (24 December 2026)
+
+**Overlap and primary-literature audit at f614bbb09f2e4fc55d922dd00c9f3e443a4d13e7.** Checked THEORY.md (b65f60956c4317a07bd9fb62032cec3ed94d4945), both topic indexes (b70933db8e5da7efa6a17394567de4e3cfd70a4a, 4402ce55a2b2423c89ae5041231e53142ad81d1c), exact state/feasibility (959509a97cec8a9963960f4d73d6c201d4874a4a), structural reconstruction (655bf4ce0c512a835a984ef9d64d4792ea0050bd), critical precision (e87f9c8d7b83156fd0c6e5e7a175d75a81e5030b), and canonical weighted proof (533d2eaf0982485a8dce8010679e6960b6f02717), particularly the rank-deficient local law, fixed-order positive Rényi/mixture exponent, tied common-lattice coefficients, and preceding shrinking Shannon window. The tied-constant theorem fixes alpha; the Shannon-window theorem treats alpha=1+theta/log R and persistent cells. The strict extension below resolves **every finite positive order** alpha0 (including rare-cell ties), with a uniform moving-order constant and exact power-tilted information-spectrum law.
+
+Compact literature comparison:
+- [Śmieja–Tabor, Weighted approach to Rényi entropy](https://arxiv.org/abs/1204.0075): bounds on Rényi entropy of fixed mixtures and their dimensions. Our input weights may vanish polynomially with resolution; the new statement concerns logarithmically shrinking windows at intersections of different probability-weight/rank scales and includes their exact tie coefficients.
+- [Wu–Verdú, Rényi information dimension](https://www.stat.yale.edu/~yw562/reprints/renyidim.pdf): quantized information dimension and mixed sources. At order one our leading rank average specializes to the familiar mixture-dimension interpretation; the earlier Shannon section gives arithmetic class corrections.
+- [Vigneaux, On the entropy of rectifiable and stratified measures](https://arxiv.org/abs/2306.00305) and [Typicality for stratified measures](https://arxiv.org/abs/2212.10809): geometric strata and entropy chain rules. Here the reference measures include exact residual lattice classes and normalized arithmetic face splines, not just geometric Hausdorff volume.
+- [Bercher, Source coding with escort distributions and Rényi entropy bounds](https://www.sciencedirect.com/science/article/pii/S037596010900838X): escort probability (normalized powers) and entropy inequalities; escort distributions themselves are classical. We derive the limiting escort weights of varying exact arithmetic cells, including initially vanishing cells.
+
+No priority claim is made for any general entropy dimension, escort measure, or statistical-mechanical finite-size scaling. The new deduction is relative to the previously verified arithmetic local-density and core-overlap hypotheses.
+
+**Setup.** Use exactly the finite disjoint affine/congruence-state mixture, fixed viable common rational phase, compact optimal faces and uniform local-density envelopes of the tied-constant theorem. Minimum-exponential-cost cell i has probability weight w_i,R~a_i R^-b_i with a_i>0,b_i>=0, and rank r_i of its projected optimal face. Exponentially smaller cells have exponentially vanishing weights and their normalized local laws as before. Define d_i=b_i+r_i and lambda_i(alpha)=alpha d_i-r_i. For any fixed finite alpha0>0 put
+```
+lambda_* = min_i lambda_i(alpha0),
+T = {i: lambda_i(alpha0)=lambda_*},    L=log R,
+alpha_R = alpha0+theta/L .
+```
+Order windows use theta in a fixed compact real interval, hence alpha_R stays positive and bounded away from zero. Partition T by identical projected optimal affine spans as in the tied-constant theorem. Within a group G both rank and rarity agree (r_G,b_G), since equality of lambda_i(alpha0) at equal rank forces equal b. Refine its image lattices to L_G and use the joint mixed class/volume density g_i^G from that theorem. Write
+```
+G_G(c,t)=sum_(i in G) a_i g_i^G(c,t),
+K_G=sum_c int G_G(c,t)^alpha0 dt,
+K(theta)=sum_G K_G exp(-theta d_G),     d_G=b_G+r_G.
+```
+All K_G are finite and positive; sum/integral includes exact arithmetic residual classes, and a rank-zero tangent uses point measure. Distinct groups may overlap on the actual output lattice; they are not assumed to be disjoint output events.
+
+**Uniform all-order crossover.**
+```
+R^lambda_* sum_y p_R(y)^alpha_R -> K(theta)
+```
+uniformly for theta in compact intervals. For alpha0!=1 the corresponding exact leading and finite Rényi terms are
+```
+H_(alpha_R)(p_R) =
+  [lambda_* /(alpha0-1)] log R
+  - log K(theta)/(alpha0-1)
+  - theta lambda_*/(alpha0-1)^2
+  + o(1).
+```
+This expression is not used at alpha0=1, where the preceding stronger Shannon-window expansion already gives the finite term. At fixed alpha0,theta=0 it recovers the tied-power theorem. If a single rarity/rank slope d occurs in all tied groups, there is only a common exponential tilt, not a genuine inter-group transition.
+
+Proof. Choose a positive compact interval [alpha_-,alpha_+] containing all alpha_R for large R. The fixed-cell jitter densities satisfy the established integrable exponential envelope; for varying powers use the common bound g^alpha_R<=g^alpha_-+g^alpha_+. Since a_i,R=R^b_i w_i,R->a_i, the individual normalized jitter identity gives uniformly bounded scaled power norms and convergence of their power integrals; uniformity for bounded theta follows from dominated convergence along any sequence theta_R in that interval. Exponentially small cells contribute negligibly even after scaling. For a polynomially weighted non-tied cell, R^lambda_* sum(w_i,R p_i,R)^alpha_R is bounded by a constant times R^{lambda_*-lambda_i(alpha0)} exp(-theta d_i), and vanishes uniformly by its strict exponent gap.
+
+For a tied group use the common refined lattice and class density. Let p_G,R be its unnormalized output component, and let G_G,R denote its jittered density multiplied by R^b_G (thus on each atom's jitter cell it equals R^{b_G+r_G}p_G,R). It converges almost everywhere to G_G with the same uniform integrable exponential envelope, up to a constant. Exactly,
+```
+R^lambda_* sum_y p_G,R(y)^alpha_R
+  = exp(-theta d_G) sum_c int G_G,R(c,t)^alpha_R dt.
+```
+Dominated convergence gives exp(-theta d_G)K_G uniformly on bounded theta. Within the same span the densities must be combined before taking their power; differing exact classes remain separate as in the earlier theorem.
+
+For distinct tied groups, repeat the disjoint-core argument from the fixed-order theorem, now uniformly in alpha_R. Set u_i,R=R^{lambda_*/alpha_R} w_i,R p_i,R. The maximum atom bound gives sup u_i,R=O(R^{-r_i/alpha_R}) on tied cells, uniformly, because the extra factor exp(-theta d_i/alpha_R) stays bounded. Bounded macro/class cores have O_M(R^{r_i}) atoms. A larger-rank group's scaled alpha_R-power mass on a smaller-rank core is O_M(R^{r_small-r_large}) and vanishes. Two different same-rank affine spans intersect only in lower-dimensional affine sets (or not at all); jitter indicators of their shrinking neighborhoods vanish almost everywhere, dominated by the same uniform power envelope. Thus deleting overlaps from the later groups in nondecreasing rank order loses vanishing scaled mass for fixed core bound M. The tails discarded individually tend uniformly to zero as M grows. For alpha_R>=1 Minkowski controls the effect of discarded components on the power norm; for alpha_R<=1 use |x^alpha_R-y^alpha_R|<=|x-y|^alpha_R and subadditivity. Norms and all constants remain bounded uniformly even across alpha_R=1. The disjoint cores add their limiting power masses. This proves the claimed uniform power sum. Taking logarithms and expanding the exact entropy denominator gives the displayed two-term expression when alpha0!=1; K is bounded away from zero on any compact theta interval.
+
+**Exact escort information spectrum and curvature.** Define the normalized power or escort law
+```
+P_(R,theta)(y)=p_R(y)^alpha_R / sum_x p_R(x)^alpha_R,
+I_R(y)=-log p_R(y).
+```
+Under this law, I_R/log R converges in distribution and in every finite absolute moment to a discrete variable D_theta with values d_G, weighted by
+```
+Pr_theta(G)=K_G exp(-theta d_G)/K(theta).
+```
+The weights add at repeated d_G. In fact for real t in any compact interval,
+```
+E_(R,theta) exp(t I_R/log R)
+  = [sum p_R^(alpha0+(theta-t)/L)]/[sum p_R^(alpha0+theta/L)]
+  -> K(theta-t)/K(theta)
+```
+uniformly for compact theta,t. This is the moment-generating function of the finite slope law. The ratio identity and uniform crossover supply bounded exponential moments in a neighborhood of zero and imply distributional convergence and convergence of all finite moments; no differentiation of an uncontrolled pointwise remainder is used. In particular
+```
+E_(R,theta) I_R / L -> - (log K)'(theta),
+Var_(R,theta)(I_R) / L² -> (log K)''(theta)=Var_theta(D_theta).
+```
+The limiting log-power crossover is convex, strictly so when at least two unequal slopes have positive tied coefficients. This gives the actual finite-resolution fluctuation scale for the power-tilted law. A group of vanishing original probability can have nonzero escort weight in this critical window. This distinction cannot be inferred from the Shannon mean rank alone.
+
+One can also retain the macro/class mark: truncate and make the tied cores disjoint as in the proof, then normalize their power mass. Within each group the jittered conditional density converges to G_G^alpha0/K_G. Removal of the overlap/nondominant mass changes the total normalized escort law by a quantity tending to zero (first R then core M); indeed the removed nonnegative contribution p-p' gives scaled sum p^alpha_R-(p')^alpha_R tending to zero by the preceding norm argument. On points where p'>0, the fraction with p/p'>1+epsilon is negligible under the full escort law, since the power difference there is at least [1-(1+epsilon)^(-alpha_-)]p^alpha_R. Thus using a sufficiently slowly increasing core in the decoder, the group, macro/class position, and centered information I_R-d_G L converge jointly under escort to the group weight above, conditional density G_G^alpha0/K_G, and centered information -log G_G(c,t). This is only a weak statement about the centered fluctuations; no centered moment convergence or higher-order expansion is asserted without additional rates. At alpha0=1 the preceding Shannon-centered moment theorem is stronger.
+
+**Two exact affine selector fixtures, with rare phases above and below one.** Use q=1/p, K2=(N+1)(N+2)/2, K3=(N+1)(N+2)(N+3)/6 and distinct input selectors (all irrelevant coordinates fixed zero). For the upper-order example take a selector-zero simplex x+y+z=N with output (x,y), and selector-one segment z+w=N output zero; input weights q^(N+t). Then normalized probabilities are p0=(1+q(N+1))/(K2+q(N+1)) at the origin, and u=1/(K2+q(N+1)) on the other K2-1 atoms. The broad cell has (b,r)=(0,2), the rare origin cell (1,0), so alpha0=2, lambda_*=2 and
+```
+N² sum p^(2+theta/log N) -> 2 exp(-2theta)+4q² exp(-theta).
+```
+The rare origin's escort weight tends to 4q² exp(-theta) divided by that sum. Thus increasing theta tilts toward rare rank zero, even though unconditional probability of that origin tends to zero.
+
+For the lower-order example take selector-zero 4-coordinate simplex a+b+c+d=N, all output zero, and selector-one 3-coordinate simplex x+y+z=N output (x,y), weight q^(N+t). The actual p0=(K3+q)/(K3+q K2), and the other K2-1 atoms have u=q/(K3+q K2). Now the persistent rank-zero cell has (b,r)=(0,0), and rare broad cell (b,r)=(1,2), because q K2/K3~3q/N and its triangular lattice-normalized density is2. The tie is alpha0=2/3, lambda_*=0, with
+```
+sum p^(2/3+theta/log N) -> 1 + (6q)^(2/3) exp(-3theta)/2.
+```
+The rare broad cell's escort weight tends to its second contribution divided by the sum; decreasing theta tilts toward broad rare outputs. These fixtures realize true overlap at the origin and demonstrate transitions on both sides of Shannon order.
+
+**Controls.** For p=2,3,5,7 and N=2,4,8,16 independently enumerate both exact input simplex/segment models with integer relative selector weights p and1. For k=1,2,3,4 all128 integer power numerators agree with the origin-plus-tail formula. For N=10^3,10^6,10^9,10^12 and theta=-2,-1,0,1,2, evaluate the exact real-power expression p0^alpha_R+(K2-1)u^alpha_R and its escort origin probability and mean I/log N in both models. There are160 numerical convergence comparisons. The maximum relative power-sum errors for each N are 0.18050, 0.093859, 0.063646, 0.048144 (upper tie) and 0.27168, 0.14669, 0.10036, 0.076259 (lower tie). The corresponding maximum absolute escort-origin errors are 0.098822, 0.052587, 0.035488, 0.026770 and 0.0079004, 0.0038584, 0.0025416, 0.0018948; rate-mean errors are 0.10528, 0.052904, 0.035280, 0.026464 and 0.17194, 0.086385, 0.057569, 0.043169. These numerical checks illustrate the slow logarithmic crossover, not exact finite equalities. The rigorous uniform local-density/core proof supplies the limits.
+
+**Scope and next dependency.** This establishes the moving-order transition and its exact escort spectrum for finite supplied arithmetic affine/congruence mixtures satisfying the previous local estimates. It does not give the maximum-atom tie coefficient at alpha=infinity or justify a limit with theta diverging; those require separate pointwise intersection estimates. It is not a theorem about unrestricted formula reachability or intrinsic integer-complexity lower bounds.
+
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
