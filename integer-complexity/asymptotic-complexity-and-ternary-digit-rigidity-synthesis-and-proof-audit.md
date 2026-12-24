@@ -4693,6 +4693,47 @@ If r=s then H_s=1-eta alpha>=20/27 and A4=0 implies H3s=0. The lead R cannot be2
 
 **Endpoint.** The zeroed mode was already excluded in §17.81. The positive-chain and outer-product arguments above close the whole (3,5;8,227) group at x<=7. Nine peak groups remain toward symbolic budget39. The universal 40-term theorem stands, 41 terms open. The zero-fourth profile and the small-opposite-constant trinomial test are reusable positive-coefficient root obstructions that do not rely on numerical exponent sampling.
 
+
+17.94. Small shifted-coefficient inheritance closes 5/223 at budget39 (24 December 2026).
+
+**Overlap audit at bb63f47aaa09f7cd9822c0b932af863ae87991a8.** Checked THEORY.md, both indexes, canonical §§17.31,49,53–56,61,63–64,68,72–79,81,85–93, sparse-digit chambers (747a2dcc), fixed-defect shells (a946f416), ranked-residue windows (1432b8b7). The smaller-budget 5/223 proof (§17.64), exact inherited-profile root descent (§17.92), paired digit-price automaton and first-fractional obstruction are prior. This is a strict extension using the very small shifted coefficient 1/9 to forbid every early term of a low-budget unit-constant factor, and the fractional mass of its inherited second/third coefficients to close the remaining nested product states. No fixed exponent numerical solving.
+
+**Required positive profile.** First/second L states (9,36),(5,20) give unit coefficients at s and every intermediate z, A2s=5/9 and every s+z has ordered count2, state(1,4), coefficient1/9. Higher counts fail. Third states are (4,43) when m=0 or(0,27) when m=1, hence A3s in {4/9,0}. A4s<1 because the second self-cross IJ=100 exceeds the coefficient-one cap60; A_(2s+z)<1 because the directed cross iJ+jI=360 exceeds60. This is true regardless of whether additional nonlattice terms occur. There are only e>=1 passing signatures. The minimum positive mass counting the early units, 2s, every s+z, and later monic leading is w=2e+5. Unit binomial removal preserves these coefficients, and A3s exactly (its shift cannot be early,2s,3s or s+z). It preserves the strict upper bounds at4s and2s+z by positivity. Outer constant additions also preserve these facts. Thus the inherited-profile recursion §17.92 applies with mass w, diagonal cross cap5/9, distinct-early cross cap1/9 instead of7/9,5/9. Use the same exact count-conditioned P/E, paired coefficient digit-price and leading-reserve test, and all actual root traces. The zeroed child shifted to constant one has a first fractional coefficient5/9 of mass3; at b<=4 require D<=2^(b-1) by §17.89. This is the earlier first-fractional obstruction used as a necessary terminal screen, not a claim of realization.
+
+**Exact residual census.** From §17.91's 14 positive-chain rows,34 actual pairs and212 ordered states, the inherited-profile recursion visits 131 memo states and leaves eight rows,18 actual pairs,66 states. The following lists the full necessary residual inventory, with every listed pair using the displayed (e,D_F,D_H) states:
+```
+1,1,1,5,1,2,2,16,7  (1,4/27),(1,2/27):
+ (1,2,10),(1,2,12),(1,2,13),(1,2,15)
+1,1,2,3,1,2,4,4,1   (1,4/27),(1,2/27): (1,3,4)
+1,1,2,4,1,2,4,8,3   (1,4/27),(1,2/27):
+ (1,3,4),(1,3,5),(2,3,5),(1,3,6),(2,3,6),(3,3,6),(1,3,7),(1,3,8)
+1,1,3,3,1,2,8,4,3   (1,4/27),(1,2/27): (1,D,4), D=3,4,5,6
+1,1,3,3,2,1,4,8,3   reversed pairs and counts of preceding row
+2,1,2,3,1,2,4,4,1   (1,4/27),(1,2/27): (1,3,4)
+2,2,1,4,1,1,2,16,7  (1,1/9),(1,1/27): (1,2,9),(1,2,12)
+2,2,2,3,1,1,4,8,3   (1,1/9),(1,1/27):
+ (1,3,4),(2,3,4),(1,3,5),(2,3,5),(3,3,5),(1,3,6);
+ reversed constants (1/9,1),(1/27,1): (1,3,4),(1,3,5),(1,3,6).
+```
+The row tuples are b,k0,x,y,h,l,M1,M2,eCap. No new numerical exponent evaluation or support-gap search was used.
+
+**General small shifted-coefficient trinomial lemma.** Suppose a supplied positive normalized product with the required profile above factors as F H with F=1+alpha X^r+X^R, alpha reciprocal, r<R, and H(0)=eta in {4/27,2/27,1/9,1/27}. Then H needs at least seven positive raw tokens. At any early unit H's coefficient is >=1-eta>2/3. The unit lead of F cannot be early, since its cross with another early H coefficient at s+z would exceed1/9: if R=s then r<s impossible, and if R=z, it crosses with H_s; for any later z the same argument holds at the corresponding s+z. If its little token is early, the other early H unit has F contribution zero (leading term already excluded). Its directed cross forces alpha<=1/9, using H_s or H_z=1 at a distinct early position. The overlapping H coefficient 1-eta alpha has canonical mass at least eight by §17.53 (for eta1/9, complementary mass4 plus 2*2=4; all other listed values have larger complementary mass, and deeper alpha only increases it). This alone exceeds a cap6, and already proves the stated bound.
+
+Otherwise F has no early positive index; H inherits all e+1>=2 units. The unit lead of F cannot be2s or any s+z because it would force a unit at3s or2s+z; it also cannot be3s because A4<1. Consequently H2s>=5/9-eta/3>1/3 (if the little term at2s equals one it too is prohibited), and H_(s+z1)>=1/9-eta/3>0, both fractional. No positive-positive cross can occur at those indices since F has no index below2s. If r!=2s, H2s=5/9 of mass3, so including the early units, at least one shifted token and a separate later leading gives mass>=2+3+1+1=7. If r=2s, A3s>=alpha H_s=alpha>0 forces A3s=4/9 and alpha<=1/3. H3s=4/9-alpha is strictly positive fractional (lead at3s prohibited), with mass>=1. H2s has mass>=2 since it is strictly between1/3 and1. The first shifted H term inherits1/9. Thus mass>=2+2+1+1+1=7 again. This lemma depends only on the partial profile, so it applies inside the inherited-profile root descent as well as at the top.
+
+A companion easy bound applies when F is any unit-constant child and H has the same small eta and positive raw cap2. Every early unit needs H coefficient>2/3, hence at least two positive positions; with at most two raw positive tokens each coefficient must be one, and F is absent early. Then H has no other positive term and A2s<=eta, contradiction. This excludes the two symmetric unit-budget-three rows and all reversed orientations in the last row. Every other nonbinomial row has unit F of budget-two D3, opposite H positive cap<=6, and so is excluded by the small shifted-coefficient trinomial lemma.
+
+**The two remaining binomial row families.** Peel the external unit binomial, preserving the profile. For H b5,t2,eta in {4/27,2/27}, its exact remaining counts D=10,12,13,15 are e=1 only. The inherited-profile traces give:
+```
+D10 -> one-token constant addition over (4,9,1,c')
+D13 -> one-token constant addition over (4,12,1,c')
+D12 -> (2,3,1,1) * (3,4,2,eta)
+D15 -> (2,3,1,1) * (3,5,2,eta)
+```
+where c'=1/9 or1/27 for eta4/27, and only1/27 for eta2/27. The two product routes contain a unit budget-two D3 trinomial and opposite positive raw cap2 or3, so fail by the same lemma. The additions reduce to the other binomial row family's retained states b4,t1,D9 or12 with constant1/9 or1/27. Their complete retained root traces are D9=(2,3,1,1)*(2,3,1,c') and D12=(2,3,1,1)*(2,4,1,c') in either order. Once more the unit-count3 trinomial has opposite positive cap2 or3 and is impossible by the lemma. This exhausts the actual root transitions that passed the recursive profile test. The test recomputes both orientations and all inverse-carry partitions exactly; nothing relies on an upper-only raw-count list.
+
+**Endpoint.** The zeroed mode was closed by §17.85; no outer or spine survives §17.80. The positive-chain case now closes at x<=7, reducing budget39 from nine to eight peak groups. Universal 40 terms remains established and 41 terms remains open. The small shifted-coefficient mass lemma is valid for every supplied normalized profile satisfying its explicit hypotheses.
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
