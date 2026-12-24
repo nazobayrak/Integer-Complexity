@@ -2254,6 +2254,69 @@ They are distinct and increase to d_st(b)+1. Hence E_st+1 is contained in the de
 
 
 
+
+17.45. First-interval multiplicity forces the universal 38-term support theorem (24 December 2026).
+
+**Overlap audit at ece2b7b4313a5dc2189189eebaedb48045ca97d3.** Checked THEORY.md, integer-complexity/index.md, arithmetic-trees/index.md, this file §§17.6,17.13,17.21,17.28,17.31,17.33,17.41–43, sparse-digit-chambers-and-cube-rigidity.md, fixed-defect-rank-shells.md, ranked-residue-window-counting.md, research-ops/consolidation-2026-12-15/ternary-digits-growth-shells-and-sparse-factors.md and arithmetic-trees/general-weighted-formula-normal-form-2026-12-15/README.md. The monoid test and H,M envelopes are prior results; the new strict extension is to constrain the *actual* complementary intermediate positions and combine the resulting lower support bound with the coefficient-sensitive packing lemma. The two remaining necessary rows of §17.43 are now excluded. Background on ordinary low-defect covers and stable complexity is as in Altman–Arias de Reyna [2111.00671](https://arxiv.org/abs/2111.00671); the finite symbolic exclusion below is separate from that published result. No fixed-target computation or unrestricted weighted transfer.
+
+**Exact interval state tables.** For (p,q;u,v)=(3,5;20,223) or (3,5;26,191), use §17.13's notation R=2187, A_t=a_t/9,B_t=b_t/81 and s the first positive exponent. At s the unique states are (9,9),(9,18), respectively; at 2s they are (8,8),(7,14). Let E be the occupied strictly intermediate exponents in (s,2s), e=|E|. They all have the first state. Let m count ordered pairs of E summing to 3s; m<=e. For any t in (2s,3s), n ordered contributing pairs from {s} union E give residual state L(R-3 n i j). Exact bounded linear equation enumeration gives respectively (9-n,9-n) for 0<=n<=9 and (9-2n,18-4n) for 0<=n<=4. For a nonzero cross contribution with n in those ranges the state is forced, with zero possible only at n=9 in the first pair. A zero-cross index may alternatively be absent. In particular s+r for r in E has n>=2.
+
+At 3s the states are (5-m,32-m) for m=0..5, and (3-2m,33-4m) for m=0,1. Write k for the cross contribution at 4s from ordered pairs linking (s,2s) to (2s,3s), before multiplication by 3 in the coefficient equation. Each r in E contributes i*b_(4s-r)+j*a_(4s-r), where a zero state contributes zero. The fourth-interval necessary states for the ranges needed below are:
+```
+u=20, m=0..3:
+ k=90+18m  -> (2,14)
+ k=72+18m  -> (0,39)
+ k=252+18m -> (0,12)
+u=26, m=0:
+ k=144 -> (2,1)
+ k=72  -> (0,24)
+u=26, m=1:
+ k=216 -> (2,1)
+ k=144 -> (0,24).
+```
+The all-zero 4s state is impossible in these ranges; equivalently 729-(i b_3s+j a_3s+I J) is not in the respective monoid of nonzero increments (multiples of 18 or 36). In particular A_4s<=2/9, and k must be positive.
+
+**Two-intermediate lemma for these pairs (no budget condition).** Necessarily e>=2. If e=0, m=k=0 contradicts the fourth table. If E={r}, then m=1 exactly when r=3s/2. Its complementary index 4s-r then equals s+r and there are exactly two earlier cross terms there, so k=126 for u=20 or180 for u=26; neither is in the m=1 fourth table. If m=0, the complement 4s-r cannot equal s+r. The only remaining possible positive cross at this index is 2r=4s-r, which occurs at r=4s/3 and has n=1. Hence k is either zero, the first-state increment (162 or324 in the respective cases, if that zero-cross state is occupied), or the n=1 increment (144 or252). None is in the m=0 fourth table. This proves the lemma using actual index complementarity, whereas the unrestricted monoid can overcount.
+
+**Outer product, spine and zeroed branch.** The reduced numerators 20,26 exceed the maximum 2*8=16 for a positive denominator split 1+2 summing to three, so the Newton-line outer-product exclusion of §17.28 applies. A spine pays constant mass four or six and has at most three or two remaining units at budget seven or eight. It needs s,2s and at least two intermediate nonleading terms, already four, impossible. (All early coefficients are one, but 2s is fractional, and hence all earlier positions are nonleading.)
+
+A zero-constant branch below a chain spends at least the constant mass outside the branch, leaving positive support at most eight for u=20 and four for u=26. In the second case, s,2s,two intermediate positions and a later leading position already require five. For u=20, s,2s,E and the leading index first imply e<=5. Then at s+r for each r in E the contributing count is between 2 and e+1<=6, so every one of the e distinct indices s+r in (2s,3s) has a positive fractional A coefficient. These indices are disjoint from the first interval, 2s and the leading index. Thus 2e+3<=8, which forces e=2 by the two-intermediate lemma. Now m<=2, A_3s=(5-m)/9>0 is fractional, and the eight positive support positions are exhausted by s, the two intermediate indices r,t, 2s, s+r,s+t,3s, and a strictly later leading index. There is no further A coefficient in (2s,3s), and every occupied state there has positive A (the cross count is at most three). Also A_4s=0, since a positive fourth-state coefficient would be fractional and would add a ninth position.
+
+If m=0, neither r nor t is the midpoint and r+t!=3s, so neither complement 4s-r nor 4s-t belongs to {s+r,s+t}. Hence k=0, impossible. If m=1, just one of r,t is the midpoint and r+t!=3s; only the midpoint has an occupied complementary index. Its second-interval cross count is two or three, giving k=126 or108. For A_4s=0 the fourth table requires k=90 or270, contradiction. If m=2, r+t=3s, and the two complements are s+t,s+r. Both cross counts are two or three; thus 216<=k<=252, but zero A_4s requires k=108 or288. This excludes the zero-constant branch as well.
+
+**Positive branch: joint early-support and total-support filtering.** Let b be the outer chain budget, k0 its token count, x,y child budgets and h,l their constant-token counts. As in §17.28, b>=1, 1<=k0<=b, 1<=x<=y, x+y<=budget-b, h,l>=1, and h*l+k0>=mass, with the same parity as mass. The branch constant is less than one since A(0)<1. Its two normalized factors have coefficients <=1 and constants <=1, at least one constant strictly less than one. By §17.43 at least one exclusive early mask is forbidden for lambda=1. Therefore the occupied early count is at most max(H(x,h),H(y,l)), not their sum. Exact enumeration using the recurrences of §§17.21,17.28 yields 40 budget/token rows in each case with positive M states, and the maximum of this early bound is four in both. Consequently 2<=e<=3. Now s,2s and 3s all have positive A coefficient, and the e distinct indices s+r have a forced positive fractional A coefficient (2<=n<=e+1<=4). The leading index is strictly later than 3s. Including the constant gives at least 2e+5>=9 support positions. Require M(x,h) M(y,l)>=9 and max(H(x,h),H(y,l))>=3. The complete necessary lists are, with the last four entries the child M,M,H,H bounds:
+```
+budget7/mass4: b,k0,x,y,h,l,M1,M2,H1,H2
+1,1,1,5,1,3,2,8,1,4
+1,1,3,3,1,3,8,2,4,1
+1,1,3,3,3,1,2,8,1,4
+2,2,1,4,1,2,2,8,1,4
+2,2,2,3,2,1,2,8,1,4
+3,3,1,3,1,1,2,8,1,4
+budget8/mass6:
+1,1,1,6,1,5,2,8,1,3
+2,2,1,5,1,4,2,8,1,3
+2,2,2,4,2,2,2,8,1,4
+```
+Every branch thus equals (X^r+gamma)H with H(0)=eta>0 and |supp H|<=8. Here r is the binomial exponent, not a necessarily intermediate exponent. Since the binomial has only one positive support index, at least one of the >=3 early positions is exclusive to H, so gamma=1 by the cap-one test. In particular eta<1. The graph of the first-interval support forces the following contradictions independently of the actual token partition.
+
+- r=s: for any z in E, H_z=A_z=1 since z-s<s. Then A_(s+z)>=H_z=1, contrary to the forced second-interval state with n>=2.
+- s<r<2s: H_s=1, and r is an occupied intermediate state by positivity. Then A_(s+r)>=1, same contradiction.
+- r=2s or3s: H_s=1, forcing A_3s>=1 or A_4s>=1, contradicting the third/fourth table.
+- r=s+z for z in E: H_s=1 also forces A_(2s+z)>=1. But at w=2s+z the two ordered cross terms from 2s,z alone contribute I*j+J*i=144 (u=20) or252 (u=26). For A_w=1 we would need a_w=9, yet v*9+3*(I*j+J*i)>2187 in both cases, since 223*9+432=2439 and 191*9+756=2475. As all other terms are nonnegative, the coefficient equation is impossible.
+- In the remaining cases r>2s and r is none of 2s,3s,s+z. The shifted positive terms of X^r H have index >3s. The binomial constant shift at r is not one of the mandatory positions. Hence H inherits all the positive coefficients at s,2s,3s,E and s+E; these are at least seven distinct indices. The fractional coefficient H_3s is not the monic leading term. Counting H's constant and its leading position gives at least nine terms, contradicting |supp H|<=8.
+
+These cases include every binomial r>=s, since a positive r<s would contradict the first positive support exponent of A. This excludes both positive branches. Neither an exponent-degree truncation nor a hypothesized realizability of the envelope is needed.
+
+**Exact replay and conclusion.** For reproducibility, iterate n=0..floor(729/(i*j)), a=0..9 and b=0..81 to obtain the second-interval state table, form the increments i*b+j*a and their Boolean-sum closure up to729, then apply the fourth-state equation with m=0..3 (u=20) or0..1 (u=26). The enumerated fourth table and absence of the zero-state cases match the displayed values. Build M,H in increasing b=0..8 with zero states initialized as in §§17.21,17.28, and loop over the ordered budgets and all positive token counts up to2^x,2^y, keeping the parity and mass constraints; the two 40-row sets, max early bounds and the six/three support-filtered rows above are exact. The complement argument closes all of those necessary cases with no computational search over exponents. This discharges the final two rows of §17.43 and thus all budget-36 fractional splits in the §17.33 screen. The induction of §17.6, with the previous budget-35 proof of §17.28, now gives
+
+```
+G_st(P)=G(P)=R_direct(supp P) whenever R_direct<=37.
+```
+
+In particular **every monic unit-coefficient polynomial with at most 38 terms** has its exact ordinary and stable asymptotic complexity intercept determined by the support recurrence under the sufficiently dilated evaluation hypotheses of §13. Any strict improvement requires R_direct>=38, G_st>=37 and at least 39 terms. This is a universal symbolic statement for that support-size range, not a new numerical endpoint or an assertion of unrestricted support equality. The next open step is the budget-37 fractional-split screen.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
