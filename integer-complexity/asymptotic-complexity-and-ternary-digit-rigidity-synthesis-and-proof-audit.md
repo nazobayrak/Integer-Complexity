@@ -2959,6 +2959,72 @@ Only row2, with H budget5,count4,const eta in E and cap8, could remain at e=0 or
 They still have 37 and20 positive-chain budget/token rows respectively before further screens. The 38-term universal theorem remains proved; 39 terms remain open. The new two-token product test, especially the bound of ten when a larger budget cannot afford compatible internal constants, applies to arbitrary ternary constants in the same positive normalized grammar.
 
 
+
+17.55. Early-unit group packing and the four residual rows for (3,5;20,223) (24 December 2026).
+
+**Overlap audit at f992159b0f58f31d9e79858d80277e14ec4125b4.** Checked THEORY.md, both indexes, canonical §§17.21,28,31,42–43,46,49–54, ternary digit map, fixed-defect ranks, ranked residue windows, sparse-digit chambers and weighted normal form. The two-unit small-product obstruction in §17.50 and nonsaturation in §17.51 are prior; here the token-group argument is generalized to any number of early unit coefficients and to a nearly saturated factor with two positive raw tokens. Combined with exact constant partitions it removes sixteen of the twenty remaining rows in this numerator group. Ordinary low-defect context remains Altman [1603.06122](https://arxiv.org/abs/1603.06122), Altman–Arias de Reyna [2111.00671](https://arxiv.org/abs/2111.00671). This is partial progress on the ordinary 39-term obstruction, not an endpoint or weighted intrinsic bound.
+
+**Early group packing with single-token constants.** Suppose a supplied normalized product has positive constant less than one and every factor's constant is a single raw ternary token, hence a power of three <=1. Let W be the sum of all factors' positive raw token counts. If s is the first positive exponent of the product (constant positive), each occupied exponent in [s,2s) receives contributions only from individual factors, never two positive exponents. The contributing raw tokens are powers of three, after multiplying by the opposite constants. Distinct early exponents use disjoint groups of tokens. A coefficient one requires either one token or at least three tokens since two powers of three cannot sum to one. A singleton requires its token and every opposite constant to equal one; consequently every singleton must belong to the unique strictly subunit factor, if one exists. If L is the number of its unit positive tokens (or zero when there are multiple subunit factors), U distinct early unit coefficients require
+```
+W >= 3U-2 min(U,L).
+```
+This is a necessary bound; factors with multiple constant tokens do not automatically obey the single-token group argument. In the saturated case of b one-token binomials, W=b,L<=1, so U<=floor((b+2)/3). If a singleton exists, all other factors have constant one; their token contributions for other early indices equal the subunit factor constant eta. This supplies an additional group-size constraint exactly as in §17.50.
+
+**Row and exact constant table.** For (3,5;20,223), §17.51 has twenty retained positive-chain rows after the exact e=3 replacement. Replay: retain the §17.50 rows with cap>=4 (their relaxed upper screens were already passed), or for cap<=3 use the joint §17.31 test with lower vectors (11,23) at e=2 and (12,24) at e=3; e=0,1 have no compatible signatures. This reproduces twenty rows. Apply §17.54's exact inverse-carry enumeration with the canonical multiset (1,1,3,3) of 20/27; again test individual constants <=1 and their sum>=1. There are 59 distinct normalized row/pair entries. The full table:
+```
+label b,k0,x1,x2,h,l,M1,M2,eCap       possible ordered constants
+1   1,1,1,5,1,3,2,8,3               (1,E)
+2   1,1,1,6,1,3,2,16,7              (1,E)
+3   1,1,1,6,1,5,2,8,2               (1,G)
+4   1,1,2,5,1,3,4,8,3               (1,E)
+5   1,1,3,3,1,3,8,2,3               (1,E)
+6   1,1,3,3,3,1,2,8,3               (E,1)
+7   1,1,3,4,1,3,8,4,3               (1,E)
+8   1,1,3,4,3,1,2,16,7              (E,1)
+9   2,1,1,5,1,3,2,8,3               (1,E)
+10  2,1,3,3,1,3,8,2,3               (1,E)
+11  2,1,3,3,3,1,2,8,3               (E,1)
+12  2,2,1,5,1,2,2,16,7              (1,J)
+13  2,2,1,5,1,4,2,8,2               (1,K),(1/3,8/9)
+14  2,2,2,4,1,2,4,8,3               (1,J)
+15  2,2,2,4,2,1,2,16,7              (J,1)
+16  2,2,2,4,2,2,2,8,3               (2/3,4/9),(4/9,2/3)
+17  2,2,3,3,1,2,8,4,3               (1,J)
+18  2,2,3,3,2,1,4,8,3               (J,1)
+19  3,3,1,4,1,1,2,16,7              (1,L),(L,1)
+20  3,3,2,3,1,1,4,8,3               (1,L),(L,1)
+E={19/27,11/27}
+G={19/27,17/27,11/27,59/81}
+J={2/3,10/27,2/27}
+K={2/3,16/27,14/27,10/27,8/27,58/81,56/81,32/81,2/27}
+L={1/3,1/27}
+```
+Row13 includes one pair with both constants strictly subunit; the table preserves its orientation.
+
+For every passing signature e>=2, s and every intermediate index are unit, A2=8/9, and at s+z the coefficient is (9-n)/9 with 2<=n<=e+1<=8, strictly positive fractional. Third numerator is 5-m>=0, fourth strictly below one because the third-to-first cross and second-to-second term are at least 9*27+64>60, the capacity for fourth A coefficient one. Also iJ+jI=144>60. In the exact e=2 and e=3 signatures m=1, so A3=4/9 positive fractional.
+
+Every support-two child is a binomial. If its constant is subunit, at least one of the three or more early unit coefficients would be exclusive to the other factor, contradicting the subunit multiplier. This eliminates rows 5,6,8,10,11,15,16 and the subunit-binomial orientation in 19 and the subunit pair in 13. For binomial constant one the §17.49 restriction applies, and H inherits all e+1 early units, 2s and all e shifted s+z indices, with a later leading term besides. For e=2 or3, H also inherits 3s (r>2s,r!=3s, no other shifted positive term reaches it), positive fractional. Thus H needs >=2e+5 terms, exceeding cap8. This removes rows 1,3,9,13. For nonbinomial rows 7,17,18 the fractional-constant child has H upper bound 2 (budget4/count3 or budget3/count2). The exact first-interval product support argument forces all at least three early unit indices into that same child. These rows fail. In row20's orientation with fractional constant on the budget-two count-one child the same H bound two excludes it.
+
+**Remove row19 (unit binomial and budget4 count-one child).** For e=2 the inherited H coefficients have positive mass at least 3+4+2*2+2+1, plus one constant token; hence D>=15. At e=3 the corresponding bound is 4+4+3*2+2+1+1=18. For e>=4 the inherited shifted terms each have at least one token, and 2s mass four, so D>=2e+7>=15, including constant and later leading unit. Every possible D is >12 (and if >16 immediately impossible). The sharp nonsaturation ceiling of §17.51 forces D=16 at budget4, a product of four one-token binomials. Its strict subunit constant in L would allow at most floor((4+2)/3)=2 early units by the new group inequality, yet e+1>=3. Contradiction.
+
+**Remove row20 (unit-constant budget-two factor and subunit budget-three factor).** Denote the children F,H respectively, both raw constant count one, F(0)=1,H(0)=eta in L. Joint token count gives D_F D_H >=24 since minimal positive mass is23 and the product constant count one. D_F<=4,D_H<=8, so D_F>=3,D_H>=6. At budget two and count one, D_F=3 means one constant plus two positive tokens (monic leading and one more); D_F=4 means two one-token binomials by saturation. At budget three and count one a D_H>=6 polynomial must be a nonconstant product with budgets 1+2, both count one: an outer addition gives at most 5 and unused budget at most4. Thus D_H=6 or8, respectively a one-token binomial times a factor with one constant and two positive tokens, or three one-token binomials. If D_H=6, D_F=4 is necessary; if D_H=8 either D_F=3 or4 is allowed. In all cases the product has a factorization into single-token-constant factors of total positive token count W<=5. If D_F=3,D_H=8, the only factor with two positive tokens has constant one, so L<=1 in the group inequality. If D_F=4,D_H=8, all five factors are binomials, again L<=1. Both cannot attain three early units with W<=5.
+
+If D_F=4,D_H=6, three factors are binomials and one factor T has one constant and two positive tokens. For three early unit coefficients with W=5 the only possible packing is two singletons, necessarily both in T, and a triple from the three binomials. This forces T(0)=eta=1/3, all three binomials' constants one, both of T's positive coefficients one, and their exponents distinct from each other and from the common degree r of the three binomials. The product is therefore
+```
+(1/3+X^a+X^b)(1+X^r)^3
+```
+with a,b,r distinct in [s,2s) and s=min(a,b,r). If s=a or b, no term can occur at2s: the two positive exponents of T are already strictly below2s and every convolution uses r>s. If r=s, the coefficient at2s is exactly 3*(1/3)=1 (the two T positive positions are >s). Both contradict A2=8/9, ruling out row20 completely.
+
+**Residual obligations.** Only row labels 2,4,12,14 in the table remain, with possible constants
+```
+1,1,1,6,1,3,2,16,7       (1,E)
+1,1,2,5,1,3,4,8,3        (1,E)
+2,2,1,5,1,2,2,16,7       (1,J)
+2,2,2,4,1,2,4,8,3        (1,J)
+```
+They still represent conservative necessary screens, not realizable polynomials. The other remaining numerator group 80/241 has 37 branch rows pending. The 38-term endpoint remains proved; the 39-term extension remains open. No fixed numerical exponent was evaluated.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
