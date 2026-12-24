@@ -2883,6 +2883,71 @@ In the tie case alpha=2 the cross at the origin is lower order; this is verified
 
 **Transfer boundary.** This applies to finite disjoint exact affine/congruence resource descriptions, even when their resource outputs overlap and individual cell dimensions differ. It provides a warning for pruning apparently rare phases using only total mass: such pruning can lose the dominant collision or worst-case output weight. It is not a claim of arbitrary formula reachability being Presburger, nor a new literal-one complexity bound.
 
+
+## Exact tied-phase power constants by common output lattices and stratified overlap (24 December 2026)
+
+**Overlap and literature audit at b607f8bb5649cdd89c614f38f3c7e53c7b179dc8.** Checked THEORY.md (7af143c284f13e647e7ced591140c6bb69e6f352), both topic indexes (b70933db8e5da7efa6a17394567de4e3cfd70a4a,4402ce55a2b2423c89ae5041231e53142ad81d1c), exact state/feasibility (959509a97cec8a9963960f4d73d6c201d4874a4a), reconstruction (655bf4ce0c512a835a984ef9d64d4792ea0050bd), critical precision (e87f9c8d7b83156fd0c6e5e7a175d75a81e5030b), and canonical weighted proof (01270157f4cda186ad9f2a56674b20937ce6c024), especially the arbitrary-rank local law, full positive Rényi spectrum, and varying-mixture order theorem. The latter determines the power exponent and constant for a unique dominant cell but intentionally leaves tied output overlaps unresolved. This is a strict synthesis: exact leading constants at ties of any fixed finite positive Rényi order, with geometric rank/affine strata separated and coincident strata combined on a common refined lattice. Classical background [Śmieja–Tabor](https://ww2.ii.uj.edu.pl/~smieja/science/renyi.pdf) treats Rényi dimension of fixed mixtures, while [Baldoni et al.](https://arxiv.org/abs/1011.6002) and [Xu](https://arxiv.org/abs/0806.1127) supply lattice-slice and polytope-spline theory. We derive the constant for varying weighted arithmetic cells; no general priority claim for mixture dimension, polytope volumes or ordinary quantization is made.
+
+**Setup.** Use the preceding finite disjoint union of supplied exact affine/congruence cells. Fix a viable common phase and alpha in (0,infinity), alpha!=1. Each minimum-exponential-cost component i has mixing weight w_i,R~a_i R^-b_i, b_i a nonnegative integer, projected optimal affine span S_i=aff(A F_i), tangent U_i, rank r_i=dim U_i, and exact image lattice L_i=A(Lambda_i) in U_i. Its individual mixed local density and exponential envelope are those of the prior projected local and entropy laws. Let lambda_*=min_i [alpha b_i+(alpha-1)r_i] among minimum-exponential-cost cells. Discard nondominant components for the leading coefficient: their scaled alpha-power sum vanishes by the preceding mixture theorem. Denote the finite tied set attaining lambda_* by T. Partition it into groups G according to equality of the **affine spans** S_i, not just equality of ranks or intersection of supports. Within any G all r_i=r_G, U_i=U_G, and b_i=b_G by the tie equation. Define the full-rank common lattice
+```
+L_G = intersection_(i in G) L_i,    m_i=[L_i:L_G].
+```
+All these lattices are rational in the same subspace, so the intersection has finite index in each, including rank zero. Choose a common rational point z_G in S_i, and use a fixed rational projection J onto U_G. Label an exact output modulo L_G after the common translation R z_G. Assume a fixed common arithmetic phase where the corresponding translated quotient class laws of all cells are defined on a fixed countable class set (a finite union of affine translates of a finitely generated abelian lattice quotient). For the rational fixed-affine models this can be arranged by refining the rational phase: transverse coordinates are fixed shifts of the local quotient offsets and residual translations in U_G/L_G are finite-order for rational lattice points. Equivalently the theorem can be applied separately on each such verified phase; no claim of a common constant across changing phases is made.
+
+Let f_i be the projected face spline with respect to L_i-normalized measure and pi_i(c_i) its exact residual class probability modulo L_i using the common translation. Refine each coarse class into the m_i residue classes modulo L_G. The limiting refined class probability is pi_i(c_i)/m_i for each, and the spline density with respect to L_G-normalized measure is f_i^G=m_i f_i. Outside that cell's refined class cosets put mass zero. Define on the common mixed class/volume space (with t in U_G representing macro displacement from J z_G)
+```
+g_i^G(c,t)= pi_i^G(c) f_i^G(t),    G_G(c,t)=sum_(i in G) a_i g_i^G(c,t).
+```
+The shift of its macro density from the old J A reference is just translation by J z_G. The refined formula follows directly by pointwise local count: for any output in a particular coarse class its exact affine lattice fiber has the same leading count, and the L_G jitter cell has volume1/R^r in its own normalized measure; one sees g_i^G=pi_i(c_i)f_i on each of the m_i class copies. The original fixed-lattice uniform exponential envelope still holds on the finer class set, since refinement adds only a uniformly finite number of choices per class. Thus each g_i^G is normalized to integral/sum one.
+
+**Exact tied-constant theorem.**
+```
+lim_(R->infinity) R^lambda_* sum_p p_R(p)^alpha
+  = sum_G sum_c int_(U_G) [G_G(c,t)]^alpha dt,
+```
+with the sum over the distinct tied affine-span groups and point measure for rank zero. The right side is finite and positive. For a single cell this recovers the previous scalar constant; for different affine spans it is legitimate to add group contributions even if their supports touch or one projected face lies within the other's affine hull. For coincident spans the sum must be inside the power, and the common lattice class determines which terms contribute to a particular cell. In particular cell mass alone, rank alone, and independent coarse phase probabilities are not sufficient for the constant.
+
+**Proof within a coincident group.** Spread each exact output atom on its class-specific fundamental cell of L_G/R as in the Shannon/Rényi theorem, after the common macro translation. For the i-th cell this density tends almost everywhere to g_i^G by its exact local law; class refinement and rigid affine translation preserve the integrable exponential envelope. For the partial mixture on G, multiply its weight by R^b_G before jittering. Its mixed density is the sum of that cell's jittered densities multiplied by R^b_G w_i,R, and tends to G_G. These multipliers are bounded and converge to a_i. Since lambda_*=alpha b_G+(alpha-1)r_G, the exact cell identity gives
+```
+R^lambda_* sum_p (sum_(i in G) w_i,R p_i,R(p))^alpha
+ = sum_c int [sum_(i in G) R^b_G w_i,R g_i,R^G(c,t)]^alpha dt.
+```
+Dominated convergence using the exponential envelope proves the asserted leading constant for that group, including all ties in overlapping exact output classes. Nothing requires same face shape or equal projected support inside their common affine space.
+
+**Proof across different affine strata.** Write u_i,R(p)=R^(lambda_*/alpha) w_i,R p_i,R(p). The preceding power law gives a uniformly bounded alpha-power norm, and the sharp maximal-atom law gives
+```
+sup_p u_i,R(p)=O(R^(-r_i/alpha)).
+```
+For a large fixed M, restrict cell i to a core of outputs with class norm <=M and bounded macro displacement norm <=M in its own class/lattice coordinates. The scaled alpha-power mass discarded tends uniformly to zero as M tends to infinity, by the individual mixed-density exponential tail bound. Each core has O_M(R^r_i) possible output positions: finitely many classes and a bounded macro region on each lattice grid. Moreover all its scaled output positions p/R lie within O_M(1/R) of S_i because the transverse output is fixed by the class. This geometry is valid regardless of whether the cell has rapidly vanishing weight; the normalization already absorbed that weight.
+
+Order different affine-span groups by nondecreasing rank and make their cores disjoint by deleting the intersection with earlier cores from the later groups. If a group of rank r_j is later than a group of smaller rank r_i, its scaled alpha-power mass on the smaller-rank core is bounded by O_M(R^r_i) times O(R^-r_j), hence tends to zero. This uses the maximum-atom estimate, not the mere weak convergence of differently dimensional laws. If the ranks are equal but the affine spans differ, the overlap of the two bounded cores within S_j shrinks to a neighborhood of S_i intersect S_j. This intersection is either empty or a strictly lower-dimensional affine subset of S_j. In the fixed-rank grid/jitter coordinates the alpha-power density of each component of the later group converges almost everywhere to an integrable density on S_j, dominated by the earlier exponential bound. The indicator of this intersection neighborhood tends to zero almost everywhere, so the discarded alpha-power mass tends to zero. If ranks are zero and spans differ, the two bounded cores are eventually disjoint. Thus for fixed M, all deletions between groups are negligible in scaled alpha-power mass. Within each same-span group its combined core is simply a finite union of its components' cores and preserves their internal overlaps.
+
+Remove nondominant cells as well (their individual scaled alpha-power mass tends to zero). For alpha>=1 use the triangle inequality for the ℓ_alpha norm and its continuity to compare the original sum with the disjoint-core approximation. For 0<alpha<1 use the pointwise inequality |x^alpha-y^alpha|<=|x-y|^alpha and subadditivity over finitely many deleted parts. Let R tend to infinity and then M tend to infinity. The disjoint cores make the power mass additive across groups; the within-group formula gives the claimed full limit. This argument proves the constant for every fixed finite order, but does not infer the order-infinity tie constant by exchanging limits. Exact intersections between different-rank cores may still affect a largest atom even when negligible for finite-order sums.
+
+**Same-span parity/refinement fixture.** Let t be a disjoint selector, q=1/p, and take
+```
+cell 0: t=0, x+y>=N;
+cell 1: t=1, x+y>=N, x-y congruent0 mod4.
+A=x-y, N a multiple of4.
+```
+Weight q^(x+y+t). Both cells have the same optimal reference segment, rank1, and same leading dimension, but L_0=2Z and L_1=4Z. Common lattice 4Z gives normalized projected interval [-1,1] measure1/2; both refined macro densities equal2. In cell0 the coarse even/odd probabilities are pi_e=1/(1+q), pi_o=q/(1+q), split equally over 0,2 and1,3 respectively. Cell1 occupies only class0. Its limiting weight is a_1=q pi_e/(2+q pi_e), since its extra selector factor is q and the unconstrained probability of class0 tends to pi_e/2; a_0=1-a_1. Thus the full class vector in order0,1,2,3 is
+```
+(a_0 pi_e/2+a_1, a_0 pi_o/2, a_0 pi_e/2, a_0 pi_o/2).
+```
+The theorem gives coefficient 2^(alpha-1) times the sum of powers of these four class probabilities. Adding the two cell power constants separately would omit the overlap at class0 and is wrong when alpha!=1.
+
+For an exact finite check, let m_j=|j|+2 max(0,ceil((N-|j|)/2)); summing the geometric tail in x,y shows that the relative output weight is q^(m_j-N)*(1+q [j congruent0 mod4]). For |j|<=N, there are N/2+1 class0, N/2 class2, and N odd positions. Outside this interval there are two tails j=±(N+k) with base q^k, k>=1, and multiplier1+q exactly when k is divisible by4. Hence the exact alpha power numerator is
+```
+B_alpha=(N/2+1)(1+q)^alpha+N/2+N q^alpha
+        +2q^alpha/(1-q^alpha)
+        +2[(1+q)^alpha-1]q^(4alpha)/(1-q^(4alpha)).
+```
+The normalized power sum is B_alpha/B_1^alpha and the maximum atom is (1+q)/B_1. Taking N large gives precisely the common-lattice group constant above. Notice that the class0 preference does not change the uniform macro law on the segment.
+
+**Exact controls.** For p=2,3,5,7, N=4,8,12,20,32,64 and alpha=1,2,3,4, independently sum the relative weights raised to alpha over j=-N-12,...,N+12 using the smaller-valuation lower-bound formula, and append the exact two geometric tails plus every-fourth-index tail correction. All96 rational numerators agree with the displayed bracket. All24 maximum-weight tests give1+q. In total120 exact comparisons match. The mixed-rank part is also consistent with the preceding rare two-cell fixture at alpha=2, where ranks2 and0 yield a tie and constants add to2+4q² despite the exact origin overlap. The general cross-stratum argument, not these checks, establishes the tied limit.
+
+**Transfer boundary.** This provides the previously missing leading coefficient for finite-order resource collisions/entropies under a verified common phase and exact supplied affine/congruence cells. It handles coincident arithmetic phases, distinct affine spans and nested rank strata without double-counting. It is not a proof that unrestricted arithmetic formula reachability is semilinear, or an intrinsic integer-complexity lower bound.
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
