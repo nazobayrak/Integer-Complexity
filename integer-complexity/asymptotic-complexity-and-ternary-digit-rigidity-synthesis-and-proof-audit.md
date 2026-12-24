@@ -3281,6 +3281,29 @@ If eta=1, H1=0 and H2=2/(3 gamma)>=2/3>5/9, contradiction to nonnegative H3. Oth
 **Current budget38 obligations.** Exactly sixteen of the above 24 peak groups remain in this conservative screen after removing the eight symmetric groups, with preliminary row counts as displayed. The generalized theorem is still at 39 terms (§17.57); none of these sixteen is claimed realizable, nor is the 40-term extension proved. The uniform first-four-equation obstruction and joint state pipeline are reusable for larger budgets, independent of numeric exponent gaps.
 
 
+17.59. High-constant early exclusion and two more budget-38 peak groups (24 December 2026).
+
+**Overlap audit at 34c659a5de3213c9c9d6ad4e3e933c3cb2dd5a43.** Checked THEORY.md, both topical indexes, canonical §§17.21,28–31,46,49–58, fixed-defect ranks, ranked residue windows, sparse-digit rigidity, ternary digit map and weighted normal form. Exact inverse-carry partitions and H support envelopes are prior; the new step is coefficient domination by the opposite constant, combined with exact partitions at this budget. Strict extension, not a 40-term theorem. Background: [Altman 1603.06122](https://arxiv.org/abs/1603.06122), [Altman–Arias de Reyna 2111.00671](https://arxiv.org/abs/2111.00671).
+
+**Early domination.** If the positive branch is F H under a chain altering only the constant, and H(0)=eta>0, then A_r>=eta F_r for every positive r. In particular no positive unit coefficient of F is possible at any position where A_r<eta. Do not extend this statement to arbitrary fractional coefficients of F.
+
+For (p,q;u,v)=(5,6;242,727), repeat the exact constant partition procedure of §17.54 in the seven rows of §17.58, in their original order. The canonical denominator multiset is (1,1,2,2,3,3,4,4,5,5); every row has exactly ten raw constant tokens including its outer chain, so no inverse carries. Enumerate the two nondecreasing denominator lists of sizes h,l, require the pair-sum multiset to be a submultiset of the canonical list and the remaining k0 tokens to supply the chain; the two constants must be <=1. The exact pairs, in row order, are
+```
+(1,241/243)
+(1,241/243)
+none
+none
+(1,240/243), (1,238/243)
+none
+none
+```
+The first/second states are (1,241),(4,229). Exact signatures for e<=2 fail, while every occupied coefficient in [s,2s) is 1/81, so at least four such indices are required. In rows one and five F is a unit-leading binomial with constant one, hence none of these positions can occur in F: eta>1/81. H can supply at most H(7,9)=3 or H(6,8)=3, respectively. In row two H(6,9)=2. F has budget two with constant one supplied by one token. It can have at most one early position with a strictly fractional coefficient: if its total raw count is at most three it has at most two positive tokens, including its monic leading unit, which cannot lie in the first interval; if it has four tokens then by §17.51 it is a product of unit-constant binomials, so all coefficients are integral. Thus F supplies at most one early position and H at most two. All seven rows fail.
+
+For (3,7;26,2107), the three rows of §17.58 have exactly six raw constant tokens including the chain. The canonical multiset is (1,1,2,2,3,3). The same partition replay gives (1,25/27) in row one, (1,24/27),(1,22/27) in row two, and none in row three. Both nonempty rows have F=X^r+1 with H support cap four. The first/second states are (1,676),(1,598) in L(z)={(i,j):2107i+26j=z,0<=i<=9,0<=j<=729}. For e<=2 all second-interval states are (1,676-78n), n=0,1,2,3, and third states (1,529-78m), m=0,1,2. The bound n<=e+1 follows from unique complementary partners among first-interval positions; m<=e since s has no partner summing to 3s in the strict interval. Consequently A_s=A_2s=A_3s=1/9 and every occupied coefficient in [s,3s] is 1/9. Since eta>=22/27>1/9, r>3s. H inherits s,2s,3s, all fractional; its positive constant and separate monic leading term give at least five support terms, contradiction.
+
+**Endpoint.** Fourteen of the sixteen peak groups of §17.58 remain. The universal theorem is still at 39 terms; none of the remaining rows is claimed realizable. The coefficient-domination test applies to arbitrary positive normalized branches, independently of numeric exponent gaps.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
