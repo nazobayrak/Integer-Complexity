@@ -2802,6 +2802,87 @@ The limiting scaled power constant is (1-q)^alpha/(1-q^alpha), and maximal const
 
 **Transfer boundary.** These results give sharp resource collision/guessing and optimal list-compression bounds when an arithmetic-tree state is described by the verified affine/congruence geometric model. They do not imply arbitrary formula states satisfy that model, nor imply an intrinsic integer-complexity or computational-complexity lower bound.
 
+
+## Finite resource-cell mixtures: rare-phase Rényi transitions and distinct typical versus worst-case rank (24 December 2026)
+
+**Overlap and literature audit at 56c1b5f932956252b41c94dde9b8927c93d85653.** Checked THEORY.md (b4dd72231570182099a9239cc7c40714882b5a3b), both topic indexes (b70933db8e5da7efa6a17394567de4e3cfd70a4a,4402ce55a2b2423c89ae5041231e53142ad81d1c), state/feasibility (959509a97cec8a9963960f4d73d6c201d4874a4a), divisibility/reconstruction (655bf4ce0c512a835a984ef9d64d4792ea0050bd), critical precision (e87f9c8d7b83156fd0c6e5e7a175d75a81e5030b), and canonical weighted proof (3843a39d2e14602694e25a8d521dd1b326e7e45f), especially the finite Presburger/rank-deficient cell decomposition, phasewise weighted growth, conditional resource local laws, Shannon information rank, and full Rényi/maximal-atom/list theorem. The prior finite-union theorem ranks components by total mass; the power-sum and maximal-atom laws concern individual cells. The strict synthesis below exhibits a different selection law for a mixed exact output distribution: a polynomially rare phase can dominate high-order collisions and worst-case concentration. Classical related work is [Wu–Verdú, Rényi Information Dimension (2010)](https://www.stat.yale.edu/~yw562/reprints/renyidim.pdf) for mixed discrete/continuous information dimension, and [Śmieja–Tabor, Rényi entropy dimension of the mixture of measures](https://ww2.ii.uj.edu.pl/~smieja/science/renyi.pdf) for fixed mixture weights. We use elementary finite-sum bounds and the previously proved cell asymptotics for *varying*, possibly vanishing mixing weights, not a priority claim for mixture entropy theory.
+
+**Setup.** Suppose the exact supplied geometric-weight resource model is a finite disjoint union of affine/congruence cells, with any rank-deficient affine equalities reduced exactly as in the thin-cell theorem. Fix a viable common congruence phase and reference ray R; discard cells empty on that phase. Assume each retained cell satisfies the earlier compact optimal-face and geometric tail hypotheses after its exact affine parameterization, with unnormalized mass
+```
+Z_i(R)=q^(R tau_i) R^d_i C_i [1+O(1/R)],  C_i>0.
+```
+For a fixed rational resource output A (on the original common ambient states), let r_i be the rank of A on cell i's reference optimal-face tangent, and p_i,R its exact conditional output law. By the preceding individual cell theorem, for alpha>0 finite and alpha!=1,
+```
+sum_p p_i,R(p)^alpha = R^(-r_i(alpha-1)) K_i(alpha) [1+o(1)],
+K_i(alpha)=[sum_c pi_i(c)^alpha] [int f_i^alpha] >0,
+max_p p_i,R(p) = R^(-r_i) K_i(infinity) [1+o(1)],
+H(p_i,R)=r_i log R+O(1).
+```
+Use output-lattice normalization and actual class distributions separately for each cell; no common lattice across cells is required for the exponent result. In particular different cells' output distributions may overlap, even fully, and the mixture is over disjoint underlying states, not necessarily disjoint output events.
+
+Let tau_* be the minimum tau_i, d_* the maximum d_i among cells with tau_i=tau_*, and C_* the sum of C_i over those cells attaining both. Let b_i=d_*-d_i for cells of minimal tau and a_i=C_i/C_*. Their mixing weights satisfy w_i=Z_i/sum Z_j=a_i R^-b_i[1+O(1/R)]; cells with tau_i>tau_* have exponentially small weights (up to a fixed polynomial). The full conditional output is p_R=sum_i w_i p_i,R.
+
+**Varying-mixture order law.** For every fixed alpha>0, alpha!=1, put
+```
+lambda_i(alpha)=alpha b_i+(alpha-1)r_i   (tau_i=tau_*),
+lambda_*(alpha)=min_i lambda_i(alpha).
+```
+Then
+```
+sum_p p_R(p)^alpha = Theta(R^-lambda_*(alpha)),
+H_alpha(p_R)= [lambda_*(alpha)/(alpha-1)] log R+O(1).
+```
+For alpha infinity,
+```
+max_p p_R(p)=Theta(R^-m_*),   m_*=min_(tau_i=tau_*) (b_i+r_i),
+H_infinity(p_R)=m_* log R+O(1).
+```
+In particular the selecting rank depends on the entropy order, even when only one cell dominates the total mass. For Shannon entropy the leading rank instead is
+```
+H(p_R)=(sum_(tau_i=tau_*,b_i=0) a_i r_i) log R+O(1).
+```
+This average need not be an integer. Higher-tau cells never dominate any fixed positive order under these assumptions; polynomially rare cells of the minimum exponential cost can dominate.
+
+Proof. For alpha>1 apply sum_i x_i^alpha <=(sum_i x_i)^alpha<=m^(alpha-1)sum_i x_i^alpha pointwise to nonnegative x_i=w_i p_i,R(p), where m is the finite cell count. For 0<alpha<1 the inequalities reverse with the same factor. Summing over p bounds the full power sum above and below by fixed positive constants times the sum of component power contributions. Inserting the individual cell law, each minimum-tau contribution has asymptotic a_i^alpha K_i(alpha) R^-lambda_i(alpha); larger-tau contributions are exponentially negligible. This yields the exponent and bounded logarithmic remainder. For infinity, max_i w_i max_p p_i,R(p) <= max_p sum_i w_i p_i,R(p) <= sum_i w_i max_p p_i,R(p), giving the asserted power. For Shannon, introduce the latent cell label I. The entropy chain identity sandwiches H(p_R) between sum_i w_i H(p_i,R) and that sum plus H(I)<=log m. The O(1/R) weight estimate for the surviving cells ensures replacement by a_i changes the log R term by o(1); all other components contribute o(1) to the rank term. This proves the statement without assuming asymptotic identifiability of the cell label.
+
+**Exact constant when one cell wins.** If precisely one component j minimizes lambda_i(alpha), then
+```
+R^lambda_* sum_p p_R(p)^alpha -> a_j^alpha K_j(alpha).
+```
+For alpha<1 use the single dominant summand as pointwise lower bound and subadditivity for the upper bound. For alpha>1 take the ℓ_alpha norm: it is at least the dominant component's norm and at most the sum by Minkowski; the other component norms are negligible in ratio. For alpha infinity, a unique minimizer similarly gives R^m_* max p_R->a_j K_j(infinity). When several components tie, their exact leading constant can depend on joint output intersections; the inequalities above remain valid, without assuming one may add all component collision probabilities or maxima. The exponent theorem describes a finite lower envelope of affine functions of alpha, and changes can occur only at pairwise crossings of these functions. In particular, near1 the surviving weights b_i=0 determine the minimum rank on the alpha>1 side and the maximum rank on the alpha<1 side, whereas Shannon uses their weighted average. This distinction agrees with the classical fixed-mixture intuition but also accounts for vanishing weights.
+
+**Exact two-cell resource counterexample.** Take nonnegative integer coordinates (x1,x2,x3,x4,t) with geometric weight q^(x1+x2+x3+x4+t), and two disjoint supplied affine cells:
+```
+cell H: t=0,x4=0, x1+x2+x3>=N;
+cell L: t=1,x1=x2=0, x3+x4>=N.
+A=(x1,x2).
+```
+All fixed equalities can be removed exactly; remaining variables have ordinary independent geometric weights with the indicated extra q factor for cell L. Both cells have reference optimal value tau=1 at scale N, the high cell has face dimension2 and output tangent rank2, the low cell dimension1 and output rank0. Its output is always (0,0). With common scaling factor T=q^N/(1-q), integrate the final coordinate in H. Every pair x1,x2 with sum s<=N has weight T; pairs with s=N+k, k>=1, have weight T q^k. There are s+1 such pairs. Define
+```
+S_N=(N+1)(N+2)/2+(N+1)q/(1-q)+q/(1-q)^2,
+B_N=q[(N+1)+q/(1-q)].
+```
+Then Z_H=T S_N and Z_L=T B_N, the latter from the ordinary two-variable geometric tail with the t=1 factor. Thus w_L~2q/N, while w_H->1. On the common output the relative weight at the origin is 1+B_N; elsewhere it is the high-cell weight only. For every real alpha>0 the exact power sum is
+```
+sum_p p_N(p)^alpha =
+ [(N+1)(N+2)/2 - 1
+  +(N+1)q^alpha/(1-q^alpha)+q^alpha/(1-q^alpha)^2
+  +(1+B_N)^alpha] /(S_N+B_N)^alpha,
+max_p p_N(p)=(1+B_N)/(S_N+B_N).
+```
+It follows that
+```
+0<alpha<2: sum p_N^alpha ~ 2^(alpha-1) N^(-2(alpha-1));
+alpha=2:   sum p_N^2 ~ (2+4q^2)/N^2;
+alpha>2:   sum p_N^alpha ~ (2q)^alpha N^-alpha;
+max p_N ~ 2q/N.
+```
+In the tie case alpha=2 the cross at the origin is lower order; this is verified by the exact formula, not inferred from disjointness of outputs. As predicted the two lines are lambda_H=2(alpha-1) and lambda_L=alpha. The Shannon entropy grows like2 log N+O(1), while min-entropy grows like log N+O(1). Thus the rare cell, with mass tending to zero, changes the strongest concentration scale by an entire power of N. For fixed allowed missing mass, however, the optimal output list still has the high-cell scale N^2: total variation distance from the high-cell law is at most w_L, and its normalized triangular density2 on a region of area1/2 gives capture curve min(2s,1) for list size k/N^2->s. The example sharply separates typical list information from worst-case atom information in a supplied arithmetic-resource model.
+
+**Exact count controls.** For p=2,3,5,7 and N=1,2,4,8,16,32, independently enumerate the low cell by summing the split counts at x3+x4=N+u for u=0,...,12 and append the exact arithmetic-geometric tail; all24 scaled normalizers agree with B_N. For alpha=1,2,3,4 enumerate each output pair x1,x2>=0 with x1+x2<=N+12, integrate x3 by its geometric lower-tail threshold, and add the independently obtained low-cell mass to the origin before raising to the power. Append the exact high-cell arithmetic-geometric tail beyond N+12 for each alpha. All96 rational power numerators match the displayed bracket; all24 maximum-weight checks agree with1+B_N, with exterior tail strictly decreasing. Total144 exact checks. These validate the explicit fixture, whereas the general order law follows from the exact cell asymptotics and finite-sum inequalities.
+
+**Transfer boundary.** This applies to finite disjoint exact affine/congruence resource descriptions, even when their resource outputs overlap and individual cell dimensions differ. It provides a warning for pruning apparently rare phases using only total mass: such pruning can lose the dominant collision or worst-case output weight. It is not a claim of arbitrary formula reachability being Presburger, nor a new literal-one complexity bound.
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
