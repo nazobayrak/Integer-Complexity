@@ -2174,6 +2174,86 @@ The 37-term universal endpoint remains unchanged until both are closed. No fixed
 
 
 
+
+17.44. Effective degree-one auxiliary stability and full defect-closure self-similarity (24 December 2026).
+
+**Overlap and primary-literature audit at 65a425be543e9296f94a74307e58e53d977f2e79.** Checked THEORY.md, integer-complexity index, canonical §§17.22–25,36–40, ordinary §§13,15,18–19, fixed-defect rank shells, ranked-residue-window-counting, canonical digit map and weighted normal form. The existing auxiliary §17.40 proves the full well-order but explicitly leaves closure self-similarity open. Altman [1310.2894](https://arxiv.org/abs/1310.2894) proves ordinary defect well-ordering; Altman–Arias de Reyna [2111.00671v6](https://arxiv.org/html/2111.00671v6), Theorems 1.8, 1.11, 1.15 and 1.18, establish ordinary ternary self-similarity, expression closure, stable closure and degree-one stability. Those results are published for ordinary literal-one complexity. The following is a separately proved binary analogue for the auxiliary successor/multiplication grade used in our exact support envelope. It yields a direct effective cutoff and the complete closure shift identity, not another proof of the published ordinary results or of a dyadic complexity conjecture.
+
+Use ell(n) charging one per successor and zero per product/one, ell_st(n)=min_j(ell(2^j n)-j), d_st(n)=ell_st(n)-log_2 n, c=log_2(4/3). Radial stability is attained with effective cutoff by §17.25; ell_st(2^j n)=ell_st(n)+j for j>=0, and stable grades add subadditively under multiplication by taking stabilizing shifts independently.
+
+**Effective degree-one lower bound.** For every pair of positive integers a,b there is a computable K such that for all k>=K,
+```
+ell_st(ab)+k+1 <= ell_st(b(a*2^k+1)) <= ell_st(a)+ell_st(b)+k+1.
+```
+In particular when ell_st(ab)=ell_st(a)+ell_st(b) these bounds coincide exactly. This includes a=1 and arbitrary b, so
+```
+ell_st(b(2^k+1))=ell_st(b)+k+1
+```
+for all sufficiently large k, with no stability assumption on the initial b. If a and b are already stable and the stable product cost is additive, then the equality holds for the ordinary grade too and for every radial shift of the resulting number.
+
+The upper inequality holds as soon as k reaches a's stabilizing shift: construct a*2^k+1 by one successor from its stable optimum, multiply by a stabilizing multiple of b, then subtract that exterior shift in the stable grade. For the lower bound, strip exterior factors from b: b=2^r b_0 with b_0 odd, and work with n=b_0(a*2^k+1), which is odd for k>=1. Stable costs and all claims change by exactly r upon restoring b. Set
+```
+D=d_st(a)+d_st(b)+1,
+Q=floor(D/c), U=U(Q) as in §17.25,
+C_0=2^Q-1,
+B_0=floor(log_2 b_0), A_0=floor(log_2(a b_0)),
+E_0=U+B_0, C_1=U+A_0+C_0+E_0.
+```
+For example a valid k cutoff is the maximum of 1, the stabilizing shift of a, and
+```
+1+max(B_0, Q E_0+C_0, C_0+E_0+max(C_1+Q,U+B_0+1)).
+```
+This intentionally conservative cutoff is only a theorem of the auxiliary grade. The constants Q and the stabilizing shifts can be computed with the exact integer comparisons of §17.25. No claims of practical optimality for this cutoff are made.
+
+**Proof by a separated binary block and one dominant slot.** Choose a stable-optimal representation of some radial multiple of n; its defect is <=D by the upper inequality, since log_2 n = log_2(a b_0)+k+log_2(1+1/(a 2^k)). Express it as a product-region forest of at most Q corrected nodes by §17.23. Strip its top exterior binary power as in §17.25, giving M=2^h n with h<=U, and a supplied grade J_M whose defect is exactly d_st(n). In particular J_M-h=ell_st(n). The remaining forest has nonnegative phase exponents e_v and expands into at most 2^Q raw binary tokens, including the full-ideal token at S=sum e_v. Every ancestor-path ideal is also present. Every initial token is an ancestor of a final binary digit (carrying merges two tokens into one), at most C_0 positions higher: each carry decreases the total token count.
+
+At k>B_0 the two blocks 2^h b_0 and 2^(h+k) a b_0 in M have disjoint binary supports. Every raw token exponent must therefore either be at most E_0 (if it becomes a low digit) or at least k-C_0 (if it becomes a high one). In particular every path-ideal token has this dichotomy. If all path tokens were low, each e_v<=E_0 and the full-ideal token S<=Q E_0; all raw tokens are no higher than it. But at least one final high token has position >=k and hence an ancestor raw token >=k-C_0, contradicting k>Q E_0+C_0. Thus there is a high path token. Choose the first vertex v on such a path for which the path becomes high; the preceding path sum is low (or zero). Its exponent e satisfies
+```
+e>=k-C_0-E_0,     sum_(w!=v)e_w <= C_1,
+```
+since S is no larger than the highest actual bit position h+k+A_0. This is a single dominant slot, with all other phase exponents bounded independently of k; no probabilistic separation hypothesis is used.
+
+The raw forest expression is multiaffine in 2^e and may be written
+```
+M=2^e A+B,      A,B positive integers.
+```
+All raw tokens not using e have exponent <=C_1, so B<=2^(Q+C_1). Also the low block 2^h b_0 is <2^(U+B_0+1). The cutoff guarantees min(e,k)>max(Q+C_1,U+B_0+1). Compare the two expressions for M modulo 2^min(e,k); both lower terms lie in its nonnegative residue interval, hence
+```
+B=2^h b_0,      A=2^(h+k-e) a b_0.
+```
+The second identity follows by subtraction. The exponent h+k-e may be negative but the displayed A is a positive integer; A and a b_0 belong to the same radial binary orbit, so ell_st(A)=ell_st(a b_0)+h+k-e.
+
+Let L be the number of vertices on the ancestor path to v, including v. The coefficient A of 2^e in the forest ideal expansion has a supplied expression with exactly J_M-e-L successors: force the inclusion of every vertex on that path, dropping its corrected +1, retain every other subtree/correction and every other binary phase, and remove the variable factor 2^e itself. In arithmetic expression language this replaces the L path corrections by their leading operands and leaves a product forest of all off-path corrected subtrees times the fixed binary powers on the path. Every off-path corrected operand is unchanged, as the selected vertices are an ancestor-closed ideal. Consequently
+```
+J_M >= e+L+ell_st(A) = ell_st(a b_0)+h+k+L.
+```
+As L>=1, subtracting h proves the stable lower bound for n. Restore b's exterior power 2^r to get the claimed bound for b. When the upper and lower costs agree and a,b are stable, the same upper expression costs exactly the stable grade without any initial shift of b; ordinary complexity equals that grade. Stability of the product then gives all further radial shifts. This proof uses the exact forest and bounded-carry state already established, not a transfer from the ordinary ternary degree-one theorem.
+
+**Exact stable closure and derivative identity.** Let E={d(n):n>=1} and E_st={d_st(n):n>=1}. The following complete analogue of the ordinary stable closure theorem holds:
+```
+closure(E)=closure(E_st)=E_st+Z_(>=0)=E+Z_(>=0),
+(closure(E))'=closure(E)+1,
+(closure(E))^(j)=closure(E)+j     for every finite j>=0.
+```
+Here prime denotes the topological derived set in R, not a number-theoretic prime. Moreover the common closure is precisely the set of supplied expression defects.
+
+First prove the upper containment and the stronger shift restriction on accumulation points. For any convergent sequence of distinct actual auxiliary defects in a bounded cap, choose optimal normalized product-region shapes, q<=Q fixed after subselection, ignore the exterior binary phase (it does not change the defect), and take each internal exponent along a further subsequence either fixed or tending to infinity. There are finitely many shapes and slots. At least one internal exponent diverges, because otherwise the supplied defect would be eventually constant. Its corrected operand and every corrected ancestor's operand diverge, so each corresponding charge 1-log_2(1+1/E_v) tends to one. Let L>=1 count this ancestor-closed set of divergent-operand vertices, not just the vertices with divergent exponents. Every remaining corrected vertex has a completely fixed subtree. The sum of its charges over all remaining vertices is the supplied defect of the product of the remaining maximal corrected subtrees: their descendants are included exactly once and their fixed operands and costs are unchanged. If no remaining vertices, take the unit expression of cost zero. Thus the limit is L plus the supplied defect of a finite expression. Every supplied defect equals a stable defect plus a nonnegative integer, since its supplied successor count minus the attained stable grade is a nonnegative integer. The same is true of every actual defect. Therefore
+```
+closure(E) subset E_st+Z_(>=0),
+(closure(E))' subset E_st+Z_(>=1).
+```
+For the derivative, one may use a sequence of distinct points of E approaching any accumulation point of its closure, since E is dense there. The argument for a closure point which is already in E requires only the actual-to-stable integer difference.
+
+Conversely fix any stable defect d_st(b). The effective degree-one result with a=1 constructs, for all sufficiently large k, actual stable defects
+```
+d_st(b(2^k+1))=d_st(b)+1-log_2(1+2^(-k)).
+```
+They are distinct and increase to d_st(b)+1. Hence E_st+1 is contained in the derived set of its closure. A derived set is closed, so closure(E_st)+1 is contained there as well, in particular in closure(E_st). Induction gives E_st+Z_(>=0) subset closure(E_st), and E_st subset E because every stable value is attained at a radial multiple. Combining the containments yields equality of closures and the exact first derivative shift. Translation commutes with taking derived sets, so all finite derivative layers follow. Also E_st subset E subset E_st+Z_(>=0) gives the claimed equality with E+Z_(>=0). Finally every supplied defect is a stable defect plus a nonnegative integer, and conversely choose a stable-optimal expression at an attained radial multiple of b and multiply it by any number of copies of the supplied expression for four with three successors. Each copy contributes defect 3-log_2(4)=1. Thus every stable defect plus arbitrary nonnegative integer is itself a supplied expression defect. This gives the expression-closure equality. It also recovers the two-band derivative computation in §17.38 without its explicit classification, and explains the exact integer rank cuts in §17.40.
+
+**Finite controls.** Independent proper-divisor/successor DP through 524288. For 1<=a,b<=64 with d(ab)<2 and ell(ab)=ell(a)+ell(b), test every k>=1 for which b(a*2^k+1) is within that range. All 12,053 outputs satisfy the claimed upper bound and have ordinary defect <3, hence are stable by §17.37. 11,809 already attain the eventual exact formula on these small k; the 244 exceptions are all at k<=5 (one at a=1,b=35,k=5, n=1155, grade12 vs supplied13). Separately for b<=2048 with d(b)<2 and a=1, all 3,336 controls are stable and 3,300 already attain the eventual formula. These early exceptions are retained: no finite empirical cutoff is asserted. The rigorous effective cutoff above, which is intentionally much more conservative, proves eventual exactness; the shift proof establishes the entire auxiliary closure. The stated quantities are not intrinsic ordinary C(n) or reuse-enabled addition-chain lengths.
+
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
