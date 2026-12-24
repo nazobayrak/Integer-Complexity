@@ -3943,6 +3943,68 @@ b,k0,x,y,h,l,M1,M2,eCap      pairs  states
 Totals 16 rows,27 pairs,341 states. Only e=2,3,4 survive in this final list. Replay uses exact J through budget7, exact E as in §17.72, and the new transition S/U caps above; all counts are symbolic resource-state enumerations. These remaining states are not claimed feasible. Two peak groups remain; universal 39 terms is still the established endpoint.
 
 
+17.77. Full pair-sum trinomial price, recursive binomial closure and exact three-token coefficient sieve (24 December 2026).
+
+**Overlap audit at 15f2365d10ba6ea6a7d24f0bb51c159ae23760e2.** Checked THEORY.md, both indexes, canonical §§17.31,46,51,54–56,62–63,69–76, fixed-defect ranks, sparse-digit/cube rigidity, ranked-residue counting and weighted normal form. Section 17.56 supplies the small-cardinality full pair-sum inheritance and §17.76 the joint E/S/U and weaker trinomial price; neither used all pair-sum coefficients in a trinomial residual, or exact positive-coefficient raw partition bounds for its two/three nonleading tokens. The following strict synthesis reduces 20/223 to two rows and eighteen exact joint states. No endpoint or fixed numerical exponent claim.
+
+**Full pair-sum trinomial price.** Retain §17.76's 20/223 notation, e=2,3,4, and a unit-constant trinomial F with other constant eta=u/3^d<=19/27. In these ranges every forced ordered first-interval pair sum y in [2s,3s) has n(y)<=e+1<=5, hence A_y=(9-n)/9>=4/9. At any early position x, the directed cross at x+y from (x,y) is 18(9-n)>=72>60. Therefore A_(x+y)<1. The leading token of F cannot be at any of these y: it would combine with an early unit exclusive to H (at least one exists because F's other positive support contains at most one index once the leading is not early). Section 17.76 already excludes the leading at an early position and bounds any other early coefficient lambda by 1/3.
+
+If the small token is not early, every early unit is inherited and at most one forced pair-sum coefficient is altered directly; no shifted term starting >=2s can contribute below3s. If the small token is early, H's early mass is >=e+M(eta) as in §17.76, and the only possibly altered forced pair sums are its sums with the e+1 early positions. Each diminishes by at most1/3, remains positive fractional, and loses at most two canonical digits: for n=1,2,3,4,5 use A_y=8/9,7/9,6/9,5/9,4/9 with lower bounds after subtraction 5/9,4/9,1/3,2/9,1/9, respectively. The respective loss caps are 2,1,1,2,1, using the minimum digit mass in each interval up to A_y. At e=2 the exact signature has five forced pair positions with n=1 twice, n=2 three times; their total mass is17, and the top three losses sum to five. At e=3 the prior six exact signatures have total forced-pair mass >=17, with at most four altered positions (loss<=8). At e=4 use only 2s and the four s+z positions, combined mass>=13 and combined mass after arbitrary subtraction <=1/3 at each position at least 2+4=6. Counting a later leading token of H distinct from its retained fractional pair coefficient gives the necessary positive raw mass:
+```
+e=2: min(17,15+M(eta))
+e=3: min(18,13+M(eta))
+e=4: min(15,11+M(eta)).
+```
+This proof uses the actual pair-state bounds even in a nested branch: removing constant additions and unit binomials leaves a nonnegative polynomial with these inherited coefficients and coefficientwise positive part <=A.
+
+**All binomial modes now excluded.** Apply root backtracking to every §17.76 surviving binomial-opposite state. At each (b,D,t,c,e) require D-t>=W(e), U>=e+1 and E>=e+1. At additive/unused transitions preserve the same requirement, allowing zero-constant states conservatively with D>=W(e). At a product apply the joint unit envelope, and for two strictly subunit constants impose the exact cross price of §17.75 <=7/9. If a factor is a monic binomial or saturated all-unit-binomial product, reject a subunit binomial; peel the unit factor(s) as in §§17.56,75, passing the complete inherited requirement to the opposite child. The small-e forced-pair inheritance follows from the cross 18(9-n)>60 just proved. For a unit-constant trinomial child impose the new full pair-sum price on the opposite. Other product transitions may be retained without further claims. Budget decreases at every recursive step. Exact J/E/S/U and rational comparisons give 157 memoized states, none with an admissible surviving root among the required binomial-opposite states. For clarity, using the preceding weaker trinomial price leaves seven intermediate states, built only from unit-constant trinomial products of b6,D30 or36,t2,c2/3 or b7,D39,42,48,t3,c19/27 and their two one-token parents. All their opposite children have insufficient positive mass for the strengthened price. Thus every top-level binomial is eliminated.
+
+Applying the new price also at nonbinomial top branches reduces the §17.76 341 states to 156 in five rows/twelve constant pairs. All have one unit-constant factor F with raw count D=3,4,5,6,8 and budget <=3; after orienting F first, the opposite constant eta<=19/27. A D6,t1 budget-three unit-constant factor must be a product of a unit binomial and D3,t1 unit-constant trinomial (outer addition D<=5; the positive products must split 2*3 and constants multiply to one). Peel its binomial then use the stronger trinomial price: the opposite raw mass is <=13 in those rows, so it fails. D8 saturation was already covered by binomial peeling. This leaves D3,4,5.
+
+**Exact e=2 pair-state fixture and finite raw-token sieve.** Here the only signature passing the fourth-state screen is m=1, complement counts (1,2), other counts (2,2), third state (4,31), fourth (0,12). In units of s, the intermediate indices are exactly z1=4/3,z2=3/2: the self-pair at 3 requires z2=3/2, and the single pair at 4-z1 requires 2z1=4-z1. The five distinct forced pair positions below3 are 2s,2z1,s+z1,s+z2,z1+z2, with A coefficients 8/9,8/9,7/9,7/9,7/9. Also A3=4/9,A4=0.
+
+For unit-constant F of D4 (at most three positive raw tokens), a leading token at an early position is impossible unless all three early positions are in F, each with one token. The lead is at z2. The cross of the lead with each other early position gives 1+lambda(1-2eta)<=7/9; if eta<=1/2 this fails, and for eta19/27 or2/3 the reciprocal lambda must be one (the required lower threshold exceeds1/3). Thus all three coefficients of F are one. H has three early coefficients 1-eta. At eta19/27 they contribute mass12 and H2=8/9-(1-eta)=16/27 contributes mass4, exceeding its raw cap13. At eta2/3 the two doubled positions 2s,2z1 have H mass3 each, and all three distinct pair positions H mass1 each, in addition to early mass3, exceeding its raw cap10. All other retained eta<=1/2. For D5,t1 at budget3 the only root is a unit addition over the saturated D4 budget-two zeroed child; hence F=1+X^r(X^a+alpha)(X^b+beta) with positive exponents a,b and reciprocal alpha,beta. A leading position early requires all three early positions covered and a=b to merge the four terms to three; the middle collision would give 2z1=s+z2, impossible. If its leading is late yet all three early positions were covered, they would be the three nonleading exponents s,z1,z2 and the leading exponent z1+z2-s<2s, contradiction. D4 with leading late covers at most two early positions. It follows that an early H unit is exclusive to H and no leading term of F lies in the five forced pair positions by the full-pair cross test above. A leading term at3s is impossible by A4=0 and H_s>0. For D3 the earlier proof gives these same conclusions. Thus all contributions from F below/at3s outside its constant use at most k=D-2 raw nonleading tokens, each a reciprocal power.
+
+The following exact sieve uses **only necessary coefficients**. For cap C on the other factor's positive raw mass, enumerate distributions of at most k raw F tokens among the three early indices with sums f0,f1,f2. Put h_i=1-eta f_i, require 0<h_i<=1 and f_i<=1. If eta has canonical mass m and reduced denominator exponent d, all denominators j of these early raw tokens can be bounded by floor((C+k*m-1)/2)-d. Proof: eta f_i+h_i=1 is a positive sum of at most C+k*m reciprocal tokens (expand eta canonically). Every expansion of one of that length is obtained by inverse ternary carries and has deepest denominator <=floor((C+k*m-1)/2). One raw product uses eta's deepest canonical digit, giving the bound on j.
+
+For the five forced pair positions define the rational bases B_y by subtracting the appropriate early cross from A_y: for a diagonal subtract f_i h_i; for a distinct pair subtract f_i h_j+f_j h_i. The coefficient of H there equals B_y-eta F_y, with F_y itself an optional sum of remaining raw tokens. At any y let B_y be positive with reduced denominator exponent d_y, mass w_y. For a choice of at most t additional tokens its exact expansion B_y=H_y+eta F_y gives each added token denominator j<=d_y+floor((C+t*m-w_y)/2)-d by the same inverse-carry argument. If B_y=0 no added token is allowed; reject negative coefficients. This establishes finiteness without bounding exponents or approximating rational comparisons. Enumerate pair choices at 2s first. Denote the selected F,H coefficients there by F2,H2. Then
+```
+H3=4/9-f0 H2-f2 h2-F2 h0
+```
+where subscripts 0,1,2 on f,h refer to the three early indices, and H3 to coefficient at 3s. There are no other contributions: F3=0 from A4=0, all earlier support below2s is known, and above2s only index2s can combine with a positive index >=s to reach3s. A4=0 further imposes:
+```
+F2 H2=0,  f0 H3=0,
+F_(2z1)=F_(s+z2)=0,
+f1 H_(2z1)=f2 H_(s+z2)=0.
+```
+The last equalities are necessary because 2z1+z1=4s and (s+z2)+z2=4s. At the forced pair choices track total additional nonleading tokens <=k minus those already used; dynamic programming stores least H canonical mass for each used count and flag for a positive fractional pair/third coefficient. Include all early h_i and H3 masses; if the flag is set require a separate monic leading token. Raw H mass must dominate this sum. Unassigned F tokens may go to any other possible exponent, so passing is still necessary only.
+
+**Exact finite controls.** Use BigInt rational numerator/ternary denominator, deduplicated token denominator assignments in sorted order, and the above finite maxima. At e2 the D4/5 residual rows give the following (eta,k,C) maximal-cap fixtures, all rejected:
+```
+19/27 and 11/27   k=2,3  C=13
+2/3              k=2,3  C=10
+10/27            k=2 C=6, k=3 C=10
+2/27             k=3 C=4
+1/3              k=2 C=5, k=3 C=7
+1/27             k=3 C=4
+```
+The numbers of admissible early assignments with early mass <=C, in this order splitting the paired constants and k choices, are 70,206,70,206,70,261,1,37,1,10,44,1; none gives even the restricted nonnegative coefficient/mass state. For D3 (k=1), the complete same sieve at eta19/27,11/27 with C=29 requires H mass >=22, and at eta2/3,C=22 requires >=21. This improves the full pair-sum price but remains only a necessary partial reconstruction.
+
+For e3 D4/5 residuals the opposite raw cap is <=4 except eta1/3 or1/27 with cap<=5. If the leading of F is early, all four early positions must be in F, hence D5 with each a single token. Every distinct early-pair coefficient is <=7/9 (directed cross>=162 and bounded L), so as in the e2 argument all F coefficients must be one for eta19/27 or2/3; eta<=1/2 is impossible. Eta19/27 gives early H mass16; eta2/3 gives four early units but H2=5/9, exceeding cap4. If the leading is late, F has at most three nonleading tokens, leaving an exclusive H unit, so no F coefficient can be one at an early position. Any overlap forces H_r=1-eta F_r to be a positive fractional coefficient with mass>=2: for eta<=2/3 it exceeds1/3; for eta19/27 the only possible positive single reciprocal power would be1/3, requiring F_r=18/19, not ternary rational. Thus cap4 forces no overlap, and then H2>=8/9-eta>0 in addition to the four early units. For eta1/3 or1/27 an overlap forces H_r>2/3 with mass>=3, exceeding cap5, and with no overlap H2>=5/9 is positive fractional of mass>=2 requiring a later leading. These eliminate all e3 D4/5 states. No such e4 states remain after the previous joint sieve.
+
+**Remaining states.** Only the following two row classes remain (ordered F first, constant one and D_F=3,t_F=1):
+```
+b,k0,x,y,h,l,M1,M2,eCap  eta        e : D_H
+1,1,2,6,1,3,4,16,7      19/27     2 : 25,26,28,32
+                                   3 : 21,22,24,25,26,28,32
+                                   4 : 20
+                         11/27     2 : 28,32
+2,2,2,5,1,2,4,16,7       2/3      2 : 24
+                                   3 : 18,20,24
+```
+These are eighteen states, not realized examples. The full 20/223 peak remains open, but the binomial, D4, D5, D6 and D8 top modes are now excluded. Two peak groups remain toward the universal 40-term statement; the universal 39-term theorem is unchanged.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
