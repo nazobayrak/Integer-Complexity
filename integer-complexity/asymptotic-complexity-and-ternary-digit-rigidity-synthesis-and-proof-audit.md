@@ -5886,6 +5886,108 @@ After these tests the 37 remaining groups contain 1657 positive rows (including 
 The alternative counts are structural necessities, not attainable witnesses. The next tasks are to finish direct constant partitions for the 105 high-count rows and sharpen actual-count terminal/profile tests. Universal41 remains the established theorem; the 42-term extension remains open. No fixed numerical exponent was solved.
 
 
+
+17.114. Divisor-scalar contraction completes all high-count partitions; scaled support and reciprocal prefix roots (24 December 2026).
+
+**Overlap and literature audit at b322ed2ca5fc9cbd2fd7b89bf171c6d7da456e57.** Checked THEORY.md (194bafdeee5fcddb1a8e70826716db4f8030ef1c), both indexes (b70933db8e5da7efa6a17394567de4e3cfd70a4a, 4402ce55a2b2423c89ae5041231e53142ad81d1c), this canonical proof (9d3d0e266ad51c1aa0bcac35465eee28129aa80d) especially §§17.31,51,55–56,68,72,76,79–81,89,99,106–113, weighted normal form (533d2eaf0982485a8dce8010679e6960b6f02717), fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6), ranked residues (1432b8b7ea4df15b918179b1df49deea418edafa), sparse-digit chambers (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), canonical ternary map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), and state feasibility (959509a97cec8a9963960f4d73d6c201d4874a4a). Prior §17.107 proves pure-scalar contraction, direct divisor factorization and the 80/241 two-interval support price; §17.111 gives the canonical carry-split transducer and §17.113 retains a specific high-constant symmetric row family. The strict synthesis below extends scalar contraction to arbitrary rational targets, completes every previously skipped constant partition, extends saturation mass pricing to any saturated child budget, and treats the high-constant e=0 binomial position separately, closing four more groups. Published context [Altman](https://arxiv.org/abs/1603.06122), [Altman–Arias de Reyna](https://arxiv.org/abs/2111.00671). No fixed numerical exponent or unconditional general weighted-tree result is asserted.
+
+**Divisor-scalar contraction for rational targets.** At a product F H, let h,l be their positive raw constant counts, gamma,eta their constants in (0,1], and k>0 the outer chain's paid constant token count. Its total constant c satisfies c=gamma eta+delta with delta a k-token positive ternary scalar. At n prescribed first-interval coefficients equal to lambda=u/3^d in reduced form, an exclusive coefficient of H must be lambda/gamma, a ternary rational in (0,1]. Thus gamma=v/3^j belongs to the finite eligible set
+```
+v | u,   0<=j<=d,   lambda<=v/3^j<=1.
+```
+Indeed both numerators are prime to three, so divisibility is necessary and sufficient for the quotient to remain a ternary rational, and j<=d follows from v<=u and gamma>=lambda. The symmetric eligibility holds for eta when F has an exclusive coefficient. If S_F<n, H must have at least n-S_F exclusive target positions, so gamma is eligible. If S_H<n, eta is eligible. When both strict inequalities hold, both masks are necessary simultaneously. The S bounds must be valid for exact constants or valid upper bounds on first-interval support; they need not be attained.
+
+For one required eligible gamma, enumerate only this finite set, with the usual raw h-count mass/parity compatibility. Write b=s3(v), the digit mass of its collected constant. Multiplying gamma's canonical b tokens by any l-token raw representation of eta gives b*l reciprocal tokens of sum gamma eta. Therefore the canonical carry-split DAG of §17.111 may use (m,k)=(b*l,k) instead of (h*l,k). For each resulting numerical residual r, divide r/gamma and keep eta in (0,1] with exact raw l compatibility, sum and other target tests. Conversely if this quotient passes and gamma is compatible with h, multiplying any h-token and l-token representations realizes h*l reciprocal product tokens with the required sum, and the k-token complement realizes c. Thus the contracted enumeration is **exactly** the full numerical constant partition restricted to the required eligible mask. It does not claim subtree feasibility. In particular pure gamma is b=1, recovering §17.107. If both masks are required, try the finite eligible pairs and directly check positive delta=c-gamma eta for its mass/parity. If neither mask is forced, use the full carry split and direct divisor factorization; no exclusivity is imposed. This generalizes contraction without assuming a pure target, and is valid also when both child constants have several canonical digits. In base3 the crucial denominator/numerator cancellation test is exact, and the claimed enumeration does not assume an efficient algorithm for factoring arbitrary integer numerators.
+
+**Controls.** For c with reduced denominators 3 through27, targets 1,1/3,2/3,4/9,5/9,2/9, h,l=1,2,3 and k=1,2, compare the full numerical carry-split/direct-divisor enumeration filtered by each of the three masks (gamma required, eta required, both) against the contracted enumeration above. All 5508 exact pair-set comparisons agree, of which3672 have nonpure target. The proof establishes equality at all raw counts.
+
+**All formerly unpartitioned rows settled.** Section17.113 retained exactly105 unpartitioned high-count positive rows. For each retained shape compute the minimum n=e+1 among its passing simultaneous lower-vector comparisons using its original J support/mass cap, then impose precisely the masks forced by H1<n and H2<n. There are76 both-mask,26 one-mask,3 neither-forced rows. The contracted complete enumeration plus the target sum check produces207 actual row/constant pairs; the constant-specific S/P product envelope leaves four (two rows). The result by peak is
+```
+p,q;u,v          previously unpartitioned rows    surviving rows/constant pairs
+4,5;80,241                     90                    0 / 0
+5,6;242,727                     7                    0 / 0
+3,5;20,223                      4                    2 / 4
+3,5;26,191                      1                    0 / 0
+3,5;23,151                      3                    0 / 0
+```
+For 80/241 every required early count is at least11, and no skipped row has both child H caps >=11. Both-mask rows have pure constants (target1/27) and outer k<=2; c has mass8, so the product of two pure constants plus k tokens cannot suffice. The one-mask rows contract to a single collected scalar times the other's raw count. The 242/727 skipped rows all have both masks at target1/81 and k<=2, whereas c=242/243 has mass10; none can pass. This peak has no other modes after the earlier sieve, so is closed completely. The three 23/151 rows have neither mask forced, and the full length25 carry split is computed without restriction; hence this completion does not rest on an assumption of pure constants.
+
+The only four pairs have (3,5;20,223), rows (b,k,a,y,h,l,S,T,eCap)=(1,1,1,9,1,27,2,8,2) or (1,1,3,7,3,9,2,8,2), gamma=1, eta in {19/27,11/27}. The exact joint lower vectors require e=2. The support-two factor is a unit binomial irrespective of its raw constant multiplicity. The strict pair-sum and 2s,3s,s+z position prohibitions and the exact e2 inherited profile of §17.56,76 hold independently of child budget: after stripping, H requires at least23 positive raw tokens and three exact early units. Thus enumerate all actual J_y(E,l) with E within original cap and E-l>=23 and use exact P(H;1). For the first row the only such state is E=64, P=2 for both constants; for the second row E=32, P=2 for both. All four fail. Hence **no unpartitioned row remains anywhere**; the positive row count falls by105, without deleting any previously processed row. The remaining groups have fully enumerated necessary constant pairs.
+
+**80/241 multibinomial mass extension.** At this peak c=80/81,k<=7 and e>=10. As in §17.107, any actual residual gamma eta is >=1/81. For each shifted early position y=s+z, with n_y ordered early pairs (between2 and6), the original A_y=(1+3n_y)/27, and the positive-positive contribution from F H is <=n_y lambda^2/(gamma eta)<=n_y/9, strictly smaller. Thus each of the e shifted positions as well as e+1 early positions requires a direct positive coefficient in at least one factor. If the actual support caps are S_F,S_H, necessarily S_F+S_H>=2e+3. For n=e+1 target copies, use exact actual-count S_F^early,S_H^early and the required P(H;lambda/gamma)>=max(0,n-S_F^early) and its symmetric counterpart.
+
+If F is saturated at budget b, D_F=2^b,t_F=1, it is a product of b reciprocal binomials, and its pure constant gamma is a reciprocal power. If gamma eta>lambda, every constituent's direct early shift would supply at least gamma eta, so *every* constituent exponent is >=2s. This makes F absent throughout [s,2s) and requires all n early pure target copies from H. Further, below3s only single constituent shifts can contribute to direct F terms, at at most b positions. No F positive-positive cross with H can reach a shifted position strictly below3s. Thus H inherits all e+1 early terms and at least e-b shifted terms, at their values divided by gamma. The same conclusion with b replaced by1 holds for any support-two factor with pure gamma and opposite eta>lambda, regardless of its budget. If e>b, at least one shifted coefficient >=7/27 is inherited, forcing gamma>=1/3 because H coefficients are <=1 and gamma is pure. All inherited early/shifted coefficients are then fractional (the shifted values are (1+3n_y)/27, so division by1 or1/3 cannot produce 1). A separate monic leading token is necessary. The first shifted coefficient has digit mass3 and every other shifted coefficient has mass>=2; discarding at most b costs at most 2b+1 from this lower bound. Therefore the positive raw mass of H is at least
+```
+(e+1) + (2e+1)-(2b+1)+1 = 3e+2-2b.
+```
+For b=1,2 this recovers the previous 3e,3e-2 prices; general b is a strict extension. It is not a bound on arbitrary unsaturated factors whose positive exponents can occur early.
+
+Replaying these tests on the processed 80/241 inventory of122251 necessary actual states: the two-interval support test removes41243, exact exclusive-target P on the first side removes14, and on the other side removes7577, leaving73417. The saturated/binomial extension removes4613 by gamma cap and33897 by mass, leaving34907 states in39 branch rows/564 actual constant pairs (e from10 through32). As a further checked negative result, trace the exact target-conditioned addition/unused roots of each opposite state until a qualifying product root or a zeroed terminal. Compare its largest possible actual terminal D to the required positive support, retaining any product alternative. This uses30203 memo keys and makes no additional exclusions at this enlarged budget. In particular earlier budget39 terminal exclusions must not simply be recycled at budget40.
+
+**Close the remaining high-constant symmetric exterior rows.** The only rows left in (4,5;62,181),(4,5;70,173),(4,5;74,169) after §17.113 have e=0, exterior unit binomial F, and H=(6,D,5,eta) respectively eta=u/81 for u=35,43,47, D in {16,19,20}. The symmetric exact prefix A1=1,A2=2/3,A3=5/9,A4=13/27 is fixed. For r>s the exterior shift cannot be in (s,2s) (e=0), nor2s,3s because H_s=1 would force a forbidden unit at A3,A4. Hence H inherits A1,A2,A3 and the upper bound A4<=13/27. The complete P(H;1)>=1 root traces are identical in type for these three constants:
+```
+D16: no edge
+D19: add one token to (5,18,4,eta0) with eta0=(u-27)/81
+D20: unit binomial times (5,10,5,eta).
+```
+D16 fails. At D19 the child with eta0=8/81,16/81,20/81 inherits the positive profile; its target-one root is a unit binomial times (4,9,4,eta0). As eta0<1/3, §17.113's stripping applies using only the A4 upper bound. The b4,D9,t4 exact two-binomial product cannot have first unit coefficient. At D20, if the interior unit shift is s, its opposite (5,10,5,eta) has first two coefficients 1-eta and eta-1/3, both of digit mass4 for these three values, above its cap5. If the interior shift is larger than s the same inheritance of the first three coefficients requires at least7 positive tokens, again above cap5. So r>s fails.
+
+For r=s the exact quotient of the exterior binomial has
+```
+81(H1,H2,H3,H4)=(81-u,u-27,72-u,u-33).
+```
+Newton gives its degree>=15s. The digit masses plus monic lead are14,14,18 respectively. D16 fails (positive cap11), and u47 fails all D<=20 (cap<=15). For u35,43 the remaining D19,D20 exact target-conditioned root traces using lambda=H1 (which is now fractional) have respectively only the same add-one and unit-binomial-product root types above. At D20 the interior binomial opposed to K=(5,10,5,eta), if at s, gives K1=1-2eta. At u43 this is negative; at u35 it is11/81, greater than H2=8/81, contradicting the cross into 2s. An interior shift before s or in (s,2s) creates an unwanted positive coefficient; at2s it contributes eta>H2. For a shift above2s, K inherits H1 and H2, both mass4, exceeding its positive cap5. D20 is fully excluded.
+
+At D19 remove the constant token; the child H'=(5,18,4,eta0) retains the first two fractional coefficients H1,H2. For u43 its only target-H1 root is a unit binomial times K=(4,9,4,16/81), and for u35 one root family is a binomial of constant alpha=1 or1/3 times K=(4,9,4,eta0/alpha). For such a binomial with shift s, K_s=(H1-eta0/alpha)/alpha; if its shift is later, K_s=H1/alpha. For u43 the two possible values are22/81,38/81, both mass4; for u35,alpha1 they are38/81,46/81, both mass4; for u35,alpha1/3 they are22/27 (mass4), or46/27>1. K is the exact product of two binomials each with two raw constant tokens. Its first occupied coefficient is either a single two-token constant (mass<=2) or a coincident sum at s, in which case K2=1 and H2>=alpha>=1/3, contradicting H2=8/81 or16/81. All these root types fail. No shift below s is possible by positivity.
+
+The sole additional root type for u35 is a b2,D3,t2 binomial times b3,D6,t2 (both orders). The latter must itself factor as b1,D2,t1 times b2,D3,t2 (addition/unused roots cannot reach six). Thus H' is a product of three binomials with raw constant counts2,2,1; its constant8/81 has reduced numerator8, so the two two-token reduced numerators must be2,4 in some order (numerator1 cannot have raw count2), and the one-token numerator is1. Exponents j,k,g of the three denominators satisfy j+k+g=4, j>=1,k>=2,g>=0. The first occupied coefficient is a subset of the three labeled singleton weights eta0 divided by the respective constants; no two positive exponents can sum to that minimal positive exponent. In units of1/81 the complete menus are
+```
+(j,k,g)     weights
+(1,2,1)     12,18,24
+(1,3,0)     12,54,8
+(2,2,0)     36,18,8
+```
+None has a subset summing46, the required first fractional H1 numerator. This final type fails. It is the prior singleton-weight menu principle specialized to an actual three-binomial count root, not a claim that arbitrary normalized formulas have singleton menus. Hence all three formerly retained high-constant e=0 groups are completely excluded.
+
+**Current complete census.** There remain33 symbolic groups with1508 processed positive rows,6686 row/constant pairs,230459 necessary positive actual-count/early states, and22 outer rows unchanged. No unpartitioned row remains. Columns below: p,q,u,v, max x, modes, positive rows, outer rows, positive processed pairs, positive (D,E,e) states.
+```
+4  5  80  241  15  ZP  39  0  564  34907
+3  5  20  223  11  ZP  254  0  1104  78888
+3  5  26  191  12  ZP  86  0  429  27120
+3  5  23  151  10  ZP  287  0  1484  33924
+3  5  10  233  9  ZP  31  0  84  7342
+3  5  11  232  9  ZP  143  0  546  13361
+3  5  14  187  9  ZP  12  0  40  1015
+3  5  17  209  9  ZP  77  0  304  3583
+3  5  22  155  9  ZP  152  0  808  14915
+3  7  26  2107  9  ZP  65  0  328  3080
+3  5  1  242  7  ZP  2  0  2  5
+3  5  2  241  8  ZP  59  0  120  2426
+3  5  4  235  8  ZP  14  0  31  1118
+3  5  5  223  8  ZP  66  0  184  3006
+3  5  8  227  8  ZPO  64  22  252  2485
+4  5  80  163  10  P  24  0  65  385
+2  7  7  1667  7  ZP  47  0  94  1118
+2  7  7  1669  7  ZP  2  0  4  34
+4  5  61  182  8  P  6  0  26  225
+4  5  64  179  7  P  4  0  14  103
+4  5  65  178  8  P  10  0  30  259
+4  5  67  176  8  P  6  0  36  317
+4  5  71  172  9  P  8  0  18  53
+4  5  73  170  8  P  6  0  26  231
+4  5  77  166  9  P  6  0  10  27
+4  5  79  164  9  P  6  0  16  43
+2  7  5  1807  6  P  2  0  4  22
+2  7  7  1471  7  P  7  0  9  91
+2  7  7  1520  6  ZP  15  0  36  289
+4  5  31  212  6  P  2  0  6  28
+4  5  37  206  6  P  2  0  6  28
+4  5  53  190  8  P  2  0  2  8
+4  5  55  188  6  P  2  0  4  23
+```
+All states are necessary possibilities for the completely enumerated constant partitions, not actual polynomial realizations. The remaining zeroed profiles and positive exact coefficient-vector constraints still need complete exclusion. Universal41 remains established and the 42-term extension remains open. No fixed numerical target was solved.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
