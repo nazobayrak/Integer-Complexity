@@ -3663,6 +3663,84 @@ Exact rational replay for the first two examples at integer n: put m_j=(4-2^(1-j
 Normalize the finite weights and jitter each u/R uniformly in its grid cube. The reference polynomial density and f^alpha are Lipschitz with integral grid error O((alpha+1)/R) for alpha>=1, since |(s^alpha)'|<=alpha on [0,1]. The normalized jittered density differs from the continuous escort by O((alpha+1)/(R Z_alpha)) in L1; for alpha=O(log R) tending to infinity this tends to zero. The positive-sum Gamma/face law therefore transfers to this exact integer-cell model. If a point mass of relative amplitude K0>1 competes with the bulk at total unnormalized power R^D Z_alpha (with an explicit fixed prefactor), the rank-amplitude crossover has the same second and third logarithmic shifts as in the preceding section, using lambda and d of the fractional cover. The general signed or cancellation-bearing case, and application to intrinsic arithmetic-tree optimum rather than this supplied cell grammar, remain open; no fixed-target calculation is used.
 
 
+
+## Dual price moments, constrained Gamma laws and exact coefficient-curvature rank (24 December 2026)
+
+**Overlap and primary-literature audit at efac13207a72ef45f3a2ecd477a6c3d8f36d1e74.** Checked THEORY.md (c084f02d31d1ffa9c2d54f2f47478c3064072f44), both indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), this canonical weighted file (7bfb619096fc5e8e9fe59f1b198595061ce4d737), literal-one canonical proof (6ee108d039726902dab4ea1422e5cf0bb7b5a9b8), state and reconstruction (959509a97cec8a9963960f4d73d6c201d4874a4a,655bf4ce0c512a835a984ef9d64d4792ea0050bd), critical precision (e87f9c8d7b83156fd0c6e5e7a175d75a81e5030b) and profinite XXI (f4c4eb87676bea0e8bfa34704716542ef306c33d). Previous monomial-sum theorem gives Q, the optimal-face law and Gamma law for the sum of active terms, but not a general evaluation of Q, individual dual prices or curvature. We combine that law with [Prékopa's marginal theorem](https://acta.bibl.u-szeged.hu/14411/), [Brascamp–Lieb](https://doi.org/10.1016/0022-1236(76)90004-5), [Federer's account of coarea](https://www.math.stonybrook.edu/~bishop/classes/math638.F20/Federer_GMT_Survey.pdf), and [Khare–Zhou, Dirichlet-multinomial Gibbs eigenvalues](https://arxiv.org/abs/0906.4242) (related [Diaconis–Khare–Saloff-Coste](https://arxiv.org/abs/0808.3852)). Those analytic and polynomial spectral tools are prior. The new synthesis identifies optimal-cover dual prices with actual escort moments, represents the full dependent boundary law by a conditioned product of elementary variables, proves a universal coefficient covariance inequality, and computes its exact rank and spectrum for powers of positive linear forms. This is the declared positive resource-cell model, not an intrinsic literal-one complexity theorem.
+
+**1. Canonical positive dual prices from the boundary law.** Keep the preceding monomial-sum notation: active monomial rows a_l, l in I, active zero coordinates J, optimal face F of dimension d, tangent T, normal W, K={z in W:z_j>=0 for j in J}, H=sum_(l in I) c_l exp(-a_l·z). The Gibbs density on K is g(z)/Q, g=exp(-b·z-H). Define X_l=c_l exp(-a_l·z). Then
+```
+lambda_l = E X_l >0,
+mu_j = Q^(-1) int_(K intersect {z_j=0}) g(z) dvol_(dim W-1) >0,
+b = sum_(l in I) lambda_l a_l + sum_(j in J) mu_j e_j,
+sum_l lambda_l = lambda.
+```
+Indeed all a_l and e_j annihilate T, and b does too. Since e_j is a unit vector in W for each j in J, K is the orthant in these coordinate directions times the full subspace W0={w in W:w_j=0 for j in J}. In every w in W0, integrate the directional derivative of g along full straight lines to obtain b·w=sum E(X_l)a_l·w. In each e_j direction integrate on [0,infinity) to obtain b_j-sum a_lj E X_l=mu_j. The exponential bound proved in the preceding theorem holds on K (including its facets); all X_l moments times g are integrable by H^m exp(-H)<=C_m exp(-H/2) and the same finite integral with coefficients halved. This justifies the derivatives and boundary integrals. Each facet contains a relatively open subset with positive density (W includes all e_j independently), so mu_j>0. Dotting the identity with any f in F, for which a_l·f=1, f_j=0, gives the final sum. Therefore the escort means select a strictly positive dual-optimal fractional-cover solution even when other dual solutions are nonunique. No arbitrary choice of dual price is needed for that statement.
+
+**2. General dependent laws reduce to precise linear conditioning of log-Gamma variables.** Form the row matrix M whose rows are the active a_l followed by the coordinate covectors e_j, restricted to W. Its rank is dim W: if w in the original ambient space annihilates all active rows, then a sufficiently small positive and negative perturbation of a relative interior point of F along w is feasible, hence both objective changes must be zero by optimality and w lies in T. Thus ker of the original row matrix is T. Write r=dim W, m=|I|+|J|, L=M(W) in R^m and J_M=sqrt(det(M^T M|_W)), in orthonormal normal coordinates. Let N:R^m→R^(m-r) have orthonormal rows spanning L^perp. Choose any strictly positive dual representation b=sum eta_l a_l+sum xi_j e_j, e.g. part 1. Construct independent G_l~Gamma(eta_l,rate1), E_j~Exp(xi_j), and define S in R^m by
+```
+S_l=log(c_l/G_l), S_j=E_j  (boundary coordinates),
+C=product_l [Gamma(eta_l)c_l^(-eta_l)] * product_j (1/xi_j).
+```
+If p is the product density of S, let h_N(0)=int_L p(s) dvol_r(s), the density of N S at zero. Then
+```
+Q = C h_N(0)/J_M.
+```
+The law of M z under the Gibbs boundary is precisely the density p restricted to L and normalized by h_N(0). Equivalently it is the limit of the law of the orthogonal projection of S onto L given ||N S||<=epsilon, as epsilon goes to zero, in total variation on L. This describes exact dependence across monomial channels by the linear active-row relations and makes the continuum analog of the earlier lattice-cycle compatibility explicit.
+
+Proof: the log-Gamma marginal density is c_l^eta_l exp(-eta_l s_l-c_l exp(-s_l))/Gamma(eta_l). Multiplying all marginals at s=M z and using the stated dual identity gives C^(-1)g(z) on K. Linear change of variables between W and L has Jacobian J_M, yielding the formula. Orthogonal Fubini gives the density of NS by integrating p(s+w) on L. For bounded transverse offsets w near zero, each marginal has a uniform exponential tail in |s_i|; the boundary exponential marginal is truncated at zero and may jump there. Each boundary coordinate is a nonzero linear functional on L because its row is e_j in W. Thus its jump set in L has r-volume zero. Dominated convergence gives continuity of the transverse density at zero and L1 convergence of the normalized tube-projected densities. Positive interior of K gives h_N(0)>0. If there are no dependent rows (m=r), take h_N(0)=1: the boundary law has *independent* elementary components X_l=G_l and z_j=E_j and the formula is an explicit product of Gamma constants divided by the row Gram determinant's square root. With redundant active rows, the linear conditional representation is needed. It is not valid to simply multiply Gamma constants or declare the individual monomial amplitudes independent.
+
+**3. Coefficient sensitivity and a sharp matrix domination.** Treat c_l>0 as arbitrary in Q, irrespective of whether their sum is <=1 (a common rescaling to the preceding theorem changes Q only by the translation along the optimal face's normal f0). Set theta_l=log c_l. Then
+```
+partial_(theta_l) log Q = -E X_l,
+Hessian_(theta) log Q = Cov(X)-diag(E X).
+```
+The differentiation is justified by the moment bound in part 1, uniform for c in compact positive coefficient boxes by comparison to a fixed smaller coefficient vector. Since 1_K exp(-b·z-sum exp(theta_l-a_l·z)) is jointly log-concave in theta,z, Prékopa's theorem gives concavity of log Q. Hence
+```
+Cov(X) <= diag(E X)  in positive-semidefinite matrix order.
+```
+Moreover for w in W0, translation z→z+w preserves K and changes Q(c_l exp(a_l·w)) by exp(-b·w). Thus the curvature matrix D=diag(E X)-Cov(X) annihilates every vector (a_l·w)_l. The all-ones vector is one of these gauges (take w=f0). Equivalently Cov(X,H)=E X and Var(H)=lambda; alternatively this follows from the prior independence of Gamma H and the H-normalized shape X/H. This is a general quantitative limitation on simultaneous resource-price fluctuations. We do not claim that the indicated gauge subspace is always the entire nullspace.
+
+**4. Full evaluation and exact curvature spectrum for a dependent multichannel class.** For k>=2, positive d_i,b_i, integer n>=1 and (sum d_i)^n<=1, take the deficit
+```
+P(x)=(sum_i d_i x_i)^n = sum_(|a|=n) c_a x^a,
+c_a=multinomial(n;a) product_i d_i^a_i, B0=sum_i b_i, lambda=B0/n.
+```
+All monomials are active at the unique optimal point (1/n,...,1/n), with no active zero coordinate, because the pure powers force all v_i>=1/n. In normal coordinates put u_i=d_i exp(-z_i), R=sum u_i, t_i=u_i/R. Then
+```
+Q = (product d_i^(-b_i)) * Gamma(B0/n)/n
+    * (product Gamma(b_i))/Gamma(B0).
+```
+The change of variables has radial factor R^(B0-1), and it gives independent H=R^n~Gamma(lambda,1), t~Dirichlet(b). The individual active monomial amplitudes satisfy
+```
+X_a = H * multinomial(n;a) t^a.
+```
+Thus every mean and mixed moment is explicit from the ordinary rising factorial Dirichlet moments. The dependent row relations generally impose nonzero correlations; the earlier single-total Gamma statement is not sufficient to recover them.
+
+There is also an exact spectral classification of D in part 3 for this class. Regard a coefficient perturbation vector v_a as a function of a random multinomial count A with n draws conditional on t. Its marginal is Dirichlet-multinomial with strictly positive masses, and let K0 v(t)=E[v(A)|t]. Then, using independence of H and t and E H^2=lambda(lambda+1),
+```
+v^T D v = lambda [Var(v(A))-(lambda+1) Var(K0 v(t))].
+```
+Decompose the centered discrete function v into orthogonal polynomial levels v_h, h=1,...,n, of exact degree h, using the marginal Dirichlet-multinomial inner product. The conditional-expectation Markov operator K0* K0 has eigenvalues
+```
+rho_h = n falling(h)/(B0+n) rising(h)
+```
+on these levels. This is the classical Dirichlet-multinomial Gibbs polynomial spectrum (Khare–Zhou); for completeness it follows without needing explicit Hahn polynomials. Conditional multinomial falling factorial monomials of degree h have leading coefficient n falling(h) times t^beta. Conditional on A the posterior of t is Dirichlet(b+A), so the corresponding t^beta expectation is a polynomial in A of degree h with leading monomial A^beta/(B0+n) rising(h). Hence the self-adjoint K0* K0 preserves the degree filtration and acts by rho_h on each degree quotient; orthogonality gives actual eigenvectors on each level. Degree<=n spans all functions on the count lattice because the degree-n products of binomial coefficients isolate each possible count. Consequently
+```
+v^T D v = lambda sum_(h=1..n) [1-(lambda+1)rho_h] ||v_h||^2.
+```
+The degree-one eigenvalue rho_1=n/(B0+n)=1/(lambda+1), and rho_h strictly decreases for h>=1. Constants and degree-one functions are exactly the kernel (all other nonzero levels give strict positive curvature). Equivalently the nullspace is the k-dimensional coefficient gauge {v_a=a·w}, since sum a_i=n absorbs constants. Thus rank D=binom(n+k-1,k-1)-k, and the displayed formula supplies its complete curvature spectrum relative to the marginal Dirichlet-multinomial inner product, rather than ordinary Euclidean eigenvalues. This gives a concrete criterion distinguishing genuine interactions from pure coefficient rescalings.
+
+For example (x+y)^2/4 with b=(1,1) has lambda=1 and Q=2. Order channels x²,y²,xy. Their means are all1/3 and
+```
+Cov(X) = (1/45) [[13,-2,4],[-2,13,4],[4,4,7]],
+D = (1/45) [[2,2,-4],[2,2,-4],[-4,-4,8]].
+```
+The nonzero curvature has rank one; the relation X_(1,1)^2=4 X_(2,0) X_(0,2) illustrates why independent Gamma channels would be erroneous. The coefficient gauge has two dimensions.
+
+**Exact controls.** For k=2,3,4 and n=1,2,3,4 with b=(1,...,1) or (1,2,...,k), 24 rational fixtures were checked. Enumerate |a|=n; Dirichlet monomial moment M(a)=product (b_i) rising(a_i)/(B0) rising(|a|). Compute mean_a=lambda multinomial(n;a) M(a) and E X_a X_b=lambda(lambda+1) multinomial(n;a) multinomial(n;b) M(a+b). Exact reduced integer fractions verify sum means=lambda, sum a_i mean_a=b_i, each covariance row sum=mean_a, every D gauge matrix entry vanishes, and exact symmetric elimination with nonnegative pivots and zero-pivot row checks verifies PSD. All 1166 checks passed; ranks in the 24 fixtures equal binom(n+k-1,k-1)-k (up to 31). These are matched exact controls, not the proof of the spectral classification. For integer exponents and rational coefficients the preceding selector-cell construction transfers the entire boundary law to the corresponding finite arithmetic resource models. No fixed numeric exponent or intrinsic integer-complexity claim is made.
+
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
