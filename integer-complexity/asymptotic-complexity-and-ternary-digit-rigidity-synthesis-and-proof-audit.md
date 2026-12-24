@@ -2898,6 +2898,67 @@ For eta=10/27 or2/27 the complementary canonical mass s3(27-27eta) equals five (
 Positive-chain row counts before further filtration are 37,20,18. The exact J table checks used here are Dmax(2,1)=4, Dmax(3,1)=8, Dmax(3,2)=6, Dmax(4,2)=12; these follow from §17.31's finite recurrence (and the small proof above). The complement formula is exact for every nonnegative j and can be used for arbitrary ternary constant fractions in the same grammar. Neither the remaining groups nor the universal 39-term statement are settled; the 38-term endpoint remains unchanged. No fixed numerical targets, weighted fees or sharing models are implied.
 
 
+
+17.54. Two-token constant-factor obstruction and complete peak group (3,5;23,151) (24 December 2026).
+
+**Overlap audit at ee35488c564e0c8fa65647bb4b3db9ae3d6c84d5.** Checked THEORY.md, both topical indexes, canonical §§17.21,28,31,42–43,46,49–53, fixed-defect rank shells, ranked-residue windows, sparse-digit/cube rigidity, canonical ternary digit map and weighted normal form. Exact inverse-carry constant enumeration, support/token envelopes, the binomial-position restriction and saturated total counts are prior; the new ingredient is a numerator/denominator obstruction to *internal* factorization at raw constant count four, combined with exact constant partitions and the first four coefficient equations. This is a strict extension of the symbolic budget-37 screen. Literature background: Altman [1603.06122](https://arxiv.org/abs/1603.06122), Altman–Arias de Reyna [2111.00671](https://arxiv.org/abs/2111.00671). No priority claim, numerical target or weighted intrinsic cost statement.
+
+**Raw two-token factor test.** In the normalized grammar a positive constant consisting of exactly two raw ternary tokens has the reduced form (1+3^j)/3^d, j>=0, d>=j+1 (j=0 yields numerator 2). Both tokens have nonpositive ternary powers because each coefficient is <=1; the numerator is prime to three, and the constant bound gives d>=j+1. Thus a constant eta=u/3^d in reduced form, which is a product of two such constants and any one-token factors, each <=1, must satisfy for some j,k>=0
+```
+u=(1+3^j)(1+3^k),   d>=j+k+2.
+```
+The one-token factors only increase the denominator. This criterion is also sufficient for the constant-token pattern itself: choose the two minimal denominators and assign the remaining nonnegative denominator increment to a factor. In particular 22/27,20/27,14/27 are impossible: the positive numerator factorizations into factors of the indicated type do not exist for 22 or14, and for20 the only one is 2*10, requiring denominator exponent >=4, not3.
+
+A useful joint consequence for such an excluded eta (or any eta failing the displayed test): every supplied normalized polynomial of constant eta and raw constant count four at budget<=4 has total raw count D<=5; at budget<=5 it has D<=10. For the first bound, unused budget and additions contributing q=1,2,3,4 new constant tokens have ceilings respectively D<=5,5,5,5 by the exact J table of §17.31 (use total cap for the zero-constant child). The only nonconstant positive-constant product at budget<=4 and count four splits both budgets 2+2 and both token counts 2*2, impossible by the test. For budget<=5 the outer-addition ceilings are 9,8,7,6, since Dmax(4,3)=8,Dmax(3,2)=6,Dmax(2,1)=4,Dmax(1,0)=2. A product either has counts 2*2, impossible, or counts 1*4. The latter has a budget-one child and a budget-four count-four child (no positive-degree count-four state at budget three), so if the latter child has D>5 it itself requires a 2*2 positive-constant product. This would make eta a product of two two-token constants and one one-token constant, also impossible. Otherwise the product has D<=2*5=10. The conservative general bound is D<=10 at budget five. The bound D<=5 at budget four applies directly when its constant fails the test. In the 1*4 product argument, if eta fails the two-token test even with extra one-token factors (as our three values do), then the child must also fail it: a qualifying child constant would give a qualifying eta. This supplies the stated D<=10 bound. For all applications below D<=10 suffices.
+
+**Exact constant partition replay for the peak group.** Use the 18 rows remaining after §17.50–51 in the listed order, and enumerate all unordered token-denominator multisets of lengths h,l and product multiset plus k0 tokens expanding the actual constant 23/27. Its canonical denominator multiset is (1,1,2,3,3). At each inverse carry replace one denominator e by three copies of e+1, deduplicate sorted multisets, and stop at h*l+k0 tokens. For every resulting multiset U, enumerate nondecreasing h- and l-tuples of denominators between zero and max(U). Require their multiset of h*l pairwise sums be a submultiset of U, with the remaining k0 denominators supplied by the outer chain. Require the two constants each <=1 and their sum >=1 (necessary for an early unit coefficient). All tests are on exact integer numerators at the common denominator 3^max(U). Deduplicate rational pairs; this procedure covers every possible positive branch, without any assumption about exponents or about actual attaining formulas. It gives 44 distinct row/constant-pair combinations in 13 nonempty rows:
+```
+label  b,k0,x1,x2,h,l,M1,M2,eCap        constants (ordered)
+1     1,1,1,4,1,4,2,4,1              (1,E)
+2     1,1,1,5,1,4,2,8,2              (1,E)
+3     1,1,1,5,1,6,2,4,1              (1,E union {68/81})
+4     1,1,2,3,2,2,2,4,1              none
+5     1,1,2,4,1,4,4,4,1              (1,E)
+6     1,1,2,4,2,2,2,8,3              none
+7     1,1,2,4,2,3,2,4,1              (2/3,7/9)
+8     1,1,2,4,2,4,2,4,1              none
+9     1,1,3,3,2,2,4,4,1              none
+10    1,1,3,3,2,3,4,2,1              (2/3,7/9)
+11    1,1,3,3,3,2,2,4,1              (7/9,2/3)
+12    2,1,1,4,1,4,2,4,1              (1,E)
+13    2,1,2,3,2,2,2,4,1              none
+14    2,2,1,4,1,3,2,4,1              (1,G)
+15    2,2,2,3,1,3,4,2,1              (1,G)
+16    3,3,1,3,1,2,2,4,1              (1,J)
+17    3,3,2,2,1,2,4,2,1              (1,J)
+18    3,3,2,2,2,1,2,4,1              (J,1)
+E={22/27,20/27,14/27}
+G={7/9,19/27,13/27,11/27,5/27}
+J={2/3,4/9,10/27,4/27,2/27}
+```
+For every row except 5, one of the children has total support two, hence is a monic binomial X^r+gamma. For row5 its count-four budget-four child has E constant; the new two-token test gives D<=5, of which four are constant tokens. Therefore this child is also binomial and its leading positive token is one. The other child then has constant one. This reasoning does not require the exact attainable support envelope, just its necessary upper bound.
+
+**First four coefficient equations.** The unique first and second coefficient states for (3,5;23,151) are (9,36),(5,20): A_s=1,A_2s=5/9. The third state has m=0, yielding A_3s=2/9, and the fourth coefficient has A_4s=1/9 in every exact e<=2 signature; for e=3 the same is true in the exact §17.51 table. Every s+z for occupied intermediate z has ordered count n=2 (larger permitted values have empty state), giving A_(s+z)=1/9. The cross iJ+jI=360>276 required by §17.49's binomial position lemma. Only e<=2 remain in the nonempty constant rows.
+
+In any binomial case with gamma<1, two early unit coefficients are impossible: at least one would be exclusive to the other child and thus have coefficient strictly less than one. So e=0 and r=s, because otherwise A_s<=gamma<1. Put eta=H(0), where the other child is H. Then H_s=(1-eta)/gamma,H_2s=(5/9-H_s)/gamma. If eta=1, H_s=0 and H2=(5/9)/gamma. The listed gamma in E,G,J either is <5/9 or gives one of 15/22,3/4,5/7,15/19,5/6, none in Z[1/3]. If gamma=2/3,eta=7/9 then H_s=1/3,H_2s=1/3,H_3s=(2/9-1/3)/(2/3)<0; the opposite orientation gamma=7/9,eta=2/3 gives H_s=3/7 not ternary rational. This exhausts all subunit binomial constants, including row5.
+
+Now take gamma=1. When e=0 and r=s, coefficient matching through the fourth index forces
+```
+H_s=1-eta, H_2s=eta-4/9, H_3s=2/3-eta, H_4s=eta-5/9.
+```
+Nonnegativity requires 5/9<=eta<=2/3. Only eta=2/3 from J lies in that interval; its H contains the constant, H_s=1/3,H_2s=2/9,H_4s=1/9 and a later leading unit, exceeding cap4. If r>s and e=0, r>=2s; r=2s or3s would force A3 or A4>=1. Thus H inherits s,2s,3s, whose final coefficient 2/9 is fractional and nonleading. Along with constant and leading, this needs at least five support terms, impossible when H cap4. In the e>=1 case apply the binomial-position lemma §17.49. As in §17.53, H also inherits positive fractional A3 since r>2s,r!=3s; so H needs at least 2e+5 terms. This again excludes every cap4 row and excludes e>=2 at cap8.
+
+Only row2, with H budget5,count4,const eta in E and cap8, could remain at e=0 or1. Its D<=10 by the new two-token factor bound. At e=0 r=s is impossible by the interval for eta above. For r>s, H inherits s,2s,3s; also r=4s is impossible since eta>1/9, and H inherits 4s: for 2s<r<4s with r!=3s the shifted index 4s-r is below2s and is neither s nor an occupied intermediate, and for r>4s there is no shifted contribution. These coefficients' total positive canonical mass is 1+3+2+1=7, plus a later leading token, plus the raw constant count four, so D>=12. At e=1 the binomial lemma gives H_s=H_z=1, H_2s=5/9,H_(s+z)=1/9,H_3s=2/9. These require at least 2+3+1+2=8 positive tokens plus a later leading and four constant tokens, so D>=13. Both contradict D<=10. All 18 budget/token rows for this peak group are excluded. Exact partition and J-state evaluations are finite symbolic grammar checks, not a numerical instance search.
+
+**Endpoint.** Only two peak groups remain at budget37:
+```
+(a,x,y,p,q,u,v)
+(19,12,6,4,5,80,241)
+(23,8,6,3,5,20,223)
+```
+They still have 37 and20 positive-chain budget/token rows respectively before further screens. The 38-term universal theorem remains proved; 39 terms remain open. The new two-token product test, especially the bound of ten when a larger budget cannot afford compatible internal constants, applies to arbitrary ternary constants in the same positive normalized grammar.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
