@@ -5715,6 +5715,111 @@ Apply to every retained positive or outer product upper-state row with min(S1,S2
 The next tasks are actual-count conditioning (J_b, constant-specific E) and full prefix mass/division for the remaining symmetric medium-budget cases, and contracted partition or a stronger joint state bound for the high-count 80/241,242/727,20/223,26/191,23/151 rows. The previous 41-term result is still the established endpoint; universal42 remains open. No fixed numerical target has been solved.
 
 
+
+17.112. Sharp joint coefficient cross-price cuts and actual-count symmetric prefix bounds (24 December 2026).
+
+**Overlap and literature audit at fbff0f21c7f3d07258fecf42b9a35c27b4fe07c6.** Checked THEORY.md (077220bd0698e1e865eba404c9931eb05b00229d), both topic indexes (b70933db8e5da7efa6a17394567de4e3cfd70a4a, 4402ce55a2b2423c89ae5041231e53142ad81d1c), canonical polynomial proof (b1ac8e4145ca4739b1b0b413827a7e26b1c72e51) especially §§17.31,46,49,51,58,72,81,89,104–111, weighted normal form (ff1cb172af53be3f5b6317c74da91c293bdcc6f3), fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6), ranked residues (1432b8b7ea4df15b918179b1df49deea418edafa), sparse-digit rigidity (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), canonical ternary map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), and state/feasibility (959509a97cec8a9963960f4d73d6c201d4874a4a). The single unit-target self-cross inequality is prior (§17.81); positive-root pair masks, prefix transducers, raw count recursion and the symmetric binomial-cap-four obstruction are also prior. The sharp distinct-site endpoint bound and simultaneous graph-cut relaxation with heterogeneous intervals are a strict synthesis, not a claim that arbitrary integer-complexity optimization reduces to min-cut. The binary submodular quadratic minimization theorem is classical; see [Kolmogorov–Zabih, What Energy Functions Can Be Minimized via Graph Cuts?](https://www.robots.ox.ac.uk/~cvrg/trinity2005/kolmogorov_zabih_pami04.pdf). We give the direct cut construction here. Published integer-complexity context remains [Altman–Arias de Reyna](https://arxiv.org/abs/2111.00671).
+
+**Sharp simultaneous cross-price theorem.** Consider a positive product F H with constants alpha,beta>0 respectively. Take finitely many distinct positions t_i at which the constant-times-coefficient contributions are fixed:
+```
+beta x_i+alpha y_i=lambda_i,
+x_i=F_(t_i), y_i=H_(t_i),
+0<=x_i<=M_i, 0<=y_i<=N_i.
+```
+In the first occupied interval [s,2s) of the normalized positive grammar, there are no positive-positive crosses into these positions, so lambda_i is the actual product coefficient. More generally these constraints may only be used where contributions are known exactly (or bounds deliberately relaxed to such intervals). Set
+```
+l_i=max(0,(lambda_i-alpha N_i)/beta),
+r_i=min(M_i,lambda_i/beta),
+y_i(t)=(lambda_i-beta t)/alpha .
+```
+If l_i>r_i the state is infeasible. Otherwise for any nonnegative self weights c_i, pair weights w_ij and arbitrary real linear charges L_i x_i+K_i y_i, the continuous relaxation
+```
+E(x)=sum_i [c_i x_i y_i + L_i x_i+K_i y_i]
+     +sum_(i<j) w_ij (x_i y_j+x_j y_i)
+```
+has a minimum at an endpoint assignment x_i in {l_i,r_i}. With all other x_j fixed it is a concave quadratic in x_i (coefficient -c_i beta/alpha<=0); replacing one coordinate by a minimizing endpoint never increases E. Repeating for all coordinates yields an endpoint optimum, even if there are interior optima.
+
+Write x_i=l_i+(r_i-l_i) z_i for z_i in {0,1}. The pair table C_ij(a,b) obeys
+```
+C_ij(0,1)+C_ij(1,0)-C_ij(0,0)-C_ij(1,1)
+=2 w_ij (beta/alpha)(r_i-l_i)(r_j-l_j)>=0.
+```
+Hence it is a binary submodular minimization; explicitly put t_ij=(C01+C10-C00-C11)/2. Its contribution is
+```
+C00+(C10-C00-t_ij) z_i+(C01-C00-t_ij) z_j+t_ij |z_i-z_j|.
+```
+Absorb endpoint self and linear terms in the unary coefficients. A nonnegative unary a z_i is a source-to-i edge of capacity a (z=0 on source side); a negative unary is a constant a plus an i-to-sink edge of capacity -a. The pair disagreement is a pair of opposed directed arcs each of capacity t_ij. A minimum source/sink cut plus the accumulated constant therefore returns the **exact sharp lower bound** of the stated real relaxation, with a realizing real endpoint assignment. This is polynomial in positions, edges and rational input bit lengths by ordinary exact max-flow. Any additional discrete coefficient, denominator, raw-count or exponent constraints can only raise the true minimum: this is a necessary bound, never an attainment or sufficiency theorem for the normalized grammar. Arbitrary negative cross weights or nonlinear coupled position constraints are not covered.
+
+For common target lambda and common bounds1, let (x_-,y_-),(x_+,y_+) be the two endpoints, and m=min(x_- y_-,x_+ y_+). Then the exact minimum self-cross is m and the exact minimum distinct-site ordered cross is
+```
+min(2m,x_- y_+ + x_+ y_-).
+```
+In particular for lambda=1, alpha,beta<=1 and alpha+beta>=1, m=min((1-alpha)/beta,(1-beta)/alpha), and the mixed corner is >=1. For symmetric peaks A_(s+z)=1/3 at the least intermediate position z, because that first shift has exactly two ordered early pairs and unique state (9,9). Thus a necessary condition for e>=1 is the distinct-site bound <=1/3. The self-cross must be <= A_2s for every peak. These two specializations are applied below; the more general joint cut may additionally combine distinct sums with nonnegative weights, using only crosses that actually contribute to the indicated output coefficients.
+
+For an example where summing separately minimal edges loses information, let alpha=beta=lambda_i=1, x_1=0,x_3=1,x_2 in [0,1], y_i=1-x_i, and include only edges 1–2 and 2–3 of weight1. Their separately minimal prices are both0, but their sum is x_2+(1-x_2)=1. Thus the cut bound can be strictly stronger than independent local pair bounds. Such restrictions on individual intervals must be justified, for example by exclusive coefficient constraints; they are not inferred from an unrestricted product.
+
+**Exact controls.** For rational alpha,beta,lambda on denominators2..7 and all feasible endpoint-equation grid pairs with coefficient denominator60, 336381 ordered pair comparisons satisfy both sharp bounds by exact cross multiplication. Independently create 240 integer-scaled 3- or 4-position fixtures with varying intervals, nonnegative self/pair weights and signed linear charges. Compare exhaustive full integer-grid minimization to the endpoint-cut representation with doubled integer capacities and an augmenting-path max-flow. Every exact optimum agrees. The first fixture family tests the two-site specializations; the second tests both simultaneous corner minimization and its cut encoding. The proofs establish the real statements independently of these finite tests.
+
+**Raw-count-conditioned prefix screen.** Extend the exhaustive possible (D,t) state set J of §17.108 to budget13 (25920 states; budget12 has12626), keeping unused budget, constant-chain and product transitions and zeroed shifts. This covers maximal children in all retained rows. Replace its additive transition with §17.111's exact carry-split DAG, keeping direct numerator/denominator factorization and the same constant-specific S/P recurrence. For each retained upper row and actual constant pair (gamma,eta), enumerate every possible actual D,E within the corresponding original J upper capacities, at the required raw constant counts h,l. Use support caps min(S1,D-h+1),min(S2,E-l+1). Compute the exact-count conditioned prodCap (a necessary upper bound, not a realization criterion). Retain e only if within the old early bound, this new bound, the simultaneous lower vectors for support product and raw positive mass D E-hl, and the above two-site price tests. The 105 unpartitioned high-count rows are untouched.
+
+**Symmetric actual-binomial price, including e=3.** For the remaining 28 symmetric groups, regenerate the full exact signature list for e=0,1,2,3. In units of 1/27, possible ordered (A3,A4) numerators are respectively
+```
+e0: (15,13)
+e1: (15,13),(15,1),(6,13)
+e2,e3: (15,13),(15,1),(6,13),(6,1).
+```
+The lists are identical across the 28 groups by direct L/ordered-complement checks. In particular A3,A4 are positive fractional, so the degree of a binomial factor gamma+X^r cannot equal2s or3s in the unit-first symmetric case (otherwise A3 or A4 receives a unit cross). For every actual raw state where one support cap is two, let that factor's constant be gamma and opposite constant eta. It is necessarily monic binomial. At e=0 if r=s use the exact quotient H1=(1-eta)/gamma, H2=(2/3-H1)/gamma, H3=(5/9-H2)/gamma, H4=(13/27-H3)/gamma; reject out-of-range or nonternary values. Count their canonical digit mass plus one later monic leading token (Newton degree >=15s), and positive positions plus constant/lead. If r>s then gamma=1, r>3s. Opposite H inherits A1,A2,A3 and A4 except for the possible subtraction eta at r=4s; count both options conservatively, with the separate leading token. At e>=1, prior §17.111 proves r>2s and gamma=1. A4<1 excludes r=3s, so H inherits all e+1 early units, A2=2/3 and the appropriate A3 in {5/9,2/9}. The least shift s+z is 1/3 and is inherited unless r=s+z, when subtract eta. No other shifted H term can reach either 3s or s+z since r>2s and the first positive H position is >=s. Count each nonnegative ternary option with a separate monic leading token. Compare these explicit partial quotient mass/support requirements with the actual opposite raw state, not the previous loose size bound. If both factors have support cap two, both necessary tests must hold. For e>3 no new symmetric quotient price is inferred.
+
+**Results.** The 49 prior groups contain 9530 processed positive row/constant pairs and 22 outer pairs. Of the 9552 pairs, 182 fail first-slot self-cross feasibility; enumerate 491008 actual raw count alternatives for the others. The constant-conditioned early bound, joint support/mass and symmetric distinct-site cross bound retain 324299 (D,E,e) alternatives counted with their row/pair; the exact symmetric binomial price removes 4596, leaving 319703 necessary alternatives (319299 positive,404 outer). Five complete symmetric groups lose every mode: (4,5;68,175),(4,5;76,167),(4,5;41,202),(4,5;49,194),(4,5;59,184). Remaining 44 groups have 1696 positive rows (105 untouched), 7707 processed positive row/pairs, and 22 outer rows. For reproducibility the full remaining census gives p,q,u,v,max x,modes, positive rows,outer rows,positive processed pairs,positive (D,E,e) states,untouched positive rows:
+```
+4  5  80  241  15  ZP  170  0  1444  122251  90
+5  6  242  727  11  P  7  0  0  0  7
+3  5  20  223  11  ZP  258  0  1123  78931  4
+3  5  26  191  12  ZP  87  0  429  27120  1
+3  5  23  151  10  ZP  290  0  1484  33957  3
+3  5  10  233  9  ZP  31  0  84  7342  0
+3  5  11  232  9  ZP  143  0  558  13374  0
+3  5  14  187  9  ZP  12  0  40  1015  0
+3  5  17  209  9  ZP  77  0  306  3585  0
+3  5  22  155  9  ZP  152  0  808  14915  0
+3  7  26  2107  9  ZP  65  0  328  3080  0
+3  5  1  242  7  ZP  2  0  2  5  0
+3  5  2  241  8  ZP  59  0  126  2432  0
+3  5  4  235  8  ZP  14  0  31  1118  0
+3  5  5  223  8  ZP  66  0  186  3016  0
+3  5  8  227  8  ZPO  64  22  252  2486  0
+4  5  80  163  10  P  26  0  71  615  0
+2  7  7  1667  7  ZP  47  0  94  1118  0
+2  7  7  1669  7  ZP  2  0  4  34  0
+4  5  61  182  8  P  8  0  33  378  0
+4  5  62  181  8  P  4  0  4  16  0
+4  5  64  179  7  P  6  0  21  186  0
+4  5  65  178  8  P  12  0  37  419  0
+4  5  67  176  8  P  8  0  45  524  0
+4  5  70  173  8  P  4  0  4  16  0
+4  5  71  172  9  P  8  0  19  90  0
+4  5  73  170  8  P  8  0  33  384  0
+4  5  74  169  8  P  4  0  4  16  0
+4  5  77  166  9  P  7  0  13  52  0
+4  5  79  164  9  P  6  0  17  78  0
+2  7  5  1807  6  P  2  0  4  22  0
+2  7  7  1471  7  P  7  0  9  91  0
+2  7  7  1520  6  ZP  15  0  36  289  0
+4  5  31  212  6  P  4  0  13  83  0
+4  5  35  208  7  P  2  0  2  7  0
+4  5  37  206  6  P  4  0  13  83  0
+4  5  43  200  7  P  2  0  2  7  0
+4  5  47  196  7  P  2  0  2  7  0
+4  5  53  190  8  P  2  0  2  16  0
+4  5  55  188  6  P  4  0  9  56  0
+4  5  2  241  5  P  1  0  2  12  0
+4  5  4  239  5  P  1  0  4  24  0
+4  5  10  233  5  P  1  0  4  24  0
+4  5  28  215  5  P  2  0  5  25  0
+```
+All counts are conservative symbolic necessities, not counterexamples or completeness of the remaining formula search. Next exploit exact high-count root descent and pair-price/cut constraints with actual coefficient vectors, particularly on the large 80/241 and 20/223 groups; retain all unpartitioned rows until exact partition or a proven alternative exclusion. Universal41 remains established; universal42 remains open. No fixed numerical exponent or arbitrary-weight complexity bound follows without further hypotheses.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
