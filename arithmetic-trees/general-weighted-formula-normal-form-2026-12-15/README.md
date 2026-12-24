@@ -1635,6 +1635,66 @@ For genuinely coupled F=(x,xy), G=(x,y^2), the first image has v_p(output_2)>=v_
 **Scope.** This applies directly to a weighted arithmetic-tree phase interface once its full multiplanar residue realization is justified, when the remaining phase parameters range over integral polynomial residue boxes (or finite unions under affine normalization). It does not claim all exact-budget phase domains are boxes, nor that arbitrary analytic exponential couplings admit the algebraic certificate. Lower-dimensional image contact counts, rational poles, and sharper joint recurrence exponents beyond ambient measure remain distinct tasks. The result strengthens the multi-parameter regular Smith patch theorem by providing a global, quantitative error certificate even with positive-dimensional singular loci.
 
 
+
+## Pole-free rational multi-phase charts and exact adaptive output-cylinder pruning (24 December 2026)
+
+**Overlap and literature audit at ad0aa846440d50730bfba628beea3e06c63802b0.** Checked THEORY.md, both topical indexes, structural-divisibility/reconstruction, state/feasibility, critical precision, profinite lifting XXI, and this README's finite facet and Smith residue realization, rational one-phase compact normalization, finite algebraic contact jets and preceding polynomial multiple-phase ambient-density theorem. Prior polynomial tube estimate and local contraction are reused; the strict extension is integral rational chart normalization, localized critical-value certificates and an exact early stopping rule for the output enumeration tree. Classical algebraic differential independence in characteristic zero uses separably generated extensions ([Stacks, separable extensions](https://stacks.math.columbia.edu/tag/030I)); classical semialgebraic rationality is distinct ([Cluckers–Halupczok](https://arxiv.org/abs/2003.01500)). No sharp lower-dimensional count recurrence or unconditional weighted-cost transfer is claimed.
+
+**Finite rational chart normalization, all primes.** Let each F_i:D_i -> Z_p^m have rational-function coordinates over Q_p, where D_i is a finite union of residue boxes in Z_p^(d_i), and denominators in the supplied representations have no zero on D_i. The integral-output hypothesis concerns actual values, not coefficients. Multiply numerator and denominator of each coordinate by a common scalar to make both integral polynomial. Compactness and nonvanishing bound the p-valuations of all denominators on each D_i. Choose h large enough that each D_i is a union of depth-h boxes and h exceeds every one of those denominator valuations. This h is found by a terminating finite search: test all depth-h box representatives a in D_i for denominators satisfying v_p(Q(a))<h. The test covers the full box by integral polynomial congruence preservation; compactness proves eventual success.
+
+On a box x=a+p^h z, q=v_p(Q(a))<h. Expand numerator and denominator in z and divide both by p^q. All their nonconstant coefficients were divisible by p^h. The numerator constant is divisible by p^q because F_i(a) is integral, and the denominator constant after division is a unit. So the resulting coordinate G(z)=R(z)/S(z) has R,S integral polynomial, with S(z) a unit for **every** z in Z_p^(d_i), even congruent to its constant mod p. The affine chart covers its entire source box. No fixed-depth output truncation or loss is introduced; original images equal the finite unions of the new chart images. If values lie only in a bounded Q_p^m set, first scale every original map by the same p^K to make outputs integral, and translate precision and Haar volume accordingly. We state the rest in the integral-output coordinates.
+
+**Localized critical-value certificate.** For any one normalized chart with G=(R_l/S_l), let S=product_l S_l and work in K[x,1/S], K=Q_p. Its rational Jacobian minors lie in that localization; by clearing their denominators, the common vanishing locus within the principal open set S != 0 is algebraic there. Exactly as in the preceding theorem, its image is contained in a proper algebraic subset of output space: on each irreducible component the generic differentials of the output functions have rank <m. Compute the elimination ideal in K[x,t,y], using tS-1, S_l y_l-R_l, and the cleared minor numerators. It contains a nonzero polynomial P(y), because the graph-restricted algebraic critical locus has nondense image. The use of tS-1 is indispensable: the numerator equations alone can add spurious pole components. Substituting t=1/S and y=G(x) into the ideal identity and rescaling coefficients gives
+```
+p^c P(G(x)) = sum_J A_J(x,1/S(x)) M_J(x),
+```
+with P integral, c>=0 and integral polynomial A_J in the displayed arguments, M_J the actual rational Jacobian minors. The denominator-clearing factors on minor numerators are products of S_l and can be absorbed into A_J. Since S is a unit on the chart, every coefficient on the right evaluates integrally. When the Jacobian rank is everywhere deficient, use a nonzero algebraic dependence P(G)=0 instead. When the critical locus is empty a constant P suffices. Exact rational coefficients permit ordinary elimination over Q and exact certificate validation by clearing the unit denominators.
+
+For the finite family of normalized charts of all F_i, let P_* be the product of their certificate polynomials, c_* the largest c; a common repeated polynomial may be kept just once. A chartwise full-rank witness is all that is required for each original map, not full rank in every chart. If v_p(P_*(y))<s-c_* for a common residue at precision N>=2s, its chosen preimage in each map lies in some chart and that chart has a minor with valuation e<s. If P_* is constant the same test is valid, including eventual exact termination when s exceeds c_*+v_p(P_*).
+
+**Rational Smith slices.** On a normalized chart S_l is a unit, the inverse is integral and 1-Lipschitz. At a selected full-rank square slice of m coordinates and any s>=1, expansion satisfies
+```
+G(x+p^s z)=G(x)+p^s Jz+p^(2s) R_x,s(z),
+```
+where R_x,s is integral and 1-Lipschitz in z. To see this, expand the polynomial numerators and denominators; their second-order remainders after division by p^(2s) are integral polynomials. For a scalar unit denominator S, writing S'=S(x)+p^s U(z), use the exact identity
+```
+1/S' = 1/S(x) - p^s U(z)/S(x)^2
+       + p^(2s) U(z)^2/(S(x)^2 S').
+```
+The last term after removal of p^(2s) is integral and 1-Lipschitz, since all inverse denominators are units and the U terms are integral polynomials. The linear term of U gives the rational derivative, while its remaining p^s factor belongs to the remainder. Products and sums of integral 1-Lipschitz functions retain that property. Now the identical adjugate contraction from the preceding theorem applies when e=v_p(det J)<s. In particular the actual chart image contains the complete output cylinder y+p^N Z_p^m if y is congruent to the chart value at depth N>=2s. This does not depend on a Taylor expansion of a rational function around a pole.
+
+**Exact adaptive census.** Put s=floor(N/2), use P_*,c_* above. The preceding theorem's volume estimate and explicit polynomial sublevel bound now hold for these arbitrary compact-open pole-free rational input maps, since every common output residue with v_p(P_*(y))<s-c_* fills its entire cylinder. Additionally, an exact residue-census tree can permanently label output cylinders rather than repeating shallow regular states at every precision:
+```
+for each undecided depth-N output cylinder C=y+p^N Z_p^m:
+    test common residue feasibility by the chart images mod p^N
+    if no: mark permanently empty
+    else if floor(N/2)>c_* and v_p(P_*(y))<floor(N/2)-c_*:
+          mark permanently full
+    else: retain as unresolved
+for next depth refine only unresolved cylinders into p^m children
+count I(N) by full cylinders weighted by their depth plus retained feasible leaves
+```
+At starting depth use all cylinders (or exact initial feasible list). The modular chart maps can be evaluated on representatives at the same depth, because their normalized rational coordinates preserve congruences. Each chart is a full parameter box; exact finite enumeration is a fallback, while sparse algebraic solvers can replace the feasibility check without changing the proof. For a good cylinder the valuation test is invariant under all representatives, as its threshold is <N. The exact full/empty permanence follows from actual image membership and modular infeasibility respectively. Thus no false full labels and no missed residues. At depth N all unresolved cylinders lie in the sublevel tube. If D=deg(P_*)>0 and w is the preceding theorem's top-coefficient valuation, their number is at most
+```
+min(p^(mN), D*p^(mN-ceil((floor(N/2)-c_*-w)/D)))
+```
+whenever the exponent in the ceiling is positive. The next depth needs at most p^m times that many checks; each check may remain expensive in the input dimension, so this is an output-state census bound, not a full runtime guarantee. Exact image membership at each output not on P_*=0 is decided at finite depth N>=2(c_*+v_p(P_*(y))+1). Points on the critical polynomial can require a separate singular-state algorithm. This gives a provably safe general pruning interface and a precise obstruction to termination by regular states alone.
+
+**Exact rational controls across every small prime (352 count comparisons, 24 full-cylinder checks).** For integer a>=1 use the original domain x in p^2 Z_p, y in Z_p, and
+```
+F_a(x,y)=(p^a x^a/(p^(2a)+x^(2a)), y+x/p^2).
+```
+The displayed denominator is not a unit on the original domain (valuation 2a) yet never zero there; the second coordinate is also written with a nonunit denominator and remains integral. The chart x=p^2 z gives first coordinate H(t)=t/(1+t^2), t=(pz)^a; second coordinate y+z ranges freely. On p Z_p, H is an isometry since
+```
+H(t)-H(u)=(t-u)(1-tu)/((1+t^2)(1+u^2)),
+```
+with all factors except t-u units. In particular equality mod p^N is equivalent to t==u mod p^N, and its restriction preserves Haar measure by the induced finite residue bijections of each ball. The actual common first-coordinate images for F_a,F_b are H of q-th powers of valuation >=q, q=lcm(a,b), including zero. Thus rho=U*p^(-q)/(1-p^(-q)) with U the q-th-power unit volume of the preceding theorem. The Jacobian determinant in chart coords is a*t/z*(1-t^2)/(1+t^2)^2 (interpret at z=0 by its polynomial limit). P(Y)=Y_1*(1-4Y_1^2) has identity P(H(t))=t*(1-t^2)^2/(1+t^2)^3, so P(G)=J*z*(1-t^2)/(a*(1+t^2)). Clear the p-part of a to obtain the integral localized certificate, c=v_p(a). On all image residues the factor 1-4Y_1^2 is a unit, so v(P)=v(Y_1).
+
+For p=2,3,5,7, a,b in {2,3,4,6}, depths N=2..10,2..7,2..5,2..4 respectively, enumerate normalized input t from (p z)^a mod p^N (z mod p^(N-1)), apply exact unit denominator inverse, intersect output sets and multiply the count by p^N for the free second coordinate. Every discrepancy from rho satisfied 0<=error<=p^(-L) for L=floor(N/2)-max(v_p(a),v_p(b))>0, otherwise <=1. For the shorter depth ranges 2..8,2..5,2..3,2..3, independently recompute both images at the next depth and test all p first-coordinate lifts of every classified full residue (the second coordinate is free). All 24 full-cylinder cases passed; 326 cases remained unresolved by this conservative criterion. The checks use actual nonunit-denominator charts and exact rational residue evaluations, not an assumption that the original denominator is a unit. The proof, not the finite replay, ensures full labels hold at every higher depth.
+
+**Scope and boundary.** Multifree-phase polynomial and rational maps on compact open boxes are covered in ambient volume and exact adaptive census. The proof requires a complete chart and resource-residue realization certificate, not a heuristic source-size bound. Arbitrary restricted analytic maps with transcendental relations, sharp lower-dimensional overlaps, and input-state feasibility complexity are separate. No fixed exponent check or direct implication for cost of a literal-one expression.
+
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
