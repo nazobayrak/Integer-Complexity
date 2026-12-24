@@ -2118,6 +2118,62 @@ These are only necessary rows, not counterexamples. The existing 37-term theorem
 
 
 
+
+17.43. Prime-sensitive early-support packing and the budget-eleven eight-token obstruction (24 December 2026).
+
+**Overlap audit at b87ceae114a292214123824dd8ce6bb62d2083b0.** Checked THEORY.md, integer-complexity/index.md, canonical §§17.13,17.21,17.28,17.31,17.33,17.41–42, sparse-digit-chambers-and-cube-rigidity, fixed-defect rank shells, ranked-residue-window-counting, canonical digit map and weighted normal form. §17.42's saturation lemma applies to coefficient one; we now condition on divisibility in the actual coefficient ring and derive the general early-support packing bound. The former 80/81 branch obstruction reaches budget ten in §17.28; the strict strengthening below closes budget eleven. Low-defect catalogue background is as in §17.13 and Altman–Arias de Reyna [2111.00671](https://arxiv.org/abs/2111.00671). This is not a new universal term endpoint yet.
+
+**Coefficient-sensitive early-support lemma.** For a product of positive-constant nonnegative polynomials in R[X] where R=Z[1/radix], let s be its least positive support exponent and assume every occupied coefficient at an index t in [s,2s) equals lambda>0. Let child j have positive constant c_j, nonleading and leading coefficients at most U_j, and an upper bound h_j on the number of its positive support indices in [s,2s). No positive-positive convolution can occur in this interval: every positive child exponent is at least s by positivity. Hence the coefficient at t is
+```
+lambda=sum_(j in S_t) C_j a_(j,t),
+C_j=product_(i!=j)c_i,
+S_t={j:a_(j,t)>0},    a_(j,t) in R intersect (0,U_j].
+```
+Call a nonempty subset S admissible if this linear equality has a solution in its indicated positive coefficient sets. Then the number of occupied early indices is bounded by
+```
+max sum_S x_S
+subject to x_S nonnegative integers, x_S=0 for inadmissible S,
+           sum_(S containing j) x_S <= h_j for every j.
+```
+Proof: take x_S to count actual indices with mask S. This is exact for free incidence arrays with independent coefficient choices and given capacities, not an assertion that arbitrary such arrays have small formula cost. It also gives a useful weaker linear-program or fractional price certificate; do not infer integrality of its relaxation. For example, three factors with equal C_j=1/4, caps U_j=1, target lambda=1/2 and all h_j=1 have feasible two-child masks (and possibly a three-child mask) but no singleton. The integer bound is one, whereas half a unit on each of the three pair masks gives 3/2.
+
+For two children put E_1=[lambda/c_2 belongs to R intersect (0,U_1]], E_2=[lambda/c_1 belongs to R intersect (0,U_2]]. The resulting necessary bound is
+```
+both E_1,E_2 true: h_1+h_2
+only E_1 true:     h_1
+only E_2 true:     h_2
+neither true:     min(h_1,h_2).
+```
+This follows because a forbidden exclusive mask forces every occupied exponent to lie in the other child (or both if both are forbidden). It refines §17.28's unconditional sum envelope and §17.42's saturation lemma. The division test uses reduced prime supports exactly: remove factors supported on radix primes from a positive rational's numerator and denominator. If both coefficients are in R, division by c is in R iff the outside-radix numerator of c divides that of lambda. In particular for radix three and lambda=3^(-h), a singleton contribution is only possible when the opposite constant is a pure integral power of three. This restriction is independent of coefficient caps and can be stronger even for very small lambda, unlike the cap-one argument. The packing lemma applies to arbitrary declared weighted arithmetic-tree polynomial models only when the stated coefficient ring, positivity, bounds and early interval are available; it does not transfer ordinary complexity costs to them.
+
+**Case (4,5;80,241), budget <=11.** From §17.21 exact initial states are (1,79),(4,67), R=6561. The 3s state has residual L(6561-3*(383+79m)) and admits only m=10,11,12 with states (2,32),(5,20),(8,8). Therefore there are at least eleven distinct early exponents including s, all A coefficients equal to 1/27. Indeed each of the m intermediate ordered cross terms uses a distinct exponent in (s,2s), since any exponent has a unique complement to 3s; each such state is (1,79). Positivity gives A_2s and subsequent positive terms independent of this bound.
+
+The constant 80/81 has canonical mass eight, with token denominator multiset (1,1,2,2,3,3,4,4). An outer product has positive denominator exponents adding to four and reduced numerator at most max(2*26,8*8)=64<80, impossible by the Newton-line extremal argument. A spine has to spend eight units on constant mass and at least eleven early nonleading units (all early coefficients are fractional, hence not leading). A zeroed branch beneath a chain spends at least eight outer units, leaving at most three for the zero-constant subtree, whose total support is <=8. Both cases are impossible.
+
+For a positive branch beneath a chain, let b,k,x,y,u,v be as in §17.28 with x+y<=11-b, 1<=k<=b, u v+k>=8 even. The necessary early bound of that section initially requires H(x,u)+H(y,v)>=11. Exact H-table enumeration through budget eleven yields, up to orientation, exactly these three possibilities:
+```
+b,k,x,y,u,v,H(x,u),H(y,v),total constant tokens
+1,1,3,7,3,3,1,16,10
+2,2,2,7,2,3,1,16,8
+2,2,3,6,3,2,1,16,8
+```
+For reference, the replay iterates b=1..9, x=1..10-b, y=x..11-b-x, all positive u<=2^x,v<=2^y with attainable H states, and k=1..b; discard nonmatching total count/parity and early bound. The computed states are exactly those displayed, with child support bounds 2 and32 respectively. This includes slack budgets.
+
+We prove that neither factor constant in any of these rows is a pure power of three. With two uncollected tokens the parity of canonical digit mass is even, so it cannot be a power of three. With three uncollected tokens, a pure power of three requires all three tokens to have identical denominator exponents: reducing the mass from three to one requires exactly one ternary carry. In the total-eight-token rows there are no carries in the entire constant, so each exponent occurs precisely twice in the canonical multiset. A triple of equal exponents in either child would make some exponent of their product-token multiset occur at least three times (one triple for every opposite token); the product multiset is part of the entire constant before adding the k chain tokens, contradiction.
+
+In the total-ten-token row the complete constant multiset is obtained from the canonical eight-token list by one inverse ternary carry. Each exponent has multiplicity at most five, and at most one exponent has multiplicity at least three: splitting one token replaces it by three at the next larger denominator exponent. If a child with three tokens were a pure power of three, its product multiset with the other three-token child would either contain an exponent of multiplicity at least six (if that opposite list contains a repetition), or contain three distinct exponents each with multiplicity at least three (if the opposite exponents are distinct). Neither can fit into the full ten-token multiset, even before retaining the outer token. This proves the claim for every possible token partition, rather than just some sample constants.
+
+Now use lambda=1/27 in the coefficient-sensitive early-support lemma. Because neither constant is a pure power of three, neither child can supply an exclusive early term: dividing 1/27 by the opposite constant would leave a non-three prime in the denominator. Every occupied early exponent must occur in both children, so their shared cardinality is at most min(1,16)=1, contradicting the necessary at least eleven. This closes the remaining high-mass row at budget eleven and shows why even a large unconditional H envelope is insufficient without tracking prime divisibility at individual coefficients.
+
+**Matched controls and scope.** Independent exact bounded-state enumeration confirms the first/second/third states above and the three budget/token rows from the H recurrence. Separately test the two-child mask upper bound using coefficients/positive constants in (1/27)Z intersect [0,1], eight independent early slots and 6,561 deterministic fixtures over all 27 choices of each positive constant and nine coefficient patterns. Group occupied output slots by their exact coefficient (denominator 729); compare each count to the exclusive-mask bound, computing localized division via reduced denominators. All 51,663 coefficient-group checks satisfy the bound, and 49,178 give a sharper bound than the unconditional sum of child capacities. These checks establish consistency only; the general divisibility/packing and eight-token multiplicity arguments prove the exclusion without restricting exponents. The remaining TWO necessary rows at budget36 are
+```
+(23,7,6,3,5,20,223)
+(23,8,5,3,5,26,191).
+```
+The 37-term universal endpoint remains unchanged until both are closed. No fixed-exponent test.
+
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
