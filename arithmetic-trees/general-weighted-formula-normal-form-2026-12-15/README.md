@@ -1797,6 +1797,57 @@ Indeed exactly one divisible coordinate has measure 2(p-1)/p² and w=0; both div
 **Boundary.** The supplied orbit-polynomial coefficient certificate is meaningful for arithmetic-tree tensor/residue symmetries, but must actually be checked; generic finite maps need not be finite group quotients nor carry such a certificate. Maps g_i must realize their indicated residue domains. No direct intrinsic integer-complexity cost implication follows without that transfer. Sharp singular-overlap recurrences and nongroup finite covers remain separate problems.
 
 
+
+## Rational invariant-field certificates and generic orbit separation (24 December 2026)
+
+**Overlap and literature audit at 08e6b0d3658964ca894fedf6803205214f469388.** Checked THEORY.md, both indexes, structural-divisibility/reconstruction and state/feasibility maps, critical precision, profinite lifting XXI, this README's rational chart normalization, critical-value and intrinsic-density theorems, and preceding finite-group orbit coefficient certificate. The previous result assumes polynomial expressions for orbit coefficients in the output coordinates. Here we relax that to rational expressions, and identify a standard invariant-field hypothesis sufficient to generate such data. Classical background: Artin's fixed-field theorem ([Stacks Galois theory, §9.21](https://stacks.math.columbia.edu/tag/09DU)), generically finite morphisms ([Stacks §29.52](https://stacks.math.columbia.edu/tag/02NV)), classical orbit coefficient invariants as above. These field and generic degree facts are not new; the new deduction is the effective exceptional-denominator quantitative orbit separation and resulting intrinsic residue census. No general nongroup finite-cover theorem or fixed numeric target.
+
+**Invariant-field hypothesis and certificate extraction.** Retain the setup of the preceding theorem: G is a faithful finite group of order g of integral polynomial automorphisms with integral inverses on Z_p^r, H integral invariant polynomial r->m with full generic column rank, g_i specified residue-box parameter maps, and F_i=H o g_i. Work in K(t_1,...,t_r), K=Q_p. Suppose
+```
+K(H_1,...,H_m) = K(t_1,...,t_r)^G .
+```
+Equivalently, when the extension is generically finite, [K(t):K(H)]=g: inclusion into the fixed field follows from invariance, and [K(t):K(t)^G]=g by Artin's theorem, so compare degrees by the tower law. In characteristic zero, generic geometric fiber cardinal g is also sufficient, using generic finiteness and separability after restriction to an open set. Do not confuse this with merely having a faithful group of automorphisms leaving H fixed.
+
+Every coefficient C_j(t) of the orbit polynomial B_t(Z,u) is invariant (the factors are permuted under the group), hence belongs to K(H). Choose a common denominator V(H(t)) nonzero as a polynomial in t, and integral polynomial numerators R_j and denominator V after clearing scalar p-denominators simultaneously, so
+```
+R_j(H(t))=C_j(t) V(H(t)).
+```
+No claim that V has no zeros on Z_p^r: it may vanish on a positive-dimensional exceptional fiber. The finite list of exact identities is the **rational orbit certificate**; the theorem below also accepts this certificate directly, without separately establishing invariant-field equality or generic degree.
+
+For rational coefficients, an elementary extraction algorithm for each C_j is to increase a degree cap for polynomials R,V in the m outputs and solve the linear homogeneous coefficient equations of R(H)-C_j V(H)=0. Reject candidates with V(H) identically zero, which is another linear test. If the field hypothesis holds then some finite degree has a solution and this procedure terminates; a rational solution is found by exact linear algebra over Q because the equations are rational (the existence of a Q_p solution with V(H) nonzero implies a rational one by linear basis extension). Multiply denominators to make a common V and integral expressions, and verify every identity independently. No unconditional runtime bound if the field hypothesis is not established.
+
+**Quantitative separation off the denominator tube.** If H(t')==H(t) mod p^N and v=v_p(V(H(t)))<N, the denominator values have equal valuation. Because C_j(t) is an integral polynomial value (the group automorphisms have integral coefficients), the exact identity
+```
+C_j(t')-C_j(t) =
+ [ R_j(H(t'))-R_j(H(t)) - C_j(t)*(V(H(t'))-V(H(t))) ] / V(H(t'))
+```
+shows every coefficient difference has valuation >=N-v. This uses one denominator loss v, not two, because the known coefficient value is integral. Substituting Z=u.t' and applying Gauss min-coefficient valuation additivity exactly as in the preceding orbit theorem gives
+```
+sum_(gamma in G) min_j v_p(t'_j-(gamma t)_j) >= N-v.
+```
+Thus a *single* gamma satisfies t'==gamma t mod p^ceil((N-v)/g). This is the desired simultaneous separation even when H's coordinate algebra is a proper subalgebra of the invariant ring. On the good domain exact equal outputs are still exactly group orbits. We make no such claim on V(H)=0, where fibers may collapse.
+
+**Intrinsic census with exceptional denominator.** Retain M(t) a nonzero r-minor of J_H, d_gamma chosen nonzero coordinate differences for nonidentity gamma, critical certs P_i for each g_i, largest coefficient loss c and source depth h0. In the preceding theorem's invariant polynomial product over all group translates now also include V(H(t)):
+```
+P(t)= V(H(t)) * product_(eta in G)[(M * product_(gamma!=1)d_gamma * product_i P_i)(eta t)].
+```
+All factors are nonzero, including V(H), and P invariant. Let T=intersection_i union_(gamma in G) gamma g_i(D_i), w=min valuation of r-minors of J_H, rho=(1/g)*integral_T p^-w. For L>=1 set h=2 max(h0,L+c), require N>=g*h+L. At good t, v(P)<L ensures v(V(H))<L, hence separation of distinct good box orbits at depth h by the new rational certificate. The rest of the earlier proof is unchanged: each good orbit has g boxes, every g_i membership constant on each box, all boxes have identical output residues within an orbit, and each contributes p^(r(N-h)-w) distinct vector residues via the Smith metric. Haar invariance and identical w between group translates justify division by g. Bad boxes cannot collide with good orbits since the separation places any collision inside a translate of the same good depth-h box. Both the exceptional normalized count and exceptional integral are at most the parameter tube measure. Therefore
+```
+abs(p^(-rN) I(N)-rho) <= mu_r{v_p(P)>=L}.
+```
+The polynomial sublevel estimate from the ambient theorem applies. For D=deg(P)>0, take L=floor((N-2gc)/(2g+1)) at sufficiently large N, giving O(p^(-N/((2g+1)D))) normalized error, or use the exact degree/directional valuation bound. This is a quantitative census of all regular orbits and a certified upper error for the rest, not a claim of sharp singular error. It includes the ramified primes and permits rational quotient-coordinate poles. The density stays exactly the group-corrected intrinsic integral from the previous theorem. In particular the generator hypothesis was unnecessary for this leading term; invariant-field generation suffices.
+
+**Exact non-generator fixture and controls.** Let G={1, x->-x} on (x,y), and H=(x²,x² y,x² y²). The invariant field K(x²,y) is generated by H since y=Y_2/Y_1 off x=0, but its coordinate algebra does not generate the invariant polynomial ring: every H coordinate vanishes at x=0, whereas y is not constant there. The orbit polynomial has expression (Z-u_y y)^2-u_x² x², rational in H with denominator Y_1² sufficient. The derivative minors have common minimal valuation w=v_p(2)+3v_p(x) for x!=0 (the first two rows give determinant 2x³, the others are integral multiples). This is a genuine nonglobal quotient parametrization: the whole line x=0 collapses.
+
+For g_a(t,y)=(t^a,y),g_b=(t^b,y) on full boxes, q=2 lcm(a,b). Common first-coordinate output residues z are exactly q-th powers: unit images intersect in the q-power subgroup, and valuation must be a multiple of q. At nonzero z mod p^N of valuation j<N, the second/third coordinates produce precisely p^(N-j) pairs: z*y determines y mod p^(N-j), and z*y² is then determined as well; this holds for all primes. At z=0 there is a single pair. Consequently the exact finite count is
+```
+I(N)=1+sum_(j>=0:qj<N) U_count(p,N-qj,q)*p^(N-qj),
+```
+where U_count is the unit q-power count at that depth (cyclic odd prime-power group, and C_2 times C_(2^(k-2)) for p=2,k>=3 with depths1,2 separately). The limiting coefficient p^-2N I(N) is U/(1-p^(-2q)), U the q-power unit Haar volume. This agrees with the corrected orbit integral: the saturated x-coordinate set is plus/minus lcm(a,b)-powers and division by two accounts for sign copies, with Smith weight p^(-v_p(2)-3v_p(x)). For p=2,3,5,7 at N=2..10,2..7,2..5,2..4 and a,b in {2,3,4,6}, 352 independent modular first-coordinate counts weighted by p^(N-v_p(z)) exactly matched the formula. For the shorter ranges 2..8,2..5,2..3,2..3, independently store one (x,y) representative for every output triple mod p^N and compare each repeated-output pair with the first. Whenever z!=0 mod p^N, both y coordinates agree and x coordinates agree up to simultaneous sign at precision ceil((N-v_p(z))/2): all 185,671 comparisons matched. This stronger specific separation bound follows from y recovery and x² difference factorization; the generic rational orbit bound may lose the valuation of Y_1² instead. The collapsed z=0 residue was included in the count and excluded only from regular separation checks.
+
+**Boundary and relevance to arithmetic trees.** If H=(x^4,y) and G is just the sign group, H is invariant but generic degree four instead of two, so the invariant-field hypothesis fails. Over Q_p with p==1 mod4, x=1 and a primitive fourth root of unity have identical first output and different sign orbits. The multiplicity correction for that chosen G cannot generally be applied. This separates invariance from generic orbit separation and prevents overclaiming on formal tensor symmetries. For a genuine finite symmetry reduction of a weighted arithmetic-tree phase, the exact field/certificate plus full resource residue realization suffices; arbitrary nongroup finite covers and sharp exceptional counting are still open. No unconditional formula-cost or fixed dyadic inference.
+
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
