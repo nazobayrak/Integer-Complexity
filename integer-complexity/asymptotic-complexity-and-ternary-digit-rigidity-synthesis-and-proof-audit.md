@@ -7710,6 +7710,104 @@ The raw-count/complement theorem thus keeps all candidate reduced ternary numera
 **Validation.** Independent exact integer raw-set enumeration through z=14 (rooted counts at z=1..14 have respective set cardinalities 1,1,2,4,8,16,29,53,92,165,286,500,856,1487) checked both maximum parities and every all-active/pure branch cap for budgets 0..14, 88 matched checks. A separate residue/mask DP compared to brute nondecreasing rooted-size product lists for B=2..10, budgets0..9, L=1..2(B-1)+2, and both arity modes matched all 2160 controls, including q=1 and composite q. Replay by building forest raw-count sets F_0={1}, R_z=1+F_(z-1), F_z=R_z union union_(i=1..z-1) R_i F_(z-i); then traverse the displayed states and brute size partitions. All checks concern general grammar counts, not any fixed-exponent or certificate computation.
 
 
+
+17.148. Symmetric denominator-(4,5) sixth-coefficient contradiction and complete ten-zero elimination (24 December 2026).
+
+**Overlap and literature audit at 54622c339f65858f620544f12da334eaa721821e.** Checked THEORY.md (4ec5de9177e84ce97a69d7ff876c64d46da4d2e8), both topical indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), this canonical file (6ee108d039726902dab4ea1422e5cf0bb7b5a9b8) §§10–11,17.2–4,13,18,20,26,29,30,58,110–127,138–147, digit/shell map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), sparse-digit/cube rigidity (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6), ranked residue windows (1432b8b7ea4df15b918179b1df49deea418edafa), weighted normal form (32379f79456f956f1df301500a11161250286c79), and state/reconstruction (959509a97cec8a9963960f4d73d6c201d4874a4a,655bf4ce0c512a835a984ef9d64d4792ea0050bd). Background: [Altman bounded-defect polynomials](https://arxiv.org/abs/1603.06122), [Altman–Arias de Reyna stability/self-similarity](https://arxiv.org/abs/2111.00671), and [Sorenson–Webster exact bounded primality bases](https://arxiv.org/abs/1509.00864). §17.20 proves the complete symmetric (3,4) obstruction, while §17.58 and later screens exclude some symmetric (4,5) cases *only* at supplied normalized budgets. §17.146 proves nine-zero closure, and §17.147 gives modular raw caps for arbitrary radix. The new strict synthesis supplies a universal degree- and budget-independent contradiction for the full symmetric (4,5) class; the branch classification and exact finite replay then close all ten-zero forests. In addition it removes nine groups from the open budget-40 / Universal42 inventory. No fixed exponent target or previous numerical certificate changed.
+
+**1. The entire symmetric (4,5) class is impossible, independent of cost and degree.** In the two-factor lattice notation of §17.13 let p=4,q=5, P=81,Q=243,R=6561, u+v=243 with 1<=u<=80 and three-adic unit numerators. For any positive-degree coefficient row (i,j), bounds are 0<=i<=27,0<=j<=81 and
+```
+v i+u j = 243 i+u(j-i).
+```
+If the residual is divisible by243 this forces i=j because -27<=j-i<=81. At the least positive exponent s, row (27,27) is forced. At 2s, the cross product is 27² and the row is (18,18). Every nonzero row strictly between s and2s is (27,27). From 2s to3s (open interval), all positive-positive pairs have indices in [s,2s), hence cross contribution 729 times the ordered count. The row is diagonal and its entries are multiples of nine (27,18,9,0). At 3s the endpoint cross is 2*27*18=972 and remaining cross terms have factor729. The only possibilities are diagonal states (15,15) or (6,6); the product coefficient cannot be zero because the endpoint cross is positive. At every exponent strictly between3s and4s at least one member of a contributing positive-positive pair lies below2s, the other below3s, so the cross is divisible by243. The row is again diagonal with entries multiples of three.
+
+At 4s the endpoint cross is respectively 2*27*15+18²=1134 or 2*27*6+18²=648, and every additional pair comes in symmetric ordered pairs with combined cross divisible by486 (one index in (s,2s), the other in (2s,3s)). Thus the fourth row is diagonal with entries (13−6k) or (19−6k) for an integer k>=0, necessarily positive and congruent1 modulo6. Denote the entries at 3s and4s by a3 and a4. At 5s the endpoint cross is
+```
+2*27*a4 + 2*18*a3.
+```
+Every extra cross at 5s is a multiple of81: between (s,2s) and (3s,4s) one entry is27 and the other divisible3; between two indices in (2s,3s) both entries divisible9. Hence the residual of the unit coefficient equation at5s is
+```
+R - 3 cross == -162*a4-108*a3 == 162 mod 243,
+```
+because a4==1 mod3 and a3=15 or6. If u==1 mod3 the congruence requires j-i==-81 mod243, impossible in [-27,81]. If u==2 mod3 it requires j-i=81, forcing row (0,81). At 6s this contributes cross 27*81=2187=R/3 from (s,5s); the positive endpoint contributions from (2s,4s) and (3s,3s) make the cross strictly greater than R/3. No nonnegative coefficients can repair the contradiction. Every considered coefficient of the product is forced positive by an endpoint contribution, so there is no zero-target escape. This proves universal symmetric (4,5) rigidity.
+
+Exact check over all 54 allowed u: first/second rows, every nonnegative 4s residual for both 3s states and every allowed extra multiple of81 at 5s, followed by the 6s endpoint test, gave 7086 matched integer checks (120 compatible fifth-row instances, all contradicted at sixth). The proof does not assume the exponent support lies in a lattice: all interval contributions and their multiplicities were bounded directly.
+
+**Budget40 / Universal42 consequence.** The nine previously open groups (p,q;u,v)
+```
+(4,5;80,163), (4,5;61,182), (4,5;64,179),
+(4,5;65,178), (4,5;67,176), (4,5;71,172),
+(4,5;73,170), (4,5;77,166), (4,5;79,164)
+```
+all have u+v=243, so the entire enlarged budget-40 groups of §§17.110–127 disappear, including every positive-child shape, independent of their enlarged budgets. The other symmetric denominator class (3,4) was already excluded by §17.20. The last inventory had22 groups after §17.127; it now has13:
+```
+(4,5;80,241), (3,5;20,223), (3,5;26,191), (3,5;23,151),
+(3,5;10,233), (3,5;11,232), (3,5;14,187), (3,5;17,209),
+(3,5;22,155), (3,7;26,2107), (3,5;2,241), (3,5;4,235),
+(3,5;8,227).
+```
+These are unresolved symbolic groups, not candidate counterexamples. Universal41 remains the established universal term-count theorem and Universal42 remains open.
+
+**2. Ten-zero first branch: denominator clipping without large general divisor searches.** At Z=10, first genuine branch after L unary zero ancestors has active budget m=10-L. Use §17.147 parity-conditioned cap with depth bounds at L2..10 of (50,34,18,11,7,6,5,5,5). For L=2, pure reciprocal product cannot branch, so c=1−3^-j−3^-d with 1<=j<=d, and c>=5/9. All child factors have subunit constants strictly greater than c by positivity and the fact each other factor is <1. With two reciprocal terms there is no collected ternary carry, so d is the largest primitive depth. The raw product is odd; at least two active zeros per factor (a one-zero numerator is even). If at least three factors, with total budget eight the maximum product of value caps is (7/9)(8/9)^2=448/729, comparing (2,2,4),(2,3,3) and four 2-zero factors. This is <17/27, so if c>=17/27 such arity is impossible. The only nonpure remaining c below17/27 is c=5/9 (j=1,d=2), whose denominator depth bounds arity to two. Thus the branch is binary. The following exhaustive shape reductions avoid general large divisor searches:
+* If one child has two active zeros, its constant is a sum of three primitive reciprocal terms (scales absorbed into their depths). Since it exceeds5/9, at least two terms equal1/3, so it is 2/3+3^-h with h>=2. Since the other factor is subunit, cases with both j,d>=2 require c>=7/9, impossible for this child. Thus j=1, d<=50, enumerate h=2..d-1 and u=2*3^(h-1)+1 directly, testing divisibility into a=2*3^(d-1)-1. Remaining active budget<=6; no general factorization needed.
+* Otherwise both children use at least three active zeros; their budget partition is bounded by (3,5) or (4,4). The raw caps give d<=43 or41 respectively. For (3,5), if j>=2 then c>=7/9 and j>=3 would give c>=25/27 above (8/9)(242/243); hence j=2. In that case 8/9−3^-d <= (8/9)(242/243) forces d<=5. For (4,4), if j>=3 then c>=25/27 and only j=d=3 can satisfy c<= (26/27)^2. Otherwise j=1 or2. Thus only 83 numerators need actual factorization at L=2: j=1,d=2..43; j=2,d=2..41; j=d=3. For each actual divisor u at depth h, require other numerator a/u with depth d-h, relaxed price within the allocated (3,5) or (4,4) budgets, positive constants >c, pairwise coprime numerators, and the first-sum inequality. Sort by depth then numerator, deduplicate.
+
+At L=3 and d>19, the raw product is even. The only possible carry among the three reciprocal terms is when all three have the same depth, giving a pure-reciprocal complement and a constant near one; it falls in the c>=2/3 exclusion below. Without a one-zero factor, there must be exactly one even raw count of an active child of size>=3; with at most seven active zeros the maximum raw product is36 (3+4 or3+2+2, compare all other partitions and a single even child of size<=7). Then d<=19, contradiction. So there is one one-zero factor and c<2/3. At d>19 the smallest possible positive c is 1/3−3^-d>2/9, so a pure reciprocal factor cannot coexist with this one-zero factor (product at most2/9). If c>=4/9, exactly one unary primitive equals1/3 (zero have c>=2/3, two have c<1/3); the one-zero child must have constant2/3, as its other possible constants are <=4/9. Moreover c>=5/9−3^-d>128/243. If two or more other active factors existed, their sizes>=2 sum<=6, so their product at most64/81, making c<=128/243. Thus the branch is binary with denominator-one constant2/3; compute other numerator directly. If c<4/9 there are two unary thirds, so a=3^(d-1)-1. If at least three active factors (one one-zero and at least two others), the raw product is at most54, giving d<=28. For d>28 the branch is binary and the one-zero constant exceeds c>2/9, so it equals 1/3+3^-h for some h>=1 (h=1 gives2/3). Enumerate h=1..d-1 directly and test its numerator divisor. For d=20..28 with c<4/9 factor just the explicit a=3^(d-1)-1. For d<=19 no extra restriction is needed. This proves completeness of the reduced high-depth enumeration, rather than calling a factorization timeout an exclusion.
+
+**3. Exact replay of all ten-zero first branches.** Use the exact first-row transducer and mu from §§17.145–146. For L>=3 generate every broad complement digit vector of depth<=the clipped bound, mass<=L and matching parity with lowest nonzero digit, as before. Use price caps raw (1,2,3,5,9,17,33,65) and value (pure reciprocal,2/3,7/9,8/9,26/27,242/243,1,1). Scan ordered-by-depth-then-numerator coprime divisor partitions except for the complete high-depth direct rules in part2. For each exact first-row-positive partition, the mu search for factor i need only try z<=10-L−sum_(j!=i) relaxed_price_j; use the exact F/A recurrence and no untested rejection. All primality calls in this replay were guarded below the exact Sorenson–Webster first-13-prime-bases threshold 3317044064679887385961981, with actual composite divisors checked recursively. A full trial-division replay is an alternative. No bound exception or incomplete factorization occurred in the retained run.
+
+The L=2 specialized enumeration has ten relaxed first-sum survivors, six exact first-row survivors:
+```
+h:u                 exact first state       individual mu within remaining caps
+(2,3):(7,23)            (2,5)                    (2,4)
+(3,9):(19,18647)        (6,3435)                 (2,99)
+(2,21):(7,8966017031)   (3,640429788)            (2,99)
+(3,13):(23,1247731)     (3,461118)               (99,99)
+(5,12):(191,450751)     (53,100298)              (99,99)
+(5,15):(167,13919299)   (47,3042242)             (99,99)
+```
+Here 99 denotes that the price exceeds the permitted cap, not an unknown state. Thus only (2,3):(7,23) survives, excluded by the universal §17.13. For L>=3 the exact broad complement and partition replay yields:
+```
+L    broad constants    relaxed partitions    relaxed first sum    exact first row   +mu
+3        7140                  268                  268                 211           40
+4        5830                  232                  213                 157           13
+5        2563                  449                  344                 286           89
+6         543                  141                   61                  51           12
+7         308                  123                   27                  24           24
+8         116                   36                    3                   3            3
+9         121                   36                    1                   1            1
+10        116                    0                    0                   0            0
+```
+The table deliberately includes the broad constant counter before the extra high-depth exclusions; the relaxed partition counts for the high-depth direct rows need not enforce every unused necessary inequality. Reproducible procedure: for d>19,L=3, reject c>=2/3; if c>=4/9 enumerate h=1,u=2 directly; if d>28,c<4/9 iterate h=1..d-1,u=2 when h=1, otherwise u=3^(h-1)+1. In each direct case require v=a/u<3^(d-h), gcd(u,v)=1 and relaxed price(v,d-h)<=6, then first sum and exact first row. Otherwise use the recursive divisor lists of §17.146. These rules yield 733 exact first-row partitions and182 final partitions after mu; no cutoff was used. Together with the separate L=2 survivor, there are183 remaining branches.
+
+**4. Closure of the retained branches.** For each binary row of the182 L>=3 cases write i,j for the exact initial scaled positive coefficients and L(z) the bounded linear row of §17.13. If L(R−3ij) is empty, the second coefficient is impossible (96 cases). Otherwise if L(R−6ij) is empty the lattice-support criterion §17.18 forces all support exponents into sZ. Starting with (i,j), replay the unique lattice row at n s for n=2..100, with residual R−3 cross and zero row allowed only for zero cross. Stop on an empty row (contradiction) or on a multiple state (no rejection). This gives47 additional exact failures, at indices3,4,5,6,7 with respective counts16,23,4,3,1. No ambiguous row is treated as impossible. After these two screens, the established binary classes of §§17.2–4,13,26,29 resolve29 more cases. Those that replace by a geometric progression have length<=6 (here the largest remaining such denominator-one opposing exponent is4), so their direct insertion cost is below the original budget L+2. The four still-unclassified binary rows are exactly
+```
+L3 (3,4):(26,55)   initial(9,9)
+L3 (4,5):(80,163)  initial(27,27)
+L5 (2,4):(2,67)    initial(3,21)
+L5 (3,3):(8,19)    initial(9,9).
+```
+The first is excluded by §17.20's global symmetric (3,4) theorem and the second by part1 above. In the third R=243, second state (0,27), third (0,0), and L(R−6ij) empty. Thus all exponents are multiples of s. If either factor has another positive exponent, let t>=4s be the least beyond these forced states. Earlier positive-positive sums are <=3s, so at t the state must repeat (3,21), but at t+s the two distinct cross terms alone contribute 2*3*21>R/3, contradiction. Hence the first factor is binomial and the product with restored unit constant is a length-four progression. In the last R=243, second state (0,0) and L(R−6ij) empty. Both first coefficients are nonzero and any first later support t>=3s would repeat (9,9) and give cross 2*9*9>R/3 at t+s. Both factors are binomial and the restored support a length-three progression. In both cases direct insertion cost is <=2 (or use the elementary upper grade), far less than L+2.
+
+All six retained triples are excluded by the positive-positive cross at 2s. For first scaled coefficients b_i and constant numerators u_i, that cross in the first-row numerator scale is 3 sum_(i<j)(a/(u_i u_j)) b_i b_j. The actual rows and cross capacities are:
+```
+L     h:u                         first state       cross   R
+5  (1,1,2):(1,2,7)                 (1,1,3)           48     27
+5  (1,1,3):(1,2,25)                (1,1,3)          102     81
+5  (1,1,4):(1,2,67)                (1,1,21)         390    243
+5  (1,2,3):(1,8,19)                (1,1,9)          300    243
+5  (1,3,4):(2,13,55)               (1,7,27)        3342   2187
+7  (1,1,2):(1,2,7)                 (1,1,3)           48     27
+```
+In all rows the cross alone exceeds R, independent of other coefficients. Thus 176 binary plus6 triple cases for L>=3, and the separate L2 case, are all resolved, completing the ten-zero first-branch classification.
+
+Apply the same normalization induction as §§17.144–146. Every normalized ternary unit forest with at most ten zero shifts has a direct unit realization of no larger budget. Any strict fractional improvement now needs at least eleven zeros. Consequently under the established asymptotic extraction hypotheses,
+```
+R_direct(S)<=R_weak(S)+11 ==> G_st(P_S)=G(P_S)=R_direct(S).
+```
+The exact geometric progression and interval-block families from §17.143 extend to auxiliary successor defect <12, with guaranteed lengths through 2^N having leading 13^11/(12!*13!)*N^13 (odd lengths 13^11/(12!^2)*N^12). No assertion that every progression has low auxiliary defect or that the universal 42-term theorem is complete. The nine symmetric group exclusions in part1 are independent of the zero-budget classification and preserve the remaining thirteen groups. All replay and proofs concern general positive arithmetic formula structure; no fixed target calculation or certificate was changed.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
