@@ -2317,6 +2317,95 @@ G_st(P)=G(P)=R_direct(supp P) whenever R_direct<=37.
 In particular **every monic unit-coefficient polynomial with at most 38 terms** has its exact ordinary and stable asymptotic complexity intercept determined by the support recurrence under the sufficiently dilated evaluation hypotheses of §13. Any strict improvement requires R_direct>=38, G_st>=37 and at least 39 terms. This is a universal symbolic statement for that support-size range, not a new numerical endpoint or an assertion of unrestricted support equality. The next open step is the budget-37 fractional-split screen.
 
 
+
+17.46. Exact low-cardinality interval arrangement screen and joint partial-support prices (24 December 2026).
+
+**Overlap audit at ba37fae338a8ea43e6b047d93484a2bab0b91728.** Checked THEORY.md, integer-complexity/index.md, canonical §§17.13,17.21,17.28,17.31,17.33,17.41–45, sparse-digit-chambers-and-cube-rigidity.md, fixed-defect-rank-shells.md, ranked-residue-window-counting.md, the canonical ternary digit map and weighted normal form. §17.13 uses an unrestricted additive monoid for the fourth-interval cross sum; §17.45 improves it by actual complementarity in the final two budget-36 cases, and §17.31 gives an exact joint token/support envelope. The new result turns these into a uniform, finite *exact interval geometry* screen at any specified early cardinality cap, with a stronger partial support/digit-mass bound. It does not purport to complete the next budget screen or to decide full polynomial realizability. Hyperplane arrangement methods are standard (Stanley, [Introduction to Hyperplane Arrangements](https://sites.math.duke.edu/~ezra/PCMI2004/stanley.jcp.pdf)); the affine forms, complement screen and partial coefficient-state interface below are the specific independently derived synthesis.
+
+**Scale-free input.** Use the notation of §17.13: A(0)=u/P,B(0)=v/Q, P=3^p,Q=3^q,R=PQ/3, positive coefficient states (a_t,b_t) with 0<=a_t<=P/3,0<=b_t<=Q/3, and L(z) the bounded nonnegative integer solutions to v*a+u*b=z. Assume L(R)={(i,j)} with i,j>0 and L(R-3ij)={(I,J)}. All occupied indices in [s,2s) share the first state. Fix the number e of strictly intermediate occupied indices. Normalize by s and order these indices as
+```
+x_0=1 < x_1 < ... < x_e <2.
+```
+For a real number y put n(y)=number of ordered pairs (a,b) with 0<=a,b<=e and x_a+x_b=y. Define three data:
+```
+m=n(3)
+n_i=n(4-x_i), i=1..e
+O=multiset of n(y) for distinct y in (2,3) of the form x_a+x_b
+  not equal to any 4-x_i.
+```
+All n_i may be zero, whereas O contains positive integers only. The tuple (m,(n_i),O) will be called the interval incidence signature. Equal complements are impossible because the x_i are distinct. The pair count is ordered: diagonal terms count once and off-diagonal twice. In particular m<=e, but the full signature retains strictly more information than m.
+
+**Finite arrangement theorem.** Take all affine forms x_a+x_b (0<=a<=b<=e), 4-x_i (1<=i<=e), and constants 2,3. Form their pairwise equality hyperplanes with nonzero normal, together with x_i=1, x_i=2 and x_i=x_(i-1) where distinct as affine equations. Restrict to the closed ordered simplex 1<=x_1<=...<=x_e<=2, retaining only points satisfying the strict input order. On each relatively open face of this finite arrangement, all pair-sum coincidences, counts, complements and their membership in (2,3) are fixed. Thus the interval incidence signature is constant. This includes lower-dimensional faces giving exact arithmetic coincidences; sampling full-dimensional generic chambers alone would be incorrect.
+
+There is a direct finite **integer** replay without a polynomial degree cutoff. Normalize each hyperplane to a primitive integer equation by dividing the gcd of all coefficients including its constant, and optionally identify opposite signs. For e>=1 let D0 be the least common multiple of the absolute nonzero determinants of e-by-e matrices of hyperplane normals. Include the boundary hyperplanes so all vertices of the closed simplex subdivision are intersections of e independent hyperplanes. By Cramer's rule every vertex has coordinates in (1/D0)Z. Every nonempty face of dimension d (0<=d<=e) has d+1 affinely independent vertices in its closure, whose barycenter is in its relative interior: a proper supporting hyperplane containing their barycenter would contain all of them, contradicting their affine span. Therefore at least one sample for each face lies in (1/D)Z^e, where
+```
+D=D0*lcm(1,2,...,e+1).
+```
+Enumerate 1<x_1<...<x_e<2 on this grid and deduplicate signatures; e=0 uses the single empty list. This is complete and exact for the arrangement data. It is *not* a restriction on the possible original exponents: any original real or integer exponent pattern has a signature from the grid, and conversely every grid signature has a positive integral exponent witness after common multiplication by D. Instead of the grid one can use rational face enumeration with barycenters. The finite grid may become large with e; no polynomial complexity in e is claimed.
+
+**Exact four-interval screening with a cardinality cap.** At a given signature, each y in (2,3) has state in
+```
+S_n=L(R-3n*i*j)                         if n>0,
+S_0={(0,0)} union L(R)                  if n=0.
+```
+This follows because every contributing positive pair below 3s occurs in [s,2s). Negative residuals have empty L. For each entry of O, require S_n nonempty; these forced-interior positions do not contribute to the fourth interval. For each complement i choose one state (c_i,d_i) in S_(n_i). At 3s the cross sum is i*J+j*I+m*i*j, so choose (a,b) in L(R-3*cross), also allowing the zero state iff cross=0. At 4s the cross sum is
+```
+i*b+j*a+I*J+sum_(r=1)^e (i*d_r+j*c_r).
+```
+Require a corresponding state in L(R-3*cross4), or zero if cross4=0. Each first-interval complement occurs once in this sum, and its chosen coefficient uses its actual pair multiplicity, unlike an arbitrary monoid increment. The two endpoints, the 2s diagonal and every other complementary pair have all been accounted for. No remaining positive pair at 4s can have smaller member outside (s,2s) unless it is one of the endpoints or the diagonal. Entries of O and complement states are at distinct indices, so no coefficient is counted twice.
+
+If no signature for e<=Emax passes these finite linear equations, no realization with at most Emax intermediate occupied exponents is possible, with no bound on the polynomial degree or actual exponent gaps. Conversely passing means only that this restricted interval system is compatible with an actual first-interval pattern and a choice of states at the specified indices. We have not tested 5s, arbitrary later sums, outer-product geometry or a formula cost. If the initial rows are not unique or either initial component vanishes, this screen does not apply without generalizing its signature states. It is safe to skip such rows.
+
+Implementation:
+```
+for e=0..Emax:
+  for signature (m,n_list,O) in precomputed(e):
+    if any L(R-3*n*i*j) empty for n in O: continue
+    K={0}
+    for n in n_list:
+      K={k+i*d+j*c for k in K and (c,d) in S_n}
+      discard k>R/3  # nonnegative remaining cross contributions
+    for (a,b) in third_states(m):
+      for k in K:
+        if fourth_states(i*b+j*a+I*J+k) nonempty: keep
+reject if no keep
+```
+This is a bounded exact replacement for the fourth-interval monoid test when a structural early-count cap is available. Without such a cap, it supplies a lower bound on the necessary first-interval cardinality rather than an unconditional exclusion.
+
+**Partial support and digit-mass frontier.** To combine with §§17.21,17.28,17.31, keep the full selected state choices at the complement and O positions (or Pareto-compress their contributions). Together with e+1 copies of (i,j), the state (I,J), the selected 3s state and selected 4s state, these are all at distinct known positive indices. Count A and B nonzero coefficients separately and sum their independent canonical ternary digit masses (mass of numerator state a or b equals that of its coefficient because the denominators are pure ternary powers). Include the positive constant as one support position, but track its canonical mass separately. If A's 4s coefficient is nonzero and fractional, or it is zero and A's 3s coefficient is nonzero and fractional, then A must have a strictly later monic leading coefficient not counted in the selected states; add one support position and one positive digit token. The same holds for B. Also add such a position/token if all known positive coefficients of the corresponding polynomial are fractional (its leading coefficient cannot be any of them). This last condition is used only when at least one known coefficient is nonzero. Otherwise do not increment on the basis of unknown ordering.
+
+Thus for each passing state choice retain lower bounds (M_A,M_B,w_A,w_B) on total support cardinalities and positive digit masses. A necessary budget test is that for each factor some J_b(D,t) from §17.31 has J_b(D,t)>=M_factor and t>=w0 with correct constant parity, and D-t>=w_factor. Do **not** enforce parity against w_factor, since more positive coefficients unknown to the interval can increase the canonical mass. One may keep jointly nondominated lower-bound vectors across all passing signature choices and test both child budgets against the same choice. This strengthens separate minimized support/mass tests: different choices may minimize different coordinates. Passing is again only a necessary budget condition; we do not claim that free coefficient-token envelopes attain a prescribed exponent pattern.
+
+**Exact e<=2 replay.** The primitive arrangement generator above yields:
+```
+e   hyperplanes   grid D   ordered strict samples   signatures
+0       0             1                1                 1
+1       4            12               11                 4
+2      15          1080           581581                22
+```
+For e=2 the signature triples (m,n_list,O), with O sorted, are
+```
+0 00 1223     0 00 11222     0 01 1222     1 02 122
+0 00 1222     0 21 22        2 22 1        0 12 122
+0 00 122      0 01 223       0 12 23       1 23 2
+0 21 122      0 00 223       0 10 1222     1 12 22
+0 10 122      2 32 (empty)   0 10 22       0 00 23
+1 20 2        0 00 22
+```
+Here a string of digits lists individual multiplicities; e=1 has (0,0,12),(0,1,2),(1,2,empty),(0,0,2), and e=0 has m=0 and empty lists. To reproduce the grid loop, include all unordered pair-sum forms and complements plus constants 2,3, generate all distinct signed primitive equality normals including simplex boundaries, take the least common multiple of the nonzero e-minors and multiply by 2 or6. At each integer tuple D<x_1<...<x_e<2D, build a histogram of x_a+x_b including x_0=D, read the count at 3D, counts at 4D-x_i and sorted positive other counts in (2D,3D). This exact enumeration is a finite replay of the arrangement theorem rather than extrapolation from small exponent examples.
+
+In all denominator pairs 2<=p<=4,p<=q<=5 with u,v positive below their powers, coprime to three and u/P+v/Q>=1, compare all rows whose first and second states are unique and first state has two positive components. There are 826 such oriented rows. The previous unrestricted fourth monoid with m<=2 retains 264; the exact e<=2 signature screen retains 244. Counts by denominator pair (base,old,new):
+```
+2,2:6,6,6    2,3:16,0,0    2,4:12,8,6    2,5:56,13,9
+3,3:20,18,18 3,4:68,9,6    3,5:189,24,16
+4,4:126,56,56              4,5:333,130,127
+```
+The 20 strict new rejects have no realization with e<=2, not necessarily no realization at all. Some were already excluded by stronger pair-specific arguments, but the new uniform criterion applies without those arguments.
+
+For the earlier two actual residual pairs in §17.45, the screen shows (3,5;26,191) needs e>=3, sharpening that section's general e>=2 necessity; (3,5;20,223) with e<=2 has exactly one possible selected state pattern, with signature m=1,n_list=(1,2),O=(2,2). It forces A_3s=4/9,A_4s=0, while B_4s is positive and fractional. Counting partial coefficients as above yields M_A>=11,M_B>=12,w_A>=23,w_B>=26. In particular the old cap-eight zeroed-branch case is ruled out by a direct state-count lower bound, and the structural budget proof of §17.45 remains valid also for e=3. For (3,5;10,233) the e<=2 screen is empty, as expected, while (3,5;11,232) retains possible early patterns but every retained choice requires at least eight A support positions. These are complementary exact tests for future larger-budget screens. The universal **38-term** theorem remains the proved endpoint; the full budget-37 screen is still open. No fixed-target computation or unconditional weighted transfer.
+
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
