@@ -3455,6 +3455,83 @@ For the preceding square-plus-lines example all three competing amplitude classe
 
 **Controls.** For square-plus-lines N=4..64 by doubling, q=.25,.5,1,2 and theta=.5,1,2,3,5, direct log-sum over each atom matched the grouped power bracket in all100 cases (max absolute error3.6e-13). For triangular-cusp mixture N=1024..262144 by factors4, q=.5,1,2, gamma=-2,0,2, compute the exact finite bracket at shifted critical order. All45 comparisons to the integral estimate obey its O(1) error (max relative error <.00747); conditional bulk moments and point mixture approach their limits slowly, as expected with alpha proportional to log N. For q=1,gamma=0 the finite point weights at N=1024 and262144 are .372796 and .381005, with limit .419060, not an assertion of finite equality. The analytic integral and Riemann-sum arguments prove the respective limiting laws. No fixed numerical exponent solve, and no identification of a resource-cell entropy with intrinsic literal-one complexity.
 
+## Rational near-maximum exponents, convex log-free volumes, and a third logarithmic crossover (24 December 2026)
+
+**Overlap and literature audit at a34aa4dd4bc1a5495f1ca5d05d8d121b0d5dd57d.** Checked THEORY.md (fd8f74a136300a04bf45d0be9c9b76d330ea024d), both indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), this canonical weighted proof (bdc92dfa5fe631e38759c9d6e9bc19c768ab8397) especially the local slice and rank-boundary laws, maximal atoms, log-order competition and immediately preceding conditional loglog prefactor, exact state and feasibility (959509a97cec8a9963960f4d73d6c201d4874a4a), structural reconstruction (655bf4ce0c512a835a984ef9d64d4792ea0050bd), critical precision (e87f9c8d7b83156fd0c6e5e7a175d75a81e5030b), profinite XXI (f4c4eb87676bea0e8bfa34704716542ef306c33d) and ordinary-scope separation (481d5507ca7e836f2f9f0bb62af37edb9dd71800). The preceding theorem requires a power asymptotic for near-maximal volumes and a quantitative discrepancy; it does not prove that this shape always holds. Primary literature: [Cluckers–Miller, Stability under integration](https://arxiv.org/abs/0911.4373), Thm1.3 (constructible parameter integrals), [one-variable globally subanalytic Puiseux expansion, Valette](https://guillaume-valette.u.matinf.uj.edu.pl/images/articles/subanalytic.pdf), §1.8, [Barroero–Widmer, Counting lattice points and o-minimal structures](https://arxiv.org/abs/1210.5943), Thm1.3 (uniform definable-family counting), [Xu, Multivariate Splines and Polytopes](https://arxiv.org/abs/0806.1127) for polytope slice densities, and classical John ellipsoid and Brunn–Minkowski theorems (see [Ball's convex geometry exposition](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Ball/ball.pdf) and [Gardner's Brunn–Minkowski survey](https://sites.stat.washington.edu/jaw/COURSES/520s/523/HO.523.20/Gardner.BullAMS.02.pdf)). The constructible volume and lattice-count results are established tools, not new theorems of the project. The strict synthesis is an exact rational exponent/log classification for supplied semialgebraic near-maximum strata, a direct log-free theorem for convex families via normalization, and an explicit weighted polyhedral mixture requiring a further logloglog shift. Scope is finite resource-cell geometry, not arbitrary intrinsic integer complexity.
+
+**1. Near-maximum volume has a power-log leading law.** Work first on a fixed d-dimensional bounded semialgebraic macro stratum S, with constant lattice-volume normalization mu and a bounded nonnegative semialgebraic amplitude f. Let K>0 be its essential supremum relative to d-dimensional volume; maxima situated only on a lower-dimensional subspace with anomalous values must be treated as separate lower-dimensional strata, not used as an essential supremum here. For every sufficiently small t>0 define
+```
+F(t) = mu{z in S : f(z)>=K exp(-t)}.
+```
+This is positive for all t>0 by essential supremum. Then there exist C>0, rational kappa>=0 and an integer ell>=0 such that
+```
+F(t) ~ C t^kappa (log(1/t))^ell.
+```
+When kappa=0 necessarily ell=0. The constant C then equals the measure of the maximal-amplitude plateau up to null sets.
+
+Justification: first use s=1-exp(-t) and the semialgebraic family {f>=K(1-s)} for s in (0,1). Its bounded indicator is globally subanalytic, so by Cluckers–Miller the volume function in s is constructible, i.e. a finite sum of products of globally subanalytic functions and logarithms of positive globally subanalytic functions. Near a one-dimensional endpoint each nonzero globally subanalytic function has a convergent Puiseux expansion, with common rational-powered parameter after refining a finite list. The logarithm of a positive such term g(s)=c s^r U(s^(1/M)), U analytic with U(0)=1, is log c+r log s+log U, with analytic last term. After expanding the finite products and sums, the volume function has the form of a finite polynomial in log s with convergent Laurent-Puiseux coefficients. Choose the smallest exponent with a nonzero coefficient polynomial after combining terms, and within it the leading log degree. Positivity gives a positive leading coefficient in log(1/s) notation. Boundedness implies kappa>=0 and if zero exponent then no positive log degree. There is no hidden exponential-scale term in a finite such representation. Finally s=t+O(t^2), so the leading law transfers unchanged. This argument relies on the cited real-subanalytic integration/preparation results; rationality is for semialgebraic amplitudes and domains, not arbitrary smooth functions. It supplies existence of the exponents, not a tractable universal algorithm for the constant.
+
+**2. Convex near-maximum sets have no logarithmic multiplier.** There is a more direct elementary geometric rule whenever the superlevel sets form a convex family. Let K_s be a bounded semialgebraic family of full-dimensional convex bodies in a fixed d-dimensional affine space for 0<s<eps (take closures of relatively open convex sets, which do not change volume). For each s take the maximal inscribed ellipsoid c_s+A_s B_d, with A_s symmetric positive definite. The center and matrix can be chosen semialgebraically: express inclusion by a quantified real polynomial condition over the ball, maximize det A over positive definite A and centers, and use existence/uniqueness of the John ellipsoid and semialgebraic choice/quantifier elimination. John gives
+```
+B_d subset A_s^(-1)(K_s-c_s) subset d B_d.
+```
+The normalized sets K'_s are a bounded semialgebraic family. For each fixed x, membership in K'_s is eventually constant as s decreases to zero, because its parameter fiber is a one-variable semialgebraic set (a finite union of intervals and points). The eventual-membership set K'_0 is measurable, indeed semialgebraic by quantification, contains B_d and is contained in d B_d. Bounded convergence of the indicators shows vol(K'_s)->vol(K'_0)>0. The determinant det A_s is positive semialgebraic and bounded above; its one-variable Puiseux leading term is C_0 s^kappa with rational kappa>=0 and C_0>0. Consequently
+```
+vol(K_s) ~ C_0 vol(K'_0) s^kappa.
+```
+This proves the log-free result, including its precise coefficient as the limiting normalized convex volume. It does not merely estimate the exponent by a bounding box, and does not require constructible integration. The dimension-zero case is a constant count rather than a John ellipsoid.
+
+For a single convex polyhedral slice density g(z), the positive-kernel-dimension root g^(1/k) is concave on its convex support by Brunn–Minkowski, applied to equal parallel kernel slices and their Minkowski combinations. (For zero kernel dimension the density is constant on its support.) Thus superlevel sets of g restricted to any full-dimensional convex semialgebraic macro patch in the relevant span are convex; if essential maximum is positive the small near-maximum sets have positive d-volume. Polyhedral slice densities are piecewise polynomial, so this is a semialgebraic convex family. Its near-maximum law must have ell=0. **A sum of different slice densities need not retain this property**, even if each arises from a convex polytope; part4 gives a strict separating example. This is why using the exponent of a smooth isolated peak indiscriminately for tied mixtures can miss a further log factor.
+
+**3. Quantitative lattice counting and refined escort tie.** On a fixed rational d-span, suppose the relevant stratum is the set of output points y/R in S on a fixed translated full-rank lattice (or a fixed finite union of distinct affine classes, with the respective normalized covolume), and the normalized leading amplitude is f as above. Then the discrepancy for all superlevel thresholds is O(R^-1) after dividing counts by R^d. Indeed the threshold family {f>=u}, 0<=u<=K, is uniformly semialgebraic. Scaling by R and translating the lattice inclusion yields a single definable bounded-fiber family; the uniform Barroero–Widmer estimate bounds the error by a fixed constant times the sum of coordinate projection volumes in dimensions <d, hence O(R^(d-1)) on the dilated bounded box in fixed lattice coordinates. This argument works for relatively open sets too and is independent of how close u is to K. In particular thresholds approaching K at logarithmic rates cause no new lattice-count obstruction. If the actual stratum differs by O(R^(d-1)) atoms, this same discrepancy remains valid for the count; those atoms' contributions to a power sum must still obey the preceding amplitude/error assumptions or be separately bounded. Exact seed-reachable output congruence classes from earlier canonical theorems are *not* assumed to automatically have this fixed-grid stratification.
+
+Assume the quantitative conditions in the preceding near-max prefactor theorem: disjoint finite relevant strata, amplitude h_R/f=1+o(1/log R) uniformly where needed, negligible omitted atoms, and a uniform normalized threshold discrepancy O(R^-eta), eta>0 (supplied by the preceding paragraph in the exact-grid setting). If each stratum's near-max distribution F_j satisfies the power-log law of part1, its contribution is now
+```
+Z_{j,R}(alpha) ~ R^d_j K_j^alpha
+             C_j Gamma(kappa_j+1) alpha^(-kappa_j) (log alpha)^ell_j.
+```
+To prove this use the same Laplace-Stieltjes identity alpha times integral F_j(t) exp(-alpha t) dt. Substitute u=alpha t: the leading power-log asymptotic gives alpha^-kappa (log alpha)^ell C Gamma(kappa+1). On compact u>0 convergence is uniform; near zero use u^kappa times a fixed power of 1+|log u| for domination, integrable since kappa>=0. The tail beyond a fixed small t decays exponentially; the remaining large-u part is bounded by an integrable polynomial-log factor times exp(-u). Lattice discrepancy contributes O(R^-eta), negligible compared to fixed logarithmic powers when alpha~theta log R. The relative amplitude errors raised to alpha are 1+o(1). Thus the factor is exact under these assumptions.
+
+In a primary rank-amplitude competition take
+```
+alpha_R = theta log R + beta log log R + delta log log log R + gamma + o(1).
+L = max_j [d_j+theta log K_j].
+M = max_(primary ties) [beta log K_j-kappa_j].
+N = max_(primary+secondary ties) [delta log K_j+ell_j].
+```
+All logs are natural, on the large-R domain where defined. Then the full power sum is asymptotic to
+```
+R^L (log R)^M (log log R)^N
+ * sum_(all three ties) C_j Gamma(kappa_j+1) theta^(-kappa_j) K_j^gamma.
+```
+Escort probabilities of remaining ties are proportional to these constants; all others tend to zero. Convex near-max strata have ell=0 and do not themselves generate a third logarithmic correction, but nonconvex mixtures can. This is not an unconditional asymptotic for arbitrary moving boundary offsets or weights with only 1+o(1) precision. The earlier coarse log-order LDP remains valid under its weaker hypotheses.
+
+**4. Explicit nonconvex mixture requiring the third scale.** Let N be positive integer and output (i,j), 0<=i,j<N. Two equally priced convex affine source cells produce, respectively,
+```
+(i,j,u,v), 0<=u<N-i, 0<=v<N;
+(i,j,u,v), 0<=u<i, 0<=v<N-j.
+```
+At each output their counts are N(N-i) and i(N-j), and hence sum to N^2-ij. The individual scaled slice amplitudes are proportional to 1-x and x(1-y) at x=i/N,y=j/N, each realized by a convex polyhedral box slice. Their mixture amplitude, apart from a common normalizer, is 1-xy on the unit square. The two-dimensional macro maximum is attained on the two axes. Although the original cell densities have convex superlevel sets, this sum does not. Its near-max set has xy<=s where s=1-exp(-t), with volume
+```
+F(t)= s+s log(1/s) ~ t log(1/t) .
+```
+This is exactly kappa=1,ell=1,C=1; there is no plateau of positive two-dimensional measure. The total normalizer of the two cells is N^4-[N(N-1)/2]^2; its normalized factor tends to3/4 at O(1/N). Add a rare fixed-output cell at (0,0) with N^2 inputs of relative weight q>0 (same fixed affine model); its output atom adds qN^2 to the count. After canceling the common normalizer the escort bracket is exactly
+```
+K^alpha + sum_((i,j)!=(0,0)) (1-ij/N^2)^alpha,  K=1+q.
+```
+The bulk sum satisfies
+```
+sum_((i,j)!=(0,0)) (1-ij/N^2)^alpha ~ N^2 (log alpha)/alpha
+```
+when alpha~theta log N. For a direct proof without any tame-geometry machinery, the two-dimensional monotone grid sum differs from N^2 times its square integral by O(N) uniformly in alpha>0. The product xy of uniform x,y on [0,1] has density -log u; substitution v=alpha u gives integral asymptotic log(alpha)/alpha by dominated convergence (the integrable -log v term contributes O(1/alpha)). Subtracting the origin one is negligible. The ordinary primary crossing with the singleton is theta_c=2/log K. The true mixture requires
+```
+alpha_N = [2 log N - log log N + log log log N]/log K + gamma,
+point escort mass -> theta_c K^gamma / (1+theta_c K^gamma).
+```
+Indeed K^alpha=N^2 (log log N)/(log N) K^gamma, while bulk asymptotic is N^2(log log N)/(theta_c log N). At primary tie shifted only by -log log N/log K plus a bounded constant, the bulk still wins by log log N; at the full third-scale window the limit is nontrivial. All input and output models are fixed linear lattice cells with affine rows, not abstract invented densities. The construction genuinely separates convex-cell, mixed-cell, and singleton geometry.
+
+**Controls.** For N=16..512 by doubling and s in {.0001,.001,.003,.01,.025,.05,.1,.2,.5,.75}, independently count grid entries ij/N²<=s via exact integer/rational row floors; compare to s+s log(1/s). All60 satisfy discrepancy<=2/N (maximum scaled discrepancy1.937), as required by monotonicity. At shifted third-order window for N=64..1024 by doubling, q=.5,1,2 and gamma=-1,0,1, compute45 direct power brackets. For q=1,gamma0 the point weights at N64 and1024 are .549307 and .599606, with asymptotic .742626; convergence is very slow due to log alpha, not a finite equality. The exact integral proves the prefactor; no extrapolation from these controls is used as proof. Existing weighted resource theorems preserve phase and positivity assumptions, and no implication to intrinsic literal-one complexity or fixed-exponent certification is asserted.
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
