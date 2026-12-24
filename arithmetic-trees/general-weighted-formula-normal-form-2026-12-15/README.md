@@ -1258,6 +1258,94 @@ An active tuple contributes the entire reference shell, not merely part of it. D
 
 
 
+
+## Closed shell summation and explicit simple-root recurrences for analytic common-center overlaps (24 December 2026)
+
+**Overlap audit at db40f8cc09f048c5151923c2986611eec330b3d4.** Reviewed THEORY.md, both topical indexes, canonical structural-divisibility-and-reconstruction and general-tree-state-and-feasibility maps, profinite-defect lifting XXI and critical-precision-and-uniform-stabilization. In this README the overlapping *scalar* phase images have a rational leading measure and bounded periodic correction, joint monomial curves have an explicit step-period recurrence with fractional exponential corrections, and the latest arbitrary-coordinate common-center families theorem supplies an exact shell intersection procedure and leading growth exponent. The new result combines the actual contact thresholds with divisor-indexed partition states to sum the entire high-precision range without scanning O(N) shells, determine a finite list of all possible recurrence roots, and compute the eventual exact coefficient on each precision residue class. No assumption that partition equivalence between separate images implies actual overlap is made. General rationality of subanalytic Poincare series is classical (Denef–van den Dries, https://annals.math.princeton.edu/1988/128-1/p04; Cluckers, https://arxiv.org/abs/math/0206161); in particular the intersection of the *finite-precision projections* need not be the projection of the actual intersection, so we work directly with the finite-precision overlap. The explicit elementary simple-root spectrum below is a strict synthesis in the one-phase local setting, not a general rationality or literature-priority claim.
+
+**Input.** Use the preceding family theorem, with compatible valuation CRT and actual unit cosets unless otherwise stated. Write V=V_0+L j for the simultaneous shell, j>=J for the sufficiently deep aligned input balls, H=max_i(2v_p(m_i)+1) for the coarse residual cutoff. For every finite exact torsion tuple Z retain its actual contact threshold T_Z(N) and reference branch R_(1,zeta_1) with divisor-indexed monomial state S_Z. For every pair of reference branches retain the actual identical-anchor contact threshold U_(Z,Z')(N) (the minimum over true rotations of their maximum required contact depths). Repeated references or tuples can be kept: inclusion-exclusion remains valid with duplicates. Their normalized common anchor is p^V_0 q^L after the shared unit scaling. Every state includes (V_0,L); its other pairs (v,k) satisfy v>=V_0, k>=L. Increase the finite depth J if necessary to meet J>=v_p(L), as well as the preceding theorem's state and contact-leading hypotheses. This is a theorem about the resulting deeper local balls, not permission to omit earlier shells of the original neighborhoods.
+
+**High-precision contribution as a finite signed list of interval sums.** For a nonempty subset A of torsion tuples, choose a reference Z0 in A. Define
+```
+l_A(N)=max(J, max_(Z in A) T_Z(N), max_(Z in A) U_(Z0,Z)(N)),
+u(N)=floor((N-V_0-H)/L).
+```
+For Z=Z0 use U=J. At a given high-precision shell, every tuple in A is active iff its T threshold holds; the intersection of their reference images is the *entire* Z0 reference shell iff all its U thresholds also hold, and is empty otherwise. This is exactly the previous identical-anchor theorem for actual branch images, not a consequence of counting or comparing their states. Let W_S(N,j) be the monomial-state shell cardinality. Then
+```
+I(N)=1+C_coarse(N)
+     + sum_(nonempty A) (-1)^(|A|+1)
+           sum_(j=l_A(N))^u(N) W_(S_Z0)(N,j),
+```
+with an empty interval counted as zero. If unit cosets are incompatible, omit the entire high-precision sum. If valuation CRT is incompatible, I(N)=1 at all N. The leading-direction test in the previous theorem can also terminate before computing any shells. This identity follows from inclusion-exclusion applied to all tuple images at each shell, then interchanging two finite sums. Repeated image sets are handled by inclusion-exclusion, so no torsion canonicalization is necessary.
+
+**Closed sum for each interval.** Write e=v_p(L), s=1 for odd p and s=2 for p=2. For every retained state pair (v,k), the affine offset controlling the principal-unit exponent satisfies
+```
+v+v_p(k)+s+k*j >= V_0+e+s+L*j     (j>=J).
+```
+If k=L this follows from v>=V_0; if k>L then (k-L)j>=e, enough because v_p(k)>=0. Hence the anchor alone attains the minimum offset. On every nonzero anchor shell the exact monomial count reduces to
+```
+W_S(N,j) = B_S(N,j)*p^max(0,N-V_0-e-s-L*j).
+```
+For odd p, B is the least common multiple of (p-1)/gcd(p-1,k) for active (v,k) with v+k*j<N. For p=2, B=2 precisely if some odd order k is active with v+k*j<=N-2; otherwise B=1. This is the full earlier monomial count, simplified by the dominated anchor, not an approximation. It gives a finite list of cut positions
+```
+ceil((N-v)/k),                          all state pairs
+ceil((N-v-1)/k),                        odd k if p=2
+ceil((N-V_0-e-s)/L),                    exponent cutoff.
+```
+Inside each integer half-open piece [a,b) between sorted cut positions (including the requested l and u+1), B is constant and the max exponent is either positive or identically zero. If positive put D=N-V_0-e-s. The exact piece sum is
+```
+B * p^(D-L*(b-1)) * (p^(L*(b-a))-1)/(p^L-1),
+```
+and in the zero region it is B*(b-a). Every displayed quotient is an integer geometric sum. All exponents are nonnegative on positive pieces; zero-length pieces are omitted. This yields the following direct computation at **every** precision on the declared deep domain:
+```
+result=1+coarse_original_unit_set_count(N)
+if valuation_CRT and high_unit_compatibility:
+    for nonempty subset A of torsion tuples:
+        l=max(J, all tuple thresholds, all reference contact thresholds)
+        u=floor((N-V0-H)/L)
+        if l<=u:
+            sort state cut positions inside [l,u+1], including endpoints
+            result += sign(A)*sum(closed_piece_sum for each piece)
+return result
+```
+The coarse step uses fewer than H shells, with at most p^H parameters per input patch per shell. The high-precision step has a fixed number of threshold evaluations, integer comparisons and geometric-sum operations for supplied finite contact/state data, independent of N. Binary exponentiation evaluates the powers using O(log N) multiplications, but the integers may of course have O(N) digits/bits; this is not a constant bit-complexity claim. The fixed subset table may be large as a function of the input family, root orders and prime.
+
+**Coarse contribution eventually exactly periodic.** A coarse nonzero shell has residual n=N-V in 1..H-1, and V=V_0+L j. At that fixed n, as N grows along its possible precision classes, j grows and every input depth t_i=t_i0+(L/m_i)j grows. Divide each scaled vector by p^V. All terms beyond its leading order m_i then vanish modulo p^n once t_i>=H (this simple sufficient cutoff uses coefficient dominance); the reduced image is exactly the unit powers of the primitive leading vector of the normalized P_i. Let c_n be the cardinality of the intersection of these leading-vector unit sets modulo p^n. These are finite exact data, even when the exact anchor cosets are incompatible. For all N sufficiently large,
+```
+C_coarse(N)=sum_(1<=n<H, N-V_0=n mod L) c_n .
+```
+The condition j>=J is automatic eventually in this finite list. Thus the coarse term is periodic modulo L rather than an uncontrolled bounded error. A sufficient coarse cutoff is N>=V_0+L*max(J,max_i ceil((H-t_i0)/(L/m_i)))+H. For H=1 the sum is empty.
+
+**Explicit eventual simple-root recurrence.** Let Dset contain L and every retained state order k, and every *finite* first contact order K in the actual tuple differences and reference-branch rotated differences. Each is >=L. Constant/identically zero contact thresholds contribute no additional orders. Define
+```
+P=lcm(Dset),
+Roots={1,p^P} union {p^(P-P*L/K): K in Dset},
+```
+with duplicates removed. Let E_P denote the step-P forward shift in precision N. Then the exact overlap count satisfies
+```
+prod_(rho in Roots) (E_P-rho) I(N)=0
+```
+for every sufficiently large N, with a computable cutoff given certified leading-order data and depths. In particular all listed roots are simple; no polynomial-in-N factors are needed, even when multiple orders or branches collide. The set is a safe explicit superset of the actual recurrence roots; cancellation can remove roots.
+
+Proof. Fix N=r+P h, with r a residue class modulo P. Each primitive ceiling (N-W)/K used in the contact or state thresholds is an affine integer function of h with slope P/K and an integer intercept. Every threshold used by the algorithm is a finite max/min of these and constants. On each precision class these affine comparisons eventually stabilize (unequal slopes cross at most once; equal slopes compare fixed intercepts). Consequently each endpoint of every nonempty sorted interval piece is eventually an affine function of h with slope either zero or P/K. Empty pieces and their signs also stabilize. The closed positive-exponent piece sum is a rational multiple of a difference of two powers with exponent N-L times an endpoint, up to fixed offsets. The two bases along h therefore belong to {p^P} union {p^(P-P*L/K)}. On a zero-exponent piece, the condition N-V_0-e-s-L*j<=0 together with V_0+L*j<N puts j within a uniformly bounded distance of the last visible anchor shell. Its two eventual affine endpoints must have the same slope if the piece is nonempty; hence its length, and its contribution, is eventually constant on each precision class. The central and coarse terms are likewise constant on that class. Summing the finite signed list proves that I(r+P h) is a rational linear combination of the listed integer bases raised to h for sufficiently large h. Evaluate the finite set of affine comparisons at their last possible crossing, taking the maximum over residues and the coarse cutoff, to obtain an effective common bound. This proves the recurrence. Incompatibility of the high unit cosets simply deletes the high contributions, leaving a periodic sequence; the CRT-incompatible or leading-line-separated case is constant.
+
+Equivalently, the ordinary generating series sum_(N>=1) I(N) X^N is rational with a denominator dividing
+```
+prod_(rho in Roots) (1-rho X^P).
+```
+After the cutoff, for each precision class one may extract exact rational coefficients by solving a Vandermonde system at |Roots| successive step-P values of the closed formula. Distinct bases make this unique; no regression or numerical asymptotic fit is involved. The earlier contact exponent further identifies the leading nonzero mode: when a compatible nonidentical family has K*>L, Theta(p^((1-L/K*)N)) on all sufficiently large N implies that on every precision residue class the coefficient of the base p^(P-P*L/K*) is strictly positive (higher modes vanish). If an exact coincident branch exists, replace that base by p^P. If the overlap is bounded, only the root 1 survives on each class.
+
+**Actual unequal-order family with a fractional lower mode.** At a prime p=1 mod 4 consider F(z)=(z^2,z^3), G(w)=(w^4,w^6+w^8), with z in p^2 Z_p and w in p Z_p. L=4, V_0=0 on the q-parametrized depth J=1, and H=1. Equal anchors imply z=+w^2 or -w^2 after the exact tame repair. For the plus branch the difference has order eight; for the minus branch it has order six (coefficient two is a unit). At a shell v_p(w)=j the minus branch, when active at N<=6j, gives the same residue as the plus branch because the cubic term of F then vanishes. Thus the common image is exactly the image of (q^4,q^6) on q divisible by p^max(1,ceil(N/8)). The exact tame factor is (p-1)/2 while the sixth-power coordinate remains active, and (p-1)/4 after it vanishes; the fourth power controls the p-exponent. For sufficiently large N define a=ceil(N/8), b=ceil(N/6), c=ceil(N/4). The count is
+```
+I(N)=1 + (p-1)*p^(N-1)/(1-p^(-4))
+             * ( (1/2)*p^(-4a) -(1/4)*p^(-4b) -(1/4)*p^(-4c) ).
+```
+In particular the exact positive leading mode has exponent 1/2 and the nonzero negative lower mode exponent 1/3; on each precision class modulo 24 these are genuine simple exponential modes with a bounded constant correction. This is an overlap of actual nonlinear curves of different anchor orders, not the earlier one-image monomial cusp example. The upper-contact order alone would not identify its second mode.
+
+**Exact replay.** For p=2,3,5,7 and L=2,3,4,6, five deterministic synthetic finite-state/threshold patterns each, use S={(d,L),(d+1,L+1+(mode mod2)),(d+(mode mod2),2L)}, d=mode mod3, J=5, H=2v_p(L)+1, K=L+2+(mode mod2), W=d+mode. Compare the direct monomial shell sum on max(J,ceil((N-W)/K))<=j<=floor((N-d-H)/L) with its closed geometric partition. All 16,000 comparisons for N=1..200 matched across the 80 patterns. Evaluate the displayed step-period recurrence using exact integer polynomial coefficients and the closed sums (plus central 1), N=500..519: all 1,600 comparisons matched. These are controls on the summation/recurrence algebra for supplied states and thresholds, not claims all synthetic data are realizable by actual curves. Independently enumerate both actual unequal-order curve images above at p=5,13,17 and N=4+U (U<=6,3,3), comparing their intersection with the predicted restricted (q^4,q^6) image and exact shell count. All 12 full-set tests matched, with 54,256 original parameter evaluations and 3,764 summed common residues. The finite-precision exhaustive enumeration uses parameters modulo p^U after removing the initial p^4 output scale. No numerical integer-complexity endpoint or intrinsic formula-cost consequence is asserted by this overlap counting theorem.
+
+
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
