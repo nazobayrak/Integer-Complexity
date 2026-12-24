@@ -2567,6 +2567,114 @@ Apply the already proved sharp Theta ranks of §17.39: for r=floor D, each odd-c
 
 
 
+
+17.49. Budget-37 symbolic screen: generic shape sieve and seven residual numerator pairs (24 December 2026).
+
+**Overlap audit at 012896bf56d1463a623a04167b05e05896ffca85.** Checked THEORY.md, integer-complexity/index.md, canonical §§17.5,9–13,16,18,21,24,28–29,33,41–46, fixed-defect rank shells, ranked-residue windows, sparse-digit/cube rigidity, canonical ternary digit map and weighted normal form. The ordinary low-defect background is Altman [1603.06122](https://arxiv.org/abs/1603.06122) and Altman–Arias de Reyna [2111.00671](https://arxiv.org/abs/2111.00671); the following finite symbolic numerator/shape exclusions extend our internal §17.45 proof and §17.46's exact interval signature screen. This is **partial progress** toward 39 terms, not a proof of that endpoint. No dyadic numerical target or protected prior certificate is involved.
+
+**Raw replay.** Use the exact constant-cost DP of §17.33 up to E(33)=177147. Include the factor relaxations from already-computed smaller factors, the successor sum and exact other sum splits until the growth lower bound is attained. The bounded sum pruning of §17.33 used 668827 additional pair tests; C(E(33))=33. Orient p<=q, and if p=q use x<=y, require a+x+y=B with x,y>=2, 3p,3q<a, and omit p=1 and p=2,q<=6 by the completed classes. For each u,v prime to three, use the digit-token bounds T(x),T(y) of §17.19, u*3^q+v*3^p>=3^(p+q), N=3^(p+q)-uv<=E(a), the two bounded coefficient equations and chain test of §§17.9–10. Apply the high-addend band of §17.12. This reproduces the §17.33 budget-36 raw/high counts 5413/3521 and gives 8688/5591 for budget37.
+
+For a conservative replay do not apply the older individual low-budget factor exclusions yet. Remove equal complementary constants f+g=1 (binomial replacement in §17.15) and p=3,q=4,u+v=81 (global exclusion §17.20). Then run the interval monoid, early overlap and generalized least-nonmultiple criteria §§17.13,16,29. For lattice rows use the forced prefix through 64, rejecting only an actual empty equation or a certified §17.24 binomial-gap prefix; retain any branch or unclosed prefix. In these two budgets no unclosed lattice rows survive after the two initial global class removals. The counts are:
+```
+B   raw   high   equal complements   symmetric 3,4   after classes   after interval/lattice   distinct constant pairs
+36  5413  3521          572                 398            2551                  74                       17
+37  8688  5591          747                 526            4318                 145                       34
+```
+The 17 pairs at budget36 have exactly the maximum A-child budgets already addressed by §§17.33,41–45; conservative retention of duplicates at smaller budgets explains the difference from that section's filtered row count. At budget37 group surviving rows by (p,q,u,v) and retain the largest x=A budget. Any valid exclusion proved at this budget holds for all smaller x in the group, without needing to assume a monotonic relation between the two factor degrees. The list below supplies all 34 maxima and their outcomes.
+
+**A uniform shape sieve.** For these pairs the first two states are unique with positive A_s and positive fractional A_2s. Let e count the occupied strictly intermediate indices between s and 2s. All e+1 occupied positions in [s,2s) are nonleading. For e<=2 take the exact §17.46 passing signatures and their partial support lower bounds. For e>=3 use a bounded version of the fourth-interval monoid: consider m<=e ordered intermediate pairs at 3s, and allow at most e complement increments at 4s (include zero). Every second-interval contributing count n is <=e+1, since each of the e+1 possible first indices has at most one complement. Thus the increment set is only
+```
+K_e={0} union {i*d+j*c : (c,d) in L(R-3*n*i*j), 0<=n<=e+1}.
+```
+Compute its e-fold sumset truncated at R/3. For each possible third state (a,b) from L(R-3*(iJ+jI+mij)) and each k in that sumset test the fourth state (c,d) from L(R-3*(i*b+j*a+IJ+k)), allowing a zero state when the corresponding cross sum vanishes. This is a necessary overcount for e>=3, not exact interval geometry.
+
+For each passing choice take lower support bound
+```
+e+4
+ + e*[every attainable state L(R-3*n*i*j), 2<=n<=e+1,
+       has strictly positive fractional A component]
+ + [A_3s strictly positive fractional]
+ + [A_4s strictly positive fractional].
+```
+Here "every" ranges over actual states of all nonempty listed rows. The base counts the constant, e+1 early terms, fractional 2s and a later leading term. For each intermediate z, the exponent s+z lies in (2s,3s), distinct for each z; its ordered cross count is between 2 and e+1 so the indicated test forces an additional fractional nonleading A term there. The third/fourth fractional terms likewise are distinct and cannot be the monic leading term. If a selected coefficient is one, we conservatively do not add it. Minimize the lower bound over passing choices; if there are no choices assign infinity. Call the resulting necessary bound S_A(e). Lower support bounds for e<=2 use the exact state choices instead, including their later leading-term rule. All calculations are finite bounded integer rows and require no upper bound on actual exponent gaps.
+
+Let w=s_3(u), the canonical constant mass of A. Apply these bounds to each structural mode at budget x:
+- Spine: positive nonleading positions cost at least one each beyond the w constant tokens. Thus support <=x-w+2 and e<=x-w-2 (because s,2s are nonleading).
+- Zeroed branch under an outer chain: it spends at least w units supplying the constant after the zeroing shift. The remaining positive support is <=2^(x-w); hence total support <=1+2^(x-w). Such a nontrivial branch requires x-w>=2; a nonbranch spine is already covered.
+- Positive branch under a chain: enumerate b>=1, 1<=k0<=b, child budgets x1<=x2 with x1+x2<=x-b, positive token counts h,l with h*l+k0>=w of the same parity as w. Use M,H recurrences of §§17.21–28. Support cap M(x1,h)*M(x2,l). Early cap e<=H(x1,h)+H(x2,l)-1. If A_s=1, at least one exclusive mask is forbidden by §17.43 since branch constant is <1 and each child coefficient is <=1; improve e cap to max(H(x1,h),H(x2,l))-1.
+- Outer nonconstant product: the Newton-line test requires both denominator exponents p1,p2>=1 with p1+p2=p, and reduced numerators u1*u2=u with 0<u_i<3^p_i. Enumerate these finite splits and child budgets x1+x2<=x, count h>=s_3(u1), l>=s_3(u2) of corresponding parities. Omit any impossible M states. Require child constant sum >= A_s. Bound early support by the exact two-child mask formula of §17.43, because these constants are now known: exclusive admission for one child iff (A_s)/(opposite constant) is a ternary rational in (0,1]. Equivalently test divisibility by the opposite reduced numerator (prime to three) and the coefficient cap. Again compare S_A(e) with M1*M2.
+For each mode keep only if some 0<=e<=early cap and e<=support cap-4 satisfies S_A(e)<=support cap. All retained A_s, A_2s meet the positive/fractional hypotheses above. The recurrences and constant constraints deliberately overcount realizability; rejecting a mode is safe, and passing is never a witness.
+
+**Full table of grouped maxima.** Use S=spine, Z=zeroed branch, P=positive branch beneath chain, O=outer product. No S mode survives; dash means the uniform sieve excludes every mode. Counts in the last column are the retained positive-branch budget/token rows before exact constant partitions (ignore O rows in this count):
+```
+p,q;u,v       max x   modes   P rows
+4,5;80,241       12     P       37
+5,6;242,727       8     -        0
+3,5;20,223        8     ZP      26
+3,5;26,191        9     P       17
+3,5;23,151        7     P       19
+5,6;241,725       6     -        0
+3,5;10,233        6     ZP       1
+3,5;11,232        6     ZP      15
+3,5;14,187        6     -        0
+3,5;22,155        6     P        6
+3,5;17,209        6     P        2
+3,7;26,2107       6     -        0
+3,5;1,242         4     -        0
+3,5;2,241         5     ZP       4
+3,5;4,235         5     P        1
+3,5;5,223         5     P        4
+3,5;8,227         5     O        0
+4,5;80,163        7     -        0
+2,7;7,1667        4     -        0
+2,7;7,1669        4     -        0
+4,5;64,179        4     -        0
+4,5;61,182        5     -        0
+4,5;62,181        5     -        0
+4,5;65,178        5     -        0
+4,5;67,176        5     -        0
+4,5;68,175        5     -        0
+4,5;70,173        5     -        0
+4,5;73,170        5     -        0
+4,5;74,169        5     -        0
+4,5;76,167        5     -        0
+4,5;71,172        6     -        0
+4,5;77,166        6     -        0
+4,5;79,164        6     -        0
+2,7;7,1471        4     -        0
+```
+The generic sieve thereby excludes 22 of the 34 distinct peak-budget groups. As easy regression examples: (5,6;242,727) at x=8 has mass10, outer numerator >208, no spine or zeroed branch, and positive branch early sum H<=3, so e<=2. Every exact signature is empty. (5,6;241,725) has mass9 at x=6 and cannot pay it. For the p4,q5 pairs u+v=243, first/second states (27,27),(18,18), third A components 15 or6 and fourth 13,7,1 or19 (all strictly fractional), requiring at least six support positions. The masses at the displayed budgets give positive branch envelopes <=4 or no states; the outer numerator is forbidden except u<=64, and u=61,62 cannot split in denominator caps, while u=64 only splits as 8*8 at minimum mass eight >4. These checks illustrate strict new exclusions, not assumptions about arbitrary u+v=243.
+
+**One-binomial early support obstruction (uniform form of §17.45).** Suppose A_s=1, at least one intermediate exponent z, and every A_(s+z) is strictly between zero and one; A_2s strictly fractional, and A_3s,A_4s<1 (zero allowed). Suppose also iJ+jI>(R-v*(P/3))/3. If the positive branch below a constant addition is (X^r+gamma)H, with H positive constant and gamma<=1, all occupied early indices have coefficient one. Since at least two early indices occur and the binomial has only one, at least one is exclusive to H, so gamma=1. Its degree r>=s. If r=s then H_z=1 for every intermediate z and A_(s+z)>=1, contradiction. If s<r<2s, H_s=1, r is intermediate and A_(s+r)>=1, contradiction. If r=2s or3s, H_s=1 forces A_3s or A_4s>=1. If r=s+z, then A_(2s+z)>=1, but the cross contribution from 2s,z already exceeds the capacity for A coefficient one by the displayed inequality. For every remaining r>2s, H inherits s, all e intermediate indices, 2s and their e shifted indices s+z: its other shifted positive terms start at r+s>3s and r itself is none of these indices. Including its positive constant, H needs at least 2e+3 support positions. In particular H support<=4 is impossible for e>=1, and H support<=8 is impossible for e>=3. This restriction is independent of the constant-token partition.
+
+Use this to close three groups:
+- (3,5;17,209), x<=6: the two retained P rows have child support bounds 2,4, early cap e<=1. Exact signatures require e=1,m=1 with A3=2/9,A4=0. At s+z the forced A component is 5/9; the cross capacity is 102 versus iJ+jI=252. Thus the binomial lemma applies and excludes both rows.
+- (3,5;5,223), x<=5: all four P rows again have bounds 2,4 and cap e<=1; exact signatures require e=1,m=1, A3=0,A4=4/9. At s+z the component is 1/9; capacity 60 versus cross 360. Same exclusion.
+- (3,5;4,235), x<=5: a single P row with child support bounds 2,8, e<=3. The e<=2 exact screen is empty, so e=3. In each s+z ordered count n is in 2..4 and A numerator 9-2n is positive fractional. Third numerator 5-2m gives m<=2 and fourth A<=1/9 as in §17.33. Capacity 24 versus cross252. The binomial lemma excludes this row as well.
+
+**Two more exclusions at budget six and five.** For (3,5;22,155) at x<=6, all six P rows have child support bounds 2,4 and e<=1. The one-binomial lemma excludes e=1 (second-interval numerator at s+z is 1, third 7, fourth 4, capacity264 versus cross360). For e=0 the exact constant partitions in these six rows yield binomial/H constant pairs (gamma,eta) in the following list or its reversal:
+```
+gamma=1; eta in {7/9,19/27,13/27,2/3,4/9,10/27,4/27,1/3,1/9,1/27}.
+```
+To reproduce: the constant 22/27 has canonical denominator token multiset (1,1,2,3). Enumerate inverse-carry refinements to the required count h*l+k0 (here all exactly four), enumerate nondecreasing denominator lists of lengths h,l with entries at most the largest token index, require their pair-sum multiset to be a submultiset, with complement size k0. Require child constants <=1 and sum>=1. These are exactly the displayed possibilities up to reversal. If gamma<1 and eta=1, then r=s (otherwise A_s<1) and H_s=0, so H_2s=(5/9)/gamma. Only gamma in {7/9,19/27,2/3} reaches 5/9, producing 5/7,15/19,5/6 respectively, not ternary rationals. If gamma=1, r>s implies H_s=1. There are no occupied intermediate exponents, r=2s forces A3>=1 and r=3s forces A4>=1; otherwise r>2s with r!=3s implies H inherits s,2s,3s and H3=7/9 fractional, giving at least five support positions with constant and leading. Thus r=s. The successive equations give H_s=1-eta, H2=eta-4/9, H3=11/9-eta, H4=eta-7/9. Nonnegative H4 forces eta=7/9, its maximum in the list; then all first three are positive fractional, impossible with constant, leading and support<=4. This excludes (22,155).
+
+For (3,5;8,227) x<=5 the only surviving mode is an outer product with numerator splits 1*8 or2*4, denominators1,2. A child of budget<=2 must be binomial in the 2*4 case because its mass is two (§17.5); in the 1*8 case the budget-one child is binomial (and the budget-four 8/9 child is also binomial by §17.11). The branch is (X^r+gamma)H with (gamma,eta) equal to (1/3,8/9),(8/9,1/3),(2/3,4/9),(4/9,2/3). Both constants <1 force r=s to attain A_s=1. Then H_s=(1-eta)/gamma gives respectively 1/3,3/4,5/6,3/4. The last three are not ternary rationals; in the first case H2=(7/9-1/3)/(1/3)=4/3 exceeds one. This closes the last outer-product-only group.
+
+**Current residual list and scope.** After the uniform sieve and these five exclusions, the only numerator pairs still needing a budget-37 proof, written as an actual peak-budget row in each group, are:
+```
+(a,x,y,p,q,u,v)
+(19,12,6,4,5,80,241)
+(23,8,6,3,5,20,223)
+(23,9,5,3,5,26,191)
+(24,7,6,3,5,23,151)
+(25,6,6,3,5,10,233)
+(25,6,6,3,5,11,232)
+(26,5,6,3,5,2,241)
+```
+These seven groups are necessary symbolic obligations, not known realizations or counterexamples. All smaller budgets of the same pair are covered when its maximum is excluded. For 80/241 the remaining positive-chain candidate rows have total uncollected constant token count eight or ten, but budget12 now admits a one-token factor or larger-support child and the old budget-eleven partition obstruction alone cannot discard all of them. The concrete next steps are joint partial digit-mass screening in the zero/positive modes via §17.31 and exact constant partitions/early masks, or extending the interval arrangement to e=3 or higher. The universal **38-term** theorem remains the proved endpoint. This is an exact structural screen on finite coefficient states and budget recurrences, not a numerical frontier computation.
+
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
