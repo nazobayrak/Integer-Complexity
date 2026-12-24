@@ -2668,6 +2668,67 @@ with empty sum zero, including h<0. This follows by the exact state weight (1-q)
 
 **Transfer boundary.** This gives a compact resource-interface state for exact affine/congruence valuation models on supplied arithmetic trees: macro rank, kernel lattice, and one simultaneous quotient class/weight, with a uniform local error even when the transverse resource grows sublinearly. Independent coordinate feasibility and ambient-dimensional density are insufficient. No general unrestricted formula-reachability or intrinsic integer-complexity cost claim is made.
 
+
+## Information rank and exact residual-class entropy of arithmetic-resource projections (24 December 2026)
+
+**Overlap and literature audit at b9220c648bca41b196b1f94461d2bd4c72b605a3.** Checked THEORY.md (5359f39f05bbbb401431fdaf3ae181b41ace0793), both topic indexes (b70933db8e5da7efa6a17394567de4e3cfd70a4a,4402ce55a2b2423c89ae5041231e53142ad81d1c), state/feasibility (959509a97cec8a9963960f4d73d6c201d4874a4a), structural-divisibility/reconstruction (655bf4ce0c512a835a984ef9d64d4792ea0050bd), critical precision (e87f9c8d7b83156fd0c6e5e7a175d75a81e5030b), and canonical weighted proof (0ef578df67cce3409a706452286a4b3f14235104), including affine/congruence conditional face laws, covariance rank, projected local laws, boundary crossover, and rank-deficient exact resource classes. These identify weak limits, local mass and rank but not entropy or information retained by the microscopic class. The result is a strict synthesis: the rank gives the logarithmic entropy coefficient, and the exact simultaneous quotient class gives the complete finite residual information about the transverse state. Background is [Rényi, On the dimension and entropy of probability distributions (1959)](https://web.eng.ucsd.edu/~massimo/ECE287C/Handouts_files/RA%3F%28C%29nyi1959_Article_OnTheDi%20mensionAndEntropyOfProb.pdf) (quantization dimension and entropy) and [Wu–Verdú, Fundamental Limits of Almost Lossless Analog Compression](https://www.stat.yale.edu/~yw562/reprints/renyi.isit09). We derive the exact finite correction for the varying arithmetic lattice distribution; no priority claim is made for information dimension or entropy under ordinary scalar quantization.
+
+**Setting and residual class.** Use the fixed viable congruence phase of the rank-deficient joint resource local law. Thus P_R={v:Bv>=R b+c}, actual lattice a_R+Gamma, q in (0,1), objective ell, compact optimizing face F of dimension d, tangent V, Lambda=Gamma intersect V and quotient offset W_R=pi(X_R)-R y0. Let W denote the limiting geometric quotient variable on the fixed viable coset, proportional to q^ell(w). For a rational output map A with actual linear image E, put U=A(V), r=dim U, L_A=A(Lambda), and select rational projection J:E->U as above. Choose a fixed offset w_* in the compatible transverse lattice coset and for each R any representative v_{R,*} in the original affine lattice with pi(v_{R,*})=R y0+w_*. It need not be feasible. For w in the same coset define
+```
+C_A(w)= [A(v_{R,w}-v_{R,*})] in A(Gamma)/L_A.
+```
+This is independent of representative and of R in the fixed phase: w-w_* determines the difference modulo Lambda. The finitely generated abelian group G_A=A(Gamma)/L_A can have both free and finite torsion components. Its class records the transverse resource equality and residual tangential lattice phase jointly. In actual states C_A(W_R)=[AX_R-A(v_{R,*})], so the class is a deterministic function of either W_R or AX_R (at the given R). Changing the base only translates class labels and leaves entropy unchanged.
+
+Let f_A be the volume spline of the uniform face law pushed forward by J A; use L_A-normalized Lebesgue measure on U, and a point of mass one for r=0. All entropy uses natural logarithms, with H discrete Shannon entropy and h differential entropy in the specified normalized measure.
+
+**Entropy and exact information theorem.** As R tends to infinity along the fixed viable phase,
+```
+H(AX_R) = r log R + h(f_A) + H(C_A(W)) + o(1),
+H(AX_R,W_R) = r log R + h(f_A) + H(W) + o(1),
+I(AX_R;W_R) = H(C_A(W)) + o(1).
+```
+In particular I(AX_R;W_R | C_A(W_R)) tends to zero. The class is an asymptotically information-sufficient discrete interface to the transverse state, even when the ambient output is rank deficient, when exact atoms are rare, or when a class is missing. This claim is stronger than weak independence of the scaled output and W_R; their exactly observed lattice phase can retain nonzero information. The entropy coefficient of log R is the rank on the optimizing tangent, not the ambient output dimension or the covariance rank including bounded transverse fluctuations.
+
+**Proof.** Pick a bounded fundamental parallelepiped D of L_A (volume one in normalized coordinates). For each class c in G_A the J projections of actual candidate outputs with that class belong to one translate of L_A; there is exactly one full output per such lattice projection because the component modulo U is fixed. Spread the mass of output p uniformly over the cell (Jp+D)/R in U, within its class label. The cells tile U for each admissible class, and nonfeasible points have zero mass. Call the resulting mixed density g_R(c,t). It equals R^r Pr(AX_R=p) on the respective cell. Consequently
+```
+H(AX_R)-r log R = -sum_c int_U g_R(c,t) log g_R(c,t) dt.
+```
+The r=0 case uses counting measure on a singleton, and the formula still holds. For a fixed c, the compatible offset set consists of exactly those w with C_A(w)=c; this is independent of R after the chosen translation. For almost every interior t of J A(F), the lattice point attached to the cell differs from Rt by a uniformly bounded amount. The rank-deficient resource local law gives
+```
+g_R(c,t) -> Pr(C_A(W)=c) f_A(t).
+```
+Here the output deviation modulo U for a fixed class is fixed, even if the class is represented by infinitely many w. The conclusion follows at every interior continuity point of the spline; the finitely many lower-dimensional slice walls need not be considered. Outside the compact projected face, the earlier outer dilation sandwich shows that any compatible w contributing to a cell separated from the face must have norm at least a positive constant times R, for all large R. The geometric tail bound then gives pointwise convergence to zero there. No approximation at the moving boundary itself is required because its relative measure is zero (in r=0 there is no boundary issue).
+
+For entropy convergence, a uniform integrable envelope is essential; convergence in probability or total variation alone would not suffice. The original transverse tail has ell(w)>=a||w||-b at fixed offsets. The entire affine fiber at w lies within distance O(1+||w||) of R F (the outer dilation bounds), so the slice along V intersect ker A has diameter O(R+1+||w||). Lattice point counting by a fixed fundamental cell uniformly bounds every such slice by C(R+1+||w||)^(d-r), including rank zero. Divide by the original normalizer bounded below by c0 q^(R tau) R^d and multiply by R^r. This bounds g_R(c,t) by a constant times the sum of (1+||w||)^(d-r) q^ell(w) over compatible offsets contributing to that cell. The free coordinates of the finitely generated group G_A are rational linear functions of w-w_* and the torsion part is finite; therefore each contributing w has ||c||<=C(1+||w||) for a fixed word norm. Also ||t||<=C(1+||w||) because the original state norm is at most C(R+1+||w||), R>=1, and the jitter cell is bounded. Polynomial lattice-point counts and exponential weights now give the uniform envelope
+```
+0 <= g_R(c,t) <= C' exp(-delta(||c||+||t||))
+```
+for some delta>0. It also bounds the zero-dimensional case. A square root of the same exponential envelope times a constant dominates |g_R log g_R|, using |x log x|<=C sqrt(x) on a bounded interval including zero. This is integrable over counting measure on G_A (polynomial group growth) times Lebesgue measure. Dominated convergence proves the first entropy identity and finiteness of its limiting terms; the compact bounded spline has finite h(f_A).
+
+For the joint law with W_R, label the jittered density by w itself instead of c. The identical cell entropy identity now gives H(AX_R,W_R)-r log R. At a fixed w the exact compatible affine output class is determined, and the single-fiber count from the local theorem gives the limit Pr(W=w) f_A(t) almost everywhere. The same envelope proof works with ||w|| in place of ||c||, with no compatibility sum needed. Dominated convergence gives the second identity. Finally H(W_R)->H(W) follows by the original fiber count and the exponentially dominated quotient probabilities. The chain rule yields I(AX_R;W_R)=H(AX_R)+H(W_R)-H(AX_R,W_R)=H(C_A(W))+o(1). The class probabilities themselves are exponentially dominated and converge, hence H(C_A(W_R))->H(C_A(W)). Since the class is a function of both variables, the conditional information identity subtracts exactly H(C_A(W_R)), proving the last assertion.
+
+**Two simultaneous resource maps.** Let A,B be any two rational maps, with joint map D=(A,B). Define K_M=h(f_M)+H(C_M(W)) for M=A,B,D, always using the corresponding image lattice and affine class. The preceding result for these three maps yields
+```
+I(AX_R;BX_R)
+ = (r_A+r_B-r_D) log R + K_A+K_B-K_D + o(1).
+```
+The rank coefficient is exactly the dimension of the intersection of their pulled-back row spaces in V*: the rank of the stacked map is the dimension of their row-space sum. Thus duplicated tangential information costs logarithmic redundancy, whereas arithmetic coupling alone can give a finite nonzero residual even when the tangent row spaces are disjoint. The finite correction requires the actual joint class and spline, not the sum of coordinate corrections. This provides a quantitative criterion for selecting a compact simultaneous resource description on a supplied arithmetic tree.
+
+**Exact chain examples.** For x+y>=2N,y+z>=N the optimizing segment is x+y=2N,z=0,y in [N,2N]. The limiting excesses U=x+y-2N and Z=z are independent ordinary geometrics with mass (1-q) q^u. For A=x and B=y the ranks are1,1 and joint1. Each image lattice is Z, and the joint tangent lattice is generated by (-1,1); each normalized face projection is uniform on a length-one interval in the corresponding lattice coordinates. Both individual classes are trivial, while the joint class records U. Therefore
+```
+I(x;y) = log N - H(U) + o(1),
+H(U)=-log(1-q)-q log(q)/(1-q).
+```
+For A=x-y and B=x+y+z (subtract the constant 2N in B), ranks1,0,joint1. The normalized lattice length of the first face projection is one because L_A=2Z; the joint projection uses the same tangent lattice. The exact classes are parity(U), U+Z, and their pair. Thus
+```
+I(x-y;x+y+z) -> I(parity(U);U+Z) > 0.
+```
+Indeed Pr(U+Z=h)=(h+1)(1-q)^2 q^h, and conditional U is uniform on 0,...,h. The conditional probability of even U is (floor(h/2)+1)/(h+1); the unconditional even probability is 1/(1+q). In particular h=0 forces even, whereas the unconditional odd probability is positive, proving strict nonindependence. The limiting finite information is computed by subtracting the expectation of the binary entropy of the preceding conditional probability from the entropy of the unconditional parity. This gives an explicit case where zero tangential redundancy coefficient does not imply zero information.
+
+**Exact count controls and numerical entropy illustration.** Enumerate u=x+y-2N,z>=0,u+z<=36, y=max(0,N-z),...,2N+u, x=2N+u-y, with exact integer-scaled weights p^(36-u-z), for p=2,3,5 and N=8,32,128,512. Independently check the total by counting N+u+min(z,N)+1 allowed splits at each u,z; verify all six marginal/joint histograms for (x,y), (x-y,U+z) have the same exact total weight. All12 totals and72 histogram checks match. Evaluate entropies numerically on these explicitly truncated distributions only. At N=512, p=2 the observed I(x;y)-log N is -1.37662 versus predicted -1.38629; I(x-y;x+y+z) is0.13217 versus the limiting0.12919 (latter evaluated on the truncated product geometric law). For p=3 the corresponding values are -0.94855 vs -0.95477 and0.18810 vs0.18624; p=5 gives -0.62112 vs -0.62550 and0.20672 vs0.20548. These illustrate convergence; the exact finite count checks do not establish the entropy theorem, which follows from the dominated-convergence argument.
+
+**Transfer boundary.** The information rank and finite arithmetic residual are for supplied exact affine/congruence resource models with geometric weights and compact minimizing face. They provide a principled compression objective for simultaneous valuation/order resource interfaces. They do not prove exact semilinear attainability of arbitrary formula states, nor a new intrinsic literal-one complexity lower bound or a general computational complexity result.
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
