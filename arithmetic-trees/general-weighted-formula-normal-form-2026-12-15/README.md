@@ -2567,6 +2567,57 @@ Thus the exact conditional atom is (1-q)^2 C_N(p')/[1+N(1-q)]^2. In particular t
 
 **Transfer limit.** For supplied arithmetic-tree resource models with exact affine/congruence feasible states, this gives the interior local probability, finite excess-class diagnosis and slice density simultaneously. Resource maps whose macroscopic rank is smaller than the ambient output require first separating the zero tangent directions (those are governed by the discrete excess law). The theorem does not assert exact polyhedral attainability of arbitrary formulas or transfer to literal-one cost lower bounds.
 
+
+## Two-scale local boundary law and vanishing face-spline order (24 December 2026)
+
+**Overlap and literature audit at b1270449e8fbe3def653ceeaf50cd95c4fcbdfe8.** Checked THEORY.md, both indexes, canonical state/feasibility and structural-divisibility maps (959509a9,655bf4ce), critical precision (e87f9c8d), profinite XXI (f4c4eb87), weighted chamber/wall, local large-deviation and projected local-limit sections. The prior local theorem is uniform only on compact interiors of the macroscopic projection; the prior two-scale wall law covers moving precision thresholds but does not identify the shrinking slice dimension or the order of vanishing of the projected density. This is a strict synthesis: apply the two-scale transverse law to an exact resource equality on a boundary projection face and identify the inner dimension and matching continuous density. The spline-volume background [Xu](https://arxiv.org/abs/math/0505129) and chamberwise lattice/slice theory [Szenes–Vergne](https://arxiv.org/abs/math/0202253), [Baldoni et al.](https://arxiv.org/abs/1410.8632) are established. We derive the geometric-resource crossover, not a separate claim of novelty for polytopal splines.
+
+**Boundary setup and exact relative law.** Use the fixed-reference model P={x:Bx>=b}, compact minimizing face F of dimension d, tau=min ell, and affine lattice actual states Bv>=R b+c,v in a_R+Gamma. Let A(V)=R^k as before (V=span(F-F)), and fix a rational boundary point z0 in A(F). The exact resource event is A v=R z0+h, with h=O(H), H=||h||+1=o(R). Add the signed equality rows A v>=R z0+h and -A v>=-R z0-h to the linear system. Its reference minimum is still tau and its minimizing face is F0=F intersect {Ax=z0}, of dimension d0<=d-k. Write V0=span(F0-F0), pi0 the quotient, y00=pi0(F0), Lambda0=Gamma intersect V0. Let T_h be the full moving geometric transverse sum for this equality-augmented reference, using all rows tight on F0 including the two signed A rows (so its quotient offsets satisfy A w=h exactly). The moving affine coset is pi0(a_R)-R y00+pi0(Gamma). Let C=vol_(Gamma intersect V)(F) T denote the original positive leading constant in the selected original phase.
+
+Then, whenever the event's compatible transverse sum is nonempty, uniformly for H=o(R),
+```
+Pr(A X_R=R z0+h)
+ = R^(-(d-d0)) [vol_Lambda0(F0)/C] T_h [1+O(H/R)].
+```
+If the transverse intersection is empty the event is exactly empty. If d0=0 the numerator count has exponential relative error, though the full ratio retains the denominator O(1/R) unless it too is sharper. This follows by the previous moving-offset wall theorem applied to the augmented system and division by the original count. Crucially T_h is retained completely, not evaluated at h=0. Its phase may change with the exact resource deviation, and it may be exponentially small in H.
+
+**Secondary inward/outward optimization.** Consider a nonzero rational deviation direction u and h=L u for L tending to infinity with L=o(R), refining viable congruence phases as necessary. The inner homogeneous polyhedron in the quotient by V0 is
+```
+K(u)={w: B_i w>=0 for all original rows i tight throughout F0,
+             A w=u}.
+```
+The objective ell descends to this quotient. Every feasible w has ell(w)>=0: lift it at a relative-interior point f0 of F0 and take a sufficiently small positive displacement, which satisfies all tight inequalities and retains the strictly slack ones. A negative ell(w) would contradict the optimality of f0. Equality occurs precisely for directions of the tangent cone to F at f0 whose A-image is u. In particular the inner minimum equals zero iff u belongs to the tangent cone of A(F) at z0. To see the image identity, for small epsilon>0, a tangent direction u in the polyhedral A(F) has z0+epsilon u in A(F), lift that point to F and take its displacement from f0; conversely any tangent displacement in F projects to a tangent displacement in A(F). This argument uses the actual feasible cones, not an arbitrary linearized tangent subspace. If the inner polyhedron is empty, no such homogeneous direction is viable; if feasible but u outside the tangent image, the inner minimum is strictly positive, since the objective is positive on every nonzero recession direction of K(u). The latter recession cone is the augmented transverse recession cone, whose positivity was proved in the earlier wall theorem.
+
+For u pointing strictly inward, meaning z0+epsilon u belongs to the relative interior of A(F) for sufficiently small positive epsilon, the zero-cost minimizing inner set
+```
+Delta(u) = {w in pi0(V): w is a tangent direction of F at F0, A w=u}
+```
+has dimension m=d-k-d0. It is compact: a recession direction lies in pi0(V) with A-image zero and gives a tangent direction in F0 at its relative-interior point, hence lies in V0 and is zero in the quotient. It has the asserted full affine dimension because one can choose a point of relint F above z0+epsilon u. (The relative interior of a convex polytope maps onto the relative interior of its linear image; this also follows by mixing a fixed relative-interior point with a lift of a slightly extended image point.) Its displacement is strictly feasible for every inequality tight at F0 but not at all of F, proving full dimension d-k in the A-slice before quotienting by V0. Thus m>=0 exactly.
+
+Apply the existing transverse local asymptotic again to T_h at scale L in this quotient, with its own affine offset and congruence lattice. Along any fixed viable inner phase it yields T_(L u) = C_inner L^m [1+O(1/L)] for strictly inward u, with positive phase constant C_inner (and exponential error if m=0). Consequently the full atom has leading shape
+```
+R^(-k) (L/R)^m * [vol_Lambda0(F0) C_inner/C]
+```
+with relative O(L/R+1/L). An inward resource approaching the edge can therefore vanish faster than the ordinary R^-k interior scale when m>0. For outward feasible u with positive inner minimum tau_inner, use the same formula with its inner face dimension and factor q^(L tau_inner), giving true mesoscopic exponential suppression. If u is tangent to another boundary face, use that direction's actual smaller inner optimum and phase; no common full-dimensional exponent is asserted. Viability is a real lattice condition at each scale, not just feasibility of K(u).
+
+**Continuous spline matching.** The inward power m is exactly the near-boundary vanishing order of the macroscopic face-slice density, not just an arithmetic power. Let Lambda=Gamma intersect V and Lambda_ker=Lambda intersect ker A. The kernel of A along F has a quotient lattice Lambda_delta=pi0(Lambda_ker) after modding out Lambda0. In the slice F_{z0+epsilon u}, project displacements from f0 by pi0. Their images lie in epsilon Delta(u); for each w in Delta(u), a bounded lift satisfying A w=u gives a fiber along V0. Rows inactive at F0 have uniform positive slack at f0, so the same inner/outer dilation sandwich bounds that fiber between (1-O(epsilon)) and (1+O(epsilon)) dilations of F0 about a translated anchor. The lifts are uniformly bounded since Delta(u) is compact. Thus every inner offset fiber has volume vol_Lambda0(F0)+O(epsilon) in relative normalized units (or one in dimension zero). The lattice-normalized coarea decomposition of Lambda_ker into Lambda0 and Lambda_delta then gives
+```
+vol_Lambda_ker(F_{z0+epsilon u})
+ = epsilon^m vol_Lambda0(F0) vol_Lambda_delta(Delta(u)) [1+O(epsilon)].
+```
+Divide by vol_Lambda(F) to obtain the macroscopic spline density's vanishing order. This identifies the geometric part of the exact two-scale atom formula; the additional transverse/phase constant still cannot be recovered from continuous volume alone.
+
+**Exact square-to-edge crossover.** For independent Haar valuation pairs x1+x2>=N,x3+x4>=N, take A=x1+x3. The reference optimal face is a square, d=2,k=1; at its upper projected endpoint z0=2 the minimizing slice is a point (d0=0), so inward m=1. Let exact resource p'=2N+h with |h|=o(N). Write q=1/p, mu=q/(1-q). Under the base geometric excess law the expected number of split positions x1+x3=p' is exactly
+```
+C_N(h) = 1-h + 2 mu (1-q^(N+h))                    for -N<=h<=0;
+C_N(h) = q^h [h+1 + 2 mu (1-q^N)]                  for h>=0.
+```
+The conditional atom is (1-q)^2 C_N(h)/[1+N(1-q)]^2. The first formula is the earlier interior square exact count. To derive the outward formula let U,V be independent geometrics before size bias, the two excesses above N. For h>=0 a split position exists iff U+V>=h, and the unrestricted count is (U+V-h+1)_+. Correct the upper individual caps by subtracting (U-N-h)_+ and (V-N-h)_+ (when either is nonzero feasibility is automatic). Since U+V has mass (k+1)(1-q)^2 q^k, the first expectation equals q^h[h+1+2mu], while each correction equals mu q^(N+h). This proves the exact formula. At h=0 both expressions agree; for h inward negative and |h| growing sublinearly, the atom is of order |h|/N^2, matching the triangular spline's linear vanishing. For h growing outward it is of order h q^h/N^2. At fixed h the full additive constant in C_N matters, and replacing it by |h| would be wrong. This exhibits a boundary resource crossover on both sides of the face's support.
+
+**Exact controls.** For p=2,3,5,7, N=2,4,8,16,32, h=-min(N,7),...,+7, independently enumerate x1=k,x3=2N+h-k, 0<=k<=2N+h, and integrate x2,x4 by their exact geometric lower tails. Compare to the closed C_N formula times (1-q)^2 q^(2N), using rationals throughout. All268 match (including the inner boundary). For p=2,N=8 and h=-3,0,3 the exact conditional atom probabilities are19/320,383/12800,767/102400. These controls validate the example, not the general quotient proof.
+
+**Scope.** This result separates boundary resource scarcity arising from a shrinking optimal-face slice (power m), excess cost beyond the face (inner exponent), and actual congruence viability (phase amplitude). It is applicable to exact declared arithmetic-tree valuation/resource models satisfying the affine/congruence hypotheses. It does not infer unrestricted formula-state attainability or new literal-one cost bounds.
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
