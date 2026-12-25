@@ -8728,7 +8728,7 @@ for all sufficiently large k, simultaneously for j>=0, with stability as there. 
 17.165. Reciprocal-prime group-algebra inversion and exact common tropical support semigroup (25 December 2026).
 
 **Overlap / primary-source matrix at 6abc089a84d44edd380eba1bced00d069331d23e.** Audited THEORY.md (15951e38505202f81819abe57d33a376baefcd69), both indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), this canonical proof (f280f941c085c262e29e69c462b498f73fb8e9b6) §§16.3,17.1–2,118,141,149–165 (through164 before insertion), digit/shell map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), ranked windows (1432b8b7ea4df15b918179b1df49deea418edafa), congruence-content sieve (bae28fc73129bd4c8e356d1dba2a2d79739378b3), cyclotomic norms/cographs (a1bb3c3792c7c132a50d36af9257cd1932ed5ebe), and weighted normal form (4bd3868d9919291d2f68f9cba6019be3d39df779).
-- [Guàrdia–Montes–Nart, Newton polygons](https://arxiv.org/abs/0807.2620): classical valuation geometry; used here only for the already-proved coefficient grids. The graded lifting of §§17.152–162 retains varying unknown factors; this result instead fixes one factor and inverts it in the finite coefficient ring.
+- [Guàrdia–Montes–Nart, Newton polygons](https://arxiv.org/abs/0807.2620): classical valuation geometry; used here only for the already-proved coefficient grids. The full-depth finite geometric inverse is already explicit for the special a=1 and a=2 cases of §§17.9–10,15. The graded lifting of §§17.152–162 retains varying unknown factors; the extension here gives arbitrary reciprocal depths and asymmetric precision, then cyclic-bin inversion and equality of the weighted support semigroups.
 - [Lam–Leung, On vanishing sums of roots of unity](https://arxiv.org/abs/math/9511209), [Coven–Meyerowitz, integer translates](https://arxiv.org/abs/math/9802122), [Łaba–Londner, tiling methods](https://arxiv.org/abs/2106.14042): cyclic group rings and mask-polynomial convolution are classical; their tiling condition is different from the almost-unit output and prime-depth grids below. Existing cyclotomic norm chapter treats resultant divisibility at roots of unity, not exact factor-mass inversion in the full group algebra.
 - [Bruns–Gubeladze–Trung, affine semigroups](https://arxiv.org/abs/math/0101116) and [Sturmfels, tropical mathematics](https://arxiv.org/abs/math/0408099): finite additive generators and min-plus algebra are classical. The derived **equality of the two exact valuation-weighted generator cost functions** from almost-unit rational factorization is the strict synthesis. It is stronger than a common convex Newton line. Publication priority is unverified.
 - §17.164 already proves positive-prefix completion, including the final Universal42 obstruction; the new inverse is a one-shot sparse prime-power formula independent of the magnitude of exponents, with exact residue-bin mass feasibility, canonical common generators, and compatibility under refinement. No new universal endpoint is asserted here.
@@ -8792,6 +8792,97 @@ At each ordinary atom the exact two-summand bounded equation can strengthen thes
 For a strict separation from Newton homothety and gcd alone, take p=3, a=2,b=3, degrees4,6 and candidate scaled factors F=7+3X²+9X³+9X⁴, G=23+9X²+9X³+27X⁶. Both satisfy the slope 1/2 grid, are normalized by the appropriate p-depths, and their positive exponent gcds equal one. But W_F(2)=1 and W_G(2)=2. They cannot be an almost-unit factor pair. In general subtracting the shared Newton slope times y from W(y) gives the same exact additive weighted-defect closure in both factors, including all finite gaps; convex Newton data alone do not encode those gaps.
 
 **4. Matched finite controls.** For primes2,3,5, depths1..3, L=1..3, use degrees aL/gcd(a,b), bL/gcd(a,b) bounded by5, scaled grids at most27 and at most200,000 possible factor-pair arrays per case. Enumerate all allowed F arrays and v prime to p in [1,p^b-1]. Independently reconstruct G by increasing-index positive convolution with the exact unit or zero output equations, then compare to asymmetric finite inverse followed by degree and full product validation. All23,611 outcomes match, including187 actual valid almost-unit products. For each of the187 compute W_F,W_G independently by the ordinary min-plus recurrence through y=32; all6,171 comparisons match (including infinity). All1,870 exact cyclic product congruences for moduli1..10 match. For all1,599 distinct (F,v,M_G) scalar-passing states with M_G drawn from the matching degree/depth grid and t in [1,d_A+d_B], cyclic least-mass tests at moduli2..5 reject1,181, counting each state once. This is a comparison to the scalar screening stage only, not to all previous tests combined. Finally on1,080 synthetic positive cyclic-bin instances (p=2,3,5, h=1..3, m=2..4, 40 each; compatible modular constant plus p-multiple entries and random finite bin intervals), the interval/total criterion exactly matches independent bounded vector enumeration against the cyclic product congruence;43 feasible. The proofs, rather than this finite test range, establish unrestricted degree validity. No fixed numerical target or old certificate changed. Universal42 and the general weak/direct gap+11 theorem remain proved; the Universal43 and unrestricted direct-cost questions remain open.
+
+
+
+
+17.166. Opening Universal43: budget41 exact screen, all-ratio Newton allocations and mass exhaustion reduce 96 groups to two (25 December 2026).
+
+**Overlap / literature audit at d8e99afee511c65610a5bbe39e151cc7e9065a22.** Checked THEORY.md (ce62c782db60b24af08ca2b179a93b14924513ed), both topical indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), this canonical proof (d8c4a7bbb156d6e36ecf613099035a771ba5da1c) §§16.3,17.5,9–16,20,24,29,31–33,46,51,58,71,74,80,88,96,98,110,148–165, digit/shell map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6), ranked windows (1432b8b7ea4df15b918179b1df49deea418edafa), sparse-digit chambers (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), weighted normal form (4bd3868d9919291d2f68f9cba6019be3d39df779). As an overlap correction, the geometric inverse modulo the full product depth is already explicit in the special a=1 and a=2 arguments of §§17.9–10,15; §17.165 generalizes it to arbitrary reciprocal depth, asymmetric precision, cyclic-bin mass feasibility and common valuation-weighted semigroups. The new work here opens budget41 with a fresh exact screen and applies the general Newton and coefficient-mass conditions before the more expensive internal grammar enumeration. Primary low-defect and Newton context [Altman](https://arxiv.org/abs/1603.06122), [Altman–Arias de Reyna](https://arxiv.org/abs/2111.00671), [Guàrdia–Montes–Nart](https://arxiv.org/abs/0807.2620). The 42-term theorem was proved in §17.164; the new 43-term endpoint is not yet proved. We explicitly restrict later mass tests to the **at-most-43-term** problem; the unrestricted direct-cost question is not closed.
+
+**1. Exact raw parameter and interval replay.** Extend the exact constant-cost recurrence of §17.33 to E(37)=708588, using every proper divisor pair, successor, and the exact smaller-summand growth cutoff with early stopping at the growth lower bound. A fresh complete replay from 1 through E(37) uses 3,364,056 non-successor sum tests and 4,114,663 factor relaxations, returns C(E(37))=37, and the historical C(61)=13,C(102)=14,C(103)=15,C(354294)=35,C(531441)=36. Enumerate the exact raw and high-addend tests of §§17.9–13,58,110 for B=40 and41; orient p<=q, x<=y when p=q, and omit the already covered p=1 and p=2,q<=6 ranges. Apply the equal-complement, symmetric (3,4), third and fourth interval monoid, early-overlap, first-nonmultiple and exact lattice prefix tests exactly as §17.110. This independently reproduces all budget40 counts:
+```
+stage                         B40       B41
+raw                            32342     49315
+after high band                21364     32771
+equal complement removed        1556      1881
+symmetric (3,4) removed         1018      1218
+after classes                  18790     29672
+third state failures           10748     17160
+fourth monoid failures          4446      6793
+early overlap failures           809      1306
+forced lattice failures         1818      2953
+binomial gap replacements        181       278
+nonlattice residual rows         788      1182
+distinct peak pairs               85        96
+```
+All first/second rows are unique; no unfinished or branched lattice case occurs. Every candidate here is a necessary state, not an actual factorization. Prior budget40 groups are not automatically ruled out at the larger budget.
+
+**2. Lossless all-ratio Newton residual screen.** For each pair (p,q;u,v) among the96, enumerate each positive K dividing gcd(p,q). These and only these are permitted reduced slope numerators by §17.152: g_A=p/K,g_B=q/K,g=g_A+g_B, degree ratio (g_A L,g_B L) with gcd(K,L)=1. Over F_3 enumerate each monic R_A of degree g_A with constant u mod3, dividing Z^g+uv mod3; quotient R_B must have constant v mod3. That enumerates73 allocations. On each, use the edge least lifts with supplied actual constants, rejecting any factor coefficient above its normalized cap or any product positive coefficient above one. For pairwise coprime residues use §17.153's equation R_A V+R_B U=Z^(g-k-1) for each 0<=k<max(g_A,g_B), with deg U<=g_A-k-1, deg V<=g_B-k-1. Enumerate all U in its finite field degree range and solve V by exact polynomial division, retaining precisely the47 solutions before the positive coefficient prices, across the edge-passing coprime modes. Price all mandatory edge and first-layer convolutions exactly as in §17.153. For singular allocations retain their edge state conservatively at this stage. If no off-lattice allocation survives, the product is supported on LZ and at most g+1 terms, with direct cost <=g<a by a>3 max(p,q); this is a replacement, not exclusion of every such lattice factorization.
+
+After this screen, **12 groups with21 residual allocations** (including four singular allocations) remain. The other84 pairs are either impossible or replaceable regardless of term cap. The complete 12-group census, maximal A-budget data:
+```
+p,q;u,v        (a,x,y) at max x     retained modes
+3,5;23,151     (24,11,6)           1
+3,5;10,233     (25,10,6)           3
+3,5;14,187     (25,10,6)           1
+3,5;22,155     (25,10,6)           4
+3,5;1,242      (26,8,7)            3
+3,5;5,223      (26,9,6)            1
+2,7;7,1667     (27,8,6)            1 singular
+2,7;7,1669     (27,8,6)            1 singular
+2,7;7,1471     (28,8,5)            1 singular
+2,7;7,1520     (28,7,6)            1 singular
+4,6;55,628     (30,5,6)            2
+4,6;70,521     (30,5,6)            2
+```
+In all these retained allocations K=1; K=2 for (4,6) had no surviving tuple. The four old (3,5) pairs 23,10,14,22 were shown in §17.164 to need at least45 terms off their Newton lattice, independent of budget.
+
+**3. Exact term-cap mass filters.** Let t=count of positive terms of H, so t<=42. For each remaining Newton mode, enumerate t and exact divisors N=3^(p+q)t+uv=M_A M_B. Require the known modular residues, and M_A Q+M_B P<=(t+2)P Q, since each factor's mass is at most its own term count, and |supp A|+|supp B|-1<=|supp H|=t+1. The latter is the elementary ordered integer sumset inequality. Intersect with the least Newton edge/layer masses and lower bounds from the exact first/second coefficient rows, least feasible early count e, first e shifted positions (ordered multiplicities 2..j+1 at s+z_j), third state and justified later lead. Compute the earliest feasible e<=3 by the complete 1,4,22,178 interval signatures; if none, e>=4. A positive fractional last counted coefficient reserves a distinct later lead. For the new pairs the following lower mass pairs follow (capacities are in scaled numerator coordinates):
+```
+u,v          e_min    M_A>=   M_B>=    exact scalar masses surviving
+1,242           4      253     872       0
+5,223           1      104     835       7
+7,1667          1       31    8225       8
+7,1669          4       70   10390       0
+7,1471          4       55   13033       1
+7,1520          0       25    7505      11
+55,628          1      400    2290       7 per each of two modes
+70,521          4      598    3866       0
+```
+These counts use the maximum of the prefix lower and each mode's mandatory Newton edge/layer lower masses, no term-count dimension bound. In particular1/242,7/1669 and70/521 have no scalar mass profile. The 7/1471 group retains only (t,M_A,M_B)=(41,55,14860). In its prefix the first A state is2/3; all s+z have A=0, third state2/3 only when m=0, second state1/3. The scaled mass55 is exhausted by constant7, five early positives of6, the second3, third6, and later lead9. Thus e=4 and no other A coefficient is available. If an intermediate z<3s/2, its diagonal at2z gives an odd ordered pair count, and the only possible positive count is1 (the only allowed counts in (2s,3s) are1,2), forcing an additional A=1/3. If z=3s/2, it violates m=0 at3s. Consequently all four intermediate z are >3s/2. For the smallest z, 2z-s in (2s,3s) has no contributing early pair: a pair with s would require an earlier intermediate exponent2z-2s<z, and two intermediate terms are at least2z. Occupancy there would force the initial A state2/3, impossible by mass. Thus the only pair at2z is again its diagonal, forcing the additional A coefficient1/3. This closes the mass state.
+
+For 55/628 all budget41 rows have x<=5. At least two early A coefficients26/27 have six ternary digits each; its second20/27 and first shifted14/27 have four each. The last is fractional and nonleading. With the unit lead, positive digit mass is >=21; constant55/81 has digit mass3, whence total raw count D>=24 and constant count t0>=3. But §17.32 gives D*t0^log2(4/3)<=32; 24*3^log2(4/3)>32. This is an unrestricted-degree budget exclusion, not confined to the term cap.
+
+For 5/223 the retained type-one edge has B menu mass790 and earliest mandatory fractional A and mandatory B both at r. Every early A unit is at an index before r, since A_2s is fractional and every early nonzero coefficient is a unit. At least e+1 distinct B coefficients4/9 (scaled108) precede that menu, giving M_B>=790+108(e+1). The prefix counts give M_A>=74+30e (incl. constant5, e+1 units, second5/9, e shifted1/9, later lead). For e>=1 the resulting divisor states are exactly
+```
+(t,M_A,M_B)=(27,107,1666),(27,119,1498),(29,188,1018),
+            (33,164,1327),(35,125,1846).
+```
+If e>=3 only (33,164,1327) can fit; it forces e=3 and exhausts A by that prefix lower card. In particular A3s=A4s=0. But A3s=0 requires B third state (0,27) in the coefficient lattice of §17.13. The fourth base is343; open-complement increments can be648,360,72, with at most three increments and sum<=386. Only k=72 or144 gives an admissible fourth row, respectively (4,10),(2,56), both with A>0. Contradiction. If e=1 or2, let z be the earliest extra index (s,2s). At 2s+z the forced ordered pairs contribute432 before the factor3. If e=1 there are no further pairs. If e=2 the only other early index z2>z can contribute only in a diagonal 2z2=2s+z: its complement is in (s,2s) and cannot be s or z, because those imply z2>=2s. This diagonal adds324, exceeding R/3=729 together with432. Without that diagonal L(2187-3*432)=L(891) is empty. Thus e<=2 is impossible as well. This closes 5/223 for the term cap at all its budget41 rows.
+
+**4. Singular two-versus-seven modes and exact resource refinement.** Only 7/1667 and7/1520 now remain. Their Newton residues have a double common factor of degree2, with K=1. By §17.155 their first nonlattice layer must be homogeneous, h=1 and W a nonzero constant in F_3 (the only possibility under the positive bound h<Kd). Both R_A=(1,1,1) and R_B/R_A=(1,1,1,2,2,2) up to the sign of W give U=W, V=-(R_B/R_A)W (for W=1 the V row is 1,1,1,2,2,2). In each case the two least lift menus pass the coefficient cap. For W=1, the early A coefficient6 and early B coefficients3j have their val-one scaled digit2, incompatible with either mandatory val-one menu entry at L or r, whose digit is1. Higher menu indices have valuations >=2, so all e+1 early coefficients of both factors are disjoint from the menu. For W=2 at most one such early coefficient can overlap (at r); therefore add at least e early coefficients to that menu. This gives a necessary mass, support and digit tally on the same state. Track each actual budget row (a,x,y), not merely the other factor's budget associated with maximal x.
+
+Use exact J_b(D,t0) of §17.31 up through b=11 (nonempty counts 1,3,8,18,39,83,170,350,712,1471,3011,6174). For each scalar mass, enumerate e<=20 (sufficient since e+1 early positives, 2s and e distinct occupied shifts in H imply t>=2e+2 and t<=42). Retain actual third/fourth row choices: for e<=3 use exact interval signatures; for e>=4 use the conservative e-fold monoid. Every s+z has precisely the state corresponding to ordered count2, because all greater counts fail at these pairs. Sum the exact scaled prefix coefficients and reserve a separate lead if the last specified positive coefficient is fractional. If the known sum exceeds the scalar factor mass, reject. Otherwise carrying across the residual coefficient sum cannot increase digit mass, so at least s3(M-known_sum) *additional* canonical digits and ceil((M-known_sum)/p^depth) additional positions are necessary. Take the maximum of this prefix price and the disjoint Newton-menu price for each factor. Require for the relevant actual J state simultaneously
+```
+t0>=constant_digit_mass, t0==constant_digit_mass mod2,
+D-t0>=positive_digit_lower, J_b(D,t0)>=support_lower,
+p^depth * D>=scaled_mass.
+```
+No parity test is applied to the *lower bound* on positive canonical mass. This is a finite conservative screen; passing is not a realizability assertion. It gives 7/1667 five ordered mass/early/layer states and 7/1520 twenty-eight. In 7/1667 e=1 throughout, with third/fourth states (0,84),(0,609), thus z=3s/2. At 2s+z its only positive pairs are the two forced endpoint pairs and their reverses (no others by e=1); L(6561-3*1363) gives (1,115). So A has an additional 1/3 coefficient. The t=22 mass M_A=31 lacks these additional3 scaled units. The t=25 mass M_A=34 has exactly enough and forces A* entirely: with s=2h,z=3h it has scaled positive terms6,6,3,3 at indices2h,3h,4h,7h, and the distinct later lead9. The Newton slope at7h implies deg A>=14h, so the complete A prefix through9h is fixed and lattice-supported. A first nonlattice B exponent through9h cannot occur, since no earlier cross could contribute and A has no term there, while its constant is strictly below one. The exact lattice convolution gives B* values
+```
+index/h 1  2    3    4   5   6   7   8    9
+B*      0 1383 1383 912 441 252 345 1827  (19683-9054)/7
+```
+The final quotient is nonintegral. This removes that mass, leaving 7/1667 only the two W states at (t,M_A,M_B,e)=(41,76,10772,1), actual budget row (a,x,y)=(27,6,8).
+
+For 7/1520 the remaining 28 necessary ordered prefix/layer states have e in{0,1,2}, and nine scalar mass triples
+```
+(19,31,12407),(21,37,11459),(22,34,13049),
+(28,28,20063),(33,43,15353),(34,82,8291),
+(35,55,12719),(35,79,8855),(40,40,19949).
+```
+Their remaining possible actual budget rows are (28,5,8),(28,6,7),(29,5,7). No full-profile solution has been established. Next use common price semigroup and positive reciprocal reconstruction of §17.165 or inherited-profile exact root states on these two pairs. Universal43 remains open; all older proved term-count ranges and certificates remain unchanged. No unrestricted direct-budget closure is claimed.
 
 
 
