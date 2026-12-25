@@ -8303,6 +8303,73 @@ For the two type-one groups (14,187) and (23,151) additionally complete the enti
 **4. Exact controls and limitations.** Besides the full interval and completed polygon partitions above, compare the symbolic two-dimensional tracer on exact point domains to the independent numeric-index sparse lifting implementation from §17.156. Use 100 fixtures for each of the seven permitted residue rows, deterministic integer L=3..27, both positive fractional positions below L, sorted if in the same block, distinct suffix terms, and arbitrary lattice subset masks. At every fixture compare the exact success/failure bit (verify the full reconstructed unit product, exact constants and known suffix). All 700 matched. The general completeness here is the finite symbolic branch theorem, not an inference from finite degree testing. The adaptive branches are compositional with the exact coefficient-path and support-resource checks, and do not enumerate numerical integers 3^L. No fixed-target solving, no deletion or rewriting of historical certificates, no claim that passing a normalized polynomial test alone certifies formula cost.
 
 
+17.158. Forced residue-class chains in the high suffix and exact two-/generic three-class exclusions (25 December 2026).
+
+**Overlap and literature audit at 4db2bca488c74cdfcf445ece3d5576182d3508ac.** Checked THEORY.md (8998b7ee8afee0d6d73c3d5530671247ef200854), both topical indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), canonical (0e686ef39de768bd70cfb2ce01c25fec93ad9748) §§17.118,128–133,151–157, weighted normal form (a2ad5b941e545ecc6889116b548126618fe7d6d9), digit/shell map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6), ranked windows (1432b8b7ea4df15b918179b1df49deea418edafa), sparse-digit chambers (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), exact state/reconstruction (959509a97cec8a9963960f4d73d6c201d4874a4a,655bf4ce0c512a835a984ef9d64d4792ea0050bd). Primary tools [Guàrdia–Montes–Nart, Newton polygons](https://arxiv.org/abs/0807.2620) and [Woods, Presburger counting](https://arxiv.org/abs/1211.0020). §17.157 already excludes one individual off-lattice high-suffix position and two positions for the type-one groups. The strict improvement is to use the positive first-layer provenance to force whole sets of positions in the same residue class and determine additional residue classes by positive cross-convolution; this collapses the apparent higher-dimensional symbolic enumeration to one-dimensional subfamilies. All feasible nonlattice products of the four groups require at least three distinct off-lattice residue classes, and the generic first-layer k=0 cases require at least four. No entire peak is claimed closed.
+
+**1. Direct forced high-support masks.** Keep H=A B for the remaining four denominator-(3,5) groups, total degree 8L. Use the exact edge and first off-lattice table from §17.153: with weight rho=kL+s, 0<s<L, set r=L-s (the nonlattice exponent residue). The layer U,V appears physically at jL+r, with coefficient lower bounds as in that theorem (equivalently scaled numerator [U_j]_3 3^(j+k+1), [V_j]_3 3^(j+k+1)). Use the exact supplied constants at index zero in the edge least lifts. Every nonzero positive edge convolution coefficient at jL forces H_{jL}=1; every nonzero first-layer convolution coefficient at jL+r forces H_{jL+r}=1. These are exact support implications, not just mass estimates. For each permitted residual row the forced masks over blocks j=3,4,5,6,7 in the high suffix are listed below (notation 3457 means all four listed blocks).
+
+```
+R_A           orientation     k   forced lattice j   forced first residue j
+2,1,0,1       u=14 or23       0       3456                 3457
+1,1,0,1       u=22            0       3456                 3457
+1,0,1,1       u=10 or22       0       34567                34567
+1,0,1,1       u=10 or22       1       34567                3456
+1,1,1,1       u=10 or22       0       34567                34567
+```
+For example, the first row's V=(2,1,0,0,1), U=(2,0,0), with B edge (1,1,1,2,0,1) and A edge (2,1,0,1), has strictly positive first-layer convolutions at blocks 3,4,5,7. Positivity of constants and the indicated nonzero edge terms proves the mask, irrespective of additional layers. Thus every surviving nonlattice configuration already has at least four high off-lattice terms *in a single residue class*. This direct strengthening subsumes the individual one-/two-position exclusions of §17.157; we retain its symbolic algorithm and exact controls, not its weaker numerical boundary as a competing statement. The first class's maximum occupied block is 7-k, because the first layer forces H_{8L-rho}=1 and every higher nonlattice H index would have lower weight than the minimum. Its only optional block within the high suffix is therefore 6 in the first two rows; no block 7 may be appended in the k=1 row.
+
+**2. Positive cross forces a second residue.** In each row U has at least one positive term and V has a unit at (4-k)L+r. Their product contributes at a high suffix index with residue 2r mod L: the least possible sum is (4-k)L+2r>3L for k<=1. More generally every nonzero U_i V_j forces the index (i+j)L+2r. If r!=L/2, the residue 2r mod L is nonzero and different from r, so it must be among the high-suffix classes. If r=L/2 the cross is on the lattice and forces the corresponding lattice bits instead. This uses the actual nonnegative rational coefficients; it does not rely on a nonzero residue of the product after potential carries.
+
+We completed the entire one-class and two-class symbolic replay via §17.157 with these forced masks. For exactly one class the only free ratio is r/L in (0,1); enumerate allowed masks including optional positions, and replay all rational intervals and endpoints. For exactly two classes, let r2 denote the distinct second residue. Off the half-wall it is forced to equal 2r when 0<r<L/2 or 2r-L when L/2<r<L. On the half-wall r/L=1/2, r2/L may vary in (0,1/2) or (1/2,1). Thus every two-class candidate lies in one of four rational open line segments in the normalized square, not a free two-dimensional domain. On the two doubling segments use the cross masks of the preceding paragraph: every block i+j+floor(2r/L) in the high range is required in the second mask. On the half-wall require the corresponding lattice mask instead. Class 2 cannot have a highest exponent above that of class 1; compare highest blocks first, and when equal require r2<r. This discards incompatible segments without excluding boundaries that satisfy the hypotheses. Enumerate every nonempty subset of allowable blocks for class 2, requiring these masks, and replay precisely the surviving segment(s) with relative-interior splitting of all affine guards.
+
+The complete counts are:
+```
+u,v       R_A       one-class open/points    two-class roots/terminal cells   accepted
+14,187    2,1,0,1          16 / 12                   280 / 600                 0
+23,151    2,1,0,1          16 / 12                   280 / 600                 0
+10,233    1,0,1,1           4 / 2                     84 / 128                 0
+10,233    1,1,1,1           4 / 3                     52 / 104                 0
+22,155    1,1,0,1          16 / 12                   280 / 616                 0
+22,155    1,0,1,1           4 / 2                     84 / 128                 0
+22,155    1,1,1,1           4 / 3                     52 / 104                 0
+total                       64 / 46                 1112 / 2280                0
+```
+The finite comparison replay uses the same exact trace as §17.157, only replacing the one/two individual support bits by the selected full masks at the residue coordinate(s). A one-class fixed residue includes all chosen jL+r; the two-class second positions have variable r2 along a specified segment; the clipping procedure always partitions relative interiors, including interior equality points. This covers all L and all equality ratios within the segments. Therefore all four remaining groups, if nonlattice, have at least **three distinct nonlattice high-suffix classes**, and at least six total nonlattice high-suffix positions (seven when the first mask has five). Their positive high suffix also has at least four mandatory lattice positions, plus the leading term. This strengthens the previous two-position subcase result for every group at once.
+
+**3. Second off-lattice weight with k=0, and a third forced residue.** Suppose the first weight is s<L (k=0) and s!=L/2. Put b=floor(2s/L) in {0,1}, so 2s=bL+s2 with 0<s2<L. The normalized second-layer variables U2,V2 correspond to physical exponents jL+r2 where r2=L-s2=2r mod L. The exact weight-2s equation is
+```
+R_A V2+R_B U2 = h Z^(7-b) - Z^(1-b) U V,     h in {0,1},
+deg U2<=2-b,   deg V2<=4-b.
+```
+Here h is the bit of H at exponent 8L-2s, and U,V are the minimum-layer vectors of §17.153. Proof: only simultaneous first weight s from each off-lattice factor can give the nonlinear term at weight2s; all other nonlattice factors have weight>=s and a higher one combined with s is too high. A positive lattice weight is at least L, so its product with a nonlattice term is >2s, even if there are additional intermediate nonlattice layers. At this weight no earlier off-lattice carry in base p can enter: its contribution would jump by L and exceed 2s. The indexing of the nonlinear term is Z^(1-b) because two exponents of the first residue contribute 2(L-s)= (1-b)L+(L-s2). The unit source is at (8L-2s) and the linear terms use only the Newton edge. Coprime CRT gives a unique solution for each h, and the shortened degree caps and top residue <=1 when its denominator exponent is zero remain mandatory.
+
+For the four k=0 residue types of interest, the surviving linear states (before any further positive-price tests) are exactly listed below. A dash denotes no allowed row; tuples are low-to-high, trailing zeros may be omitted.
+```
+R_A        b h   U2       V2
+2,1,0,1    0 0   1        1
+           0 1   0        0,1,0,0,1
+           1 1   0        1,0,0,1
+1,1,0,1    0 0   1        1
+           0 1   0        0,2,0,0,1
+           1 1   0        2,0,0,1
+1,0,1,1    0 0   0        0,0,0,2
+           0 1   0,1      0,1,0,0,1
+           1 0   0        0,0,2
+           1 1   1        1,0,0,1
+1,1,1,1    0 0   1        1,0,0,2
+           0 1   0,1      0,0,0,0,1
+           1 1   1        0,0,0,1
+```
+In every row at least one nonzero pair between U and V2 or U2 and V has block-index sum >=3. E.g. the first row with h=0 has U2_0 nonzero and V_4 unit, while h=1 has U_0 nonzero and V2_4 nonzero; their product at the actual high position is strictly positive. Direct inspection of the displayed vectors and §17.153's U,V verifies each other row. Thus H has a high coefficient at residue 3r mod L, provided this residue is nonzero. More generally every such positive pair whose physical block lies in [3,7] forces that entire block position. If r/L avoids 1/3,1/2,2/3, then r,2r mod L,3r mod L are distinct nonzero residues. A configuration with exactly three distinct classes must use precisely those residues, not any new free geometric variables. This is a more restrictive consequence than the numerical lower bound on class count.
+
+**4. Exact generic three-class exclusion (k=0).** Partition the primary ratio into four open intervals (0,1/3),(1/3,1/2),(1/2,2/3),(2/3,1). On each let c2=floor(2r/L), c3=floor(3r/L), both fixed. Use three class masks with actual positions jL+r, jL+2r-c2 L, jL+3r-c3 L, and lattice masks as in part1. Restrict highest exponents so none of the latter two classes precedes class 1 from the top: if its residue is larger than r then it may not occupy block7. Force all second-class bits from U*V and all third-class bits from U*V2+U2*V (with block carries c2 and c3-c2 respectively). Determine h for the second layer from the chosen second mask's bit in block 6+c2 (since 8L-2s=6L+2r), and require the corresponding table row from part3. Enumerate all compatible masks and replay the sparse lift as a *one-dimensional affine interval arrangement*, not a general three-variable search.
+
+The completed exact replay has 6,152 nonempty starting interval templates: 5,760 among the three type-one rows (14/187,23/151,22/155) and 392 among the other four permitted k=0 rows. They partition into 8,212 open cells and 2,060 interior boundary points, zero accepted. All coefficient comparisons and endpoints are rational. For the type-one templates 19,344 exact lifting updates were executed over those cells/points; for the other templates 1,348. This covers the entire generic three-class k=0 case in all four groups. Accordingly for k=0 with nonexceptional r/L every remaining nonlattice group needs **at least four distinct high-suffix residues** (at least seven nonlattice positions, at least eight when its first mask has five).
+
+The remaining exceptional possibilities at r/L=1/3,1/2,2/3 and three classes, and the k=1 three-class cases, are *not* excluded here. The special third-ratio replay was not completed and its unfinished computation is not evidence. The four overall groups remain open. The exact all-two-variable completion in part2 does apply to all four including k=1 and exceptional ratios for two-class configurations. No claim of integer-complexity equality is made beyond the prior established universal41 and gap+11 endpoints. This is general positive polynomial structure, with literal-one cost relevance through the normalized extraction and lattice replacement; not a fixed numerical exponent search.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
