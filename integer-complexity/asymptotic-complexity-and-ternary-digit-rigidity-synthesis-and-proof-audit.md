@@ -8592,6 +8592,74 @@ Counting for a fixed allocation of factors can retain full ordered event variabl
 In addition generate 160 bounded normalized factor pairs with equal repeated residuals over p=2,3, L=2,3, K=1, g1=g2=1 or2, and random admissible grid coefficients. Their product is used as the exact input; positive unit profile is not required for this test of the layer algorithm. Both methods recover the original factors and agree on entire verified sets at every input, including 73 successful event reconstructions containing genuine silent corrections. Event search visits 1,674 versus 2,374 dense nodes. Every observed nonzero homogeneous vector had added digit mass at least p. These controls include silent-event necessity in general products, without assuming that a perturbed coefficient gives an actual unit-positive product. The algebraic proof and exact final multiplication establish the decision result. The squarefree outer state of the four ongoing Universal42 groups is unchanged; no numerical exponent target or historical certificate altered.
 
 
+
+17.163. Augmentation mass factorization and prefix prices: a single 30-term mass state remains (25 December 2026).
+
+**Overlap and literature audit at ff74fdb3a1b8bc8f4db63d1c025de6b03008a5e8.** Checked THEORY.md (57e6faf06125401f1860679f6c46841fa033af99), both topical indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), this canonical proof (0565d84210ee772a7ee15f09d522bd4ff2eaaca9) §§17.31,46,51,71,74,80,88,96,98,151–162, digit/shell map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), sparse-digit chambers (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1). Prior total-coefficient mass envelopes bound one factor or an initial interval and §17.161 bounds primitive degrees by collision rank. The strict synthesis is to impose the **exact scalar factorization of the total unit support mass**, intersect its finite divisor list with simultaneous Newton edge/first-layer lower masses and precise earliest coefficient profiles, and then rerun the primitive determinant bound at the actual remaining term count. Primary background [Lev–Smeliansky, addition of two distinct sets of integers](https://matwbn.icm.edu.pl/ksiazki/aa/aa70/aa7016.pdf), [Guàrdia–Montes–Nart, arithmetic Newton polygons](https://arxiv.org/abs/0807.2620). Augmentation itself is elementary; the finite mass intersection with the previously proved structural profiles is the new deduction.
+
+**1. Degree-independent exact mass state.** For any almost-unit H=product F_i in the hypotheses of §17.152, let t=|supp H|-1 count its positive unit coefficients, u_i supplied constant numerators and e_i supplied prime denominator depths. Put M_i=p^e_i F_i(1), integers by the Newton line. Positivity and the unit output give the exact identity
+```
+product_i M_i = p^(sum e_i) t + product_i u_i,
+M_i = u_i mod p.
+```
+The congruence holds since every positive-degree coefficient in the scaled factor is divisible by p (positive slope). Thus a bounded term count gives finite **multiplicative divisor states** for all coefficient totals, before considering any degree or exponent position. Use the least Newton-edge lifts, the least first-layer lifts and any independently forced coefficients at distinct positions to form a lower mass B_i and count m_i of known occupied positions. In scaled coordinates, each additional occupied exponent costs at least p; hence
+```
+M_i >= B_i,    |supp F_i| <= m_i + floor((M_i-B_i)/p).
+```
+When two lower profiles might overlap, take their maximum, not sum; combine only after proving disjointness. All tests are necessary conditions, not a claim that an arbitrary scalar factorization can lift to polynomial factors. This works for arbitrary arity and prime p, with any count cap, and can also use a proved bound on output support derived from a formula budget. If support is not bounded by the conjectured term cap, that cap cannot be assumed.
+
+**2. Complete intersection for the four surviving constants at at most 42 terms.** Use p=3, scaled factor masses M_A=27 A(1), M_B=243 B(1), t<=41. The lattice branch was already excluded in §17.159. For each off-lattice row of §17.153 the lower mass includes exact constants, all edge and first-layer least lifts and the first positive coefficients of both factors. To see the latter are disjoint, their common exponent s is strictly below A's earliest mandatory *fractional* positive coefficient by the first-state uniqueness in §17.160. In each of the nine surviving rows the earliest positive mandatory B position equals the earliest such A position (r for type 1, L+r for type 2 k=0, r for type 2 k=1 and type 3). Thus B's first coefficient is separate as well. Its numerator in the 243-scaled polynomial is 108 for u=14,22,23 and27 for u=10; A's is27. With R_A identifying the row as in §17.153, the exact divisor screen yields:
+```
+u,v     R_A       k   B_A B_B   permissible (t,M_A,M_B) count
+23,151  2101      0    86  826    5
+14,187  2101      0    77  862    8
+10,233  1011      0    82 1034   10
+10,233  1011      1    82 1034   10
+10,233  1111      0    91  998    9
+22,155  1101      0    85  848    5
+22,155  1011      0    94 1037    3
+22,155  1011      1    94 1037    3
+22,155  1111      0   103 1001    2
+```
+Use t>=16 on type 1, t>=15 on type 2, t>=18 on type 3 from §17.160. The 55 retained row/mass triples can be generated by trial division of 6561 t+uv for t in these finite intervals. Require M_A>=B_A, M_B>=B_B, M_A mod3=u mod3 and M_B mod3=v mod3.
+
+**3. Prefix price closes three of the four term-count groups.** Let e count occupied intermediate positions z between s and2s. For (14,187) and (10,233), all e<=3 fail the exact interval signatures of §§17.46,51 (independent of budget). Freshly regenerated all 1,4,22,178 signatures for e=0,1,2,3 respectively and checked the actual bounded coefficient equations. In both pairs zero signatures pass. At (14,187) every s+z has A coefficient1/9; A_2s=5/9 and A_3s=1/3. The leading unit is distinct and later. Consequently
+```
+M_A >=14 + 27(e+1) +15 +3e +9 +27 >=212.
+```
+The mass divisor list has M_A<=194, impossible. At (10,233), A_2s=8/9; the first four ordered intermediate indices z_j yield A_(s+z_j)>=(9-(j+1))/9 by the exact pair-count bounds. All four are fractional, so the lead is later. Thus
+```
+M_A >=10+135+24+3*(7+6+5+4)+27=262,
+```
+whereas all its mass states have M_A<=166. This excludes both modes independently of their internal formula costs.
+
+At (22,155), e=0 has at least sixteen nonlattice unit coefficients by the actual multiplicity proof of §§17.71,98, giving M_A>=432+22, above every mass state. For e>=1, the same prefix has A_2s=5/9, A_(s+z)=1/9, A_3s=7/9 and distinct lead. Thus M_A>=22+54+15+3+21+27=142. Types 2 and 3 have no remaining mass state; type 1 has only (t,M_A,M_B)=(31,217,953). But in this type the earliest forced A fractional position is r, at least2s. The earliest B forced position is also r. Each additional early z<2s therefore gives another B coefficient 4/9 (scaled108) at a position disjoint from the Newton menus and from s; e>=1 requires M_B>=848+108=956>953. This exhausts this pair.
+
+At (23,151), e=0 fails by §17.74 at arbitrary budget. For e>=1 its first four integral positions have A_s=1,A_2s=5/9,A_3s=2/9,A_4s=1/9; its e additional early units and e shifted 1/9 coefficients are distinct from those and the later lead. Hence
+```
+M_A >=23+27(e+1)+15+3e+6+3+27 =101+30e.
+```
+Only **(t,M_A,M_B)=(29,146,1327), e=1, R_A=(2,1,0,1), k=0** survives. In particular H must have exactly30 terms, and the remaining coefficient mass of A after the specified prefix and lead is only15/27. This does not assert that a 30-term product exists.
+
+**4. Sharper primitive ray bound and scope.** For this last state A has at least8 support positions (constant, seven known positives including lead), and at most13 because each new occupied position costs at least3 in its scaled numerator. B has at least9 by the disjoint Newton and first-coefficient menu. Section 17.160 gives collision rank one for an at-most-42-term product. Section 17.161's integer additive-diameter bound gives m+n+min(m,n)<=32 for L>=9 with t=29. Enumerating 8<=m<=13, 9<=n<=30 with this inequality gives maximum of the exact two incidence-block binomial bounds **25,194** at m=9,n=14 (the two individual bounds are25,840 and25,194). Hence after primitive compression L<=25,194 and formal degree<=201,552, down from the old 53,413,360. This narrows the term-count case by exact arithmetic rather than sampling large degrees. The stronger unrestricted R_direct<=41 problem need not have at most42 terms, so none of the four groups is declared eliminated for that broader assertion. The universal 41-term and gap+11 proved results are unchanged; the 42-term question is not yet complete.
+
+**5. Reproduction.** Regenerate the interval signatures exactly as §§17.46,51 using simplex subdivision vertices and barycenters; test the finite bounded L equations, including all complement and O states. The first/second rows used here are (9,36),(5,20) for u=14,22,23 and (9,9),(8,8) for u=10. For u=14 and10 all 205 signatures fail. The t and mass enumeration is:
+```
+for each permitted row u,v,R_A,R_B,k,U,V:
+    a=u+sum_(j>=1) R_A[j]*3^j+sum_j U[j]*3^(j+k+1)+27
+    b=v+sum_(j>=1) R_B[j]*3^j+sum_j V[j]*3^(j+k+1)+(27 if u==10 else108)
+    for t in [row_minimum,41]:
+        N=6561*t+u*v
+        for M_A in [a,floor(N/b)]:
+            if M_A%3!=u%3 or N%M_A!=0: continue
+            M_B=N/M_A
+            if M_B%3!=v%3: continue
+            apply exact prefix inequalities of part3
+```
+This gives the single mass triple above. All arithmetic is on symbolic coefficient states; no fixed integer-complexity exponent was evaluated, and no existing certificate was changed.
+
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
