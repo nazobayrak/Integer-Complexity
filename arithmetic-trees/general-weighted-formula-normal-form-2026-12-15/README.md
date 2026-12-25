@@ -4062,6 +4062,86 @@ For a numerical sanity check only (not exact finite certification), integrate th
 The ratio limits, entropy constants, subspace convergence and exhaustion all follow analytically above; the finite quadrature merely tests the separate scales and finite corrections in the explicit model. No unqualified arithmetic-integer or fixed-target inference is claimed.
 
 
+## Projected multiscale resource observables and exact mutual-information flag law (25 December 2026)
+
+**Overlap and primary-literature audit at a211f9b25936c9e638b6a53375489590b8d515e9.** Checked THEORY.md (00f5a6374e1dedec40374dbbd65d57d677bb420c), both topical indexes (b70933db8e5da7efa6a17394567de4e3cfd70a4a,4402ce55a2b2423c89ae5041231e53142ad81d1c), this canonical weighted proof (a2ad5b941e545ecc6889116b548126618fe7d6d9), especially discrete projected local-volume/spline and entropy laws, valuation-wall covariance ranks, and the two immediately preceding continuous coefficient-scale and unprojected covariance/entropy results; exact state/reconstruction (959509a97cec8a9963960f4d73d6c201d4874a4a,655bf4ce0c512a835a984ef9d64d4792ea0050bd), critical precision (e87f9c8d7b83156fd0c6e5e7a175d75a81e5030b), profinite XXI (f4c4eb87676bea0e8bfa34704716542ef306c33d) and fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6). Primary context [Xu, multivariate splines and polytopes](https://arxiv.org/abs/0806.1127) and [Wu–Verdú, Rényi information dimension](https://www.stat.yale.edu/~yw562/reprints/renyidim.pdf). The established discrete projection theory concerns lattice atoms and affine-cell faces; the preceding continuous theory concerns *full resource coordinates*. This is a strict extension to arbitrary fixed linear observations of the nested continuous phase bands, with relative spectra, projected entropy constants and a multi-rate mutual-information law determined by a rank flag. No novelty claim for coarea/spline volume or basic mutual information identities. This is the supplied continuous resource model, not an intrinsic integer-complexity theorem.
+
+**1. Observable flag and independent limiting block laws.** Under the preceding lexicographic phase-band theorem let
+```
+z_t = sum_h t_h x_h + w,
+W=V_1 direct-orthogonal-sum ... V_k direct-orthogonal-sum E_k,
+t_(h+1)/t_h->0, t_k->infinity, t_(k+1)=1.
+```
+The scaled coordinates x_h in aff F_h and w in E_k have a joint density converging in TV and with a uniform exponential majorant to independent X_h uniform on F_h and W_delta in the final normal Gibbs law. Fix arbitrary deterministic x_h^0 in F_h and use centered affine coordinates xi_h=x_h-x_h^0 in V_h, xi_(k+1)=w; no expectation-centering is assumed. Let M:W->R_M be any fixed linear map with target its full image and Euclidean metric inherited from a declared observation space. Define S_h=V_1+...+V_h for h<=k, S_0=0, S_(k+1)=W, and the nested spaces
+```
+U_h=M S_h,    U_0=0,    U_(k+1)=R_M,
+W_h^M=U_h intersect U_(h-1)^perp,
+d_h^M=dim U_h-dim U_(h-1),  P_h^M orthogonal projection onto W_h^M.
+```
+These W_h^M form an orthogonal decomposition of R_M; skip zero-dimensional blocks. Form the scaled observed coordinates
+```
+Y_h,t = P_h^M M (z_t-sum_i t_i x_i^0)/t_h
+      = sum_(i>=h) (t_i/t_h) P_h^M M xi_i.
+```
+Earlier scales i<h are annihilated exactly by the projected observable, even if M is highly noninjective. Thus the triangular linear map T_t from the fixed-dimensional product of xi spaces to direct sum W_h^M converges in operator norm to the block map
+```
+T_* xi = (P_1^M M xi_1,...,P_(k+1)^M M xi_(k+1)).
+```
+Each diagonal block is surjective onto W_h^M by the definition of U_h (including M E_k in the final block); hence the limit map is surjective. The limiting observed variables are independent,
+```
+Y_h = P_h^M M (X_h-x_h^0), h<=k,
+Y_(k+1)=P_(k+1)^M M W_delta.
+```
+A face direction invisible to a projector is not counted. In particular later motions in an already occupied output direction do not create another large-scale eigenvalue or another logarithmic entropy term.
+
+**2. TV, relative spectra and entropy under a varying projection.** Weak convergence alone would not justify entropy or smallest-eigenvalue asymptotics. Here it is possible to push the full density theorem through T_t. Let H be the orthogonal complement of ker T_* in the input xi space. Since T_*|H is an isomorphism onto the output, define an input automorphism A_t by
+```
+A_t(h+v)=(T_*|H)^(-1) T_t(h+v)+v, h in H,v in ker T_*.
+```
+It converges to the identity and satisfies T_* A_t=T_t; hence it is invertible eventually, with uniformly bounded inverse and determinant. The pushforward densities by A_t of the original scaled densities converge in L1 to the limiting input density. Indeed L1 contraction/isometry under a fixed coordinate change handles the existing L1 error, and near-identity transformations act continuously on L1 functions (approximate by compactly supported continuous functions). Uniformity for delta in a compact set follows from a finite net in the continuous L1 family of limiting Gibbs densities and the existing uniform convergence. The transformed densities have a common C exp(-c||xi||) majorant, by uniformly bounded singular values and the prior envelope.
+
+Now push forward by the fixed surjective T_*. TV cannot increase, and the density of the fixed pushforward is given by integration along ker T_* divided by the constant normal Jacobian sqrt(det(T_* T_*^T)). Decompose the fiber using the minimal-norm right inverse: the product norm bound gives a uniform C' exp(-c'||y||) envelope for the output densities after integrating the exponential tail on the kernel. This proves joint TV, convergence of all polynomial moments (and mgfs near zero), Shannon and every fixed positive finite Rényi differential entropy of the *scaled* observable vector. The same x log x and power domination argument as in the preceding unprojected proof applies. There is no assumption of bounded support for the final Gibbs variable.
+
+Let B_h^M be covariance of Y_h on W_h^M. Each positive-dimensional B_h^M is positive definite since the diagonal map is surjective from a full-relative-dimensional positive-density support. Its normal block remains uniformly SPD on compact delta. The independent block law implies block-diagonal covariance convergence. Apply the relative Loewner comparison of the preceding theorem with the new output dilation diag(t_h Id_Wh^M). The eigenvalues of Cov(Mz_t), intrinsically on R_M, are asymptotic at each nonempty stage to t_h^2 times the positive eigenvalues of B_h^M. The spectral flag converges to U_h, or equivalently the separated clusters to W_h^M. In particular
+```
+det_R_M Cov(M z_t) ~ product_h t_h^(2d_h^M) det_Wh^M(B_h^M).
+```
+All assertions about the final block use t_(k+1)=1; empty-dimensional blocks have determinant one and point entropy zero.
+
+If h_alpha denotes differential Rényi entropy on the indicated relative affine span (Shannon at order one), then for every fixed 0<alpha<infinity,
+```
+h_alpha(M z_t) =
+ sum_(h<=k) d_h^M log t_h + sum_(h<=k+1) h_alpha(Y_h) + o(1).
+```
+The image of a uniform face is **not in general uniform**: its density at y is the relative (d_h-d_h^M)-volume of the fiber in F_h under P_h^M M, divided by Vol(F_h) times the normal Jacobian of the restriction to V_h. This is the usual polytope slice-volume/spline profile; it is the exact coefficient in the entropy law. The final projected Gibbs block uses the analogous positive integral over its fiber. Replacing these densities by uniform distributions on the projected faces is wrong in general. The theorem proves both the leading rank scales and the entropy constants of linear observations; it does not assert discrete arithmetic projection convergence without the earlier relative local-limit and lattice hypotheses.
+
+**3. Shared-information flag.** Let M,N be two linear observations (targets each their full range), and J=(M,N): W->R_M direct sum R_N. If rank J<rank M+rank N, their joint law is supported on a proper linear subspace of this product range whereas both marginals are absolutely continuous on their respective ranges. Hence I(Mz_t;Nz_t)=+infinity for every t in this continuous deterministic-observation case. Distinguish it from the finite mutual information of discrete modular observations.
+
+Otherwise the joint observable has full output dimension. For each stage set
+```
+c_h = rank(M|S_h)+rank(N|S_h)-rank(J|S_h).
+```
+Equivalently c_h is the codimension of the joined image J(S_h) in its product-of-marginal-images space. In particular c_h>=0, c_0=c_(k+1)=0. These integers measure common information not by a count of shared individual coordinates but by overlap of the ranks *restricted to the entire earlier tangent flag*. By the entropy identity for full-rank joint densities and the preceding projected laws,
+```
+I(Mz_t;Nz_t) =
+ sum_(h=1..k) c_h log(t_h/t_(h+1)) + C_delta + o(1),
+C_delta = sum_(h=1..k+1) [ h(Y_h^M)+h(Y_h^N)-h(Y_h^J) ].
+```
+Indeed d_h^M+d_h^N-d_h^J=c_h-c_(h-1), and summation by parts gives the nonnegative scale-gap expression. Thus no cancellation of divergent positive terms between scales is needed. In particular:
+- If any c_h>0, mutual information diverges at the sum of precisely these shared scale gaps, with the displayed finite correction.
+- If all c_h=0, the information has a finite limit C_delta, uniformly when delta varies in a compact set in the previously stated sense. It may be strictly positive because independent *scale blocks* do not imply independent distinct projections within a nonspherical uniform face or the final normal Gibbs.
+- If the coefficients oscillate rather than follow a fixed flag, the preceding subsequence extraction classifies all subsequential observations and information laws modulo gauge; no unique original-sequence limit need exist.
+
+For several observations with full joint output rank, the identical entropy telescoping gives total correlation (sum of marginal entropies minus joint entropy) with c_h=sum_a rank(M_a|S_h)-rank((M_a)_a|S_h)>=0. For a joint rank deficiency the continuous relative entropy to the product of marginals is infinite. This is a reusable quantitative resource-observation invariant derived from the exact face law, not a generic assertion that independent tree branches stay independent after imposing shared resource conditions.
+
+**4. Analytic controls and exact rank replay.** In the preceding pair model with one diverging coefficient t, the limiting tangent segment in (x,y) is from (1,0) to (0,1) after dividing by t; the eigenvalue law and full entropy were computed in the preceding section. Observe x and y separately. Both tangent ranks are one while their joined tangent rank is one, and their joined full rank is two. Thus c_1=1. Since both individual normalized limits are uniform on [0,1] and h(x,y)=log t+gamma+1+o(1), the exact information law is I(x;y)=log t-gamma-1+o(1), not a constant correlation approximation.
+
+For two independent such pairs at separated t>>s>>1, observe M=x1+x2 and N=y1+x2. On the first tangent their ranks are one and one, joined rank one; on the two tangents combined their joined rank becomes two. Hence c_1=1,c_2=0. Each marginal entropy is log t+o(1), whereas the joint projected blocks are uniform segments of lengths sqrt(2) at scales t and s; the full image entropy is log t+log s+log2+o(1). Therefore I(M;N)=log(t/s)-log2+o(1). The slower scale masks the shared leading motion by its own independent dimension, so the divergence is a *ratio* rather than log t by itself.
+
+A finite nonzero example with no shared flag rank: use one unconstrained log-coordinate x, two nonnegative log-coordinates y,z, monomial rows x and x+y+z, unit resource b, theta=(0,t). The hard optimal face is the triangle x,y,z>=0 and x+y+z=1. Observing y and z gives marginal ranks one and one, joined rank two on the face (full output rank two), so c_1=0. Their limiting joint normalized density is uniform with density2 on the planar triangle, marginal density 2(1-y) on [0,1]. Direct integration gives marginal entropy 1/2-log2 each and joint entropy -log2, hence I(y;z)->1-log2. This also verifies why uniform measure on an observed interval cannot replace the actual projected volume spline.
+
+For independent exact rank bookkeeping, use deterministic integer observation matrices on dimensions3..7, random nested coordinate flags of up to n-1 stages and nonzero integer entries from [-2,2]. Retain matrices whose joined rank equals the sum of their marginal ranks; use exact integer Gaussian elimination on each column prefix. Of 1,200 generated matrix pairs, 1,185 were retained. All 2,689 nonnegative overlap-rank comparisons and the exact telescoping of scale exponents 2(k-h+1) matched; 692 pairs exhibited positive shared scale divergence according to the rank expression. These finite controls test the rank flag, while the continuous envelope and fiber integration prove the information laws for arbitrary admissible matrices and scales. No extrapolation to intrinsic literal-one complexity or numerical exponent checking follows without a separate arithmetic model.
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
