@@ -8861,7 +8861,7 @@ For 5/223 the retained type-one edge has B menu mass790 and earliest mandatory f
 ```
 If e>=3 only (33,164,1327) can fit; it forces e=3 and exhausts A by that prefix lower card. In particular A3s=A4s=0. But A3s=0 requires B third state (0,27) in the coefficient lattice of §17.13. The fourth base is343; open-complement increments can be648,360,72, with at most three increments and sum<=386. Only k=72 or144 gives an admissible fourth row, respectively (4,10),(2,56), both with A>0. Contradiction. If e=1 or2, let z be the earliest extra index (s,2s). At 2s+z the forced ordered pairs contribute432 before the factor3. If e=1 there are no further pairs. If e=2 the only other early index z2>z can contribute only in a diagonal 2z2=2s+z: its complement is in (s,2s) and cannot be s or z, because those imply z2>=2s. This diagonal adds324, exceeding R/3=729 together with432. Without that diagonal L(2187-3*432)=L(891) is empty. Thus e<=2 is impossible as well. This closes 5/223 for the term cap at all its budget41 rows.
 
-**4. Singular two-versus-seven modes and exact resource refinement.** Only 7/1667 and7/1520 now remain. Their Newton residues have a double common factor of degree2, with K=1. By §17.155 their first nonlattice layer must be homogeneous, h=1 and W a nonzero constant in F_3 (the only possibility under the positive bound h<Kd). Both R_A=(1,1,1) and R_B/R_A=(1,1,1,2,2,2) up to the sign of W give U=W, V=-(R_B/R_A)W (for W=1 the V row is 1,1,1,2,2,2). In each case the two least lift menus pass the coefficient cap. For W=1, the early A coefficient6 and early B coefficients3j have their val-one scaled digit2, incompatible with either mandatory val-one menu entry at L or r, whose digit is1. Higher menu indices have valuations >=2, so all e+1 early coefficients of both factors are disjoint from the menu. For W=2 at most one such early coefficient can overlap (at r); therefore add at least e early coefficients to that menu. This gives a necessary mass, support and digit tally on the same state. Track each actual budget row (a,x,y), not merely the other factor's budget associated with maximal x.
+**4. Singular two-versus-seven modes and exact resource refinement.** Only 7/1667 and7/1520 now remain. Their Newton residues have a double common factor of degree2, with K=1. By §17.155 their first nonlattice layer must be homogeneous, h=1 and W a nonzero constant in F_3 (the only possibility under the positive bound h<Kd). The R_A=(1,1,1) mode has R_B/R_A=(2,2,2,1,1,1) over F_3; U=W, V=-(R_B/R_A)W (for W=1 the V row is 1,1,1,2,2,2). In each case the two least lift menus pass the coefficient cap. For W=1, the early A coefficient6 and early B coefficients3j have their val-one scaled digit2, incompatible with either mandatory val-one menu entry at L or r, whose digit is1. Higher menu indices have valuations >=2, so all e+1 early coefficients of both factors are disjoint from the menu. For W=2 at most one such early coefficient can overlap (at r); therefore add at least e early coefficients to that menu. This gives a necessary mass, support and digit tally on the same state. Track each actual budget row (a,x,y), not merely the other factor's budget associated with maximal x.
 
 Use exact J_b(D,t0) of §17.31 up through b=11 (nonempty counts 1,3,8,18,39,83,170,350,712,1471,3011,6174). For each scalar mass, enumerate e<=20 (sufficient since e+1 early positives, 2s and e distinct occupied shifts in H imply t>=2e+2 and t<=42). Retain actual third/fourth row choices: for e<=3 use exact interval signatures; for e>=4 use the conservative e-fold monoid. Every s+z has precisely the state corresponding to ordered count2, because all greater counts fail at these pairs. Sum the exact scaled prefix coefficients and reserve a separate lead if the last specified positive coefficient is fractional. If the known sum exceeds the scalar factor mass, reject. Otherwise carrying across the residual coefficient sum cannot increase digit mass, so at least s3(M-known_sum) *additional* canonical digits and ceil((M-known_sum)/p^depth) additional positions are necessary. Take the maximum of this prefix price and the disjoint Newton-menu price for each factor. Require for the relevant actual J state simultaneously
 ```
@@ -8883,6 +8883,118 @@ For 7/1520 the remaining 28 necessary ordered prefix/layer states have e in{0,1,
 (35,55,12719),(35,79,8855),(40,40,19949).
 ```
 Their remaining possible actual budget rows are (28,5,8),(28,6,7),(29,5,7). No full-profile solution has been established. Next use common price semigroup and positive reciprocal reconstruction of §17.165 or inherited-profile exact root states on these two pairs. Universal43 remains open; all older proved term-count ranges and certificates remain unchanged. No unrestricted direct-budget closure is claimed.
+
+
+
+
+17.167. Joint residue-bin inversion with actual mandatory profiles closes Universal43 (25 December 2026).
+
+**Overlap and proof-chain audit at d04ef9a0dd1b00706d0aab8e2a4b372125714cbb.** Checked THEORY.md (fac6ba5c56ce3c395c1adbbf2f6e46776922ffd0), both indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), canonical proof (07e99af27ed7d5c031411f95c5e7b15f2f5fc242) §§10–13,16.3,17.6,9–10,31,46,51,109–110,152–166, digit/shell map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6), ranked windows (1432b8b7ea4df15b918179b1df49deea418edafa), sparse-digit chambers (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), weighted normal form (4bd3868d9919291d2f68f9cba6019be3d39df779), cyclotomic norm packet (a1bb3c3792c7c132a50d36af9257cd1932ed5ebe). The cyclic group-ring inverse and exact residue-mass criterion of §17.165 are prior; the new strict synthesis couples them to both factors' actual mandatory Newton and low-index profiles, on the **same exponent residue assignment**, with primitive support compression. The complete finite check on the last two pairs of §17.166 closes the next term-count theorem. Context [Lam–Leung, vanishing sums and cyclic group rings](https://arxiv.org/abs/math/9511209), [Łaba–Londner, integer tiling and mask polynomials](https://arxiv.org/abs/2106.14042), [Altman–Arias de Reyna, stable complexity](https://arxiv.org/abs/2111.00671). Their group-ring framework is classical; the residue-bin inversion here uses the distinct almost-unit reciprocal-depth constraint, and no publication-priority claim is made.
+
+**1. Exact joint residue lower profiles.** Write the scaled factors F=p^a A,G=p^b B with constants u,v and total masses M_F,M_G. Let d be the gcd of the positive support of H. By §17.165 both factor support gcds equal d. Substitute X^d as a new variable; the factors are now primitive, without changing masses or normalized cost. Consequently for every prime modulus m>=2 at least one positive occupied F exponent is nonzero mod m. It is safe to reject a projected positive F profile supported only in residue zero. This applies to any primitive normalization, not an assumption that the exponents were primitive initially.
+
+Suppose several mandatory coefficient profiles are known, each with actual distinct positions *within* that profile (positions across profiles may coincide). For a modulus m, fix a residue assignment to all shared exponent parameters. Project each profile by summing its mandatory masses within bins. At every bin take the **maximum** of the independently projected profile lower bounds for that factor. The maximum, rather than sum, is necessary because a coefficient can appear in both a low prefix and a Newton menu; a profile itself may project several distinct positions to one bin and their masses do add. Retain only F residue vectors satisfying its lower bins. Reconstruct G least residues using the inverse at full precision p^E, and require its lower bins and total mass simultaneously by the interval test of §17.165. If any actual factorization exists, its two projected vectors and exponent parameter residues pass. Thus if every vector and every joint assignment fails, the corresponding symbolic mass state is impossible. This is a degree-free finite necessary test, including all unknown exponents: their only use is in the total F composition and allowed G lifts. Neither an exponent bound nor a restriction on unobserved support is imposed.
+
+**2. Final (2,7) singular menu and prefix data.** The two remaining pairs from §17.166 have p=3,a=2,b=7, u=7, v=1667 or1520; put M=3^9=19683. The scaled factor grids are F=9A, G=2187B. All nonconstant coefficients are divisible by3. The Newton edge R_A=1+Z+Z²; R_B=(1,1,1,2,2,1,2,1) would not denote its actual coefficient array, so use the following exact *scaled* edge menu directly (the constant is actual):
+```
+exponents: jL, j=0,...,2 for F and 0,...,7 for G
+F_edge=(7,3,9)
+G_edge=(v,3,0,54,81,0,1458,2187)
+```
+The residual quotient R_B/R_A=(2,2,2,1,1,1) mod3. The first homogeneous layer W=1 or2 in §17.166 imposes the following scaled lower menus at (jL+r):
+```
+ W    F_layer            G_layer
+ 1    (3)                (3,9,27,162,486,1458)
+ 2    (6)                (6,18,54,81,243,729)
+```
+The primitive gcd divides L since degrees are2L and7L, and divides r since the first layer occurs in F. Therefore L,r are legitimate integer residue variables after compression.
+
+For 1667 the prefix has e=1 and z=3s/2; use s=2h,z=3h. The entire known profile consists of the constants, the positive entries below and the leads at 2L,7L:
+```
+index          2h    3h    4h    5h    6h    7h    8h
+F               6     6     3     0     0     3     0
+G            1383  1383   912   441   252   345  1827
+```
+The leads are distinct from all nonzero displayed positions because their respective later fractional coefficients have already been proved. The two retained W choices use (t,M_F,M_G)=(41,76,10772). For 1520 the remaining prefixes have e in{0,1,2}, s and z_j in (s,2s). Use the constants and leads plus:
+```
+index         s and each z_j    2s    each s+z_j     3s    4s
+F                    6            3        0           0     3
+G                 1509          867      225        1422   570
+```
+All listed positive entries in each profile are distinct, even if projected residues coincide. The leading terms are later than4s, since both coefficients there are fractional. The precise retained (t,M_F,M_G,e,W) states from §17.166 are given below; intervals of e or W signify *every* listed combination, not an assumption of actual realization:
+```
+v     t    M_F M_G     e          W
+1667  41    76 10772   1          1,2
+1520  19    31 12407   0          1,2
+1520  21    37 11459   0,1        1,2
+1520  22    34 13049   0,1        1,2
+1520  28    28 20063   0          1,2
+1520  33    43 15353   0,1,2      1,2
+1520  34    82 8291    0          2
+1520  35    55 12719   0          1,2
+1520  35    79 8855    0          2
+1520  40    40 19949   0,1,2      1,2
+```
+Total30 states as before.
+
+**3. Complete residue-composition replay.** For each state and modulus m in {2,3,5,7} write the cyclic F vector as 7 at residue zero plus three times a weak composition a=(a_0,...,a_(m-1)) of (M_F-7)/3. This exhausts every possible F projection, since all positive scaled coefficients are divisible by3. Discard a supported only at zero by primitive compression. In (Z/MZ)[Z/m], compute
+```
+G_remainder = v * sum_(j=0)^8 (-3 * 2812 * a)^j mod M
+```
+where 7*2812=M+1. Take least nonnegative residue b_j of each bin. Basic mass feasibility first requires b_0 lifted to at least v, all others nonnegative, and M_G at least the summed lifts and congruent to that sum modulo M. For each surviving a enumerate all joint assignments (L,r,h) mod m for 1667, and (L,r,s,z1,...,ze) mod m for1520. No order, nonzero or distinctness test is imposed on these residue assignments (they are allowed to collide); this enlarges the set and is safe. Compute projected edge+layer and projected early prefix+lead menus separately, then require F residue bins >=their coordinatewise max. For G let lower be the coordinatewise maximum of its two projected menus. Its unique minimal allowed lift in each bin under that lower is
+```
+b_low[j] = b[j]+M*max(0,ceil((lower[j]-b[j])/M)).
+```
+Reject the assignment unless sum b_low<=M_G and M_G-sum b_low is a multiple of M. This handles both >M masses (20063,19949) without the false uniqueness assumption. It includes all potential quotient profiles of an actual polynomial at the specified modulus, yet needs only a finite enumeration of small mass compositions and mod-m parameters. The full proof is exclusion at some modulus, not a CRT combination of inconsistent choices from different moduli.
+
+The precise first rejecting modulus for each state:
+```
+v     t  M_F  e,W grouping             first rejecting m
+1667  41  76  e1 W1,2                   3
+1520  19  31  e0 W1,2                   2
+1520  21  37  e1 W1,2                   2
+1520  21  37  e0 W1,2                   5
+1520  22  34  e0,1 W1,2                 3
+1520  28  28  e0 W1,2                   5
+1520  33  43  e1,2 W1,2                 5
+1520  33  43  e0 W1,2                   7
+1520  34  82  e0 W2                     2
+1520  35  55  e0 W1,2                   5
+1520  35  79  e0 W2                     5
+1520  40  40  e0,1,2 W1,2               7
+```
+At m=2,5 of the 1520 states fail; at m=3, four more of those and both 1667 states fail. Modulus5 rejects11 additional 1520 states, leaving8; modulus7 rejects all8. For the last modulus7 only two mass triples are needed, with (M_F,M_G)=(43,15353),(40,19949). The basic composition counts before mandatory profiles are six and fifteen valid inverses respectively, and none admits the joint prefix/Newton assignments. Every composition was exhausted; there is no work cap or discarded vector. All inversions use exact integer arithmetic modulo19683. Minimal reproduction pseudocode:
+```
+for state in table:
+    for m in [2,3,5,7]:
+        pass = false
+        for a in all_weak_compositions((M_F-7)/3,m):
+            if a[0]==(M_F-7)/3: continue
+            F = 3*a; F[0]+=7
+            z = [v,0,...,0]; b=z
+            c = (-3*2812*a) mod 19683
+            repeat 8 times:
+                z = cyclic_convolution(z,c) mod 19683
+                b = (b+z) mod 19683
+            if min_mass(b,lower=[v,0,...,0]) cannot sum to M_G: continue
+            for parameters in full Cartesian residue grid mod m:
+                project the exact specified menus in part2 separately
+                if F has any bin below max(F_menu,F_prefix): continue
+                lower = componentwise_max(G_menu,G_prefix)
+                if min_mass(b,lower) can sum to M_G: pass=true
+        if not pass: reject state at m; break
+```
+Here min_mass is the least-lift test shown above (sum and congruence). For 1667, substitute s=2h,z=3h in the prefix when assigning h. For 1520, assign all e intermediate residues independently, including collisions. Coefficient totals and mass equations are independent of degree; no prescribed numerical integer-power evaluation is part of this test.
+
+**4. Universal 43-term exact intercept.** All budget<=40 term-count-42 cases have been established in §17.164; the budget41 raw symbolic census of §17.166 covers all possible first fractional splits at the next budget, including those at smaller budget whose larger support was not covered by the earlier term-count theorem: budget slack can be assigned to a factor to embed them into the budget41 enumeration. The earlier proof chain and all-ratio Newton screen remove or replace84 of96 peaks, then the exact term-cap mass and structural screens reduce to the two singular pairs above. The complete joint residue check removes all30 remaining necessary states. At a first fractional split of a monic unit-coefficient polynomial with at most43 terms the almost-unit child has the same support cardinality, since its constant remains positive. Full deletion and translation cannot increase term count, and integral unit-factor products have direct support sums with smaller factor support. Inducting as in §§16.3,17.6,109,164, any normalized supplied budget <=41 for such a polynomial has a direct construction of cost at most that budget. Since its direct insertion cost is at most42, a strict advantage would have budget<=41 and is excluded. Therefore
+```
+G_st(P)=G(P)=R_direct(supp P)    for every monic unit-coefficient P with <=43 terms.
+```
+Here P has positive degree; the monomial boundary uses the previously established base case. Under §§10,13's uniform dilation hypotheses this gives
+```
+C(3^j P(3^k)) = 3k deg(P)+3j+R_direct(supp P)
+```
+for all sufficiently large k simultaneously j>=0, with stability as there. **Universal43 is proved** within the canonical normalization/numerical transfer. The unrestricted direct-cost assertion R_direct<=41 and higher cost remains separate, because the cyclic mass stage restricts actual cardinality to <=43. Next universal44 needs a new budget42 census; no unrestricted complexity formula, fixed-exponent verification, or publication-priority claim. The finite modular test is a symbolic coefficient proof for arbitrary exponent arrangements, not a fixed numerical target.
 
 
 
