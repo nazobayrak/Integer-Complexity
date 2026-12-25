@@ -8033,6 +8033,77 @@ total         119                 47321               1236
 For the thirteen peak rows also directly enumerated all p^(d-1) candidates with prescribed constant and leading coefficient; division counts are the table in part3. Separately tested the convolution rule on 1,000 synthetic pairs satisfying the weighted line inequalities with p=2,3,5,7, coprime slope parameters k<=3,l<=5 and g_i<=3, exact integer-scaled coefficients. All 5,027 reduced edge coefficient comparisons matched. These finite controls support the implementation; the algebraic proof does not depend on the test range. No fixed integer target or historical dyadic certificate changed.
 
 
+17.153. First off-lattice Newton-residue layer and positive convolution price (25 December 2026).
+
+**Overlap and literature audit at b1e878852d8a6d8a9287538db49d0855f9cda807.** Checked THEORY.md (49da163585713797732cd0047be96a2829c76ffd), both topical indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), this canonical proof (7f62c05493d52b29ad231c88c5096d1b19046add) §§16.3,17.1–5,13,26,58,110–152 including the old least-positive-index lattice screens and the newly established denominator-length residue polynomial, digit/shell map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6), ranked residue windows (1432b8b7ea4df15b918179b1df49deea418edafa), sparse-digit chambers (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), weighted normal form (32379f79456f956f1df301500a11161250286c79), state/reconstruction (959509a97cec8a9963960f4d73d6c201d4874a4a,655bf4ce0c512a835a984ef9d64d4792ea0050bd). Primary context: [Guàrdia, Montes and Nart](https://arxiv.org/abs/0807.2620), [Guàrdia et al., single-factor lifting](https://arxiv.org/abs/1104.3181); the coprime modular linear lifting itself is standard. Strict synthesis: first off-lattice layer in the *Newton slope lattice*, rather than at the least positive support exponent; degree-constrained CRT determines the whole residue layer, positivity makes its least residue lift an exact lower price. This removes three additional groups from §17.152 and gives a degree- and cost-independent obstruction for one full asymmetric depth class. No fixed numerical target.
+
+**1. First off-lattice theorem.** Let p be prime and let monic H in Z[1/p][X] have strictly subunit positive constant, all other coefficients 0 or1, and a factorization into nonconstant monic nonnegative F_i in Z[1/p][X]. These hypotheses imply each coefficient of every F_i is in [0,1]. Write E=-v_p(H(0)), N=deg H, K=E/g,L=N/g, g=gcd(E,N); as in §17.152, factor degrees are g_i L and denominator depths e_i=K g_i. In the *true* Newton edge variable Z, use monic residual polynomials R_i(Z) of degree g_i and product Z^g+r0. Suppose R_i are pairwise coprime (in particular this holds when p does not divide g). If all degrees in each F_i are multiples of L, there is no off-lattice layer and H has at most g+1 support positions.
+
+Otherwise put
+```
+w_i(j)=L*v_p(p^e_i F_(i,j))-K*j    (infinity at zero),
+rho=min over all i and all occupied j not divisible by L of w_i(j).
+```
+The Newton line gives nonnegative integer w, and rho>0 with rho not divisible by L since gcd(K,L)=1. At this least weight the product of any two off-lattice terms is strictly higher, while all lattice weights are multiples of L. Write a for the unique integer 1<=a<L with K a+rho divisible by L, and h=(K a+rho)/L. For j>=0 define
+```
+U_i(Z)=sum_j reduction_p(p^(e_i-h-Kj) F_(i,a+jL)) Z^j
+with j limited to h+Kj<=e_i.
+```
+Any term at larger j is zero: if a positive coefficient is <=1 and belongs to Z[1/p], its p-valuation is <=0, so its scaled valuation cannot reach h+Kj>e_i. All retained reductions are p-integral by minimality of rho. Their degrees are strictly below g_i. At least one U_i is nonzero.
+
+At exponents a+jL in the product, retain exactly the least off-lattice weight rho, equivalently reduce after scaling by p^(E-h-Kj). Terms of lower weight cannot occur, since at least one off-lattice term is necessary; only one off-lattice term from a U_i together with edge terms from all other factors can contribute at weight rho. H has positive coefficients zero or one, so only exponent N-rho/K can contribute, when that is an integer in (0,N). Thus
+```
+sum_i U_i product_(t!=i) R_t = 0 or Z^((E-h)/K).
+```
+The zero case is impossible: reduce modulo each R_i, invert the product of its coprime opponents, and use deg U_i<deg R_i to derive U_i=0 for all i. Consequently K divides rho, and write rho=K(kL+s), 0<s<L, k>=0. Then a=L-s, h=K(k+1), and the exact layer equations become
+```
+sum_i U_i product_(t!=i) R_t = Z^(g-k-1),
+deg U_i <= g_i-k-1,
+U_i = rem(Z^(g-k-1) * inverse(product_(t!=i) R_t, R_i), R_i).
+```
+Negative degree cap means U_i=0. The CRT gives unique U_i with degree below g_i; the equality follows from the degree bound on the aggregate difference, which is below g. Check the stronger displayed caps separately. This state depends on k but not L or s. Enumerate only 0<=k<max g_i: outside the range all U_i vanish. If no k survives, every factor is supported on the Newton lattice. This proof is direct integer valuation convolution and does not presume completeness or positivity of Hensel lifts.
+
+**2. Positive least-lift price and resource charge.** At each edge index jL the least possible nonnegative coefficient is the least representative of R_i[j] divided by p^(K(g_i-j)), except at zero where retain the exact supplied constant. At each first off-lattice index (j+1)L-s it is the least representative of U_i[j] divided by p^(K(g_i-j-1-k)). A residue above one at exponent zero of the denominator is automatically forbidden by the coefficient cap. Distinct edge and off-lattice positions never coincide. Make the formal lattice lower polynomial L_i(Z) from the first menu, and the off-lattice lower polynomial M_i(Z) from the second (indexed by j, not j+1). For every edge/layer candidate require
+```
+positive-degree coefficients of product L_i <=1,
+all coefficients of sum_i M_i product_(t!=i) L_t <=1.
+```
+They price contributions from known terms at the indicated physical indices (the latter index j is (j+1)L-s). All omitted contributions are nonnegative. These are necessary constraints even if there are other off-lattice layers or collisions; they ignore such additions rather than assuming their absence. They give a degree-independent cost/size bound before enumerating support or coefficient paths. Additionally the raw coefficient token count of each factor is at least the sum of the least residue representatives of R_i at positive-degree indices and of U_i at all its indices, plus the canonical digit mass of its fixed constant. Each such residue is a forced least radix digit at a distinct coefficient. The cost transfer is only via a valid raw-token cap for the stated grammar; no claim for arbitrary declared leaf prices. The price test can be combined with §17.151 and the joint count states already in the repository.
+
+**3. Complete (3,5) restriction for one residue orientation.** Use p=3, E=8, constants u/27,v/243, uv==2 mod3. Here K=1 since gcd(3,5)=1; N=8L, and both edge factors are coprime because Z^8-1 is squarefree. Denote the three possible first edge polynomials by their low-to-high coefficient tuple. The complete CRT table of nonzero layer solutions for each is below; tuples for U,V can have trailing zeros omitted. A row absent at a given k means the stricter degree cap failed. Each row is the solution to R_A V+R_B U=Z^(7-k).
+```
+R_A          R_B            k  U         V
+2,1,0,1      1,1,1,2,0,1    0  2         2,1,0,0,1
+2,0,2,1      1,0,2,1,1,1    0  0,2       0,2,0,2,1
+                             1  2         2,0,2,1
+2,1,2,1      1,1,0,0,1,1    0  2,2       2,0,0,2,1
+1,1,0,1      2,1,2,2,0,1    0  2         2,2,0,0,1
+1,0,1,1      2,0,1,1,2,1    0  0,1       0,1,0,1,1
+                             1  1         1,0,1,1
+1,1,1,1      2,1,0,0,2,1    0  2,1       2,0,0,1,1
+```
+For u==2 mod3 the second/third edge types (A=(2,0,2,1) or (2,1,2,1)) are **always impossible off the lattice**. In k=0 the B first-layer unit at 5L-s and A edge coefficient at 2L>=2/3, the A first-layer coefficient at 2L-s>=2/3 and B lead, and the B first-layer coefficient at 4L-s>=2/3 and A lead, all contribute at 7L-s. Their sum is at least two. In the second type k=1 the same three contributions instead occur at 6L-s via B first-layer unit at4L-s, A first-layer at L-s and B first-layer at3L-s, with A_2L>=2/3. The sum is again at least two. These contradictions do not depend on u,v beyond their residues.
+
+The sole remaining off-lattice type for u==2 has first edge tuple (2,1,0,1), second (1,1,1,2,0,1). Already the *edge-only* coefficient at 3L is at least
+```
+B_0 + A_L B_(2L) + A_0 B_(3L)
+>= v/243 + (1/9)(1/27)+(u/27)(2/9)
+= (v+2u+1)/243.
+```
+Therefore **any non-lattice (3,5) factorization with u==2, v==1 mod3 requires v+2u+1<=243**. If greater, the product is supported on LZ, regardless of support arrangement or formula cost. In particular every symmetric u+v=243 of this orientation is lattice, since v+2u+1=243+u+1>243. In the lattice case restoring the unit constant gives at most nine terms, directly constructible with at most eight insertions. By §17.5 the original fractional split needs addition cost a>3*5=15, even before its factor costs, so it is replaceable. The unit support recurrence therefore cannot benefit from such a split. For the opposite orientation, the first edge type analogously needs v+2u+2<=243 and the second type needs v+u<=243 by the edge coefficient at 3L; these are necessary only, not complete exclusions.
+
+**4. Current boundary.** Apply the above theorem to the seven peaks left in §17.152. It closes every (20,223), (11,232), (2,241) mode: all have u==2,v==1 mod3 and v+2u+1 respectively 264,255,246. A lattice realization is replaceable as just proved, so no advantageous split of any of these constant pairs remains. For (23,151) and (14,187) only the first edge type and k=0 can remain off-lattice; the price bounds do not exclude them. The opposite orientation (10,233) excludes its first edge type by v+2u+2=255; (22,155) retains all three. Thus **four symbolic groups remain** toward Universal42:
+```
+(3,5;23,151) P     x<=10, edge type 1, k=0
+(3,5;14,187) P     x<=9,  edge type 1, k=0
+(3,5;10,233) ZP    x<=9,  edge types 2,3, k as in table
+(3,5;22,155) P     x<=9,  edge types 1,2,3, k as in table
+```
+The 41-term and gap+11 theorems are unchanged. The initial off-lattice states are only necessary; a four-group completion is not claimed.
+
+**5. Replay.** Enumerate all U with deg<=2-k over F3 for k=0..4 (zero if negative cap); divide Z^(7-k)-R_B U by R_A, retain zero remainder and deg V<=4-k. This gives all eight table rows over six edge pairs (246 candidate U evaluations). The positivity contradictions follow from the explicitly specified three contributions and are not fitted on data. As an independent convolution control generate integer-scaled rational factors with random admissible coefficients on the Newton grid for p=2,3,5,7, coprime K=1..3,L=2..6, g_i=1..3; compute minimum off-lattice weight directly. For each compatible exponent compare the actual scaled product coefficient mod p against a sum restricted to precisely one minimum off-lattice term and one minimizing edge term (no unit-profile assumption in this check). Of 1,600 pairs, 1,579 had off-lattice terms; all 6,369 comparisons agreed. The general theorem is algebraic, not contingent on these bounds. The four remaining symbolic groups are not claimed feasible. No numerical exponent tests or historical certificates changed.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
