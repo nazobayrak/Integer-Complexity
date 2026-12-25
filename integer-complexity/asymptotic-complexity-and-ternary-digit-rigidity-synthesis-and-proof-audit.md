@@ -8660,6 +8660,70 @@ This gives the single mass triple above. All arithmetic is on symbolic coefficie
 
 
 
+
+17.164. Exhausted coefficient-mass prefix obstruction and the universal 42-term theorem (25 December 2026).
+
+**Overlap and proof-chain audit at fe0c5d04c37d953f7e55778f7c9ebe321dc5a119.** Checked THEORY.md (e9b3ad906419be523061a787069b1893e76a5317), both topical indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), this canonical proof (531d1c0d7f4b1b2ae18c4bb73b7f64b2bf0e044c) §§10–13,16.3,17.6,46,51,71,74,80,88,96,98,109–110,148–163, canonical digit/shell map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6), weighted normal form (4bd3868d9919291d2f68f9cba6019be3d39df779), sparse-digit chambers (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1). The exhausted-spine argument of §17.110 uses raw *token* caps; §17.163 derives exact factor *coefficient sums*, independently of a supplied grammar or digit count. The strict synthesis below uses the latter to force an entire positive factor, then a single two-variable complement equation eliminates the last 30-term mass state. It completes the term-count range, not the broader R_direct<=41 range. Primary numerical-transfer background [Altman, representing numbers of bounded defect](https://arxiv.org/abs/1603.06122) and [Altman–Arias de Reyna, stability and self-similarity](https://arxiv.org/abs/2111.00671); no literature-priority claim.
+
+**1. General exhaustion principle.** In an almost-unit product H=AB with positive rational factors and constants a,b in (0,1), suppose the grid of allowed positive coefficient values is discrete, and the total mass A(1) is known. Once the sums of exact coefficients at distinct specified indices, including constant and monic lead, attain A(1), every unspecified A coefficient is zero. Even before exhaustion, no new coefficient can exceed the remaining positive mass. At any next product index y, put c_y=sum of known A_i B_j for i+j=y, i>0. If c_y>0, unit positivity forces
+```
+B_y=(1-c_y)/a.
+```
+Reject if not on the allowed coefficient grid or outside [0,1]. If c_y=0, B_y=0, since a<1 and B_y<=1. In particular if the A support is fully known, B is uniquely determined by increasing-index positive convolution, without polynomial factorization; the smallest pending exponent of any A-positive-times-known-B term determines the next nonzero output, and all other indices up to it must be absent. The same implication applies to a partial A prefix when all omitted coefficient positions through the next test are known to be zero. This is elementary positive completion, but the exact mass state provides a stronger exhaustion certificate than an independently bounded raw count.
+
+**2. The unique remaining symbolic mass state is impossible.** Section 17.163 leaves, among products H with at most42 terms, just (p,q;u,v)=(3,5;23,151), t=29, M_A=146, M_B=1327, e=1, Newton edge (2,1,0,1), first-layer k=0. Let s<z<2s be its two occupied early positions. Write A*=27 A, B*=243 B. Their constants are23,151. The first four lattice states and each early shifted position of §17.74 give the following exact scaled coefficients:
+```
+index           s    z    2s   s+z  3s   4s
+A*              27   27   15   3    6    3
+B*              108  108  60   12   105  75
+```
+The leading A coefficient27 occurs strictly later than4s because A_4s is fractional. These known coefficients and constant sum to131 in A*. Hence its unassigned **total positive coefficient mass is exactly15**. There can be no additional A unit coefficient (scaled27). The third-state equation from §17.74 requires m=0 at3s, so z cannot be3s/2.
+
+Consider the unassigned index 2z. It is distinct from all six displayed indices and the leading position. If z<3s/2, every positive-positive pair at2z has both positions in [s,2s); the only pair is (z,z). If z>3s/2, a possible additional pair uses s and 2z-s, which lies in (2s,3s). This latter index differs from 2s,s+z,2z, the only possible early-pair sums. Its coefficient equation, with no positive-positive contribution, would force the first state (A*,B*)=(27,108) if either factor were occupied. But an additional A unit exceeds the remaining mass15. Thus both coefficients at2z-s vanish. A pair using 2s cannot occur either: the other index 2z-2s is strictly between s and2s and is neither s nor z. Any other contributing pair at2z with a member >=2s would have its smaller member in [s,2s), and hence equal s or z, already covered. Therefore in both open regions the only positive-positive contribution at2z is the diagonal z+z, giving the unique second state (A*,B*)=(15,60) there. This spends exactly the entire remaining mass15. **All other A coefficients are zero.** No assumption about where unspecified B coefficients lie was needed.
+
+Now examine y=2s+z, strictly between3s and4s. It is not among A's known positions (in particular y>2z because z<2s), so A*_y=0. Its only positive A contributions with a possible positive B counterpart are at s,z,2s,s+z: the corresponding B positions are s+z,2s,z,s. The A terms at2z and3s have complements 2s-z and z-s, both strictly below s, so contribute zero; all later A terms exceed y. Thus its known scaled convolution is
+```
+c = 27*12 + 27*60 + 15*108 + 3*108 = 3888.
+```
+This positive output must be exactly6561 in H*=6561 H. The missing term must satisfy
+```
+23 B*_y = 6561-3888 = 2673 = 23*116+5,
+```
+which is impossible for integral B*_y. The Newton coefficient grid guarantees integrality; no budget argument, numerical exponent evaluation or bounded-degree search is needed. This contradiction eliminates the last exact mass triple of §17.163.
+
+**3. Stronger support lower bounds for the four denominator pairs.** The same reasoning yields sharper, degree-independent necessary term counts outside the lattice case. For every retained residual row, the earliest mandatory fractional A position and earliest mandatory positive B position coincide (as checked in §17.163). Since A is unit at each of the e+1 early positions, every such position precedes that mandatory fractional term; hence all e additional B first-state coefficients add disjointly to the earlier B lower mass. Use e>=4 for u=14,10, e>=1 for23, and e>=1 for22 after its exceptional e=0 branch. In the latter e=0 branch §17.98 gives at least16 nonlattice unit A terms, so M_A>=454 and M_B>=848, already excluding t<=43 by multiplication. In the other u=22 branches use M_A>=142. For u=23, the argument at2z gives M_A>=146 for e=1, and equality was just ruled out, independently of t or B total mass. Since M_A=23 mod3, M_A>=149; e>=2 already needs M_A>=161. This strengthens the previous mass floors in all nine rows.
+
+Here is the exact first scalar divisor state when scanning increasing nonnegative t with these lower masses and residues:
+```
+u,v      R_A     k     M_A min  M_B min   first t, M_A, M_B
+23,151   2101    0       149       934       45,266,1123
+14,187   2101    0       212      1294       51,239,1411
+10,233   1011    0       262      1142       53,301,1163
+10,233   1011    1       262      1142       53,301,1163
+10,233   1111    0       262      1106       53,301,1163
+22,155   1101    0       142       956       44,142,2057
+22,155   1011    0       142      1145       44,142,2057
+22,155   1011    1       142      1145       44,142,2057
+22,155   1111    0       142      1109       44,142,2057
+```
+Each row is computed by trial divisors of 6561t+uv; the first scalar divisors are not assertions of any polynomial realization. In particular the nonlattice term counts must be at least46,52,54,45 respectively for23/151,14/187,10/233,22/155 (for the exceptional e=0 of22, even the mass product implies t>43). These bounds also show that the four pairs are harmless in a term-count problem through44 terms, even when enlarged internal addend budgets are allowed. Other denominator pairs at a larger budget are not covered. The lattice case is independently excluded in §17.159 or directly replaceable by a support of at most9 terms as in §17.153.
+
+**4. Completed 42-term theorem.** Review the first fractional split induction of §§16.3,17.6,109. Budget40's screen and complete subsequent exclusions §§17.110–153 leave just the four pairs addressed above. In the at-most-42-term problem, the first fractional split has product H with exactly the same support as its unit parent, because subtracting a strictly fractional constant leaves a positive constant and does not affect other coefficients. Thus the new mass exclusion applies irrespective of the size of the full normalized witness. All other possible budget<=40 fractional splits were excluded or replaced at cost no more than the split budget by the prior proof chain. For a unit parent with an integral product, both nonconstant factors are integral unit polynomials and the product coefficients show that support sums are direct. Each factor then has no more terms than its parent. Full constant removal and translation also do not increase term count. Inducting over these root operations therefore shows that any normalized supplied budget b<=40 for a monic unit polynomial with at most42 terms has a direct construction of cost <=b. This restricted induction avoids claiming the same for a parent with more than42 terms.
+
+For any monic unit-coefficient polynomial P of positive degree with at most42 terms, R_direct(supp P)<=41 by successive insertion. If the stable or ordinary intercept were strictly smaller, a normalized expression of budget <=40 would contradict the preceding induction, using §§10,13,16.3. Therefore
+```
+G_st(P)=G(P)=R_direct(supp P)    (|supp P|<=42).
+```
+Under the established dilation hypotheses of §§10,13,
+```
+C(3^j P(3^k))=3 k deg P + 3j + R_direct(supp P)
+```
+for all sufficiently large k, simultaneously for j>=0, with stability as there. **Universal42 terms is now proved within the canonical theory.** Four groups remain open for the unrestricted R_direct<=41 assertion, since a direct construction with 41 insertions and products can generate many more than42 terms. The next universal 43-term question requires a fresh budget41 screen. The independent exactness region R_direct<=R_weak+11 is unchanged. This does not give arbitrary-n complexity or a fixed-power result.
+
+**5. Matched controls.** Rerun the scalar divisor stage with no lower t bound at all (0<=t<=41) and the strengthened disjoint B mass bounds, using the unstrengthened A bound131 for23. The nine rows leave exactly the same single mass triple (29,146,1327); this cross-check does not rely on the prior primitive dimension bounds or high-suffix term count estimates. Independently run positive convolution with the now-determined A* at open-cell midpoints and exact equality points of the finite one-variable pair-sum ordering subdivision, s=q,z=p. We use ratios in (1,2) whose breakpoint numerator and denominator are at most32 and every adjacent-interval midpoint; the exact symbolic proof above does not require this sample bound. Of the 323 rational controls (162 open-cell samples and161 internal endpoints), one is z=3s/2 and fails the third-state equation; every other control (322) fails on the seventh positive product event y=2s+z with c=3888 and nonintegral missing B numerator. All match the symbolic proof. No finite search over large exponents, no fixed target and no historical certificate change.
+
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
