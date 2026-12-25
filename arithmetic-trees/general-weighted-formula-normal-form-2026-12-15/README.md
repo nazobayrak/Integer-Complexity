@@ -4142,6 +4142,83 @@ A finite nonzero example with no shared flag rank: use one unconstrained log-coo
 
 For independent exact rank bookkeeping, use deterministic integer observation matrices on dimensions3..7, random nested coordinate flags of up to n-1 stages and nonzero integer entries from [-2,2]. Retain matrices whose joined rank equals the sum of their marginal ranks; use exact integer Gaussian elimination on each column prefix. Of 1,200 generated matrix pairs, 1,185 were retained. All 2,689 nonnegative overlap-rank comparisons and the exact telescoping of scale exponents 2(k-h+1) matched; 692 pairs exhibited positive shared scale divergence according to the rank expression. These finite controls test the rank flag, while the continuous envelope and fiber integration prove the information laws for arbitrary admissible matrices and scales. No extrapolation to intrinsic literal-one complexity or numerical exponent checking follows without a separate arithmetic model.
 
+
+## Uniform relative log-lattice transfer and arithmetic index in multiscale information (25 December 2026)
+
+**Overlap and literature audit at 5351228efb859dee8384a31bfbee1262976a5fbc.** Checked THEORY.md (a302a11a059b501f3097e1afb975886d1c342b2f), both topical indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), this canonical weighted proof (4bd3868d9919291d2f68f9cba6019be3d39df779), especially its earlier Riemann-sum/jitter results for positive selector-cell weights, discrete affine-cell projection/entropy laws, and immediately preceding global gauge, hierarchical face bands and projected scale-rank information results; canonical state/reconstruction (959509a97cec8a9963960f4d73d6c201d4874a4a,655bf4ce0c512a835a984ef9d64d4792ea0050bd), critical precision (e87f9c8d7b83156fd0c6e5e7a175d75a81e5030b), profinite XXI (f4c4eb87676bea0e8bfa34704716542ef306c33d), support/tropical polytopes (f6dbc94979b9bcfb9648a1db7c0540e6a66e31b8). Prior grid comparisons require an absolute grid error to be small relative to a shrinking normalizer. The strict synthesis here uses the exact common coefficient gauge to prove a **uniform relative** log-grid comparison for arbitrary moving coefficients and any fixed lattice basis; this transfers the nested face and projected entropy laws with no rate restriction between mesh and coefficient scales. A lattice-image index changes discrete mutual information even when the continuous observation map is full rank. Primary context [Zamir–Feder, lattice quantization noise](https://www.eng.tau.ac.il/~zamir/papers/lqn.pdf), [Wu–Verdú, information dimension](https://www.stat.yale.edu/~yw562/reprints/renyidim.pdf), [Kreitmeier–Linder, Rényi quantization entropy](https://arxiv.org/abs/1108.1730). Uniform cell jitter and differential/discrete entropy identities are classical. The coefficient-gauge bound, joint-scale transfer and rank-plus-index law for this resource model are the new deductions. This is an explicitly declared **log-coordinate lattice** resource model, not a general assertion about linear integer grids in the original selector variables or intrinsic integer complexity.
+
+**1. Geometry and uniform relative quadrature.** Keep the preceding W=W0 orthogonal plus span{e_j:j in J}, K={z in W:z_j>=0 for j in J}, rows A_l, weight b, and a common gauge f0 in W0 with A f0=1 and b·f0=lambda>0. Write
+```
+g_theta(z)=exp(-b·z-sum_l exp(theta_l-a_l·z)),   Q(theta)=int_K g_theta.
+```
+Here g is defined on all of W before restriction. The exact gauge Q(theta+c1)=e^(-lambda c)Q(theta) holds for every real c. Let Lambda0 be any fixed full-rank lattice of W, with a fixed half-open fundamental parallelepiped P0 based at zero. Sample the mesh eta Lambda0 intersect K, eta>0, giving volume-weighted normalizer
+```
+Q_eta(theta)=eta^r covol(Lambda0) sum_(x in eta Lambda0 intersect K) g_theta(x), r=dim W.
+```
+This samples the hard coordinate boundaries by lattice anchors; P0 need not align with K. Put c0=max_(p in closure P0)||p||, w_eta=c0 eta sum_(j in J)e_j, beta=max_(p in eta P0)|b·p| and alpha=max_(l,p in eta P0)|a_l·p|. The union U_eta of cells x+eta P0 anchored at permitted x satisfies, up to cell boundaries,
+```
+K+w_eta subset U_eta subset K-w_eta.
+```
+Indeed the anchor of any point in the inner translated orthant has all required coordinates nonnegative, and any permitted anchor's cell cannot step more than c0 eta outside any coordinate boundary. The assertion also covers J empty (w_eta=0). Let g_eta equal g_theta(x) on each such cell and zero elsewhere. Pointwise on W, both g_eta and 1_K g_theta lie between
+```
+g_minus=e^(-beta) 1_(K+w_eta) g_(theta+alpha1),
+g_plus =e^( beta) 1_(K-w_eta) g_(theta-alpha1).
+```
+This follows directly by bounding row and linear-exponent differences within each cell and using monotonicity in each log coefficient. Translate the integration domain of each bound back to K. For any w, the translated integral of g_theta is exp(-b·w) Q(theta-Aw); use monotonicity plus the common gauge to sandwich the shifted coefficient vector between shifts of size ||Aw||_infty. Consequently, with
+```
+epsilon_eta = beta+|b·w_eta|+lambda(alpha+||A w_eta||_infty) = O(eta),
+```
+we have **uniformly for every theta**, without restricting its norm or the magnitude of Q(theta),
+```
+e^(-epsilon_eta) <= Q_eta(theta)/Q(theta) <= e^(epsilon_eta).
+```
+In particular Q_eta is finite and positive. Moreover int |g_eta-1_K g_theta| <= Q(theta) (e^epsilon_eta-e^(-epsilon_eta)). Normalizing both densities, total variation is at most min(1,2 sinh epsilon_eta) by the triangle inequality (rescale by Q first and account for normalization). This is a relative rather than additive quadrature bound. The common shift gauge is what removes dependence on exponentially small normalizers. Translations of the lattice, fixed choices of fundamental parallelepiped, and arbitrarily large coefficient escapes do not require a faster rate of mesh decrease, as long as the cell diameter times the fixed row/linear norms tends to zero. We do not claim this for arbitrary non-gauge models.
+
+Equivalently define the discrete Gibbs law on permitted anchors Z_eta with probability proportional to g_theta(x). Add independent uniform jitter on eta P0; its density is exactly g_eta/Q_eta. In particular it approximates the continuous Gibbs law in TV uniformly in theta. If a geometric grid is used for logarithmic resource variables, eta is the log mesh, not the original uniform-integer cell spacing. A truncated or nonuniform grid needs coverage of the relevant probability region and the same cell-variation bound or an independent relative tail estimate.
+
+**2. Joint hierarchy and moment transfer without a mesh/scale coupling.** Let theta=sum_h t_h v^h+delta follow the nested face theorem, delta in a compact set, t_h→infinity, consecutive ratios tend to zero; independently let eta→0 at any rate. In the affine orthogonal coordinates of the face theorem, physical jitter of size O(eta) changes every scaled block by O(eta) since all t_h>=1 eventually. To justify moments and entropies as well as TV, use the pointwise upper sandwich: translate z+w_eta into K and replace the log correction by delta-alpha1+A w_eta (the sign follows by writing z=(z+w_eta)-w_eta). This is still in one fixed compact correction set. The prior relative face-band normalizer and uniform exponential-coordinate majorant therefore also bound the scaled jittered densities (translations O(eta) in each scaled block preserve this envelope). The prior proof of moment and fixed-order entropy convergence applies without modification, using the uniform L1 estimate and the exponential majorant. The discrete Gibbs coordinates themselves have the same scaled polynomial moment limits and covariance asymptotics, since the independent physical jitter divided by each block scale tends to zero, with bounded moments. This conclusion is uniform in compact corrections. It also handles arbitrary coefficient subsequences after removing the continuous translation gauge; a physical translation of the scaling coordinates need not be a lattice translation. We are not replacing the continuous limiting distribution by a discrete one in TV without jitter, which would be false.
+
+**3. Exact rational observation lattice and projected entropy.** Let M:W->R_M be a fixed linear map onto its image, such that Gamma_M=M Lambda0 is a lattice of rank s_M=dim R_M in that image (equivalently its kernel is rational with respect to Lambda0). A rational matrix in fixed lattice/output bases suffices. The homomorphism Lambda0->Gamma_M is surjective by definition, with free abelian kernel and free abelian quotient. Choose a basis of the image lattice, lift each basis element to Lambda0, and adjoin a basis of kernel lattice. This is a lattice basis: subtracting the integer combination of image-basis lifts from any lattice point leaves a kernel point, and independence follows by projecting. Choose P0 from this adapted basis. Its uniform jitter projects **uniformly** onto the image-lattice parallelepiped, independently of Z_eta; coordinates along the kernel integrate out exactly. The projected discrete atoms eta Gamma_M have disjoint translates of that image cell, each of volume eta^s_M covol(Gamma_M) using the intrinsic Euclidean metric of R_M. The entropy identity for every fixed positive finite order (Shannon at order one) is therefore exact:
+```
+h_alpha(M(Z_eta+jitter)) =
+ H_alpha(M Z_eta) + s_M log eta + log covol(Gamma_M).
+```
+For rank zero use entropy zero and covolume one. This avoids assuming that a projection of an arbitrary **unadapted** cell would be uniform in an image fundamental domain. The discrete Gibbs distribution is independent of the choice of cell basis, so this construction can be used separately for each observation. The earlier projected hierarchy theorem applies to the adapted jittered densities by the same fixed-map/near-identity coarea argument; their scaled densities inherit L1 and the exponential envelope. Denote the earlier observable flag increments by d_h^M and limiting block laws by Y_h^M, including the final normal block. Hence
+```
+H_alpha(M Z_eta)= s_M log(1/eta)
+ + sum_(h<=k) d_h^M log t_h
+ + sum_(h<=k+1) h_alpha(Y_h^M)
+ - log covol(Gamma_M) + o(1).
+```
+All covariance eigenvalue scales and spectral cluster subspaces from the previous projected theorem hold for M Z_eta as well: independent adapted jitter changes physical covariance by a matrix of norm O(eta²), hence changes the scaled blocks by o(1). This includes relative convergence of the small covariance eigenvalues. The entropy result is not asserted for an irrational dense image lattice. For example, M(x,y)=x+sqrt(2)y is injective on Z² although its continuous rank is one. Then H(M Z_eta)=H(Z_eta), and the fine-grid coefficient is two, not the continuous rank one. Rational-image status is a genuine condition.
+
+**4. Shared information including the arithmetic index and deficient rank.** Let M,N be rational-lattice observations with the joint map J0=(M,N); its image lattice is a sublattice of the product lattice in its joint image. Write s_M,s_N,s_J for output dimensions and c_h=rank(M|S_h)+rank(N|S_h)-rank(J0|S_h) for the shared flag, with c_0=0, S_(k+1)=W. Pairwise ranks give c_h>=0; c_(k+1)=s_M+s_N-s_J may now be positive. Put t_(k+1)=1. Combining all three discrete entropy formulas yields
+```
+I(M Z_eta;N Z_eta) =
+ (s_M+s_N-s_J) log(1/eta)
+ + sum_(h=1..k) c_h log(t_h/t_(h+1))
+ + sum_(h=1..k+1)[h(Y_h^M)+h(Y_h^N)-h(Y_h^J)]
+ + log [covol(Gamma_J)/(covol(Gamma_M)covol(Gamma_N))]
+ + o(1).
+```
+The telescoping of the scale terms holds even when c_(k+1)>0 because the final scale is one. Use intrinsic Euclidean measures on all images including the deficient joint image; metric effects cancel between entropy and the matching covolume. With full joint rank, the covolume ratio is the positive integer lattice index [Gamma_M direct sum Gamma_N : Gamma_J]; in particular a genuine arithmetic correction log(index) survives as eta→0. When continuous observations are rank deficient their mutual information is infinite, but the discrete one is finite at each eta and the formula resolves the divergence by exactly one fine-mesh logarithm per lost joint dimension plus the shared scale gaps. For several observations the identical entropy identity gives total correlation, coefficient sum ranks minus joined rank, and product of marginal covolumes. Neither continuous rank alone nor ordinary correlation records this lattice-index contribution.
+
+As a concrete control, in the earlier pair Gibbs model with x in R,y>=0, theta=(0,t), lattice Z² and M=x,N=x+2y, both observations have rank one on the primary tangent from (1,0) to(0,1), combined tangent rank one, full joint rank two. The two normalized marginals tend to uniform intervals of length1; the full joint linear transform has determinant2 and continuous joint entropy log t+gamma+1+log2+o(1). Its image lattice has index2 (integer residues satisfying N-M even in mesh units). Thus the continuous information is log t-gamma-1-log2+o(1), but the **discrete** information is log t-gamma-1+o(1), with the exact log2 gap. For the deficient pair M=x,N=2x the discrete mutual information is H(x), and the formula gives log(1/eta)+log t+o(1): the joint intrinsic line covolume sqrt(5), marginal covolumes1,2 and continuous projected-volume constants cancel. These examples isolate the fine-grid and arithmetic terms.
+
+**5. Controls and scope.** In the explicit pair model Q(t)=e^(-t) log(1+e^t), numerically sum its mesh Gibbs weights over x in [-24,t+40] and y in [0,t+40], evaluating e^t times weights for stability. The relative normalizer, full discrete entropy corrected by 2log eta-log t-gamma-1, and information for (x,x+2y) corrected by -log t+gamma+1, respectively, are:
+```
+t     eta     Q_eta/Q         entropy residual    index-info residual
+10    .5      1.024999        .185173             .448119
+10    .125    1.006250        .169702             .439140
+40    .5      1.006250        .047098             .114079
+40    .125    1.001562        .042620             .110317
+160   .5      1.001563        .011826             .028650
+160   .125    1.000391        .010667             .027611
+```
+These are finite numerical sanity checks, not exact tail-certified quadrature. Analytic sandwich and entropy proof provide the asserted uniform limits. Separately for random single-row integer observations on Z^d, d=2..7, 200 per dimension, entries in [-5,5], compute the marginal positive gcds and gcd of all two-row minors for the full rank joint image. All1,188 full-rank pairs give an integer index >=1;247 have nontrivial index, maximum34. This exact determinant/Smith arithmetic checks the lattice-index bookkeeping, not the limiting entropy by empirical convergence. No specific arithmetic-tree leaf menu or numerical exponent was evaluated. Integrating this log-grid result with a particular literal-one or integer-cell model would require establishing the corresponding positive logarithmic resource law and appropriate mesh coverage separately.
+
+
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
