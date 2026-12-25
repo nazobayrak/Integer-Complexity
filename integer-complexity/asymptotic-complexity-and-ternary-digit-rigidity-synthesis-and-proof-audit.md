@@ -8998,6 +8998,112 @@ for all sufficiently large k simultaneously j>=0, with stability as there. **Uni
 
 
 
+
+17.168. Universal44 by budget42 replay, odd-token/support exclusions and ten new cyclic states (25 December 2026).
+
+**Overlap and proof-chain audit at ad9209ceafd6ab88e956740d5526b21d7b17aab2.** Checked THEORY.md (43e8a6c4359f863e9f486ee9e009a8ab69503e05), both topical indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), this canonical proof (46d9ec46cde95f20076dff548575ea58402e20e9) §§10–13,16.3,17.6,9–16,21–24,29,31–33,46,51,58,71,74,80,88,96,98,110,148–167, canonical digit/shell map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6), ranked windows (1432b8b7ea4df15b918179b1df49deea418edafa), sparse-digit chambers (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), weighted normal form (331fadfdd1eeb38783bc3f9e41933e2e5534a849), general exact state/feasibility map (959509a97cec8a9963960f4d73d6c201d4874a4a). The previous Universal43 proof applies to its exact term cap, not automatically to larger support or budget. This is a strict next-budget extension using the general exact state, prime-reciprocal mass and cyclic inversion results. Primary background [Altman–Arias de Reyna](https://arxiv.org/abs/2111.00671), [Guàrdia–Montes–Nart](https://arxiv.org/abs/0807.2620), [Lam–Leung](https://arxiv.org/abs/math/9511209). No publication priority is claimed and no arbitrary weighted-cost transfer is assumed.
+
+**1. Fresh budget42 census.** Extend the §17.166 exact constant-cost recurrence from E(37)=708588 to E(38)=1062882; test every proper divisor pair, successor and the proven improving-sum growth cutoff of §17.33. This extension uses 2,052,594 non-successor sum candidates and 2,274,274 proper-divisor relaxations, with C(1062882)=38. Previously computed constants unchanged. Apply exactly the raw bounded coefficient, exact scaled-addend-chain, high-band, equal complement, symmetric (3,4), interval monoid, nonmultiple and lattice-prefix tests of §§17.9–13,29,58,110,166. The complete counts are
+```
+stage                                 budget42
+raw                                      74068
+after high band                          49828
+equal complement removals                 2392
+symmetric (3,4) removals                  1436
+after classes                            46000
+third equation failures                  26940
+fourth equation monoid failures          10286
+early overlap failures                    2058
+forced lattice failures                   4628
+binomial gap replacements                  401
+nonlattice residual rows                  1687
+distinct constant peak groups              111
+```
+Every first/second row is unique; no unfinished or branching forced lattice case remains. The 111 peaks are necessary candidates, not realizations. Apply all reduced slope numerators K dividing gcd(p,q) and the Newton residual factor allocations of §17.166. There are79 residual allocations before edge-price checks, and48 coprime first-layer solutions after the edge checks and before positive layer prices. Exactly13 groups with22 retained modes, four singular, remain:
+```
+p,q;u,v       (a,x,y) at maximal x    modes
+3,5;23,151    (24,12,6)                 1
+3,5;10,233    (25,11,6)                 3
+3,5;14,187    (25,11,6)                 1
+3,5;22,155    (25,11,6)                 4
+3,5;1,242     (26,9,7)                  3
+3,5;5,223     (26,10,6)                 1
+2,7;7,1667    (27,9,6)                  1 singular
+2,7;7,1669    (27,9,6)                  1 singular
+6,7;727,2183  (27,7,8)                  1 new
+2,7;7,1471    (28,9,5)                  1 singular
+2,7;7,1520    (28,8,6)                  1 singular
+4,6;55,628    (30,6,6)                  2
+4,6;70,521    (30,6,6)                  2
+```
+As in §17.166, every all-lattice realization is replaceable at cost g_A+g_B less than its paid addend budget. All K other than1 fail here.
+
+**2. Immediate new resource and term-count exclusions.** The first four (3,5) constant pairs have the degree-independent lower term counts 46,54,52,45, respectively, from §17.164; none is within the cap44. Use t<=43 positive terms for the remaining scalar mass enumeration, the exact first/second/early/third/lead mass bounds and the independent Newton menus of §17.166. Require M_A M_B=3^(p+q)t+uv, both appropriate residue units, and exact integer inequality Q M_A+P M_B<=(t+2)P Q. For pairs1/242,5/223,7/1669,7/1471,70/521 the entire list of scalar triples agrees with their earlier lists at cap42 positive terms: no new triple at t=43. Their term-count exclusions from §17.166 depend only on those exact masses and the coefficient equations (not the old internal budgets), so apply unchanged. In particular1/242,7/1669 and70/521 have no triples;7/1471 still has only the exhausted mass M_A=55 at e>=4; 5/223's five stronger disjoint-prefix states remain the same and were excluded by the first, second and fourth interval tests.
+
+A new pair (6,7;727,2183) has just one actual budget row (27,7,8). The normalized A constant 727/729 has canonical ternary mass11. Its raw constant count must be odd and >=11. The exact J_7 recurrence of §17.31 has possible constant counts {0,1,2,3,4,5,6,7,8,9,10,12}; its largest odd count is9. Thus this entire group is excluded at the supplied budget, regardless of term count or degree. This odd-token exclusion is stronger than the scalar growth bound E(7)=12.
+
+For (4,6;55,628) the previous proof §17.166 excludes x<=5 independently of term count. The only new row with x=6 is (a,x,y)=(30,6,6). In each of its two nonlattice coprime modes the mandatory B menu has six positive-mass lattice positions including constant, and four positive-mass off-lattice positions, hence at least10 occupied positions in B. The exact coefficient tuples are, in 729-scaled B:
+```
+(628,3,9,0,81,486,729) plus (3,18,0,81,243) off-lattice;
+(628,6,9,0,81,243,729) plus (6,18,0,81,486) off-lattice.
+```
+The B constant has canonical ternary mass8, so its raw constant count t0>=8. The support-price inequality |supp B|*t0<=2^y of §§17.21–22,32 requires |supp B|<=8 at y=6. Contradiction. Thus the new row is removed by the opposite-factor support bound, independently of scalar masses. This closes all but the two already familiar singular (2,7) pairs.
+
+**3. Exact resource profiles at the larger budget.** Repeat §17.166's exact fixed-mass/early profile and J checks, with 43 rather than42 positive output terms and every actual budget row of the two pairs. The states now number11 for7/1667 and32 for7/1520. Five of the former and28 of the latter are precisely the earlier excluded states: for7/1667 the masses31 and34 use the prior 2s+z and exhausted-prefix arguments and the mass76 at e=1 uses the earlier cyclic contradiction, independently of internal budget. All28 previous 7/1520 states fail the degree-independent joint residue check in §17.167. The ten new states are exactly
+```
+v      t  M_A M_B    e        W
+1667   43  46 18653  1,2,3    1,2
+1520   35  55 12719  1,2      1,2
+```
+For reproducibility, retain the singular first homogeneous menus of §17.166. Enumerate t and the scalar divisors, every e with 2e+2<=t, exact interval signatures for e<=3 or bounded e-fold monoid for larger e, and actual third/fourth rows. For the two pairs all mandatory shifted positions s+z have exact ordered count2. Their positive A coefficients in both pairs are6/9 at each early position,3/9 at2s, zero at s+z and3s for the retained third mode. The retained fourth A coefficient is zero for1667 and3/9 for1520. Include the lead after the last counted positive fractional coefficient. With actual scaled prefix sum L and total mass M, reject L>M; otherwise reserve at least s3(M-L) additional digits and ceil((M-L)/3^depth) additional distinct positions. The mandatory Newton and homogeneous-layer menus give another joint digit/mass/support reserve, with all e+1 early coefficients disjoint for W=1 and at least e disjoint for W=2. Take the maximum of these separately justified lower bounds and require one exact J_b(D,t0) for the actual factor budget, with enough support, raw positive tokens and constant-token parity/size. The normalized total raw count also satisfies 3^depth D>=M. No parity restriction is imposed on a lower bound for positive canonical mass. This procedure gives the counts11 and32 above, no work cap, and keeps the following exact third/fourth states on all newly admitted rows:
+```
+1667: (0,84), (0,609)
+1520: (0,474),(1,190)
+```
+Coordinates here are the small lattice states (divide scaled coefficient by3).
+
+**4. Closed residue check on the ten new states.** Use §17.167's primitive common-gcd normalization, full group-algebra inverse modulo19683, total-mass weak compositions of (M_A-7)/3 in m bins, lower profiles as coordinatewise maximum of two separately valid projected menus, and exact least B lifts. The Newton edge and first-layer menus are unchanged. For 1520 with e=1 or2 the exact early prefix is already the formula of §17.167, now at the new mass55. For 1667 third state (0,84) requires exactly one ordered pair of intermediate indices at3s. Since off-diagonal ordered pairs come in two, this forces exactly one midpoint z_*=3s/2, and excludes any other complementary pair at3s. Let s=2h,z_*=3h; list the other e-1 intermediate indices as independent residue parameters. The prefix lower menu is then:
+```
+index      s and each z_j  2s     each s+z_j  3s   4s
+F*               6           3         0        0    0
+G*            1383         912       441      252 1827
+```
+Add supplied constants7,1667 and leads9 at2L and2187 at7L. For e=1 include the already established exact additional pair at2s+z_* with F*=3,G*=345. For e=2,3 do **not** assert that additional pair's coefficient because other early contributions may occur; ignore it conservatively. All specified positive prefix coefficients are distinct from the later lead. Enumerate all (L,r,h,z_others) residue assignments (with collisions), or all (L,r,s,z1,...,ze) for1520. The primitive exponent normalization makes h integral, since s and the actual midpoint have a common integer half-scale. Exact composition counts before mandatory-profile checks for the two mass pairs:
+```
+m     1667 MA46 MB18653     1520 MA55 MB12719
+2              13                    9
+3              42                    4
+5              56                   21
+7              10                  not needed
+```
+After joint prefix/Newton bin tests the number of passing F profiles for each W separately is:
+```
+v    e  W      m2   m3   m5   m7
+1667 1  1       4    6    4    0
+1667 1  2       4    6    4    0
+1667 2  1       4    8    0    -
+1667 2  2       4    8    0    -
+1667 3  1       1    4    0    -
+1667 3  2       1    4    0    -
+1520 1  1       5    2    0    -
+1520 1  2       5    2    0    -
+1520 2  1       2    0    -    -
+1520 2  2       2    0    -    -
+```
+This is a complete finite necessary-state rejection at some single modulus for each row, not a cross-modulus compatibility assumption. Apply the exact procedure of §17.167 with the larger prefix assignment list specified here; no sampling, truncation or unknown residue cases. In particular every possible true factorization yields one of these weak compositions and assignments at its rejecting modulus, impossible. This generalizes the earlier closure to higher supplied budgets and new mass profiles without scanning any polynomial degree.
+
+**5. Universal 44-term theorem.** The budget42 census includes every first fractional split with paid plus factor budgets <=42 (allocate unused budget to a factor). All first fractional splits of a unit polynomial parent with at most44 terms preserve support size by leaving a positive fractional constant; the term-cap bounds therefore apply. All such budget42 split states have now been excluded or replaced. Integral products, full constant removal and shifts do not increase the individual support size, so the same restricted induction of §§16.3,17.6,164,167 proves every normalized supplied budget <=42 for a monic unit polynomial of at most44 terms admits a direct construction at no greater budget. Since its direct insertion cost is <=43, any strict improvement would have supplied budget<=42. Hence
+```
+G_st(P)=G(P)=R_direct(supp P)    whenever |supp P|<=44,
+```
+for monic unit-coefficient P under the canonical hypotheses. Under §§10,13's established dilation hypotheses this gives
+```
+C(3^j P(3^k)) = 3k deg(P) + 3j + R_direct(supp P)
+```
+for all sufficiently large k and simultaneously j>=0, with stability. **Universal44 terms is proved within the canonical theory.** Universal45 requires a fresh budget43 census; the unrestricted direct-cost theorem beyond the previous proved independent ranges is not established. Every numerical computation here was a bounded structural coefficient state or constant cost for symbolic completeness, not a fixed numerical exponent evaluation. Prior certificates and Drive are unchanged.
+
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
