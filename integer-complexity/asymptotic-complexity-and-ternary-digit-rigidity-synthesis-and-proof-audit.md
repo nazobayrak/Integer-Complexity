@@ -8471,6 +8471,62 @@ This supplies a finite exact degree upper bound for the at-most-42-term **normal
 **4. Exact control and scope.** Independently test the cross-ray formula on simplicial positive supports in dimensions2..5, choosing varied nonempty integer position sets on each coordinate ray for both factors. For each fixture enumerate all pairwise convolution support sums as integer vectors and separately compute the rectangle union count via intersections on those rays. On even fixtures factors have only origin and ray terms, giving exact equality with the vertex/ray formula in this simplicial setting; on others add arbitrary positive interior positions to test the lower bound. All9,600 pair-count and total-support comparisons across1,600 fixtures match (807 total-support equalities). No coefficient integrality assumption is needed for this combinatorial control, which tests the positive support identity itself. The arithmetic table in part2 uses the exact previously verified residue tables, unique first row and class exclusions; it is not an inference from these controls. Four groups remain for both the not-yet-completed 42-term endpoint and the stronger direct-cost boundary. The theorem makes a meaningful rank reduction for the former. No fixed numerical exponent work or historical certificate changes.
 
 
+17.161. Collision-rank determinants and additive diameter bounds for primitive 42-term rays (25 December 2026).
+
+**Overlap and literature audit at 4e9e6624661ff5f61c05515ae7801d666e9a9e3c.** Checked THEORY.md (9f70aa4884768cd98842d6a37b685cde9d27f1f0), both topical indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), canonical (2cd01165541be6a520bc62662337cb5e05166e17) §§17.31,128–133,151–160 especially the immediately preceding mixed-ray support theorem and its crude high-suffix-ray minor bound; digit/shell map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6), ranked windows (1432b8b7ea4df15b918179b1df49deea418edafa), sparse-digit chambers (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), weighted normal form (a2ad5b941e545ecc6889116b548126618fe7d6d9), structural maps (959509a97cec8a9963960f4d73d6c201d4874a4a,655bf4ce0c512a835a984ef9d64d4792ea0050bd), support-polytope packet (f6dbc94979b9bcfb9648a1db7c0540e6a66e31b8). Primary sources [Lev and Smeliansky, On addition of two distinct sets of integers, Acta Arithmetica 70 (1995), Theorem 2 and Lemma 2](https://matwbn.icm.edu.pl/ksiazki/aa/aa70/aa7016.pdf), [Tao–Vu, inverse sumset theory](https://doi.org/10.1017/CBO9780511755149.006), and [Gao–Lauder, Newton polytope decompositions](https://arxiv.org/abs/math/0012099). The Freiman viewpoint and oriented incidence determinants are classical. The strict synthesis uses *only pair-sum collision equations* for rank, exploits the two incidence blocks for sharper primitive denominators, and combines with the exact Lev–Smeliansky diameter bounds. It replaces the enormous raw-event determinant estimate of §17.160 for the four at-most-42-term subproblems by an explicit uniform primitive L <=6,676,670. This is not a computational completion of that finite interval, and does not bound the broader direct-cost<=41 problem with unconstrained support cardinality.
+
+**1. Pair-sum deformation space and rank-one rigidity.** Let H=AB be any normalized nonnegative almost-unit product in one variable, factors with fixed coefficients and support exponent sets
+```
+A: 0=a_0<a_1<...<a_(m-1),
+B: 0=b_0<b_1<...<b_(n-1).
+```
+Consider the homogeneous linear relations on the m+n-2 unknown positive exponent coordinates obtained from every equality of pair sums:
+```
+a_i+b_j=a_k+b_l.
+```
+Keep zero anchors fixed. These rows have at most one +1 and one -1 within each factor's coordinate block. Let V be the rational space of formal exponent coordinate forms modulo the span of all these rows. The actual exponent vector annihilates the rows, so evaluations that were different remain different in V: if their difference were in the row span, the actual pair sums would have been equal. Conversely all actual equalities hold exactly on V by construction. Thus the polynomials on these formal exponents have precisely the same coefficient convolution, identical constant and unit-positive coefficients of H, and identical support cardinality. There is a strictly positive evaluation on all nonzero factor exponents (the original integer assignment), so this abstract product is pointed. It can be treated as a Laurent polynomial product on the finitely generated free exponent lattice in V. The span of all formal factor exponents equals V, and because H support contains both factor supports (each opposite constant is positive), its Newton dimension equals dim V. This is the pair-sum analogue of Freiman deformation; the proof does not assume a priori that the exponents form an arithmetic progression.
+
+For any family of constants for which a geometric theorem forbids dimension>=2 at the given term cap, **the collision rows alone have rank m+n-3.** Indeed otherwise dim V>=2 contradicts that theorem, while the nonzero actual exponent evaluation ensures dim>=1. In particular §17.160 gives this rank for every one of the four remaining constant pairs for any |supp H|<=42. This eliminates the need to track the much larger symbolic event coefficient bounds when bounding primitive ratios.
+
+**2. Two oriented-incidence blocks and coordinate minor bounds.** Select m+n-3 independent collision equations to form a matrix M of size (m+n-3) by (m+n-2). The primitive integer support vector (divide every actual exponent by their common gcd) spans its one-dimensional nullspace. The signed maximal minors of M give a nonzero integer kernel vector; the primitive vector is obtained by dividing their common gcd (and choosing positive sign).
+
+Each of the two column blocks of M is a submatrix of a directed vertex-edge incidence matrix transposed: any row contains at most a single +1 and a single -1 in that block, possibly one or neither due to the anchored zeros. Every square subdeterminant of a block is 0,+1,-1. Proof by induction: a row with at most one nonzero entry gives expansion of length at most one; otherwise all rows have the two opposite entries, and the all-ones column vector is in the kernel. This argument holds for any restriction of rows/columns. Expand a maximal minor by Laplace over its remaining A columns. If one of the A coordinates is deleted, the number of A columns is m-2, B columns n-1; if one of B is deleted, the counts are m-1,n-2. Each expansion term has magnitude at most one by the two incidence determinants. Therefore with t=m+n-3, writing a_i',b_j' for the primitive positive coordinates,
+```
+a_i' <= binomial(t,m-2),   b_j' <= binomial(t,m-1).
+```
+This is sharper than treating the four-entry collision equations via a single Hadamard bound, particularly for unbalanced factors. No positivity or cost assumptions are used in the determinant bound once rank one is known.
+
+For the four groups the monic factor degrees are 3L and5L (prime-depth ray). Compression by the gcd of all support exponents divides L as well, since gcd(3L,5L)=L. Let L' be this primitive value. The preceding bounds give
+```
+L' <= floor min( binomial(m+n-3,m-2)/3,
+                  binomial(m+n-3,m-1)/5 ).
+```
+The same conclusion is valid for any positive rational-depth ratio with 3 and5 replaced by the corresponding coprime integer degree multiples; the rank-one hypothesis remains essential. This bound depends only on support counts, not on the raw formula token budget or on a guessed numerical exponent maximum.
+
+**3. Additive diameter filter from the exact published hypotheses.** Compress A and B's exponent sets together so their combined gcd is one and both include zero. Their largest elements are 3L',5L' respectively, and support cardinality |supp H|=|A+B| by positivity. The elementary sumset bound gives m+n-1<=42. If L'>=9 then diam B=5L'>=45>m+n-1, with strictly larger diameter than A. Apply Lev–Smeliansky 1995 Theorem 2(ii) to the *larger-diameter set B first*. If gcd(B)=1 it gives
+```
+|A+B|>=n+2m-2.
+```
+If gcd(B)>1 then their Lemma 2 (combined gcd one) gives
+```
+|A+B|>=2n+m-2.
+```
+For clarity the latter case is simply the decomposition of A into at least two nonempty residue classes mod gcd(B), whose translates by B occupy disjoint residue classes, each obeying the elementary sumset bound. Either alternative implies
+```
+m+n+min(m,n)<=44.
+```
+Retaining these explicit gcd/diameter conditions matters: the unequal-set 3k-4 bound cannot be applied without primitive combined gcd or an appropriate diameter hypothesis. By §17.160, on every nonlattice ray of the four constant pairs m>=5 and n>=7 including the constants. §17.159 excluded their lattice case entirely. Thus maximize the exact binomial-minimum bound from part2 over integer m>=5,n>=7, m+n+min(m,n)<=44. The maximum is
+```
+m=12, n=20, t=29,
+floor(C(29,10)/3)=6,676,670,
+floor(C(29,11)/5)=6,919,458,
+L'<=6,676,670.
+```
+For L'<9 the same final upper bound is immediate. This is a complete uniform **primitive formal degree** cap for every at-most-42-term almost-unit product of the four remaining constant pairs: total formal degree <=53,413,360, with degrees of the smaller/larger factors in ratio3:5. It replaces the crude determinant bound from symbolic valuation-event coefficient sizes in §17.160 by a bound based only on support incidence and an established additive theorem. No exponentiation of those formal degrees is needed; one may still use sparse symbolic lifting and avoid dense coefficient or degree enumeration. The result does not assert that every L within this interval is feasible, nor that checking it numerically without a complete suffix state would prove the theorem. In fact the earlier residue-class and lineality restrictions remain powerful additional filters.
+
+**4. Exact controls.** For m,n=2..7 generate forty deterministic collision-row matrices per size, choosing the index pair in each factor independently (zero anchor allowed), with m+n-3 rows and m+n-2 columns. Compute every maximal minor by exact fraction-free determinant elimination and compare against the corresponding binomial bound. All 10,080 comparisons agree. This tests the block determinant bookkeeping without assuming these random matrices have full rank or come from actual polynomial solutions. Separately enumerate all 1<=m,n<=42 satisfying the displayed minimum-support and additive constraints and evaluate both binomial ratios in exact integers; the maximum and maximizing pair are as above. The rank conclusion and support-diameter reduction are algebraic/geometric and published-theorem deductions, not inferred from the controls. The four groups, universal41 and gap+11 endpoints are unchanged. No fixed numerical target, no prior certificate modified.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
