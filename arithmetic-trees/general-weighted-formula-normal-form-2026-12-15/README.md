@@ -3996,6 +3996,72 @@ with d1=0,d2=1, sigma1=1,sigma2=1. For the latter the primary optimum is the poi
 Independent exact rational vertex replay of the lexicographic state used the four row sets {(1,j): j in {0,1}, {0,1,3}, {0,2,4}, {0,1,2,4}}, b1=1..3,b2=1..4, boundary y>=0. The dual vertices have either one nonzero price with sum b1 and j-weight<=b2, or two nonzero prices with sum b1 and j-weight=b2. At each of the 48 models generate 40 deterministic two-/three-direction tuples (alternate lengths 2,3; seed 1234567, unsigned 32-bit LCG state←1664525 state+1013904223, each component state mod5 minus2). Compare sequential face-restricted exact maxima and maximizing vertex sets to a single combined objective with weights (10000,1) or (100000000,10000,1). All 1920 exact vertex checks matched, including 64 final non-singleton faces; identical maximal values and vertex sets were required. These finite controls test lexicographic state bookkeeping; the continuous relative limit is the proof above, with no finite numerical convergence assumed. The same positive selector-cell construction and sufficiently fine grid discrepancy from earlier sections transfers the phase law when the varying coefficients and exponents admit that construction (the grid error must be little-o of the corresponding normalizer, not merely absolutely small). We do not assert a uniform integer-grid law without this condition, nor any intrinsic literal-one effect.
 
 
+## Exhaustive subsequential coefficient scales, covariance spectrum and entropy of nested face bands (25 December 2026)
+
+**Overlap and literature audit at 37a236046ed323f2f7d8008ac6bcbc58ed83ff86.** Checked THEORY.md (c5593e29f08eedbc7f1011e94f1ddf7fd8ba5939), both topical indexes (b70933db8e5da7efa6a17394567de4e3cfd70a4a,4402ce55a2b2423c89ae5041231e53142ad81d1c), this canonical weighted proof (32379f79456f956f1df301500a11161250286c79), especially the discrete boundary covariance/rank and Shannon/Rényi phase laws, one-scale global coefficient price map and immediately preceding continuous lexicographic hierarchy, state/reconstruction (959509a97cec8a9963960f4d73d6c201d4874a4a,655bf4ce0c512a835a984ef9d64d4792ea0050bd), critical precision (e87f9c8d7b83156fd0c6e5e7a175d75a81e5030b), profinite XXI (f4c4eb87676bea0e8bfa34704716542ef306c33d) and fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6). Primary inputs [Hoffman error bound](https://nvlpubs.nist.gov/nistpubs/jres/049/4/V49.N04.A05.pdf) and [Sherali equivalent lexicographic weights](https://www.sciencedirect.com/science/article/abs/pii/0377221782902028) are as in the preceding proof. Earlier sections address discrete phase covariance and entropy or continuous coefficient-price curvature; this strict extension classifies arbitrary subsequences of coefficient escape modulo gauge, and obtains all covariance eigenvalue scales, spectral subspaces and fixed-order continuous information asymptotics from the *same* nested face-band law. The observable is the resource coordinate z under the declared continuous model, not the price Hessian or intrinsic integer complexity.
+
+**1. Exhaustion by finite orthogonal flags.** In the preceding continuous model let W0={u in W:u_j=0 for all j in J}, and let G=A W0 be the translation gauge in coefficient space R^I. For u in W0, K+u=K, Q(theta+A u)=exp(-b·u)Q(theta), and the corresponding normalized z distributions differ by translation u. Thus their centered covariance, differential entropies and relative entropy to the moment-matched Gaussian are gauge invariant.
+
+Choose the orthogonal representative theta in G^perp for every coefficient vector. For any sequence of these representatives, extract a subsequence with either bounded (convergent after further extraction) theta, or with an exact decomposition
+```
+theta_n = t_(1,n) v^1 + ... + t_(k,n) v^k + delta_n,
+t_(k,n)->infinity, t_(h+1,n)/t_(h,n)->0,
+delta_n -> delta_*,
+```
+where the fixed v^h form an orthonormal family in G^perp, k<=dim G^perp, and all scales are eventually positive. Proof: on a subsequence with norm tending to infinity, normalize the vector and choose a limiting unit direction v^1. Take t1=theta·v^1 and remove its projection. The remaining vector is exactly orthogonal to v^1 and has norm o(t1). If bounded, extract a convergent remainder and stop; otherwise take a subsequence with its norm tending to infinity, repeat within the preceding orthogonal complement, and continue. Finite dimension guarantees termination. At each step earlier directions and scale ratios persist on subsequences. Thus the immediately preceding hierarchy covers every divergent coefficient sequence along further subsequences, not just vectors supplied with an a priori list of rates. This is a subsequential classification; a direction or phase limit need not exist for the original oscillating sequence. A bounded representative uses the original normal model without any divergent face.
+
+**2. Full moments and spectral scales.** Keep the preceding exact hierarchical decomposition z=sum_h t_h x_h+w with x_h in aff F_h and w in E_k. Let d_h=dim V_h, V_h=span(F_h-F_h), and B_h be the covariance of normalized uniform volume on F_h, interpreted on V_h (ignore point faces). Let B_0(delta) be the covariance of the final normal Gibbs law on E_k. Every nonzero-dimensional block is positive definite: a nonzero linear functional cannot be constant almost everywhere on a convex body with relative interior, or on the support of a strictly positive density with positive Lebesgue volume. The preceding theorem supplies Q_k(delta)>0 and finite. The final block is continuous and uniformly positive definite for a compact set of delta by the same exponential envelope.
+
+Use orthogonal coordinates centered in each affine span; means may differ but do not affect covariance. The joint density of (x_1,...,x_k,w) converges in TV to independent uniforms and the normal Gibbs law by the preceding theorem, with a uniform majorant C exp(-c times sum of coordinate distances) and all these distances measured from fixed compact faces or the origin. Multiplying this envelope by any fixed polynomial or a sufficiently small exponential of the coordinate norm is integrable. Hence all polynomial moments converge uniformly in compact delta, and the moment-generating functions of the scaled coordinates converge on a common neighborhood of zero. In particular their full covariance C_t converges in matrix norm to
+```
+C_*(delta)=diag(B_1,...,B_k,B_0(delta)).
+```
+Let D_t be the scaling operator diag(t_1 Id_V1,...,t_k Id_Vk,Id_Ek) on the orthogonal decomposition. Physical covariance is exactly Sigma_t=D_t C_t D_t. Uniform positive definiteness of C_* gives epsilon_t->0 with
+```
+(1-epsilon_t) D_t C_* D_t <= Sigma_t <= (1+epsilon_t) D_t C_* D_t
+```
+in the positive-semidefinite order. Therefore every *ordered* eigenvalue lies between the respective factors times the corresponding block-scale eigenvalue. Since nonzero scales are separated, the physical eigenvalues have d_h entries asymptotic to t_h^2 times the positive eigenvalues of B_h (ordered within that block), followed by dim E_k entries asymptotic to the eigenvalues of B_0(delta). In particular
+```
+det Sigma_t ~ product_h [t_h^(2 d_h) det B_h] det B_0(delta),
+Tr Sigma_t ~ t_h0^2 Tr B_h0 for the first h0 with d_h0>0,
+```
+with the normal trace limit if no d_h>0, and empty determinants one. This refinement is relative even for the smallest eigenvalues; using an unscaled operator-norm error estimate on Sigma_t would not suffice.
+
+The spectral subspaces themselves converge to the geometric flag. For a cutoff after stage h having positive total dimension, any unit eigenvector from a smaller scale has Rayleigh value O(t_next^2), where t_next is the next positive-dimensional scale (or one for the normal block). Its squared projection onto the sum of earlier V_i is O((t_next/t_h)^2) when V_h is the last included nonzero block, by the lower Loewner estimate and uniform eigenvalue bound. For the full lower eigenspace use an orthonormal eigenbasis and fixed dimension. Thus the lower subspace tends to the orthogonal complement of the earlier tangent sum, by dimension equality; subtract consecutive cumulative projectors to obtain convergence of each scale cluster to its corresponding V_h (and the normal cluster to E_k). Within-block eigenspaces can of course have degeneracies. No rate of the vanishing scaled covariance cross blocks is needed. This addresses arbitrary ratios t_(h+1)/t_h->0, including slowly separated scales.
+
+**3. Entropy and non-Gaussian shape.** Densities are taken with respect to Euclidean Lebesgue measure on the corresponding affine spaces, with point entropy zero. Write h_alpha for differential Rényi entropy of order alpha>0 (Shannon at alpha=1). For each fixed alpha>0 the same exponential envelope dominates the alpha power of the rescaled normalized density. For alpha=1 use continuity of x log x at zero and the bound |x log x|<=C_eta x^(1-eta) on a bounded density range for any 0<eta<1. Thus the exact theorem's relative prefactor and density convergence give, uniformly in compact delta,
+```
+h_alpha(z) = sum_h d_h log t_h +
+             sum_h log Vol_(d_h)(F_h) + h_alpha(w_delta) + o(1).
+```
+The coordinate change contributes log det D_t for every order; the limiting density is the exact product, so Rényi (including Shannon) entropies add. This does not assert convergence for alpha tending to zero or infinity, which would need additional uniform estimates. It is a continuous resource law; an arithmetic-grid version needs the local discretization/relative normalizer bounds of preceding sections.
+
+Let Gamma_t be the Gaussian on W with mean and covariance of z. The exact identity D_KL(law(z)||Gamma_t)=h(Gamma_t)-h(z) holds (finite moments and entropy), since Gaussian log density is quadratic. Combine the determinant law with the Shannon law to obtain the scale-invariant limit
+```
+sum_h [ (1/2) log((2 pi e)^d_h det B_h) - log Vol(F_h) ]
++ (1/2) log((2 pi e)^dim(E_k) det B_0(delta)) - h(w_delta).
+```
+Every bracket is the nonnegative relative entropy of a limiting block to its moment-matched Gaussian, and a positive-dimensional face bracket is strictly positive because a bounded uniform body is not Gaussian. Thus diverging resources can have exact Gaussian covariance ellipsoid scales yet a persistent non-Gaussian discrepancy in distribution. The separate covariance and information limits cannot be replaced by a claim of concentration to a normal distribution. Gauge translations leave every expression invariant, so part1 applies to arbitrary coefficient escapes after gauge.
+
+**4. Direct block controls.** For the preceding independent pair model x in R,y>=0, monomial rows x and x+y in logarithmic coordinates (physical selector x and xy), theta=(0,t), weights one, the y marginal is
+```
+f_t(y)=1/[(1+exp(y-t)) log(1+exp(t))],   y>=0,
+x=log(1+exp(t-y))-log H,  H independent Exp(1).
+```
+This follows by substituting H=e^-x (1+exp(t-y)) in the x integral. In the limit y/t is uniform on [0,1]; x+y-t tends to -log H, independently. The uniform segment has length sqrt(2), tangent variance 1/6 and final orthogonal normal variance pi^2/12 since Var(log H)=pi^2/6. Its normal entropy is gamma+1-log sqrt(2) (gamma Euler's constant), obtained directly from the Gumbel density and the factor sqrt(2) in the normal coordinate. Hence h(x,y)=log t+gamma+1+o(1). With independent pairs at scales t and s, s/t->0, the four covariance eigenvalues are asymptotic to t^2/6, s^2/6, pi^2/12, pi^2/12, det ~pi^4 t^2 s^2/5184, and h=log t+log s+2(gamma+1)+o(1). The shared-resource, b_y=2 example of the preceding section instead has one primary point face and a secondary segment of length sqrt(3); its only divergent variance is asymptotic to s^2/4, not t^2. This is an exact geometrical distinction.
+
+For a numerical sanity check only (not exact finite certification), integrate the displayed one-dimensional marginal by Simpson quadrature on [0,t+50] with step at most .01; use the conditional mean log(1+exp(t-y))+gamma and conditional variance pi^2/6. The integrated probability differs from one by less than 6e-14 at the five tested scales. The large eigenvalue divided by t^2/6, small eigenvalue divided by pi^2/12, and Shannon residual h-log t-gamma-1 are:
+```
+ t       large ratio    small ratio    entropy residual
+ 10      1.140033       1.129691       0.164493
+ 20      1.036059       1.068964       0.082247
+ 40      1.009137       1.035510       0.041123
+ 80      1.002299       1.018012       0.020562
+160      1.000577       1.009070       0.010281
+```
+The ratio limits, entropy constants, subspace convergence and exhaustion all follow analytically above; the finite quadrature merely tests the separate scales and finite corrections in the explicit model. No unqualified arithmetic-integer or fixed-target inference is claimed.
+
+
 ## Next research target
 
 Make the finite template catalogue minimal under prime-aware equivalence and compute its size as a function of D0. Then use joint congruence and growth constraints to invert templates without enumerating all exponent vectors. In the ordinary case this should be compared to existing low-defect polynomial theory; the present result is a weighted structural bound on all near-efficient formulas, not a claim to supersede that literature.
