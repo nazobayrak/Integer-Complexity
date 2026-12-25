@@ -8724,6 +8724,77 @@ for all sufficiently large k, simultaneously for j>=0, with stability as there. 
 
 
 
+
+17.165. Reciprocal-prime group-algebra inversion and exact common tropical support semigroup (25 December 2026).
+
+**Overlap / primary-source matrix at 6abc089a84d44edd380eba1bced00d069331d23e.** Audited THEORY.md (15951e38505202f81819abe57d33a376baefcd69), both indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), this canonical proof (f280f941c085c262e29e69c462b498f73fb8e9b6) §§16.3,17.1–2,118,141,149–165 (through164 before insertion), digit/shell map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), ranked windows (1432b8b7ea4df15b918179b1df49deea418edafa), congruence-content sieve (bae28fc73129bd4c8e356d1dba2a2d79739378b3), cyclotomic norms/cographs (a1bb3c3792c7c132a50d36af9257cd1932ed5ebe), and weighted normal form (4bd3868d9919291d2f68f9cba6019be3d39df779).
+- [Guàrdia–Montes–Nart, Newton polygons](https://arxiv.org/abs/0807.2620): classical valuation geometry; used here only for the already-proved coefficient grids. The graded lifting of §§17.152–162 retains varying unknown factors; this result instead fixes one factor and inverts it in the finite coefficient ring.
+- [Lam–Leung, On vanishing sums of roots of unity](https://arxiv.org/abs/math/9511209), [Coven–Meyerowitz, integer translates](https://arxiv.org/abs/math/9802122), [Łaba–Londner, tiling methods](https://arxiv.org/abs/2106.14042): cyclic group rings and mask-polynomial convolution are classical; their tiling condition is different from the almost-unit output and prime-depth grids below. Existing cyclotomic norm chapter treats resultant divisibility at roots of unity, not exact factor-mass inversion in the full group algebra.
+- [Bruns–Gubeladze–Trung, affine semigroups](https://arxiv.org/abs/math/0101116) and [Sturmfels, tropical mathematics](https://arxiv.org/abs/math/0408099): finite additive generators and min-plus algebra are classical. The derived **equality of the two exact valuation-weighted generator cost functions** from almost-unit rational factorization is the strict synthesis. It is stronger than a common convex Newton line. Publication priority is unverified.
+- §17.164 already proves positive-prefix completion, including the final Universal42 obstruction; the new inverse is a one-shot sparse prime-power formula independent of the magnitude of exponents, with exact residue-bin mass feasibility, canonical common generators, and compatibility under refinement. No new universal endpoint is asserted here.
+
+**1. Finite inverse, with asymmetric precision.** Let H=AB be an almost-unit product in the hypotheses of §17.152 with prime p and positive reciprocal depths a,b (E=a+b). Write scaled polynomials F=p^a A=u+F_+, G=p^b B=v+G_+, where u,v are positive and prime to p. Each positive-degree scaled coefficient is an integer divisible by p by the Newton line, and lies in [0,p^a] or [0,p^b] respectively. Since all positive coefficients of H are zero or one,
+```
+F G = uv + p^E S,   S in Z[X], coefficients 0 or1, S(0)=0.
+```
+For any 1<=h<=E in (Z/p^h Z)[X], the nonconstant polynomial F_+ is nilpotent of order at most h. Hence F is a unit and
+```
+G == v * sum_(j=0)^(h-1) (-u^(-1) F_+)^j       (mod p^h).
+```
+The finite geometric series is exact by multiplication, not an approximation. At **h=b+1**, permissible because a>=1, each actual coefficient of G is at most p^b<p^(b+1), so taking the least nonnegative residue at every exponent recovers G uniquely. No factorization in an extension field and no scan of absent exponents is necessary. Given F, a,b,u,v and the required degree of G, reject if any recovered coefficient exceeds p^b, if the required constant or monic leading term is wrong, or if any nonzero term lies beyond its degree. Finally verify full exact nonnegative product FG, with all positive exponents of coefficient exactly p^E. This is a complete decision and reconstruction procedure for a fixed F. Computational work in the sparse ring involves at most b nonconstant powers, not E-1 and not an exponent-degree loop. A term in a power whose sum of scaled valuations is >=h vanishes before convolution; its exponents can be omitted. This is a structural algorithm, not a speed-up benchmark for numerical integer complexity.
+
+The proof also holds on a pointed additive lattice with multiple formal variables; all nonconstant exponents are positive for a common functional, and the finite geometric identity is unchanged. It applies directly to the prescribed prime-reciprocal model; arbitrary declared weights or denominators do not automatically meet these assumptions.
+
+**2. Cyclic mass inverse and exact interval relaxation.** Project formal exponents to any finite abelian quotient K of the exponent lattice, summing coefficients by residue. The congruence lives in (Z/p^h Z)[K]. It remains valid even when p divides |K|, since nilpotence is coefficientwise and the constant u is a unit. Let r_j in [0,p^h-1] be the least residue of the computed G profile at residue j. Given the exact factor mass M_G, and justified residue-bin lower and upper bounds L_j,U_j (including L_0>=v and mandatory Newton/prefix contributions when supplied), all admissible integer profiles necessarily have
+```
+g_j=r_j+p^h k_j,  k_j>=0.
+low_j=r_j+p^h max(0,ceil((L_j-r_j)/p^h)).
+high_j=r_j+p^h floor((U_j-r_j)/p^h).
+```
+With absent upper bounds use infinity. Existence of such a profile with sum M_G is equivalent to low_j<=high_j for each j and
+```
+sum low_j <= M_G <= sum high_j,
+M_G == sum low_j (mod p^h).
+```
+Proof: independent integer intervals for k_j have every integer sum between their endpoint sums; assign residual units greedily. At h=E this completely decides the residue relaxation of FG==uv modulo p^E with those bins and mass. Given lower bounds F_0>=u,G_0>=v, the actual cyclic product after subtracting uv at residue zero is nonnegative, divisible coefficientwise by p^E, and its integer total count is (M_F M_G-uv)/p^E. It need not realize the prescribed univariate support, so this is a necessary sieve for actual factors, not an equivalence to polynomial factorization. If p^h>M_G, the residue profile is unique or impossible. If h<E, only that precision's congruence is tested. Refining a quotient to another finite quotient mapping onto it cannot reduce the minimum required G mass: the fine least-residue vector with justified lower lifts pushes to a coarser feasible congruence/lower vector, and its sum is unchanged. This proves monotonicity of the bound under exact compatible lower-bin refinement. Group-ring inversion is independent of the unknown numerical exponents once the residue assignment of F is given.
+
+A strict ternary example has p=3,a=1,b=2, deg A=2,deg B=4, F=2+3X+3X², v=7, M_F=8,M_G=22. A candidate G grid with those masses is 7+3X+3X²+9X⁴. The scalar factorization gives (8*22-14)/27=6 positive unit terms, compatible with the degree bound, and the first positive coefficient equation holds (7+2*1=9). But K=Z/3 and h=3 yield required least G residue masses (25,12,12), sum49>22. This rejects the entire specified F/mass state, independent of how its opposing factor distributes terms. It strictly strengthens scalar mass division and the first coefficient test; other earlier obstructions may also reject the example.
+
+**3. Common exact valuation-weighted support semigroup.** For nonzero positive exponent x of F, define its generator price f(x)=v_p(F_x)>=1, with absent prices infinity. Define the unbounded min-plus closure on the pointed exponent monoid by
+```
+W_F(y)=min { sum_i n_i f(x_i): n_i nonnegative integers,
+                              sum_i n_i x_i=y },
+W_F(0)=0, minimum empty = infinity.
+```
+Define W_G similarly from the scaled G coefficients. A finite nonzero actual G_y has valuation <=b<h=b+1. In the geometric inverse in part1, at least one term contributing to G_y has valuation no larger than v_p(G_y); otherwise every contribution would vanish modulo p^(v_p(G_y)+1). Each contributing monomial term is a sum of F-positive exponent generators, and its valuation is the sum of their prices, since v and u^(-1) are p-units. Thus W_F(y)<=v_p(G_y) for every occupied positive G exponent. Substitute such a cheapest F representation for every G generator of an arbitrary y. This proves W_F(y)<=W_G(y) for all y. Reverse the roles and use precision a+1 to obtain the equality
+```
+W_F = W_G   on the entire exponent monoid.
+```
+The two factors therefore generate the same additive support monoid, not just the same lattice span or asymptotic cone; their primitive support gcds are equal in one dimension. In particular the primitive combined-gcd normalization of §17.161 implies gcd of B itself is one, so its Lev–Smeliansky large-diameter bound can always be applied in the n+2m-2 branch rather than the weaker min(m,n) alternative. This deduction uses the grid and unit output, not just geometric homothety.
+
+A sharper consequence is the common, unique essential-generator set
+```
+D = { x>0 : W(x)<infinity and W(x)<W(y)+W(z)
+                         for every y,z>0 with y+z=x }.
+```
+An optimal expression of an essential x cannot use two or more generators, else splitting gives a contradiction. Therefore x occurs in both factors and has f(x)=g(x)=W(x)<=min(a,b). Conversely decomposing any nonessential generator at equal cost and iterating (pointed exponents strictly decrease) shows D generates the whole price function; it is the unique inclusion-minimal exact generating set. These conclusions include the ordinary indecomposable atoms of the common support monoid, but can retain additional price-essential positions whose decompositions are more expensive.
+
+For any essential x, every positive-positive pair at x has scaled valuation at least W(y)+W(z)>W(x). Divide the exact product coefficient at x by p^W(x) and reduce mod p. The output is divisible by p^E, so the two boundary digits satisfy
+```
+v * (F_x/p^W(x)) + u * (G_x/p^W(x)) == 0 mod p.
+```
+Each displayed digit is nonzero. At an ordinary monoid atom there are no positive-positive pairs at all, so the stronger exact equation v F_x+u G_x=p^E holds. Thus the first-occupied coefficient state extends to every monoid atom, not only those below twice the smallest exponent. In particular total scaled factor masses satisfy
+```
+M_F >= u+sum_(x in D) p^W(x),   M_G >= v+sum_(x in D) p^W(x).
+```
+At each ordinary atom the exact two-summand bounded equation can strengthen these minima jointly. This yields a globally coupled support/valuation/resource sieve; additional normalized token or leaf-price conditions must be supplied separately to transfer to intrinsic integer complexity.
+
+For a strict separation from Newton homothety and gcd alone, take p=3, a=2,b=3, degrees4,6 and candidate scaled factors F=7+3X²+9X³+9X⁴, G=23+9X²+9X³+27X⁶. Both satisfy the slope 1/2 grid, are normalized by the appropriate p-depths, and their positive exponent gcds equal one. But W_F(2)=1 and W_G(2)=2. They cannot be an almost-unit factor pair. In general subtracting the shared Newton slope times y from W(y) gives the same exact additive weighted-defect closure in both factors, including all finite gaps; convex Newton data alone do not encode those gaps.
+
+**4. Matched finite controls.** For primes2,3,5, depths1..3, L=1..3, use degrees aL/gcd(a,b), bL/gcd(a,b) bounded by5, scaled grids at most27 and at most200,000 possible factor-pair arrays per case. Enumerate all allowed F arrays and v prime to p in [1,p^b-1]. Independently reconstruct G by increasing-index positive convolution with the exact unit or zero output equations, then compare to asymmetric finite inverse followed by degree and full product validation. All23,611 outcomes match, including187 actual valid almost-unit products. For each of the187 compute W_F,W_G independently by the ordinary min-plus recurrence through y=32; all6,171 comparisons match (including infinity). All1,870 exact cyclic product congruences for moduli1..10 match. For all1,599 distinct (F,v,M_G) scalar-passing states with M_G drawn from the matching degree/depth grid and t in [1,d_A+d_B], cyclic least-mass tests at moduli2..5 reject1,181, counting each state once. This is a comparison to the scalar screening stage only, not to all previous tests combined. Finally on1,080 synthetic positive cyclic-bin instances (p=2,3,5, h=1..3, m=2..4, 40 each; compatible modular constant plus p-multiple entries and random finite bin intervals), the interval/total criterion exactly matches independent bounded vector enumeration against the cyclic product congruence;43 feasible. The proofs, rather than this finite test range, establish unrestricted degree validity. No fixed numerical target or old certificate changed. Universal42 and the general weak/direct gap+11 theorem remain proved; the Universal43 and unrestricted direct-cost questions remain open.
+
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
