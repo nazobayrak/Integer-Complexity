@@ -7963,6 +7963,76 @@ total                 81938             1987           0
 This is finite matched replay; the general necessity/sufficiency proof is above. Existing 41-term universal and gap+11 theorems are unchanged, as are the 13 open Universal42 symbolic groups. This closes the algorithmic composite-radix caveat in §17.140, not a numerical exponent problem.
 
 
+17.152. Degree-free Newton-edge residue factorization: six whole symbolic groups excluded (25 December 2026).
+
+**Overlap and primary-literature audit at db634937bcca0dab485a2c2473ae684726123927.** Checked THEORY.md (1fadac35737b5eda34fdbe2a96a16faade620e28), both topical indexes (4402ce55a2b2423c89ae5041231e53142ad81d1c,b70933db8e5da7efa6a17394567de4e3cfd70a4a), this canonical proof (2e525d287ac23c42ae08eee863914e3a415a9321) §§16.3,17.1–5,13,26,58,110–127,138–151, especially the simultaneous prime-content/denominator ray in §17.141, digit/shell map (0f94c679edf49c8e3d889fc68678aa2b6ac7823c), fixed-defect ranks (a946f416a68d1cc9d331c22075cde6c7ff7278c6), ranked residue windows (1432b8b7ea4df15b918179b1df49deea418edafa), sparse-digit chambers (747a2dcc149d5f6aaa4e33cd4bad576564f04ec1), weighted normal form (32379f79456f956f1df301500a11161250286c79) and structural maps (959509a97cec8a9963960f4d73d6c201d4874a4a,655bf4ce0c512a835a984ef9d64d4792ea0050bd). The residual polynomial product theorem is classical, not claimed here as novel; compare [Guàrdia, Montes and Nart, Newton polygons of higher order](https://arxiv.org/abs/0807.2620) and [Kedlaya, Newton polygons](https://doi.org/10.1017/CBO9780511750922.004). Earlier §§16.3,17.141 retain slopes and denominator ratios but not the full residue polynomial with its prescribed constant. The strict synthesis is to compress the edge to its *denominator valuation length*, independent of the unknown degree, and combine that residue factorization with the existing exact constant/divisor states. It eliminates six of the remaining thirteen budget40 / Universal42 groups outright, without any bound on degree, support arrangement or formula budget. This concerns general normalized rational polynomial structure, not a fixed numerical exponent.
+
+**1. Denominator-length edge theorem.** Let H in Z[1/B][X] be monic of degree N>0, with 0<H(0)<1, and all its positive-degree coefficients integral. Suppose H=product_i F_i, with monic nonconstant rational factors in the same ring (nonnegative coefficients when invoking the normalized grammar). For any prime p dividing the reduced denominator of H(0), let E=-v_p(H(0))>0, g=gcd(E,N), k=E/g, l=N/g. The minimizing weighted valuation v_p(H_j)-kj/l occurs only at j=0,N, with value -E. By the extremal-index product rule of §17.141, every factor has both endpoints minimizing the same weight. Thus its degree N_i=l g_i, its denominator valuation E_i=k g_i>0, sum E_i=E, and
+```
+v_p(F_(i,j)) >= -E_i+kj/l.
+```
+Define its degree-free edge state
+```
+R_i(T)=sum_(h=0..g_i) reduction_p(p^(E_i-kh) F_(i,lh)) T^(kh)
+      in F_p[T].
+```
+Reduction here means reducing a p-integral rational (invert its prime-to-p denominator), so no coefficient is undefined. This is monic of degree E_i, with nonzero constant r_i=reduction_p(p^E_i F_i(0)). Then necessarily
+```
+product_i R_i(T)=T^E+r,     r=reduction_p(p^E H(0))=product_i r_i.
+```
+Proof directly from convolution: at total index l h multiply the coefficient by p^(E-kh). Each convolution term has nonnegative integer resulting valuation by the factor inequalities. A term survives reduction only if every individual weighted valuation attains equality. Because gcd(k,l)=1, equality requires each constituent index divisible by l. Such terms reduce to the coefficient of degree kh in the displayed product. H has integral positive-degree coefficients, so scaled intermediate coefficients at lh<N vanish mod p (their exponent E-kh is positive). Its constant and leading residues are exactly r and 1. This proves the identity without invoking Hensel lifting. In the usual edge variable the residual degree is g; here substituting T^k embeds it into the fixed degree E. The test deliberately forgets the extra subring T^k when N is unknown: failure of this relaxed test rules out *every* possible degree. If N is known, require each R_i to lie in F_p[T^k] or perform the degree-g test directly.
+
+**2. Exact allocation state and general exclusions.** Factor T^E+r over F_p into monic irreducibles h_j with multiplicities m_j. Allocate all multiplicities among the factors, requiring for each i
+```
+sum_j n_(i,j) deg(h_j)=E_i,
+product_j h_j(0)^n_(i,j)=r_i in F_p^*,
+sum_i n_(i,j)=m_j.
+```
+This is exact feasibility of the degree-free *residual relaxation*. It is not sufficient for an actual H factorization or a positive arithmetic forest. For two factors one needs a divisor of degree E_1 and constant r_1; complementary degree and constant are forced. A simple complete exact algorithm uses the finite-set DP of (degree,constant) with each irreducible copy either included or excluded; at most (E+1)(p-1) states per step. Multiple factors use a simultaneous allocation vector and per-factor checks, not independent subset tests. No fast factoring routine is essential: enumerate monic divisors of increasing degree and divide out all multiplicities. The factors are nonzero at zero. For composite reciprocal base run this for every prime p of the reduced denominator, using the same previously chosen rational constants F_i(0); simultaneous success is necessary. Combine with the exact raw-depth constant forest algorithm §17.151, before any expensive coefficient/state enumeration. The test needs only numerator residues and denominator valuations, not positive support positions.
+
+Three infinite subfamilies:
+- If E=p^a, T^E+r=(T+r)^E in F_p. Every factor must have r_i=r^E_i. This holds even in the inseparable case and never relies on squarefreeness.
+- For odd p, E=2^a and r=1, every root of T^E+1 has exact multiplicative order 2E. The irreducible degrees are all ord_(2E)(p), by Frobenius orbit length. Hence each E_i is a multiple of that order.
+- For odd p and odd prime q!=p, E=2q,r=-1, the irreducible factors of T^(2q)-1 consist of two linear factors and factors all of degree f=ord_q(p) (if f=1 this is just the same linear-size allocation convention). The latter roots have order q or 2q, with equal Frobenius orbit lengths since p is odd. Every individual E_i must be representable as f h_i+s_i with 0<=s_i<=2 and sum s_i=2 across the allocation. The finite DP further retains constants. These are sufficient rejections only, and transfer to declared-weight trees only under the same normalized integral-positive-coefficient product hypotheses.
+
+**3. Six complete Universal42 exclusions.** The remaining peaks after §17.148 are the thirteen rows below. In the usual two-factor ternary notation F_1(0)=u/3^d and F_2(0)=v/3^e, use E=d+e, r=uv mod3, E_1=d and r_1=u mod3. These factors are precisely the nonconstant normalized factors of the almost-unit product from §17.1 and the census §17.110; the surrounding unit constant restoration does not alter this hypothesis. The criterion excludes the whole group, not just a positive-chain, zeroed or outer-product mode.
+
+```
+d,e   u,v       r  r1  number of possible degree-d residual divisors
+4,5   80,241    2   2   0   CLOSED
+3,5   20,223    2   2   3
+3,5   26,191    1   2   0   CLOSED
+3,5   23,151    2   2   3
+3,5   10,233    2   1   3
+3,5   11,232    2   2   3
+3,5   14,187    2   2   3
+3,5   17,209    1   2   0   CLOSED
+3,5   22,155    2   1   3
+3,7   26,2107   2   2   0   CLOSED
+3,5   2,241     2   2   3
+3,5   4,235     1   1   0   CLOSED
+3,5   8,227     1   2   0   CLOSED
+```
+In the first row T^9-1=(T-1)^9, but the only degree-four divisor has constant (+1), opposite to r1=2. This closes the entire high-budget 80/241 group, including both surviving modes. The four E=8,r=1 rows cannot have degree-three factor: ord_16(3)=4, so both irreducibles of T^8+1 have degree four. In E=10,r=2, ord_5(3)=4, so T^10-1 has degrees 1,1,4,4 with no degree-three divisor. These six contradictions are degree-independent and require no positivity assumption beyond the original extraction and no enumeration of support shapes. The exact remaining **seven** groups are
+```
+(3,5;20,223) ZP   (3,5;23,151) P    (3,5;10,233) ZP
+(3,5;11,232) P    (3,5;14,187) P    (3,5;22,155) P
+(3,5;2,241) P
+```
+Every one has E=8,r=2. For r1=2 the possible degree-three residual coefficient tuples (low to high) are (2,1,0,1),(2,0,2,1),(2,1,2,1); for r1=1 they are (1,1,0,1),(1,0,1,1),(1,1,1,1). Keep these as exact residual constraints, not evidence of actual rational factorizations. They can be incorporated into the positive coefficient path by aligning the edge positions to the unknown common degree ratio. Since gcd(3,5)=1, the total degree must be 8l and the factor degrees 3l,5l. The residual tuples then prescribe the three low edge coefficients modulo 3 under the precise scales of part1. This is a much smaller remaining structural boundary than before, but Universal42 is still open. The gap+11 theorem is unchanged.
+
+**4. Exact controls.** For each p,E_max below, for e=2..E_max and r=1..p-1 factor T^e+r by exact monic-divisor enumeration and division over F_p. Generate all divisor states by subset DP on individual irreducible copies. Independently enumerate every monic polynomial of degrees 1..floor(e/2), with nonzero constant, and test division, comparing existence at every (degree,constant). All states agree:
+```
+p E_max   binomials   direct division tests  state comparisons
+2   16         15                   749                 64
+3   14         26                  8716                196
+5   10         36                 18704                400
+7    8         42                 19152                576
+total         119                 47321               1236
+```
+For the thirteen peak rows also directly enumerated all p^(d-1) candidates with prescribed constant and leading coefficient; division counts are the table in part3. Separately tested the convolution rule on 1,000 synthetic pairs satisfying the weighted line inequalities with p=2,3,5,7, coprime slope parameters k<=3,l<=5 and g_i<=3, exact integer-scaled coefficients. All 5,027 reduced edge coefficient comparisons matched. These finite controls support the implementation; the algebraic proof does not depend on the test range. No fixed integer target or historical dyadic certificate changed.
+
+
 18. Forest rigidity of maximal-dimensional compression strata (13 December 2026)
 
 Scope. This is complementary to the concurrently added §17 on fractional-split obstructions. It develops §15's affine dimension bound into an exact classification of the maximal-dimensional part of each compression stratum. External input checked directly: Altman–Arias de Reyna, Integer Complexity: Stability and Self-Similarity, Definition 2.14, Propositions 2.25, 2.29, 2.35–2.36, Theorem 2.26 (https://arxiv.org/html/2111.00671v6). Low-defect trees and substantial polynomials are established; the new deductions below concern numerical support strata and their counts.
