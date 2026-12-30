@@ -107,3 +107,49 @@ with goals all pairs with different observations (empty path costs zero). Any co
 ## 5. Budgeted rank is not minimum cost
 
 [Canonical Ferrers rank](../../arithmetic-trees/general-prime-budgeted-cut-ferrers-rank/README.md) gives the exact rank via distinct positive threshold-prefix lengths. [S62 Smith-image audit](../../research-tracks/ic-s62/budget-mask-smith-cut-dec15.md) separates three objects: the graph matrix (rank = number of attainable outputs, monotone under cap), the split target matrix (rank = sum of block prefix counts, can rise and fall), and the combined unrestricted Smith image cardinality (not a split rank). For matching phase blocks u, let r_u(B) be the capped block rank; total capped rank exceeds uncapped split rank iff sum_u max(r_u(B)-1,0) > number of matched blocks with r_u(B)=0. The unique minimal cyclic menu example and independent checks remain in S62, whose repeated triangular-minor proof now links to the canonical theorem. This is an explicit boundary of the minimum-cost compression in §1: an existence-preserving quotient may destroy rank.
+
+
+## 6. Uniform finite additive-block growth catalogue: exact criterion for multi-resource budgets (30 December 2026)
+
+**Overlap and literature audit at `047077a66a7140a384f274ced40b95ca9946a4a5`.** Checked THEORY.md, arithmetic-trees/index.md, [weighted normal form](../../arithmetic-trees/general-weighted-formula-normal-form-2026-12-15/README.md) (definitions, Lemma 1 and Theorem 2, exact weighted growth rank and phase sections), this map's multi-resource state theorem §1c, structural-divisibility and reconstruction map and joint gate/face growth proof. The scalar rotation and existence of a finite maximum-efficiency block menu are already proved. The following is a strict strengthening: a necessary-and-sufficient *uniform finite block horizon for exact maximum values under arbitrary vector upper caps*, not just asymptotic scalar efficiency. Classical context: Selfridge's ordinary growth bound quoted in [Altman, 2016](https://arxiv.org/abs/1603.06122), and finite multidimensional unbounded knapsack formulations (e.g. [Boukhtouta et al., 2016, dynamic-programming-based inequalities](https://doi.org/10.3233/INF-2016-1098)). The finite reduction and obstruction below are independent deductions in the supplied arithmetic model; the knapsack algorithm itself is not claimed new.
+
+**Model.** A finite nonempty alphabet of positive integer labels v with nonnegative integer resource vectors w(v) in N^r, each having positive total weight sum_i w_i(v)>0. Fees a,m in N^r for +,* respectively, unrestricted binary formula trees with independent reusable leaves. Write W(T) for the vector resource, and K(T)=W(T)+m for its shifted vector. For an additive block B (nonempty multiset of r_B labels), its value s(B)=sum of labels and shifted cost k(B)=sum w(v)+(r_B-1)a+m. For a nonempty product of blocks its shifted cost is sum k(B). Let M(U) be the largest value of a tree with W(T)<=U componentwise, if any. Finiteness follows from positive total leaf weight. All assertions are about upper budgets and unrestricted growth, not exact cost, fixed gates, output residues, actual labelled positions, root restrictions or equality.
+
+**Theorem.** A finite catalogue of additive blocks suffices to compute M(U) for *every* vector cap U if and only if
+
+    for each coordinate i with m_i>a_i,   min_v (w_i(v)+a_i)>0.        (P)
+
+This includes all menus with strictly positive coordinate leaf prices. When (P) holds, define
+
+    c = max({0} union {ceil((m_i-a_i)/min_v(w_i(v)+a_i)) : m_i>a_i}),
+    L = max_v v,
+    H = max(2c+2,16L+1).
+
+It suffices to retain all blocks of length strictly less than H.
+
+**Proof of sufficiency.** The rotation xy+z -> x(y+z), x>=1, preserves all leaf and gate counts, therefore the entire vector W, and weakly increases value. The terminating scalar proof of weighted normal form Lemma 1 applies word for word, giving a product of additive blocks. If a block contains n>=H labels, remove any c of them and split the remaining n-c labels into two blocks whose sizes differ by at most 1. Both blocks are nonempty and shorter than n. The new shifted cost minus the old shifted cost is exactly
+
+    (m-a) - sum_{removed v}(w(v)+a),
+
+coordinatewise <=0 by the definition of c. The new product value is at least floor((n-c)/2)*ceil((n-c)/2) >= n²/16 > nL >= s(B), since n>=2c+2 and n>16L. Thus no maximizing block may have length >=H. Replacement can be repeated, with strict decrease in each replaced block length, and preserves the upper budget even if it changes exact resource levels. This proves a uniform finite block bound, not just the existence of a block of largest weighted efficiency.
+
+**Proof of necessity.** If (P) fails, for some i we have a_i=0, m_i>0, and a label v satisfies w_i(v)=0. For every t>=1 choose U(t)=t w(v)+(t-1)a. Its i-th coordinate equals zero, so no admissible tree contains any multiplication gate. The pure sum of t copies of v is feasible and grows without bound. A fixed finite catalogue has bounded block values, and at most one block can be used in a product under this cap. It cannot reproduce these maxima for all t. This proves necessity even when budgets in the other coordinates can grow arbitrarily. For example a single label 1 of weight (1,0), addition fee(0,0), multiplication fee(0,1) gives M(N,0)=N, not a bounded-block product envelope. This is why a scalar price argument requiring positivity cannot simply be projected to every vector face.
+
+**Exact finite minimum horizon and maximum algorithm.** When (P) holds, enumerate the finite blocks of length <H. Test each candidate bound l<H as follows: for every block B in the horizon, compute the maximum nonempty product over catalogue blocks of length <=l at shifted cap k(B). Require it to be at least s(B). The finite test is necessary for a universal horizon (take raw cap W(B)), and sufficient by replacing each short block under its own shifted cap, along with the previous long-block replacement. Therefore the minimal universal length bound is computable from this finite check. The full exact maximum for any cap is the nonempty unbounded multidimensional integer knapsack
+
+    M(U)=max prod_B s(B)^z_B,
+    sum_B z_B k(B) <= U+m, z_B>=0 integers, sum_B z_B>=1.
+
+This expression computes a maximum over actual trees. Use exact integer products in the recurrence; arbitrary real logarithm comparisons are unnecessary for exact max. A minimum-cost representation of an arbitrary prescribed n is not decided by this maximal-value envelope. Output congruence may be changed by rotation or block replacement; residue-specific variants require separate proof.
+
+**Uniform multiplicative LP approximation and all price directions.** For a feasible U set R=U+m. Over the finite horizon let
+
+    L(R)=max {sum x_B log s(B): x_B>=0, sum x_B k(B)<=R}.
+
+It is finite because each item has positive total cost. Let V_max be the largest block sum in the horizon. Then for every feasible U
+
+    0 <= L(U+m)-log M(U) <= r log V_max.
+
+Choose an optimal extreme point of the finite bounded feasible polytope, with at most r positive coordinates. Indeed more than r positive column vectors are linearly dependent and permit a bidirectional perturbation of small magnitude, contradicting extremality. Round those coordinates down; budgets are preserved and the objective loses at most r log V_max. If the rounded vector is empty, its objective is zero, whereas feasibility ensures M>=1, yielding the same bound. Thus duality gives a finite polyhedral, direction-uniform log-growth envelope via prices y>=0 satisfying y dot k(B)>=log s(B) for each horizon block. The gap is a **constant in log value**, or at most a factor V_max^r in value, uniformly even on moving budget directions and faces where feasible. For R(t)=tR0 with feasible raw U(t)=tR0-m at all sufficiently large t, homogeneity gives log M(U(t))=t L(R0)+O(1), with the displayed uniform constant. This is not an assertion that a single scalar direction recovers the exact integer cost frontiers of §1c, nor an exact asymptotic prefactor. If (P) fails, a finite product-block horizon does not suffice even for constant multiplicative approximation on the obstructing face, as its true maximum goes to infinity.
+
+**Matched controls.** Generated random 2/3-resource menus satisfying (P), each label with positive total weight, labels 1..8, nonnegative costs/fees. For 4,020 random blocks of lengths H through H+99, removed c labels, split evenly and checked strict integer value increase and all 9,984 coordinate cost comparisons. Separately, five small two-resource menus through every cap (0..12)^2: independent full exact-cost tree maximum DP versus shifted additive-block product knapsack matched all 845 caps (including infeasible cases). This tests the rotation/knapsack interface and constructive dominance; it is not a benchmark of an optimized solver. No fixed-target or dyadic computation.
