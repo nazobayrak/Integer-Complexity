@@ -935,3 +935,98 @@ For d=3,B>=6, C_d<=1 and (2) immediately forbids a last repeated coefficient (it
 For intrinsic ordinary/stable ternary complexity, this is a structural statement for the unit-token forest after the §2 saturated extraction, not a new general lower bound on C(n) for arbitrary templates. For general declared mixed-radix or weighted menus the argument applies to any supplied constant-radix unit-token forest with the stated weight/leaf conditions, independent of the declared prices; nonunit coefficients require a separate normalization proof.
 
 **Exact controls.** Seed 64001, LCG update 1664525s+1013904223 mod 2^32, rnd(n)=(s>>>8) mod n. Generate 12,000 forests r=2..9, parent(i)=rnd(i+1)-1, shifts rnd(8) at nonleaves and 1+rnd(8) at leaves. Add 23 sharp terminal families m=1..4,z=0..5,m+z>=2, equal positive shift20, z zeros distributed in unary chains. Enumerate all ideals and their projected fibers; compare last multiplicity to (1)–(2), total/projected rank decomposition, and modular ranks at equality (p=2,3,5,7,11). With r<=9 the rational rank is certified by a modulus 1000003 larger than the Hadamard upper bound on absolute nonzero minors for these {-1,0,1} difference rows. All 12,023 forests, 9,302 repeated profiles, 2,069 equality cases and 10,345 modular rank checks matched, including all 23 sharp families. Normalize the repeated fixtures explicitly in B=3..10; 74,416 radix cases included 61 all-unit outputs and 12 raw-separated ones, all satisfying (3), the stated low-rank exclusions, and the linear bound in their raw-separated regime. Finite checks supplement the terminal-fiber and invariant carry-cap proofs; no fixed exponent computation.
+
+## 23. Exact bounded-residue carry state by nested modular intervals (31 December 2026)
+
+**Overlap and literature audit at `b9d5a17d1db49b8e82e1226156a1fb9027ae90cc`.** Checked THEORY.md, both topical indexes, this note §§16–22, gate §§17,23–28, general-tree-state-and-feasibility, structural-divisibility-and-reconstruction, canonical digit map and weighted normal-form. Section 18 solves exact prescribed aggregate D and least closure with D>=0; §19 characterizes the total slice with only lower carry bounds and D>=0, but not bounded or individually unknown digit counts. The following gives an exact binary-polynomial projected decision/count/witness for ARBITRARY lower and upper residue digit counts, and optimizes every nonnegative linear price in that extended relaxation. The related [Woods, Presburger arithmetic, rational generating functions, and quasi-polynomials (2015)](https://arxiv.org/abs/1211.0020) gives general counting descriptions; [Verdoolaege–Woods, Counting with rational generating functions (2008)](https://arxiv.org/abs/math/0504059) addresses polynomial transformations under fixed-degree/fixed-variable hypotheses. The special nested-modulus recurrence below is a direct algorithm with variable period length and binary radices, not a general Presburger complexity theorem. Periodic mixed-radix conservation and component price bounds are inherited from §§18–19.
+
+### Exact carry box and one-coordinate projection
+
+In a mixed-radix cyclic aggregate system of period m, let B_j>=2 and raw counts R_j>=0, and let
+
+    alpha_j <= Q_j <= beta_j,     l_j <= D_j <= u_j,
+    D_j=R_j+Q_(j-1)-B_j Q_j,    Q_(-1)=Q_(m-1),                 (1)
+
+where all bounds are finite integers and 0<=alpha_j<=beta_j, 0<=l_j<=u_j. For example alpha comes from residue-resolved component prices (§18), beta from the physical maximal aggregate vector U (§19), and the output bounds may come from target residue counts, height or digit separation. The decision here concerns EXACT aggregate feasibility, not unaggregated numerical equality.
+
+Fix the initial boundary s=Q_(m-1). Starting with I_(-1)=[s,s], the set of reachable integral carry counts after each prefix is either empty or a full integer interval I_j=[a_j,b_j]. This is exact: if incoming k ranges through every integer of I_(j-1), a proposed outgoing x admits some such k iff [B_j x-R_j+l_j, B_j x-R_j+u_j] intersects I_(j-1). Therefore
+
+    a_j=max(alpha_j, ceil((R_j+a_(j-1)-u_j)/B_j)),
+    b_j=min(beta_j, floor((R_j+b_(j-1)-l_j)/B_j)).               (2)
+
+Both sides use only integer roundings. A permitted s must have nonempty intervals at EVERY prefix and s in I_(m-1).
+
+### Eliminate every prefix state into nested residue intervals
+
+Set P_(-1)=1,C_(-1)=E_(-1)=0, and for j=0,...,m-1 put
+
+    P_j=P_(j-1) B_j,
+    C_j=C_(j-1)+P_(j-1)(R_j-u_j),
+    E_j=E_(j-1)+P_(j-1)(R_j-l_j).
+    A_0=alpha_0, Z_0=beta_0,
+    A_j=max(alpha_j,ceil((R_j+A_(j-1)-u_j)/B_j))  (j>=1),
+    Z_j=min(beta_j,floor((R_j+Z_(j-1)-l_j)/B_j))  (j>=1).
+
+Using the nested ceiling identity ceil((ceil(x/P)+c)/B)=ceil((x+Pc)/(PB)) for integral x,c,P,B (P,B>0), and its floor counterpart, (2) takes the exact formal form
+
+    a_j(s)=max(A_j,ceil((s+C_j)/P_j)),
+    b_j(s)=min(Z_j,floor((s+E_j)/P_j)).                         (3)
+
+These formulas can be evaluated even after an empty prefix; that prefix must still be checked and cannot be recovered by a later nonempty formal interval.
+
+The prefix test a_j<=b_j is precisely four conditions:
+* A_j<=Z_j (a constant failure certificate);
+* s>=P_j A_j-E_j;
+* s<=P_j Z_j-C_j;
+* the integer interval [s+C_j,s+E_j] contains a multiple of P_j.
+
+Since W_j=E_j-C_j>=0, the last condition is either vacuous if W_j>=P_j-1, or a SINGLE cyclic residue interval for s modulo P_j: the residues of [-E_j,-C_j] (length W_j+1). Represent it by at most two disjoint ordinary intervals in [0,P_j-1]. Closure s in I_(m-1) contributes exactly
+
+    s>=A_(m-1), s<=Z_(m-1),
+    (P_(m-1)-1)s>=C_(m-1),
+    (P_(m-1)-1)s<=E_(m-1).
+
+Including alpha_(m-1)<=s<=beta_(m-1), all nonmodular restrictions therefore intersect to a single explicit integral interval [L,U]; failure may be immediate if some A_j>Z_j or L>U. The remaining conditions are at most one cyclic interval per modulus
+
+    P_0 divides P_1 divides ... divides P_(m-1).
+
+The crucial exact data reduction is to this NESTED divisibility chain, not unrelated congruences or an enlarged table indexed by a numerical carry budget. When every output interval has width u_j-l_j>=B_j-1, all W_j>=P_j-1 and there are no modular restrictions: the permissible initial counts then form a literal interval. Narrower digit boxes can cause very large periodic holes.
+
+### Exact rank/unrank in polynomial bit time
+
+Let V_j be the union of at most two permitted intervals of residues mod P_j, or the full range when no modular restriction. Let F_j(x) count residues 0<=r<=x<P_j satisfying all restrictions through j, N_j=F_j(P_j-1). The base period P_(-1)=1 has N_(-1)=1 with its one residue allowed. For a nonnegative integer t write
+
+    G_j(t)=floor(t/P_j) N_j + F_j(t mod P_j);
+    G_j(t)=0 for t<0.
+
+This is the exact periodic prefix count for the lower-level admissible residues up to t (inclusive); G_(-1)(t)=max(0,t+1). For each of the at most two disjoint allowed intervals [a,b] at level j, precompute G_(j-1)(a-1), G_(j-1)(b), and their difference, by the earlier-level query algorithm. Then F_j(x) sums those precomputed differences over fully included intervals, and if x lies in one allowed interval [a,b], adds the single partial term
+
+    G_(j-1)(x)-G_(j-1)(a-1).
+
+Since the allowed intervals are disjoint there is at most ONE query-dependent recursive evaluation at each level. Consequently a prefix query costs O(m) integer operations, and preprocessing all endpoints costs O(m^2). N_j is obtained directly by summing full-interval differences. The exact number of feasible initial values s in [L,U] is
+
+    G_(m-1)(U)-G_(m-1)(L-1).                                    (4)
+
+A count of zero is a complete failure certificate for (1). The same prefix function counts in any subinterval; binary search on it gives the k-th feasible initial value, including minimum and maximum, in O(m log(2+U)) further operations. Each number involved has bit length polynomial in sum log B_j and the input bound bit lengths; the product P_j is stored in binary, not expanded. This is exact counting of **distinct feasible initial carries**, NOT counting all feasible vectors, which may have multiple witnesses with the same s.
+
+Once s is chosen, compute the actual prefix intervals (3). Backtrack from Q_(m-1)=s. Given Q_j, choose any Q_(j-1) in
+
+    I_(j-1) intersect [B_j Q_j-R_j+l_j, B_j Q_j-R_j+u_j].
+
+By construction the intersection is nonempty. At j=0 the predecessor interval is [s,s], so the reconstructed vector closes exactly. This yields a polynomial-bit witness for every ranked initial value. The algorithm requires neither pseudo-polynomial carry counts nor enumeration of residues across the product radix period.
+
+**Strict large-hole example.** Take two radix-two residues, R=(0,2M), digit bounds D_0=0 and 0<=D_1<=2M, carry bounds alpha=(0,0), beta=(M,2M). Then Q_0=s/2 and D_1=2M-3s/2. Exactly the even s with 0<=s<=floor(4M/3) are feasible. The count is floor(2M/3)+1, with exponentially many missing singleton values in terms of log M. Thus the old interval-minus-terminal-hole characterization of TOTAL carries for only nonnegative D cannot serve as a one-coordinate projection theorem for arbitrary digit boxes. The current algorithm handles this without enumerating the holes.
+
+### Simultaneous extrema and carry-price bounds
+
+The feasible set (1) is a finite sublattice under coordinatewise min and max. In fact every constraint can be written Q_j<=f_j(Q_(j-1)) or Q_j>=g_j(Q_(j-1)) with nondecreasing integer functions f_j,g_j (plus coordinate intervals). Both min and max preserve each monotone two-coordinate inequality: for upper inequalities the coordinatewise minimum satisfies the bound at the smaller predecessor and the maximum at the larger predecessor, with the lower case reversed. This holds at the closing cyclic edge as well.
+
+Consequently the componentwise minima of all nonempty feasible vectors are simultaneously attainable, as are their maxima. To obtain them exactly in polynomial time, ROTATE the cyclic indexing to make each chosen coordinate the initial s, and run the preceding rank/unrank algorithm for its minimum and maximum. Taking these coordinate extrema yields the least and greatest feasible vectors (finite sublattice property), so no incompatible per-coordinate optimum is asserted. Thus every linear objective with all nonnegative coefficients, including total carries and total raw excess sum(B_j-1)Q_j, has exact polynomial-bit minimum at the least vector and maximum at the greatest. Nonpositive prices reverse the roles. Fixed intermediate carry total or mixed-sign linear price feasibility is NOT solved by this extrema theorem; gaps may remain.
+
+For all-unit normalized forest targets of height at most H_0 and minimum final gap g+1, the j residue can have at most
+
+    u_j= max(0,1+floor((H_0-j)/(m ceil((g+1)/m)))),
+
+where the max with zero handles residues above H_0. This is just the maximum number of arithmetic-progression positions in that residue obeying the required separation. Cross-residue spacing can only impose more restrictions. Known final positions similarly impose digit lower counts l_j. With component carry prices as alpha and physical beta, an empty box by (4) disproves that candidate. The exact least feasible aggregate carries bound the maximal digit count M-sum(B_j-1)Q_j. This is a stronger implementable screening mechanism than checking only total carries, without claiming sufficient conditions for actual digit support equality. All of these are unit-token mixed-radix statements; when embedded in the saturated ternary extraction of §2 they yield necessary intrinsic screening tests, not an unrelated integer-complexity solver.
+
+**Exact controls.** Seed 65001, update 1664525s+1013904223 modulo 2^32, rnd(n)=(s>>>8) mod n. Generate 8,500 independent cycles with m=1+rnd(5), B_j=2+rnd(5), R_j=rnd(12), l_j=rnd(5), u_j=l_j+rnd(10), alpha_j=rnd(3), beta_j=alpha_j+rnd(7). Enumerate every integral carry vector in the full carry box, test every digit inequality and collect distinct s. Compare the exact count and every ranked s with (4), reconstruct its witness and compare extrema. All 8,500 counts matched, including 1,691 nonempty systems and 8 with multiple initial-value runs; all 2,615 ranked values and witnesses and 3,382 initial extrema matched. For binary-magnitude replay choose M=10^100 in the even-s example above: exact counting gives floor(2M/3)+1 feasible values, the largest is 2 floor(2M/3), and its witness verifies with no numerical-M loop. These checks are purely general aggregate systems and the proof gives the polynomial complexity claim.
