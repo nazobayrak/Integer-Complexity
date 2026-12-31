@@ -168,3 +168,81 @@ allocation    comp   first-divisor   tuples    cap   E2   row
 Tuple counts can include repeated orderings of the same value with distinct menu assignments; all direct divisions and gcd checks were exact. In the first two cases the first-divisor test can compare only against compatible menu cap products; in the third compare against (7/9)^2. All 69 candidate tuples fail the last scalar price/value cap. This excludes every high-depth case, without factoring any high numerator or assuming a prime distribution.
 
 Together with the low-depth census all L4 triple branches are gone. The only remaining triple mode at (13,6) is all-active L3. Binary modes remain, and global proved necessary rank is still D>=19.
+
+
+## 6. Complete length-three triple closure by order, carry loss, and sparse canonical numerator states (31 December 2026)
+
+**Exact structural algorithm / overlap audit at e676bf988ea2f5495f501e30f4177eb97e7c1c81.** Checked THEORY.md, both topic indexes, this packet §§1–5, saturated forest §§68,75–78,89, asymptotic §§17.140–148,159,165, state §§32–34, sparse-digit chambers and fixed-defect ranks. The twelve-zero L3 result is prior and only covers a smaller menu. This strict extension combines odd-prime order, canonical digit mass (not only expanded raw count), the new carry-free star machinery and exact factorization-free enumeration. All statements here use the normalized reciprocal grammar and are independent of fixed numerical target computations.
+
+**Theorem.** No thirteen-zero normalized ternary three-factor almost-unit branch preceded by three unary zero ancestors exists. Consequently all three-factor branches at that zero budget are excluded.
+
+By §2 all children are nonpure active; one even numerator, two odd. Maximal active allocations (even; odd,odd) with budget ten are
+```
+(1;2,7),(1;3,6),(1;4,5),(3;2,5),(3;3,4),
+(4;2,4),(4;3,3),(5;2,3),(6;2,2).
+```
+The usual joint menu caps from state §§32–33 give total c<=4550/6561<20/27 (the maximum is dominated by E4,O2,O4). If all three preceding reciprocals are <=1/9, all equal gives c=2/3 of reduced depth1, impossible; otherwise c>=20/27. Thus at least one third. Two thirds give c=1/3-3^-d, a=3^(d-1)-1. One third gives c=2/3-3^-j-3^-d, 2<=j<=d. All these constants and the following digit mass identity are exact.
+
+### Even-one modes
+
+With two preceding thirds, an even-one child alpha has two reciprocal tokens and alpha>c>=2/9. Thus alpha=1/3+3^-h. If h>=2 then u=3^(h-1)+1 divides 3^(d-1)-1 and the order of3 mod u is 2(h-1), by saturated forest §78. This would leave an even quotient, violating pairwise coprimality. Hence alpha=2/3, and N=d-1 is odd (the product's even numerator has exact 2-adic valuation1). No odd reduced numerator with Jacobi symbol (3/v)=-1 can divide a. This includes v congruent5 or7 modulo12. Both other active odd children have depth>=2, so d>=5. If one of them has at most two zeros, its value exceeds (1-3^(1-d))/2>=40/81. By the three-token gap in §78 its numerator is5 or2*3^(h-1)+1 congruent7 mod12, impossible. This excludes (1;2,7) without needing an odd-seven scalar cap.
+
+In the one-third case c>=4/9 and alpha>4/9 forces alpha=2/3. If either odd child has <=3 zeros, its cap7/9 gives c<14/27, impossible for d>=3. Thus only (1;4,5) may occur, and for d>=53 the total value cap rules out j>=3. With j2, c=5/9-3^-d. The odd-four factor exceeds23/27 (compare against (2/3)(79/81)) and odd-five exceeds23/27 (compare against (2/3)(25/27)). Their joint raw budgets are therefore <=5 and <=9 respectively. Then d<=floor((2*5*9+2)/2)=46, contradiction. All high-depth even-one modes must have two thirds and even d.
+
+For (1;3,6) at d>=53, the odd-three child beta exceeds (1-3^(1-d))/2, arbitrarily close to1/2 from below. If it has only three raw terms it is already excluded by the odd-N argument. Otherwise it has the fork form b+p*c1*c2 from state §32. The scale p must be1, as otherwise beta<=13/27. If b<=1/9, both c_i must be2/3 to meet the bound, giving beta=5/9 (forbidden numerator5); every other choice gives <=11/27. Therefore b=1/3. Both two-token children need their first token1/3, since a child with neither token there implies beta<=13/27. Write c_i=1/3+3^-k_i. If both k_i>=2, either both equal2 giving43/81 (forbidden numerator43), or beta<=121/243 < (1-3^(1-d))/2. Thus one k_i=1. The other k must be odd>=3: k1 gives7/9 forbidden; even k gives numerator5*3^(k-1)+2 congruent5 modulo12. Hence beta=5/9+2*3^(-k-1), with denominator depth h=k+1. The remaining odd-six child exceeds (1-3^(1-d))/(2*(47/81))>59/81, so its raw cap<=19 from state §33; d<=96. Check even d54..96 and odd k3..d-3, enumerating u=5*3^(k-1)+2 and testing 2u divides a; if so v=a/(2u) has depth d-1-h and must pass the O6 joint menu (11,2173/2187),(13,235/243),(19,79/81), raw mass and coprimality. **781 exact pairs, one division hit, one strict coprime tuple, zero joint cap passes.**
+
+For (1;4,5) at d>=53, beta (odd4) exceeds (1-3^(1-d))/(2*(79/81))>1/2, and gamma (odd5) exceeds (1-3^(1-d))/(2*(25/27))>43/81, so gamma raw cap<=13. If beta is a raw9 star, its root must be1/3, scale1, and at least two children2/3: otherwise beta is bounded by max(11/27,35/81,113/243), below its required value. The third two-token child must be2/3 or4/9 (the next gives beta<=121/243). The corresponding beta values17/27 and43/81 have forbidden numerators. Thus beta has raw<=7.
+
+If beta has canonical mass7 then the raw7 shape b+p*(two-token)*(three-token) has no carries. Product digits begin at position>=2, so value<=26/81 (two copies of each of the first three available digits, a greedy six-token bound). Thus beta<=53/81. More precisely beta>1/2 forces b=1/3 and product earliest position2 (if b<=1/9 then beta<=4/9; if product earliest>=3 then beta<4/9). Thus p=1 and both children begin at depth1. This is the same carry-free argument as state §34, here for one factor of each token size. Consequently
+```
+beta=1/3+(1/3+3^-l)(1/3+3^-j+3^-k), 1<=j<=k, l>=1.
+```
+Its reduced depth is l+k because no carries occur. The other child gamma must exceed (1-3^(1-d))/(2*(53/81))>2/3. Among O5 raw11 or13, canonical mass>=11 would imply gamma<=2/3: the raw11 shape has two active child factors and zero carries, giving a product starting at depth>=2; the raw13 shape has three active child factors and at most one carry, again giving product digits only at depth>=2; in either case product<=1/3 and primitive<=1/3. Thus gamma mass<=9 when beta mass7; then s3(a)<=2*7*9, d<=64. If beta mass<=5, s3(a)<=2*5*13, d<=66. In all cases high d is even and <=66.
+
+For even d54..66, enumerate all beta canonical words of mass3 or5 with h<=64, value in (1/2,25/27], and the displayed shape with l+k<=64 and canonical mass7, value in (1/2,53/81]. For the canonical words, include one token at depth1, one at h and order the remaining token depths in [1,h], with no triple multiplicity. These are complete necessary candidate lists. The shape numerator is 3^(l+k-1)+(3^(l-1)+1)*(3^(k-1)+3^(k-j)+1). Exactly 49571 generated candidate states; for each d test a%(2u)=0, v=a/(2u), k'=d-1-h, strict nontrivial subunit and coprimality, O5 joint menu with raw<=13 and canonical mass/root cap above. **Two distinct division hits, two strict coprime tuples, zero joint cap passes.** No high even-one mode remains.
+
+### Complete finite low-depth census (all other allocations including relaxed E1)
+
+For d<=52 use §4's exact complement enumeration with parity mass1 or3, and the eight allocations other than the already impossible (1;2,7). Use all joint menus in §§4–5 and state §33 (O6 raw/value pairs (11,2173/2187),(19,79/81),(13,235/243),(21,59/81),(25,17/27),(33,113/243); E5=(10,80/81), E6=(18,728/729)). Apply the same first-sum product lower and upper caps, digit mass bound, whole-prime-power allocation, sorted odd numerators, at-most-one-excess depth, exact first/second rows as §4. Every primality assertion passed the proved threshold check, and factor products were reconstructed. Counts:
+```
+complements  allocations  cap/depth   E2   first  second
+   1096        144924         24      24     7      0
+```
+
+### High depths for remaining even budgets, entirely factorization-free
+
+The global maximum d for even budgets>=3 is103, using raw4*3*17=204 and d<=floor((M+2)/2). Generate d53..103 complements with mass1 or3, nonzero units, retain only compatible joint menus other than E1 by the product bounds in §4 and digit mass. There are exactly 93 distinct complement states. For each, s3(a)>=2d-2>=104; the following necessary canonical masses of the two selected small factors suffice to avoid any factorization of high a:
+```
+allocation    selected factors (canonical masses)   remaining factor
+E3,O2,O5       O2 (3), E3 (4)                       O5
+E3,O3,O4       E3 (4), O3 (5), or O3 (3), E3 (4)     O4
+E4,O2,O4       O2 (3), E4 (4 or 6)                  O4
+E4,O3,O3       O3 (5), O3 (5)                       E4
+E5,O2,O3       O2 (3), O3 (5)                       E5
+E6,O2,O2       O2 (3), O2 (3)                       E6
+```
+The O3 mass3 alternative in E3,O3,O4 requires d<=55 (M<=108). Each restriction follows from s3(a)<=product of individual canonical masses. All listed small factors exceed1/3 from c>=1/3-3^-53 and the other caps. For the even4 selected factor in E4,O2,O4, the high-depth compatible O4 raw menu has cap<=23/27, so its value exceeds1/2 by c/[(7/9)(23/27)].
+
+Generate a canonical numerator of prescribed mass t as a sum of t powers3^(h-j) with one token at depth1, one at h, remaining depths nondecreasing in [1,h], and at most two repetitions of each depth. Since t<=6 and value>1/3, a first token is necessary (without one the maximum t-token word is <=2/9+2/27+2/81<1/3). For even4 with value>1/2, a second token must occur within depths1 or2, as otherwise even a six-token word cannot exceed1/2. This yields these complete candidate lists (filter by the relevant individual value caps):
+```
+A = (mass3, h<=101, 1/3<value<=7/9)      5150
+B = (mass5, h<=89,  1/3<value<=7/9)   2778403
+C = (mass4, h<=101, 1/3<value<=8/9)    176650
+D4= (mass4, h<=80,  1/2<value<=26/27)     3239
+D6= (mass6, h<=80,  1/2<value<=26/27)  1827981
+```
+The depth bounds follow from maximum d103 (E3,O2,O5), d91 (E3,O3,O4), d82 (E4,O2,O4), subtracting at least two positive depths. The other allocations have no larger needed small depths. For each menu and selected state u,h in its first list, use lower c divided by the other caps, individual cap and direct a%u==0. For second selected v,k likewise impose lower/upper caps, gcd(u,v)=1 and (a/u)%v==0. The remaining factor w=a/(uv), l=d-h-k must be strict nontrivial, coprime with uv, and obey its individual digit mass/value cap and s3(a)<=s3(u)s3(v)s3(w). For two same-type small factors, sort by depth, then numerator. The measured exact tuple counts:
+```
+allocation or canonical subtype  menu/complement  first divisor  strict tuples  final cap
+E3,O2,O5                              117              49             31          0
+E3,O3,O4 mass5                         77             118             40          0
+E3,O3,O4 mass3                          9               8              9          0
+E4,O2,O4 even mass4                    66              37             13          0
+E4,O2,O4 even mass6                    66              37              7          0
+E4,O3,O3                               48              24              8          0
+E5,O2,O3                               48              29             16          0
+E6,O2,O2                               60              37             14          0
+```
+Counts may include overlapping cap menus; not claimed distinct underlying tuples. All 138 strict tuples fail the final canonical mass/value constraints; none reach a coefficient row. This is an exhaustive integer division/gcd/digit calculation, independent of primality claims for high numbers.
+
+**Global frontier consequence.** §§1–6 of this packet eliminate every L at arity three for thirteen zeros. Combined with saturated forest §§61,63 and 89, the only remaining allocation at actual rank nineteen is one-dimensional positive rank six, thirteen zeros, **binary first branch**. Global D>=19 remains established; D>=20 requires binary closure. No intrinsic complexity conclusion outside the stated normalized reciprocal hypotheses is asserted.
