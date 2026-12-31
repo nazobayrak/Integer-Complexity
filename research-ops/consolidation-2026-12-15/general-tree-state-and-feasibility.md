@@ -1172,3 +1172,65 @@ In particular the rank-seventeen case restricted in §65 to L=3, four zeros in e
 ```javascript
 console.log((()=>{function digit(n){let s=0;while(n){s+=n%3;n=Math.floor(n/3)}return s}let checks=0,maxByQ={},candidate=new Set();for(let D of [9,27,81])for(let x=1;x<D;x++)for(let y=x;y<D;y++)for(let z=1;z<D;z++){let q=digit(x)+digit(y)+digit(z);if(q>6)continue;let A=x*y+z*D;if(A>=D*D)continue;checks++;let prev=maxByQ[q]||[0,1];if(A*prev[1]>prev[0]*D*D)maxByQ[q]=[A,D*D];if(q<=5&&8*A>=7*D*D){let g=(a,b)=>b?g(b,a%b):a,rat=n=>[n/g(n,D),D/g(n,D)].join('/');candidate.add([rat(x),rat(y),rat(z)].join(','))};if(q<=6&&27*A>26*D*D)throw Error('constant cap')}return{checks,maxByQ,candidatesBudget5:[...candidate]}})());
 ```
+
+
+## 32. Sharp parity-conditioned subunit value envelopes through five active zeros (31 December 2026)
+
+**Weighted structural synthesis / pre-commit overlap at `ce00c476f336e24412d2b6c58e737570270c391f`.** Checked THEORY.md, both topical indexes, this packet §§28–31, structural divisibility/reconstruction, weighted normal form, canonical asymptotic §§17.140,144–148,159 and saturated-forest §§60–68. Canonical §17.147 gives exact raw count/parity caps but not sharp value maxima conditional on that parity; §§17.144–145 give safe unconditioned caps 26/27 and242/243 for four and five active zeros. Saturated-forest §68 already improves the odd three-zero cap to7/9. The new **strict extension** determines sharp separate odd/even value maxima through z=5, with explicit realizing constants and a finite grid recurrence control. The result concerns positive reciprocal-menu constants in the normalized forest grammar, not arbitrary real leaf labels or intrinsic ones costs.
+
+### Raw-count value principle
+
+With radix B>=2, a strict subunit constant represented by t positive reciprocal raw tokens has canonical radix digit mass <=t and congruent to t modulo B-1. For t=(B-1)q+r, 0<=r<B-1, its value is bounded by
+```
+G_B(t)=1-B^(-q)+r B^(-q-1).
+```
+Indeed move canonical digits to the earliest places until full; the resulting greedy digit word has the greatest value among words of digit mass <=t. The bound is attained by that word as a sum of t tokens, though not necessarily with a prescribed tree. A constant equal to one is a separate state, and its raw count must be1 modulo B-1. In particular it is unsafe to impose a strict-subunit cap on every internal child. The recurrence below permits unit internal children. Pure positive-root exits have one token and aggregate into a reciprocal scale (which may be one). Each active zero root adds one primitive reciprocal, and a product of child constants has multiplicative raw count. These are the exact grammar operations of §17.140. Normalized states have constant <=1 throughout.
+
+### Ternary sharp table
+
+For every displayed strict subunit root maximum, parity is that of the raw constant token count, equivalently of its reduced numerator in Z[1/3]. The table is for EXACT active-zero count z (pure exit z=0):
+```
+z    odd numerator    even numerator
+0        1/3               -
+1         -               2/3
+2        7/9               -
+3        7/9              8/9
+4       25/27            26/27
+5       79/81            80/81
+```
+This improves the previous unconditioned five-zero upper cap from242/243 to80/81. Proof uses exact child-size partitions, the digit cap G_3, and unit-child handling as follows.
+
+For z=1,2 the raw counts are2,3, so G_3 supplies the bound. A three-zero even root has raw4 (a unary chain), odd root raw5 (root with two one-zero children). The latter's constant <=1/3+(2/3)^2=7/9 even allowing extra reciprocal scales. The even cap is G_3(4)=8/9.
+
+For z=4, even raw6 gives G_3(6)=26/27. Odd raw counts5,7,9 correspond respectively to a unary chain, children of sizes2+1, and three size1 children. The chain cap is G_3(5)=25/27. For 2+1, if the size2 child is subunit, the root constant <=1/3+(7/9)(2/3)=23/27. If the size2 child is unit, product scales <=1/3 give <=5/9; with scale one, the two remaining two-token/primitive parts can reach1 only in their largest combination; strict subunit then is <=7/9 (a nonmaximal two-token constant <=4/9 or primitive <=1/9). Three size1 children give <=1/3+(2/3)^3=17/27. Thus the odd cap is25/27.
+
+For z=5, odd raw count arises from these child size partitions:
+- 4 with its child EVEN raw6: total raw7, so G_3(7)=79/81.
+- 3+1: size3 raw4 or5, both strictly subunit with value <=8/9; product plus primitive <=1/3+(8/9)(2/3)=25/27.
+- 2+1+1, allowing unit size2 child: <=1/3+1*(2/3)^2=7/9.
+- 1+1+1+1: <=1/3+(2/3)^4=43/81.
+No other size partition can give an odd count. The odd maximum is79/81.
+
+Even raw count at z5 arises only from 4 (odd child raw5,7,9) or 2+2. Child raw5 or7 yields total raw6 or8, giving G_3(8)=80/81 as an upper bound. Raw9 child has three size1 children and constant <=17/27, hence the outer root <=26/27. For 2+2, if both children strictly subunit their contribution plus primitive <=1/3+(7/9)^2=76/81. If both are unit a strict root forces a scale <=1/3, giving <=2/3. If exactly one unit, scale <=1/3 gives <=16/27; otherwise root primitive1/3 forces the other child strictly below2/3, hence <=5/9 by its three-token structure, and root primitive <=1/9 instead gives <=8/9. Thus even cap80/81 covers all cases. All bounds allow smaller pure reciprocal scales anywhere.
+
+Explicit attainment uses the constant grammar, independently of a prescribed full polynomial profile. At z0,1,2,3 even,4 odd use unary chains of z+1 tokens filling greedy digits; at z3 odd use 1/3+(2/3)^2; at z4 even use 1/3+[1/3+(2/3)(4/9)]=26/27. At z5 odd use
+```
+1/3+1/3+[1/9+(4/9)(4/9)]=79/81
+```
+(two unary zero ancestors over a size3 root with two size1 children). At z5 even use
+```
+1/3+1/3+[(2/3)(1/3+1/9+1/27)]=80/81
+```
+(the size3 product is attached at the lower of the two zero additions: the sizes are root with children one and two active zeros, plus one unary zero root above it). More explicitly the outer expression has two addition nodes outside the product, and its factors are one and two active zeros, totaling five. All intermediate constants <=1. A positive normalized polynomial witness for these constant-only profiles can be constructed by the separated supports of §17.140. This does NOT establish an almost-unit factorization for any maximizing constant.
+
+**Exact finite controls.** For D=2,3,4,5 use scale E=3^D. Store rooted states A_z=(numerator n<=E, raw token count t), and product states F_z, with A_0=F_0={(E/3^j,1):0<=j<=D}. For z=1..5 use A_z={(n+E/3^j,t+1):(n,t) in F_(z-1),1<=j<=D,n+E/3^j<=E}; F_z is the union over i=1..z of A_i times F_(z-i), with product scaled numerator n*m/E required integral and <=E, and raw counts multiplied. This grid deliberately omits deeper intermediate states; the symbolic proof, not this enumeration, establishes the upper bounds without depth limits. At D=4 rooted state counts z0..5 are 5,10,20,52,115,246 and product counts 5,10,28,73,169,357; every table maximum attained. At D=5 counts are 6,15,35,113,290,686 and 6,15,49,157,411,959; same maxima. Smaller grids D2,3 match all feasible caps and witnesses on their grids.
+
+### Application to the eleven-zero triple frontier at outer length three
+
+Extend saturated-forest §68. For a ternary almost-unit three-factor product behind L=3 unary zero roots and total z<=11, the pure-child case is already excluded there. All factors active, raw parity requires exactly one even child, and maximal size allocations (even;odd,odd) are (1;2,5), (1;3,4), (3;2,3), (4;2,2). Our exact caps show every product is <2/3, so at least one outer primitive equals1/3. With exactly ONE such primitive, the complement is c=1-1/3-3^-j-3^-d, 2<=j<=d. If j>=3 then c>=16/27; every cap product is strictly smaller (largest <=(26/27)(7/9)^2=1274/2187<16/27). Thus j=2 and c=5/9-3^-d.
+
+In an even-one-zero allocation, one odd factor has <=3 active zeros so c<(2/3)(7/9)=14/27. This forbids d>=3, and d=2 cannot have three positive depths. Even-three allocation has upper cap (8/9)(7/9)^2=392/729<44/81, excluding d>=4; d<=3 is impossible by the factor depth and value caps. Even-four allocation has two odd two-zero children; both must exceed5/9, as otherwise their product with the remaining factor is <(5/9)(7/9)<4/9<=c. Each is therefore 2/3+3^-h,h>=2. If both h>=3 their product <=(19/27)^2<14/27, excluding d>=3. Otherwise exactly one equals7/9 (coprime numerator condition) while the other is <=19/27, so c<=(26/27)(7/9)(19/27)=3458/6561<44/81, excluding d>=4. Again d<=3 cannot have these positive depths and constants. Therefore EXACTLY TWO outer primitives are thirds:
+```
+c=1/3-3^-d, a=3^(d-1)-1, d>=3.
+```
+This is a strict reduction of all remaining L3 arity-three eleven-zero complement constants to a single parametric family. It does not yet resolve that family or the L4 modes; the global necessary D>=17 is unchanged.
