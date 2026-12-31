@@ -631,3 +631,67 @@ Reduce from distinct positive Numerical Matching with Target Sums: disjoint clas
 Thus the cap-two versus cap-three boundary is genuinely sharp for this global certificate-design objective, including the full optimal separated ternary additive-price objective. It does NOT say that the arithmetic normalization or integer complexity of the resulting forest is NP-hard: the reduction concerns optimizing its bounded-block collision abstraction, and does not require its eventual digits to be all units. The computational obstacle explains why arbitrary greedy merges in §16 cannot in general be certified globally optimal. As a simple fallback for distinct-root cap-three instances, enumerate good triples in polynomial time and take any maximal disjoint packing. Every optimal packing triple intersects at least one selected triple, and each selected triple intersects at most three optimal ones, so the logarithmic compression gain log(2^r/K_p) is at least one third of the optimum. This is not a multiplicative approximation of K_p itself.
 
 **Exact controls.** Seed 60502, unsigned LCG update 1664525s+1013904223 mod 2^32, rnd(n)=(s>>>8) mod n. Generate 130 forests r=2+rnd(6), parent(i)=rnd(i+1)-1, weights rnd(8). Independently enumerate every legal root-bundle partition of cap<=4, form full boundary-signature keys from all ideal masks, and independently optimize K_p for p=2,3,5. Compare against recurrences (2)–(3) for every b=1..4, and cap-two exact product matching (subset enumeration on these tiny graphs rather than invoking a blossom implementation). All 3,906 legal partitions, 1,560 optimum comparisons and 390 product-matching comparisons matched. For the reduction test 250 instances n=1..4: alternate random distinct inputs from 1..40 with planted A_i=i+1, B_i=30+20i, C_i=A_i+B_i; M=2max+1. All 19,579 candidate triples matched source equality and predicted parity/nonzero count, and all 250 maximum-packing-vs-perfect-matching decisions matched (126 positive). These tests are general combinatorial fixtures, not fixed-target solver work. The proof gives exact structural complexity and the stated conditional carry consequences.
+
+## 18. Residue-resolved carry budgets and the least cyclic carry closure (31 December 2026)
+
+**Overlap and primary-source audit at `97965fa8a08a536eddb0b49a24fe88cb845fe267`.** Checked THEORY.md, both topical indexes, this note §§12–17, fixed-defect-rank-shells, ranked-residue-window-counting, canonical ternary digit map, gate §§16–28, weighted normal form, general-tree-state-and-feasibility and canonical asymptotic proof §§17,18–19 (including its earlier cyclotomic modular charge for multiples of 3^h−1). End-around carrying modulo B^m−1 is classical; see the 1950 technical account [High-Speed Computing Devices, p. 89](https://bitsavers.trailing-edge.com/pdf/era/High_Speed_Computing_Devices_1950.pdf#page=102). The new contribution is to retain **total actual carries in every residue class**, combine them with the independent forced-component price cones and the boundary-signature DP, and compute the least cyclic aggregate closure when the target is not specified. The old congruence and digit-sum bounds alone do not capture these constraints. This is initially a unit-token normalization theorem; intrinsic ternary complexity transfer uses §2's saturated extraction conditions.
+
+### Exact cyclic carry flow from a prescribed target
+
+Let B>=2 and raw finite multiset a_e>=0 of radix-B unit tokens; its normalized digits are d_e and its actual outgoing carries q_e, so a_e-d_e=Bq_e-q_(e-1), with initial and final zeros. Fix a positive integer exponent modulus m and aggregate, for each residue j mod m,
+
+    R_j=sum_(e congruent j) a_e, D_j=sum_(e congruent j) d_e,
+    Q_j=sum_(e congruent j) q_e.
+
+Then the exact conservation equations are R_j-D_j=B Q_j-Q_(j-1 mod m). The coefficient matrix B I minus the cyclic shift is invertible over Q, with inverse explicitly
+
+    Q_j = [sum_(k=0)^(m-1) B^(m-1-k)(R_(j-k)-D_(j-k))]
+                      /(B^m-1).                               (1)
+
+Hence these residue carry counts are **uniquely recoverable**, without tracing individual normalizations or constructing B^e. They must be nonnegative integers. Summation recovers total carries T=(sum R-sum D)/(B-1). The integer checks in (1) are equivalent to raw/target congruence modulo B^m−1: the j=m−1 numerator is exactly sum_(i=0)^(m-1) B^i(R_i-D_i), and consecutive rotated numerators differ modulo B^m−1 by multiplication by B, a unit. However nonnegativity is additional, as are the local constraints below. This is a necessary aggregate check, not sufficiency for exact integer equality or exact positional carry realizability. O(m^2) arithmetic operations suffice directly, with O(m log B+log(2+sum R+sum D))-bit integers.
+
+### Residue-resolved component price and mixed tensor DP
+
+Any forced component of g equally weighted raw labels has all exponents identical, so it belongs entirely to a single residue j. Retain H_j(r), the number of such components at exponent residue j with cardinality residue r mod B. Components partition the raw labels (use singletons for all others). Under a prescribed canonical digit cap L in [1,B−1], apply §13/16's raw-position local capacity dual independently within every residue class. Its exact optimal additive bound is
+
+    ell_j = ceil((R_j-min_(delta) sum_r H_j(r) delta_r)/B),
+    Q_j >= ell_j,                                               (2)
+
+where delta ranges over the subadditive deficit LP of §16(3) with modulus B and cap L. Every per-position price is valid, so summing only over positions in that residue is valid. The different residues may use different optimal price vectors. The sum of these rounded local bounds is at least the rounded global additive bound using the same components: one may use a common globally optimal delta in every residue, and independent minimization can only improve it. Check the **individual** Q_j of (1), not just their total.
+
+The histograms can be computed in the boundary-signature root-bundle algorithm of §16 without global exponents: at a local group key (weight e, activation signature) retain its exactly grouped multiplicity g; tensor its activated children using convolution on the finite product monoid
+
+    (j,r)*(j',r')=(j+j' mod m, r*r' mod B).
+
+After multiplication by (e mod m,g mod B), add the resulting two-index counts for all groups. Inactive children contribute delta_(0,1); all root histograms convolve. Equality is still tested with FULL local weights and activation signatures; merely equal exponent residues must never be merged as if raw equality held. The exponent residue counts R_j are computed independently by the ordinary ideal polynomial recursion in Z[X]/(X^m−1), using cyclic addition of exponents; or equivalently by tracking weighted component mass rather than component count. This is exact for the supplied partition. Naive convolution costs O((r+sum_J 2^|J|) m^2 B^2) arithmetic operations in its tree/block input, with O(r)-bit counts, plus the unchanged local enumeration. It does not require B^a in a tree of huge shifts.
+
+The following strict example concerns the supplied raw model. Take an antichain of five roots with weights (100,100,100,701,1401). The three equal even positions give two triple fibers in each fixed context of the last two roots. Those roots have distinct subset sums separated from differences in the first-block range, and each parity occurs in two contexts. Thus M=32, R=(16,16) for m=2, and each parity has four size-three components and four singletons. In ternary the raw price p(3)=1, p(1)=0, so ell=(4,4); the global bound is T>=8. A hypothetical separated unit target with 12 even positions and four odd positions (e.g. even positions 0,20,...,200 and 2402; odd 221,241,261,281; extremal height and valuation match the raw endpoints) has D=(12,4), T=8. It passes raw/target congruence mod 8, the global carry price, and nonnegative integer cyclic flow Q=(3,5) from (1), but fails Q_0>=4. This isolates the additional joint residue obstruction, not a claim that all other independent tests would accept it.
+
+### Exact least aggregate closure without a target
+
+Keep only the raw residues R_j, local lower bounds ell_j>=0 and nonnegative unknown final counts D_j>=0. By cyclic conservation the relaxation reduces to
+
+    Q_j>=ell_j,  Q_(j-1)>=B Q_j-R_j.                            (3)
+
+There is an exact smallest feasible integral vector in componentwise order, or the system is inconsistent. To compute it, propagate each source bound ell_j backwards around the cycle:
+
+    V_(j,0)=ell_j,
+    V_(j,k+1)=B V_(j,k)-R_(j-k mod m),   0<=k<m.
+
+If ANY V_(j,m)>ell_j, the system is impossible: the full cycle is an affine map of slope B^m>1, so iterating it from that bound tends to infinity, contradicting a finite feasible Q. Otherwise set
+
+    Q*_i = max { V_(j,k): 0<=k<m, j-k congruent i mod m }.      (4)
+
+This is nonnegative because it includes ell_i. Any feasible Q dominates every propagated path bound. Conversely applying another backward step to the maximizer in (4) generates a bound of length <=m; if length=m, it is <=ell_j by the no-growth test and therefore already dominated by (4). Since the backward map is increasing, (4) satisfies every inequality of (3). Thus it is the least feasible vector, with no iterative convergence or numerical-T loop. O(m^2) operations and bit lengths as for (1) suffice.
+
+The corresponding maximum possible total final digit mass in this *aggregate relaxation* is exactly
+
+    k_aggregate_max = M-(B-1)sum_i Q*_i.                        (5)
+
+Any actual normalization with the same raw labels and digit cap satisfies the bound, and the relaxation attains it by D_i=R_i+Q*_(i-1)-B Q*_i. For all-unit digits this is a necessary bound on the number of occupied positions, complementary to §15's separated terminal bound. A prescribed T below sum Q* is impossible. This is not an interval characterization of all aggregate carry totals: for B=3, m=2, R=(2,2), ell=(0,0), the only possibilities are Q=(0,0),(1,1); total one is absent.
+
+Equivalently the maximal allowable real Q is the cyclic inverse (1) with D=0, and its coordinatewise floor U is itself feasible for D>=0, since B floor(x_j)<=floor(R_j+x_(j-1)). Every allowance ell<=U then admits a feasible point U; the cycle check detects precisely an ell coordinate exceeding U. Formula (4) is still needed to get the greatest possible digit count, not merely feasibility. The bound may strictly exceed the sum of independent residue lower bounds because an outgoing carry in a nearly empty residue requires sufficient incoming mass. For example the general nonnegative-weight forest parents (-1,0,-1,0,1,1,0) and shifts (5,0,2,0,0,4,0) has raw histogram {0:1,2:1,5:12,7:12,9:8,11:8}. In ternary modulo 5, R=(13,8,13,0,8), the exact local prices from §13 (delta_2=1/2) give ell=(4,3,4,0,3). The closure is (4,3,4,1,3), because residue 4 needs incoming mass from empty raw residue 3. The actual canonical digits 10000111000101 in radix three are all units and have six occupied positions; (5) gives k<=12 rather than the independent bound k<=14. This example uses zero leaf weights, so it illustrates the declared nonnegative forest model rather than asserting a saturated intrinsic representation.
+
+### Exact checks and replay
+
+Seed 61001, LCG state update 1664525s+1013904223 mod 2^32, rnd(n)=(s>>>8) mod n. Generate 5,000 forests r=2+rnd(7), parent(i)=rnd(i+1)-1, weights rnd(12), radix B=3+rnd(4), exponent modulus m=1+rnd(7). Enumerate ideals, normalize the full small raw coefficient array independently, aggregate actual carries, compare (1), and on all-unit outputs check (2) using the valid floor price and (4). All 5,000 normalizations, 20,029 residue flow equations, 1,490 unit outputs with 6,010 local price comparisons matched. Continue seed for 3,000 synthetic cyclic systems m=1..4, B=2..5, R_i=rnd(7), ell_i=rnd(5); enumerate all nonnegative Q>=ell with total <=floor(sum R/(B−1)), compare emptiness and componentwise minimum with (4). All 3,000 decisions and 1,318 least-vector coordinates on 735 feasible systems matched. Seed 61511 with 30,000 small ternary forests r=2..8, random parents and shifts0..6, test valid ternary unit outputs with local prices delta_2=1/2, m=2..8: 6,438 matched including 1 strict propagation example above. Independently seed 61601 for 1,500 forests r=2..8, weights0..9, random root-bundle merges, m=1..6,B=3..6. Compare explicit full boundary-signature label groups' joint residues to the double-monoid DP. All 1,500 histograms and 23,167 entries matched. These are general model checks, not fixed-target certification; all conclusions follow from the flow, price and cyclic-closure proofs.
