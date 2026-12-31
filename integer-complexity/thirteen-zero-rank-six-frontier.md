@@ -91,3 +91,36 @@ for(let d=5;d<=68;d+=6){
 if(tested!==330 || hits.length!==0) throw Error("unexpected L2 candidate");
 ```
 Measured **330 exact pairs, zero hits**, even without imposing any further prime/cost or support constraints. This closes L2 at thirteen zeros independently of positive skeleton shape. The only remaining triple modes are fully active L=3,4,5. Binary modes remain; no D>=20 claim.
+
+
+## 4. Complete length-five triple closure by joint price caps and bounded prime-power census (31 December 2026)
+
+**Literal-one synthesis / overlap audit at ba862b11a2c4cef08a89c902403dc150f45e51fd.** Checked current THEORY.md, both topic indexes, §§1–3 here, saturated forest §§68,76–78,89, asymptotic §§17.140–148,159,165, state §§32–33, sparse-digit chambers, fixed-defect ranks and ranked-residue windows. The old twelve-zero L5 theorem is prior; §2 excludes pure factors at thirteen zeros. This strict general structural extension rules out the remaining all-active L5 modes, not fixed target integers or unrestricted intrinsic integer complexity.
+
+**Theorem.** There is no normalized ternary three-factor almost-unit branch at thirteen zeros with L=5 preceding unary zero roots.
+
+The active budget is eight, exactly one even reduced numerator. The maximal allocations (even; two odd) are (1;2,5), (1;3,4), (3;2,3), (4;2,2). Use matching parity and the following cumulative raw/value menus derived from state §§32–33:
+```
+E1 (2,2/3); E3 (4,8/9); E4 (6,26/27)
+O2 (3,7/9); O3 (5,7/9)
+O4 (5,25/27),(7,23/27),(9,17/27)
+O5 (7,79/81),(9,25/27),(11,23/27),(13,7/9),(17,43/81)
+```
+Each pair is an admissible joint upper bound, not a sufficiency assertion. For a chosen menu t with fraction upper caps A_i and raw caps T_i, the first-sum inequality implies each c_i >= (1-A_j A_k)/(A_j+A_k). Thus the product c lies between the product of these three lower caps and the product of three upper caps. Also its reduced numerator digit mass <=M=product(T_i), and complement identity entails d<=floor((M+4)/2). The global maximum M102 yields d<=53.
+
+Enumerate d=3..53, complements b=3^d-a with nonzero units and ternary digit mass 1,3,5; use s3(a)=2d+1-s3(b). Retain if at least one menu passes product lower/upper and raw mass. Enumerate directly as units digit 1 or2, remaining positions nondecreasing between1 and d-1 with multiplicity<=2. Factor exactly; there is no threshold gap: every a is even, and for d<=52 all odd factors are at most (1274/2187)*3^52/2=1881897194072881066035591 or smaller; for d53 the only menu M>=102 uses O5 raw17 cap43/81, giving bound (602/2187)*3^53/2=2667744374015402829874629, both below the proved thirteen-base primality threshold in saturated forest §76. Factorization uses verified divisors and reconstructs the product. Allocate whole prime powers to three nontrivial bins, even first, other numerators sorted ascending. Try all eligible cap menus with permutations of odd positions. For each numerator choose least h_i^0 with u_i<3^h_i^0. At most one actual depth may exceed this minimal depth, since a larger depth gives c_i<1/3 and two such constants contradict first-sum. Hence all nonnegative excess d-sum(h_i^0) may be placed at one position at a time, a complete necessary enumeration. Deduplicate equivalent depth vectors.
+
+Impose individual cap/raw mass plus first-sum; solve the exact bounded modular rows of §1. Exact counts:
+```
+complements      allocations     cap/depth    E2     first    second
+  16801           654143             253      209      73        2
+```
+The cap/depth count uses the necessary at-most-one-excess depth restriction before testing the first sum. It is not intended to match earlier unrestricted depth-composition counts. The only second-row survivors:
+```
+d     u                 h            x                y               R-6C
+7     (2,5,71)          (1,2,4)      (1,2,9)          (0,0,6)           -609
+17    (2,19,1132789)    (1,3,13)     (1,2,447173)     (0,0,141975) -32256621
+```
+Both are confined to the least-exponent lattice by saturated forest §75. The d7 row is the earlier §77 residual, forced third (1,0,5) then residual -75 at fourth. For d17, R=43046721, C=12550557, third pair convolution3265425 and triple convolution894346. Third residual R-3*3265425-9*894346=25201332. Third variable congruent543952 modulo1132789, while its coefficient box is <=3^12=531441: impossible. A positive cross forces that product slot to be occupied, so absent-support relaxation cannot evade the row. There are no survivors.
+
+**Consequence:** all thirteen-zero triple modes are now excluded except fully active L=3,4. The proof depends on the parity-conditioned joint state caps, exact coprime allocation and row uniqueness. It leaves binary configurations at (13,6) open; D>=19 remains the global proved barrier.
