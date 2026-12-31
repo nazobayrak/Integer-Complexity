@@ -1652,3 +1652,103 @@ divisibility tests   hits  strict tuples  cap  first  second
 No second survivors. This closes both E1/O5/O5 branches.
 
 **Conclusion:** every fourteen-zero L3 even-one triple is eliminated. The remaining triple modes at equality (14,6) are the nine E3/E4/E5/E6/E7 allocations displayed in part1; binary remains. Necessary global D>=20 unchanged. The high-value O5 canonical mass<=7 bound and sparse two-thirds families are independent reusable constant-menu results.
+
+
+## 26. Complete fourteen-zero higher-even L3 closure: all triple branches eliminated (31 December 2026)
+
+**Swarm / weighted structural synthesis and existing-idea audit at `71b8c26588a43b88526dd8b14cda6c052fb93c92`.** Inspected all 761 accessible thread records (20 active project records, 19 ordinary, zero supported sends). Checked THEORY.md, both topical indexes, §§1–25 here, saturated forest §§68,75–78, state/feasibility §§32–36. §25 eliminates only E1; nine higher-even triple allocations remained. The strict extension combines high canonical-mass even-state refinement with the exact sparse inverse state machinery §§21,23–24. Published low-defect polynomial catalogues concern intrinsic complexity; the certificate here requires the normalized reciprocal witness and the established first-row, valuation and support hypotheses. The computations below are generic symbolic constant enumerations, not fixed exponent complexity solving.
+
+### 1. New high canonical-mass even-root bounds
+
+For an even canonical mass m, greedy ternary packing always gives cap1−3^(-m/2). Intersect that with the following structural caps.
+
+- E3 (mass2,4) <=8/9; E4 (mass2,4,6) <=26/27.
+- E5 masses<=8 <=80/81, by state §32. At mass10 raw10 is forced with no carry; either root over two strict size2 factors (product starts at depth2 so value<=1/3+1/3=2/3), or two primitive ancestors plus three two-token children. The latter's carry-free product by state §34 is <=80/729, so combined <=566/729. Unit children would reduce the effective raw mass below10.
+- E6 mass<=12 <=728/729, by state §33. At mass14 the raw14 shape comprises two primitive ancestors above size2 and two size1 child constants, with no carry and product minimum depth3, so value<=7/9. Raw16 is root with size3 odd and size2 odd, each strict (or else unit collapse reduces mass), cap76/81. Raw18 is two primitive ancestors above four two-token children; with mass14 at most2 carries, so depth2 digits of product are impossible (cost4 by §35), product<=1/9 and total<=7/9. Hence E6 mass14 cap76/81. At mass16 or18, raw16 has no carry and root product starts depth2, so <=2/3; raw18 permits at most one carry, so sharp star product cap from §35 gives **124658/177147=2/3+3^-3(1−3^-8)**.
+- E7 masses<=26 can be bounded by1 (greedy cap is used where stronger). At mass>=28 the only possible raw counts are28,34. Root even parity means partition of six into odd children: (6),(4,2),(3,3),(2,2,2). Raw34 arises only from size6 odd raw33 star under root: two outer primitive reciprocals plus five size1 children. Product at most3 carries, minimum raw depth5, so no canonical product digit before depth4 (a depth3 token costs4). Thus cap2/3+1/27=19/27. Raw28 in the other partitions cannot carry and product starts at depth>=2, so root <=2/3. This proves cap19/27 for masses28,30,32,34. Smaller raw shapes are covered by the greedy bound.
+
+Use odd canonical-mass menus of §§23–24. For E3/O2/O6, O6 mass>=23 cap11/27 or smaller gives product <1/3−3^-5 (even at other maximum caps), so O6<=21. For O5 masses>=15 cap65609/177147 forces product below the same lower bound in both E3/O3/O5 and E4/O2/O5. Hence O5 mass<=13 suffices here. This is exact relaxed pricing, not a sufficiency claim.
+
+### 2. Complete low-depth census
+
+The nine remaining maximal active allocations (even first):
+```
+G0 E3/O2/O6       G1 E3/O3/O5       G2 E3/O4/O4
+G3 E4/O2/O5       G4 E4/O3/O4       G5 E5/O2/O4
+G6 E5/O3/O3       G7 E6/O2/O3       G8 E7/O2/O2
+```
+Complement mass1 or3, nonzero unit digit, even numerator a=3^d−b. Use exact individual canonical mass and corresponding value cap menus, §20 exact product interval, and s3(a)<=product of canonical masses. The maximum raw relaxation gives d<=163 (E3/O4/O4); remaining actual high states have d<=154. At d3..51 exact factorization of all a<3^51 uses the certified finite thirteen-base primality threshold with verified product. Allocate whole prime powers to three nontrivial bins, even first, other numerators sorted; try both odd orientations, exact canonical masses and individual value caps, at-most-one depth excess, E2 and first/second bounded rows. Executed exact counts:
+```
+complements  allocations  cap/depth  E2  first  second
+1324          253863          41     41    8      1
+```
+Sole low second state d13, (80,7,949), depths(4,2,7), first (27,3,222), second (0,0,27). R−6C=−501201 forces lattice by §75; exact third residual334854 has no bounded row, positive cross. Thus low depths entirely excluded.
+
+### 3. Exact high-state families and their selection
+
+There are5386 distinct high-depth complements d52..154 after menu product/mass screening. Section 25 proves c>=1/3−3^-d for every L3 branch, hence all selected small factors below have substantial lower bounds. Generate these complete necessary projected lists; all numerator/depth pairs are reduced, prescribed canonical masses exact, scalar cap enforced.
+
+- **A (odd mass3)** has first third since c divided by any compatible pair cap exceeds7/27. Canonical depths(1,i,h), h<=150, value<=7/9.
+- **B (O3 mass5)** is the two-child carry-free star as in §24: (3^{-j}+3^{-r}(1+3^{-g})(1+3^{-k})), j=1 or r=2 since value>7/27, depth<=132, cap17/27.
+- **C (O4 mass5)** used only with other caps giving value>35/81. Its canonical first digit is nonzero and second is at depth1 or2 (otherwise value<=35/81). List depths(1,i,j,k,h), i<=2, h<=105; cap25/27.
+- **D (O4 mass7 raw-seven)** uses the §24 no-carry family (3^{-j}+3^{-r}(1+3^{-g}+3^{-h})(1+3^{-k})), j1,2, r2,3 and reduced depth<=105, value>2/5, cap19/27.
+- **E (mass9 O4)** and **S (mass7 O4 raw-nine)** used with O2=7/9 in G5. Both have sharp upper323/729 (no carry or one carry). The required value exceeds2/5; more precisely c/[(7/9)(80/81)]>0.43. By §34–35 the star outer primitive is at depth1 and product minimum depth3 (higher primitive depth or product minimum>=4 would give cap<2/5); thus enumerate (1/3+3^{-3}prod(1+3^{-g_i})) with sorted nonnegative three gaps, raw depth<=108. Reduce the numerator and check canonical mass9 for E, mass7 for S and their cap.
+- **F2/F4 (even masses2/4)**. The compatible other cap products imply even value>34/81: a first-third and second token at depth1 or2 are necessary (when mass4, one third plus three terms of depth>=3 gives at most34/81). F2 has depths(1,h); F4 has(1,i,j,h), i<=2; depth<=123, cap2/3 and8/9 respectively.
+- **F6 (E4 mass6)**. This active-four even root is the raw-six chain over an odd-three fork; no carries. It is S2+product of two two-token factors. Its lower value in G3 exceeds (1/3−3^-52)/[(7/9)(79/81)]>34/81 and in fact >106/243. If both S2 primitive depths>=2 and product minimum depth>=3, value<=1/3; if S2 has a ninth and product starts at depth2, a leading multiplicity2 would carry, so both gaps positive, product<=16/81 and total<=34/81. If both primitive depths>=3, cap<=2/27+8/27=10/27. Thus one S2 primitive at depth1. Write (1/3+3^{-k}+3^{-r}(1+3^{-g})(1+3^{-l})). If k>=5,r>=3 then cap<=1/3+1/243+8/81=106/243, impossible. Hence k<=4 or r=2, depth<=96. Enforce canonical mass6, cap26/27. This is a finite polynomial-size exact shape list instead of enumeration of arbitrary six-token words.
+- **Z** is the single forced O2 7/9 at depth2.
+
+All depth ceilings are safe from actual maximum compatible d's (G0 127,G1 111,G2 99,G3 100,G4 106,G5 109,G6 101,G7 136,G8 154), other odd depths>=2, and even depth at least half its canonical mass. In particular B<=132 suffices even in G7, whose largest-depth menus force the even companion mass>=16; A<=150 suffices in G8 with both nonpure odds and large even mass. Raw depth for one-carry star may exceed reduced depth by one, covered in108.
+
+Selection rules for each menu:
+```
+G0  F2/F4 with A
+G1  F2/F4 with A or B (according to O3 mass)
+G2  F4 and smaller canonical-mass O4 (A,C,D)
+G3  F4/F6 with A
+G4  A/B with C/D (O4 mass5/7)
+G5  A with C or D; if mass7 and E5 mass8 also Z with S;
+    if O4 mass9 select Z with E
+G6  A,B or B,B according to odd masses
+G7  A,A or A,B
+G8  A,A
+```
+In G2 any O4 mass7 selected with both odd masses7: if both were raw9/one-carry then cap (8/9)(323/729)^2<c, so at least one is the raw-seven D family. A mass9 companion is paired only with a smaller mass3/5. In G4 an O4 mass7 from raw9/one carry would give cap at most (26/27)(7/9)(323/729)<1/3−3^-52, so D suffices. In G5 O4 mass7 raw9/one carry or mass9 no carry forces the even factor to have mass8 (other even mass caps too small), and O2 >=c/[(80/81)(323/729)]>19/27, hence Z. This justifies the special E/S lists and covers the one-carry alternative rather than incorrectly assuming a raw-seven tree. G0–3 leave residual odd, G4–8 residual even. All list bounds are relaxations of actual constants, not inferred sufficiency.
+
+Executed deduplicated list sizes:
+```
+A 11324; B 194086; C 385529; D 202742; E 2706;
+F2 123; F4 15005; F6 362581; S 51; Z 1.
+```
+
+### 4. Direct exact high-state reconstruction
+
+For each high complement and surviving menu choose the displayed pair; when same class sort by depth then numerator. Test first u|a and gcd(u,a/u)=1, divisibility v of the quotient, residual w=a/(uv)>1 with full coprimality, residual parity, depth ell=d−h−k>=1 and w<3^ell. Check its exact canonical mass/value against a compatible retained residual menu. All arithmetic BigInt; no high-depth factorization or probabilistic test. Counts by selected pair grouping (overlap of menu/complement visits allowed):
+```
+group, selected lists    complement visits   first divisors   second tests    full tuples   residual cap
+G0 F4,A                      5356              2553            9198759           101              0
+G0 F2,A                        13                 7              11221             0              0
+G1 F4,A                        36                24              30638            12              0
+G1 F2,B                         5                 3              36543             0              0
+G1 F4,B                        60                77            2639959             9              0
+G2 F4,C                        60                57            4797195            84              0
+G2 F4,A                         4                 6               5916             6              0
+G2 F4,D                        48                59            3024996            18              0
+G3 F6,A                      2131               954            1857458             6              0
+G3 F4,A                        36                24              30638            12              0
+G4 B,C                         50                39            2383070            12              0
+G4 B,D                         55                77            5336111             1              0
+G4 A,D                         13                33             681285             2              0
+G5 A,C                        595               523           25271935            53              0
+G5 A,D                         55               125            7408230            10              0
+G5 Z,S                         34                 5                145             0              0
+G5 Z,E                         58                 9              13302             0              0
+G6 B,B                         50                66            2353597             0              0
+G6 A,B                         25                60             831982             2              0
+G6 B,A                         25                32              48273             2              0
+G7 A,A                         44                65             110645            14              0
+G7 A,B                         85               204           11674549            10              0
+G8 A,A                        170               247            1151091            42              0
+```
+Every residual cap fails, even with the selected list value lower/upper checks relaxed beyond their preliminary necessary bounds. Thus none reaches first coefficient rows. The quotient-based reconstruction achieves complete coverage without large-number factoring.
+
+**Global frontier consequence.** All nine higher-even L3 allocations are excluded. With §25 and §§17–24 this proves complete **fourteen-zero triple exclusion**, in fact independently of positive-vertex rank for these scalar branches. At equality (14,6) only one-dimensional binary branches remain by saturated forest §§63–64. Global D>=20 still holds; D>=21 requires closing fourteen-zero binary cases. All prior proofs preserved.
