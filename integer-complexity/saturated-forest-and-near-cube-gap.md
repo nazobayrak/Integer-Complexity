@@ -4539,3 +4539,56 @@ For the two L3 symmetric pairs ((5,6;242,487),(6,7;728,1459)), the proof of §72
 Thus every exposed branch with eleven zeros and local positive rank <=7 is excluded, using earlier rank-six closure for the lower ranks. In particular equality D=18 can no longer occur with z=11,d_+=7. The surviving global rank18 allocation is now **z=12,d_+=6** (local dimension-one non-antichain cases as in §64, but with one additional zero). The global necessary D>=18 remains unchanged; we do not claim rank19 until twelve-zero rank-six witnesses are excluded.
 
 **Exact general-input controls.** Independently enumerated parent-before-child connected rooted trees of n=2..5, each shift in {1,2,3}, root depth2, all direct child depths0, all deeper primitive depths0..2. Enumerate every nonempty ancestor ideal, raw boundary depth and coefficient on the integer scale 3^(sum primitive depths); aggregate equal weights. Among 70,425 assignments, 64,044 have fractional raw labels; in every such case the minimum fractional fiber consists entirely of distinct minimizing proper ancestor paths, with at most two labels. Six assignments meet the additional conditions all positive coefficients<=1, A_s=1, A_(2s)=2/3 and every earlier occupied coefficient unit; all six have exactly five vertices, two equal-shift direct children and NO occupied point strictly between s and2s. The symbolic lemma proves the full unbounded statement; these are matched finite structural controls. The three L6 first-through-third row residuals are as in §70 and verified again by the bounded row equation. No fixed-target solver or literature priority claimed.
+
+
+## 75. Twelve-zero arity-three short and long outer-chain exclusions (31 December 2026)
+
+**Swarm cross-lane synthesis / overlap audit at `1d9cbd0d94ab9244d593336ce9b904174d71935b`.** Inspected all 20 project records (19 ordinary, one Work, zero eligible sends). Checked THEORY.md, both indexes, this packet §§60–74, canonical asymptotic §§17.140–148,159,165, state/feasibility §§28–32, sparse-digit rigidity, fixed-defect ranks and structural reconstruction. Sections 68–69 close the eleven-zero higher-arity frontier, §74 leaves only z=12,d_+=6 at rank18. The new strict extension excludes ternary arity-three branches at twelve zeros for L2 and L>=6, plus pure-child L3–4 and no-third outer L4 modes. It applies the exact parity-refined price caps rather than extending eleven-zero conclusions without proof. No fixed-target work.
+
+### L2 arity three at twelve zeros
+
+As before, both outer terms are strict reciprocals, the nonpure branch constant c>=5/9 is odd, all three factors active odd, and their available total active budget<=10. The maximal allocations are (2,2,6),(2,3,5),(2,4,4),(3,3,4). Except (2,4,4), at least two child constants <=7/9, so c<(7/9)^2<17/27. The only nonpure two-term complement below17/27 is5/9 of depth2, impossible for three nonconstant factors. For (2,4,4), c<=(7/9)(25/27)^2<7/9, so the first outer primitive is1/3, c=2/3-3^-d. Depth d>=3, and the two-zero factor must have constant>c/(25/27)^2. This exceeds19/27 already at d=3. By §68's three-token constant gap, the two-zero factor must be7/9. Its reduced numerator7 divides a=2*3^(d-1)-1. Since 3 has order6 modulo7, d is congruent5 modulo6, so d>=5.
+
+Now each four-zero factor is strictly greater than c/[(7/9)(25/27)] >= (2/3-1/3^5)/[(7/9)(25/27)]. This threshold strictly exceeds both23/27 and73/81 (=8/9+1/81). Its only possible odd raw shape is thus the five-token unary chain (state §32: other odd shapes have caps23/27,17/27). To exceed73/81 with five reciprocal tokens, the strict subunit constant must be exactly25/27: the greedy maximum needs two thirds and two ninths; with any deeper fifth token than1/27 it is<=73/81. Both factors would therefore have equal reduced numerator25, contradicting pairwise coprimality. This excludes L2 arity three at twelve zeros. More generally arity>=4 at L2 is impossible: with budget10 and each active odd budget>=2, at least three factors have <=3 active zeros, and their product <=(7/9)^3<5/9.
+
+### Pure-child L3 and L4 modes
+
+An almost-unit product cannot have two pure reciprocal factors (first coefficient <=7/9 by grouping remaining factors, §68). At L3 with a pure child, c<1/3 forces two preceding thirds, c=1/3-3^-d>=2/9, pure factor1/3. The other-factor product P=1-3^(1-d)>=8/9 for three factors, since d>=3. Both other factors strictly exceed8/9, each requires >=4 active zeros. Available budget9 gives sizes4+4 or4+5; state §32 caps their product by max((26/27)(79/81),(25/27)(80/81))<26/27. Thus d=3, and all depth-one constants are <=2/3, impossible for P>=8/9.
+
+At L4 with a pure child c<1/3 forces two thirds and c>=1/9, hence pure factor1/3. The other product P=1-3^(1-j)-3^(1-d)>=2/3 by the first coefficient and cap of their grouped product; j,d>=2. If j=2 then P<2/3. Otherwise P>=7/9. The other two factors have odd numerators and available active budget eight. If either has <=3 active zeros its cap7/9 gives P<7/9; hence both have exactly4. The product cap (25/27)^2<71/81 gives j=3 and d<=4, since j>=4 forces P>=25/27 and at j=3,d>=5 gives P>=71/81. But both odd nonpure factors have depths>=2 and the pure child depth1, so d>=5. Contradiction.
+
+If L4 has all three factors active, maximal odd allocations with budget8 are (2,2,4),(2,3,3), so c<=(7/9)^2*(25/27)=1225/2187. If no preceding third, the only possible complement below or equal to this cap is5/9 (four ninths); replacing even one ninth by a smaller reciprocal gives c>=17/27>1225/2187. Depth2 is impossible at three factors. Thus only one or two preceding thirds remain in all-active L4.
+
+### Long chains L>=8
+
+For L>=10, available active budget<=2 cannot accommodate two nonpure factors. At L9, budget3, odd L means exactly one even numerator, forcing pure child and (1,2) active allocation. The first-sum upper bound (2/3)(7/9)+(2/3+7/9)/3=1 and the equality obstruction of §68 exclude it. At L8, budget4, even L odd product forces pure child and two odd size2 factors. Pure constant <=1/9 fails the first sum, hence pure1/3. As in §68, both other constants must exceed2/3, and one is7/9 (otherwise both <=19/27, first-sum cap703/729<1). Coprimality forces the other2/3+3^-h,h>=3. Raw cap3*3=9 gives d=h+3<=8, h=3..5. Complement digit mass is respectively6,8,10, so h=5 fails. For h3,4 the first equation is respectively
+```
+7i+19j=110, 1<=i<=9,1<=j<=3;
+7i+55j=344, 1<=i<=27,1<=j<=3.
+```
+Both impossible by direct bounded substitution.
+
+### Exact L6–7 census
+
+At L6 available active budget six, odd product. All-active sizes2,2,2 have raw cap27. Pure-child modes with two odd active factors have maximal allocations (2,4),(3,3), cap27; a pure constant <=1/9 fails first-sum even with the largest caps, so pure1/3 only. In all cases d<=16. At L7 budget5, all-active sizes (even1;odd2,odd2) raw cap18, d<=12. Pure child must be1/3 by the first-sum cap, and other active maximal allocations (1,4),(3,2). In the even1 case the first sum forces the even factor >1/2, hence2/3; two depth-one factors whose constants sum to one are impossible with a third strict subunit factor by §68. Pure case (3,2) raw cap12, d<=9 (we allow d<=12 in the broad census).
+
+Replay by d=3..16 or3..12, b=3^d-a with nonzero final digit, canonical digit mass <=L congruent L mod2, a>1. Factor a by ordinary exact trial division (all inputs <=3^16). Allocate whole prime powers among three nonempty groups and order equivalent groups to avoid duplicates; for pure case allocate between the two nonempty groups and append numerator1 at depth1. Apply the displayed budget/parity digit and value caps and first-sum bound; enumerate positive depth compositions. With boundary row
+```
+sum_i (a/u_i)x_i=R=3^(d-1), 0<x_i<=3^(h_i-1)
+```
+at most one factor can be <=1/3 by the first-sum bound. Thus at least two variables are uniquely determined by CRT modulo their numerator because their coefficient box upper endpoint is smaller than that numerator. Solve the omitted variable by exact integer division; if all three fixed, check equality. Use the same box test with nonnegative variables for second row, whose residual is R-3 sum_(i<j) x_i x_j u_k (k the other factor). This proof of row uniqueness is independent of any cost price. In pure case the pure first row is forced1.
+
+Exact counts (price includes first-sum rejection):
+```
+L    complements     all-active allocations   price/first/second   pure price/first/second
+6       45079                 41122                 3/1/0                   24/5/0
+7       20028                 41752                10/4/1                    8/3/0
+```
+The one surviving L7 all-active price/second row is
+```
+d=8; depths (1,3,4); numerators (2,19,55);
+first x=(1,9,4), second y=(0,2,1), R=2187.
+```
+For a general three-factor product the nonmultiple-support criterion extends §17.18: if t is the least nonmultiple of least positive exponent s, all contributions at t from previous positive indices are absent, hence first row x. At s+t only two distinct-factor positive indices s,t can contribute (three positive terms involving t require >=t+2s; prior multiples cannot sum to s+t). Their cross equals twice the first cross sum C=sum_(i<j)x_i x_j u_k. If R-6C<0 no such t can exist. Here C=643, R-6C<0, so every support lies on sZ. At lattice index3 the pair endpoint sum is163, triple term36, residual2187-3*163-9*36=1374; unique row(0,8,13). At4s, pair convolution sum989 and triple convolution17 give residual2187-3*989-9*17=-933, impossible. This closes L7. All exact counts can be reproduced by digit-vector recursion with the budget parity and prime-power allocations above; no probabilistic factorization or unsupported coefficient-state assumption is used.
+
+**Frontier consequence.** For z=12,d_+=6 the only arity-three shapes are still the three tuples of §64. They now require L in {3,4,5}; L3 and L4 cannot contain a pure child, and L4 must have one or two preceding thirds. All L2 and L>=6 arity-three modes are gone, independent of these positive shapes. Binary witnesses at twelve zeros and arity-three L3–5 are not yet resolved. Global D>=18 is unchanged.
