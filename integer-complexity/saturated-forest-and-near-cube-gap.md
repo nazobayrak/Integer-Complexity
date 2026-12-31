@@ -4230,3 +4230,64 @@ There is at most one pure factor, by §68. For L>=6 the remaining budget<=5 is i
 This contradicts a unit coefficient. All arity>=4 therefore also closed.
 
 **Conclusion.** Any genuinely improving exposed reciprocal ternary branch with at most eleven zero vertices MUST be binary. This eliminates the entire three-factor part (three of the nineteen one-dimensional rank-six tuples in §64) of the last rank-seventeen frontier: only the sixteen binary tuples remain when z=11,d_+=6. It also excludes higher arities for all larger positive ranks at this zero budget. It does NOT eliminate all binary rank-six shapes, so the previously proved global D>=17 remains unchanged.
+
+
+## 70. Long outer-chain binary census and zero-free small-branch fractional obstruction (31 December 2026)
+
+**Swarm / cross-lane overlap audit at `ae5e7235231119d7a7b56ffa85920c84bc12cd3b`.** Inspected all 20 existing project records (19 ordinary, one Work, zero supported sends). Read THEORY.md, both topical indexes, this packet §§60–69, canonical asymptotic §§17.2–4,10,13,15,17–20,26,29–30,140–148,159,165, state/feasibility §32, sparse-digit rigidity, fixed-defect ranks and structural reconstruction. Prior global binomial/denominator subclasses, the lattice criterion (§17.18), and parity price caps are used explicitly rather than reproved as new. The **strict extension** closes binary branches behind L>=7 unary zero ancestors at total zero budget11, and closes L=6 for the rank-six dimension-one frontier by a new zero-free four-positive-vertex obstruction. Nonbinary branches at this budget were already eliminated in §69. No fixed-target computation or general D increase.
+
+### Exact finite long-chain rows
+
+By §17.147 raw complement clipping, at L=6,7,8,9,10,11 and total zero budget11 one may use reduced depth caps respectively 11,8,6,5,5,5 (the last is harmless even though no even raw product is possible with zero active vertices). Enumerate all d=2..cap and b=3^d-a with b not divisible by3, ternary digit mass <=L congruent L mod2, a>1. For each positive divisor pair u*v=a,u<=v,gcd=1, enumerate h+k=d positive with u<3^h,v<3^k. Require some allocation z_A+z_B<=11-L passing both parity-conditioned raw digit and sharp value caps from state §32 (z0 requires numerator1). Cap table (raw count, value) is odd z0(1,1/3), z2(3,7/9), z3(5,7/9), z4(9,25/27), z5(17,79/81); even z1(2,2/3), z3(4,8/9), z4(6,26/27), z5(10,80/81). These are only necessary caps. With R=3^(d-1), X=3^(h-1),Y=3^(k-1), enumerate every first row
+```
+v x+u y=R, 1<=x<=X,1<=y<=Y
+```
+and retain if the second row L(R-3xy) exists, where L(t)={(i,j):0<=i<=X,0<=j<=Y,vi+uj=t}. All arithmetic is exact small integer arithmetic; no approximate feasibility tests. For pseudocode, loop b in [1,3^d), then divisors u<=sqrt(a) by trial division, h=1..d-1, all allocations of active zeros, x=1..X solving y exactly, and i=0..X solving j exactly. Require integral states and their bounds. The full counts (complement, price+depth partitions, first rows, second-row survivors) are:
+```
+L6   5860   646   319   50
+L7   1639   304   103   55
+L8    338    79    10   10
+L9    120    20     1    1
+L10   116     0     0    0
+L11   120     0     0    0
+```
+No degree assumption or fixed exponent is used. All depth-one cases are already excluded or necessarily binomial by §§17.3,10,15,17,26, since opposing depth<=10. Every binomial factor yields the direct progression of §17.2, with D+1 positions where D divides total d: direct normalized node cost <=D<=11, certainly <= the supplied eleven zero vertices plus positive vertices. Thus no such genuinely improving branch remains at z=11.
+
+For L>=7 there are no non-depth-one second-state survivors at L>=8. At L7, aside from the depth classes (2,2),(2,3),(2,5),(2,6) already closed by §§17.4,13,29, the only survivors are (3,3;10,17),(3,3;1,26),(3,4;10,61), with (depths;numerators) notation up to exchange. In the two equal-depth rows constants sum to1. The first coefficients must both be1; the 2s coefficients vanish from the unit cross. If a next positive exponent t>s occurs, it must be different from2s and has no positive-positive contributions until t, so both coefficients there would have to be1 as well. The two cross terms at s+t then exceed1. Hence both factors binomial. For (3,4;10,61), R=729, first row(9,18) gives R-6xy<0, so §17.18 forces lattice-only support. Its unique states at s,2s,3s are (9,18),(3,6),(5,10). The fourth residual135 has no bounded solution. This closes every L>=7 binary branch.
+
+### L6 remaining rows and symbolic exclusions
+
+The 50 second-state survivors at L6 include 37 depth-one rows. The entire non-depth-one list is:
+```
+(2,3;1,25), (2,4;5,61), (2,4;7,41),
+(2,5;7,103), (3,4;13,55), (2,5;7,95),
+(2,6;7,505), (2,6;1,701), (2,7;7,829),
+(2,7;1,2105), (3,7;13,1513), (2,8;1,6317), (2,9;1,18953).
+```
+Use §§17.13,29 for all (2,3),(2,5),(2,6) rows. For the next four rows the initial unique row and empty L(R-6xy) force lattice support; the necessary prefixes and last residual are:
+```
+(2,4;7,41)       (2,23),(0,15),(1,16)                 78
+(3,4;13,55)      (9,18),(3,6),(5,10)                  135
+(2,7;7,829)      (3,582),(0,189),(3,339)              -1728
+(3,7;13,1513)    (8,583),(2,205),(4,401),(0,141)      11433
+```
+Each last residual has no bounded state; positive cross makes a zero output impossible. For (2,4;5,61) the same lattice criterion holds; the prefix is (3,12),(0,27),(0,0). If a next occupied position t>=4s exists it has first state (3,12), since all older cross terms are confined to <=3s. At s+t the two forced cross terms give residual R-6xy< or > zero but empty L (here R=243, R-6*3*12=27, and 61i+5j=27 has no integral bounded row). Thus none exists, the smaller factor is binomial and the direct replacement applies. These calculations are exact finite coefficient recurrences with no truncation used as an exclusion.
+
+Three L6 rows remain in the general binary zero-budget problem:
+```
+(2,7;1,2105), (2,8;1,6317), (2,9;1,18953).
+```
+Their larger-depth factor constants all exceed25/27 and have odd numerators, so by state §32 each needs at least five active zeros. This consumes the entire available budget 11-L=5; hence the low-depth factor A of constant1/9 has ZERO actual zero-shift vertices, including hidden ones. The exact first rows are respectively (3,246),(3,732),(3,2190), and second rows (2,137),(2,461),(2,1433). Therefore A_s=1, A_(2s)=2/3, and since the first row is unique for each pair, every occupied exponent between s and2s has A coefficient one (no positive-positive pair can sum there).
+
+### New small zero-free obstruction
+
+Let a zero-free reciprocal ternary factor A with <=4 positive vertices be a nonconstant factor of an exposed almost-unit product, with A_s=1 at its least positive exponent s, A_(2s)=2/3, and all occupied coefficients strictly between s and2s unit. Its forest must be connected: two original root factors have pure constants <=1/3 by Newton stripping, and grouping the rest yields the impossible first-coefficient cap2/3+1/9. In the connected tree the root shift is s, its first positive raw coefficient is the product of immediate child constants, and A_s=1 forces all those primitive constants to equal1. Every zero-free raw coefficient is a single reciprocal power. Classify connected positive rooted trees with <=4 vertices:
+- Chains have distinct cumulative support, so coefficient2/3 is impossible.
+- A star with <=3 leaves has all child constants one, so all positive raw terms have unit coefficient and collisions give integers, not2/3.
+- Root with one child and that child with two leaves: fractional terms can only arise below that child. At most two terms can collide, by equal leaf shifts. To sum2/3 both must be1/3, forcing both leaf constants1/3. The earlier position root+child then has coefficient1/9, strictly between s and2s if the collision occurs at2s. This violates the required unit condition; that earlier ideal is unique since every leaf shift is positive.
+- Root with one isolated leaf child and one chain-two child: the only potentially fractional raw terms select the chain child and omit its grandchild, with isolated child optionally selected. Their exponents differ strictly by the isolated child's positive shift. Thus at any weight at most one fractional raw term occurs; all other terms unit, so no coefficient2/3 under coefficient cap1.
+These exhaust the rooted trees. This is a structural obstruction in the supplied reciprocal forest model, not a claim for unrestricted real weights.
+
+At the rank-six dimension-one binary frontier there are seven positive vertices, all shapes in §64 of sizes2+5 or3+4. For the remaining three L6 rows A is the strictly smaller-degree factor by Newton homothety. If A had five positive vertices, the opposite larger factor would have two, and the larger-two-block short-ray theorem §63 forces A binomial, impossible here. Thus A has <=4 vertices and the new obstruction rules it out. All L6 cases at z=11,d_+=6 (not necessarily at greater positive rank) are eliminated.
+
+**Consequence.** After §69's arity exclusion, the final 16 binary shape tuples of rank17 now require outer chain length L in {2,3,4,5}; no L>=6 survives. The general higher-positive-rank problem at L6 retains the three explicitly listed rows. The necessary global D>=17 remains until the remaining shorter chains are resolved.
