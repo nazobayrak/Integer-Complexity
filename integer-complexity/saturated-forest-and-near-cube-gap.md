@@ -4423,3 +4423,80 @@ At positive rank6 and dimension1 the exposed binary tuple has seven positive ver
 Consequently B has <=3 positive vertices. Its at least six positive occupied positions force the full antichain on three roots (every other shape has at most five). An ordinary atom must be a singleton root shift, so two of its weights are s,t, with t>s a nonmultiple. To occupy2s the third root shift is s or2s: a root at t>s cannot combine with another weight >=s to sum to2s, and t itself is not2s. With the third shift s, 3s would be absent because no subset involving the nonmultiple t can give3s. Thus the three root weights are s,2s,t. All eight subset sums are distinct, since within the two layers {0,s,2s,3s} and its translate by nonmultiple t no cross-layer equality is possible. The singleton ideals at s and t have coefficients1/3, and their union at s+t has coefficient1/9. LSM on these two disjoint singleton ideals would require B_0*(1/9)>=(1/3)^2, i.e. B_0>=1, contradiction. This completes both symmetric rank-six exclusions without claiming their general larger-rank nonlattice cases solved.
 
 **Conclusion.** At z=11,d_+=6, the remaining sixteen binary shape tuples of §64 MUST have outer length L=2. All higher arities are already excluded by §69, all L>=6 rank-six modes by §70, L5 by §71, and L3–4 by this section. This is a strict frontier reduction, not complete rank17 closure or a claim of intrinsic numerical lower bounds without the canonical extraction.
+
+
+## 73. Complete length-two binary branch exclusion and global collision rank eighteen (31 December 2026)
+
+**Swarm cross-lane synthesis / pre-commit overlap at `121183ecf7f81bcaa0685824b7332c262eb69c54`.** Inspected all 20 project records (19 ordinary, one Work, zero eligible sends). Read THEORY.md, both topical indexes, canonical asymptotic §§17.2–4,13,18,140–148,159,165, this packet §§60–72, state/feasibility §§28–32, sparse-digit rigidity, fixed-defect ranks and structural reconstruction. Prior §17.148 closes ten-zero branches; §§69–72 reduce rank17 at eleven zeros to a binary L2 root. The strict extension below closes this last L2 case for **all** positive ranks at the eleven-zero budget by direct numerator divisibility and one raw-shape contradiction. The resulting GLOBAL necessary actual collision rank is **D>=18** within the established normalized reciprocal witness model. No fixed numerical target, arbitrary weighted-cost transfer, or larger universal term endpoint is asserted.
+
+### 1. Complete reduction of small active-zero factors
+
+In the ternary L2 almost-unit binary branch put
+```
+c=1-3^-j-3^-d, 1<=j<=d;
+a=3^d-3^(d-j)-1
+```
+in lowest terms. The special pure complement 1/3 is already excluded by §17.141. Otherwise c>=5/9, both strict subunit factor constants are >c and odd in reduced numerator by §17.147. Both are active; their total available active-zero count is nine. The maximal allocations are (2,7),(3,6),(4,5), giving raw product cap195 and d<=98. The sharp odd caps of state §32 apply.
+
+If either factor has at most three active zeros, its constant alpha<=7/9 forces j=1 (otherwise c>=7/9). Total depth d<=3 is canonical §§17.3–4. For d>=4, c>=53/81. A size2 factor has three raw tokens and alpha>5/9, hence two thirds and one remaining reciprocal token:
+```
+alpha=2/3+3^-h, h>=2.
+```
+A size3 odd factor has raw5, root with two one-zero children, and alpha>53/81. Its root primitive must be1/3 (otherwise cap5/9), and neither child can be <=4/9 (otherwise cap17/27). Thus both are2/3 and alpha=7/9, which is already the same displayed constant at h=2. Pure reciprocal scales can only reduce the caps in this argument. Therefore every remaining small-budget case is of the displayed form, and direct numerator allocation needs no factoring.
+
+For d=3..98,h=2..d-1, use a=2*3^(d-1)-1, u=2*3^(h-1)+1. Require u|a, v=a/u coprime to u, k=d-h with 3^(k-1)<v<3^k, and s3(v)<=65 (the largest odd value-count cap of the seven-zero complementary factor). The factor depth boxes yield unique coefficient rows because both constants >1/3. Set R=3^(d-1), X=3^(h-1),Y=3^(k-1). For integer t>=0 solve vi+uj=t by unique i=(t*(v^-1 mod u)) mod u then bounded j=(t-vi)/u (0<=i<=X,0<=j<=Y). Require positive L(R) and nonempty L(R-3xy). Counts:20 coprime divisible rows,12 relaxed price rows,7 first rows,2 second rows:
+```
+(d,h,k;u,v) = (5,2,3;7,23), (47,2,45;7,2532268034186428884551).
+```
+The first is the denominator (2,3) class of §17.13. The second has first and next lattice states
+```
+(2,542628864468520475261)
+(2,77518409209788639323)
+(2,11074058458541234189)
+(1,363334584663567159820)
+```
+The residual R-6xy=2351391746030255392797 has no bounded row, forcing lattice-only support by §17.18. The fifth residual4523489212255557470154 is also impossible, with positive cross. Thus all cases having a factor with <=3 active zeros are excluded.
+
+### 2. Remaining allocations: odd four-zero factor
+
+Otherwise the active-budget pair is dominated by (4,5), raw product cap9*17=153 and d<=77. Let alpha be the four-zero factor, beta the other, both >c. Sharp caps give alpha<=25/27, beta<=79/81. Hence j>=3 impossible. For j=2 and d>=4, c>=71/81; odd four-zero raw-count possibilities are5 (unary chain),7 (size2+1),9 (three size1 children). The latter two have caps23/27 and17/27 (state §32), so only five raw tokens. To exceed71/81, a five-token sum must have exactly two thirds and at least two ninths: at most one third gives <=7/9, while two thirds and at most one ninth give <=23/27. The strictly subunit constant is therefore
+```
+alpha=8/9+3^-h, h>=3.
+```
+For d=4..77 and h=3..d-1 test a=8*3^(d-2)-1, u=8*3^(h-2)+1, exact divisibility and coprimality, k=d-h, v=a/u, depth box, s3(v)<=17 and beta<=79/81. There are10 coprime divisibilities,1 price row,0 first rows. d<=3 is already canonical total-depth rigidity. Thus j=2 excluded.
+
+It remains j=1 and d>=4, c>=53/81. The raw9 four-zero factor is impossible by its cap17/27. For raw7, its structure is one primitive b plus the product of a two-active-zero constant x (three reciprocal tokens, possible unit) and a one-active-zero constant y (two reciprocal tokens, <=2/3), times a possible additional reciprocal scale. If b<=1/9, a nonunit x gives <=17/27; x=1 with y<=4/9 gives <=5/9; scale<1 gives <=1/3. Thus only x=1,y=2/3, scale1 remains, giving alpha=2/3+b, already excluded in part1. If b=1/3 then scaled xy>26/81, so scale1. With x=1, y must contain a third, giving alpha=2/3+3^-h or the forbidden unit. For strict-subunit x:
+- y<=10/27 gives xy<=70/243<26/81.
+- y=4/9 forces x>13/18, hence x=7/9; alpha=55/81.
+- y=2/3 forces x>13/27. If its three-token constant has one third, only x=5/9 can exceed this strict threshold, giving alpha=19/27. If two thirds, x=2/3+3^-r,r>=2, giving alpha=7/9+2/3^(r+1). No other x qualifies.
+This exhausts raw7, including possible internal unit constants.
+
+For raw5, the chain sum has exactly one or two thirds. One third and at most two ninths would give <=17/27; hence with one third it has at least three ninths, giving alpha=2/3+3^-h, already excluded. With exactly two thirds it has the form
+```
+alpha=2/3+3^-i+3^-j'+3^-h, 2<=i<=j'<=h.
+```
+If all three deeper tokens coincide, carry them into one, reducing to the already excluded size2 constant or to a unit. Otherwise their greatest depth h is also the reduced denominator depth (one or two, not three, tokens at depth h), h>=3 or h=2 with all three equal already removed. This gives a complete direct enumeration with no factorization of the large complement numerator.
+
+For clarity the candidate families in the last case are exactly
+```
+alpha=55/81, 19/27, 7/9+2/3^h (h>=3);
+alpha=2/3+3^-i+3^-j'+3^-h (2<=i<=j'<=h, h>=3, not all equal).
+```
+Use d=4..77, h<d, a=2*3^(d-1)-1, the exact reduced numerator u of alpha, v=a/u and k=d-h. Require coprime divisibility, prime-to3 reduced depth boxes and beta<=79/81, s3(v)<=17. Deduplicate identical (u,h) within each d BEFORE testing. This gives1,423,722 candidate constant/depth pairs,18 coprime divisibilities,5 price rows,5 first rows and3 second rows:
+```
+(d,h,k;u,v)
+(5,3,2;23,7)
+(16,3,13;23,1247731)
+(20,5,15;167,13919299).
+```
+The first is canonical (2,3). In the second the first (3,461118), second (6,117933), empty residual L(R-6xy) force lattice support, and third residual4987386 is impossible. The last row is excluded even before further coefficient analysis: s3(13919299)=17 (digits 222012011200121). A five-active-zero odd root can reach17 raw tokens only with FOUR size1 children, since the other size partitions give at most13,11,9,7. Such a constant cannot exceed 1/3+(2/3)^4=43/81, whereas beta=13919299/3^15>43/81. With fewer than five active zeros the raw cap<=9 is insufficient. Thus the last relaxed row is not a possible supplied constant state. This is why separate raw-count and value maxima must not be treated as a jointly attained envelope.
+
+**Replay details.** All three enumerations above use integer powers of three (arbitrary precision), exact remainder and gcd/extended Euclid, digit mass by repeated division by3, and exact row inversion (never search all numerator magnitudes). For the raw7 enumerate u=55,h4; u=19,h3; and u=7*3^(h-2)+2 for h=3..d-1. For raw5 enumerate h=3..d-1, i=2..h, j'=i..h, skip i=j'=h, u=2*3^(h-1)+3^(h-i)+3^(h-j')+1. For both families discard u outside (3^(h-1),3^h) or divisible by3 before deduplication. Use inverse residue for the first and second row; all constants exceed1/3, so bounded states are unique. These are symbolic complement/shape families with finitely bounded reduced depths, not tests of any fixed numerical integer-complexity target.
+
+### 3. Rank enlargement and scope
+
+Combining §69 (all higher arity), §70 (rank-six L>=6), §71 (L5) and §72 (L3–4 at rank six), the only prior rank-seventeen possibility was a dimension-one L2 binary exposed branch with seven positive vertices and eleven zero vertices, one of sixteen residual shapes in §64. Parts 1–2 above rule out L2 at this budget without using its positive vertex bound. The ten-zero theorem and the positive-rank-six obstructions of §§60–63 imply D=z+d_+>=17 and identify equality only at z=11,d_+=6. Equality is now impossible. Hence
+```
+D >= 18
+```
+for every genuinely improving fractional reciprocal ternary witness subject to the canonical extraction and actual-collision hypotheses of §§39–60. This is the strengthened unconditional necessary COLLISION-RANK barrier within that model; it is NOT an intrinsic lower bound on integer complexity for arbitrary n, and not a proof of the unrestricted normalized support equality. Higher-positive-rank L3 symmetric or L6 modes may still coexist with eleven zeros, and twelve-zero smaller-rank branches are not addressed. The next rank18 frontier consists of (z,d_+)=(11,7),(12,6); other rank allocations already lie above18.
