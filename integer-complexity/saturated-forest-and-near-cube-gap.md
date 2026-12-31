@@ -3567,3 +3567,81 @@ Exact quadratic replay (ten numerator rows; only one candidate lies in [0,1], an
 ```javascript
 console.log((()=>{let rows=[];const gcd=(a,b)=>b?gcd(b,a%b):a<0n?-a:a;for(let L of [3,4])for(let D of [3,9]){if(L===4&&D===9)continue;for(let u=1;u<D;u++)if(u%3){let S=0n,T=0n;for(let j=0;j<=L;j++)T+=BigInt(j+1)*BigInt(-u)**BigInt(j)*BigInt(D)**BigInt(L-j);for(let j=0;j<=L+2;j++)S+=BigInt(-u)**BigInt(j)*BigInt(D)**BigInt(L+2-j);let n=(BigInt(D)**2n+BigInt(u)**2n)*T-S,d=BigInt(D*u)*T;if(d<0n){n=-n;d=-d}if(n>=0n&&n<=d){let g=gcd(n,d);n/=g;d/=g;let q=d;while(q%3n===0n)q/=3n;if(q===1n)throw Error('quadratic survivor')}rows.push([L,D,u,String(n),String(d)])}}return rows})());
 ```
+
+
+## 60. Grouping reserve, corrected zero-rank bound, and exact literal-token scale-lift budget (31 December 2026)
+
+**Exact-state cross-packet reconciliation and overlap audit at `55613ac29e3efb8218ff04d9f9548f02413ed7e9`.** Checked THEORY.md, both topical indexes, this packet §§39–42,46,52–59, state/feasibility §30, canonical asymptotic §§16.1–3,17.109,128–131,145–148,153,159,164,166–168, sparse-digit chambers, fixed-defect ranks, first-collision/reflection and digit/shell map. **Important source correction:** earlier §§39–59 used the eight-zero theorem §17.145, giving z>=9. The canonical result already advances through nine zeros in §17.146 and **ten zeros in §17.148**. Its full exact constant-state/branch proof applies to the same normalized reciprocal ternary forest; the operative necessary condition is z>=11. Reusing this stronger existing theorem is not a new eleven-zero exclusion. The new deductions are an all-arity grouping reserve, the joint rank/zero barrier, and an exact scale-lift DP that distinguishes reciprocal-token budget from actual paid addend budget. The earlier unrestricted paid-budget39 theorem (§17.109) must NOT be silently recast as a node-count39 theorem for arbitrary reciprocal-token forests; free normalization with independently chosen primitive depths is a relaxation of feasible integer leading scales. This audit preserves both results and makes their interface explicit. No numerical target solving.
+
+### Every exposed child pays the two-factor reserve
+
+Let a normalized ternary exposed almost-unit product H=product_{i=1}^k F_i have common Newton dimension t>=2, every constant strictly subunit and each child represented by a positive-skeleton forest as in §40. Let a_i=r_i−t be its restricted internal kernel dimension in the actual local coordinate quotient.
+
+For any child i, group the other k−1 factors into G_i. Both F_i and G_i are positive monic rational polynomials with subunit constants. Their coefficients are <=1: any group coefficient occurs as a contribution to H when the other factor chooses its leading monomial. The grouped support uses the disjoint union of the positive skeletons, and the same pointed quotient, since any internal equal-weight support difference is also a global child-product difference by adjoining the other factors' empty ideals. Canonical §17.159 gives homothety with ordered distinct positive lengths for this two-factor grouping; equality of two complementary group depths would contradict the distinct positive depth-subset-sum theorem (§17.159 part2) in dimension at least two. Thus each grouping satisfies the two-factor hypotheses.
+
+The smaller and larger ternary children both have internal kernel rank at least t by state/feasibility §30, combining the rank descent of §57 and the planar rank-one exclusion of §59. Apply this to the single-child side of each grouping separately, regardless of which side is smaller. Hence
+
+    a_i >= t  for every i,
+    d_loc=(k−1)t+sum_i a_i >= (2k−1)t.                           (1)
+
+This is uniform in arity and stronger than §42's earlier capped-arity thick-ray count or the all-star restriction of §55. In arbitrary odd radix the smaller reserve t−1 from §57 and the larger reserve t are still available for each grouping, and give the weaker uniform d_loc>=(2k−1)t−k. In ternary the improved planar theorem removes that loss. No analogous distinct-depth grouping assertion is made for t=1.
+
+### Correct global necessary total collision rank
+
+In a normalized reciprocal ternary unit forest, recursively strip integral unit products and positive-unit roots, and collapse unary zero chains ending at positive roots exactly as in §40. If the remaining exposed unit components all have direct realizations at no greater token-node budget, reassembly does also. Therefore a genuinely cheaper fractional witness has at least one exposed branching unit component not so replaceable. Use z_loc for that component's zero count, r for its positive count, t for its actual positive-quotient Newton dimension and d_loc=r−t. Its actual full rank is D_loc=z_loc+d_loc by §39, embedded in the full forest's actual rank D=z+d_+.
+
+By canonical §17.148 (complete ten-zero elimination), z_loc>=11, not merely nine. Section 54 excludes positive collision rank <=5. Thus d_loc>=6 and
+
+    D >= D_loc >= 11+6 = 17.                                    (2)
+
+In the higher-dimensional exposed case (1) gives D_loc>=11+(2k−1)t; for k>=3 and t>=2 this already means D_loc>=21. The surviving planar rank-six allocation remains (2,2); the dimension-one rank-six cases remain. The global barrier (2) is a rigorous cross-packet strengthening of the older D>=15 claim without purporting to exclude either rank-six case independently.
+
+### Exact scale-lift budget for a fixed reciprocal-token forest
+
+There are two different budgets. The declared normalized reciprocal grammar of §17.128/130 counts q primitive token nodes with independent normalized b_v=3^(-j_v), j_v>=0. A particular integer-power-leading-scale lift using one literal reciprocal addend at each of those fixed nodes must also honor integrality and nondecreasing actual leading scales. This is an exact additional state, not implicit in an arbitrary coefficient-cap check.
+
+Let E_v denote the nonnegative integer exponent of 3 in the actual leading coefficient at node v. Ignoring exterior monomial degrees as in the normalized reduction, powers of three may be multiplied on the selected branch before its addend. Then the necessary and sufficient local conditions for this *fixed skeleton, split-token* lift are
+
+    E_v >= j_v,   E_v >= sum_(children u) E_u.
+
+The first makes the actual integer addend 3^(E_v−j_v), the second allows the product of actual child leading coefficients to be increased to 3^E_v by a nonnegative radix multiplier. Conversely those choices and the original shift give the desired normalized polynomial after dividing by the chosen leading scale. The exact paid addend charge is
+
+    C(3^delta) = 1 if delta=0, and 3*delta if delta>=1.
+
+This is the ordinary known integer complexity of a power of three, not an approximation, using C(1)=1. Multipliers used for leading scale are accounted for by the usual leading-coefficient contribution, not charged as constant additions. The paid-addend charge is nondecreasing in E_v. Therefore the simultaneous least scales
+
+    e_v = max(j_v, sum_(children u) e_u)                           (3)
+
+obtained bottom-up minimize every node's paid charge, since any feasible E_v>=e_v by induction. There is no benefit to raising a child's scale in this fixed skeleton. The minimal paid budget for these split-token lifts is exactly
+
+    b_lift = sum_v C(3^(e_v−j_v)) = q+epsilon,
+    epsilon=sum_(v: e_v>j_v) [3(e_v−j_v)−1].                     (4)
+
+In particular epsilon=0 iff j_v >= sum_(children u) j_u at every node, and each nonzero overhead term is at least two. This is a linear-size exact dynamic program with integer labels. It can be used as a failure certificate for a prescribed paid-budget bound on this literal-token skeleton; it does not minimize over regrouping several addends into a larger integer correction or replacing/changing the normalized skeleton. Such regrouping may have lower cost than the split-token lift and requires its own state. Nor does it claim unrestricted intrinsic polynomial or numerical complexity equals (4).
+
+A simple limiting example is the two-node shifted chain with child primitive 1/3^5 and parent primitive 1/3. It costs two reciprocal tokens in the declared grammar, but has least scales 5,5 and paid addend budget 1+C(3^4)=13 in this fixed split-token lift. One must not use a paid-addend screen on that declared node count.
+
+### Paid-budget and rank can now be safely intersected
+
+For an exposed unit component with q=z_loc+r=D_loc+t and a fixed split-token lift which would strictly improve its direct cost, the paid budget b_lift>=40 by canonical §17.109's completed **paid normalized budget39** theorem. Under the extraction hypotheses of the canonical ordinary polynomial grammar, that theorem resolves all first fractional splits through paid budget39; it does not exclude smaller arbitrary reciprocal-token counts. Applying (4) gives the exact necessary joint screen
+
+    D_loc+t+epsilon >=40.
+
+Combine with z_loc>=11, (1) and (2). For t>=2, k>=2,
+
+    D_loc >= max(17, 11+(2k−1)t, 40−t−epsilon),
+    2k D_loc+(2k−1)epsilon >= 40(2k−1)+11.                     (5)
+
+For t=1 the necessary budget inequality is D_loc+epsilon>=39, along with D_loc>=17. Thus the all-arity joint bound 4D_loc+3epsilon>=131 holds for genuine improving **split-token lifts** (for t=1 it follows from 3(D_loc+epsilon)+D_loc>=117+17). This does not use a false bound on q independent of epsilon.
+
+For zero-overhead lifts we can make a further exact refinement. With epsilon=0, (5) already gives D_loc>=33 at k=2 and D_loc>=36 for k>=3; t=1 requires D_loc>=39. If D_loc<=34 then necessarily k=2, and (D_loc,t,b_lift) is one of (33,7,40), (34,6,40), (34,7,41). The smaller child's r_A>=2t>=12 by (1). At paid budget40 the only unresolved groups *without using a term-count cap* from canonical §17.153's all-ratio screen are (3,5;23,151),(3,5;14,187),(3,5;10,233),(3,5;22,155), with smaller paid budget x<=10. At paid budget41, §17.166 part2's twelve pre-term-cap groups have maximum smaller factor budget x<=11 (read the maximal-x column before any term-cap mass filtering). Every retained positive vertex costs at least one addition in a zero-overhead lift, so x>=r_A, contradicting these peak upper bounds. Therefore
+
+    D_loc >=35 for every genuinely improving zero-overhead split-token lift.    (6)
+
+All uses of the budget40/41 peak lists above precede the later term-count cap and so do not assume <=42 or43 terms. In the arbitrary reciprocal-token setting, only (1)–(2) apply unconditionally. In particular (6) is **not** a global minimum rank35 for arbitrary forest witnesses. The distinction is important for future automated searches: retain epsilon as a paid-lift state, or use the declared-only bound when no paid-lift model is given.
+
+**Exact controls.** For 1,200 random fixed reciprocal forests through six vertices, primitive denominator exponents 0..5, independently computed every feasible finite leading-scale state with child-scale sum knapsacks, versus the least-scale formula (3). All 48,927 states' per-subtree minima (4,161 subtrees) agreed with the minimal scale lift; 602 forests had zero overhead and 598 positive overhead. Independently enumerated the integer constraints (5) and the pre-term-cap peak checks for several overhead caps. Necessary low-rank floors for overhead caps 0,2,4,5,8,12,16,20,24 are respectively 35,33,31,30,27,24,21,18,17. These are relaxed necessary floors, not attainment or a numerical target computation; for each candidate D below the floor t is bounded by (5). Replay:
+
+```javascript
+console.log((()=>{let seed=12387;function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n}let fixtures=0,states=0,zero=0,nonzero=0,totalE=0,controls=0;for(let z=0;z<1200;z++){let n=1+rnd(6),p=Array.from({length:n},(_,i)=>rnd(i+1)-1),j=p.map(()=>rnd(6)),N=j.reduce((a,b)=>a+b,0),E=Array(n),cost=Array(n),dp=Array(n);for(let i=n-1;i>=0;i--){let C=p.map((v,k)=>v===i?k:-1).filter(k=>k>=0),q=C.reduce((s,k)=>s+E[k],0);E[i]=Math.max(j[i],q);let delta=E[i]-j[i];cost[i]=(delta?3*delta:1)+C.reduce((s,k)=>s+cost[k],0);let K=Array(N+1).fill(Infinity);K[0]=0;for(let c of C){let T=Array(N+1).fill(Infinity);for(let a=0;a<=N;a++)for(let b=0;a+b<=N;b++)T[a+b]=Math.min(T[a+b],K[a]+dp[c][b]);K=T}let m=Infinity;dp[i]=K.map((a,e)=>{m=Math.min(m,a);return e<j[i]?Infinity:m+(e===j[i]?1:3*(e-j[i]))});if(Math.min(...dp[i])!==cost[i]||dp[i][E[i]]!==cost[i])throw Error('lift min');states+=N+1}let r=p.map((v,i)=>v<0?i:-1).filter(i=>i>=0),g=r.reduce((s,i)=>s+cost[i],0),min=r.reduce((s,i)=>s+Math.min(...dp[i]),0);if(g!==min)throw Error('forest');fixtures++;controls+=n;if(g===n)zero++;else nonzero++;totalE+=g-n}let tab=[];for(let cap of [0,2,4,5,8,12,16,20,24]){let lower=100;for(let D=17;D<50;D++)for(let t=1;t<=40;t++){if(t>=2&&D<11+3*t)continue;for(let e=0;e<=cap;e++){if(e===1||e===3)continue;let b=D+t+e;if(b<40)continue;if(t>=2&&b===40&&2*t>10)continue;if(t>=2&&b===41&&2*t>11)continue;lower=Math.min(lower,D)}}tab.push([cap,lower])}return{fixtures,states,controls,zero,nonzero,totalE,tab}})());
+```
