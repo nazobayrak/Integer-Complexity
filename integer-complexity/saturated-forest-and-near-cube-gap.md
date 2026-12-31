@@ -5244,3 +5244,87 @@ Replay on the 120 forests yields 6097 unordered two-block face pairs with empty-
 At z=11, the only binary constant families that can remain nonreplaceable are the two symmetric L3 pairs (5,6;242,487),(6,7;728,1459) from §72–74. In particular the three L6 pure low-depth residuals of §70 were also excluded by the stricter exact min-price test in §79 even at six active zeros, so cannot affect the eleven-zero lane. The symmetric proof in §72 shows that a one-dimensional normalized reciprocal realization of either pair needs >=8 positive vertices irrespective of zero budget (first/second both positive, nonlattice unit/fractional slots); same proof for the larger symmetric list of §82. For any two independent origin rays of a planar realization, restrict both factors to the rays via state §30 with constants and grammar preserved. Each ray has >=8 free positive blocks across the two factors. By §62 disjoint raw face spans, these sum to <= total positive vertices r. Thus r>=16, and planar local positive rank >=14 for such a symmetric pair. In particular at z11,d_+=8 (r=10 in dimension2), impossible. Higher Newton dimensions cannot occur there by §60's d_loc>=3t, and arity>=3 in planar requires >=10. At rank19's z13,d_+=6 allocation all planar modes are already excluded by §63. For z12,d_+=7, parts1–3 reduce the planar mode to the B size5, A size4 unmatched-coordinate geometry. Dimension-one and that remaining geometry stay open. Global necessary D>=19 is unchanged.
 
 No numerical instance tests or claim of full planar rank-seven closure are made. The novel binomial-constant theorem and complementary rank-seven exclusion both hold independently of zero budget.
+
+
+## 85. Complete eleven-zero positive-rank-eight exclusion by four-vertex laminar profiles (31 December 2026)
+
+**Swarm cross-lane synthesis / existing-idea audit at `ea245ad7c29301997c636abd5417f7c11e12c981`.** All 20 existing project records inspected (19 ordinary, one Work, zero eligible sends). Checked THEORY.md, both topical indexes, canonical asymptotic §§17.140–148,159,165,168, saturated-forest §§42,63–64,66,72–74,79,82–84, exact state/feasibility §28–30, structural-divisibility-and-reconstruction and weighted normal form. Section 72 excludes the symmetric L3 pair with a <=3-vertex side; §74 transfers it through the two-ray face argument; §79 excludes the three old pure L6 pairs by exact min-price; §84 removes the eleven-zero rank-eight planar case. The new strict extension proves that neither symmetric pair has a side with exactly FOUR positive vertices, using complete one-parameter ideal-weight geometry and sound relaxed interval feasibility under laminar interactions. The remaining profiles have exact symbolic contradictions. This closes the entire (z=11,d_+=8) allocation at actual rank19, not the remaining z12/13 allocations. No fixed numerical target.
+
+### Mandatory profile and full geometry screen
+
+For z11, all constant/profile modes except the two symmetric cases of §72 are already impossible or replaceable (the old L6 pure triples of denominator pairs fail the exact price bound of §79). Write h=5 or6, k=h+1, u=3^h-1, v=2*3^h+1; factors A,B have constants alpha=u/3^h,beta=v/3^k. Their lattice rows fail as previously proved. Let s be first positive exponent and t>s first nonmultiple of s. The first three lattice slots, the first nonlattice slot, and its mixed sum force the following coefficients:
+```
+slot      0        s       2s       3s             t     s+t     top
+A         alpha    1       2/3      5/9 or 2/9     1     1/3      1
+B         beta     1/3     2/9      5/27 or 2/27   1/3   1/9      1
+```
+The choice at3s is coupled between factors; for each small factor allow both values. The six positive positions are distinct (top separate because s+t and3s are fractional, and top is strictly largest; t,s precede s+t). By §72 neither side can have <=3 positive vertices.
+
+Suppose a side C has exactly four positive vertices. Denote its first atom mass at s,t by R (R=1 or1/3), and constant gamma<1. As in §66, if no root component contributed at both atoms, the distinct-root pair sum and LSM would give gamma*C_(s+t)>=R^2, whereas C_(s+t)=R^2 and gamma<1. Thus some shared component contributes at s and t. Choose a raw ideal S representing s in that component; it is a singleton root because all coordinate weights strictly positive. Choose a raw ideal T representing t in the same component, containing S; t is an atom and cannot be a sum of labels from distinct components. Choose labels X,Y,G representing 2s,3s,s+t. All five distinct and none the full ideal (monic full label is later). Their indicator row vectors are denoted by the same capital letters. Normalize s=1; the necessary exact weight equations are
+```
+S*w=1, (X-2S)*w=0, (Y-3S)*w=0, (G-S-T)*w=0.
+```
+Enumerate every parent-before-child labelled four-vertex forest (24), every ideal, every shared-component S,T, and distinct X,Y,G not full. Gaussian elimination over rationals gives 3262 consistent systems: 2808 with no parameter and454 with one free parameter. No dimension>=2 system survives the linear consistency check. No assumption of generic coordinate weights occurs.
+
+For clarity, the complete geometry replay procedure for each of these systems is:
+```
+solve integer RREF (normalize each eliminated row by gcd and sign);
+write w_i=(a_i*x+b_i)/D with a common positive integer D;
+for zero-dimensional systems set all a_i=0 and x=0;
+for one-dimensional systems:
+  enumerate all rational crossings of affine raw-ideal weights and
+  individual coordinate weights, including the empty ideal weight 0;
+  test each crossing and each open interval between adjacent crossings
+  (including the two unbounded intervals).
+keep only cells with all w_i>0, least positive position S*w=1,
+  T*w>1, and the five mandatory positions earlier than full;
+t must be noninteger; each ideal weight strictly below t is integer.
+```
+The last condition in an open interval is an exact one-parameter congruence test, not an irrational sampling shortcut. If all earlier labels have constant weights, check integrality directly and require t either varying or already constant noninteger. Otherwise choose one earlier affine label (a*x+b)/D with a!=0 and set it to integer n, so x=(D*n-b)/a. Each remaining earlier integer condition and t nonintegrality is now a linear congruence modulo abs(a)*D. Check every n residue and whether that arithmetic progression hits the open interval, by integer lower/upper bounds. In each feasible cell the support order and all coincident raw-ideal fibers are constant. A representative midpoint is used only to derive these fibers, not as proof of the congruence condition. At isolated crossings test the exact assigned rational weights. Keep fiber partition, ordered fibers, forest and seven mandatory slot indices, deduplicating identical geometry. These yield 93 feasible zero-parameter records and1308 one-parameter point/interval records, or **658 distinct fiber geometry patterns**. (All endpoints, order tests and interval arithmetic are on integer ratios, with small integer coefficients; no tolerance is used.)
+
+### Sound coefficient interval rejection with laminar equalities
+
+Use the exact finite formal ideal coefficient table c(I) on the four-vertex skeleton, before collecting coincident weights. Every c(I)>0 and <=1 by positive leading-unit transport. Assign raw coefficient interval [0,1] to each ideal; enforce each prescribed fiber total from the displayed profile and upper1 for other occupied fibers. Enforce c(full)=1. Use the following necessary inequalities/equalities, each allowing a relaxed arbitrary-real coefficient state:
+1. All log-supermodular inequalities c(I)c(J)<=c(I intersect J)c(I union J) (§42).
+2. For a fixed occupied root set, c(I) cannot decrease when a nonempty component's ideal is replaced by that component's full ideal. Indeed §66's root-profile identity isolates the normalized inner component, whose full leading coefficient is1 and every raw coefficient <=1 by the normalized subtree leading-unit cap. This inequality makes no claim of monotonicity for intermediate nested ideals.
+3. For two pairs of raw ideals, if the unordered pairs of occupied root sets agree, and the per-component unordered pairs of internal ideals agree, the products of their coefficients agree by §66's factorization. Group pairs by this exact signature; choose one representative and use equality in both inequality directions.
+4. For any group of exactly three siblings i,j,k (ancestor mask A0), branch over the possibly nested pair i,j; the other two pairs have the same interaction strength by the laminar hierarchy of state §28. Write a,b,c for the ideals A0+i,A0+j,A0+k, ab,ac,bc,abc for corresponding unions, and write c(label) for coefficient. Enforce
+```
+c(ac)c(b)=c(bc)c(a)
+c(abc)c(a)=c(ab)c(ac)
+c(abc)c(b)=c(ab)c(bc)
+c(ac)c(b)<=c(ab)c(c).
+```
+All three choices of outsider k are allowed; if there is no strict nested pair any choice works. In four vertices the full antichain has already failed the shared-atom test, so sibling groups have size<=3. This does not assume a particular unknown numerical cluster strength.
+
+For an exact inexpensive interval implementation use fixed scale S=10^12, integer lower endpoints rounded down and upper rounded up for every prescribed rational. For any fiber with sum in [l,u], tighten each raw term lower by l minus the sum of other uppers, and upper by u minus the sum of other lowers. For every inequality c_i*c_j<=c_k*c_l, reject if lo_i*lo_j>hi_k*hi_l. Tighten hi_i<=ceil(hi_k*hi_l/lo_j) if lo_j>0, similarly hi_j; tighten lo_k>=floor(lo_i*lo_j/hi_l) if hi_l>0, similarly lo_l. Equalities use both directions. Apply 2 directly to upper/lower endpoints. Reject a raw interval with lower>upper or upper<=0; all forced unit raw labels must have nonempty intersection (§53). Reiterate until unchanged, rejecting only a violated necessary interval. An iteration cap of100 is permitted only to RETAIN undecided cases (no survivor here hit the cap). Increments use integer exact product and directed division, so these relaxed intervals cannot exclude an actual admissible coefficient. This replay uses no numerical solver, approximate factorization or unproved sufficiency of LSM.
+
+Measured exact rejection counts, identical for h5 and h6:
+```
+small side, 3s choice      fiber rejection  LSM/laminar rejection  retained
+A, 5/9                         260                 389               9
+A, 2/9                         127                 531               0
+B, 5/27                        150                 499               9
+B, 2/27                        136                 522               0
+```
+Each of the nine retained patterns has singleton fibers throughout: six labelled reorderings of one rooted three-leaf star pattern, and three reorderings of one rooted chain-child plus leaf pattern. These counts are for each h and side, hence 36 surviving relaxed records across all eight tests. No disconnected forest, no collision fiber, no low third-coefficient branch remains. Reproduction can retain all interval candidates until the following exact final contradictions.
+
+### Final profiles: both exact contradictions
+
+Let R=C_s=C_t, so R=1 for A or1/3 for B.
+
+**Three-leaf star.** The only retained slot labelling up to permutation has root at s, one child a adding t-s, child b adding 2s-t, child c adding t. To avoid confusing labels with shifts use root-selected base notation: a,b,c are child-selected ideals; c(a)=R,c(b) unknown,c(c)=R/3; c(ab)=2R/3,c(bc)=5R/9,c(ac) unknown,c(abc)=1; base coefficient R. These incidences are exactly the six labelled survivor patterns (all raw labels distinct). Within this sibling group K_ab=(2/3)R/c(b), K_bc=(5/3)R/c(b), so K_bc>K_ab. State §28's three-sibling laminar law forces K_ac=K_ab with nested pair bc. Now c(abc)c(b)=c(ab)c(bc), giving c(b)=10 R^2/27. The equality K_ac=K_ab gives c(ac)c(b)=c(ab)c(c); hence
+```
+c(ac) = (2R^2/9)/(10R^2/27) = 3/5.
+```
+This is inadmissible in Z[1/3]. In the interval replay, all 24 such records across both h and sides enclose c(ac) within 4e-12 of3/5 for A or 6e-12 for B, and the Newton ternary grid contains no value there. The exact identity, not rounding, is the exclusion. (For the star label c above its shift is t since its root-plus-label occupies s+t.)
+
+**Root with chain child and isolated leaf child.** The only retained slot assignment has primitive weights (s,s/2,s/2,3s/2), where the two s/2 are the chain child and grandchild. The root is s, the chain prefix occupies t=3s/2, chain-full 2s, root-plus-leaf s+t=5s/2, root-plus-prefix-plus-leaf 3s, and full has leading unit at 7s/2. All six positive positions singleton. Selecting the leaf leaves the chain component's full/prefix ratio invariant by the local state §28 formula (ancestor root already hit, same occupied sibling frontier; changing its inner ideal does not affect the leaf interaction). Hence
+```
+C_(2s)/C_t = C_full/C_(3s).
+```
+But the left is (2R/3)/R=2/3 and the right is 1/(5R/9)=9/(5R), incompatible. All twelve remaining relaxed records (three labelled shapes, two h, two sides) are therefore excluded. This is a same-component exact multiplicative ratio contradiction, not a borrowed independent-child assumption.
+
+### Rank consequence
+
+The finite proof establishes that any one-dimensional realization of either symmetric L3 family must have >=5 positive vertices in BOTH factors. At z=11,d_+=8 and dimension1, r=9, so impossible. At dimension2 the earlier two-ray reserve (§84) already forces r>=16 (indeed with this stronger one-dimensional bound each ray needs >=10, so r>=20); t>=3 impossible by §60 at d_+=8. Thus the eleven-zero lane at actual D=19 is completely closed. Only (z,d_+)=(12,7),(13,6) remain to test for rank19. The global necessary D>=19 theorem is unchanged; no claim is made about unrestricted intrinsic integer complexity.
