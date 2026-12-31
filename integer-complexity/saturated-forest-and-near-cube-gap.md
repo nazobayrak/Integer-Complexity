@@ -2964,3 +2964,87 @@ function check(F){let{p,w,b,g}=F,n=p.length;if(n>14)return;let pos=w.map((a,i)=>
 let fixtures=0,rawIdeals=0,classes=0,totalRank=0,activeCount=0,components=0,sharp=0,rank1=0;for(let t=0;t<2500;t++){let F=unit(rnd(4));for(let j=0;j<rnd(4);j++){F=product(F,unit(rnd(4)));if(rnd(2))F=wrap(F)}check(F)}return{fixtures,rawIdeals,classes,totalRank,activeCount,components,sharp,rank1}})());
 ```
 
+
+
+## 51. Complete rank-two rational branch classification and unbounded reciprocal prices (31 December 2026)
+
+**Literature synthesis / overlap audit at `bb5bce0b296c7aec34c9c1f4532476ad16b45157`.** Checked THEORY.md, both topical indexes, this packet §§20–25,37–50, canonical asymptotic proof §§17.130–145,159,168, state/feasibility §§28–29, sparse-digit-chambers-and-cube-rigidity, and the separately indexed rank-two-at-even-roots-and-the-price-of-halving (its two-bit Fourier rank is a different object). Prior rank-two separated RAW unit-token carry classifications are not the current collected positive-skeleton rank. Section 40 forces a rank-two exposed branch into dimension one, §49 prices the reciprocal equal pair, and §50 gives exact active-component decomposition. **Strict extension:** classify all rank-two rational stopped branches, solve their complete coefficient systems, and obtain all-radix bounded-depth exact optimization with no supplied zero budget; base-three prices are closed explicitly. [Altman, Representing Numbers of Bounded Defect](https://arxiv.org/abs/1603.06122) and [Altman–Arias de Reyna](https://arxiv.org/abs/2111.00671) supply the low-defect expression and stable complexity context. They do not claim the present supplied-skeleton primitive-menu classification; this distinction matters because unrestricted direct support may be cheaper. No fixed numerical target solving.
+
+### Exactly three possible rank-two stopped cores
+
+Work in the rational normalized whole-unit grammar of §50. A stopped branch of ACTUAL positive rank2 must have t=1 and r=3 by §40 (dimension >=2 requires rank>=4). It has at least two positive skeleton roots, so the only forests are a three-vertex antichain or a two-vertex chain plus an isolated root. Classify the equal-weight relations explicitly:
+
+- Three positive antichain weights sorted a<=b<=c: an equal-weight pair of distinct subsets, after removing common coordinates, is either equality of singleton weights or one singleton equal to the sum of the two other weights. Two independent relations require either (a,a,a) or (a,a,2a). In particular a single pair of equal LARGE weights and a smaller positive singleton cannot produce a second relation.
+- Chain root of weight u, its child of weight v, and isolated root of weight w: the only possible repeated positions between nonempty distinct ideals in the list u,u+v,w,u+w,u+v+w are u=w, u+v=w, or v=w. Two independent such relations are possible only for u=v=w. This indeed has actual rank2.
+
+Now use the canonical collapsed hierarchy: a stopped root-frontier cluster contains all its skeleton roots, with at most one nested proper two-element cluster when there are three roots. Each effective positive primitive is its top-hole coefficient; every one is subunit in these three cores. The following are **complete** coefficient equations, with variables denoting collapsed primitive constants, not necessarily individual reciprocal nodes.
+
+**Type C: equal-weight chain plus root.** Let p be the chain child's primitive, q the isolated root's primitive, and r the chain root primitive. The only branching zero has primitive z. The two interior unit-coefficient equations and constant equation give exactly
+
+    p+q=1,
+    r=1−pq,
+    z=1−qr.
+
+Thus free 0<p<1, q=1−p. All four primitives are positive and <1, every occupied coefficient is one, and the support is 1+X^a+X^(2a)+X^(3a). There is no other nontrivial frontier on these roots.
+
+**Type H: antichain (a,a,2a).** The unit coefficient at degree3a says the two light-root primitives p,q satisfy p+q=1. Without a nested pair, or with the two light roots as the nested pair, the degree-a coefficient would be r(p+q)=r<1, where r is the heavy-root primitive. Hence the proper nested pair must join the heavy root with one light root (choose p to be that inside light root and q the outside one). The degree-2a coefficient forces r=1−pq. Writing the inner primitive beta and outer primitive gamma, the degree-a and constant equations give
+
+    p+q=1,
+    r=1−pq,
+    beta=pq,
+    gamma=1−q+q^2 r.
+
+All are strictly positive and <1 for free 0<p<1. Substitution verifies every coefficient of the five-term progression 1+X^a+X^(2a)+X^(3a)+X^(4a).
+
+**Type E: equal three-root antichain.** The degree-2a unit coefficient says p+q+r=1 for the three positive primitives. A single root cluster with no nested pair would give degree-a coefficient pq+pr+qr<=1/3, impossible. Thus one proper nested pair is required; name its primitives p,q, leaving r outside. The remaining unit equations uniquely yield
+
+    p+q+r=1,
+    beta=1−pq−pr−qr,
+    gamma=1−r+r^2−r^3.
+
+All five primitives are in (0,1) on the open positive simplex, and every coefficient of the four-term unit progression is one. The possible choice of nested pair is equivalent under relabelling equal roots.
+
+This establishes necessity and sufficiency over positive rational parameters and explicitly supplies realizations over Z[1/B] for every B>=2 (use p=q=1/B,r=(B−2)/B for type E when B>=3, or p=q=1/4,r=1/2 for B=2; use p=1/B in the one-parameter types). There is no unbounded rational feasibility gap left at rank two. The formulas are for stopped cores, including their proper hierarchy; all inactive positive vertices of a global supplied skeleton remain unit as in §50.
+
+### All-radix unbounded exact minimum via bounded parameter depth
+
+For a positive B-localized rational x<1 let m_B(x) be its terminating radix fractional digit mass (§29). Every listed collapsed primitive is a sum of ordinary reciprocal primitives along an independent chain, so the sum of their digit masses is EXACTLY the minimum node count at those parameters. Thus optimize the following three functions over the displayed domains:
+
+    K_C(p)=m_B(p)+m_B(q)+m_B(r)+m_B(z),
+    K_H(p)=m_B(p)+m_B(q)+m_B(r)+m_B(beta)+m_B(gamma),
+    K_E(p,q,r)=m_B(p)+m_B(q)+m_B(r)+m_B(beta)+m_B(gamma).
+
+These are finite optimization problems **without an external depth budget**. If p+q=1 and D is their common minimum terminating fractional depth, §49 gives m_B(p)+m_B(q)=1+(B−1)D. More generally if p+q+r=1 and D is their maximum minimum fractional depth, the three digit masses sum to at least 1+(B−1)D: their canonical reciprocal tokens merge to one, and reversing a token of depth D requires at least D splits. All auxiliary primitives have digit mass at least one.
+
+For type C, p=1/B gives respective digit mass sum B, B, B for (p,q), r, z: the latter two numerators are B^2−B+1 and 2B^2−2B+1 at depths two and three. Thus K_C<=3B. D>=3 costs at least 1+3(B−1)+2=3B; it cannot improve the depth-one representative. Enumerate only D<=2.
+
+For type H, p=1/B gives costs B for p,q, B for r, B−1 for beta, and <=2B−1 for gamma. For B>=3 the numerator of gamma at depth four is B^4−2B^3+4B^2−3B+1, whose nonnegative digit expression (B−2)B^3+3B^2+(B−3)B+1 gives the bound after carries; for B=2 direct substitution gives mass3. Hence K_H<=5B−2. D>=5 costs at least 1+5(B−1)+3=5B−1. Enumerate only D<=4.
+
+For type E when B>=3, the depth-one example above costs B for p,q,r and at most 2(B−1)+3(B−1) for beta and gamma, because their denominators divide B^2 and B^3. Thus K_E<=6B−5; D>=6 costs at least 1+6(B−1)+2=6B−3. For B=2 the example (1/4,1/4,1/2) has total cost8, whereas D>=6 costs >=9. In either case enumerate only D<=5.
+
+These finite formulas enumerate positive numerators on the indicated B^D grids, with p+q=1 or p+q+r=1, and compare exact digit masses. The cutoffs are independent of the unknown zero-node budget and apply to every radix; no sufficiency inference from a real sample or unproved rational point decision is required. They are not asserted polynomial in log B.
+
+### Closed ternary prices and global rank-two result
+
+For B=3, every terminating rational x strictly between 2/3 and 1 has digit mass at least3 (first ternary digit two, positive remainder).
+
+- Type C: r=1−pq>=3/4, hence m_3(r)>=3. D>=2 gives total cost >=5+3+1=9. At p=1/3,q=2/3, r=7/9,z=13/27 the masses sum to 3+3+3=9. Minimum9 nodes, six extra zeros.
+- Type H: again m_3(r)>=3. Also gamma=1−q+q^2(1−q+q^2)>=1−q+(3/4)q^2>=2/3, with strict inequality because the two equalities require different q (1/2 and 2/3). Thus m_3(gamma)>=3 and m_3(beta)>=1. D>=2 costs at least 5+3+3+1=12. At D=1 the two choices p=1/3 or2/3 cost11 and13, respectively: the first has beta=2/9, r=7/9, gamma=55/81. Minimum11 nodes, eight extra zeros.
+- Type E: beta>=2/3, equality only for p=q=r=1/3. In that case beta=2/3, gamma=20/27 and cost is 3+2+4=9. Otherwise the first three digit masses sum to >=5 (odd by the radix carry invariant, and sum3 would require three unit tokens necessarily at depth1 each); beta>2/3 forces mass>=3, and gamma mass>=1. Thus cost>=9. Minimum9 nodes, six extra zeros.
+
+For an arbitrary supplied positive skeleton of ACTUAL rank2, §50's active-core graph must consist either of two rank-one leaf-pair components or one stopped rank-two component from C,H,E. This is also sufficient when the indicated local weight relations and original sibling-parent placement hold, because their local unit profiles combine with the ordinary unit skeleton and no accidental cross-collisions. In the ternary grammar the total minimum extra zero count is **8** for two pairs, **6** for C or E, and **8** for H. In every case the exact total primitive-node cost is the positive vertex count plus that extra zero count. A numerical integer may have a cheaper different positive skeleton/direct support; these are exact prices for a supplied skeleton, not an unrestricted integer-complexity formula.
+
+**Independent exact controls.** Exhausted integer weight triples in [1,10] on the two allowable forest shapes (2,000 structural fixtures, 35 rank-two survivors), with exact actual rank and precisely the classified weight patterns. Evaluated 6,072 one-parameter grid states and 58,525 simplex states, and independently expanded and checked 5,815 full raw-coefficient polynomials using exact rational arithmetic. Ternary costs exactly (9,11,9); all depth<=5 ternary simplex states were checked as well as the shallower one-parameter grids. Other radix samples are controls, not asserted complete minima beyond the analytic finite-depth cutoff. No exponent-specific numerical computation.
+
+```javascript
+console.log((()=>{function mass(n,b){b=BigInt(b);let s=0;while(n){s+=Number(n%b);n/=b}return s}
+function prices(B,Q,A){let q=BigInt(Q),a=BigInt(A),b=q-a,c=q*q-a*b,z=q*q*q-b*c,inner=a*b,outer=q**4n-b*(q**3n-b*c);return{chain:mass(a,B)+mass(b,B)+mass(c,B)+mass(z,B),heavy:mass(a,B)+mass(b,B)+mass(c,B)+mass(inner,B)+mass(outer,B),c,z,inner,outer}}
+function equal(B,Q,A,C){let q=BigInt(Q),a=BigInt(A),b=BigInt(C),c=q-a-b,inner=q*q-a*b-a*c-b*c,outer=q**3n-c*(q*q-c*(a+b));return{cost:mass(a,B)+mass(b,B)+mass(c,B)+mass(inner,B)+mass(outer,B),inner,outer}}
+function coeff(p,w,nums,dens){let n=p.length,den=dens.reduce((a,b)=>a*b,1n),G=new Map();for(let x=0;x<1<<n;x++)if(p.every((a,i)=>a<0||!(x>>i&1)||(x>>a&1))){let k=den;for(let i=0;i<n;i++)if(!(x>>i&1)&&(p[i]<0||x>>p[i]&1))k=k/dens[i]*nums[i];let a=w.reduce((s,v,i)=>s+v*(x>>i&1),0);G.set(a,(G.get(a)||0n)+k)}if([...G.values()].some(x=>x!==den))throw Error('equation');return G.size}
+let pairCases=0,tripleCases=0,poly=0,costs=[],rankFixtures=0,rank2=0;
+for(let B=2;B<=12;B++){let best=[Infinity,Infinity,Infinity];for(let D=1;D<=3;D++){let Q=B**D;for(let A=1;A<Q;A++){if(A%B===0&&D>1)continue;let P=prices(B,Q,A),q=BigInt(Q),a=BigInt(A),b=q-a;best[0]=Math.min(best[0],P.chain);best[1]=Math.min(best[1],P.heavy);if(D<=2||A%13===1){if(coeff([-1,0,1,0],[0,1,1,1],[P.z,P.c,a,b],[q**3n,q*q,q,q])!==4)throw Error('chain count');if(coeff([-1,0,1,1,0],[0,0,1,2,1],[P.outer,P.inner,a,P.c,b],[q**4n,q*q,q,q*q,q])!==5)throw Error('heavy count');poly+=2}pairCases++}}
+for(let D=1;D<=(B===3?5:2);D++){let Q=B**D;for(let A=1;A<Q-1;A++)for(let C=1;C<Q-A;C++){if(D>1&&A%B===0&&C%B===0)continue;let P=equal(B,Q,A,C),q=BigInt(Q),a=BigInt(A),b=BigInt(C),c=q-a-b;best[2]=Math.min(best[2],P.cost);if((A+C)%17===0||D===1){if(coeff([-1,0,1,1,0],[0,0,1,1,1],[P.outer,P.inner,a,b,c],[q**3n,q*q,q,q,q])!==4)throw Error('equal count');poly++}tripleCases++}}costs.push([B,...best])}
+for(let a=1;a<=10;a++)for(let b=1;b<=10;b++)for(let c=1;c<=10;c++)for(let p of [[-1,-1,-1],[-1,0,-1]]){let G=new Map(),I=[];for(let m=0;m<8;m++)if(p.every((v,i)=>v<0||!(m>>i&1)||(m>>v&1))){let s=[a,b,c].reduce((z,w,i)=>z+w*(m>>i&1),0);if(!G.has(s))G.set(s,[]);G.get(s).push(m)}let R=[];for(let A of G.values())for(let x of A.slice(1))R.push([0,1,2].map(i=>(x>>i&1)-(A[0]>>i&1)));let d=R.length?(R.some(v=>v.some((z,i)=>R[0].some((x,j)=>z*x!==v[j]*R[0][i])))?2:1):0;let W=[a,b,c].sort((a,b)=>a-b),expected=p[1]===0?a===b&&b===c:W[0]===W[1]&&(W[2]===W[0]||W[2]===2*W[0]);if((d===2)!==expected)throw Error('rank classification');rankFixtures++;if(d===2)rank2++}
+if(costs[1].join(',')!=='3,9,11,9')throw Error('ternary minima');return{pairCases,tripleCases,poly,costs,rankFixtures,rank2}})());
+```
+
