@@ -2009,3 +2009,138 @@ for(let k=0;k<=N;k++){let r=C[k],g=G.get(r[2]);if(g[0]!==r[0]||g[1]!==r[1])throw
 return{fixtures,levels,inequalities,terms}
 })());
 ```
+
+
+## 37. Exact strict-boundary recovery and rank-parameter unit verification by depth moments (31 December 2026)
+
+**Exact-state synthesis and overlap audit at `bc54c8e7ca6d52df9c1fc7dae0ce0db75608cd35`.** Checked THEORY.md, both indexes, this note §§24–36, canonical asymptotic proof §§17.128–137 (especially the exact ideal-boundary expansion and singleton-boundary availability in §17.130, the quotient token cap in §17.131, and existing reverse-carry depth bounds), weighted normal form, general-tree-state-and-feasibility, structural-divisibility-and-reconstruction, gate-count theory, sparse-digit chambers. Section 24 already computes actual/forced quotient fiber multiplicities and residue histograms in fixed collision rank via pivot-conditioned moments. Section 17.130 enumerates full normalized profiles after reconstructing forest shifts and bounding primitive depths; it does not give a rank-parameter all-unit coefficient verifier on a supplied forest and quotient with binary-size reciprocal exponents. The new exact state is a forced-boundary zero pattern recovered from collisions alone, followed by depth moment Möbius inversion and sparse carry verification for every fiber simultaneously. The simple maximum-depth cap is inherited from the canonical reverse-carry argument, not claimed new. Literature context is the order-ideal normalization of [Altman–Arias de Reyna](https://arxiv.org/abs/2111.00671) and classical Boolean lattice incidence algebra/binomial inversion; the exact sparse-state combination is established below.
+
+### Recover the strict primitive set from the collision partition
+
+Let F be a rooted forest on r vertices, with supplied rational relation subspace V of dimension d contained in the weight kernel. Ideals I are binary ancestor-closed indicators, quotient classes given by I'-I in V. Supply the reciprocal-radix grammar with primitive weights B^-j_v, integers j_v>=0, radix B>=2. The uncollected token of ideal I has depth
+
+```
+J(I)=sum_(v in boundary(I)) j_v,
+boundary(I)={v absent, parent present, virtual parent present at roots}.
+```
+
+Equivalently J is affine in ideal indicators (the order-slack formula from §17.133). Numerical coefficient transfer assumes V is the actual collision span, or the quotient images are injectively evaluated. A nontrivial quotient class means one of cardinality >=2.
+
+Write I_v=F minus the entire descendant subtree rooted at v. It has singleton boundary {v}. If EVERY collected coefficient equals one, then:
+- a singleton ideal's token depth must be zero;
+- every raw term in a nontrivial fiber has strictly positive depth (otherwise that term alone equals one and the other positive terms exceed it).
+
+Consequently the set of vertices with positive primitive depths is **uniquely determined by the quotient partition**:
+
+```
+S = { v : the quotient fiber of I_v has more than one label }.
+```
+
+For every ideal I, a necessary condition for an all-unit profile is the exact equivalence
+
+```
+I is singleton in its quotient fiber   iff   boundary(I) intersect S is empty.    (1)
+```
+
+This depends on no primitive weight magnitudes. In particular every positive-weight root in an intended unit profile must have depth zero: the empty ideal is its own entire fiber by strict positivity, so its boundary of roots is disjoint from S. The singleton ideal set must be a sublattice. More precisely the right-hand side of (1) imposes x_v=x_parent for each strict nonroot v, because x_v<=x_parent already holds, and x_v=1 for strict roots. It is the ideals of the forest with those edges contracted, subject to the rooted constraints. It is an exposed face of the original order polytope given by zero strict-boundary cost. In particular a meeting/intersection or union of two singleton ideals cannot collide if an all-unit profile exists. This gives cheap purely combinatorial rejection tests before denominator search.
+
+There is also a simple **local per-vertex** depth bound, sharpening use of a global clipping depth: if the fiber of I_v has m_v labels, then
+
+```
+0<=j_v<=floor((m_v-1)/(B-1)).
+```
+
+For a unit sum of m_v primitive powers of B, canonical reduction needs exactly (m_v-1)/(B-1) elementary merges. Reversing these merges from unit depth zero increases the maximum depth by at most one per split; hence every constituent raw term has at most that depth. Apply to the token of singleton-boundary ideal I_v. Because each fiber has <=2^d labels, all strict depths are bounded above by L=floor((2^d-1)/(B-1)). This depth inequality is the earlier canonical reverse-carry bound applied at the recovered per-vertex boundary, not a new carry theorem. The equivalence (1) and the local bound are not sufficient by themselves: actual sums must still be exactly one. For example, a zero-shift ternary chain with three tokens 1/9,1/3,1/3 at its common constant fiber has strictly positive depths as required but sums to7/9.
+
+### Exact pattern and weighted verification without enumerating the ideals
+
+Use the pivot-conditioned move catalogue of §24. Select d pivot coordinates P on which projection of V is an isomorphism. For each pivot assignment b in {0,1}^d and each c!=b there is exactly one possible z in V projecting to c-b; compute it by rational Gaussian elimination. Keep only z in {-1,0,1}^r. For an ideal x with pivot b, define move validity x+z in J(F). Section 24 proves this is exactly a forced-bit conjunction: moved coordinates must start at the opposite binary value, each affected parent-child relation either gives one more fixed bit, fails outright, or is already satisfied. Denote the resulting list of moves by D_b, with at most 2^d-1 elements. Every label in a fiber has precisely all other labels accessible by its valid moves. In particular compute m_v and S by applying this finite catalogue to the r explicit ideals I_v; no raw exponent enumeration is needed.
+
+For fixed b and subset A of its candidate moves, impose the joint forced bits (including pivot assignment); inconsistent assignments contribute zero. Bottom-up forest DP now computes four exact integers over all ideals satisfying these forced bits:
+
+```
+(C_A,M_A,Q_A,Z_A)
+  = (number of ideals, sum J(I), sum J(I)^2,
+                      number with boundary(I) intersect S empty).
+```
+
+For fixed supplied j_v these depths are affine, but importantly we do NOT create a polynomial over all possibly huge depth indices. At a vertex, the included branch (if not forced out) multiplies the child states, with no depth fee. The excluded branch is available iff no node in that subtree is forced in; since its parent is selected in this DP, the only boundary token contributed there is j_v. Its state is (1,j_v,j_v^2,indicator[v not in S]). Add included/excluded branches componentwise. Roots use the virtual parent and multiply over trees. An empty product is (1,0,0,1). Combining independent branches whose additive depths sum uses the exact rule
+
+```
+(C,M,Q,Z) times (C',M',Q',Z')
+ = (CC', MC'+CM', QC'+2MM'+CQ', ZZ').
+```
+
+This follows by expanding (J+J')^2. A bottom-up forced-in-subtree flag ensures exclusions do not violate deep forced assignments. State entries use polynomial bit length in r and the given binary j sizes (and in the catalogue after inversion). Pattern-only verification can use j_v=0 everywhere, still computing Z for the recovered S.
+
+Apply superset Möbius inversion independently to the four arrays for each b:
+
+```
+E_A = sum_(T superset A) (-1)^|T minus A| (C_T,M_T,Q_T,Z_T).
+```
+
+Its four entries count and aggregate exactly the ideals whose SET of valid nonzero moves is A, not merely at least those moves. There are at most 2^d pivot catalogues; fast Boolean-lattice inversion requires O(2^(2d) * 2^(2^d-1)) additions/subtractions across them, and polynomial-size integer arithmetic. The count C is nonnegative; discard C=0. If A is empty, test Z=C, and if nonempty test Z=0. This is an exact decision of the global necessary equivalence (1), with no enumeration of all ideals. It can return the offending pivot/subset as a failure certificate; a concrete counterexample ideal is obtained by successively forcing one more bit and repeating the same count on the offending state until all bits are fixed.
+
+For exact unit verification with supplied depths, use J(x+z)=J(x)+J_lin(z), where J_lin is the linear part of the boundary depth functional. All ideals with exact valid move set A have collected coefficient
+
+```
+c(x)=B^(-J(x)) * K_A,
+K_A=1+sum_(z in A) B^(-J_lin(z)).
+```
+
+The scalar K_A is COMMON to the entire pattern. Hence unit coefficients at every label with this pattern are equivalent to J(x) being constant on the pattern, and K_A equaling that integral power of B. If its depth moments are (C,M,Q), the exact zero-variance criterion is
+
+```
+C*Q=M*M,     H=M/C in Z,     K_A=B^H.                        (2)
+```
+
+Indeed C*Q-M^2 is the sum over unordered pairs of squared depth differences, zero exactly when all depths equal H. This is why only two moments are needed, even if the input primitive depths have thousands of binary bits. There is no pseudo-polynomial depth-index table.
+
+To verify the final equality in (2) in bit time, treat K_A as a short sparse list of integral exponents e=0, -J_lin(z). Group equal exponents; at an exponent with multiplicity k>=B replace floor(k/B) groups of B by that many terms at exponent e+1, leaving k mod B. Each elementary merge reduces term count by B-1, so at most (2^d-1)/(B-1) are needed. Use a dictionary with arbitrary signed integer exponent keys, not arrays indexed by exponent magnitudes. Once each multiplicity is <B, uniqueness of finite radix digits (after shifting all exponents to be nonnegative) yields equality iff the only remaining nonzero digit is one at H. This verifies exact reciprocal sums across fibers even with enormous depth exponents.
+
+**Complexity and search corollary.** All catalogues, forced-assignment combinations, moment products and sparse carry comparisons cost f(d) times a polynomial in r and input bit lengths; a direct bound uses 2^d 2^(2^d-1) times polynomial factors. Given V and primitive depths, this is an exact FPT(d) verifier of EVERY unit coefficient (and the zero pattern) on a supplied forest. It does not discover V from weights and does not assert the existence of a normalized presentation. For unit-profile search on a supplied forest and quotient, first recover S and reject via (1). Then enumerate 1<=j_v<=floor((m_v-1)/(B-1)) for v in S and j_v=0 elsewhere, using the exact verifier on each candidate. This is an exact FPT(d,|S|) algorithm, with at most L^|S| trials, and finite exhaustion is a complete failure certificate. Unlike the earlier full profile inversion in terms of all r primitive choices, no assignments to nonstrict vertices need be tried and all-fiber verification itself only depends exponentially on d. No claim of FPT(d) for the search over unknown depths is made. For intrinsic complexity apply only with the normalization and quotient-evaluation hypotheses of §17.131; no fixed target computations.
+
+**Exact independent controls.** Generated small parent-before-child forests with weights and primitive depths including zero, random odd/even radix, and explicit genuine unit presentations using a zero-shift unary chain carrying B equal reciprocal tokens. For each retained actual rank<=3, group ideals exhaustively by weight and independently compute unit sums by scaling to a common denominator. Recover the actual collision span by exact integer row reduction. Compare the forced strict set, its boundary equivalence, per-vertex bounds and the move/depth-moment verifier. Of 1,710 retained fixtures (ranks 0,1,2,3 respectively595,474,440,201), 833 satisfied the necessary zero pattern and96 were genuine whole-unit normalized profiles. The verifier processed 8,328 nonempty exact-pattern states; every fixture-level decision matched. Included 80 mutations with one 10^40 primitive depth, checked separately by exhaustive raw group sparse carry; all were correctly rejected without constructing enormous powers. Unit-depth bounds checked on every valid example. Finite tests complement the exact derivation. Replay below uses BigInt moments, exact signed carry exponents and the pivot move catalogue; exhaustive ideal enumeration is ONLY the control path for small cases.
+
+```javascript
+console.log((()=>{
+function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){let t=a%b;a=b;b=t}return a}
+function basis(rows,n){let A=[],P=[];function norm(v,p){let g=0n;for(let a of v)g=gcd(g,a);if(!g)return v;v=v.map(a=>a/g);if(v[p]<0n)v=v.map(a=>-a);return v}
+for(let row of rows){let v=row.map(BigInt);for(let k=0;k<P.length;k++){let p=P[k],a=A[k];if(v[p])v=norm(v.map((x,i)=>x*a[p]-a[i]*v[p]),p)}
+let p=v.findIndex(x=>x!==0n);if(p<0)continue;v=norm(v,p);for(let k=0;k<P.length;k++){let a=A[k];if(a[p])A[k]=norm(a.map((x,i)=>x*v[p]-a[p]*v[i]),P[k])}P.push(p);A.push(v)}
+return {A,P}}
+function ideals(p){let r=p.length, ret=[];for(let x=0;x<1<<r;x++){if(p.every((v,i)=>v<0||!(x>>i&1)||(x>>v&1)))ret.push(x)}return ret}
+function brute(p,w){let xs=ideals(p),G=new Map();for(let x of xs){let t=w.reduce((s,a,i)=>s+((x>>i&1)?a:0),0);if(!G.has(t))G.set(t,[]);G.get(t).push(x)}let rows=[];for(let L of G.values())for(let x of L.slice(1))rows.push(p.map((_,i)=>(x>>i&1)-(L[0]>>i&1)));return {xs,G,...basis(rows,p.length)}}
+function boundary(p,x){return p.map((v,i)=>i).filter(i=>!(x>>i&1)&&(p[i]<0||(x>>p[i]&1)))}
+function single(p,v){let m=(1<<p.length)-1;for(let i=0;i<p.length;i++){let j=i;while(j>=0&&j!==v)j=p[j];if(j===v)m&=~(1<<i)}return m}
+function catalogue(p,A,P){let r=p.length,d=P.length,D=1<<d,den=A.reduce((a,v,k)=>a*v[P[k]],1n),res=[];
+function force(req,i,v){if(req[i]!==-1&&req[i]!==v)return false;req[i]=v;return true}
+for(let b=0;b<D;b++){let base=Array(r).fill(-1);P.forEach((p,k)=>base[p]=b>>k&1);let moves=[];
+for(let c=0;c<D;c++){if(c===b)continue;let z=Array(r).fill(0n);A.forEach((row,k)=>{let s=BigInt((c>>k&1)-(b>>k&1))*den/row[P[k]];for(let i=0;i<r;i++)z[i]+=s*row[i]});if(z.some(a=>a%den!==0n||a>den||a<-den))continue;z=z.map(a=>Number(a/den));let req=base.slice(),ok=true;for(let i=0;i<r;i++)if(z[i])ok=force(req,i,z[i]===1?0:1)&&ok;
+for(let i=0;i<r;i++){let j=p[i];if(j<0)continue;let a=z[j],q=z[i];if(a&&q){if(q===1&&a===-1)ok=false}else if(a){if(a===-1)ok=force(req,i,0)&&ok}else if(q){if(q===1)ok=force(req,j,1)&&ok}}
+if(ok)moves.push({z,req})}res.push({base,moves})}
+return res}
+function coeffCarry(es,B,target){let m=new Map();for(let e of es)m.set(e,(m.get(e)||0)+1);while(true){let found=false;for(let [e,k] of m){if(k>=B){let q=Math.floor(k/B);m.set(e,k%B);m.set(e+1n,(m.get(e+1n)||0)+q);found=true;break}}if(!found)break}return [...m].filter(([e,k])=>k>0).length===1&&m.get(target)===1}
+function moments(p,req,j,strict){let r=p.length,ch=Array.from({length:r+1},()=>[]);p.forEach((a,i)=>ch[a<0?r:a].push(i));let forced=Array(r).fill(false);for(let i=r-1;i>=0;i--)forced[i]=req[i]===1||ch[i].some(k=>forced[k]);
+function plus(a,b){return a.map((v,i)=>v+b[i])}
+function product(a,b){return [a[0]*b[0],a[1]*b[0]+a[0]*b[1],a[2]*b[0]+2n*a[1]*b[1]+a[0]*b[2],a[3]*b[3]]}
+const one=[1n,0n,0n,1n],zero=[0n,0n,0n,0n];
+function rec(i){let v=zero;if(req[i]!==0){v=one;for(let k of ch[i])v=product(v,rec(k))}if(!forced[i])v=plus(v,[1n,j[i],j[i]*j[i],strict[i]?0n:1n]);return v}
+let a=one;for(let k of ch[r])a=product(a,rec(k));return a}
+function verify(p,A,P,j,B){let C=catalogue(p,A,P),r=p.length;function active(x){let b=P.reduce((v,p,i)=>v+((x>>p&1)<<i),0);return C[b].moves.filter(({req})=>req.every((v,i)=>v<0||v===(x>>i&1))).length}
+let strict=p.map((_,v)=>active(single(p,v))>0),bound=p.map((_,v)=>Math.floor(active(single(p,v))/(B-1))),pattern=true,valid=true,states=0;
+for(let {base,moves} of C){let D=1<<moves.length,S=[];for(let mask=0;mask<D;mask++){let req=base.slice(),ok=true;for(let k=0;k<moves.length;k++)if(mask>>k&1){for(let i=0;i<r;i++){let v=moves[k].req[i];if(v<0)continue;if(req[i]>=0&&req[i]!==v){ok=false;break}req[i]=v}if(!ok)break}S.push(ok?moments(p,req,j,strict):[0n,0n,0n,0n])}
+for(let k=0;k<moves.length;k++)for(let mask=0;mask<D;mask++)if(!(mask>>k&1))S[mask]=S[mask].map((a,i)=>a-S[mask|(1<<k)][i]);
+for(let mask=0;mask<D;mask++){let [c,u,v,z]=S[mask];if(c===0n)continue;states++;if(mask===0?z!==c:z!==0n)pattern=false;if(c*v!==u*u){valid=false;continue}let depth=u/c,exps=[0n];for(let k=0;k<moves.length;k++)if(mask>>k&1){let a=moves[k].z,lin=j.reduce((s,v,i)=>s+v*BigInt(p[i]<0?-a[i]:a[p[i]]-a[i]),0n);exps.push(-lin)}if(!coeffCarry(exps,B,depth))valid=false}}
+return{strict,bound,pattern,valid,states}}
+let seed=172901;function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n}
+let cases=0,states=0,valids=0,patterns=0,ranks=[0,0,0,0],large=0,largeValid=0;
+function test(p,w,j,B){let Q=brute(p,w),d=Q.P.length;if(d>3)return;let R=verify(p,Q.A,Q.P,j.map(BigInt),B),groups=new Map();for(let a of Q.G.values())for(let x of a)groups.set(x,a.length);let S=p.map((_,v)=>groups.get(single(p,v))>1),pat=Q.xs.every(x=>(groups.get(x)>1)===boundary(p,x).some(v=>S[v]));if(pat!==R.pattern||S.some((v,i)=>v!==R.strict[i]))throw Error("pattern");let big=j.some(v=>BigInt(v)>100n),ok;
+if(!big){let J=j.reduce((a,b)=>a+Number(b),0),target=BigInt(B)**BigInt(J);ok=[...Q.G.values()].every(a=>a.reduce((s,x)=>s+BigInt(B)**BigInt(J-boundary(p,x).reduce((s,v)=>s+Number(j[v]),0)),0n)===target)}else{ok=[...Q.G.values()].every(a=>coeffCarry(a.map(x=>-boundary(p,x).reduce((s,v)=>s+BigInt(j[v]),0n)),B,0n));large++;if(ok)largeValid++}
+if(ok!==R.valid)throw Error("unit "+JSON.stringify({p,w,j:j.map(String),B,ok,R}));if(ok&&!pat)throw Error("necessary");if(ok&&j.some((v,i)=>BigInt(v)>BigInt(R.bound[i])))throw Error("depth");cases++;ranks[d]++;states+=R.states;if(ok)valids++;if(pat)patterns++}
+for(let k=0;k<2000;k++){let n=2+rnd(7),p=Array.from({length:n},(_,i)=>rnd(i+1)-1),w=Array.from({length:n},()=>rnd(12)),j=Array.from({length:n},()=>rnd(5));test(p,w,j,2+rnd(4))}
+for(let k=0;k<80;k++){let n=3+rnd(4),p=[-1,0,1],w=[0,0,10],j=[1,1,1];for(let i=3;i<n;i++){p.push(-1);w.push(20*2**(i-3));j.push(0)}test(p,w,j,3);let a=[...j];a[2]=10n**40n;test(p,w,a,3)}
+for(let B=2;B<=4;B++){let p=Array.from({length:B},(_,i)=>i-1),w=Array(B).fill(0);w[B-1]=10;test(p,w,Array(B).fill(1),B)}
+return{cases,ranks,states,valids,patterns,large,largeValid}
+})());
+```
