@@ -1109,3 +1109,66 @@ This is the strengthened universal two-factor dimension reserve, improving §57'
 console.log((()=>{let seed=43603;function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n}const gcd=(a,b)=>b?gcd(b,a%b):a<0n?-a:a,Q=(n,d=1n)=>{let g=gcd(n,d);return[n/g,d/g]},one=Q(1n),zero=Q(0n),add=(a,b)=>Q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),mul=(a,b)=>Q(a[0]*b[0],a[1]*b[1]),div=(a,b)=>Q(a[0]*b[1],a[1]*b[0]),eq=(a,b)=>a[0]===b[0]&&a[1]===b[1],le=(a,b)=>a[0]*b[1]<=b[0]*a[1];let fixtures=0,labels=0,contractions=0,drops=0,free=0,priced=0;function table(N){let ids=N.map((v,i)=>v.pos?i:-1).filter(x=>x>=0),M=new Map();for(let m=0;m<1<<N.length;m++){if(N.some((v,i)=>v.p>=0&&(m>>i&1)&&!(m>>v.p&1)))continue;let x=ids.reduce((s,k,i)=>s|((m>>k&1)<<i),0),c=one;for(let i=0;i<N.length;i++)if(!(m>>i&1)&&(N[i].p<0||(m>>N[i].p&1)))c=mul(c,N[i].b);M.set(x,add(M.get(x)||zero,c))}return{ids,M}}function run(N){let n=N.length,{ids,M}=table(N);if(!ids.length)return;let K=Array(n),keep=Array(n).fill(false),U=0;let cand=[...M.keys()].filter(x=>x);if(!cand.length)return;U=cand[rnd(cand.length)];for(let i=0;i<ids.length;i++)if(U>>i&1)for(let j=ids[i];j>=0;j=N[j].p)keep[j]=true;let C=Array(n),L=Array(n);for(let i=n-1;i>=0;i--){let ch=N.map((v,j)=>v.p===i?j:-1).filter(x=>x>=0);let prod=ch.reduce((s,j)=>mul(s,C[j]),one);C[i]=N[i].pos?N[i].b:add(N[i].b,prod);L[i]=ch.reduce((s,j)=>mul(s,keep[j]?L[j]:C[j]),one)}let scale=N.reduce((s,v,i)=>v.p<0?mul(s,keep[i]?L[i]:C[i]):s,one);if(!eq(scale,M.get(U)))throw Error('scale');let map=[],R=[];for(let i=0;i<n;i++)if(keep[i]){map[i]=R.length;R.push({p:N[i].p<0?-1:map[N[i].p],pos:N[i].pos,b:div(N[i].b,L[i]),orig:N[i].pos?[ids.indexOf(i)]:[]})}let exactFree=C.every(x=>le(x,one))&&eq(scale,one);if(exactFree){free++;for(let i=0;i<n;i++)if(keep[i]&&!eq(L[i],one))throw Error('menu invariant')}for(let step=0;step<3;step++){let choices=[];for(let i=0;i<R.length;i++)if(R[i].pos){let a=R[i].p;while(a>=0&&!R[a].pos)a=R[a].p;if(a>=0)choices.push([a,i])}if(!choices.length||rnd(3)===0)break;let [a,i]=choices[rnd(choices.length)],del=new Set();for(let j=i;j!==a;j=R[j].p)del.add(j);R[a].orig.push(...R[i].orig);let remap=[],S=[];for(let j=0;j<R.length;j++)if(!del.has(j)){remap[j]=S.length;let p=R[j].p;if(del.has(p))p=a;S.push({...R[j],p:p<0?-1:remap[p]})}R=S;contractions++}let V=table(R),start=V.ids.map(i=>R[i].orig),expected=new Map();for(let [m,c]of M){if(m&~U)continue;let y=0,ok=true;for(let k=0;k<start.length;k++){let A=start[k],x=m>>A[0]&1;if(A.some(j=>(m>>j&1)!==x)){ok=false;break}if(x)y|=1<<k}if(ok)expected.set(y,div(c,scale))}if(expected.size!==V.M.size)throw Error('support');for(let [m,c]of V.M){if(!expected.has(m)||!eq(expected.get(m),c))throw Error('coefficient');labels++}fixtures++;drops+=n-keep.filter(Boolean).length;if(!eq(scale,one))priced++}
 let menu=[Q(1n,2n),Q(1n,3n),Q(2n,3n),Q(1n),Q(3n,4n),Q(2n),Q(5n,2n)];for(let z=0;z<1800;z++){let n=2+rnd(8),N=Array.from({length:n},(_,i)=>({p:rnd(i+1)-1,pos:rnd(3)>0,b:menu[rnd(menu.length)]}));let ok=N.map(v=>v.pos);for(let i=n-1;i>=0;i--)if(ok[i]&&N[i].p>=0)ok[N[i].p]=true;if(ok.every(Boolean))run(N)}for(let z=0;z<500;z++){let n=2+rnd(8);run(Array.from({length:n},(_,i)=>({p:rnd(i+1)-1,pos:true,b:one})))}for(let z=0;z<60;z++)run([{p:-1,pos:false,b:Q(3n,4n)},{p:0,pos:true,b:Q(1n,2n)},{p:0,pos:true,b:Q(1n,2n)},{p:-1,pos:true,b:one}]);return{fixtures,labels,contractions,drops,free,priced}})());
 ```
+
+
+## 31. Small two-root constant price envelope and dominant-atom obstruction for a pure complementary child (31 December 2026)
+
+**Weighted structural synthesis / overlap audit at `fd05ffce45cbbb32bd07dbf84ecc578bc28f2a84`.** Checked THEORY.md, both topical indexes, this packet §§28–30, structural reconstruction, weighted normal form, saturated-forest-and-near-cube-gap §§42,53,60–65 and canonical §§17.128,147–148,159,165. Section 29 gives the exact collapsed-primitive digit price, the monoid-atom pair overlap is saturated-forest §61, and §65 establishes the two-positive antichain two-atom constant floor 7/8 and minimum four zeros. The new **strict extension** gives a sharp declared-menu upper bound for that child's normalized constant at six or fewer nodes, and a dominant-root coefficient obstruction for a pure small third child. Combined, these eliminate the outstanding two-antichain-child, two-atom, rank-seventeen subcase of §65. The real scalar/dominant-root argument is distinguished from the ternary digit price; no arbitrary weighted-to-literal-one mapping or numerical target verification.
+
+### Exact two-root constant cap for at most six ternary tokens
+
+For a subunit positive two-root antichain coefficient table as in §65 with two distinct monoid atoms, let its two singleton coefficients x,y and full coefficient one be normalized. The empty coefficient is alpha=xy+z with strictly positive collapsed interaction primitive z. The atom equations imply x,y<1; also z<1 because alpha<1. State §29 gives exact realization price in the reciprocal ternary grammar
+
+    m_3(x)+m_3(y)+m_3(z),
+
+where m_3 is canonical digit mass. At price<=6 this forces
+
+    alpha <=26/27.                                               (1)
+
+Proof by all possible digit allocations. For a positive subunit number of digit mass <=1,2,3,4 the respective maxima are 1/3,2/3,7/9,8/9 (greedy fill the highest fractional positions with two copies each). The next distinct values below 1/3,2/3,7/9,8/9 in these four classes are respectively at most 1/9,4/9,19/27,22/27: move the lowest available nonzero digit one position deeper; any other change is no larger. Without loss m_3(x)<=m_3(y).
+
+- Masses x,y both1: z has at most4. The maximal combination 1/9+8/9 equals one, prohibited. Reducing either factor or z gives at most25/27.
+- Masses 1,2: z has at most3. Maximum 2/9+7/9 equals one; reducing either side gives at most25/27.
+- Masses 1,3: z at most2, so alpha<=7/27+2/3=25/27; masses1,4 give at most8/27+1/3.
+- Masses 2,2: z at most2. If both x,y=2/3, then z<5/9 and so z<=4/9, giving alpha<=8/9. If either is smaller, the next possible bound is 4/9, whence alpha<=8/27+2/3=26/27.
+- Masses 2,3: z at most1, giving alpha<=14/27+1/3=23/27. All other allocations exceed six tokens.
+
+This exhausts every positive digit allocation of total<=6. The upper bound is attained in the relaxed scalar price problem by x=2/3,y=4/9,z=2/3 with total digit mass6. It is **not** asserted that this extremal scalar profile extends to an almost-unit product. For the corresponding small scalar-menu optimization in arbitrary radix one may similarly enumerate the canonical digits. More generally a finite denominator cutoff for such a maximum follows from canonical §17.128's clipping theorem: write x,y,z as sums of at most the prescribed number of reciprocal tokens, expand xy+z, and clip all exponents simultaneously with threshold1 at all three subunit values and the whole expression. Clipping increases or preserves all coefficients while preserving strict cap inequalities, so a maximum is attained in a finite token-depth menu. This bounds computation for the unit-per-token price model, not for arbitrary depth-dependent fees unless clipping is proved not to increase those fees.
+
+### Dominant-root obstruction for two atom-bearing antichain factors and a pure third child
+
+Let H=A B C be the actual exposed almost-unit product, where A,B each have exactly two incomparable positive vertices, and the common support monoid has two distinct atoms a,b. Consequently each of A,B has support {0,a,b,a+b}, full leading term coefficient one, and both constants alpha,beta>=7/8 by saturated-forest §65. Let C have at most three positive vertices and no zero-shift vertices, with subunit constant gamma a pure reciprocal B_0^(-j), j>=1, in radix B_0>=3. (The notation B_0 refers to radix, not the polynomial B.) Put P=alpha*beta, Gamma=P*gamma<1/3.
+
+For the atom a of H let m_R be its raw coefficient mass in root component R of the full positive skeleton, and n_R the same for b; these are probability vectors by the unit output. The monoid-atom overlap theorem (§61) states sum_R m_R n_R>=1−Gamma. Since dot product is at most the largest entry of either vector, each has a unique dominant component of mass>=1−Gamma>2/3. They must be the SAME component: if different, with respective dominant masses u,v>1/2, dot product <=u(1−v)+(1−u)v<1/2. (To see the first inequality, the first vector has at most 1−u off its dominant entry, and the second has at most 1−v off its own; coincident off-diagonal mass can only decrease the stated maximum.) That same component cannot be any root of A or B: these are isolated positive roots and each supports only one atom. Thus it belongs to C.
+
+Every raw label of C has coefficient a single reciprocal power of B_0, because C has zero zero-shift additions. Within a single root component of at most three positive vertices there are at most two distinct ideals at any strictly positive position: a chain has no collisions, and a two-leaf fork may collide only its two incomparable middle ideals. With all other raw root components absent, each such coefficient contribution is still a single reciprocal power after multiplying their constants. Hence the total mass contributed by this component to either C atom is a sum of at most two such powers. Its contribution to H is P times that sum (the other two children select their constants), and is >2/3. Since P<=1, and the C coefficient is <=1, the only way to exceed 2/3 with at most two reciprocal B_0 powers is exactly a single unit term. Therefore
+
+    C_a=C_b=1.                                                  (2)
+
+Write x=A_a,y=A_b,u=B_a,v=B_b. The exact atom equations now give
+
+    beta*x+alpha*u=(1−P)/gamma,
+    beta*y+alpha*v=(1−P)/gamma.
+
+At H_(a+b), the cross choices combining either atom of C with the opposite atom in A or B contribute their sum 2(1−P)/gamma. Also the full-set atom sum in A or B has coefficient one, contributing beta*gamma and alpha*gamma respectively. All listed choices are distinct in the positive product. Thus necessarily
+
+    1 >= 2(1−P)/gamma + gamma*(alpha+beta).                      (3)
+
+This is a quantitative obstruction for arbitrary reciprocal radix B_0>=3 under the specified pure third-child and small root-component hypotheses, even when the A,B coefficient hierarchies interact internally. It is not a claim of prescribed cost in an arbitrary weighted model.
+
+### Ternary consequence: the minimal-zero triple subcase is fully excluded
+
+With radix3 and at most four zeros in each of A,B (six positive/zero nodes each), state §29 and (1) give alpha,beta<=26/27, while §65 gives >=7/8. Thus
+
+    1−P >= 1−(26/27)^2 = 53/729,
+    alpha+beta>=7/4.
+
+For gamma=1/3 the lower bound in (3) is at least 6*53/729+7/12>1. For any smaller allowed pure reciprocal gamma<=1/9, even the first term is >=18*53/729>1. Both impossible. This contradiction holds irrespective of the number of outer zero additions.
+
+In particular the rank-seventeen case restricted in §65 to L=3, four zeros in each two-atom antichain child and a zero-free third child is now eliminated in full. It is one of the remaining 2+2+3 forest tuples/modes, not a removal of that tuple's single-atom possibilities or of all binary splits. The overall necessary D>=17 remains unchanged.
+
+**Exact controls.** On finite digit grids of denominators9,27,81, independently evaluated 5,401 triples of positive subunit x,y,z with total digit mass<=6 and xy+z<1. The maximum for masses3,4,5,6 respectively is 4/9,7/9,8/9,26/27; the only two profiles at mass<=5 and alpha>=7/8 are the two already excluded in §65 (up to swapping x,y). These bounded controls supplement the exhaustive allocation proof valid at any depth. Inequality (3) and its rational lower checks are exact. Replay:
+
+```javascript
+console.log((()=>{function digit(n){let s=0;while(n){s+=n%3;n=Math.floor(n/3)}return s}let checks=0,maxByQ={},candidate=new Set();for(let D of [9,27,81])for(let x=1;x<D;x++)for(let y=x;y<D;y++)for(let z=1;z<D;z++){let q=digit(x)+digit(y)+digit(z);if(q>6)continue;let A=x*y+z*D;if(A>=D*D)continue;checks++;let prev=maxByQ[q]||[0,1];if(A*prev[1]>prev[0]*D*D)maxByQ[q]=[A,D*D];if(q<=5&&8*A>=7*D*D){let g=(a,b)=>b?g(b,a%b):a,rat=n=>[n/g(n,D),D/g(n,D)].join('/');candidate.add([rat(x),rat(y),rat(z)].join(','))};if(q<=6&&27*A>26*D*D)throw Error('constant cap')}return{checks,maxByQ,candidatesBudget5:[...candidate]}})());
+```
