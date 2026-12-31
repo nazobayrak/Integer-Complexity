@@ -1234,3 +1234,58 @@ In an even-one-zero allocation, one odd factor has <=3 active zeros so c<(2/3)(7
 c=1/3-3^-d, a=3^(d-1)-1, d>=3.
 ```
 This is a strict reduction of all remaining L3 arity-three eleven-zero complement constants to a single parametric family. It does not yet resolve that family or the L4 modes; the global necessary D>=17 is unchanged.
+
+
+## 33. Finite reciprocal-menu clipping and sharp six-zero parity envelopes (31 December 2026)
+
+**Weighted structural synthesis / existing-idea audit at `7015c715b7c88a507b854b023243ada5bb6c4f79`.** Checked THEORY.md, both topical indexes, this packet §§28–32, structural-divisibility-and-reconstruction, general-weighted-formula-normal-form, canonical asymptotic §§17.140–148,159 and saturated-forest §§68–77. Section 17.147 supplies the exact modular raw-count envelope; §32 supplies sharp value maxima only through five active zeros. Section 29 inverts a prescribed coefficient state; it does not bound exponents sufficient for maximizing all strict subunit states. The finite clipping theorem and six-zero parity caps are strict extensions. The scope is the declared reciprocal constant forest grammar, not all intrinsic literal-one costs. Altman's bounded-defect polynomial representation (https://arxiv.org/abs/1603.06122) and Altman–Arias de Reyna's substantial-polynomial results (https://arxiv.org/abs/2111.00671) concern intrinsic defect and do not alone imply these constant-menu prices.
+
+### A uniform finite menu suffices for every strict subunit extremum
+
+Fix integer B>=2 and a rooted active-zero skeleton. Its constant grammar is c_v=b_v+p_v prod_(children w)c_w, b_v=B^(-j_v) with j_v>=1, p_v=B^(-k_v) with k_v>=0 (aggregate reciprocal scale of pure exits); at empty product use1. Assume every intermediate constant <=1 and the root constant <1. Let T be the maximum raw constant-token count of any subtree (before carrying); for at most z>=1 active zeros, T<=1+2^(z-1) by §17.147. Define
+```
+J=floor(T/(B-1))+1.
+```
+Every exponent greater than J can be clipped down to J, in arbitrary order, strictly increasing the root value while preserving all intermediate caps and root strictness. Thus every nonempty strict subunit maximum for a fixed skeleton and raw residue class modulo B-1 is attained with all primitive and scale exponents <=J. The finite menu includes k=0, but primitive j starts at1. This gives an exact exhaustive algorithm for joint raw-count/value extrema, without any conjectural stabilization horizon.
+
+Proof. A unit sum of t raw reciprocal tokens has every token exponent <=(t-1)/(B-1). Indeed carry deepest equal radix powers in groups of B until the single token 1 remains; exactly (t-1)/(B-1) carries occur, and following a deepest token requires at least its exponent many successive carries. A primitive or scale exponents contributes to at least one raw token in each node depending on it; all other exponent contributions are nonnegative. Hence any node depending on a parameter of exponent >J cannot have constant1. For a strict subunit node with t<=T, state §32's greedy digit ceiling gives 1-c_v >= (B-r) B^(-q-1) >=2 B^(-J), where T=(B-1)q+r, 0<=r<B-1. The dependence on the single parameter is affine with coefficient <=1: along its root path each multiplier is a positive reciprocal scale times the product of sibling constants <=1 (at the scale's own vertex its coefficient is the child product). Thus replacing a parameter by B^-J adds strictly less than B^-J at every affected node. All remain strict subunit, unaffected nodes unchanged. The root strictly increases by positivity. Iterate; raw count and raw residue class do not change. This result is optimization-only: it does not assert a bounded-exponent representation of every given constant, or of every given optimal full polynomial. It is a new finite search horizon for scalar envelope computation.
+
+For a finite menu with depth bound D, exact dynamic programming stores states (n,h,t), interpreted as reduced rational n/B^h of raw count t. Use F_0={(1,0,1)}. For each z form A_z = {B^-j+B^-k f : f in F_(z-1), 1<=j<=D,0<=k<=D, resulting value<=1}, with raw count t(f)+1. Form F_z as union of A_i*F_(z-i), 1<=i<=z, multiplying raw counts. Reduce each rational exactly and retain its raw count; the cap discards values >1. This includes all internal unit states. With D=J computed for Z, maximize strict subunit A_z per raw residue, z<=Z. For a fixed skeleton the same lemma permits direct enumeration. No complexity claim polynomial in z is made.
+
+### Exact ternary six-zero caps
+
+Extend the sharp table of §32:
+```
+z=6: odd raw count <=33, maximum strict subunit 2173/2187;
+     even raw count <=18, maximum strict subunit 728/729.
+```
+The respective maxima are attained, but need not attain the maximum raw count. In fact the following seven odd-root child partitions of the remaining five active zeros give a useful joint raw/value upper menu:
+```
+child sizes    odd raw cap     strict value cap
+5                 11          2173/2187
+4+1               19          79/81
+3+2               13          235/243
+3+1+1             21          59/81
+2+2+1             19          79/81
+2+1+1+1           25          17/27
+1+1+1+1+1         33          113/243
+```
+(The 3+2 bound can be weakened harmlessly if only the maximum is needed.) Thus a six-zero odd factor above 79/81 has <=11 raw tokens, above59/81 has <=19, above17/27 has <=21, and above113/243 has <=25. These correlated caps improve a product digit-depth census beyond separate extrema.
+
+Proof of the table. Each top partition uses §32's raw and value bounds. For odd [4,1], if the four-zero child is unit, its product with the one-zero child has effective count2; adding a primitive gives <=7/9. Otherwise product <=(26/27)(2/3), giving79/81. In [3,2] odd root forces even three-zero child and odd two-zero child; if the two-zero child is unit, the effective raw count<=5 gives25/27. Otherwise the largest possibilities are 8/9 and7/9. A strict four-token ternary sum below8/9 is <=22/27 (two thirds plus a ninth and at most one twenty-seventh, or fewer thirds). An odd two-zero constant below7/9 is <=19/27 by §68. When both attain 8/9,7/9, their product plus a third exceeds1 unless scale<=1/3 or the outer primitive<=1/9, which gives a smaller cap. Otherwise the bound is max(1/3+(22/27)(7/9), 1/3+(8/9)(19/27))=235/243. For [3,1,1], three-zero children are strict (odd<=7/9, even<=8/9), yielding1/3+(8/9)(2/3)^2=59/81. In [2,2,1], if either size-two child equals1, reduce the effective token count to at most7 and use79/81; if both strict, the product bound (7/9)^2(2/3)+1/3 is smaller. The last two partitions follow from c2<=1 and c1<=2/3.
+
+It remains to sharpen odd [5]. Its child has even raw count and hence partition [4 odd] or [2,2]. For [4 odd], the odd raw counts at size4 are5,7,9. Adding two unary root primitives to the first two shapes gives raw count<=9 and value<=241/243. The raw9 size4 star has product of three one-zero children and its own primitive. The full expression is a sum S of three primitive reciprocals (possibly scaled) plus a scaled product P of three two-token constants. S<1, so if S<=55/81 then S+P<=55/81+8/27=79/81. The only larger sums are7/9 and19/27 (two thirds and a ninth or twenty-seventh). At S=19/27, P=8/27 would give1 and is forbidden; reducing any factor (from2/3 to <=4/9) or applying a strict scale gives <=16/81, hence smaller than241/243. At S=7/9, P<2/9, so P cannot be8/27 and must be <=16/81. Thus this mode is below241/243 as well.
+
+In the other odd [5] mode the exact form is S+lambda*H*M, where S is a sum of two primitive reciprocals, lambda<=1 reciprocal scale, H,M two size-two constants. Unit children reduce effective token count to <=5; both strict are <=7/9. If lambda<=1/3 then S+lambda HM<=2/3+49/243<241/243. With lambda=1, S<=10/27 also gives <241/243. If S=4/9, the product must be <5/9, so at least one child <7/9 and HM<= (7/9)(19/27)=133/243, yielding <=241/243. If S=2/3, a value above241/243 requires
+```
+79/243 < HM < 1/3.
+```
+Each H,M then exceeds79/189>11/27. A three-token strict reciprocal value above11/27 is either high 2/3+3^-h or medium 4/9+3^-k, h,k>=2: it needs either two thirds, or one third and at least one ninth. Both high overshoot HM<1/3, both medium give <=25/81<79/243. In the high-medium case write HM=8/27+I, I=(2/3)3^-k+(4/9)3^-h+3^(-h-k). Need 7/243<I<1/27. Neither h nor k can be2; (3,3) overshoots, h=3,k>=4 undershoots, h>=5,k=3 undershoots, and both >=4 undershoot. The sole case is h=4,k=3, with I=67/2187. It gives S+HM=2173/2187. Realization is exactly 1/3+1/3+(55/81)(13/27), each child a three-token size-two constant (2/3+1/81 and1/3+1/9+1/27). This proves the sharp odd cap.
+
+For even six-zero roots the only partitions with all child raw counts odd are [5 odd] and [3 odd,2 odd]. In [3,2], the odd three-zero child has cap7/9; if two-zero child unit reduce effective count to <=6, else bound by1/3+(7/9)^2=76/81. In [5 odd], child root partitions [4 even], [3,1], [2,1,1], or [1,1,1,1] produce root raw counts <=8, <=12, 14,18 respectively. The first two have greedy cap728/729. For [1,1,1,1], two outer primitives plus product of four one-zero constants give <=2/3+16/81<728/729. For [2,1,1], unit size-two child reduces effective raw count to<=6. Otherwise with outer sum S<=4/9 the value is <=4/9+28/81. With S=2/3 a strict value above728/729 would require product term>242/729. A strict reciprocal scale or a one-zero child below2/3 makes this impossible. Both one-zero children must equal2/3 and the size-two constant >121/162, hence 7/9; then product28/81>1/3, invalid. This proves the sharp even cap. Attainment:
+```
+1/3+1/3+(1/3+(4/9)(10/27))*(2/3)=728/729.
+```
+The inner fork uses two one-zero children, the outer product includes one more one-zero child, and the two unary ancestors bring the total six. Here 4/9=1/3+1/9 and10/27=1/3+1/27. All intermediate constants <=1.
+
+**Exact controls.** For the finite clipping theorem the DP at full clipping horizon gives, for B=2,z=3,D=6: rooted 3326 states, maximum31/32; B=3,z=4,D=5: 30542 rooted states, even26/27 odd25/27; B=4,z=3,D=2: 68 rooted states, raw residue1 max13/16, residue2 max1/2; B=5,z=3,D=2: 69 rooted states, residue0 max4/5, residue1 max9/25. For the six-zero joint menu, exact depth-D primitive/scale controls D2 and D3 gave 15819 and248623 distinct rooted states, including 10597 and169686 strict odd-root states; all satisfy the joint menu. The narrower D3 grid attains even728/729 and odd241/243 (so its odd maximum is NOT the unrestricted answer). The explicit depth4 odd witness reaches2173/2187; independent high-medium check for 2<=h,k<=20 found this sole maximum among 361 pairs. The proof above, not the bounded grid, excludes deeper possibilities. No fixed integer endpoint checked.
