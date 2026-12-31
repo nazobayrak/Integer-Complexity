@@ -1261,3 +1261,90 @@ return {models,found,counts,type2,type3,full,positive,poschecks}
 ```
 
 **Scope and remaining dependency.** The common-direction condition is essential: unrelated maps with individual fibers in the published spectrum may have different structures. The result does not classify smaller boundary sizes (e.g. the 5/8 section), discover the actual collision span, or assign an intrinsic cost to arbitrary declared-weight trees. It supplies a joint necessary filter in the existing quotient-rank machinery and exact positive histogram bounds in the full-cube branch.
+
+
+## 27. Sharp common odd-numerator catalogue on the three-quarter coefficient wall (31 December 2026)
+
+**Literal-one synthesis and overlap audit at `76da3e7620221b8c4d2bd321ae84b0b91573eee4`.** Checked THEORY.md, integer-complexity/index.md, arithmetic-trees/index.md, this note §§24–26, cube-first-collision-and-reflection, sparse-digit-chambers-and-cube-rigidity, fixed-defect-rank-shells, ranked-residue-window-counting, canonical ternary digit map, weighted normal form, and canonical asymptotic polynomial proof §§6,10–19, especially §§17.130–133. Section 17.132 already gives the common kernel and binomial numerator factor law in the FULL fiber branch; §17.133 already deduces the order-slack cube spectrum and odd-count bounds in individual fibers. Section 26 establishes the second-largest (three-quarter) fiber direction structure, but neither derives the common reciprocal-denominator slope catalogue nor the cross-coefficient obstruction below. This is a strict extension to the three-quarter branch, using one shared coefficient grammar rather than per-coefficient isolated raw counts. The primary published cardinality spectrum is [Groenland–Johnston, Theorem 1](https://arxiv.org/html/1810.02729); the literal-one normalization interface and limits of transfer are adapted from the previous canonical proof and [Altman–Arias de Reyna, Integer complexity: Stability and self-similarity](https://arxiv.org/abs/2111.00671). No new general cube spectrum or unconditional intrinsic formula is claimed.
+
+### Joint coefficient factorization
+
+Use the normalized reciprocal ternary forest of §§17.130–133. Each ideal indicator x has raw coefficient 3^(-j(x)), where
+
+```
+j(x)=sum_(roots v) j_v(1-x_v)+sum_(other v) j_v(x_parent(v)-x_v),
+j_v nonnegative integers.
+```
+
+Let A be the supplied quotient map with kernel dimension d>=2, and assume at least one ideal fiber contains exactly 3*2^(d-2) terms. All coefficients here are the collected reciprocal sums on these fibers; they are numeric exponent fibers if the evaluation is injective on quotient images, as in §17.131. Apply §26 with the common pivot orientation and two- or three-coordinate exceptional set J. In these coordinates -j(x) is an affine function C_y+sum_i lambda_i t_i, with the SAME integer slopes lambda_i for every fiber y (since all original and slack slope rows are integral at this wall). The constant C_y depends on y; forced bit values may be absorbed into it.
+
+Write a_i=3^(lambda_i), possibly reciprocal powers. For each y, let I_y be the independent free binary coordinates outside J, U_y the exceptional free coordinates, and L_y the permitted levels of the count of ones among U_y, a singleton or pair of adjacent integers. The exact coefficient is
+
+```
+c_y = 3^(C'_y) * prod_(i in I_y)(1+a_i) *
+          sum_(ell in L_y) e_ell((a_j)_(j in U_y)),           (1)
+```
+
+where e_ell denotes the elementary symmetric polynomial with e_0=1 and out-of-range levels zero. This follows by summing the affine reciprocal weights over the product of permitted assignments from §26. No separate denominator choices per coefficient are allowed: the same slope vector is used globally. For any positive element c of Z[1/3] let nu(c) be its 3-free positive integer numerator after extracting an integral power of 3; this agrees with the reduced numerator for c<=1. In particular each independent factor in (1) has even numerator 1+3^|lambda_i|. Since powers of three are odd, parity of nu(c) equals parity of the number of raw powers in its sum.
+
+### Eight odd numerators, sharply
+
+If nu(c_y) is odd, I_y must be empty. The number of exceptional terms that remains is odd and, by §26, equals one or three. Count one gives only nu(c_y)=1. In the count-three case, list all possible exceptional shapes explicitly:
+- Two free exceptional bits i,j: the permitted levels must be 0,1 or 1,2, giving the three powers with exponent multisets {0,lambda_i,lambda_j} or its negative, up to a common shift.
+- Three free exceptional bits: the permitted level is exactly 1 or 2, giving exponent multisets {lambda_1,lambda_2,lambda_3} or its negative, again up to a common shift.
+There are no other three-term cases. For a multiset E of three integral exponents define
+
+```
+R(E) = nu(sum_(e in E) 3^e).
+```
+
+All distinct odd numerators >1 in the ENTIRE polynomial consequently belong to the fixed catalogue
+
+```
+{ R({0,+lambda_i,+lambda_j}), R({0,-lambda_i,-lambda_j}) : i<j in J }
+union { R({+lambda_1,+lambda_2,+lambda_3}),
+        R({-lambda_1,-lambda_2,-lambda_3}) }   (last pair only if |J|=3).
+```
+
+The maximum number of distinct odd numerators >1 is thus two in the two-coordinate exceptional branch and eight in the three-coordinate branch, independent of d, number of polynomial coefficients, tree size, or the sizes of weights and denominator exponents. Every odd numerator >1 has ternary digit sum exactly three: a sum of three powers has either all equal exponents, giving numerator 1 after carrying, or no triple carry and precisely three digits counted with multiplicity. This gives a restriction stronger than the individual size spectrum or the per-fiber odd-mass cap.
+
+A useful inexpensive invariant is the unordered multiset of the three mutual exponent distances of its ternary mass-three multiset. Reflection and translation preserve that invariant. There can be at most ONE distinct such signature in the two-coordinate branch and at most FOUR in the three-coordinate branch. For instance the five odd numerators 1+3+3^k for k=2,3,4,5,6 cannot coexist in this branch: the multisets {1,k-1,k} are all distinct even though each numerator individually has raw mass three.
+
+There is also an exact, finite catalogue consistency test on the observed odd numerators. Ignore 1, require the ternary digit sum to be three, and read the three exponents with multiplicity from the canonical ternary expansion. For each distinct numerator, choose one possible template in the displayed catalogue and one matching of its three exponents to that template (including signs). Allow a common translation for each matching; eliminate it by subtracting the first of its three equations. This yields two integer equations in the shared lambda variables. They are only fixed-value or pairwise-difference equations (changing the template sign reverses the right-hand sides), so joint feasibility is equivalent to consistency of anchored differences in a graph, tested by additive potentials, or by exact Smith reduction. Try every matching; there are at most eight numerators and a fixed finite choice set per numerator. If none works the three-quarter branch is impossible. If one works it gives a consistent common odd-numerator catalogue, NOT necessarily an actual common normalized forest. The test is polynomial in the input coefficient bit lengths, because the number of variables, matching attempts and exponent differences per attempt is bounded by absolute constants.
+
+### Sharpness in positive normalized arithmetic antichains
+
+The constants two and eight are attained within the supplied positive normalized reciprocal grammar, not merely theoretical upper bounds from counting shapes. For d=2 or3 use original coordinates consisting of d pivot bits t_i, d duplicate coordinates with slope t_i, and two copies of the row sum_i t_i. Complement-double every coordinate as in §17.133. The rational direction then has dimension d and positive conserved weight vector (all ones). Residual output rows for duplicate and sum coordinates record coordinate minus the designated slope; pair-sum output rows for every original/complement pair record their sum. These rows have kernel precisely the doubled graph direction. Their complete quotient outputs are injectively encoded by a single positive scalar weight vector: order the d+2 residual rows first and the 2d+2 pair-sum rows afterward, and take their linear combination with coefficients 32^j for j=0,...,3d+3. In binary output differences each coordinate has absolute value at most d+1<=4. The largest differing position dominates the sum of all lower contributions, proving injectivity; the high pair-sum contribution at each original or complement coordinate dominates all negative low residual contributions, proving weight positivity. All d directions are witnessed by differences of binary vertices: for the i-th pivot direction choose the original graph indicator at the zero pivot and one at the i-th unit pivot (all duplicate/sum rows then binary), with complements 1-x. Thus the actual scalar collision rank equals d.
+
+On the affine contexts with pair sums one, the duplicate offsets can independently leave pivot bits free (offset 0), fix them to 0 (offset +1) or to 1 (offset -1). The two sum-row offsets can enforce a single level h (take offsets 1-h and -h) or adjacent levels h,h+1 (both offsets -h). This gives every catalogue template, and in particular the full three-quarter witness (d=2 levels 0,1; d=3 levels 1,2). Assign reciprocal exponents j_v=4 on every vertex, plus lambda_i on the original pivot vertices, where lambda=(1,4) or (1,4,10). Their complement partners remain at 4. Then -j(x) has slopes lambda_i on the doubled direction. Every nonleading raw term omits at least one vertex so its coefficient is <=3^-4; each collected coefficient has at most 2^d terms, hence <=1. The unique leading raw term is 1 by strict positivity. The two-dimensional example gives odd nonunit numerators 85 and 109; the three-dimensional example gives exactly
+
+```
+85, 109, 19711, 20413, 59053, 59131, 59779, 78733.
+```
+
+Thus all eight can genuinely occur in one normalized profile with a three-quarter fiber. This is not a claim that the displayed presentations are intrinsic minimum-complexity ones.
+
+### Stronger global token cap for the literal-one normalized reduction
+
+A normalized coefficient with odd numerator >1 excludes the full-fiber branch by the already established §17.132 binomial factorization. If there are more than eight distinct odd nonunit numerators, more than four distinct exponent-distance signatures, an odd canonical digit mass >=5, or any failure of the exact catalogue consistency test, the exceptional three-quarter branch above is also excluded. For d>=6, the order-slack embedding and published large-cardinality spectrum of Groenland–Johnston (as applied in §17.133) then yield the strictly smaller **uniform** bound
+
+```
+n_y <= 5 * 2^(d-3)    for EVERY coefficient y.                (2)
+```
+
+Indeed the common forbidden values 2^d and 3*2^(d-2) are the top two entries, and the next entry is 2^(d-1)+2^(d-3); the exceptional 35*2^(d-6) is smaller. Thus even coefficients with large canonical ternary digit mass obey this improved cap whenever the odd coefficients trigger the global obstruction. This is not merely the old per-coefficient odd-count cutoff. For candidate normalized literal-one extraction with quotient rank r and added-vertex budget q (kernel dimension d=q-r), subject to the support-lifting hypotheses in §17.131, if this obstruction holds and d>=6, the maximum observed canonical coefficient digit mass W satisfies W<=5*2^(q-r-3). Consequently q>=r+ceil(log2(8W/5)), in addition to the inherited bounds and the separate finite smaller-d checks. The reduction from q to intrinsic asymptotic intercept must use the canonical extraction; no claim of a universal numerical C(n) lower bound is made without those hypotheses. In the all-unit polynomial setting the odd-nonunit trigger is absent, so this particular mixed-coefficient improvement is not asserted there.
+
+**Exact controls.** Tested every integer exceptional slope tuple in [-5,5]^2 and [-5,5]^3, every fixed/free exceptional mask and every singleton/adjacent level interval from -1 through d+1. All 184,404 nonempty coefficient states and all 155,848 odd-count catalogue tests matched; all computations used exact arbitrary integers. Independently built the two sharp complement-doubled antichains above: 4,096 and 65,536 raw terms, respectively, giving 4,050 and 64,125 raw exponent fibers with exact maximal sizes three and six. Every collected coefficient was normalized and the odd numerator sets were exactly the predicted catalogues (including 1). These are finite replay controls; the factorization, common-slope and sharpness proofs are general.
+
+```javascript
+console.log((()=>{
+function primitive(n){while(n%3n===0n)n/=3n;return n}
+function triple(exps){let m=Math.min(...exps);return primitive(exps.reduce((s,x)=>s+3n**BigInt(x-m),0n))}
+function catalogue(L){let G=new Set(["1"]);for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){G.add(String(triple([0,L[i],L[j]])));G.add(String(triple([0,-L[i],-L[j]])))}if(L.length===3){G.add(String(triple(L)));G.add(String(triple(L.map(x=>-x))))}return G}
+let tests=0,odd=0;for(let d=2;d<=3;d++)for(let a=-5;a<=5;a++)for(let b=-5;b<=5;b++)for(let c=(d===2?0:-5);c<=(d===2?0:5);c++){let L=[a,b,c].slice(0,d),G=catalogue(L);let all=1<<d;for(let free=0;free<all;free++)for(let fix=0;fix<all;fix++){if(fix&free)continue;for(let lo=-1;lo<=d;lo++)for(let hi=lo;hi<=lo+1;hi++){let exps=[];for(let x=0;x<all;x++)if((x&~free)===fix){let h=0,v=0;for(let j=0;j<d;j++)if(x>>j&1){h++;v+=L[j]}if(h>=lo&&h<=hi)exps.push(v)}if(!exps.length)continue;tests++;if(exps.length%2===0)continue;odd++;if(!G.has(String(triple(exps))))throw Error("catalogue")}}}
+function build(L){let d=L.length,m=2*d+2,r=2*m,rows=[];for(let i=0;i<d;i++){let v=Array(r).fill(0);v[d+i]=1;v[i]=-1;rows.push(v)}for(let j=0;j<2;j++){let v=Array(r).fill(0);v[2*d+j]=1;for(let i=0;i<d;i++)v[i]=-1;rows.push(v)}for(let i=0;i<m;i++){let v=Array(r).fill(0);v[i]=v[i+m]=1;rows.push(v)}
+let w=Array.from({length:r},(_,i)=>rows.reduce((n,v,j)=>n+BigInt(v[i])*32n**BigInt(j),0n));if(w.some(x=>x<=0n))throw Error("weight");let j=Array(r).fill(4);L.forEach((a,i)=>j[i]+=a);if(j.some(x=>x<3))throw Error("den");let J=j.reduce((a,b)=>a+b,0),P=3n**BigInt(J);let G=new Map();for(let x=0;x<1<<r;x++){let t=0n,e=0;for(let i=0;i<r;i++)if(x>>i&1){t+=w[i];e+=j[i]}let n=3n**BigInt(e),o=G.get(t)||[0,0n];o[0]++;o[1]+=n;G.set(t,o)}
+let O=new Set(),max=0;for(let [k,[s,n]] of G){max=Math.max(max,s);if(n>P)throw Error("normalized");let a=primitive(n);if(a%2n===1n)O.add(String(a))}let target=catalogue(L);if(max!==3*(1<<(d-2))||O.size!==target.size||[...O].some(a=>!target.has(a)))throw Error("sharp");return {d,r,terms:1<<r,fibers:G.size,max,oddNumerators:[...O].filter(a=>a!=="1").sort((a,b)=>Number(a)-Number(b))}}
+return {tests,odd,sharp:[build([1,4]),build([1,4,10])]}
+})());
+```
