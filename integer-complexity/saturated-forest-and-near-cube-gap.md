@@ -3432,3 +3432,67 @@ function descend(C,I){C=basisCols(C);let n=C.length,t=C[0].length,a=n-t,init=t,i
 for(let t of [1,2,3]){byDim[t]=0;for(let z=0;z<1300;z++){let n=t+1+rng(4);if(n>7)continue;let pred=Array.from({length:n},(_,i)=>{let m=0;for(let j=0;j<i;j++)if(rng(5)===0)m|=1<<j;return m}),I=[];for(let m=0;m<1<<n;m++)if(pred.every((v,i)=>!(m>>i&1)||(m&v)===v))I.push(m);let C=Array.from({length:n},()=>[1+rng(5),...Array.from({length:t-1},()=>rng(9)-4)]);if(rank(C,t)!==t)continue;descend(C,I);fixtures++;byDim[t]++}}
 return{fixtures,steps,facetChecks,contractedLabels,terminals,nonzero,byDim}})());
 ```
+
+
+## 58. Prime-reciprocal sparse triangular obstruction with an additional arbitrary interior-cone term (31 December 2026)
+
+**Literal-one synthesis / overlap audit at `12a6d41df3785bc9f39a88922ef781c740db377b`.** Checked THEORY.md, both topical indexes, this packet §§40–42,52–57, canonical asymptotic §§17.145,159,165,168, sparse-digit chambers, fixed-defect ranks, ranked residue windows, canonical digit/shell map and weighted normal form. Section 52 eliminates the thin triangular three-term factor and the height-one base case; canonical §17.165 proves common support monoids and a valuation-weighted inverse for prime-reciprocal coefficients. The new strict extension eliminates a smaller planar factor with **exactly one extra occupied term anywhere in the relative interior of the origin cone**, whether inside or outside the triangle, when both origin rays are thin. It combines the first off-axis recurrence with divisibility and the strict coefficient-depth grid, not simply vertex counting. No fixed-target or new universal term-count endpoint is asserted.
+
+### Setting and necessary ray equations
+
+Work in a reciprocal radix that is a power of an odd prime p (in particular the canonical ternary). Suppose H=A B is a normalized positive almost-unit rational product as in §17.159, with A the smaller child, homothety ratio L>1, constants alpha,beta in (0,1), and all occupied positive coefficients of H equal one. Suppose A is planar, its two origin rays are thin, and
+
+    A = alpha + X^u + X^v + theta X^w,
+    w = c u + d v,     c,d>0,  0<theta<=1,
+
+where u,v are independent ray vectors. The nonzero ray endpoints have coefficient one by homothety. The extra term may be a polygon vertex or a nonvertex. By the common positive support monoid theorem of §17.165, every B exponent is a nonnegative integral combination of u,v,w. Thus on either extreme ray it is an integral multiple of that ray's A endpoint. In particular L is an integer >=2. The endpoint of B has coefficient one, and backwards evaluation of H on the u-ray gives every coefficient
+
+    b_j = sum_(i=0)^(L−j) (−alpha)^i  (0<=j<=L),
+    beta=b_0, b_L=1.                                            (1)
+
+As in §52, all these positions really occur: the predecessor coefficient is 1−alpha*b_j>0. By symmetry the same coefficients hold on the other ray.
+
+### Case I: an additional term with a transverse coordinate less than one
+
+If either c or d is less than one, exchange the two axes if necessary and suppose 0<d<1. By the monoid membership, the minimal strictly positive transverse coordinate of A or B is d; B positions in this layer can only be w+j u for j>=0 an integer. Write g_j for their coefficients, absent positions being zero (so g_(-1)=0).
+
+The position w+L u is outside the Newton hull of B=L Newt(A), so g_L=0. Indeed if c+d<=1, the upper u-coordinate of the scaled triangle at transverse height d is L−d < L+c. If c+d>1, the upper boundary at that height lies on the edge from L u to L w, and its u-coordinate is L+c−1, again strictly less than L+c. This argument applies also when w lies on the base of the triangle. For j=0,...,L, the coefficient of H at w+j u is occupied by theta*b_j>0; no v-term contribution is possible, since its transverse coordinate 1 exceeds d. Therefore
+
+    alpha*g_j + g_(j−1) + theta*b_j = 1,   j=0,...,L.           (2)
+
+Backward substitution from g_L=0 and b_j in (1) gives at g_(-1)=0
+
+    theta = S_L/T_L,
+    S_L=sum_(j=0)^L (−alpha)^j,
+    T_L=sum_(j=0)^L (j+1)(−alpha)^j.                            (3)
+
+For example, inductively g_(L−h)=S_(h−1)−theta*T_(h−1) for h=1,...,L+1. Since 0<theta<=1, necessarily T_L>=S_L>0. If L is odd, S_L=(1−alpha^(L+1))/(1+alpha) has negative derivative for 0<alpha<1, and T_L=S_L+alpha*S_L'<S_L. Thus L is even. In that case S_L=(1+alpha^(L+1))/(1+alpha)>1/2.
+
+Write alpha=u_0/D where D=p^e, e>=1 and gcd(u_0,p)=1. Let S_N=D^L S_L and T_N=D^L T_L be integers. We have gcd(S_N,p)=gcd(S_N,u_0)=1 by looking at the first and last terms of S_N. The identity
+
+    (D+u_0) T_N = D S_N + (L+1) u_0^(L+1)
+
+follows from (1+alpha)T_L=S_L+(L+1)alpha^(L+1). Hence gcd(S_N,T_N) divides L+1. Since theta=S_N/T_N belongs to Z[1/p], the prime-to-p part of T_N must divide L+1.
+
+Set nu=v_p(L+1). If e>nu, the top summand in T_N has valuation nu, while every other summand has valuation at least e; therefore v_p(T_N)=nu. But T_N>=S_N>D^L/2, so its prime-to-p part is greater than
+
+    p^(eL−nu)/2 >= p^L/2 > L+1        (p>=3, even L>=2),
+
+contradiction. If e<=nu, every summand in T_N is divisible by p^e. Since S_N is a p-unit, equation (3) forces v_p(theta)<=−e. This violates the strict Newton valuation grid for a nonzero coefficient of A: canonical §17.159's weighted valuation minimum at the constant implies v_p(A_x)>−e at every nonzero support exponent x (choose a strictly positive generic linear functional on the finite pointed support). The valuation contribution from its positive exponent is strictly positive. Thus both cases are impossible. This strict grid step is essential; the scalar recurrence alone allows alpha=2/3,L=2,theta=7/9, but that theta has denominator depth exceeding the constant's depth.
+
+### Case II: the additional term is not below either unit transverse level
+
+Now c,d>=1. If w=u+v, it is a nonzero Newton vertex of A (coefficient theta=1); §41's unit mixed corner makes H_(u+v)>1. Otherwise w cannot contribute at u+v, whether paired with B's constant or a nonzero B exponent, because at least one coordinate would exceed the target and B lies in the same nonnegative cone. The only positive-positive contributions at u+v are the two pairs of first axis positions. Their weight is 2b_1, and the coefficient is occupied. Thus
+
+    alpha*B_(u+v) + 2b_1 = 1,
+    B_(u+v) = (1−2b_1)/alpha >=0.                              (4)
+
+Write alpha=u_0/D as above. By (1), the numerator of 1−2b_1 after multiplying by D^(L−1) is congruent to −D^(L−1) modulo u_0. Since D is coprime to u_0, membership of (4) in Z[1/p] forces u_0=1 (including the possibility B_(u+v)=0, which yields the same congruence). But alpha=1/D<=1/3 gives b_1>=1−alpha>=2/3, so 2b_1>1, contradiction.
+
+Hence no positive almost-unit factor pair over Z[1/p] for odd p admits the stipulated smaller planar factor. The two-ray support restriction is crucial; if the extra A term lies on an origin ray instead, this proof does not apply. Nor is the arity or arbitrary-composite-radix version claimed. In particular, for the rank-six planar allocation (a_A,a_B)=(1,3), a three-vertex chain on the smaller side with both rays thin is now impossible: it has four raw ideals including zero, and either three positive positions as above or just the thin triangular three-term profile previously excluded. The chain case with a thick ray and the richer fork/chain-plus-isolate cases remain. The global necessary rank>=15 result is unchanged.
+
+**Exact controls.** Tested 15,252 rational parameter rows with p in {3,5,7}, denominator depths1–3, and L=2,...,32. Among 1,734 rows whose candidate (3) was in (0,1], exactly one had a reciprocal-prime denominator and it failed the strict depth condition; all others had an outside prime in the denominator. Independently checked 1,443 nonnegative candidate diagonals (4); none were admissible reciprocal-prime values. These checks are finite replay of the scalar necessary equations, not searches over a numerical complexity target or a proof substitute.
+
+```javascript
+console.log((()=>{const gcd=(a,b)=>b?gcd(b,a%b):a<0n?-a:a;let tests=0,proper=0,lower=0,upper=0,diag=0;for(let p of [3n,5n,7n])for(let e=1;e<=3;e++){let D=p**BigInt(e);for(let u=1n;u<D;u++)if(u%p){for(let L=2;L<=32;L++){let S=0n,T=0n;for(let j=0;j<=L;j++){let q=(-u)**BigInt(j)*D**BigInt(L-j);S+=q;T+=BigInt(j+1)*q}tests++;if(T>=S&&S>0n){proper++;let g=gcd(S,T);if((BigInt(L+1)%g)!==0n)throw Error('gcd');let den=T/g,v=0;while(den%p===0n){den/=p;v++}if(den===1n&&v<e)throw Error('admissible interior coefficient');if(den===1n)lower++;else upper++}let b=0n;for(let j=0;j<L;j++)b+=(-u)**BigInt(j)*D**BigInt(L-1-j);let z=D**BigInt(L-1)-2n*b;if(z>=0n){let N=z*D,Q=D**BigInt(L-1)*u,g=gcd(N,Q);Q/=g;while(Q%p===0n)Q/=p;if(Q===1n)throw Error('diagonal admissible');diag++}}}}return{tests,proper,gridDepthFailures:lower,outsidePrimeFailures:upper,nonnegativeDiagonalFailures:diag}})());
+```
