@@ -35,3 +35,27 @@ d  u                 h           x           y          R-6C
 12 (2,163,523)      (1,5,6)     (1,81,22)   (0,18,30)  -119931
 ```
 Both have R-6C<0, forcing all supports into the first-exponent lattice (§75). At d8 the forced third row is (0,8,13), and fourth residual -933 (already independently checked for the old L7 branch). At d12, R=177147, pair convolution at index3 is 19956, triple term1782. The residual is R-3*19956-9*1782=101241. The third-factor solution modulo523 is 402, exceeding its box upper bound 3^5=243; hence no third row. Positive cross guarantees the coefficient of H is occupied, so zero support cannot evade either contradiction. This completes all L>=6. For z13,d+=6, only three-factor L=2,3,4,5 and binary branches remain. D>=20 is not yet established.
+
+
+## 2. All remaining pure-child triple modes excluded (31 December 2026)
+
+**Bounds synthesis / existing-idea audit at 000a28839241570bfc804d0c42a740070a22e674.** Read current THEORY.md, both topic indexes, this packet §1, saturated forest §§68,75–78,89, state §§32–33, fixed-defect rank shells, ternary-digit consolidation map and weighted normal form. The earlier pure-child exclusions at twelve zeros are not assumed to transfer. This strict extension uses the joint raw-token/value menu rather than only the separate maxima, with an exact finite L5 replay. All hypotheses remain those of §1; no fixed endpoint solved.
+
+**Theorem.** At thirteen zeros, no three-factor almost-unit branch contains a pure reciprocal child. By §1 this needs only L=2,3,4,5. For L2, c>=1/3 and the product of a pure reciprocal and two strict subunits is <1/3. Impossible.
+
+**L3.** Since c<1/3, exactly two preceding reciprocals must be thirds; c=1/3-3^-d>=2/9 and pure child gamma=1/3. Then the other product P=1-3^(1-d)>=8/9, so both other factors strictly exceed8/9, requiring active sizes at least4. Their sum<=10; one is even and one odd. The maximal pairs E4/O6, E5/O5, E6/O4 have products strictly below80/81, using state §§32–33. But both depths are >=3, giving d>=7 and P>=728/729>80/81. Contradiction.
+
+**L4.** A pure factor implies c<1/3, so at least two preceding thirds; three or four would make c nonpositive. Thus c=1/3-3^-j-3^-d>=1/9 and gamma=1/3. Grouped first row requires P=1-3^(1-j)-3^(1-d)>=2/3, hence j>=3 and P>=7/9. The two odd active factors must each exceed7/9 and have at least four zeros; available nine forces sizes (4,5) up to domination. Each has depth>=3, so d>=7. Joint value cap P<=(25/27)(79/81)=1975/2187 excludes j>=4, since P>=25/27 there. Hence j=3 and P=8/9-3^(1-d).
+
+The odd four-zero factor is > (8/9-3^-6)/(79/81)>73/81, so the state §32 and §75 five-token gap argument forces it to equal25/27, with at most five raw reciprocal tokens (or use its reduced canonical numerator; the joint menu excludes the larger raw shapes). The other factor is (27/25)P>25/27, hence lies in the seven-token menu of odd size5 by state §33. Thus total raw cap 5*7=35 and d<=19. The constant numerator a=8*3^(d-3)-1 is divisible by25. The order of3 modulo25 is20 and 3^11=22=8^-1 mod25, yielding d=14 mod20. Only d14 is within the bound. The remaining numerator is 56687, with ternary mass15>7; impossible (independently the first row is empty). The normalized constants would have depths (1,3,10) and numerators (1,25,56687).
+
+**L5.** The nonpure children have total active budget<=8. One even and one odd, with maximal allocations E1/O7, E3/O5, E4/O4, E5/O3, E6/O2. First-row grouping imposes P>=1-gamma. For gamma<=1/27 all allocation product caps are <26/27. If gamma=1/9, the only cap product >=8/9 is E4/O4, giving P<=650/729. The even factor must exceed24/25 or equal that threshold; the six-token ternary digit maximum above that threshold is uniquely26/27 (digits 2,2,2). The odd factor must be >=12/13>73/81 and hence25/27. Thus c=(1/9)(26/27)(25/27)=650/6561. Its complement has ternary mass s3(6561-650)=11>5, contradiction. Therefore gamma=1/3. The even1 mode is impossible by §68 (the even constant must be2/3 by the first-row inequality, and the two depth-one factors sum to one). The remaining pure modes are E3/O5, E4/O4, E5/O3, E6/O2.
+
+Use the exact §1 census with those four menus, E5 raw10 cap80/81, E6 raw18 cap728/729, O5 raw17 cap79/81. The pure product cap M=68 gives d<=36. Filter c>=2/9, c<=some menu cap product, s3(a)<=M, complement digit mass 1,3,5. Enumerate whole prime-power allocations, ordered depths, parity, individual and product raw caps, first-sum and first row as in §1. 3^36 is below the proved thirteen-base primality threshold. Counts:
+```
+complements  allocations  cap/depth  E2  first  second
+   595          4648          1       1     0      0
+```
+No survivor. In particular the only pure modes were eliminated by the exact arithmetic and coefficient constraints, not a heuristic sampling.
+
+**Consequence.** At (13,6), a three-factor branch must be fully active and L in {2,3,4,5}; all pure triple modes are closed. The binary branch and these four triples are still open; D>=19 remains the proved global barrier.
