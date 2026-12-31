@@ -4351,3 +4351,75 @@ All factorizations checked exact divisor products. For the large intermediate co
 For any normalized ternary almost-unit binary product A B with A constant1/3, all positive A coefficients unit by strict Newton grid. At least positive exponent s write B_0=beta, B_s=b=3(1-beta), so beta>=2/3. A_(2s) cannot be one because its boundary contribution plus B_s exceeds one; thus it vanishes. The forced product coefficient at 2s is b+B_(2s)/3=1. As B_(2s)<=1, b>=2/3 and beta<=7/9. This is the first-two coefficient screen underlying §17.10, stated in constant-only form.
 
 At L4 if one factor is pure reciprocal, the four outer terms necessarily have two thirds (otherwise c>=1/3), c>=1/9 and the pure factor must be1/3. Hence beta=1-3^(1-j)-3^(1-d), j,d>=2. If j=2 then beta<2/3, contradiction. If j>=3, beta>=7/9, with equality only at j=d=3. Thus only (1/3,7/9) can remain; canonical depth-three rigidity §17.3 makes it binomial and directly replaceable. Consequently L4 pure-factor modes are already eliminated regardless of positive skeleton rank, leaving only its two nonpure odd-numerator factors. This does not claim all L4 modes or a global D>=18 theorem.
+
+
+## 72. Two short-chain binary censuses and symmetric nonlattice rank-six obstruction (31 December 2026)
+
+**Literal-one synthesis / overlap audit at `87674572a9fa409a1702897ad9425ab798919848`.** Read THEORY.md, both indexes, this packet §§60–71, state/feasibility §32, canonical asymptotic §§17.2–4,10,13,15,17–20,26,29–30,140–148,159,165, sparse-digit rigidity, fixed-defect ranks and ranked-residue windows. Prior exact constant grammar, parity caps, lattice criterion and denominator-class obstructions are retained as dependencies. The new strict extension closes the entire L4 binary census at eleven zeros, reduces L3 to two symmetric denominator classes, and rules out their nonlattice realizations at positive rank six using positive-skeleton structure. Thus only L2 remains at rank17. No fixed numerical integer-complexity target or new unconditional global rank bound.
+
+### L4 all nonpure: three price rows, all excluded
+
+The pure L4 factor cases were already excluded by §71. With two nonpure factors, parity is odd and available active budget is seven; sizes dominated by (2,5),(3,4) have raw product cap51, hence d<=27. Apply the exact price-cap table of state §32. Both numerators odd and >1, so both depths>=2. Generate b=3^d-a with reduced units digit, even digit mass<=4, 2<=d<=27, a odd>1. Factor a, allocate prime powers into two nonempty groups up to exchange, and scan positive depth pairs h+k=d with u<3^h,v<3^k. Apply relaxed parity prices and first-sum inequality, then unique first and second row as in §71. Factorization uses exact checked divisors and guarded primality below the Sorenson–Webster threshold, exactly as §69; no incomplete factorization occurred.
+
+The counts are 27,052 complements, 93,700 nonempty numerator allocations, 329 price/depth/first-sum states, 111 first rows and 44 second-row survivors. Apply projected exact constant prices §71 with total active budget seven: 250 rooted states, 1,050 forest states, 858 divisor cache entries; three survive:
+```
+(h,k;u,v)          min prices    first       second
+(2,3;7,23)           2,4         (2,5)       (1,4)
+(3,5;19,179)         2,5         (5,68)      (1,52)
+(2,10;7,25295)       2,5         (3,14466)   (1,3094)
+```
+The first is excluded by §17.13. For the other two L(R-6xy) is empty, hence lattice by §17.18. In (3,5;19,179) the third residual is1203 with no bounded state. In (2,10;7,25295) the third state (0,15129) is forced, fourth residual31704 impossible. This closes all L4 witnesses regardless of positive vertex count.
+
+### L3 pure and even-one-zero modes
+
+A pure factor at L3 would have constant1/3, since the outer complement c<1/3 forces two preceding thirds and c=1/3-3^-d>=2/9. The other constant beta=1-3^(1-d) must lie in [2/3,7/9] by the depth-one first-two screen of §71, so d=2 and both factors binomial by §17.3.
+
+Now consider any even-one-zero constant alpha (whether or not its actual tree uses extra zeros). Then alpha is a sum of two strict subunit reciprocal tokens. If the three outer shifts contain no third, c>=2/3 contradicts c<alpha<=2/3. If exactly one, c>=4/9 forces alpha=2/3, hence depth one. For a general depth-one factor with constant alpha, its first positive coefficient is one and the other first coefficient b=(1-beta)/alpha. Its coefficient at2s must vanish since beta+b>1; hence b+alpha B_(2s)=1 implies b>=1-alpha and beta<=1-alpha(1-alpha). At alpha=2/3 the upper cap is7/9, c<=14/27. With exactly one outer third this forces the next token1/9 and d<=3, already covered by total depth two/three rigidity. Thus only two preceding thirds can occur. Then c=1/3-3^-d>=2/9 and alpha>c implies alpha=1/3+3^-h, numerator u=3^(h-1)+1, other numerator v=(3^(d-1)-1)/u, opposing depth k=d-h.
+
+For h>=2 set m=h-1. The multiplicative order of 3 modulo 3^m+1 is exactly2m: it divides2m, neither an exponent below m nor m+r,0<=r<m, can give residue1 (3^(m+r)=-3^r mod this modulus). Hence 2m divides d-1; the quotient v is divisible by 3^m-1 and thus even, contrary to numerator coprimality. Only h=1 remains. Then v=(3^k-1)/2, and k must be odd by parity. The raw cap 2*g(7)=130 gives d<=66, k<=65. q=k=1,...,15 odd is covered by §§17.3,10,15,17,26. The remaining 25 odd k=17,...,65 all have unique first and second states and empty L(R-6xy). The exact lattice recurrence fails with positive cross at these next indices:
+```
+index4: k=17,23,25,31,33,39,41,47,49,55,57,63,65
+index5: k=27,43,59
+index6: k=19,29,35,37,51,61
+index8: k=21,45,53
+```
+Replay by R=3^k, first x=1,y=(R-v)/2; for lattice index n solve vx+2y=R-3 sum_(i<n) x_i y_(n-i), 0<=x<=1,0<=y<=3^(k-1), and if cross zero also allow both zero. All listed failures occur without a preceding ambiguity or gap. The direct divisibility argument covers every large numerator without having to factor 3^65-1. This closes all even-one-zero modes at L3.
+
+### L3 all-active other parity allocations
+
+The remaining even budget is >=3, odd>=2; allocations dominated by (even;odd)=(3;5),(4;4),(5;3),(6;2) give raw caps68,54,50,54, hence d<=35. Enumerate reduced complements b=3^d-a with units digit nonzero, odd digit mass<=3, a even>1. Allocate checked prime powers into nonempty even and odd groups, enumerate positive depths and apply state §32's caps through5 and even-six cap18, value <=19682/19683. Use exactly the unique bounded first/second row screen of §71, including first-sum rejection. The census of 7,769 complements, 71,818 nonempty parity-ordered allocations, 225 price/depth/first-sum states, 102 first rows and 48 second-row survivors is exact. Use projected constant price §71; skip nine rows whose even factor has minimum price1 (excluded by previous subsection regardless of actual shape), test the remaining 39 with exact total budget8. 587 rooted states, 2,536 forest states and 1,993 divisor cache entries; 25 rejected, 14 retained:
+```
+(h,k;u,v)
+(2,3;8,19),(4,2;68,7),(2,5;8,91),(3,4;26,55),
+(5,3;190,23),(4,5;80,163),(3,7;26,757),
+(5,6;242,487),(4,9;80,6643),(8,5;5840,91),
+(11,2;75920,7),(6,7;728,1459),(5,11;242,59293),
+(6,13;728,532171).
+```
+The first four, (4,5;80,163) and (3,7;26,757) are closed by §§17.13,15,20,29,148 and §71. Six more have an empty L(R-6xy) and the following forced lattice prefixes and next impossible residuals (retain the given factor order):
+```
+(5,3;190,23)       (29,8),(7,7),(20,5)                   1125
+(4,9;80,6643)      (27,4401),(0,2187),(18,2934)          56133
+(8,5;5840,91)      (1091,74),(1189,31),(220,25)           290199
+(11,2;75920,7)     (43383,3),(20142,0)                    350163
+(5,11;242,59293)   (81,39447),(0,19683),(54,26298)        1568079
+(6,13;728,532171)  (243,354537),(0,177147),(162,236358)   42810525
+```
+The two symmetric rows (5,6;242,487),(6,7;728,1459) are the only unresolved general higher-positive-rank cases at L3. The exact finite census uses the factorization/guard of §69, digit recursion and prime-power allocation of §71, and its exact projected A/F price recurrence. No incomplete factorization or unproved constant feasibility was treated as a rejection. All 27,052 L4 and 7,769 L3 candidate numerators were factored and their factors/product checked; all guarded intermediate divisors in price recursion completed.
+
+### Symmetric nonlattice exclusion at positive rank six
+
+For the two remaining rows write h=5 or6, k=h+1, u=3^h-1, v=2*3^h+1, R=3^(2h) and M=3^(h-1). Since u+v=3^(h+1), the strict coefficient boxes imply that any residual divisible by 3^(h+1) has diagonal state: u(j-i)=0 modulo 3^(h+1), -M<=j-i<=3M, so i=j. In both rows, s denotes the least occupied positive exponent. First row (M,M) gives A_s=1,B_s=1/3. At2s the unique row (2M/3,2M/3) gives A_(2s)=2/3,B_(2s)=2/9. In (s,2s) every occupied position has first row. At3s, endpoint cross is4M²/3, and all extra ordered positive pairs contribute integer multiples of M². Its required residual is (5-3n)M² with n>=0; positivity forces n=0 or1. This is divisible by3^(h+1), so A_(3s) is either5/9 or2/9 and B_(3s) either5/27 or2/27.
+
+If all support is on sZ, the exact lattice rows fail at index7 for h5 and index8 for h6:
+```
+h5: diagonal entries 81,54,45,39,35,32; residual21627 (no row).
+h6: diagonal entries 243,162,135,117,105,96,89; residual182250 (no row).
+```
+Thus let t be the first positive occupied exponent not an integer multiple of s. As in §17.18, first row occurs at t, and the only two contributing positive pairs at s+t are (s,t),(t,s). Their residual is3M²; unique diagonal state (M/3,M/3) yields A_(s+t)=1/3, B_(s+t)=1/9. Also t is an ordinary common monoid atom: earlier occupied exponents are multiples of s, so it cannot be generated by them, and common support monoid is §17.165. The five mutually different positions s,2s,3s,t,s+t are thus occupied in BOTH factors. All five coefficients of B are strictly fractional; its leading coefficient one occurs at a sixth distinct position.
+
+At positive rank6 and dimension1 the exposed binary tuple has seven positive vertices, hence at least one factor has <=3 positive vertices. If A has <=3 vertices and is not a full antichain, at most five positive raw labels exist (chain+isolated attains5); the five forced positions exhaust them if exactly5. But its only unit coefficients among those five are at s,t, both strictly before s+t. Its leading coefficient one cannot occur, contradiction. If A is an antichain of <=3 positive vertices, atoms s,t occupy disjoint singleton-root labels, and each atom has total coefficient one. LSM (§42) and injectivity of the distinct-root pairing within A then imply A_0 A_(s+t)>=1, impossible since A_0<1 and A coefficients<=1. Thus A necessarily has >=4 vertices.
+
+Consequently B has <=3 positive vertices. Its at least six positive occupied positions force the full antichain on three roots (every other shape has at most five). An ordinary atom must be a singleton root shift, so two of its weights are s,t, with t>s a nonmultiple. To occupy2s the third root shift is s or2s: a root at t>s cannot combine with another weight >=s to sum to2s, and t itself is not2s. With the third shift s, 3s would be absent because no subset involving the nonmultiple t can give3s. Thus the three root weights are s,2s,t. All eight subset sums are distinct, since within the two layers {0,s,2s,3s} and its translate by nonmultiple t no cross-layer equality is possible. The singleton ideals at s and t have coefficients1/3, and their union at s+t has coefficient1/9. LSM on these two disjoint singleton ideals would require B_0*(1/9)>=(1/3)^2, i.e. B_0>=1, contradiction. This completes both symmetric rank-six exclusions without claiming their general larger-rank nonlattice cases solved.
+
+**Conclusion.** At z=11,d_+=6, the remaining sixteen binary shape tuples of §64 MUST have outer length L=2. All higher arities are already excluded by §69, all L>=6 rank-six modes by §70, L5 by §71, and L3–4 by this section. This is a strict frontier reduction, not complete rank17 closure or a claim of intrinsic numerical lower bounds without the canonical extraction.
