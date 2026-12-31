@@ -695,3 +695,74 @@ Equivalently the maximal allowable real Q is the cyclic inverse (1) with D=0, an
 ### Exact checks and replay
 
 Seed 61001, LCG state update 1664525s+1013904223 mod 2^32, rnd(n)=(s>>>8) mod n. Generate 5,000 forests r=2+rnd(7), parent(i)=rnd(i+1)-1, weights rnd(12), radix B=3+rnd(4), exponent modulus m=1+rnd(7). Enumerate ideals, normalize the full small raw coefficient array independently, aggregate actual carries, compare (1), and on all-unit outputs check (2) using the valid floor price and (4). All 5,000 normalizations, 20,029 residue flow equations, 1,490 unit outputs with 6,010 local price comparisons matched. Continue seed for 3,000 synthetic cyclic systems m=1..4, B=2..5, R_i=rnd(7), ell_i=rnd(5); enumerate all nonnegative Q>=ell with total <=floor(sum R/(B−1)), compare emptiness and componentwise minimum with (4). All 3,000 decisions and 1,318 least-vector coordinates on 735 feasible systems matched. Seed 61511 with 30,000 small ternary forests r=2..8, random parents and shifts0..6, test valid ternary unit outputs with local prices delta_2=1/2, m=2..8: 6,438 matched including 1 strict propagation example above. Independently seed 61601 for 1,500 forests r=2..8, weights0..9, random root-bundle merges, m=1..6,B=3..6. Compare explicit full boundary-signature label groups' joint residues to the double-monoid DP. All 1,500 histograms and 23,167 entries matched. These are general model checks, not fixed-target certification; all conclusions follow from the flow, price and cyclic-closure proofs.
+
+## 19. Periodic mixed-radix cyclic flows: the unique terminal hole and polynomial-bit witnesses (31 December 2026)
+
+**Overlap and primary-source audit at `b348843e14850577c0edaa27c4827e6c7af03d21`.** Checked THEORY.md, integer-complexity/index.md, arithmetic-trees/index.md, this note §§13–18, gate §§23–28, general-tree-state-and-feasibility, weighted normal-form, canonical ternary digit map and canonical asymptotic polynomial proof §§17–19 (the earlier cyclotomic digit-mass charge). Section 18 already proves constant-radix aggregate flow inversion, least closure and an example of a missing total. Gate §§23,28 prove interval and exchange results on a *path*, with terminal zero rather than a genuine cycle. The strict extension here is arbitrary periodic radix conservation and a complete characterization of feasible integer carry totals on the cycle, including its only possible missing interval and a polynomial-bit witness. Reference comparison:
+
+| Primary literature / canonical result | Relation |
+| --- | --- |
+| [Żmija 2024, High order congruences for M-ary partitions](https://doi.org/10.1007/s10998-024-00579-0) | Same prefix-product part alphabet as the mixed-radix free-token model; his theorem concerns partition-count congruences, not cyclic aggregate resource feasibility. |
+| [Végh, Concave generalized flows and applications](https://www.laszlovegh.eu/papers/vegh-concave-genflow.pdf) | Multiplicative gains and gain cycles are established generalized-flow concepts; the result here concerns integral counts on this particular single cyclic inequality system. No general integer generalized-flow theorem is claimed. |
+| [High-Speed Computing Devices (1950), p. 89](https://bitsavers.trailing-edge.com/pdf/era/High_Speed_Computing_Devices_1950.pdf#page=102) | Classical constant-radix end-around carry; §18 uses the same modulus. The present invariant retains the full vector of carry counts and handles periodic mixed bases. |
+| Canonical cyclotomic charge; §18 | The old positive-multiple digit-mass lower bound is recovered as a specialization. The exact interval-minus-terminal-hole law and witness algorithm below are additional. |
+
+### Periodic conservation and both extremal vectors
+
+Consider any period m>=1 of radices B_j>=2, with B_(e mod m) at raw position e. Place values are prefix products of the radices. For raw and normalized multisets, define R_j,D_j,Q_j by aggregation modulo m as in §18. Then
+
+    R_j-D_j=B_j Q_j-Q_(j-1),    P=product_j B_j,
+    Q_j = [sum_(k=0)^(m-1) (R_(j-k)-D_(j-k))
+                          product_(t=k+1)^(m-1) B_(j-t)]/(P-1).  (1)
+
+The inverse follows by substituting Q_j=(R_j-D_j+Q_(j-1))/B_j around the period. All indices are cyclic, empty products one. At j=m-1 the numerator is the ordinary prefix-product value of the residue difference. Integer Q_j are equivalent to congruence modulo P-1: one integer coordinate forces its predecessor integer by conservation, and hence all. Nonnegativity remains a separate necessary condition. This is an aggregate relaxation, not exact equality of unaggregated represented integers.
+
+For an unknown target keep the nonnegative integer lower bounds ell_j (for example from the §18 component price cone in local radix B_j) and enforce
+
+    Q_j>=ell_j,  D_j=R_j+Q_(j-1)-B_j Q_j>=0.                     (2)
+
+The least feasible vector is the closure of §18 with each backward step now V_(j,k+1)=B_(j-k) V_(j,k)-R_(j-k). A full cycle increases a starting ell_j iff there can be no finite solution, because the full-cycle affine map has slope P>1. Otherwise take the maximum of all backwards propagated bounds of lengths 0,...,m-1 ending at each index. The proof of §18 carries over verbatim: applying an extra step either yields another such bound or a full cycle dominated by its starting ell. Denote this least vector L*. It is integral and obtained in O(m^2) big-integer operations.
+
+For the greatest vector, let x be the real solution of (1) with D=0, and U_j=floor x_j. The inverse in (1) has positive coefficients, so any feasible Q satisfies Q<=x and hence Q<=U. Moreover
+
+    B_j U_j <= R_j+U_(j-1),
+
+because the left side is integral and <=R_j+x_(j-1). Therefore U itself is feasible whenever U>=ell; this is equivalent to nonemptiness and to the absence of a growing full-cycle lower bound. The extremal residual vector D(U) has 0<=D_j(U)<B_j: writing f_j=x_j-U_j gives D_j(U)=B_j f_j-f_(j-1), an integer less than B_j. It is the canonical representative of the prefix-product residue modulo P-1, zero in the congruent-zero case. Least and greatest are exact componentwise, not only total extrema.
+
+### The only possible missing totals are one terminal hole
+
+Assume (2) is feasible. Write T_min=sum L*, T_max=sum U. If D(U) is not the zero vector, every integer T in [T_min,T_max] is realizable in (2). If D(U)=0, the exact feasible set is
+
+    {T_max} union ([T_min, T_max-m] intersect Z).                (3)
+
+The interval may be empty. For m=1 this has no hole and follows directly from (B_0-1)Q_0<=R_0. For m>=2 the proof is as follows.
+
+From any feasible Q not equal U, try to increment a deficit coordinate j (one with Q_j<U_j). This is allowed exactly when D_j(Q)>=B_j; the other neighboring constraint is relaxed. If no deficit admits an increment, then the predecessor of each deficit must also be a deficit, because otherwise U's own feasibility would permit that increment with the predecessor already at U. Thus ALL m coordinates are deficits. Put v=U-Q>0 and choose a coordinate of maximum v_j=k. Feasibility at U and the blocked increments imply
+
+    B_j k <= D_j(Q)+v_(j-1) <= B_j-1+k.
+
+Since B_j>=2, k<=1. Thus v is the all-one vector, and every D_j(Q)=B_j-1 because U is feasible; consequently D(U)=0. The only stalled point short of U is U-1, and simultaneous increments of all coordinates reach U. Starting anywhere feasible and repeatedly incrementing gives every intermediate total, except possibly the final jump of size m.
+
+Conversely if D(U)=0, for any feasible Q<U the deficiencies v=U-Q satisfy B_j v_j>=v_(j-1) (this is exactly D_j(Q)>=0). If some v_j=0 all preceding coordinates cyclically vanish, so every nonzero deficiency vector has every coordinate >=1. Hence no feasible total lies strictly between T_max-m and T_max. If L*<U it lies at or below U-1, which itself is feasible and dominates all proper profiles, and the increment argument attains all lower totals. This proves (3), including the claimed uniqueness of the hole.
+
+Thus the earlier B=3,R=(2,2) missing-one example is not an isolated anomaly: it is the exact terminal-hole structure. For actual normalization of nonempty positive raw tokens, a zero output is impossible. If D(U)=0, discard the isolated top T_max, leaving a genuine interval of allowed aggregate carry totals. In the same congruent-zero case every nonempty feasible residual has total digit mass
+
+    sum_j D_j(Q)=sum_j (B_j-1)v_j >= sum_j (B_j-1),
+
+with equality precisely at Q=U-1 if the lower bounds permit it. This recovers the classical cyclotomic digit-mass charge (constant B gives m(B-1)) and supplies the periodic mixed-radix version, together with a complete carry-total refinement. It is a bound on the corresponding radix digit count, not on ordinary ones cost unless the extraction hypothesis holds.
+
+### Polynomial-bit witness for any feasible total
+
+The preceding increment proof need not be implemented by a loop of numerical length T. First check T against the exact interval/hole test. Starting with L*, visit the m coordinates once. At coordinate i, binary-search the largest z between the current lower bound and U_i such that raising that lower bound to z and taking closure gives an existing vector with sum<=T. Closure is monotone in its lower bounds. For an allowed T this test is equivalent to existence of some feasible profile of total T with the new bounds, by the just-proved interval theorem: U and its terminal hole depend only on R and B, not on the lower bounds. Retain the maximizing closure and continue. Previous coordinates cannot increase past their chosen maxima, since later lower bounds only shrink the feasible set under sum<=T. At the end the total is T: otherwise there exists a feasible extension of total T (interval theorem), increasing some coordinate beyond its previously maximal value, contradiction. Thus no approximation, numerical-T loop, or search over complete profiles is required.
+
+Each binary search uses O(log(2+max U_i)) calls to the O(m^2) closure, with polynomial bit lengths (products over the period have sum log B_j bits). All feasible totals, including the isolated top when it is permitted, therefore have polynomial-bit witnesses in the aggregate model. A realizing residual D is recovered directly from (2). For constant radix this also exactly decides attainable aggregate final digit mass given local lower prices; for mixed radix the raw-mass decrease is a second, weighted resource, so only the total-carry slice is claimed here.
+
+### Fixed-total exchange and LP interpolation on the cycle
+
+At a fixed attainable T arbitrary feasible endpoints are connected by coordinate-directed exchanges. For a deficit i relative to the target profile, if its increment is illegal then its predecessor is also a deficit; follow backwards to a legal one. For a surplus j, if its decrement is illegal at the next constraint, then its successor is also a surplus; follow forwards. Neither search can wind around the whole cycle (both a deficit and a surplus exist at equal total). The simultaneous increment/decrement are compatible even if the decremented coordinate is the predecessor of the incremented coordinate, by the target's inequality exactly as in gate §28. Other shared constraints are loosened. Thus the L1 distance to the target decreases by two each time. With two possible carry-charge values B_j-1, the fixed-total attainable weighted counts form the full common-congruence progression between the true extrema, although their unrestricted-order endpoint optimization is not solved here.
+
+There is also a determinant-free rounding in the reverse direction of gate §28. Floor each feasible rational cyclic profile of attainable integer total T; the lower bounds are integral, and B_j floor(x_j)<=floor(R_j+x_(j-1)). Then at most m-1 units are missing. Increment legally until T (take U directly when T=T_max); existence is guaranteed by the interval/hole theorem, and there is no premature stall for a permitted non-top total. This yields an exact-T integer vector at L1 distance <2m from the rational vector. Consequently the same bracketing-by-bisection argument of gate §28 applies to the cyclic aggregate model: for given endpoint prices, polynomial-bit interpolation produces a crossing pair with gap at most the price range, and a zero-one class price can be interpolated EXACTLY. LP extrema furthermore bound the true discrete range to additive O(m) times the linear price range. This does not resolve the remaining small LP fringes for arbitrary weighted price constraints, and none of these aggregate witnesses alone certify an actual digit profile.
+
+### Exact replay
+
+Seed 62011, LCG update 1664525s+1013904223 mod 2^32, rnd(n)=(s>>>8) mod n. Generate 4,500 mixed cycles m=1+rnd(5), B_j=2+rnd(5), R_j=rnd(8), ell_j=rnd(4), exhaustively enumerate integral vectors within the computed cap and test their inequalities. Compare closure feasibility and complete total set against (3), reconstruct every feasible total by binary searches, and check arbitrary-endpoint exchanges. All 4,500 systems, 880 nonempty, 286 with zero top residual, 3,255 feasible profiles, 5,813 total comparisons, 2,438 witnesses and 885 exchanges matched. Continue seed for 3,500 periodic mixed-radix raw arrays with m=1..6, B_j=2..6, 2..21 positions and multiplicities0..11; normalize explicitly and compare (1), all 12,279 coordinates matched. Independent seed 62222, 1,800 small cycles m=2..6, radices2..5, raw counts0..8, interpolate random feasible endpoints at denominator100 and floor/augment: 12,241 rounded profiles and 7,457 augmentations matched. Large-integer control with B=(2,3,7,2,5,3,2,11), R_i=(i+2)10^100+i^2+1, ell_i=10^99 at odd indices and zero otherwise, T=floor((sum L*+sum U)/2): 2,662 closure calls give a verified 101-digit carry total, no numerical loops. These are general exact state checks; the arguments prove the theorem and do not certify fixed dyadic or intrinsic integer-complexity instances.
