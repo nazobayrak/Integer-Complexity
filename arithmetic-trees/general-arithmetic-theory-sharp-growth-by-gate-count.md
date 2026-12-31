@@ -599,3 +599,66 @@ F(t,lo):
 # Memoize F. Compare F(t,0) to A; use §13's independent raw-token
 # DP for the large-margin comparisons, not a second copy of (5).
 ```
+
+
+## 15. Weighted-digit law for optimal carry savings: sharp maximum and Gaussian scale (31 December 2026)
+
+**Existing-idea and primary-literature audit at `bdcc89f464dad4de94bbe851b5e53ef2f937634f`.** Read THEORY.md, arithmetic-trees/index.md, gate §§12–14, fixed-defect-rank-shells.md, ternary-digits-growth-shells-and-sparse-factors.md, and weighted normal-form README. The previous section gives unique greedy carry optimization and a logarithmic-square *upper* bound for K_B(t). It does not identify the sharp scale or distribution. Literature comparison:
+
+| Source | Established result | Relation to present theorem |
+|---|---|---|
+| [Beyerstedt, Moll and Sun, The p-adic Valuation of the ASM Numbers, JIS 14 (2011), §1](https://cs.uwaterloo.ca/journals/JIS/VOL14/Moll/moll2.pdf) | Classical Legendre floor sum and digit identity for factorial valuation, and periodic valuation increments | For prime B, our L_B(q)=q+v_B(q!) is exactly that floor sum with the j=0 term. For composite radix the same floor identity is valid but is not a prime-valuation claim. |
+| [Drmota and Gajdosik, The distribution of the sum-of-digits function, JTNB 10 (1998), 17–32](https://www.numdam.org/item/JTNB_1998__10_1_17_0/) | Generating-function central and local limit laws for digit sums in recurrence numeration systems | Relevant method, not the same statistic: the present integer is the inverse-floor-indexed, position-weighted saving from declared arithmetic-token optimization. The explicit plateau law and coupling below are independent deductions from §14. No priority claim about all weighted digital statistics. |
+
+### Closed law over the inverse-floor plateaus
+
+Write c=B-1, L=L_B, K=K_B as in §14. For any t>=0 take q=Q_B(t), v=nu_B(q+1), delta=t-L(q) in [0,v]. If q=sum d_j B^j, define W_B(q)=sum_(j>=0)(j+1)d_j. Then
+
+    K_B(L_B(q)+delta)
+      = W_B(q)+delta-c*delta*(2v+1-delta)/2.               (1)
+
+This evaluates K with only one monotone inversion of L, without repeated greedy inversion. In particular at delta=0, K_B(L_B(q))=W_B(q). Although L is a classical factorial-related floor sum, its inverse plateau statistic here is the optimal exponent-cost saving, not the factorial valuation.
+
+Proof. L(q)=q+L(floor(q/B)). With delta=0 the greedy recursion gives q_i=floor(q/B^i) and zero residual throughout; summing digit-sum increments from §14 gives W_B(q). For delta>0, q has v trailing maximal digits. As long as the shifted q_i=floor(q/B^i) has at least delta+1 trailing maximal digits, the next residual budget is L(q_(i+1))+delta and its inverse is exactly q_(i+1). At i=v-delta its trailing run has length delta, and the next residual is L(q_(i+1))+delta=L(q_(i+1)+1), by the increment formula for L. Thus after k=v-delta+1 steps the residual is reset to zero and the inverse index is floor(q/B^k)+1. The first k terms of the carry-saving recurrence contribute sum_(i<k)s_B(floor(q/B^i))-c*delta*k. The remaining term is W_B(floor(q/B^k)+1), compared with the delta=0 baseline W_B(floor(q/B^k)). Incrementing this shifted q removes delta-1 trailing maximal digits and raises digit delta (one-based position) by one, a weighted change of delta-c*delta*(delta-1)/2. Substitution gives (1). This includes q=0 and t=0 by delta=0.
+
+Since delta<=v, the correction in (1) is nonpositive (and zero at delta=0). Hence K(t)<=W_B(q). On the complete inverse block
+
+    0<=t<L_B(B^m)=(B^(m+1)-1)/c,
+
+the inverse indices run through 0<=q<B^m. As a result the exact maximum is
+
+    max K_B(t)=c*m*(m+1)/2,
+
+attained at t=L_B(B^m-1), delta=0. This gives the sharp leading constant c/2 on the logarithmic-square scale as t grows through complete blocks. The upper bound in §14 has the right order and leading constant, not merely a proof artifact.
+
+### Exact generating polynomial
+
+The complete-block generating polynomial G_m(z)=sum_(0<=t<L_B(B^m)) z^K_B(t) follows directly from (1). For each v=0,...,m-1, q has v trailing maximal digits, digit v+1 in 0,...,c-1, and its remaining digits arbitrary in 0,...,c. Thus its contribution is
+
+    [sum_(delta=0)^v z^(c*v*(v+1)/2 +delta-c*delta*(2v+1-delta)/2)]
+      * [sum_(a=0)^(c-1) z^((v+1)*a)]
+      * prod_(j=v+2)^m [sum_(a=0)^c z^(j*a)].
+
+Add the all-maximal index q=B^m-1 contribution
+
+    sum_(delta=0)^m z^(c*m*(m+1)/2 +delta-c*delta*(2m+1-delta)/2).
+
+These are nonnegative integer exponents, as is clear from the saving identity. The resulting coefficient of z^a counts precisely the number of carry budgets with saving a; G_m(1)=L_B(B^m). This is a compact exact distribution by polynomial multiplication, independent of the size of the represented arithmetic integers. With fixed radix its degree is O(m^2).
+
+### Typical saving and normal law
+
+Sample t uniformly in the complete inverse block. The pair (q,delta) ranges bijectively over 0<=q<B^m, 0<=delta<=nu_B(q+1). Equivalently choose delta=k with probability B^(m-k)/L_B(B^m), k=0,...,m; then sample q uniformly among the B^(m-k) indices whose first k digits are maximal. This gives a direct coupling to an independent uniform m-digit integer U: draw delta independently of U and overwrite the first delta least significant digits with c. Conditional on delta=k the additional maximal run v-k has tail at most B^(-ell) at length ell. Both delta and v-delta have uniformly bounded moments of every fixed order.
+
+Consequently the difference K_B(t)-W_B(U), by (1), is bounded in absolute value by O_B((1+delta+v)^2): overwriting k digits changes W by at most c*k*(k+1)/2 and the plateau correction is quadratic in the trailing run. In particular this difference has uniformly bounded first and second moments, and is O_P(1). For U the digits D_j are iid uniform on 0,...,c and W_B(U)=sum_(j=1)^m j D_j, so
+
+    E K_B(t)=c*m*(m+1)/4 + O_B(1),
+    Var K_B(t)=[(B^2-1)/12]*m*(m+1)*(2m+1)/6 + O_B(m^(3/2)).
+
+The variance error follows by Cauchy-Schwarz applied to the coupling difference. The leading variance is order m^3. For the independent weighted digit sum, the sum of centered absolute third moments is O_B(m^4), while variance to power 3/2 has order m^(9/2). Hence Lyapunov's central limit criterion applies. The bounded-moment coupling difference vanishes on this scale, giving
+
+    (K_B(t)-c*m*(m+1)/4) /
+        sqrt((B^2-1)*m*(m+1)*(2m+1)/72)  =>  N(0,1).
+
+Thus typical savings are asymptotically one half of the sharp maximum, with m^(3/2) fluctuations. This proof concerns the supplied uniform carry-budget distribution, not a probabilistic claim about optimal arbitrary arithmetic expressions or about intrinsic integer complexity. In the large-digit-margin regime of §14 these savings are literally the difference between the packed final-digit exponent moment and the exact relaxed raw-token minimum; outside that margin one must use the prior DP or valid inequalities. No unproved local limit result is transferred from the literature.
+
+**Exact controls.** Compared (1) to the original recursive saving law for B=2..8, q=0..5999, and every allowed plateau delta: all 57,534 exact comparisons matched. Independently enumerated all t in complete blocks B=2..6,m=1..6, confirming 30 exact maxima and all 870 generating-polynomial coefficient comparisons. Replay the recurrence K(t)=t-B*(t-Q_B(t))+K(t-Q_B(t)) with Q from integer binary search; generate the histogram by integer increments, and convolve the displayed digit factors for the independent generating polynomial. The limiting law is proved above, not inferred from the finite histograms.
