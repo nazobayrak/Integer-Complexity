@@ -111,3 +111,67 @@ At fixed weight sum R the same argument gives Theta(R^(r-2)) distinct values in 
 These rank-one families are not claimed to exhaust all mixed-digit first-codimension strata: in particular degree r-1 templates can contribute the same order. The result isolates precisely the pure saturated forest contribution, and proves that actual carries cannot contribute at that order in the unit-digit case.
 
 **Exact controls.** Independently generated the read-once binary support sets of degrees 1..6, then 40 deterministic positive integer weight vectors per support. Grouped raw monomial exponent sums, computed the rank of their equal-position row differences by integer elimination, and tested the cube multiplicity bound and rank-one pair formula. All 7,840 fixtures matched, including 2,472 rank-one pair profiles and 464 initial-carry configurations (all of rank at least two). Replay by forming the groups of equal weighted binary rows, taking differences from one representative of each group, and comparing group cardinalities to 2^rank; at rank one count all ordered u,u+z members and compare to lost occupied positions. These finite controls test the structural proof, not a fixed-exponent verification. All previous certificates preserved.
+
+
+## 9. Complete separated rank-two antichain carry stratum and its exact intrinsic census (31 December 2026)
+
+**Overlap and literature audit at `e77a09a25a20a5371ae71f68b8fb9fd5421f1f78`.** Checked THEORY.md, both topical indexes, this note §§2–8, sparse-digit-chambers-and-cube-rigidity §§5,7–9, canonical asymptotic polynomial proof §§17.130–135,18–19, fixed-defect-rank-shells §§9–12, ranked-residue-window-counting and the canonical ternary digit map. [Melo–Winter 2019](https://arxiv.org/abs/1712.01763) gives the classical cube-section gap; canonical §17.132 already establishes the full-fiber disjoint-block kernel and supplies the three-equal-weight example, while §17.131 handles rank one. The new work is the **complete multiplicity histogram for a rank-two antichain kernel containing a triple**, the resulting necessity of three equal singleton weights for isolated all-unit carries, and the exact intrinsic complexity and leading census of this entire separated stratum. It does not classify arbitrary forest kernels of rank two or carries interacting across nearby raw exponents.
+
+### Triple-fiber dichotomy and exact histogram
+
+Let w in Z_(>0)^r be weights of an antichain of r vertices, i.e. raw unit terms indexed by the full cube {0,1}^r at exponents w dot u. Suppose the actual collision span V of §8 has dimension two, and some fiber has three distinct vertices x,y,z. Their two differences are independent because an affine line has at most two cube vertices. Thus V=span_Q(y-x,z-x). Partition the coordinate positions where x,y,z do not all agree into A,B,C according to whether x,y,z respectively is the odd binary entry. Write their cardinalities a,b,c and s=a+b+c; the remaining r-s coordinates are fixed by every difference in V. At least two groups are nonempty. Complement individual binary coordinates so that on each group its odd vertex has all ones, the other two all zeros. Coordinate complements are just a cube symmetry; they serve to identify the quotient, and do not change the number of fibers.
+
+**Three-group case.** If all A,B,C are nonempty, the row patterns of the two difference vectors after complementation are (-1,-1), (1,0), (0,1) respectively. Hence the only nonzero possible binary differences in V change two entire groups by opposite unit increments. On any group, there are two special assignments, all zero or all one in the complemented coordinates; every other assignment is fixed under all feasible nonzero increments on that group. With all three groups special the quotient reduces to the sum of the three special bits; its multiplicities are 1,3,3,1. With exactly two groups special, the two special bits reduce to their sum (multiplicities 1,2,1), with all assignments on the third group fixed. With at most one group special every fiber is singleton. Outside these groups assignments are arbitrary and never change. This proves, with F=2^(r-s) and n_j the number of fibers of size j,
+
+    n_3=2F,
+    n_2=F[(2^a-2)+(2^b-2)+(2^c-2)],
+    n_1=2^r-2n_2-3n_3,   n_4=0.                       (1)
+
+No additional collisions can merge the described quotient classes because V is the span of **all actual** collision differences; conversely any cube difference in V has dot product zero with w, so the classes coincide exactly with the fibers.
+
+**Two-group case.** If one group is empty, after permuting x,y,z the two remaining directions are disjointly supported signed unit vectors. On each block there is one two-choice class and all other assignments are singleton, so the classes are Cartesian products. This is the dimension-two case of canonical §17.132's full-kernel law, here with exact histogram. For block sizes a,b>0,
+
+    n_4=2^(r-a-b),  n_3=0,
+    n_2=n_4[(2^a-2)+(2^b-2)],
+    n_1=n_4(2^a-2)(2^b-2).                            (2)
+
+The actual positive weight constraint forces each of the two supported relation vectors to have both signs in the original coordinates: thus a,b>=2. In particular n_2>0.
+
+### A complete all-unit classification when distinct raw positions are separated
+
+Assume in addition that distinct raw exponents differ by at least two. By the rank capacity bound all multiplicities are <=4. Ternary normalization acts separately at each exponent: multiplicity 1 contributes one digit, 2 contributes a digit two, 3 contributes a single digit at the next position, and 4 contributes two adjacent unit digits. Hence every canonical digit is one if and only if there are no multiplicity-two classes.
+
+Since rank is two there is a genuine collision. If no class has three or more elements then a double occurs. Otherwise apply (1) or (2). Equation (2) always contains doubles by positivity. In (1) there are no doubles exactly when a=b=c=1. On those three singleton coordinates, the signed original weights must be equal, as the three odd vertices have the same positive weight sum. Positivity makes their signs agree, so the original three weights are identical, say u. All other independent cube choices have distinct exponents in the quotient; any additional equality would increase the collision span or belong to the same three-coordinate relation plane. Conversely three equal weights with collision span exactly their plane and the stated raw gap give no doubles by (1).
+
+Consequently the only separated all-unit rank-two antichain evaluations, up to permutation of the weights, are
+
+    N=3^j (1+3^u)^3 product_(i=1)^m (1+3^(b_i)),   m=r-3,
+    Q(X)=(1+X^(u+1)+X^(2u+1)+X^(3u)) product_(i=1)^m (1+X^(b_i)),
+
+with u,b_i>0, u>=2 from the gap assumption, and j>=0. Here N=3^j Q(3) and Q has exactly 4*2^m=2^(r-1) distinct unit-coefficient terms. This is a classification of the stated antichain stratum only. In particular **no rank-two antichain with separated raw exponents produces an all-unit cardinality strictly between 2^(r-1) and 2^r**. This strengthens the quantitative near-cube restriction on that stratum, but does not rule out other ranks or small raw gaps.
+
+### Exact ordinary and stable complexity in the large-gap part
+
+Let R=3u+sum b_i, and suppose the final canonical gaps also exceed the effective separated-cube threshold G_(2^(r-1)) of sparse-digit §5. Then for every j>=0,
+
+    C(3^j Q(3))=3(R+j)+r,      C_st(Q(3))=3R+r.        (3)
+
+The upper bound is the displayed product construction. To prove the lower bound use [Altman's good-cover theorem](https://arxiv.org/abs/1603.06122) as in sparse-digit §5: with 2^(r-1) separated digits the intercept is at least r-1 and equality would require a translated subset-sum cube with r-1 independent generators in the sense of distinct subset sums. Its support would be centrally symmetric about its midpoint. But the 4-term factor Q_u(X)=1+X^(u+1)+X^(2u+1)+X^(3u) is not palindromic for u>=2, whereas each other factor is palindromic. The reciprocal polynomial difference factors as (Q_u-Q_u^*) times the nonzero palindromic product; it cannot vanish. Since Q has min exponent zero and max R, its support is not centrally symmetric. Thus the intercept is at least r, proving ordinary equality for every shift. The same uniform equality under all exterior shifts proves the stable statement. No claim follows for an unseparated final output.
+
+### Identifiability and intrinsic census of this stratum
+
+The parameter u and the multiset of b_i are identifiable from Q itself, without a generic-uniqueness hypothesis. Compare the coefficients of Q and its reciprocal X^R Q(1/X). Their first nonzero difference is at exponent u-1, with coefficient -1: Q_u-Q_u^* has that first nonzero coefficient, and multiplication by the palindromic product with constant term one preserves it. Thus obtain u exactly and divide out Q_u. In the remaining product of binomials, its smallest positive exponent is the smallest b_i and its coefficient is the multiplicity of that b_i. Divide out those binomials and repeat; positivity of b_i makes the reconstruction unique. This proves injectivity on (u, unordered multiset of b_i). It avoids any reliance on the saturated full-dimensional identifiability result in canonical §19, which concerns the absence of collisions.
+
+For fixed r>=3, consider all such 3-free values with largest position <=H, requiring the exact rank-two span and raw gap, plus the final separation threshold in (3). There are precisely
+
+    H^(r-2)/(3 (r-2)! (r-3)!) + O_r((1+H)^(r-3))       (4)
+
+distinct values, each of ordinary and stable intercept r. To see this first count ordered positive (u,b_1,...,b_m) with 3u+sum b_i<=H. The weighted simplex has dimension m+1=r-2 and volume 1/(3 (m+1)!), giving that leading coefficient by rational lattice-point counting. The only excluded extra collisions or smaller gaps arise from finitely many nonzero bounded integer linear forms in these parameters taking bounded integer values: raw exponents are i u+sum of a subset of b_i for i=0,1,2,3. All distinct forms are distinct on the whole parameter space. Excluding these finitely many affine hyperplanes removes O(H^m) points. Taking raw gaps greater than G+1 suffices for the final gaps after carries; this stronger condition also excludes only O(H^m). Repeated b_i fall in the same error. Unique identification then permits division by m! in the leading coefficient. Conversely every member counted is one of this parameter family, establishing the sharp result rather than only a lower bound.
+
+At fixed R, for r>=4 the count is
+
+    R^(r-3)/(3 ((r-3)!)^2) + O_r((1+R)^(r-4)).         (5)
+
+Indeed the ordered count is sum_(u>=1) binom(R-3u-1,m-1), interpreting out-of-range terms as zero. Its leading term is R^m/(3 m!) by summation of the degree-(m-1) polynomial over steps of three (also valid for m=1 by direct counting). Every excluded nonzero bounded affine hyperplane intersects 3u+sum b_i=R in dimension <=m-1 unless its linear row is proportional to the height row. In that latter case it is empty for all sufficiently large R. Therefore the same error and division by m! apply. For r=3 there is instead one candidate exactly at sufficiently large multiples R=3u, and none at other R. Multiplication by any fixed exterior power 3^j does not change these censuses. A general fixed-R count of *all* possible rank-two forest witnesses, including non-antichains, remains open.
+
+**Exact controls.** Enumerated all weight tuples in [1,5]^r for r=3..6 and 1,500 additional deterministic tuples (unsigned 32-bit LCG seed 314159, update 1664525s+1013904223 mod 2^32, r=3+s mod5, each weight=1+next_s mod200). All 21,000 tested cubes were grouped by weighted sum; exact integer row elimination on within-fiber differences found 706 rank-two cases. Of these 358 were three-group, 50 two-group and 298 had no triple; both histograms agreed in every applicable case, including all 213 no-double cases (exactly one triple of equal weights). Separately checked all synthetic complemented block menus with a,b in 1..4, c in 0..4 and r=a+b+c+outside<=12, outside=0..2: all 235 exact class histograms matched. For replay, enumerate the 2^r cube masks, group by the weight sum, compute the rank of the differences from each group representative; select any triple in a nontrivial fiber, group coordinates by its odd member and compare the observed counts with (1),(2). Synthetic quotient classes keep the full pattern on every nonspecial block, the outer coordinates, and the sum of special bits in the three-block case; in the two-block case the special bits vary independently. The intrinsic complexity and asymptotic counts in (3)–(5) follow from the prior separated-cube theorem, reciprocal polynomial identification and lattice count, not from fitting finite numerical complexity data.
