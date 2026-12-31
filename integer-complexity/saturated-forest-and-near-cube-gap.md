@@ -3496,3 +3496,74 @@ Hence no positive almost-unit factor pair over Z[1/p] for odd p admits the stipu
 ```javascript
 console.log((()=>{const gcd=(a,b)=>b?gcd(b,a%b):a<0n?-a:a;let tests=0,proper=0,lower=0,upper=0,diag=0;for(let p of [3n,5n,7n])for(let e=1;e<=3;e++){let D=p**BigInt(e);for(let u=1n;u<D;u++)if(u%p){for(let L=2;L<=32;L++){let S=0n,T=0n;for(let j=0;j<=L;j++){let q=(-u)**BigInt(j)*D**BigInt(L-j);S+=q;T+=BigInt(j+1)*q}tests++;if(T>=S&&S>0n){proper++;let g=gcd(S,T);if((BigInt(L+1)%g)!==0n)throw Error('gcd');let den=T/g,v=0;while(den%p===0n){den/=p;v++}if(den===1n&&v<e)throw Error('admissible interior coefficient');if(den===1n)lower++;else upper++}let b=0n;for(let j=0;j<L;j++)b+=(-u)**BigInt(j)*D**BigInt(L-1-j);let z=D**BigInt(L-1)-2n*b;if(z>=0n){let N=z*D,Q=D**BigInt(L-1)*u,g=gcd(N,Q);Q/=g;while(Q%p===0n)Q/=p;if(Q===1n)throw Error('diagonal admissible');diag++}}}}return{tests,proper,gridDepthFailures:lower,outsidePrimeFailures:upper,nonnegativeDiagonalFailures:diag}})());
 ```
+
+
+## 59. First transverse coset valuation and complete planar rank-one smaller-child elimination (31 December 2026)
+
+**Swarm synthesis / overlap audit at `f2d8724b9d04c29dc660c676ec872f6d087130bc`.** Checked all 20 project chats (19 ordinary, one Work; zero supported sends). Read THEORY.md, both indexes, this packet §§40–42,52–58, canonical asymptotic §§17.159,165,168, sparse-digit and rank-shell packets, digit/shell map, weighted normal form and state/feasibility. Section 58 eliminates a four-term profile when both rays are thin, but its first-layer recurrence assumed a geometric cap. The new **strict extension** obtains the cap by valuation alone, including off-axis congruence classes, adjacent pairs and a short second-degree layer. Combined with the three-vertex positive skeleton list, it excludes every planar rank-one smaller child in ternary. The remaining rank-six planar allocation is (2,2); no global barrier increase yet.
+
+### Exact first-transverse coset identity and valuation-forced degree
+
+Use the two-factor prime-reciprocal normalized setting of §58. Let u be a thin origin-ray endpoint of smaller A and f>=0 a supporting functional with zero set exactly that ray. By common support monoids (§17.165) and the thin-ray argument, the homothety ratio L is integral >=2, and the B-axis coefficients b_j are precisely (1) of §58. Let delta be the minimum positive f-value among A's support. All B exponents on this first transverse layer are an A exponent on the layer plus a nonnegative integer multiple of u (no sum of two off-axis generators can have f=delta). Split the layer into congruence classes modulo Z u; for one class choose its least A position z in the direction of u. Define univariate layer polynomials
+
+    Q(Y)=sum_{j=0}^r A_(z+j u) Y^j,
+    G(Y)=sum_{j>=0} B_(z+j u) Y^j,
+    C(Y)=sum_{j=0}^L b_j Y^j.
+
+Absent coefficients are zero, Q_0,Q_r>0. All B positions in the class have j>=0 by common monoids. Every contribution to H's class at f=delta uses exactly one axis term and one off-axis term in that class. Thus its polynomial is
+
+    P(Y)=(alpha+Y)G(Y)+Q(Y)C(Y),     P(-alpha)=Q(-alpha) T_L,   (1)
+
+where T_L=sum_{j=0}^L(j+1)(-alpha)^j. P has coefficients 0 or1, with P_0=P_N=1 for N=deg P, and N>=L+r by positivity. Write alpha=u_0/D, D=p^e, in lowest terms. All Q coefficients on support have p-valuations strictly greater than -e by the Newton depth grid, and <=0 since positive reciprocal-prime coefficients are at most one. Consequently the last term of Q(-alpha) has strictly smaller p-valuation than all earlier terms, and
+
+    v_p(Q(-alpha))=v_p(Q_r)−er,
+    v_p(P(-alpha))=−eN,
+    v_p(T_L)=−eL+nu_T,   nu_T=v_p(D^L T_L)>=0.
+
+The equal valuation in (1) hence implies
+
+    N=L+r,      nu_T=−v_p(Q_r)<e.                               (2)
+
+Indeed if N>L+r, the right-hand valuation would require v_p(Q_r)+nu_T<=−e, impossible. In particular deg G<=L+r−1 without any geometric face estimate; if Q_r=1 then nu_T=0. This identity holds with gaps in Q or P and even if Q(-alpha) is negative (it is nonzero by unique least valuation).
+
+For a **singleton coset** r=0, Q=theta, positivity fills all P positions0,...,L and (1) is precisely theta=S_L/T_L. The divisibility/grid contradiction of §58 Case I applies verbatim, without its former thin-two-ray or geometric boundary assumptions. Thus every nonempty first-transverse coset of A must contain at least two positions in odd prime radix.
+
+### Consecutive pair and short monic layer exclusions
+
+Suppose Q degree1 with both coefficients positive and Q_1=1. Now P contains every position0,...,L+1 and (1) gives Q(-alpha)=S_(L+1)/T_L. Equation (2) gives nu_T=0. Let S_N^{(k)}=D^k S_k and T_N=D^L T_L denote integral scaled polynomials. The identity
+
+    S_N^{(L+1)}=(D+u_0)T_N+(L+2)(−u_0)^(L+1)
+
+shows gcd(T_N,S_N^{(L+1)}) divides L+2 since gcd(T_N,u_0)=1. Membership of Q(-alpha) in Z[1/p] and nu_T=0 forces |T_N|<=L+2. On the other hand |Q(-alpha)|=|Q_0−alpha|<1 and S_(L+1)>=1−alpha>=1/D imply |T_N|>D^(L−1). For L>=3 this exceeds L+2 (D>=3). At L=2 and p=3, T_N mod3 is zero, contradicting nu_T=0; for p>=5 already D>L+2. Thus a consecutive monic pair on the first layer is impossible in odd prime radix.
+
+We will also use the ternary-only short quadratic case Q=1+theta Y+Y^2 with 0<=theta<=1. By L>=2 the intervals from its two endpoints alone cover 0,...,L+2, so P is the entire unit interval. By (1)–(2)
+
+    Q(-alpha)=S_(L+2)/T_L,   nu_T=0,
+    S_N^{(L+2)}=D(D+u_0) T_N +
+                   [D(L+2)−u_0](−u_0)^(L+1).
+
+Thus |T_N|<=D(L+2)−u_0, since T_N divides the scaled S numerator and is coprime to u_0. But Q(-alpha)>0 and <2, and S_(L+2)>=1/D, giving T_N>D^(L−1)/2. Hence D^(L−2)<2(L+2). For p=3 this excludes L>=5, and the L=2 case violates nu_T=0 as above. At L=3 only D=3,9 remain, and at L=4 only D=3. Exact substitution theta=(1+alpha^2−S_(L+2)/T_L)/alpha gives no subunit-or-unit ternary theta in the ten reduced numerator rows. At L=4,D=3,u_0=2 the only candidate in [0,1] is theta=191/195, whose denominator is inadmissible. The finite replay below records all ten; all other rows either have T_N<=0 or theta outside [0,1]. In particular Q=1+Y^2 is impossible.
+
+### Exhaust the rank-one smaller planar positive skeletons
+
+If t=2,a_A=1, the smaller child has exactly three positive vertices. Root concentration forbids a full antichain. By §40 at least one origin ray is thin. The remaining shapes are a chain of three, a fork, or a two-vertex chain plus isolated root.
+
+**Chain of three.** There are at most three distinct nonzero positions. Relative to a thin ray, if the first transverse layer has a single position, the singleton-coset obstruction applies. If it has two, both other nonzero positions lie on a common line of positive f; the two are the other possible positions and their convex-hull relation is as follows. One is on the other origin ray, the other in the cone interior. If they lie in distinct cosets they each give a singleton. If in one coset, write z,z+r u at that height with z on the other extreme ray, r>=1. They form a height-one base if both lie at height one for some functional on the whole nonzero support only when collinear with u, which is not assumed here. But here both origin rays are thin, and the extra position z+r u is in the cone interior (with transverse coordinate equal to the other-ray endpoint); §58 Case II excludes it when r>=1. If the other origin ray is thick instead, the two other positions have distinct transverse heights, so the singleton obstruction applies. Thus every three-vertex chain is excluded (including collected support of size three).
+
+**Chain plus isolated root.** Its projected labels have support set {0,u,v,c,u+c,v+c}, where u,v are the independent cumulative chain positions, and c in their closed cone by §53. If c is on a ray, say c=lambda*u, the other ray v is thin. For lambda<1 the first transverse layer contains c,c+v (a consecutive pair with top vertex coefficient one); for lambda>1 it contains only u; for lambda=1 it contains the collected u and u+v consecutive pair with top coefficient one. Each is excluded. If c is in the cone interior, both u,v rays are thin. Write c=s*u+t*v with s,t>0. If one of s,t<1, use the corresponding thin-ray direction with the other coordinate as the longitudinal coordinate; the first transverse layer consists of c and its translate by that ray endpoint, a consecutive pair with top vertex unit. If s,t>=1 and (s,t)!=(1,1), none of the three extra positions can contribute at u+v; §58's diagonal equation applies unchanged and excludes it. Finally c=u+v gives first transverse layer v,u+v,2u+v with Q=1+theta Y+Y^2: v and 2u+v are Newton vertices, so their coefficients are one. This is the short quadratic case excluded above.
+
+**Fork.** The nonzero points form a translated parallelogram Q0. If Q0 is degenerate then either they span a line not through zero (height-one base, §52), or the Newton dimension is one, impossible. On a thin ray with endpoint u, the parallelogram touches that ray at a single vertex. The other three points can be written u+s,u+t,u+s+t with strictly positive transverse values f(s),f(t)>0. If f(s)!=f(t), the first layer is a singleton; if equal, its two adjacent points are either in different cosets (both singleton), or differ by r u for an integer r>=1. Put v equal to the lower of those two along u. The four nonzero points are then
+
+    u, v, v+r u, 2v+(r−1)u.
+
+The other origin ray is v. The top point v+r u on the first layer is a Newton vertex, so if r=1 the monic consecutive-pair obstruction applies. If r>=3, v is thin and its first transverse layer is just u, impossible. If r=2, the five projected positions are {0,u,v,2u+v,u+2v}; each nonzero one is a Newton vertex. The first layer at v has Q=1+Y^2, impossible by the short quadratic case. This exhausts all forks, including the case of collected collisions in a degenerate parallelogram.
+
+### Consequence and exact replay
+
+Every planar smaller child of rank one is impossible in the normalized ternary model, regardless of the size or shape of the larger child. Thus its rank must be >=2, and the larger rank>=2 by §41. In particular d_loc>=6 for t=2. The rank-six allocation (1,3) is excluded; the only dimension-two rank-six possibility is now (2,2), plus the separate dimension-one cases. The proof also gives generic layer obstructions for larger skeletons with the specified first-layer patterns.
+
+Exact quadratic replay (ten numerator rows; only one candidate lies in [0,1], and fails the reciprocal denominator condition):
+
+```javascript
+console.log((()=>{let rows=[];const gcd=(a,b)=>b?gcd(b,a%b):a<0n?-a:a;for(let L of [3,4])for(let D of [3,9]){if(L===4&&D===9)continue;for(let u=1;u<D;u++)if(u%3){let S=0n,T=0n;for(let j=0;j<=L;j++)T+=BigInt(j+1)*BigInt(-u)**BigInt(j)*BigInt(D)**BigInt(L-j);for(let j=0;j<=L+2;j++)S+=BigInt(-u)**BigInt(j)*BigInt(D)**BigInt(L+2-j);let n=(BigInt(D)**2n+BigInt(u)**2n)*T-S,d=BigInt(D*u)*T;if(d<0n){n=-n;d=-d}if(n>=0n&&n<=d){let g=gcd(n,d);n/=g;d/=g;let q=d;while(q%3n===0n)q/=3n;if(q===1n)throw Error('quadratic survivor')}rows.push([L,D,u,String(n),String(d)])}}return rows})());
+```
