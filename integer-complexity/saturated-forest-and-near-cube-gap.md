@@ -5328,3 +5328,51 @@ But the left is (2R/3)/R=2/3 and the right is 1/(5R/9)=9/(5R), incompatible. All
 ### Rank consequence
 
 The finite proof establishes that any one-dimensional realization of either symmetric L3 family must have >=5 positive vertices in BOTH factors. At z=11,d_+=8 and dimension1, r=9, so impossible. At dimension2 the earlier two-ray reserve (§84) already forces r>=16 (indeed with this stronger one-dimensional bound each ray needs >=10, so r>=20); t>=3 impossible by §60 at d_+=8. Thus the eleven-zero lane at actual D=19 is completely closed. Only (z,d_+)=(12,7),(13,6) remain to test for rank19. The global necessary D>=19 theorem is unchanged; no claim is made about unrestricted intrinsic integer complexity.
+
+
+## 86. Complete higher-arity exclusion at twelve zeros (31 December 2026)
+
+**Literature synthesis / overlap audit at `dc482e477a04e77b1b19ea42547d7a7f8fe982b9`.** Checked THEORY.md, both topical indexes, this packet §§60,64,68–69,75–78,83–85, canonical asymptotic §§17.140–148,159,165,168, state/feasibility §§28–33, sparse-digit and fixed-defect shells. The rank18 proof only needed binary and triple arity under §64's seven-positive-vertex count. At rank19 with twelve zeros, the dimension-one positive rank7 skeleton has eight vertices so four factors of two positive vertices each would also be possible. The prior eleven-zero higher-arity theorem (§69), twelve-zero triple theorem (§78), and parity/digit cap machinery are dependencies. This new strict extension closes **every arity >=4 at total zero budget<=12**, independent of positive-skeleton dimension and rank. It uses exact scalar constants, not unsupported global low-defect equivalence. Altman's [bounded-defect polynomial representation](https://arxiv.org/abs/1603.06122) and [Altman–Arias de Reyna stability and self-similarity](https://arxiv.org/abs/2111.00671) provide the intrinsic-complexity context; the finite reciprocal-product exclusion is a separate normalized-grammar deduction.
+
+Let exposed product H have k>=4 nonconstant monic strict-subunit factors, with L>=2 preceding primitive reciprocals and total zeros<=12. Put c=a/3^d, b=3^d-a. By §17.147 the reduced factor numerators are pairwise coprime; L even requires all odd, L odd exactly one even. A nonpure odd numerator requires >=2 active zeros, even >=1. The first positive coefficient implies
+
+    e_(k-1)(c_1,...,c_k) >= 1,
+
+where e_(k-1) is the elementary symmetric polynomial summing the products omitting one factor. At most one pure reciprocal constant is possible (§68).
+
+**Exclude pure and arities above four.** L2 already gives c>=5/9 so pure impossible, and for k>=4 budget ten at least three odd factors have <=3 active zeros (or for k>=5 all <=2). Their product alone <=(7/9)^3<5/9, impossible (§75). For any L>=3 and a pure factor gamma<=1/3, group the other factors into D; its coefficients are <=1 by leading-term transport and first-row equation gives D0>=1-gamma>=2/3. If L odd, select the sole even factor and two of the odd active factors; their total budget <=9 with maximal allocations exactly as in §78, product cap<=1400/2187<2/3. If L even>=4, select three odd active factors with budget<=8; product<=1225/2187<2/3 by §75. Additional factors only decrease the product. Thus pure impossible. At L3 k>=5 needs at least one even-one and four odd-two factors (budget9), product <=(2/3)(7/9)^4<1/3-3^-d for d>=9; the only possible outer complement ranges are c>=1/3-3^-d (two thirds yields equality, one/no third gives >=4/9). At L>=4 budget<=8 and parity rule allow k<=4. Hence only all-active k4, L=3,4,5 remain; L>=6 has too few active zeros.
+
+**L3 symbolic.** Budget9 gives (even;odd,odd,odd)=(1;2,2,4),(1;2,3,3),(3;2,2,2) as maximal allocations. All product caps strictly below4/9 (largest among them <=(8/9)(7/9)^3); hence exactly two preceding thirds, c=1/3-3^-d, a=3^(d-1)-1, d>=7 (odd factors depths>=2). If the even-one factor alpha is present, alpha>c>=2/9, so alpha=1/3+3^-h. For h>=2 the order/divisibility argument of §72/78 shows 3^(h-1)+1 and the other factors' numerator product share2, impossible. Hence alpha=2/3, and N=d-1 must be odd. The remaining three-factor product is (1-3^(1-d))/2, greater than (7/9)^3 for d>=7; thus (1;2,3,3) fails. In (1;2,2,4), either odd-two factor beta must exceed5/9 by comparison against the other two caps 7/9 and25/27. Thus beta=2/3+3^-g with numerator 2*3^(g-1)+1=7 mod12, which has Jacobi symbol (3/u)=-1. Such numerator cannot divide 3^N-1 for odd N (§78). In (3;2,2,2), any size-two constant <=5/9 would give product <=(8/9)(5/9)(7/9)^2<c. Hence all three are 2/3+3^-g, and pairwise coprime numerators imply distinct g. Three largest distinct possible values are7/9,19/27,55/81. Their product times8/9 is 58520/177147<1/3-3^-7. Contradiction.
+
+**L4 complement restriction.** Budget8 and four odd factors force all sizes2. Product cap(7/9)^4. With no third c>=5/9; with one third the minimum c=1/3 is from three ninths, giving reduced depth1, impossible at d>=8; any smaller outer reciprocal gives c>=11/27>(7/9)^4. Thus exactly two thirds c=1/3-3^-j-3^-d,2<=j<=d. If j>=3 then c>=8/27-3^-8. Any size-two constant <=5/9 yields product <=(5/9)(7/9)^3 below this threshold. Otherwise the four odd size-two values are all 2/3+3^-g with distinct g, so their product <=(7/9)(19/27)(55/81)(163/243), again smaller than8/27-3^-8. Thus j=2, a=2*3^(d-2)-1. Raw cap3^4=81 gives d<=42 by complement digit clipping.
+
+**L5 scalar reduction.** Budget7 forces (even1;odd2,odd2,odd2). Product cap (2/3)(7/9)^3=686/2187; raw cap54 gives d<=29. If even-one alpha<=2/9, then e_3<= (7/9)^3 +3(2/9)(7/9)^2<1. Therefore alpha=1/3+3^-h, h>=1, and its reduced numerator is 3^(h-1)+1. No other shape assumption needed.
+
+### Exhaustive exact allocation/depth census (L4 and L5)
+
+The following exact finite test excludes even the constant/first-sum candidates; no subsequent polynomial row needed. For L4 use d=8..42 and the single numerator a=2*3^(d-2)-1. For L5 use d=7..29, enumerate canonical ternary b with nonzero units digit and mass1,3,5, require a=3^d-b>1, s3(a)<=54, c<=686/2187. Generate nonzero digits of b sparsely: choose units digit1 or2 up to total mass, then choose remaining at most four nondecreasing exponents from1..d-1 with each exponent repeated at most twice. Factor a into verified prime powers and allocate whole prime powers to FOUR nonempty bins. Sort odd groups, with the even group first at L5; deduplicate numerator tuples. L4 all four odd groups; L5 exactly one even. Require individual s3(u_i)<=3 for odd, <=2 for even.
+
+The first-sum inequality implies at most one constant <=1/3: if two were <=1/3, e3<2*(1/3)+2*(1/9)=8/9. Thus for each reduced numerator u_i choose minimal h_i^0 with 3^(h_i^0)>u_i, and assign the entire excess d-sum h_i^0 to at most one factor, trying each choice when positive (if negative reject). Any strictly larger depth makes its constant <1/3. No search over arbitrary depths is needed. L4/L5 require each odd u_i/3^h_i<=7/9; L5 even u_1<=2*3^(h_1-1) and u_1=3^(h_1-1)+1. Every surviving exact state would then face the first-sum constraint e3>=1.
+
+Measured counts (all integer arithmetic):
+```
+L    complement states   coprime numerator allocations   individual cap/depth states
+4           35                    77                              0
+5          782                  6889                              0
+```
+The L5 complement count is after product digit/value prepass. For clarity, the full core loop is
+```
+for a,d in complement families:
+  for u in distinct sorted 4-bin whole-prime-power assignments of a:
+    require all bins nonempty, parities as specified
+    if any s3(ui)>3-(ui even): continue
+    h_i=least h>=1 with ui<3^h
+    delta=d-sum h_i
+    if delta<0: continue
+    for i in {0,1,2,3} (once only if delta=0):
+      H=h with H_i increased by delta
+      if even-one condition and individual odd value caps pass: retain
+```
+All candidate factorizations reconstructed from verified divisors; largest input <3^42, below Sorenson–Webster's proved first thirteen prime-base threshold (https://arxiv.org/abs/1509.00864; see §71 for exact threshold and bases). No unverified factorization was rejected. At no stage was failure of a finite-support approximation treated as failure of a genuine candidate.
+
+**Consequence.** For all z<=12, arity>=4 is impossible, regardless of positive skeleton dimension. With §78, every exposed genuinely improving branch at twelve zeros must be binary (and at eleven zeros the earlier theorem already says so). In particular the dimension-one positive-rank-seven allocation (z,d_+)=(12,7) at D=19 has only binary partitions of eight positive vertices, i.e. 2+6,3+5,4+4 (no binomial child by §64 and z>=r). The rank19 frontier is reduced but not fully closed; z13,d_+=6 and the residual binary modes at z12 remain.
