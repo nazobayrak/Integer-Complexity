@@ -1365,3 +1365,57 @@ d  numerators        depths     first row          second row      R−6C       
 Every R−6C<0, forcing lattice support by §75. In the last column the unique nonnegative bounded row is absent despite positive cross, by recurrence §20 (previous index tuples totaling n, weighted by 3^(number of positive entries−1)). Exact checks all seven reached contradiction at n3 or4, no truncation. The first two profiles are known §4; the other five are genuinely additional and now excluded.
 
 **Frontier:** arity-three L5 at fourteen zeros still requires six maximal allocations (E1/O3/O5,E1/O4/O4,E3/O2/O4,E3/O3/O3,E4/O2/O3,E5/O2/O2), along with L3,L4 and binary. The global D>=20 barrier remains. The new direct sparse pair algorithm avoids incomplete or uncertified high integer factoring; its explicit cost menus are reusable for the remaining allocations.
+
+
+## 22. L5 higher-even allocations closed by high-depth sparse reconstruction and exact carry price (31 December 2026)
+
+**Exact-state continuation / existing-idea audit at `cdb7901fff443a14504f70d0326eb6908066c2ef`.** Checked THEORY.md, both topical indexes, §§1–21 here, saturated forest §§68,75–78, and state/feasibility §§32–36. §21 leaves six L5 allocations. The following strict extension closes the four with even budget at least three: E3/O2/O4,E3/O3/O3,E4/O2/O3,E5/O2/O2. The direct high-depth sieve uses §21's factoring-free reconstruction; the final low-depth survivor uses the exact one-carry star bound of state §35 rather than a loose raw mass. No fixed target solving.
+
+### 1. Four allocation joint census through depth52
+
+Use E3=(4,8/9),E4=(6,26/27),E5=(10,80/81); O2=(3,7/9),O3=(5,7/9); O4=(5,25/27),(7,23/27),(9,17/27). Maximal raw products for the four allocations are108,100,90,90, so d<=56,52,47,47 respectively. Each menu uses exact §20 real product interval and complement digit identity. For d3..52, each factored a is even. After stripping factors of2 its odd cofactor is below the verified thirteen-base strong-pseudoprime threshold: for d<=50 use a/2<3^50/2; for d51–52 the surviving raw menus hold product cap <=(8/9)(7/9)^2=392/729, and (392/729)*3^52/2<3317044064679887385961981. Thus every factorization is certified, reconstructing the complete product.
+
+Enumerate canonical complement b of mass1,3,5, units nonzero. Screen existence of a menu with correct product interval and mass. Allocate whole prime powers to three nontrivial bins, even first, remaining two sorted ascending. Use both odd menu orientations, individual mass/parity/value caps, at-most-one excess depth, then E2 and exact first/second rows. Executed exact counts, with high d53..56 set aside:
+```
+complement  allocations  cap/depth  E2   first  second
+46668        2274874        253     191   36      2
+```
+Only two exact second rows:
+```
+d   numerators    depths   first row  second row  R−6C
+10  230,7,19      5,2,3    1,3,4      6,2,1        2613
+11  2062,5,7      7,2,2    391,1,3    125,0,1    −29679
+```
+The second is lattice-only by §75 and fails at n=3 with strictly positive cross and residual28191. The first is not assumed lattice-only; part3 excludes its even constant itself. These counts are for a relaxation of actual exact active prices.
+
+### 2. All high d53..56 states closed without factoring
+
+The only raw menu capable of s3(a)>=2d−4>=102 is E3/O2/O4 with raw caps(4,3,9) and value caps(8/9,7/9,17/27). Applying the same complement and §20 product screen leaves 5837 distinct complements. Exact first-sum individual lower bounds give even constant >=(1−(7/9)(17/27))/[(7/9)+(17/27)]>8/27, and O2 >=(1−(8/9)(17/27))/[(8/9)+(17/27)]>7/27. An even canonical mass2 or4 with no first-third digit has max8/27 (two ninths plus two twenty-sevenths); an odd mass3 with no third has max7/27. Hence both selected factors must have at least one third.
+
+The complete selected canonical numerator families are:
+```
+E3: 3^(h−1)+1  (mass2),
+    3^(h−1)+3^(h−i)+3^(h−j)+1  (mass4),
+    1<=i<=j<=h, h<=52;
+O2: 3^(k−1)+3^(k−i)+1, 1<=i<=k, 2<=k<=53.
+```
+Keep nonzero units, exact canonical mass, and scalar cap. The actual lists have24753 even states,1430 odd states; bound h<=52,k<=53 follows from d<=56 and other nonpure odd factors depth>=2. For each of the 5837 complements, first divide by an O2 numerator v with k<=d−3, require gcd(v,a/v)=1. Then divide the quotient by an even candidate u at h with ell=d−h−k>=2; remaining odd numerator w>1 coprime to u. Direct necessary residual caps mass<=9, w/3^ell<=17/27. Exact counts:
+```
+O2 divisor/coprime visits    3859
+even divisor tests          81479476
+two divisor/coprime passes  6252
+residual cap passes         0
+```
+Every high state is excluded before coefficient rows. No factoring or prime hypotheses above depth52.
+
+### 3. Exact five-zero even-price obstruction at 230/243
+
+The first survivor from part1 requires even constant230/243 with canonical digits 22112 (mass8), exceeding E3/E4 raw4/6, so it can lie only in E5/O2/O2. Prove independently that this even value is not realizable by any strict subunit rooted normalized reciprocal constant with at most five active zeros.
+
+At size5 even raw parity the only root child partitions of four are (4 odd) and (2,2), because all child raw counts must be odd. For (2,2), if both size2 children are strict, value<=1/3+(7/9)^2=76/81=228/243<230/243. If one is unit, collapse its scalar constant to one token, reducing effective raw mass<=4, contradiction to mass8. For (4 odd), the odd four-zero child has raw5,7,9. The raw5 child gives outer raw6, too small. The raw9 child comes from three size1 children under its root; the total expression has two primitive reciprocal terms S plus a scaled product P of three strict size1 constants, raw8 in product, total raw10. Canonical mass8 implies exactly one carry overall, hence at most one carry among the product terms alone. By state §35 (three or more two-token factors), the product has no canonical digit before depth3 and P<1/9. Since S<=2/3, total<7/9, impossible. Extra reciprocal scales only reduce it.
+
+The raw7 odd4 child is the (2,1) partition; the complete rooted expression has form S+lambda H M, where S is two primitive reciprocals (possibly scaled), lambda<=1 a reciprocal scale, H is a three-token size2 constant and M a two-token size1 constant. A unit H reduces effective mass below8; otherwise H<=7/9, M<=2/3. Here raw8 equals canonical mass8, so **no carry anywhere**. If both H and M have two thirds, four product tokens occur at depth2, requiring a carry. Thus if M=2/3 then H<=5/9; otherwise M<=4/9 and H<=7/9. Either way HM<=10/27. If S is not exactly2/3 then S<=4/9, and total<=22/27; hence S=2/3. If lambda<1 then total<=2/3+14/81<230/243, so lambda=1. Necessarily HM=68/243.
+
+If M=2/3, H=34/81 has canonical mass4, exceeding its three tokens. If M<=2/9 the product cannot reach68/243. Thus M=1/3+3^-k,k>=2, and H>=(68/243)/(4/9)=17/27>5/9. A strict three-token H above5/9 must have two thirds, giving H=2/3+3^-h,h>=2. As both numerators are reduced, HM=68/243 forces h+k=5, so only (h,k)=(2,3) or(3,2). Their numerator products are respectively7*10=70 and19*4=76, not68. Contradiction. This exhausts all parity-correct five-zero root partitions including unit internal states. It proves the unique nonlattice survivor impossible at its scalar zero budget without imposing additional support geometry.
+
+**Frontier.** Four more L5 allocations have been eliminated. Only E1/O3/O5 and E1/O4/O4 remain at L5; L3,L4 and binary still open at equality (14,6). The sharp raw-to-canonical carry loss proves a new isolated exact scalar nonrealizability result even though 230/243 falls below the overall even-five value maximum. Necessary D>=20 unchanged.
