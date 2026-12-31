@@ -970,3 +970,81 @@ if(actual.size!==recovered.size||[...actual].some(([m,k])=>!recovered.has(m)||!e
 return{cases,coeff,pairs,triples,clusters,saved,nontrivial}
 })());
 ```
+
+
+## 29. Exact reciprocal primitive-menu inversion and minimum node price from coefficient hierarchy (31 December 2026)
+
+**Exact-state synthesis / overlap audit at `f948344996cbad96ec71489c2f7d7a8c7981d2a7`.** Checked THEORY.md, both indexes, this packet §§24–28, canonical weighted normal form, structural-divisibility-and-reconstruction, gate-count §§12–25 (restricted radix carry counts, greedy and inverse split pricing), saturated-forest-and-near-cube-gap §§37–42, and canonical asymptotic proof §§17.130,134–145. Section 28 already characterizes arbitrary positive primitive realizability and minimum nonsingleton zero-frontier count, but explicitly leaves restricted label/menu costs unresolved. The canonical unary-chain collapse in the unit-profile case and ordinary carry conservation are prior. **Strict extension:** for an entire supplied positive-skeleton coefficient table, recover an invariant list of required additive block constants, show all compatible restricted primitive realizations are independent local decompositions, and give exact reciprocal-radix feasibility, node counts and arbitrary additive depth-price optimization with one marked terminal token. This is a state decomposition for the formal weighted grammar, not a fixed numerical complexity target.
+
+### Canonical constants are necessary in every realization
+
+Suppose the positive coefficient table on all ideals of P satisfies §28's exact reconstruction criterion (full coefficient one). It determines the collapsed forest F* and its primitive scalars b*_v>0 uniquely by the marginal and frontier-height reconstruction, with one zero vertex per nonsingleton cluster and no singleton-frontier zeros.
+
+In ANY original realization of this table, zero vertices with the same nonempty frontier are on a single ancestor chain: disjoint subtrees cannot have equal nonempty positive frontier. All intervening zero vertices have that same frontier, and every nonterminal vertex of the chain has exactly one child (any other child's subtree has positive mass and a different frontier member). If the common frontier has size>=2 the terminal vertex is a branching zero, and contracting the chain replaces its primitives by their SUM, because each shift is zero. If the frontier is {i}, all its zero vertices lie in a unary chain immediately above positive i, and contracting those zeros together with i replaces their primitives by their SUM while keeping i's positive shift and original children. Contract all such chains. The resulting forest is exactly F* (its hierarchy, marginals and constants are unique by §28), and each collapsed primitive equals its corresponding required sum b*_v. This argument also covers several disjoint sibling groups or nested positive roots. It requires nonempty positive mass in every subtree; a zero-only subtree is not covered.
+
+Conversely, independently express every b*_v as a sum of admissible positive primitives. For a zero cluster, realize the terms as a zero chain ending at the original branching zero. For a positive vertex, select one term as its primitive and use the others as preceding unary zeros, preserving the terminal's positive shift. The resulting expression has exactly the original formal polynomial. Thus:
+
+```
+compatible realizations = independent local additive decompositions
+of the uniquely recovered b*_v, with exactly one terminal token
+of the required type per block.
+```
+
+The order of the unused zero primitive terms along a chain changes neither its scalar sum nor the coefficient table. Constraints that couple blocks (for instance a shared global resource vector) must still be aggregated; this theorem removes all hidden polynomial consistency constraints across block decompositions. For arbitrary finite rational primitive menus, the local problem is ordinary nonnegative integer additive representation after common-denominator scaling, with one marked terminal label from its prescribed menu if appropriate. It is not asserted strongly polynomial for unrestricted coin menus.
+
+### Exact radix reciprocal depth feasibility and minimum nodes
+
+Suppose all nodes permit every B^-j with integer j>=0 and charge one node per primitive. For a positive required scalar b define h to be the least nonnegative integer with N=B^h b a positive integer, if one exists. Then the block is feasible iff b belongs to Z[1/B] and b>0. Its canonical allowed radix digits consist of floor(b) unit tokens at depth zero and the fractional B-adic digits at depths1..h; powers bigger than one are NOT permitted. Let
+
+```
+m_B(b) = floor(b) + sum_(j>=1) fractional digit_j(b).
+```
+
+Every finite representation can be carried by merging B equal-depth tokens at positive depth to the next shallower depth, until all positive-depth counts are below B. This terminates and gives exactly the canonical allowed digits, with unit-token multiplicity unrestricted; each merge decreases count by B−1. Hence m_B is the minimum, realized by those canonical digits. Conversely reversing elementary carries by splitting any available token gives every total
+
+```
+T_b in m_B(b) + (B−1) Z_(>=0).
+```
+
+Each representation has at least one token; designate one as terminal without changing node count. If depths are capped at J>=0, require B^J b integer, and the possible counts are exactly the same progression truncated by T_b<=B^J b (all tokens at depth J). Repeatedly split any nonterminal-depth token until all reach depth J, visiting every progression count. This is the existing elementary carry principle applied to the newly identified independent canonical constants, rather than assuming the minimal arbitrary-positive skeleton uses admissible primitives.
+
+Therefore the exact minimum total node budget compatible with the table and positive skeleton is sum_v m_B(b*_v); minimum number of zero vertices is that sum minus |P|. With a common maximum depth cap the total node counts are a single arithmetic progression from the sum of local minima to the sum of local maxima, step B−1 (sums of independent integer intervals have no gaps). With unrestricted depths the progression is unbounded. This sharpens §28's minimum branch count, which ignored reciprocal decomposability. It also subsumes the no-positive-collision unit case: all canonical b* are one and no nontrivial clusters occur, so the exact minimum is |P|; all extra reciprocal nodes can only be split chains. It does not deduce hidden formal coefficients from a collided scalar.
+
+### Exact nonuniform depth prices and one distinguished terminal
+
+For a supplied finite maximum depth J, allow arbitrary additive prices phi_0(j) for each unary zero token and phi_T(j) for the one required terminal token of a given block (a positive node or terminal branching zero). Infinite prices mean forbidden depths. Rational prices and a fixed local terminal child-count fee may be incorporated; no edge or block-coupled fee is silently assumed additive. For each canonical radix token at depth j, its entire possible refinements form a rooted full B-ary split tree, stopping by depth J. Every original multiplicity list arises by such a collection of inverse-carry trees: perform ordinary carries to canonical allowed digits, tagging a parent with its B merged children, then reverse. Conversely every split forest produces a representation, and a distinguished original terminal can be marked at one leaf.
+
+Define Z_j the minimum cost of representing one canonical token at depth j entirely by unary zeros, and P_j the minimum cost with exactly one marked terminal token. Work backward:
+
+```
+Z_J=phi_0(J);      P_J=phi_T(J).
+Z_j=min(phi_0(j), B Z_(j+1)).
+P_j=min(phi_T(j), P_(j+1)+(B−1) Z_(j+1)).
+```
+
+These are exact even if prices are nonmonotone: a root either remains an unsplit leaf or has B independent child subtrees; in a marked subtree exactly one child carries the mark. By induction these exhaust all possibilities. Recover a witness via the minimizing decisions (compressed identical subtrees need not expand until an explicit chain is desired). If d_j is the canonical count at each depth (d_0 unrestricted), the minimum for a block with one required terminal is
+
+```
+min_(k: d_k>0) [ P_k + sum_j (d_j−1_(j=k)) Z_j ].
+```
+
+Interpret 0 times infinity as zero. The optimum is infinite iff no admissible representation exists. This expression avoids invalid infinity subtraction; can compute with prefix and suffix finite sums and counts of infinite terms in O(J) operations after the backward pass. If distinct terminal menus apply to different child arities or labels, use the corresponding phi_T in each block. Sum the independent block minima for the additive total price; a common total node-count constraint can instead be imposed by adding a count dimension in the inverse-carry tree DP and combining the resulting block tables (outside this O(J) scalar-price claim). The algorithm uses compact integer digit multiplicities and rational price arithmetic; it is polynomial in explicit depth-menu length and bit lengths, not in the potentially enormous raw token count. A binary-encoded enormous J with no explicit menu is not automatically covered by this complexity assertion.
+
+This exact optimization is different from prior greedy monotone carry prices: the directory of inverse-split trees is coupled to the recovered frontier constants and the terminal mark. It applies to the restricted grammar with supplied formal coefficients; not a claim about minimum intrinsic literal-one complexity of an arbitrary integer, nor about operation fees depending on the whole tree.
+
+**Exact controls.** In 947 retained reciprocal-radix positive-subtree-mass forest fixtures, independently contracted actual frontier chains to their additive primitive sums and reexpanded both original and collapsed forests: 13,454 exact coefficients and 3,709 local blocks agreed. Canonical greedy block digit minima would remove 31 redundant original nodes; all original node counts satisfied the congruence bound. Separately generated 4,800 finite-depth random integer-price menus with forbidden depths and one marked terminal, radices2..5; compared backward split-tree minima to independent ordinary unbounded additive knapsack, including exactly-one-mark DP. All matched, including 585 infeasible marked menus. Exhaustive reachable-count DP checked all 365,005 count-membership decisions against the exact truncated progression. These are finite matched tests of the decomposition, sparse price recurrence and count interval, not a numerical frontier search.
+
+```javascript
+console.log((()=>{let seed=92104;function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n}
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a}
+function q(a,b=1n){let d=gcd(a,b);return[a/d,b/d]}const one=q(1n),zero=q(0n),mul=(a,b)=>q(a[0]*b[0],a[1]*b[1]),add=(a,b)=>q(a[0]*b[1]+a[1]*b[0],a[1]*b[1]),eq=(a,b)=>a[0]*b[1]===a[1]*b[0];
+function digits(B,J,N){let d=Array(J+1).fill(0);for(let j=J;j>0;j--){d[j]=N%B;N=Math.floor(N/B)}d[0]=N;return d}
+function read(p,pos,b){let n=p.length,U=p.map((_,i)=>i).filter(i=>pos[i]),G=new Map();for(let x=0;x<1<<n;x++){if(p.some((a,i)=>a>=0&&(x>>i&1)&&!(x>>a&1)))continue;let y=U.reduce((t,k,i)=>t+((x>>k&1)<<i),0),c=one;for(let i=0;i<n;i++)if(!(x>>i&1)&&(p[i]<0||(x>>p[i]&1)))c=mul(c,b[i]);G.set(y,add(G.get(y)||zero,c))}return G}
+let forests=0,coeff=0,local=0,reduced=0,weighted=0,marked=0,infeasible=0,spectra=0;
+for(let rep=0;rep<2800;rep++){let n=2+rnd(8),p=Array.from({length:n},(_,i)=>rnd(i+1)-1),pos=p.map(()=>rnd(3)>0),B=2+rnd(4),J=3,j=p.map(()=>rnd(J+1)),b=j.map(a=>q(1n,BigInt(B)**BigInt(a))),sub=p.map((_,i)=>1<<i);for(let i=n-1;i>=0;i--)if(p[i]>=0)sub[p[i]]|=sub[i];let U=p.map((_,i)=>i).filter(i=>pos[i]),D=sub.map(m=>U.reduce((a,k,i)=>a+((m>>k&1)<<i),0));if(D.some(m=>!m))continue;let key=p.map((_,i)=>pos[i]?'p'+i:null);for(let i=0;i<n;i++)if(!pos[i]){let F=U.filter(k=>sub[i]>>k&1).filter(k=>{let a=p[k];while(a>=0&&!pos[a])a=p[a];return a<0||!(sub[i]>>a&1)});key[i]=F.length===1?'p'+F[0]:'z'+F.join(',')}
+let groups=new Map(),P=[],T=[],v=[];for(let i=0;i<n;i++){let k=key[i];if(!groups.has(k)){let parent=p[i]<0?-1:groups.get(key[p[i]]);if(parent===undefined)throw Error('parent');groups.set(k,P.length);P.push(parent);T.push(k[0]==='p');v.push(zero)}let a=groups.get(k);v[a]=add(v[a],b[i])}
+let M=read(p,pos,b),Q0=read(P,T,v),Q=new Map(),order=T.map((t,i)=>t?i:-1).filter(i=>i>=0);for(let [x,c]of Q0){let m=U.reduce((s,i,k)=>s+((x>>order.indexOf(groups.get('p'+i))&1)<<k),0);Q.set(m,c)}let min=0;for(let a of v){let N=a[0]*BigInt(B)**BigInt(J)/a[1];if(N*a[1]!==a[0]*BigInt(B)**BigInt(J))throw Error('radix');let d=digits(B,J,Number(N));min+=d.reduce((s,k)=>s+k,0);local++}if(min>n||(n-min)%(B-1)!==0)throw Error('minimum');if(M.size!==Q.size||[...M].some(([x,c])=>!eq(c,Q.get(x))))throw Error('compression');coeff+=M.size;forests++;reduced+=n-min}
+for(let rep=0;rep<4800;rep++){let B=2+rnd(4),J=1+rnd(4),N=1+rnd(150),d=digits(B,J,N),a=Array.from({length:J+1},()=>rnd(5)?rnd(12):Infinity),b=Array.from({length:J+1},()=>rnd(5)?rnd(12):Infinity);let Z=Array(J+1),P=Array(J+1);Z[J]=a[J];P[J]=b[J];for(let j=J-1;j>=0;j--){Z[j]=Math.min(a[j],B*Z[j+1]);P[j]=Math.min(b[j],P[j+1]+(B-1)*Z[j+1])}let plus=(m,c)=>m===0?0:m*c,z=d.reduce((s,m,j)=>s+plus(m,Z[j]),0),p=Infinity;for(let k=0;k<=J;k++)if(d[k])p=Math.min(p,d.reduce((s,m,j)=>s+plus(m-(j===k?1:0),Z[j]),0)+P[k]);let A=Array(N+1).fill(Infinity),C=Array(N+1).fill(Infinity);A[0]=0;let values=a.map((_,j)=>B**(J-j));for(let x=1;x<=N;x++){for(let j=0;j<=J;j++)if(x>=values[j]){A[x]=Math.min(A[x],A[x-values[j]]+a[j]);C[x]=Math.min(C[x],C[x-values[j]]+a[j],A[x-values[j]]+b[j])}}if(z!==A[N]||p!==C[N])throw Error('price');weighted++;if(p!==Infinity)marked++;else infeasible++;let reachable=Array.from({length:N+1},()=>new Set());reachable[0].add(0);for(let x=1;x<=N;x++)for(let v of values)if(x>=v)for(let k of reachable[x-v])reachable[x].add(k+1);let m=d.reduce((s,v)=>s+v,0);for(let k=0;k<=N;k++)if(reachable[N].has(k)!==(k>=m&&(k-m)%(B-1)===0))throw Error('spectrum');spectra+=N+1}
+return{forests,coeff,local,reduced,weighted,marked,infeasible,spectra}
+})());
+```
