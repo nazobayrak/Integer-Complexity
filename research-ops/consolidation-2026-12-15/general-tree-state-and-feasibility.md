@@ -871,3 +871,102 @@ This last certificate itself is an exact comparison between products of a fixed 
 For fixed integer bases and fixed coefficients the classical bound gives P(ell)=O(1+log N) when exponents have magnitude O(N); thus a logarithmic-in-N gap in the log-magnitudes between the second and third terms suffices (with the effective price constant and log(l) included), even if the first two are close. For variable bounded-core coefficients, retain the polynomial bit-length bound and its corresponding larger certificate. When every needed comparison in a supplied exact rank DP passes this rule or the pure-product test, the compact algorithm has time polynomial in M,K,log N for fixed menu on buffered caps, because §26 already bounds the number of comparisons and each sparse template expansion has polynomial(M,K) terms with compact exponents. This is a conditional certificate for *executed comparisons*, not an assertion all mixed-base trees satisfy it. The unresolved case of several comparable terms and the non-Presburger order obstruction of §13 remain.
 
 **Exact finite controls.** Four fixed prime bases 2,3,5,7, exponents up to 599; deterministic-seed 5,000 random distinct-pair comparisons and 1,200 near-ratio probes between powers of 2 and 3, using rigorous 80-bit fixed-point logarithm intervals from the rational atanh series with rounded-term and geometric remainder bounds. All 6,200 nonzero sign comparisons were certified and matched exact BigInt products; 25 identical prime vectors matched equality separately. For the mixed-sum rule, 2,963 four-term cases with two opposite leading terms and an explicitly bounded smaller tail passed the strict gap criterion and matched exact signed integer sums. These are finite checks of product comparison and dominant-pair logic, not a verification of the potentially huge universal Baker precision constant or an unconditional mixed-sum comparison theorem. The polynomial comparison claims use the cited primary result. General theory only.
+
+
+## 28. Exact coefficient-frontier ultrametric reconstruction and minimum zero-branch normal form (31 December 2026)
+
+**Weighted-tree synthesis and overlap audit at `f663d84551dcce40202b6eda4d6b918f985f8d0a`.** Checked current THEORY.md, both topical indexes, arithmetic-trees/README.md, this state map, canonical weighted normal form, structural-divisibility-and-reconstruction, gate-count growth, graph-theory-incidence-and-matroid-framework (structural portions only), and saturated-forest-and-near-cube-gap §§37–42. Repository code-search queries for laminar, ultrametric and log-supermodular returned no hits; the pinned files were independently inspected. Section 42 of the latter packet already establishes coefficient log-supermodularity after zero integration by induction; earlier structural work uses tree/graph support and multiplicative label reconstructions. **Strict extension:** recover the precise multiplicative interaction frontier hierarchy from quadratically many low-order coefficient ratios, determine the full profile and its minimal zero-branch count, and characterize its realizability in the relaxed arbitrary-positive-primitives grammar. The abstract dendrogram/ultrametric correspondence is classical (see [Carlsson–Mémoli, Characterization, Stability and Convergence of Hierarchical Clustering Methods](https://www.jmlr.org/papers/v11/carlsson10a.html)); the identification of its heights with the arithmetic coefficient cross-ratios and the canonical realization below are the derived claims. No numerical target solving or arbitrary intrinsic-ones transfer.
+
+### Exact local frontier product
+
+Take a forest F with arbitrary positive primitive scalars b_v and nonnegative shifts. Every descendant subtree must have a positive-shift vertex. Keep the independent variables of its positive vertices and set zero-shift variables to 1. Let P be the induced positive-skeleton forest with coordinate order inherited from F. Let c(I)>0 be the resulting coefficient at positive-skeleton ideal I. Write C_v for the constant coefficient of the subtree at v, and Q_v=product_(children u) C_u, including empty product 1. Put
+
+```
+C_v = b_v              if v is positive-shift,
+C_v = b_v+Q_v          if v is zero-shift,
+k_v = C_v/Q_v.
+```
+
+For every v let D_v be its set of positive descendants (inclusive). Then
+
+```
+c(I) = product_(v: I intersect D_v empty) k_v.          (1)
+```
+
+Proof: if v is positive-shift and absent from a skeleton ideal, all positive descendants are absent; the product of the child constant factors Q_v times k_v gives b_v. If present, the coefficient is the child product without k_v. If v has zero shift, its primitive b_v adds only to the empty coefficient, multiplying that one child-product coefficient by k_v; all nonempty coefficients stay unchanged. Induction over the forest gives (1). The all-selected coefficient is 1 because all D_v are nonempty. For zero vertices k_v>1, while for positive vertices k_v is an arbitrary positive scalar. On the skeleton lattice, for positive v the indicator of I intersect D_v empty is simply 1−1_(v in I).
+
+For a zero vertex v, define its positive frontier F_v as the minimal elements of D_v in the induced skeleton order. They are siblings, with their parent the nearest positive ancestor of v or a virtual parent for the roots. An ideal intersects D_v iff it intersects F_v. Two zero frontiers in the same sibling group are nested or disjoint, since the original descendant sets are nested or disjoint before the next positive nodes. Frontiers with different parents interact at different levels. Collect all repeated identical nonsingleton frontiers C into the aggregate strength lambda_C=product_(zero v with F_v=C) k_v>1. Singletons can be absorbed in one positive marginal. Thus the interaction family within each sibling group is laminar, with strictly increasing products on nested paths.
+
+The exact lattice cross-ratio of §42 now has a more precise formula:
+
+```
+c(I intersect J)c(I union J)/(c(I)c(J))
+= product_(zero v: I and J both hit F_v,
+                     but I intersect J misses F_v) k_v.
+```
+
+In particular equality holds exactly when no common zero frontier is hit in disjoint positive choices. This supplies a sharp directed description of every coefficient interaction; it is stronger than just log-supermodularity, and the condition is independent of magnitude of the positive-node primitives.
+
+### Quadratic measurements identify the hierarchy
+
+For any positive vertex i let A_i be its proper positive-ancestor ideal and define marginal
+```
+ell_i=c(A_i union {i})/c(A_i).
+```
+For distinct siblings u,v (including roots with common virtual parent), let A be their common proper positive-ancestor ideal and measure
+```
+K_uv = c(A)c(A union {u,v}) /
+       (c(A union {u})c(A union {v})).
+```
+Use (1) or the cross-ratio above. Precisely the zero-frontier clusters containing BOTH u,v contribute; ancestors of A are already selected and descendants of u,v are not selected. Therefore
+
+```
+K_uv = product_(C contains u,v) lambda_C.
+```
+
+Consequently K_uv>=1 and for three distinct siblings u,v,w,
+```
+K_uv >= min(K_uw,K_vw).
+```
+The laminar family is uniquely recovered by thresholding K at all distinct levels >1: on each sibling group declare u~v iff u=v or K_uv>=level. The strong triangle law makes this an equivalence relation, and its nontrivial classes over all levels are nested. Each distinct class C has height h_C=min_(u!=v in C) K_uv, and its immediately containing recovered class has height h_parent (or 1 if absent). Set lambda_C=h_C/h_parent>1. These are exactly the original aggregate strengths: each true nonsingleton frontier with positive increase has at least two distinct maximal proper child pieces, with an across-piece pair whose LCA is that frontier. Conversely threshold classes introduce no artificial frontier. This is the classical ultrametric hierarchy mechanism applied to the arithmetic ratios; the coefficients rather than externally declared distances identify the hierarchy.
+
+The entire coefficient profile is then
+
+```
+c(I) = c(empty) product_(i in I) ell_i
+                product_C lambda_C^( |I intersect C| − 1_(I intersect C nonempty) ).     (2)
+```
+Each marginal ell_i includes the single-hit reciprocal k factors of all frontiers containing i; ancestors above the same sibling group have already been hit and hence do not enter its marginal. Applying the marginal once for every selected i therefore charges every nonsingleton frontier |I intersect C| times, whereas (1) charges it only once. The displayed correction restores the excess. This proves that c(empty), r ancestor marginals and at most sum_groups binom(size,2) sibling cross-ratios determine every coefficient in a promised grammar profile. The formula uses rational arithmetic when the supplied coefficients are rational; no actual logarithms or approximate hierarchy comparisons are needed.
+
+### Exact realizability and minimal zero-branch count with arbitrary positive scalars
+
+Conversely fix a positive skeleton P and a positive coefficient table on all its ideals, with c(P)=1. Extract its ancestor marginals and sibling K matrices. It is realizable by the above arbitrary-positive-primitive grammar iff each sibling matrix satisfies K>=1 and the strong triangle law, and (2) matches the input table for all ideals using the recovered cluster strengths. Necessity was shown. For sufficiency insert one zero vertex for each recovered nonsingleton cluster C within its sibling group, linking a cluster to its immediate enclosing cluster or the group parent. Link each positive vertex to its smallest enclosing cluster, or directly to its original parent when none exists. Subtrees still contain positive vertices, and the same positive skeleton results. Prescribe k_C=lambda_C for each inserted zero vertex, and
+
+```
+k_i = (ell_i product_(C contains i) lambda_C)^(-1)
+```
+for each positive vertex i. Compute child constants bottom-up and set b_i=k_i Q_i at positive roots and b_C=(k_C−1)Q_C at zero roots. All primitives are strictly positive. The normalization identity of (1) yields the marginal ratios, cross-ratios and all relative coefficients of (2). Since both full coefficients equal one, all absolute coefficients match as well. This is a constructive exact characterization, and a polynomial-size representation even if the complete coefficient table is exponential. A promised valid profile can be recovered from the stated quadratic measurements; testing an arbitrary unpromised table still requires checking (2), because a hidden coefficient could be independently corrupted.
+
+Every original nonsingleton frontier needs at least one zero vertex of that same frontier, since these frontiers and aggregate strengths are uniquely determined by the observable pair matrix and all k_v>1. Conversely this construction uses exactly one zero vertex per recovered nonsingleton cluster (no singleton-frontier zeros). Hence
+
+```
+minimum #zero vertices = number of recovered distinct nonsingleton clusters.
+```
+
+In particular arbitrary unary zero chains may be collapsed into marginal weights, and repeated branching frontiers collapse to a single effective branch factor. With uniform prescribed nonnegative zero-node fee this gives an exact relaxed charge for that component of the cost; for a restricted primitive menu, reciprocal-radix requirements or nonuniform operation fee it is only a structural lower bound because the reconstructed b values need not be admissible. Rational prime valuations of the recovered lambda_C add along the same hierarchy, giving simultaneous prime interaction labels on a single recovered tree; their signs need not be positive even though lambda_C>1. Numerical evaluation with collisions may hide pair measurements, so this theorem needs the formal skeleton coefficients (or verified injective evaluation); do not claim recovery from an arbitrary collected scalar alone. No fixed-target or intrinsic integer-complexity bound is asserted.
+
+**Exact rational controls.** 1,267 retained arbitrary-positive-scalar forest fixtures with up to ten original nodes and rational primitive menu {1/2,1/3,2/3,1,2,3,5/2}, including primitive constants above one. Direct raw boundary expansion aggregated 22,690 positive-skeleton coefficients. Every (1) and (2) value matched exactly. In 3,028 sibling measurements and 7,698 ordered triple checks, the hierarchy was valid and recovered all 208 aggregate branching frontiers exactly (192 nontrivial fixtures). The minimal relaxed branch count would remove a total of 599 original zero vertices across the fixtures. Tests check aggregate strengths and all coefficients; the bottom-up constructive proof, not a finite menu, establishes general sufficiency and minimality.
+
+```javascript
+console.log((()=>{function g(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b)[a,b]=[b,a%b];return a}function Q(a,b=1n){let d=g(a,b);return[a/d,b/d]}const one=Q(1n),zero=Q(0n),mul=(a,b)=>Q(a[0]*b[0],a[1]*b[1]),div=(a,b)=>Q(a[0]*b[1],a[1]*b[0]),add=(a,b)=>Q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),cmp=(a,b)=>a[0]*b[1]<b[0]*a[1]?-1:a[0]*b[1]>b[0]*a[1]?1:0,eq=(a,b)=>cmp(a,b)===0;
+let seed=14026;function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n}const menu=[[1n,2n],[1n,3n],[2n,3n],[1n,1n],[2n,1n],[3n,1n],[5n,2n]],pop=x=>x.toString(2).replace(/0/g,'').length;let cases=0,coeff=0,pairs=0,triples=0,clusters=0,saved=0,nontrivial=0;
+for(let rep=0;rep<4500;rep++){let n=2+rnd(9),p=Array.from({length:n},(_,i)=>rnd(i+1)-1),positive=p.map(()=>rnd(3)>0),b=p.map(()=>menu[rnd(menu.length)]),ch=p.map((_,i)=>p.map((a,k)=>a===i?k:-1).filter(k=>k>=0)),U=p.map((_,i)=>i).filter(i=>positive[i]),sub=p.map((_,i)=>1<<i);for(let i=n-1;i>=0;i--)if(p[i]>=0)sub[p[i]]|=sub[i];let D=sub.map(m=>U.reduce((z,i,k)=>z+((m>>i&1)<<k),0));if(D.some(m=>m===0))continue;let q=U.map(i=>{let a=p[i];while(a>=0&&!positive[a])a=p[a];return U.indexOf(a)}),S=new Map();for(let x=0;x<1<<n;x++){if(p.some((a,i)=>a>=0&&(x>>i&1)&&!(x>>a&1)))continue;let y=U.reduce((a,k,i)=>a+((x>>k&1)<<i),0),c=one;for(let i=0;i<n;i++)if(!(x>>i&1)&&(p[i]<0||(x>>p[i]&1)))c=mul(c,b[i]);S.set(y,add(S.get(y)||zero,c))}
+let C=p.map(()=>one),K=p.map(()=>one),actual=new Map();for(let i=n-1;i>=0;i--){let z=ch[i].reduce((a,k)=>mul(a,C[k]),one);C[i]=positive[i]?b[i]:add(b[i],z);K[i]=div(C[i],z);if(!positive[i]){let F=U.reduce((m,k,j)=>{if(!(D[i]>>j&1))return m;return q[j]<0||!(D[i]>>q[j]&1)?m|(1<<j):m},0);if(pop(F)>1)actual.set(F,mul(actual.get(F)||one,K[i]))}}
+let marg=U.map((_,i)=>{let a=q[i],x=0;while(a>=0){x|=1<<a;a=q[a]}return div(S.get(x|(1<<i)),S.get(x))}),recovered=new Map();
+for(let par=-1;par<U.length;par++){let L=q.map((z,i)=>z===par?i:-1).filter(i=>i>=0);if(L.length<2)continue;let base=0,z=par;while(z>=0){base|=1<<z;z=q[z]}let H=new Map(),levels=new Map();for(let u of L)for(let v of L)if(u<v){let k=div(mul(S.get(base),S.get(base|(1<<u)|(1<<v))),mul(S.get(base|(1<<u)),S.get(base|(1<<v))));if(cmp(k,one)<0)throw Error('K<1');H.set((1<<u)|(1<<v),k);if(cmp(k,one)>0)levels.set(k.join('/'),k);pairs++}
+for(let u of L)for(let v of L)for(let w of L)if(u!==v&&u!==w&&v!==w){let a=H.get((1<<u)|(1<<v)),b=H.get((1<<u)|(1<<w)),c=H.get((1<<v)|(1<<w));if(cmp(a,cmp(b,c)<0?b:c)<0)throw Error('ultrametric');triples++}
+let groups=new Map();for(let level of levels.values())for(let u of L){let m=1<<u;for(let v of L)if(u!==v&&cmp(H.get((1<<u)|(1<<v)),level)>=0)m|=1<<v;if(pop(m)>1){let old=groups.get(m);if(!old||cmp(old,level)<0)groups.set(m,level)}}for(let [m,height] of groups){let parHeight=one,parSize=Infinity;for(let [s,h]of groups)if(s!==m&&(s&m)===m&&pop(s)<parSize){parHeight=h;parSize=pop(s)}let k=div(height,parHeight);if(cmp(k,one)<=0)throw Error('cluster weight');recovered.set(m,k)}}
+if(actual.size!==recovered.size||[...actual].some(([m,k])=>!recovered.has(m)||!eq(k,recovered.get(m))))throw Error('cluster mismatch');if(actual.size)nontrivial++;clusters+=actual.size;saved+=n-U.length-actual.size;for(let [x,c] of S){let a=S.get(0);for(let i=0;i<U.length;i++)if(x>>i&1)a=mul(a,marg[i]);for(let [m,k]of recovered){let cnt=pop(x&m);for(let s=1;s<cnt;s++)a=mul(a,k)}if(!eq(a,c))throw Error('coefficient formula');let product=one;for(let k=0;k<n;k++)if(!(x&D[k]))product=mul(product,K[k]);if(!eq(product,c))throw Error('frontier product');coeff++}cases++}
+return{cases,coeff,pairs,triples,clusters,saved,nontrivial}
+})());
+```
