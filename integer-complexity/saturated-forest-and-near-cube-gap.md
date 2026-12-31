@@ -2307,3 +2307,51 @@ let envelopes=0;for(let d=1;d<=3;d++){let r=d+1,M=2**r-d,cap=r+9;if(M-1>cap)thro
 return{cases,rays,multi,threeOrMore:opposite,envelopes};
 })());
 ```
+
+
+## 41. Mixed-corner obstruction and rank-four positive-skeleton elimination via Universal44 (31 December 2026)
+
+**Literal-one synthesis / overlap audit at `07c50de58f4657818c94172fc060cf6b28327e57`.** Checked current THEORY.md and both topical indexes, this packet §§37–40, canonical asymptotic proof §§10–19 (especially §§17.130,145,159–160,165,168), sparse-digit-chambers-and-cube-rigidity, fixed-defect-rank-shells and ranked-residue-window-counting. Canonical §17.159 supplies common homothety and distinct depths when t>=2; §17.160 counts mixed ray rectangles without cancellation; §40 proved that a rank-one kernel has at most one thick ray and that d_+<=3 implies direct realizability. The **strict extensions** are the internal-rank requirement on the LARGER of two factors irrespective of the smaller factor's rank, a mixed-corner coefficient obstruction, and a complete reduction of the remaining d_+=4 case using canonical §17.168's already established 44-term normalized supplied-budget theorem. This explicitly relies on that theorem; it is not a new independent Universal44 proof. Published background remains [Gao–Lauder, Lemma 1](https://arxiv.org/html/math/0012099) and [Altman–Arias de Reyna, Proposition 2.15 and Definition 2.30](https://arxiv.org/html/2111.00671v6). No fixed-target computation.
+
+### Larger-factor thick-ray reserve
+
+Consider the exposed two-factor almost-unit product in §40, with Newton dimension t>=2 and each positive skeleton restricted to its actual local product quotient. Label A as the factor with smaller homothety depth and B as the larger, which are distinct by §17.159. The constants alpha,beta satisfy 0<alpha,beta<1. On every origin ray of the common Newton polytope, the smallest positive exponents of A and B must coincide: otherwise the isolated smallest exponent gives exactly one positive coefficient times the opposite subunit constant, violating the unit requirement. The endpoint of A is strictly shorter than the endpoint of B. Thus B necessarily has two distinct strictly positive support positions on EVERY origin ray, regardless of whether A is thin or thick. Since t>=2, the rank-one quotient lemma of §40 forces a_B>=2. In particular a pair with both internal restricted ranks one is impossible at dimension two or more. This is stronger than the earlier sum-of-internal-ranks bound for distinguishing the (1,1) allocation.
+
+### A full unit mixed corner forbids the exposed product
+
+Suppose a two-factor almost-unit positive product has two linearly independent origin rays with primitive occupied least positive A positions u,v, and the three A coefficients at u,v,u+v are all one. (Here "primitive occupied" means first occupied, not necessarily primitive lattice vector.) As argued above, B has the same least positive positions on both rays. Positivity and extremality of each ray imply the coefficient equation at u and v is exactly
+```
+A_u beta + alpha B_u = A_v beta + alpha B_v = 1,
+B_u=B_v=(1−beta)/alpha.
+```
+The coefficient at u+v is at least beta+2(1−beta)/alpha, strictly greater than one since 0<alpha,beta<1. Contradiction. This strengthens the mixed-rectangle cardinality count to an actual coefficient obstruction for a unit parallelogram corner. It does not assume there are no other contributions (they only increase it).
+
+In particular, a child positive skeleton consisting of precisely two incomparable vertices with injective quotient cannot be either factor of a dimension-two exposed product: its four support points form a parallelogram, and its three nonzero vertices all have coefficient one by Newton homothety (§17.159). Zero shifts inside that child are allowed; no change to the four support points or vertex coefficients.
+
+### Complete d_+=4 direct-support reduction (integer shifts, ternary)
+
+As in §40, strip unit factors and unit positive roots and collapse unary zero chains. At an exposed branching zero let d_loc<=d_+<=4 be the local actual positive collision rank, t the Newton dimension, k the child count, r the number of positive vertices of the unit component (all lie in the child forest), and a_i=r_i−t its restricted internal kernel dimensions. We have r=t+d_loc, and d_loc=(k−1)t+sum_i a_i.
+
+- If t=1, r<=5. There are at most 2^r positive-skeleton ideals, so the occupied support has at most 2^r<=32 terms (even before subtracting d_loc).
+- If t>=2,k>=3, the reserve (k−1)t and the all-injective exclusion of §40 together give d_loc>=5. Impossible.
+- For k=2,t>=2, the larger factor needs a_B>=2. Thus d_loc>=t+2, and the only possible remaining case is d_loc=4,t=2,r=6. Necessarily (a_A,a_B)=(0,2), so the smaller child has precisely two positive vertices and the larger child has four. If the full six-vertex induced positive skeleton were an antichain, the smaller child's two positive vertices would be incomparable with injective quotient, and its unit mixed corner would be impossible. Therefore at least one comparable pair exists in the six-vertex skeleton. Among 2^6 possible binary assignments this pair forbids one of its four joint states, giving at most 3*2^4=48 ideals. The actual support has at most 48−d_loc=44 terms: the rank d_loc of all equal-weight differences is at most the sum over fibers of (fiber size−1).
+
+Hence any exposed unit component in this rank range has at most44 occupied positions. Apply the *supplied normalized budget* conclusion of canonical §17.168 part5: for monic unit polynomial with <=44 terms and supplied budget q<=42, a direct construction exists at no greater budget. If q>=43, the elementary positive-gap chain uses at most43 additions, again <=q. This is why the theorem suffices even when the exposed subtree has arbitrarily many zeros/deep denominators. Integer shifts and the canonical reciprocal ternary normalization are required. In the root case with no branching, the unary/positive-root reductions from §40 already suffice. Replace each exposed unit component as a whole, then reassemble stripped unit products and positive roots; their unchanged unit coefficients ensure the direct representations cannot create colliding raw contributions. This establishes direct-support realizability at no greater supplied addend budget for global d_+<=4 under exactly that canonical theorem's hypotheses.
+
+Combining the existing necessary z>=9 for genuine fractional gain (§17.145), the new d_+>=5 requirement, and exact rank splitting (§39), gives
+
+```
+any genuinely cheaper fractional ternary witness has d=z+d_+ >=14.
+```
+
+Equivalently total actual collision rank <=13 is now excluded. This strengthens §40's rank-thirteen barrier by one and does not extend Universal44 itself to another term count. The conclusion is conditional on the canonical Universal44 theorem already proved in the repository, not an intrinsic lower bound outside its normalized extraction hypotheses.
+
+**Exact checks.** Enumerated all 872 parent-before-child forests of sizes2..6; the six-vertex non-antichain ideal maximum is48 (two or more distinct comparable pairs yield at most40 in the controls). Exact integer corner inequalities were checked on 10,145 feasible first-ray constants in radices2..5 with denominator B^3. Enumerated all integer rank/arity/dimension allocations for d_loc<=4: exactly ten t=1 rows and one t=2 row (4,2,2,6,2), matching the analytic case split. These checks complement the proof and use no numerical complexity frontier.
+
+```javascript
+console.log((()=>{let forests=0,maxOneEdge=0,maxNonAntichain=0,maxTwoEdges=0,antichains=0;for(let n=2;n<=6;n++){let p=Array(n).fill(-1);function work(i){if(i===n){let M=0;for(let x=0;x<1<<n;x++)if(p.every((a,k)=>a<0||!(x>>k&1)||(x>>a&1)))M++;let pairs=0;for(let k=0;k<n;k++){let j=p[k];while(j>=0){pairs++;j=p[j]}}if(pairs===0){if(M!==2**n)throw Error('cube');antichains++}else if(M>3*2**(n-2))throw Error('single edge bound');if(n===6&&pairs){maxNonAntichain=Math.max(maxNonAntichain,M);if(pairs===1)maxOneEdge=Math.max(maxOneEdge,M);else maxTwoEdges=Math.max(maxTwoEdges,M)}forests++;return}for(let a=-1;a<i;a++){p[i]=a;work(i+1)}}work(0)}
+let cases=0,feasible=0;for(let B=2;B<=5;B++){let D=B**3;for(let a=1;a<D;a++)for(let b=1;b<D;b++){// constants a/D,b/D; first-ray B coefficient (D-b)/a
+if(D-b>a)continue;feasible++;if(b*a+2*(D-b)*D<=D*a)throw Error('mixed corner');cases++}}
+let rows=[];for(let d=1;d<=4;d++)for(let t=1;t<=5;t++)for(let k=2;k<=5;k++){let r=t+d,S=r-k*t;if(S<0)continue;if(t>=2&&S===0)continue;if(t>=2&&k===2&&S<2)continue;rows.push([d,t,k,r,S]);if(r>6)throw Error('rank envelope');if(t===1&&2**r-d>44)throw Error('rank one support');if(t>=2&&(d!==4||t!==2||k!==2||r!==6||S!==2))throw Error('residual')}return{forests,antichains,maxOneEdge,maxNonAntichain,maxTwoEdges,cases,feasible,rows}
+})());
+```
