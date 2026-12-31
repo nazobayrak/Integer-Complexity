@@ -924,3 +924,73 @@ For actual ratio1, Newton polytopes coincide by §17.159; since they have dimens
 At D20 and z12 the geometry is now completely reduced to one-dimensional nine asymmetric pairs of §88, with r=9 positive vertices, sizes **4+5 or5+4** (both sides at least four, and symmetric five-by-five impossible because r=9). This is not yet a joint 4x5 exclusion; §89 proved only the 4x4 atlas and must not be reused as if it closed these higher-rank configurations. At z13,d_+=7 every symmetric h5..33 candidate in §11 is also impossible: §13 kills all but h7,15,25, and part1 of the present theorem closes them for r=8, with planar two-ray reserve as above. All remaining nonsymmetric and higher-arity z13 modes, and the z14,d_+=6 lane, still require independent rank-20 analysis.
 
 The global bounds remain D>=20,z>=12; the new planar bound at z<=12 is a strict rank-independent structural improvement. No fixed numerical complexity endpoint solved.
+
+
+## 15. Exact one-sided support completion closes the twelve-zero rank-twenty lane (31 December 2026)
+
+**Exact-state synthesis / existing-idea audit at `4da0bed4a1d1ad85b6955e4c1fc91922c74338d2`.** Read THEORY.md, both topical indexes, §§1–14 here, saturated forest §§62,80–89, canonical asymptotic §§17.13,18,29,159,165, state/feasibility §§28–35, the prior [rank19-four-by-four-replay.cjs](../code/rank19-four-by-four-replay.cjs) (verified blob 5082e2d66d2e34bbe2f4a0a9ace7ec647199aac8), and the newly verified [rank20-one-side-completion.cjs](../code/rank20-one-side-completion.cjs). Prior §89 enumerates both sides' support arrangements in a four-by-four product; §14 here reduces rank20,z12 to nine profiles with positive vertex sizes4+5 or5+4. The strict extension below completes the OTHER support using only one four-vertex side and the unique bounded equation, with a new mandatory monoid repair equality and lazy exact affine order partitions. The completed replay needs neither an opposing tree-shape enumeration nor even an opposing support-cardinality cap. It therefore proves a stronger lower bound on minimum vertices for both factors, not just a finite four-by-five check. No numerical complexity target.
+
+### 1. General uniqueness and constructive support-completion theorem
+
+Consider normalized positive monic reciprocal factors A,B in a binary almost-unit product. Their reduced constants u/3^h,v/3^k are strict subunit with coprime numerators, and their sum is >=1. All positive H=AB coefficients are1, and positive factor coefficients obey the bounded Newton grids x/3^(h-1),y/3^(k-1) in [0,1]. At least one numerator exceeds its grid endpoint. The bounded linear row
+```
+v x + u y = R-3C,    R=3^(h+k-1),
+C=sum_(a+b=e, a,b>0) x_a y_b
+```
+has at most one solution, by the coprime modular residue test of §71. This is prior; the new consequence is that the **entire** product profile is uniquely forced by the positive support of ONE of the factors, including its coefficients (not supplied in advance).
+
+Proof. At exponent e, if A has a position there or a positive-positive convolution contributes, then H_e is positive and must equal1. The earlier terms of the convolution are known, so the unique row determines both A_e and B_e (or rejects). Require x>0 exactly iff e is in A's supplied support. If neither an A position nor any positive cross is present, B_e cannot be positive: the only H contribution would be (u/3^h) B_e<1. This rules out spontaneous B support outside the event list. All exponents positive above 0, so every cross event has strictly earlier inputs. It follows that the following ascending queue is exact for a fixed choice of support:
+```
+Initialize pending events with every positive A position and the required B top.
+At each least pending exponent e:
+   collect every matching A position and A_i + B_j event;
+   compute C from already known rows and solve the unique bounded row;
+   require the prescribed A membership and both monic endpoints (degree B=k/h*degree A);
+   reject B positives beyond its prescribed degree;
+   for each new positive B_e (once), add e + every positive A position to pending.
+Stop when queue empty; require both endpoints.
+```
+The B-top checkpoint cannot create a spurious passing support, since it is required to have y=3^(k-1), and the valid row always means H_e=1 there. No cross is counted twice: schedule each ordered pair of an A position and a newly found B position exactly once; merge coincidences only at their actual event weights. All correct positive B positions are generated inductively, regardless of their tree. For fixed real positive A support exponents this process is finite, because a B exponent is a sum of positive A exponents by iterating the same predecessor argument, with sums bounded by deg B in a genuine realization. The affine-family implementation below explicitly retains any truncated or undecided branch; no finite prefix is counted as exclusion.
+
+### 2. Mandatory first repair relation and reduction of the previous atlas
+
+Use the nine rows of saturated forest §88 with exact first, second, first-nonmultiple gap and lattice failure index n from §89 and its pinned replay. If no nonlattice cross contributed at any lattice exponent m s<=n s, the old forced lattice recurrence would fail; hence for some m=3..n, there are A_x,B_y>0, x+y=m s, both x,y nonmultiples of s. Both are >=the first nonmultiple t>s, so t<=n s/2. In particular n=3 or4 implies t<2s (equality t=2s forbidden), and n=5 allows t<2s or 2s<t<=5s/2. All second rows in these nine profiles have both entries positive. Thus if t precedes2s the only earlier positive slot is s; if t follows2s, the earlier positive slots must be exactly s,2s (there is no earlier nonmultiple, and t<3s). These are necessary checks on the old ordered geometry.
+
+Normalize s=1 and let the specified four-side positive exponents be affine forms f_i. Every B positive exponent belongs to the monoid generated by these forms: if it is not an A position, its predecessor cross gives e=f_i+e' with e'<e, and iteration terminates at an A position by the no-spontaneous-support argument. This fact also follows from §17.165 but here holds directly for the one-sided recurrence. Therefore the necessary first repair gives an affine equality
+```
+f_i + f_(j1)+...+f_(jq) = m,
+1<=q<=m-2,   m=3,...,n,
+j < f_i < j+1 for some integer 1<=j<=m-2.
+```
+The number bound follows from every positive f>=1 and f_i>1, so the opposite noninteger operand is <m-1. For each four-side geometry include every multiset of q support forms and every admissible noninteger interval for f_i. It is permissible to relax the other nonintegrality conditions; every genuine repair is included. Enforce the linear equality, preserving all strict positive-coordinate and ordered-fiber constraints, and reduce parameters by exact rational Gaussian elimination. Empty polyhedra reject by Fourier–Motzkin. Duplicate affine supports are retained harmlessly or deduplicated only when affine equations, fibers and inequalities agree.
+
+The code imports the prior **four-side** atlas verbatim from the certified §89 source, stopping before its joint pair enumeration. Its byte-level git-blob SHA is checked. The prior single-side interval screens are valid regardless of the opposite size; dedup by forest isomorphism and ordered fiber partition preserves all solutions because the mandated positions refer to those same fibers. The new setup enforces every fiber equality and adjacent strict order, signs of primitive weights, t upper bound and repair equality. Counts of initial feasible systems (dimensions 0/1/2) and final lazy completion regions:
+```
+numerators ; first-side initial | second-side initial ; regions by side ; event steps by side
+8,14761 ; 51/132/0 | 10/4/0 ; 297/14 ; 1785/15
+430214,7 ; 44/61/0 | 7/4/0 ; 187/19 ; 464/111
+19,2059 ; 8/52/9 | 37/21/0 ; 231/102 ; 1591/394
+5,47239 ; 7/4/0 | 11/4/0 ; 19/15 ; 110/16
+19,224 ; 18/4/0 | 54/41/0 ; 30/145 ; 181/827
+76,163 ; 41/4/0 | 47/4/0 ; 53/65 ; 299/340
+2,2065 ; 6/4/0 | 37/21/0 ; 18/90 ; 105/252
+19,1952 ; 11/4/0 | 10/4/0 ; 23/20 ; 132/44
+121,650 ; 8/4/0 | 11/4/0 ; 20/29 ; 117/152
+```
+Totals initial 418 fixed,376 one-parameter,9 two-parameter =803. These counts include duplicate relaxed systems and no assumption about their actual admissible coefficient state.
+
+### 3. Lazy exact support arrangement and proof of completeness
+
+For each feasible initial system the event forms are integer affine on a common rational denominator. B-degree is the exact Newton homothety ratio k/h times A-degree. Maintain linear strict/non-strict inequalities defining the current region and an exact rational witness. At a possible order comparison of two event forms, partition the region by sign -,0,+ (zero by the two weak inequalities). Use exact feasibility, discarding empty alternatives only. Follow the sign at the displayed feasible witness and put each other feasible sign region on the work list; replay the algorithm from its start there. A sample only chooses branch order; it is never used to infer a sign throughout a region without adding that sign's exact constraints. This differs from the earlier arrangement of all possible pair sums: generate cross events only when a B row is actually reached and positive. For a fixed comparison trajectory all positions, equality fibers, and rows are exact affine or integer data.
+
+Feasibility is elementary and transparent in our zero-, one- and two-parameter systems. After eliminating equations, for two parameters pair each lower and upper inequality for the second variable to eliminate it, propagating strictness if either input is strict. Intersect rational first-variable bounds, choosing a midpoint, isolated endpoint when permitted, or a point in an unbounded interval. Substitute and solve the second-variable interval likewise. Every retained sample is rational and satisfies all imposed constraints. The standalone replay uses checked integer affine operations and BigInt cross-products/comparisons, exact modular row arithmetic, directed strictness and no floating tolerances. Its prior atlas import is source-pinned; it does not alter that prior source file.
+
+To be explicit about completeness: true primitive coordinates satisfy at least one of the old four-side patterns, and one of the finite repair multisets/intervals. They begin in an initial feasible region. At every sign partition they are in exactly one branch; if a branch is shown infeasible this cannot be their branch. The induction in part1 shows every true B position is generated, and the unique row must agree. A true realization cannot trigger any listed rejection. If a region could be split indefinitely or the stated work ceiling hit, it would remain open; here all branches close. In this run no opposing support cap is used at all. Thus the finite zero result applies even if the OTHER factor has arbitrarily many positive vertices: the actual maximum number of positive B rows visited is nine; every branch fails first.
+
+**Replay result:** 1377 comparison regions (803 initial and574 alternative branches), 6935 coefficient-event steps, max positive B positions9, zero truncated, zero surviving. Both original integer-safe arithmetic and an independently rerun BigInt-checked version gave identical results, including rejection-category counts. The source is the linked CJS file above, which reuses the pinned prior atlas prefix instead of duplicating it. The proof of one-sided completion and mandatory repair is independent of the code; the finite atlas and exact sign exploration establish the nine-row exclusion. All testing uses generic symbolic support shapes, not numerical complexity endpoints.
+
+### 4. Current rank consequence
+
+We have eliminated every nine-row twelve-zero configuration having a side with at most four positive vertices, regardless of the OTHER side's count. Size<=3 was already excluded by §88; size4 is the new proof. The symmetric states also require both sides>=5 by §14. Thus in dimension one at z=12, any potentially improving witness must have total positive vertices r>=10 and local collision rank d_+>=9. In dimension two, the prior §14 thin-ray exclusion applies; on each of two independent origin rays both sides now need at least five free blocks, so r>=20 and d_+>=18 (strengthens fourteen). Higher dimensions cannot occur at the proposed rank20 by §60.
+
+Consequently the whole D=20 equality allocation **(z,d_+)=(12,8) is closed**. The only remaining D=20 allocations after the global z>=12 theorem are (13,7) and (14,6). The global bound D>=20 is unchanged until these close. The new generic completion theorem is a reusable alternative to explicit two-sided tree arrangements, and a one-sided prescribed support can be eliminated directly even when the other positive skeleton is not known. No intrinsic complexity equality or fixed-target certificate is asserted.
