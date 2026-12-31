@@ -1030,3 +1030,95 @@ For all-unit normalized forest targets of height at most H_0 and minimum final g
 where the max with zero handles residues above H_0. This is just the maximum number of arithmetic-progression positions in that residue obeying the required separation. Cross-residue spacing can only impose more restrictions. Known final positions similarly impose digit lower counts l_j. With component carry prices as alpha and physical beta, an empty box by (4) disproves that candidate. The exact least feasible aggregate carries bound the maximal digit count M-sum(B_j-1)Q_j. This is a stronger implementable screening mechanism than checking only total carries, without claiming sufficient conditions for actual digit support equality. All of these are unit-token mixed-radix statements; when embedded in the saturated ternary extraction of §2 they yield necessary intrinsic screening tests, not an unrelated integer-complexity solver.
 
 **Exact controls.** Seed 65001, update 1664525s+1013904223 modulo 2^32, rnd(n)=(s>>>8) mod n. Generate 8,500 independent cycles with m=1+rnd(5), B_j=2+rnd(5), R_j=rnd(12), l_j=rnd(5), u_j=l_j+rnd(10), alpha_j=rnd(3), beta_j=alpha_j+rnd(7). Enumerate every integral carry vector in the full carry box, test every digit inequality and collect distinct s. Compare the exact count and every ranked s with (4), reconstruct its witness and compare extrema. All 8,500 counts matched, including 1,691 nonempty systems and 8 with multiple initial-value runs; all 2,615 ranked values and witnesses and 3,382 initial extrema matched. For binary-magnitude replay choose M=10^100 in the even-s example above: exact counting gives floor(2M/3)+1 feasible values, the largest is 2 floor(2M/3), and its witness verifies with no numerical-M loop. These checks are purely general aggregate systems and the proof gives the polynomial complexity claim.
+
+
+## 24. Exact collision histograms in fixed rank by pivot-conditioned ideal moments (31 December 2026)
+
+**Cross-lane overlap audit at `223b1255c212c205b4cb9e334dbeb2b436117d39`.** All 20 project chats were inspected (19 ordinary and one Work; zero eligible direct sends). Independently checked THEORY.md, both topical indexes, this note §§8–23, cube-first-collision-and-reflection, sparse-digit-chambers-and-cube-rigidity, fixed-defect-rank-shells, ranked-residue-window-counting, canonical ternary digit map, general-tree-state-and-feasibility, structural-divisibility-and-reconstruction, gate-count proof, and canonical asymptotic polynomial proof §17.131 (especially parts 1–3), §17.132 and §§18–19. The affine cube bound and single-pair ideal-context count are **already proved** in §17.131; §9 gives the rank-two antichain histogram; §§15–18 here give block-size-parameterized partial-component histograms and residue prices. The strict extension is an exact **collision-subspace-rank** algorithm, not a block-size algorithm, for arbitrary rooted forests, arbitrary supplied rational relation subspaces and every multiplicity and residue simultaneously. Classical background: [Stanley, Two poset polytopes (1986)](https://math.mit.edu/~rstan/pubs/pubfiles/66.pdf), [Melo–Winter, Intersection patterns of linear subspaces with the hypercube (2019)](https://arxiv.org/abs/1712.01763). The following proof is an independent combination of coordinate projection, forced ideal constraints and binomial inversion, not a claim that these elementary tools are novel.
+
+### The exact rank-parameter theorem
+
+Let F be a rooted forest of r vertices, J(F) its ancestor-closed ideals (binary indicators x), and w in Z^r a declared weight vector. For the arithmetic-tree application w>=0 gives raw unit-token exponents. Supply a rational linear subspace V of Q^r of dimension d with w dot V=0. Partition J(F) by x~y iff y-x belongs to V. Each class has constant weight. Define H_(s,j) to be the number of classes with exactly s labels and weight congruent to j mod m, for m>=1. All classes have size at most 2^d. There is an exact algorithm computing every H_(s,j) in
+
+```
+2^d * 2^(2^d-1) * poly(r,d,m,L)
+```
+
+bit time, where L is total binary input length (in particular polynomial in w's bit lengths and basis entries, and polynomial in numerical m). Thus rank d alone is a fixed parameter for unweighted multiplicities (m=1); for residue-resolved multiplicities the modulus is a numerical parameter. This does not require bounded vertex degree, block size, weight magnitude or total number of ideals. A general finite poset admits the same reduction to forced-ideal counting, but the polynomial counting routine below is specific to forests. The theorem does NOT discover the actual collision span from weights; if V is the span of all actual equal-weight differences as in §8, its classes are exactly the raw weight fibers. Any supplied subspace of the weight kernel gives a forced-component refinement, not necessarily all raw fibers.
+
+**Proof, step 1: coordinate-conditioned difference catalogue.** Choose d pivot coordinates P on which projection V->Q^d is bijective. Compute the rational inverse by Gaussian elimination. Every class contains at most one ideal of each pivot assignment b in {0,1}^d. For a fixed pivot assignment b and a distinct c in {0,1}^d, there is exactly one candidate difference z with projection c-b. Discard it unless all coordinates are in {-1,0,1}. Thus at most D=2^d-1 moves need to be tested for ideals with pivot b; this is sharper than enumerating all 3^d possible pivot differences at once. All these moves have weight zero.
+
+**Step 2: each move is a forced-bit predicate.** The predicate x+z in J(F) is evaluated on x in J(F) with pivot b. A coordinate with z_i=1 forces x_i=0, and z_i=-1 forces x_i=1. For a parent p and child i, the shifted constraint x_i+z_i<=x_p+z_p has the following exact cases.
+
+- Both moves zero: the original ideal condition already holds.
+- Both nonzero: the two shifted bits are fixed, so reject if the child shifts to 1 and the parent to 0.
+- Only the parent moves: if the parent shifts to 0 force the unchanged child to 0; otherwise nothing.
+- Only the child moves: if the child shifts to 1 force the unchanged parent to 1; otherwise nothing.
+
+These are all the inequalities defining order ideals, so the predicate is a conjunction of forced bits, or impossible. Any collection of moves gives the union of those forced-bit assignments with the pivot assignment, rejecting inconsistent bits. This works for arbitrary signed weights too, because the predicate itself is purely combinatorial.
+
+**Step 3: count simultaneous predicates on a forest.** For fixed forced bits, count ideals with weight modulo m using vectors in Z[X]/(X^m-1). At a vertex v the included branch, when v is not forced out, contributes X^(w_v mod m) times the product of child polynomials. The excluded branch contributes 1 iff no vertex in that subtree is forced in. Sum these branches and multiply over roots. Subtree forced-in flags are computed bottom-up. Coefficients count all admissible ideals with the indicated residue; inconsistent assignments give zero. Naive cyclic convolution takes O(r m^2) arithmetic operations. For m=1 the recurrence is just the ordinary ideal-count recurrence. Each coefficient has O(r) bits. This also counts the induced free ideal interval after ancestor and descendant closures, recovering the single-pair context theorem in §17.131.
+
+**Step 4: exact moment inversion.** For each b, enumerate subsets A of its retained nonzero moves. If the joint forced assignment is consistent compute the residue-count vector C_(b,A) by step 3. Put
+
+```
+S_(k,j) = sum over b and |A|=k of C_(b,A)[j].
+E_(t,j) = number of ideal labels of residue j with exactly t valid nonzero moves.
+S_(k,j) = sum_(t>=k) binom(t,k) E_(t,j).
+```
+
+The last equality is double counting: each ideal with t valid moves contributes exactly binom(t,k) subsets. The triangular inverse is E_(t,j)=S_(t,j)-sum_(u>t) binom(u,t) E_(u,j), computed downward from D; equivalently signed binomial inversion. Every label in a class of size s has exactly s-1 moves to the other labels, because the pivot projection is injective. Therefore the exact histogram is
+
+```
+H_(s,j) = E_(s-1,j)/s,  1<=s<=2^d.
+```
+
+All divisions are exact. If d=0, the empty pivot/move catalogue simply counts ideals and H_(1,j) is the raw residue count. The work is bounded by 2^d pivot assignments, each with at most 2^D subsets, polynomial-time forced-constraint construction and residue DP. Intermediate moment entries use O(r+2^d) bits, since an ideal is counted at most 2^D times; rational linear algebra has polynomial bit complexity in the input. The final histogram takes O(m 2^d (r+1)) bits. This proves the stated bound.
+
+### Direct carry and structural consequences
+
+For actual V, the complete collision-size multiset is known even if 2^r ideal labels cannot be listed. Thus the number of distinct raw exponents is sum_(s,j) H_(s,j); raw token mass in residue j is sum_s s H_(s,j); pair-collision count is sum_(s,j) binom(s,2) H_(s,j); the maximum actual multiplicity and every attainable size follow immediately. Under the appropriate hypotheses of §§13,15,18 the same table supplies the exact component-size residues and counts: reduce s modulo the carry-price modulus, retain j as exponent residue, then apply the existing LP or local additive carry certificate. For incomplete V those bounds use the forced-component partition: the components still share individual raw weights, and further merging may strengthen the price (§16). This replaces block decomposition with a rank-conditioned whole-forest partition even when relation support extends through the entire forest. No assumption of raw separation is needed for computing H; separated terminal capacity prices still require their stated separation hypothesis. Histograms alone do not determine exact carry positions or ordinary integer complexity.
+
+As an illustration with exponentially many labels and a single long relation, take k>=2 independent roots of weights 2^0,2^1,...,2^(k-1) and an additional root of weight 2^k-1. The first k roots give every weight in [0,2^k-1] uniquely and the shifted copy meets it only at 2^k-1. Hence d=1, one class of size two, and 2^(k+1)-2 singleton classes. The pivot algorithm handles this without enumerating 2^(k+1) labels; its general rank-d extension is distinct from the already known rank-one formula.
+
+**Exact controls.** Exhausted every parent-before-child rooted forest encoding for r=1..4 and every weight tuple in {0,1,2}^r; added 2,200 deterministic forests on 4..9 vertices with weights in [0,23]. Retained 3,620 cases of actual rank <=3 (rank counts 598,835,1280,907), skipped 707 higher ranks by the declared test cap. For m=1,3,5, compared every output entry to exhaustive raw-weight grouping: 164,376 exact entries matched. Also checked 480 proper supplied subspaces against brute rational quotient grouping, not raw-weight grouping. All checks included zero weights. These are finite implementation controls, not the proof. Replay below uses BigInt row elimination and exact moment counts; only the brute small-weight control keys use ordinary integers. The computed basis is explicitly supplied to fast(), and is not part of the claimed FPT routine.
+
+```javascript
+console.log((()=>{
+function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){let t=a%b;a=b;b=t}return a}
+function basis(rows,n){let A=[],P=[];function norm(v,p){let g=0n;for(let a of v)g=gcd(g,a);if(g===0n)return v;v=v.map(a=>a/g);if(v[p]<0n)v=v.map(a=>-a);return v}
+for(let row of rows){let v=row.map(BigInt);for(let k=0;k<P.length;k++){let p=P[k],a=A[k];if(v[p])v=norm(v.map((x,i)=>x*a[p]-a[i]*v[p]),p)}
+let p=v.findIndex(x=>x!==0n);if(p<0)continue;v=norm(v,p);for(let k=0;k<P.length;k++){let a=A[k];if(a[p])A[k]=norm(a.map((x,i)=>x*v[p]-a[p]*v[i]),P[k])}P.push(p);A.push(v)}
+return {A,P}}
+function ideals(p){let r=p.length, ret=[];for(let x=0;x<1<<r;x++){if(p.every((v,i)=>v<0||!(x>>i&1)||(x>>v&1)))ret.push(x)}return ret}
+function brute(p,w){let xs=ideals(p),G=new Map();for(let x of xs){let t=w.reduce((s,a,i)=>s+((x>>i&1)?a:0),0);if(!G.has(t))G.set(t,[]);G.get(t).push(x)}let rows=[];for(let L of G.values())for(let x of L.slice(1))rows.push(p.map((_,i)=>(x>>i&1)-(L[0]>>i&1)));return {xs,G,...basis(rows,p.length)}}
+function count(p,w,req,m){let r=p.length;const ch=Array.from({length:r+1},()=>[]);p.forEach((v,i)=>ch[v<0?r:v].push(i));let zero=()=>Array(m).fill(0n);let unit=()=>{let a=zero();a[0]=1n;return a};function conv(a,b){let c=zero();for(let i=0;i<m;i++)for(let j=0;j<m;j++)c[(i+j)%m]+=a[i]*b[j];return c}
+let forced=Array(r).fill(false);for(let i=r-1;i>=0;i--)forced[i]=req[i]===1||ch[i].some(j=>forced[j]);
+function f(i){let out=zero();if(req[i]!==0){out=unit();for(let j of ch[i])out=conv(out,f(j));let s=((w[i]%m)+m)%m;out=out.map((_,k)=>out[(k-s+m)%m])}if(!forced[i])out[0]+=1n;return out}
+let out=unit();for(let j of ch[r])out=conv(out,f(j));return out}
+function fast(p,w,A,P,m){let r=p.length,d=P.length,D=1<<d, den=A.reduce((a,v,k)=>a*v[P[k]],1n);let H=Array.from({length:D+1},()=>Array(m).fill(0n)), S=Array.from({length:D},()=>Array(m).fill(0n));
+function force(req,i,v){if(req[i]!==-1&&req[i]!==v)return false;req[i]=v;return true}
+for(let b=0;b<D;b++){let base=Array(r).fill(-1);P.forEach((p,k)=>base[p]=b>>k&1);let moves=[];
+for(let c=0;c<D;c++){if(c===b)continue;let z=Array(r).fill(0n);A.forEach((row,k)=>{let s=BigInt((c>>k&1)-(b>>k&1))*den/row[P[k]];for(let i=0;i<r;i++)z[i]+=s*row[i]});if(z.some(a=>a%den!==0n||a>den||a<-den))continue;z=z.map(a=>Number(a/den));let req=base.slice(),ok=true;for(let i=0;i<r;i++)if(z[i])ok=force(req,i,z[i]===1?0:1)&&ok;
+for(let i=0;i<r;i++){let j=p[i];if(j<0)continue;let a=z[j],q=z[i];if(a&&q){if(q===1&&a===-1)ok=false}else if(a){if(a===-1)ok=force(req,i,0)&&ok}else if(q){if(q===1)ok=force(req,j,1)&&ok}}
+if(ok)moves.push(req)}
+function visit(i,req,k){if(i===moves.length){let v=count(p,w,req,m);for(let j=0;j<m;j++)S[k][j]+=v[j];return}visit(i+1,req,k);let next=req.slice(),ok=true;for(let j=0;j<r;j++)if(moves[i][j]!==-1)ok=force(next,j,moves[i][j])&&ok;if(ok)visit(i+1,next,k+1)}
+visit(0,base,0)}
+function choose(n,k){let a=1n;for(let i=1;i<=k;i++)a=a*BigInt(n-i+1)/BigInt(i);return a}
+let E=Array.from({length:D},()=>Array(m).fill(0n));for(let k=D-1;k>=0;k--)for(let j=0;j<m;j++){let a=S[k][j];for(let t=k+1;t<D;t++)a-=choose(t,k)*E[t][j];E[k][j]=a;if(a<0n||a%BigInt(k+1))throw Error("bad inversion");H[k+1][j]=a/BigInt(k+1)}return H}
+function expected(G,d,m){let H=Array.from({length:(1<<d)+1},()=>Array(m).fill(0n));for(let [t,L] of G){H[L.length][(t%m+m)%m]++}return H}
+function eq(a,b){return a.every((r,i)=>r.every((v,j)=>v===b[i][j]))}
+let state=17388,rand=n=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state%n}
+let ct=0,skip=0,rank=[0,0,0,0],partial=0,reschecks=0;
+function test(p,w,partialCheck){let B=brute(p,w),d=B.P.length;if(d>3){skip++;return}ct++;rank[d]++;for(let m of [1,3,5]){let a=fast(p,w,B.A,B.P,m),e=expected(B.G,d,m);if(!eq(a,e))throw Error(JSON.stringify({p,w,m,d}));reschecks+=m*((1<<d)+1)}
+if(partialCheck&&d){let A=B.A.slice(0,d-1),P=B.P.slice(0,d-1),den=A.reduce((a,v,k)=>a*v[P[k]],1n), groups=new Map();
+for(let x of B.xs){let R=p.map((_,i)=>BigInt(x>>i&1)*den);A.forEach((v,k)=>{let s=BigInt(x>>P[k]&1)*den/v[P[k]];for(let i=0;i<p.length;i++)R[i]-=s*v[i]});let key=R.join(","),t=w.reduce((s,a,i)=>s+((x>>i&1)?a:0),0);if(!groups.has(key))groups.set(key,{t,L:[]});groups.get(key).L.push(x)}
+let m=5,H=Array.from({length:(1<<P.length)+1},()=>Array(m).fill(0n));groups.forEach(({t,L})=>H[L.length][t%m]++);if(!eq(fast(p,w,A,P,m),H))throw Error("partial");partial++}
+}
+for(let n=1;n<=4;n++){function fp(p){if(p.length===n){for(let k=0;k<3**n;k++){let w=Array.from({length:n},(_,i)=>Math.floor(k/3**i)%3);test(p,w,k%11===0)}return}for(let i=-1;i<p.length;i++)fp([...p,i])}fp([])}
+for(let k=0;k<2200;k++){let n=4+rand(6),p=Array.from({length:n},(_,i)=>rand(i+1)-1),w=Array.from({length:n},()=>rand(24));test(p,w,k%3===0)}
+return {ct,skip,rank,partial,reschecks};
+})());
+```
+
+**Open dependency.** Finding or certifying the true collision span from arbitrary binary weights is not supplied by this algorithm. Neither the residue histogram nor its total-mass moments recover the order of collision positions along the exponent axis. The algorithm can nevertheless classify every collision-size obstruction on a source-pinned symbolic relation chamber, generalizing the rank-one and rank-two cases and avoiding the independent-block approximation.
