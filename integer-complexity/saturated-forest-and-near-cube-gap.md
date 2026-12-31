@@ -3048,3 +3048,82 @@ for(let a=1;a<=10;a++)for(let b=1;b<=10;b++)for(let c=1;c<=10;c++)for(let p of [
 if(costs[1].join(',')!=='3,9,11,9')throw Error('ternary minima');return{pairCases,tripleCases,poly,costs,rankFixtures,rank2}})());
 ```
 
+
+
+## 52. Odd-radix thin-face obstruction and rank-five dimension-three elimination (31 December 2026)
+
+**Literal-one synthesis / overlap audit at `2cad655d62f9a7402eadbfd1100f19c094f727f3`.** Checked THEORY.md, both topical indexes, this packet §§40–42,46–51, canonical asymptotic proof §§17.130–145,159–161,168, sparse-digit-chambers-and-cube-rigidity, fixed-defect ranks, ranked windows and digit/shell map. Section 40 proves the thin/thick ray reserve, §41 the mixed-corner obstruction for two distinct root components, §42 reduces the rank-five frontier, §46 closes the dimension-one case. Canonical §17.159 gives homothetic Newton polytopes and §17.160 counts cross-ray support. The new strict obstruction uses a **complete near-axis coefficient recurrence** rather than a support count: a thin simplicial two-ray face in a smaller injective factor forces alpha=1/2 and homothety ratio2. This closes the rank-five dimension-three case and one of the dimension-two kernel allocations in the ternary grammar. Newton face decomposition is classical ([Gao–Lauder](https://arxiv.org/abs/math/0012099)); the arithmetic recurrence and its rational-root restriction are derived below. No fixed numerical target solving.
+
+### Thin triangular face forces an even denominator
+
+Consider a normalized two-factor almost-unit product H=A B with positive rational coefficients in Z[1/b_0] (radix b_0>=2), subunit constants alpha, beta>0, all other occupied H coefficients one and all factor coefficients <=1. Use the pointed quotient Newton setting of §17.159 and label A the smaller homothety factor, B the larger, with ratio L>1. Suppose an origin two-dimensional cone face restricts A to
+
+    A_F = alpha + X^u + X^v
+
+with independent extreme generators u,v. The restriction of B has triangular Newton polytope conv{0,L u,L v} by homothety, and the two nonzero endpoint coefficients are one. Face restriction is multiplicative, because a sum on a cone face has both summands there, by a supporting functional. Thus H_F has the same almost-unit property.
+
+**Lattice closure.** Every B_F exponent lies in the additive monoid N u + N v. Otherwise take a least exponent outside that monoid in the strictly positive numerical weight order among B_F's finite support. Contributions from X^u or X^v times a smaller B term are impossible (any predecessor would also be outside the monoid). Its coefficient in H_F would be just alpha times a B coefficient, strictly between zero and one, contradiction. Hence the endpoint L u forces L to be an integer >=2.
+
+Use b_j for the coefficient at j u in B_F, j=0,...,L. Endpoint b_L=1. Backward induction gives
+
+    b_(j−1) = 1−alpha b_j,     b_j = sum_(k=0)^(L−j) (−alpha)^k.   (1)
+
+Indeed the product coefficient at j u is occupied by alpha b_j>0 and must be one, so the predecessor b_(j−1)>0 since alpha<1 and b_j<=1. All axis positions are therefore occupied.
+
+Let g_j be the coefficient at (j−1)u+v, with g_0=0 (outside cone), j=1,...,L. At L u+v the product receives b_L=1 and g_L via X^u, with no possible constant contribution from B beyond its triangular support. Thus g_L=0. For 1<=j<=L the position (j−1)u+v of H_F is occupied by b_(j−1)>0 via X^v, hence
+
+    alpha g_j + g_(j−1) + b_(j−1) = 1,
+    g_(j−1) = alpha (b_j−g_j).                                   (2)
+
+Solve backward from g_L=0 and use (1). At j=0 the known absence of B_F outside the cone gives
+
+    0=g_0=alpha sum_(j=1)^L (−alpha)^(j−1)b_j
+         =alpha sum_(m=0)^(L−1) (m+1)(−alpha)^m.                 (3)
+
+The final identity counts m+1 terms in the convolution of the two geometric sums. The rational root theorem applied to (3)'s integer polynomial with constant one forces alpha=1/q, integer q>=2. For q>2 the alternating terms (m+1)/q^m strictly decrease, so their finite alternating sum is positive. For q=2 only the first two terms tie and cancel, while all subsequent terms strictly decrease; the sum is zero only if L=2. Consequently
+
+    alpha=1/2, L=2, beta=b_0=3/4.                               (4)
+
+The restricted B is then necessarily
+
+    3/4 + (X^u+X^v)/2 + X^(2u)+X^(2v),
+
+because the degree-one positions are forced by first coefficients, degree-two off-axis g_2=0, and there are no other monoid positions in the triangle. Direct multiplication confirms sharpness of (4) over even radix denominator rings. In every ODD radix b_0, alpha=1/2 is inadmissible, so no such face can occur. The argument does not require denominator-depth or term-count upper bounds.
+
+### Extension to any smaller factor with an integral height-one base
+
+The same obstruction applies when A's Newton polytope is a pyramid over a base face and all its nonzero support is at height one for a linear functional. Suppose dimension>=2. Choose an edge of the base polygon/polytope, and restrict both factors to the two-dimensional cone over that edge. Write X for the exponent at one endpoint and Y for a positive primitive lattice direction along the base edge; the restricted factor is alpha+X Q(Y), where Q has nonnegative rational coefficients, constant and leading one, and positive degree. The other factor's support belongs to the additive monoid of A's positive support by the same least-outside-monoid argument, so its grade L is an integer and its layer at grade zero is just beta.
+
+The top layer of H_F is the rational monic polynomial product of Q and the appropriately shifted top layer of B_F, and is integral with occupied coefficients one. By Gauss's lemma Q is integral and therefore itself unit at every occupied position. Let m>0 be its least positive occupied Y degree. On the X-axis the same recurrence (1) holds. At transverse degree m, no contribution from lower positive transverse positions exists, by the additive-monoid property and minimality of m. Replacing g_j above by the B coefficient at grade j and Y-degree m gives precisely (2): the off-axis A term there has coefficient one, the term at (grade L+1, Y-degree m) forces g_L=0, and g_0=0. The identical rational equation (3) follows, so (4) remains necessary. Thus an odd-radix smaller height-one factor of Newton dimension>=2 is impossible even with additional nonzero terms along the base. This extension uses the base-edge factor of the homothetic polygon, not a claim that every subunit factor admits such a grading.
+
+### Consequence for an injective smaller positive skeleton
+
+First suppose A has restricted local kernel rank zero as in §§40–41. Every ideal indicator is a vertex of its order polytope and remains a vertex under the injective quotient map. Hence every nonempty ideal coefficient is one by §17.159. If the positive skeleton has two distinct roots, their two singleton ideals and their union are vertices with coefficient one. The mixed-corner argument of §41 excludes them: the H coefficients on the two individual root rays force equal positive first B contributions (1−beta)/alpha, so the H coefficient at their sum is >=beta+2(1−beta)/alpha>1. The positive-root square can equivalently be isolated as a cone face by setting all other coordinates zero. If instead A is a single rooted tree, every nonempty ideal includes its root and all these ideal indicators lie on the affine height-one plane (root coordinate). The quotient injectivity gives this genuine grading on the exponent space, so the preceding height-one obstruction applies. Therefore:
+
+    In a two-factor odd-radix exposed almost-unit branch with t>=2,
+    the smaller child cannot have restricted kernel rank zero.
+
+A larger injective child was already ruled out by the thick-ray condition; §41 also proves the larger child's restricted rank is at least two. We obtain the strengthened reserve
+
+    a_small>=1, a_large>=2, hence d_loc >= t+3                    (5)
+
+for two-factor branches in odd radix, with t>=2. This is strictly stronger than t+2. It does not apply to an arbitrary internal product with subunit coefficients, nor to even radix, where the thin-face counterexample exists.
+
+There is one more localization for the surviving rank-one smaller child. For any factor A in this setting (possibly noninjective) all nonzero Newton vertices have coefficient one, and every vertex has a unique positive-skeleton ideal preimage by the exposed-vertex theorem §47 (applied to the local supplied restricted quotient, which preserves positive weights). These ideal coefficients equal one. Their intersections remain unit by log-supermodularity and the upper coefficient cap, so intersection of all nonzero vertex ideals is nonempty (the empty ideal coefficient is alpha<1). Choose a positive root u in that intersection. If its coordinate annihilated the restricted kernel, root membership would be a genuine linear grading on the quotient; all nonzero vertices would have height one, and every nonzero support term would have height one, since any term of height zero in their convex hull plus zero must equal zero. (Positive-skeleton indicators give heights only 0 or1.) The height-one obstruction would then apply. Hence in an odd-radix smaller factor every common-root choice of this sort must lie in the support of its restricted kernel. This is a necessary filter on the remaining rank-one smaller shapes, not their complete classification.
+
+### Exact frontier consequence
+
+At d_loc=5 and t=3, §42 leaves only a two-factor split with internal ranks (0,2), smaller injective by the larger overhang requirement. Equation (5) excludes it entirely. At t=2 and d_loc=5, only (a_small,a_large)=(1,2) remains, since (0,3) is now likewise excluded. The earlier dimension-one case was closed in §46; higher-factor t>=2 cases were eliminated in §42. Thus the only remaining rank-five local geometry for a genuinely cheaper ternary fractional component has
+
+    t=2, k=2, r_small=3, r_large=4, a_small=1, a_large=2,
+
+and the common vertex-root of the smaller child is active in its restricted kernel. Global fractional-advantage barrier D>=14 remains in force; we have NOT proved absence of the final configuration or Universal45. The explicit even-radix example prevents an invalid generalization of (5). Ordinary/stable integer-complexity transfer retains the canonical normalized extraction assumptions.
+
+**Exact controls.** 25,381 reduced rational alpha/length pairs with denominators<=70 and 2<=L<=18 independently verified forward/backward identities and the rational polynomial (3); precisely one zero occurred, alpha=1/2,L=2. Independently multiplied the sharp even-radix simplex family A=1/2+sum_i X_i, B=3/4+(sum_i X_i)/2+sum_i X_i^2 in dimensions2..8 (364 collected coefficients) to confirm every nonconstant occupied coefficient equals one. This is a polynomial example, not a claim of a restricted read-once tree realization at every dimension. The analytic root theorem, rather than the finite tests, excludes all other rational alpha/L.
+
+```javascript
+console.log((()=>{function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b)[a,b]=[b,a%b];return a}function Q(a,b=1n){let g=gcd(a,b);if(b<0n)g=-g;return[a/g,b/g]}function add(a,b){return Q(a[0]*b[1]+b[0]*a[1],a[1]*b[1])}function neg(a){return[-a[0],a[1]]}function mul(a,b){return Q(a[0]*b[0],a[1]*b[1])}function eq(a,b){return a[0]===b[0]&&a[1]===b[1]}let count=0,zero=0,bad=0;for(let b=2;b<=70;b++)for(let a=1;a<b;a++){if(gcd(BigInt(a),BigInt(b))!==1n)continue;let A=Q(BigInt(a),BigInt(b));for(let L=2;L<=18;L++){let c=[...Array(L),Q(1n)],g=[...Array(L),Q(0n)];for(let j=L;j>=1;j--){c[j-1]=add(Q(1n),neg(mul(A,c[j])));g[j-1]=mul(A,add(c[j],neg(g[j])))}let sum=Q(0n),pow=Q(1n);for(let m=0;m<L;m++){sum=add(sum,mul(Q(BigInt(m+1)),pow));pow=mul(pow,neg(A))}if(!eq(g[0],mul(A,sum)))throw Error('recurrence');if(g[0][0]===0n){zero++;if(a!==1||b!==2||L!==2)throw Error('extra root')}if(c.some(x=>x[0]<=0n||x[0]>x[1]))throw Error('axis');count++}}
+let products=0;for(let t=2;t<=8;t++){let A=new Map(),B=new Map(),G=new Map(),key=x=>x.join(','),z=Array(t).fill(0);A.set(key(z),2);B.set(key(z),3);for(let i=0;i<t;i++){let x=z.slice();x[i]=1;A.set(key(x),4);B.set(key(x),2);x[i]=2;B.set(key(x),4)}for(let [a,u] of A)for(let [b,v] of B){let x=a.split(',').map((s,i)=>Number(s)+Number(b.split(',')[i])),k=key(x);G.set(k,(G.get(k)||0)+u*v)}for(let [k,v] of G){if(v!==(k===key(z)?6:16))throw Error('sharp example');products++}}
+return{count,zero,products}})());
+```
+
