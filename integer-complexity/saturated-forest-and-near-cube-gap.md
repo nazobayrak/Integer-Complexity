@@ -5522,3 +5522,80 @@ outer L     h,k     u,v
 5           5,6     121,650
 ```
 These are relaxed necessary states, not positive-skeleton or full polynomial realizations. Their compulsory first/s,t/second/gap coefficient rows and lattice failure are already tabulated in §§80–82. A natural next exact step is the four-by-four laminar support/monoid compatibility census using the §85 geometry and profile machinery with both factors and common degree ratio, allowing missing-gap rows separately. The eleven-zero rank19 lane is closed by §85; the thirteen-zero rank-six lane remains independently open. Global D>=19 continues to be the proved barrier within the normalized reciprocal model.
+
+
+## 89. Complete twelve-zero rank-seven exclusion by joint four-by-four support arrangement (31 December 2026)
+
+**Exact-state synthesis / pre-commit overlap at `82c7d74d022ee310c24891ef7070e411ef10c847`.** Checked THEORY.md, both topical indexes, this packet §§39–42,60–64,66,71,80–88, general-tree-state-and-feasibility §§28–33, canonical asymptotic §§17.140–148,159,165,168 and verified the new standalone replay [code/rank19-four-by-four-replay.cjs](../code/rank19-four-by-four-replay.cjs) at the pinned commit. Prior §85's single-side four-vertex geometry and laminar screens and §88's nine necessary four-by-four states are explicit dependencies; the joint geometry/degree/repair congruence and complete two-sided coefficient-arrangement census are the strict extension. All inputs are finite symbolic profile states, not fixed integer targets. The result establishes that the entire twelve-zero allocation at actual D=19 is impossible, not that all remaining rank19 allocations are impossible.
+
+### Necessary support geometry of the two small factors
+
+The residual atlas of §88 has exactly nine pairs, each side four positive vertices, common Newton dimension one and nonlattice support. Write h,k for constant depths, u,v reduced coprime numerators, R=3^(h+k-1). For each pair let n be its certified lattice failure index from §§80–82; s>0 is the common least positive exponent and t>s first positive exponent not in sZ. Normalize s=1. First positive state appears at both s and t, and the second at2s, the mixed state at s+t (one row has zero in its A-side mixed coefficient). The leading unit is later than every positive mandatory position of that side; when its gap coefficient is zero, impose no leading-vs-gap order. All positive factor coefficient grids and root-profile laminar assumptions are precisely those of §§71,80,85.
+
+On either four-vertex side, enumerate the 24 parent-before-child forests, all raw ideals (binary masks), an ideal S={root} representing s (necessarily singleton by positivity), and an ideal T representing t contained wholly in ONE root component (if selecting two components it decomposes into two earlier positive labels, both multiples of s; then t would be a multiple). Choose also raw ideal X representing2s and G representing s+t when that coefficient is positive. All chosen mandatory occupied positions distinct and none the full ideal. For any side where the scaled LSM difference u_i*g_i-3*x_i^2 is negative, some shared root component must contribute at both atoms s,t: otherwise summing LSM on all distinct-component atom pairs would give C0*C_(s+t)>=C_s*C_t. Thus for such side choose S,T in the SAME root component; when the gap is absent this holds automatically. For positive LSM differences allow any S-root and single-component T. This covers every actual choice of weights, without presuming vertex uniqueness at the atoms.
+
+Solve the exact linear normalization equations on the four positive primitive shifts w:
+```
+S*w=1; (X-2S)*w=0;
+(G-S-T)*w=0 when the gap is occupied.
+```
+When gap absent simply require no raw support label equals (S+T)*w. All retained systems have one or two free parameters. Let w be the resulting affine rational form. Enumerate the complete arrangement of pairwise ideal-weight equalities and coordinate-weight zero equations (also equality with the virtual gap for missing-gap cases). For dimension one, test every rational breakpoint and every open interval. For dimension two, use exact vertical decomposition: x cuts are all vertical lines and x-coordinates of nonparallel line intersections; sample each cut and each open x interval. At every such x, sample all line y-crossings and open y intervals. Thus all zero/nonzero affine sign patterns, including collinear and coincidence cases, are represented. Retain only positive coordinate weights, least nonzero label1, t>1 distinct from2, top strictly after all occupied mandatory positions, and gap absence when required. This stage intentionally overapproximates t nonintegrality and the earlier integer lattice positions; those constraints are imposed or further relaxed below. Deduplicate ordered raw-fiber partitions and mandatory slot indices, with the forest.
+
+Exact enumeration totals:
+```
+side kind                 consistent systems   feasible cell records   distinct patterns
+shared root, gap positive       1060                  8538                  1814
+arbitrary root, gap positive    6118                 59538                  8994
+shared root, gap absent          256                 16654                  2384
+```
+The full side geometry is reconstructed from its ordered mask fibers and mandatory indices. Deduplication does not require distinct arbitrary parameters to give the same numerical weights; if two records share those fibers/slots, any realization of that geometry satisfies the chosen representative's defining equalities, because the corresponding raw masks are in the same fibers.
+
+### Conservative laminar coefficient screen
+
+For every individual side use §85's directed integer interval rejection at scale10^12, with now the six slots constant,s,2s,t,gap (if present),top. Keep full positivity, cap1, fixed grid coefficient totals, every log-supermodular inequality, inequalities from filling a chosen root component, root-set product equalities, three-sibling laminar branch identities and common-root necessity for unit raw labels as in §85. For singleton positive fibers tighten to the actual coefficient grid 1/3^(depth-1): if raw interval contains no positive grid point reject; otherwise round lower outward down from the smallest admissible grid point and upper outward up from the largest. Multi-label fibers do not receive this raw-singleton restriction. The termination cap of the interval algorithm is retention, never rejection. Deduplicate remaining patterns under all 24 permutations of four vertex indices, including their parent arrays, ordered raw-mask fibers and mandatory slots. This is equality of geometry/profile restrictions, not experimental similarity.
+
+Let n be the first impossible positive-cross lattice index if there are NO nonlattice corrections. As the preceding rows are fixed by unique coefficient inversion, at least one extra cross pair of noninteger positions must contribute at some integer j in [3,n]. Any such pair consists of two nonlattice positions >=t, and therefore t<=n/2<n-1. All occupied positions below t are positive integer multiples of s=1. So an individual side can have at most n-2 positive slots before t; this necessary cardinality filter is imposed in the individual screen.
+
+### Exact joint support compatibility and repair equations
+
+For each surviving pair of individual patterns, combine their affine weight systems, each normalized s=1. Impose:
+- all within-fiber equality equations and strict between-fiber order;
+- all four primitive shifts per factor strictly positive;
+- common t;
+- Newton homothety k*degree(A)=h*degree(B);
+- t<n-1, and every positive slot before t assigned a distinct increasing integer in1..n-2 (the slot s is1 and the second lattice slot is2 if before t).
+
+Enumerate these finite early-integer assignments explicitly. This marks the true early-lattice constraint rather than relying on a representative weight sample to happen to give the integers. Eliminate exact linear equalities by integer row operations and check the remaining strict inequalities by exact Fourier–Motzkin elimination, normalized by gcd. Drop infeasible pairs. If a pair has feasible geometry, then enumerate the compulsory nonlattice repair witness: choose j=3..n, a positive A position p and positive B position q at or after t, choose integer z=1..j-2, and impose
+```
+p+q=j,     z<p<z+1.
+```
+The second strict interval ensures both positions noninteger. Necessity: until the first integer coefficient receiving a cross from noninteger support, a nonzero lattice coefficient equation has exactly its canonical lattice cross sum and unique bounded row. Since all nine lattice rows fail at positive cross at the specified n, some such repair exists, making these equations exhaustive. If no joint repair geometry exists reject; it is safe to retain a geometry with more nonlattice atoms or cross pairs than the mandatory minimum. Reduce each joint repair system to exact rational RREF and discard duplicate equations/repair bounds within a pair. All such systems have dimension0,1 or2.
+
+### Complete joint product-cell coefficient check
+
+For each feasible joint system write every A and B position as an affine function of its zero, one or two remaining rational parameters. Build the finite set of ALL product support affine expressions A_i+B_j, retaining all pairs, not just candidate atoms or first positions. Subdivide its feasible parameter region by every equality line of these expressions, together with the boundary lines of the strict feasibility inequalities. In dimension one enumerate breakpoint and open intervals; in dimension two use the exact same vertical decomposition including intersections, line points and open cells, with interval bounds from exact Fourier–Motzkin. On a cell the order and fiber partition of the full product support are fixed, so a representative determines all convolution equations, regardless of numerical exponent distances. Equality strata must be tested and are tested. No extrapolation from a finite exponent range is involved.
+
+At each cell process product exponents in increasing order. At any occupied positive exponent z, earlier positive-positive pairs (i,j) with A_i+B_j=z are already assigned exact scaled coefficients x_i,y_j (positive A grid1/3^(h-1), B grid1/3^(k-1)). Their cross is C_z=sum x_i*y_j. The unique bounded boundary row must solve
+```
+v*x_z+u*y_z = R-3*C_z.
+```
+The x_z slot exists iff z lies in the sampled A support; if it exists require x_z>0, if absent require x_z=0; similarly y_z. Solve by modular inversion exactly as in §71. If neither boundary slot exists, the residual must be zero. All occupied product coefficients except constant are one, so this is exact. Just one earlier first-sum check ensures at least one numerator exceeds its grid endpoint, giving at most one row at every step. Require final leading units and the six mandatory slot coefficients. If a positive cross has no compatible row, the entire support-order cell is impossible. This is a complete finite coefficient test for the enumerated support patterns, irrespective of the raw-coefficient feasibility checks; any actual polynomial provides a row at every step.
+
+### Verified counts
+
+The standalone reproducible replay (run with Node.js on the checked-in file [code/rank19-four-by-four-replay.cjs](../code/rank19-four-by-four-replay.cjs), pinned replay commit `82c7d74d022ee310c24891ef7070e411ef10c847`) was executed end-to-end in an isolated JavaScript runtime. It uses directed BigInt intervals and BigInt exact coefficient inversions; geometric elimination and rational arrangement use integral coefficients and integer ratios with checked safe integer denominators/comparisons. No external packages or access to numerical target data. The measured exact replay contains these stages:
+```
+u,v            individual A,B     pairs   degree/early   repair pairs   systems dim0/1/2   tested cells
+8,14761            161,16          2576          0           0              0/0/0               0
+430214,7           101,13          1313        117          99             27/45/27            207
+19,2059             53,62          3286        491         397            116/249/65        341234
+5,47239             11,17           187          0           0              0/0/0               0
+19,224              28,114         3192         54          22              4/17/7              58
+76,163              48,53          2544         21          12              0/8/16              24
+2,2065              10,62           620         32          32              6/16/10             86
+19,1952             17,16           272          1           1              0/0/1                1
+121,650             12,17           204         15          11              0/7/9               16
+```
+Total 630 joint repair systems (153 fixed,342 one-parameter,135 two-parameter) and **341626 exact product support-order cells, ZERO passing**. Counts include repeated isomorphic product-order cells rather than claiming all are distinct. Missing-gap and t-noninteger constraints are allowed to be relaxed after necessary prefilters (any true realization still included); the exhaustive zero result in the larger set establishes exclusion. The replay aborts if a coefficient-compatible cell is found. Code was independently rerun as a complete standalone source rather than relying on cached result rows.
+
+**Rank consequence.** This eliminates all nine constant profiles at the twelve-zero positive-rank-seven configuration. Combined with §85 (complete eleven-zero positive-rank-eight exclusion), §86 (higher arity at twelve zeros), §87 (planar at twelve zeros), and §88 (all other twelve-zero binary modes), both (11,8) and (12,7) are now closed at actual D=19. The sole remaining rank-nineteen allocation is **(z,d_+)=(13,6)**. The global proved necessary barrier remains D>=19; no D>=20 assertion before thirteen-zero rank-six closure.
