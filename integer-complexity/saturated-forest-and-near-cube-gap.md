@@ -3957,3 +3957,67 @@ The screen applies to every antichain child with two positive vertices among the
 ```javascript
 console.log((()=>{let total=0,feasible=0,min=[1,1],boundChecks=0;for(let D of [6,9,12,27])for(let A=1;A<D;A++)for(let B=1;B<D;B++){let low=Math.ceil(D*(D-A)/B);for(let x=low;x<=D;x++)for(let y=low;y<=D;y++){if(x*y>A*D)continue;total++;if((x+y)*D*D-2*B*x*y>A*(D-B)*D)continue;feasible++;if(2*A*D<2*D*D-B*(D-B)||8*A<7*D)throw Error('constant bound');boundChecks++;if(A*min[1]<min[0]*D)min=[A,D]}}return{total,feasible,min,boundChecks}})());
 ```
+
+
+## 66. Root-profile convolution with exact laminar interaction and repeated-atom screens (31 December 2026)
+
+**Swarm synthesis / overlap audit at `4f230f181546879033355506b4441ae9178001d5`.** Inspected all 20 project records (19 ordinary, one Work, zero supported sends). Checked THEORY.md, both topical indexes, this packet §§42,61–65, canonical asymptotic §§17.145–148,159,165, state/feasibility §§28–31, structural reconstruction, weighted normal form, sparse-digit rigidity, fixed-defect ranks and the digit map. Section 42 gives LSM; §61 treats two DISTINCT monoid atoms; state §28 recovers every formal coefficient from sibling marginals and laminar strengths. The following strict synthesis groups entire root profiles rather than individual vertices, supplies an exact projected convolution and its simultaneous multiset-atom minorant, and gives a one-atom pure-complement exclusion independent of the two-atom assumption of state §31. No fixed numerical exponent solving; the general rank17 frontier is not closed.
+
+### Exact projected root convolution
+
+Use the positive skeleton P and coefficient c(I) of state §28, gamma=c(empty)>0, with arbitrary positive primitive scalars and a common strictly positive functional on positive coordinate shifts. For each skeleton root R let P_R be its descendant component, and
+```
+U_R(X)=sum_(nonempty ideals J of P_R) c(J) X^w(J).
+```
+Here c(J) is measured in the FULL skeleton, with all other components absent. For an ideal I let S be its occupied root components, I_R=I intersect P_R, and J_S the ideal consisting just of the roots in S. Formula (1) of state §28 shows
+```
+c(I) = c(J_S) product_(R in S) c(I_R)/c({R}).                 (1)
+```
+Indeed every zero frontier below a positive root is hit exactly according to its own component; every frontier above positive roots is hit according only to S. The same holds for the positive-node factors k_v. Dividing out the root-only coefficient separates all within-component contributions. Consequently
+```
+H(X) = sum_(S subset roots) c(J_S) product_(R in S) U_R(X)/c({R}).
+     = gamma sum_S [product_(root-frontier clusters C)
+          lambda_C^(|S intersect C|-1_(S intersects C))]
+                     product_(R in S) U_R(X)/gamma.          (2)
+```
+The second identity follows from the root sibling version of state §28's formula (2), since ell_R=c({R})/gamma. All quantities are strictly positive, and collisions are summed, not discarded. Root-frontier clusters form a laminar hierarchy. A leaf R evaluated at a scalar t gives P_R(t)=1+t U_R/gamma; a nonsingleton cluster C with immediate child pieces D gives
+```
+P_C(t)=1+(product_D P_D(t lambda_C)-1)/lambda_C.
+```
+The top-level pieces are multiplied at t=1, then multiplied by gamma. The recursion follows by separating the empty root selection from all nonempty selections, for which one factor lambda_C is removed. It evaluates (2) using only tree-size many sparse polynomial products after obtaining the U_R, without enumerating all root masks. It is not a polynomial bound in the degree or size of the resulting sparse support.
+
+### Joint atom minorant and repeated-atom concentration
+
+Delete every term in every U_R except ordinary indecomposable positive atoms a of the actual support monoid, writing m_(a,R) for the retained coefficient mass. An atom is represented within a single root component (§61). Positivity and (2) imply the entire resulting polynomial is a coefficientwise lower bound on H. In particular, for ANY multiset of atoms with multiplicities n_a and total size s, its contributions are
+```
+gamma^(1-s) sum_(distinct root assignments modulo permutations
+                   of equal atoms) 
+    product_selected m_(a,R)
+    product_C lambda_C^(|S intersect C|-1_(S intersects C)).
+```
+These contributions can be summed even across DIFFERENT multisets with the SAME exponent sum: the root-labelled union of ideals identifies the multiset from its nonempty component exponents, so no raw ideal is counted twice. This is stronger than testing individual pairs independently; the same sparse recursion computes the combined bound and identifies saturated coefficients for which all omitted positive contributions are forbidden. In particular, dropping the laminar factors for s=2 and two identical atoms yields
+```
+gamma H_(2a) >= sum_(R<T) m_(a,R)m_(a,T).                   (3)
+```
+There is no factor two, since identical atom assignments are unordered. For an almost-unit product sum m_(a,R)=1 and the right side is (1-sum m_R^2)/2. Hence M=max m_R>=1-2 gamma and M(1-M)<=gamma. If gamma<1/4, M>1/2, so
+```
+M >= (1+sqrt(1-4 gamma))/2.
+```
+In particular gamma<2/9 forces M>2/3 even for a monoid with only ONE atom. This is independent of prime grid and Newton homothety. It complements rather than supersedes §61's stronger distinct-atom overlap.
+
+The laminar correction is genuinely needed. On three equal-shift isolated root labels take gamma=1/2 and singleton coefficients 1/3 each. Give the whole three-root cluster strength 3/2 and its nested pair {1,2} strength 3. Formula (2) gives full coefficient1, pair coefficients 1,1/3,1/3, all raw coefficients <=1. This is a realizable arbitrary-positive normalized forest by state §28. The atom coefficient is one, whereas at twice that atom the uncorrected e2 lower bound is 2/3 (passes the unit cap); the exact corrected coefficient is 5/3 (fails). Thus a screening rule retaining the interactions can reject mass states the unweighted repeated-atom test admits. No reciprocal-menu realization is asserted for this fixture.
+
+### A zero-free small pure complementary factor
+
+Let H=C D be an exposed almost-unit polynomial in prime radix p>=3, with nonconstant normalized factors, C having no zero vertices and at most three positive vertices, and all other factors grouped into D. By §17.159 every nonconstant factor has constant strictly between zero and one and coefficient cap1. In particular every original root of C is a nonconstant factor with pure reciprocal constant <=1/p. If C had at least two roots, group two of them as E,F and all other factors as G; at the least positive support slot the coefficient is at most E_0+F_0+E_0 F_0 <=2/p+1/p²<1 (use each positive coefficient <=1 and G_0<=1). This is impossible. Thus C is connected. Write c0=p^(-g), P=D_0, g>=1. At any ordinary common monoid atom a (§17.165) the boundary equation gives
+```
+P C_a + c0 D_a=1,   C_a >= (1-c0)/P > 2/3.
+```
+A connected zero-free tree on <=3 vertices has at most two raw ideals at any positive weight (positive chains have no collisions; a fork can collide only its two intermediate ideals). Each raw coefficient is one reciprocal power, so a sum >2/3 with coefficient cap1 must be exactly a SINGLE unit token, with no other raw token at that atom. Thus C_a=1 at every atom, even in the single-atom regime and with an arbitrary complementary tree D. Then
+```
+D_a=(1-P)/c0,   P>=1-c0;
+H_(2a) >= D_a + P C_(2a).
+```
+In particular C_(2a) cannot be one, because (1-P)/c0+P>1. If two distinct atoms exist, the two cross terms at their sum give P>=1-c0/2. For c0=1/p the strict Newton grid (§17.159) forces every positive coefficient of C to be integral and hence unit: in that case 2a is ABSENT, not just forbidden as a unit. These necessary conditions apply to any of the surviving small pure child shapes, with no two-antichain or two-atom assumption. The special two-atom triple mode was already excluded more strongly in state §31; the present extension does not eliminate all single-atom rank17 modes.
+
+**Exact finite controls.** Seed17, 1,400 parent-before-child random forests, n=2..8, parent uniform in {-1,...,i-1}, shifts 0..5, ternary primitive depths 0..2, LCG seed=(1664525 seed+1013904223) mod 2^32, draw=(seed>>>8) mod range. Retain only forests with a positive descendant in each subtree. Enumerate every original ancestor ideal, aggregate by positive-skeleton ideal using integer scale 3^(sum primitive depths) (boundary absent vertices whose parents are present, or absent roots, pay their primitive depth). For every positive-skeleton ideal compare the integer cross products in (1), and the iterated disjoint-root LSM bound. Build the actual numerical support, extract its atoms in increasing order by additive reachability from preceding atoms, and test (3) using exact integer masses. 801 retained forests, 13,529 root-profile equalities, 682 strict root LSM cases, 1,423 repeated-atom tests, all passed. The explicit three-root fixture above demonstrates strictness algebraically. The proofs do not depend on these finite controls.
