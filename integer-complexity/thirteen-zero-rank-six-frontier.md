@@ -1127,3 +1127,51 @@ const D=run(88,(d,a,test)=>{for(let h=3;h<=d-5;h++){let u=Q(h);if(a%u)continue;
 console.log(A,B,C,D); // [1633,0] [320,0] [21960,0] [160,0]
 ```
 Thus all fourteen-zero triple L=2 allocations are impossible, and at rank20 only binary and triple L>=3 remain. Global necessary D>=20 remains unchanged. The new proof is a general normalized reciprocal-tree constraint and not an intrinsic complexity lower bound without the surrounding hypotheses.
+
+
+## 18. Fourteen-zero pure triple modes: all except L5/L6 excluded (31 December 2026)
+
+**Literature synthesis / existing-idea audit at `682aed0947793debd24b49626c0c5c1e57dfa00e`.** Checked THEORY.md, both topical indexes, §§1–2,17 here, saturated forest §§68,75–78 and state/feasibility §§32–35. Previous pure triple closure at thirteen zeros does not apply to fourteen. This extension combines short sparse-divisor families with exact first-positive-row reconstruction in the longer modes. Literature comparison: [Lenstra, Finding small degree factors of lacunary polynomials (1999)](https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1999a/art.pdf) exploits gaps between sparse polynomial terms to detect bounded-degree polynomial factors over number fields. Its polynomial divisibility theorem does not imply integer divisibility after evaluation at 3; the tests below explicitly use evaluated integer division. [Altman, low-defect representations](https://arxiv.org/abs/1603.06122) describes a different intrinsic bounded-defect problem. No unrestricted complexity conclusion or fixed-target calculation.
+
+Let one of the three subunit constants be a pure reciprocal gamma=3^-g; the remaining two have nonpure constants alpha,beta, product P. There can be at most one pure child. By grouping the first coefficient, P>=1−gamma. As in §1 the product numerator parity is L mod2 (even iff L odd), reduced numerators pairwise coprime, total active budget<=14−L. Denominator depth d is the sum of the three depths. Use O/E for the odd/even active budgets in state §§32–33.
+
+**L3.** The pure child forces exactly two outer thirds and gamma=1/3, so P=1−3^(1−d). Each other constant exceeds8/9 and has depth>=3 (at least four active zeros); d>=7. Available eleven zeros give maximal pairs E4/O7,E5/O6,E6/O5,E7/O4. Their product caps are respectively <=26/27,(80/81)(2173/2187),(728/729)(79/81),25/27, all below728/729<=P. Impossible.
+
+**L4.** The smallest positive complement of four reciprocal terms is at least1/9, so gamma=1/3. There must be two outer thirds and c=1/3−3^-j−3^-d, with j>=3 since P=1−3^(1−j)−3^(1−d)>=2/3. It follows P>=7/9, each odd factor >7/9 and depth>=3, d>=7. The available ten zeros give O4/O6 or O5/O5 up to domination. Both cap products are below 1−1/27−3^-6, forcing j=3. Thus a=8*3^(d−3)−1, P=8/9−3^(1−d).
+
+For O4/O6, the O4 value exceeds P/(2173/2187)>23/27 and belongs to the mass-five high family 8/9+3^-h. The O6 value exceeds P/(25/27)>59/81, raw cap19. Hence d<=49. For O5/O5 each value exceeds P/(79/81)>71/81, raw cap9, and by §17 any raw-nine value in that range equals25/27. At least one has raw cap7; if paired with raw9 its value is >223/243, and if both raw cap7 the larger exceeds sqrt(P)>223/243. Thus exactly the same sparse high menu of §17 covers the selected factor, and d<=33. Enumerate d>=7 and selected depth h, leaving opposing depth k=d−1−h>=2. Divide a by selected reduced numerator u, and reject if resulting v<=1, gcd(u,v)>1, residual canonical digit cap or residual value cap fails. Apply the exact first row in §1. Counts (divisibility tests, divisibility hits, residual cap passes, first row):
+```
+O4/O6    989   7  2   0
+O5/O5   4059   1  0   0
+```
+For the first line enumerate h=3..d−3, u=8*3^(h−2)+1, caps v<= (2173/2187)*3^k and mass<=19. For the second line try u=25,h=3 and h=4..d−3 with u=26*3^(h−3)+1 or 25*3^(h−3)+3^(h−i)+1,4<=i<=h, caps v<=(79/81)*3^k,mass<=9. The two residual cap passes in the first line both have empty first rows; no factorization or external primality assumption.
+
+**L5 preliminary pure reserve.** Available nine zeros dominate E1/O8,E3/O6,E4/O5,E5/O4,E6/O3,E7/O2. Their product caps all <26/27, so gamma<=1/27 fails the grouped first row. If gamma=1/9, c<1/9 forces two preceding thirds and two ninths (three thirds impossible; with fewer than two thirds the sum is <=7/9, and with two thirds and at most one ninth the sum is <=23/27). Thus c=1/9−3^-d, P=1−3^(2−d). Now P>=8/9, so each nonpure factor has depth>=3; d>=8, P>=728/729, exceeding every cap. Hence gamma=1/3 in any remaining L5 mode. E1 is impossible by the depth-one pair argument of §68 (E1 must be2/3 by E2; its only lower values <=4/9 fail E2). Remaining E3/O6,E4/O5,E5/O4,E6/O3,E7/O2, with the last dominated in value by a factor<1 times7/9 but not excluded here.
+
+**L7 exactly.** Available seven zeros give maximal E1/O6,E3/O4,E4/O3,E5/O2. Cap products less than8/9 force gamma=1/3. E1 must equal2/3 by E2 (else <=4/9), impossible alongside pure1/3 by §68. Remaining three menus, (even raw,value; odd raw,value):
+```
+4,8/9;9,25/27
+6,26/27;5,7/9
+10,80/81;3,7/9
+```
+Raw product<=36, d<=21. Generate each complement b=3^d−a with base3 units1/2, total mass 1,3,5,7, c>=2/9 and a even positive. Screen s3(a)=2d+1−s3(b) and product cap c<=capE*capO/3 against at least one menu. Factor a into coprime prime powers, all two-powers assigned to even u; allocate each other prime power wholly to either u or v, requiring both>1. Enumerate all depths h,k>=1,h+k=d−1 and individual raw/value menu caps, then E2, exact first and second rows as in §1. This is a finite relaxation; factorization exact using the proved thirteen-base threshold from §76, well above 3^21, with product verification. The census is:
+```
+complements  allocations   cap/depth   E2   first   second
+ 1294           6524            47     47     18       7
+```
+All second survivors have R−6C<0, forcing a full lattice by §75. Exact recurrence at next index n sums previous positive cross events with weights 3^(m−1), m=number of positive entries in each contributing product, then solves the unique boundary box as §1. Every listed row fails with an occupied positive cross:
+```
+u_even,u_odd   h,k   first nonfeasible n   residual
+8,73           2,4       3                 -252
+8,211          2,5       3                 -159
+8,1819         2,7       4                 -4002
+22,659         3,6       3                  6084
+8,1883         2,7       3                   405
+8,49177        2,10      4                 -76899
+8,51121        2,10      3                 -19686
+```
+Pure h=1 throughout. This exhausts L7.
+
+**L8–9 and longer.** At L8 with pure child, O2/O4 or O3/O3 dominate. O3/O3 product<2/3 impossible. Thus gamma=1/3, O2>= (2/3)/(25/27)>19/27 forces7/9; O4>=6/7>23/27 forces8/9+3^-h. Raw cap15, depth d<=11 and h3..8. Filter complement mass <=8 of even parity and coprimality, leaving h3,4 only (both mass8); neither has a positive first row. At L9, E1/O4 or E3/O2 dominate. Pure gamma=1/3, E1 impossible. The first row grouping gives O2>=3/4 hence7/9, E3>=6/7 hence8/9 by the four-token gap. The tuple (1,8,7) with depths (1,2,2) has complement mass7 (compatible with L9) but no positive first row. At L10 at most four active zeros permit O2/O2 only with product<2/3. At L11 at most three active zeros permit E1/O2 only with product<2/3. Larger budgets cannot contain two nonpure factors.
+
+**Frontier.** Combined with §17 every pure arity-three mode at fourteen zeros is excluded except L5,L6; every triple L2 is excluded even without a positive rank limit. Binary and all-active L>=3 remain. Necessary D>=20 remains. The sparse high-numerator catalogues are reused directly rather than duplicating their proofs.
