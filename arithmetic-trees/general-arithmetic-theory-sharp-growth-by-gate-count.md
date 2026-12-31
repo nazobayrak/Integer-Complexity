@@ -801,3 +801,55 @@ for e=0..h:
 assert t==0 and k==0
 ```
 Use the stated zero-gap identities and capped sparse sums instead of expanded N for sparse inputs. These controls test the general carry optimization and no fixed-exponent complexity certificates.
+
+
+## 18. Raw-token weak majorization and the exact upward price polyhedron (31 December 2026)
+
+**Overlap audit at `57e74bde780c1b2ec32b8f96a5b3eb47688ad82b`.** Read THEORY.md, arithmetic-trees/index.md, gate §§11–17, general-tree-state-and-feasibility §§24–27, structural-divisibility/reconstruction, weighted normal-form README's sparse carry inversion and coefficient-digit token expansions, and sparse-digit-chambers-and-cube-rigidity.md. Section 17 establishes simultaneous optimality of the fixed-output carry profile for monotone carry weights, but only states common position-price consequences. The following is the corresponding exact *raw exponent* majorization, identifies the full upward convex relaxation for independently priced labelled tokens, and transfers it into linear subset screens on actual supplied arithmetic templates. It is a strict cross-lane synthesis, not a claim that the relaxed token multiset always factors into a desired tree.
+
+Let B>=2, N>0 with prescribed digits, and P a feasible raw token count as in §17. Denote by g=(g_1<=...<=g_P) the sorted raw exponents obtained from the unique greedy carry-profile minimizer of the linear exponent moment. Here g is the **raw** exponent vector, not the carry counts. Every feasible multiset of P exponents yielding N, written x_1<=...<=x_P, satisfies
+
+    sum_(i=1)^k x_i >= G_k := sum_(i=1)^k g_i   (k=1,...,P). (1)
+
+In particular a single multiset minimizes the sum of every number of smallest raw exponents simultaneously, not just their total. We use “weak lower majorization” only in the explicit sense (1), avoiding different sorting conventions.
+
+Proof. For any integer level L>=0 use the nondecreasing capped price phi_L(e)=min(e,L). Its carry weights B phi_L(e)-phi_L(e+1) are nondecreasing: they are (B-1)e-1 for e<L and (B-1)L afterwards (for L=0 all weights vanish). Thus §17 proves sum_i min(x_i,L)>=sum_i min(g_i,L) for every such L. For any sorted nonnegative integer vector z,
+
+    sum_(i=1)^k z_i = max_(L>=0 integer)
+                       (sum_i min(z_i,L)-(P-k)L).
+
+The expression is at most the sum of its first k coordinates because the other capped terms are <=L, and equality occurs at L=z_k. Take L=g_k in this identity for x and use the capped-price inequality. This proves (1). Conversely (1) implies the capped-price inequalities via min_(k=0..P) [sum_(i<=k)z_i+(P-k)L]. So these are exactly equivalent descriptions of raw weak lower majorization. Any common nonnegative increasing concave position price also has its minimum at g by writing its values on the relevant finite integer range as a nonnegative linear combination of linear and capped prices, plus a constant.
+
+### Independently priced labelled raw tokens
+
+Give the P independently assignable tokens arbitrary nonnegative linear exponent rates lambda_i. Sort rates in *decreasing* order lambda_(1)>=...>=lambda_(P). The minimum across all token representations and all assignments is exactly
+
+    sum_i lambda_(i) g_i.
+
+For a fixed representation, rearrangement pairs the largest rate with smallest exponent (a two-index interchange proves this). Then Abel summation rewrites the difference of priced costs as sum_k (lambda_(k)-lambda_(k+1))*(sum_(i<=k)x_i-G_k), where lambda_(P+1)=0. This is nonnegative by (1), and the greedy representation with the specified permutation realizes equality. This is new compared to §17: token rates need not be identical and need not arise from a common position-price curvature. The assignments are free in this relaxation, not arbitrary reassignment of labels inside a fixed template.
+
+In fact let F be the finite set of all **labelled** feasible exponent vectors for N,P (each coordinate<=highest position of N). Let Pi(g) be the permutations of g. The full upward convex hull is
+
+    conv(F)+R_{≥0}^P = conv(Pi(g))+R_{≥0}^P
+                       = { x in R^P : sum_(i in I)x_i >= G_|I|
+                                         for every I subseteq [P] }.     (2)
+
+The inclusions from left to right follow from (1), coordinate permutations and the fact that g itself represents N. For the reverse, the middle set is closed (compact convex hull plus closed orthant) and convex. A separating linear functional for a point outside it, with value strictly less than its infimum there, must have nonnegative coordinates, as the set is closed upward. For any such functional, sorting its rates decreasingly and applying the displayed nested subset inequalities in that ordering gives lower bound sum lambda_(i)g_i by Abel summation. This is exactly the middle set's minimum, attained by a permutation of g. Hence no point satisfying the right-hand inequalities can be separated, proving (2). This is a complete convex description for *all nonnegative linear objectives*, not a complete integer representation test. For a simple strict failure of sufficiency as a representation test take B=2,N=10,P=3: g=(0,0,3); vector (0,1,2) satisfies all (1) with the same total exponent sum but represents 7, not 10. Even an exact relaxed linear cost does not replace arithmetic equality.
+
+### Exact separation on compressed arithmetic template tokens
+
+Consider any supplied positive common-radix polynomial template, including an efficient low-defect augmented template when B=3. Expand its coefficients into base-B unit digits so the raw monomials have token positions
+
+    L_i(e) = alpha_i dot e + beta_i,  i=1,...,P,
+
+where alpha_i are the incidence/exponent rows and beta_i coefficient offsets. This list may be stored by repeated identical forms with multiplicities. The raw count P is fixed by the template. For a prescribed final digit vector N a necessary condition for any assignment e representing N is the **linear** family
+
+    sum_(i in I) (alpha_i dot e + beta_i) >= G_|I|, all I.    (3)
+
+This is a convex polyhedron in the exponent parameters, even though final arithmetic equality has a nonconvex carry arrangement. It strengthens the total moment screen (take I=[P]) and also yields exact weighted linear screens for arbitrary nonnegative per-token rates, by the pricing result. The constants G_k come from the target-digit greedy carry algorithm; no expansion of enormous integer values is needed when the sparse fixed-carry algorithm applies. In particular for any coefficient token subset, its aggregate exponent row and summed offsets must meet a known exact threshold. One can add (3) to the existing cost/valuation/residue feasibility problem and use linear separation or derive inequalities on selected shared exponent variables. This is a certified rejection rule only: the target-specific token relaxation permits any split forest and not just the prescribed template.
+
+For separation, sort the actual form evaluations at the candidate e. The most restrictive subset of each cardinality is its k smallest positions. It suffices to compare their cumulative sums to G_k. If the supplied raw forms have multiplicities, sort only distinct group values, and check just the cumulative **group endpoints** (and k=0). Indeed the candidate prefix sum is affine as a function of integer k inside a run of equal positions, while G_k has nondecreasing increments g_k and is convex. Their difference is concave on that interval, so cannot have a negative interior minimum if both endpoints are nonnegative. A negative endpoint gives a concrete violated linear inequality with integer coefficients by choosing its corresponding token groups. The greedy constants can similarly be stored as sorted exponent runs with multiplicities and prefix sums, allowing endpoint evaluation by binary search in that compressed list. Work is polynomial in the number of supplied distinct affine forms, their evaluation sizes, and the computed greedy output representation, without enumerating P choose k subsets or labels. If the flexible price problem allows choosing lambda_i but the actual tree fixes token attachments, use the arbitrary-price minimum only as a lower bound; no reassignment of the real tree's leaves is implied.
+
+### Exact finite controls
+
+For B=2..4, P=1..7, exhaust all sorted exponent multisets in 0..5. Group by actual integer N, compute g by §17, and compare every prefix sum and four independently sorted nonnegative rate menus (linear descending, quadratic descending, two-level, zero trailing rates). All 30,888 prefix and 20,580 weighted-price comparisons matched. Separately 3,000 random repeated-value arrays (including failing inequalities) gave identical full-prefix and group-endpoint decisions. Replay by cumulative sums of sorted exponents and of their greedy counterpart, then compare weighted dot products in decreasing-rate order. Exact upward polyhedron follows from the support-function proof, not from the finite tests. This result is general token/template theory; no numerical dyadic frontier was run.
