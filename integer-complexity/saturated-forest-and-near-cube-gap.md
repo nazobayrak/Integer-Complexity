@@ -3835,3 +3835,71 @@ function feasible(ineq,dim){let R=[...new Map(ineq.map(x=>[x.join(','),x])).valu
 let forests=0,faces=0,pairs=0,singular=0,eqReject=0,lpReject=0,accepted=0,patterns={},concentrated=0,types={},records=[],bothChain=0,oneChain=0;function test(p){forests++;let I=[];for(let m=0;m<16;m++)if(p.every((a,i)=>a<0||!(m>>i&1)||(m>>a&1)))I.push(m);let constraints=[];for(let i=0;i<4;i++){if(p[i]>=0)constraints.push(m=>(m>>i&1)===(m>>p[i]&1));if(!p.includes(i))constraints.push(m=>!(m>>i&1))}let FF=new Map();for(let f=0;f<1<<constraints.length;f++){let J=I.filter(m=>constraints.every((q,i)=>!(f>>i&1)||q(m)));let blocks=new Map();for(let i=0;i<4;i++){let s=J.map(m=>m>>i&1).join('');if(s.includes('1'))blocks.set(s,(blocks.get(s)||0)|(1<<i))}if(blocks.size===2)FF.set(J.join(','),{J,blocks:[...blocks.values()]})}let F=[...FF.values()];faces+=F.length;let mcount=0;for(let i=0;i<F.length;i++)for(let j=0;j<i;j++){let A=F[i],B=F[j];if(A.J.some(m=>m&&B.J.includes(m)))continue;pairs++;let X=[...A.blocks,...B.blocks],T=bits(0).map((_,i)=>X.map(m=>m>>i&1)),d=det(T);if(!d){singular++;continue}if(Math.abs(d)!==1)throw Error('not unimodular');let V=inv(T,d);let ok=true,ineq=[[1,0,0,0,1],[0,1,0,0,1],[0,0,1,0,1],[0,0,0,1,1]];for(let m of I){let x=V.map(row=>dot(row,bits(m))),u=[x[0],x[1],0,0],v=[0,0,x[2],x[3]];for(let [vec,Z]of [[u,B.J],[v,A.J]])if(Z.includes(m)){if(vec.some(Boolean))ok=false}else ineq.push([...vec,1])}if(!ok){eqReject++;continue}for(let l=0;l<4;l++)ineq.push([...V.map(row=>row[l]),1]);if(!feasible(ineq,4)){lpReject++;continue}accepted++;mcount++;let roots=p.map((v,i)=>{while(p[i]>=0)i=p[i];return i}),good=[...new Set(roots)].some(root=>[A,B].every(F=>F.J.some(m=>m&&roots.every((v,i)=>!(m>>i&1)||v===root))));if(good){concentrated++;let rt=A.J.length===3&&B.J.length===3?'CC':A.J.length===3||B.J.length===3?'CA':'AA',key=p.filter(v=>v<0).length+':'+rt;types[key]=(types[key]||0)+1;records.push({p:p.slice(),I:I.slice(),A:A.J,B:B.J,blocks:X,V,rt})}}let k=p.filter(x=>x<0).length;patterns[k]=(patterns[k]||0)+mcount}
 function rec(p){if(p.length===4){test(p);return}for(let j=-1;j<p.length;j++)rec([...p,j])}rec([]);return{forests,faces,pairs,singular,eqReject,lpReject,accepted,patterns,concentrated,types,records}})()).records;const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),bits=m=>Array.from({length:4},(_,i)=>m>>i&1),sub=(a,b)=>a.map((x,i)=>x-b[i]),cross=(a,b)=>a[0]*b[1]-a[1]*b[0],key=a=>a.join(',');function hull(S){S=[...new Map(S.map(x=>[key(x),x])).values()].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);function half(P){let H=[];for(let x of P){while(H.length>1&&cross(sub(H.at(-1),H.at(-2)),sub(x,H.at(-1)))<=0)H.pop();H.push(x)}return H.slice(0,-1)}return [...half(S),...half([...S].reverse())]}let total=0,badface=0,badw=0,baddiv=0,survivors=0,byL={};for(let f of rec)for(let L of [2,3]){if(L===3&&f.rt!=="AA")continue;let W=L===2?[[1,1,1,1]]:[[1,2,1,2],[1,2,2,1],[2,1,1,2],[2,1,2,1]];for(let w of W){total++;let C=f.p.map((_,i)=>[w[0]*f.V[0][i]+w[1]*f.V[1][i],w[2]*f.V[2][i]+w[3]*f.V[3][i]]),S=f.I.map(m=>[dot(C.map(v=>v[0]),bits(m)),dot(C.map(v=>v[1]),bits(m))]);if(S.some(([x,y],i)=>x<0||y<0||((x===0)!==f.B.includes(f.I[i]))||((y===0)!==f.A.includes(f.I[i])))){badface++;continue}let lo=[0,1],hi=null,ok=true;for(let [x,y]of C){if(x<0){if(y<=0)ok=false;let q=[y,-x];if(!hi||q[0]*hi[1]<hi[0]*q[1])hi=q}else if(x>0){let q=[-y,x];if(q[0]*lo[1]>lo[0]*q[1])lo=q}else if(y<=0)ok=false}if(!ok||(hi&&lo[0]*hi[1]>=hi[0]*lo[1])){badw++;continue}let H=hull(S);if(H.some(v=>v.some(x=>x%L))){baddiv++;continue}if(H.length!==3||H.some(v=>![[0,0],[L,0],[0,L]].some(w=>key(v)===key(w))))throw Error('nontriangle survivor');survivors++;byL[L]=(byL[L]||0)+1}}return{records:rec.length,total,badface,badw,baddiv,survivors,byL}})());
 ```
+
+
+## 64. Binomial-component removal and exact arity/shape census for the final one-dimensional rank-six frontier (31 December 2026)
+
+**Literal-one synthesis / overlap audit at `d0fca274689ca31b8fb31d6fe632bfe828debec6`.** Checked THEORY.md, both topical indexes, this packet §§40–42,46,53,56,59–63, canonical asymptotic §§17.2,143,148,159,165,168, fixed-defect ranks, ranked residue windows, sparse-digit chambers and digit/shell map, state/feasibility §30. Canonical §17.2 already forces a progression in a two-factor split with a binomial; its original paid-budget comparison is not used here. The new specialization to arbitrary exposed arity uses the weak reciprocal-token node price, then combines the exact arity-general unit bound of §56, root concentration and §53's repeated-position bound to enumerate all remaining small forest partitions. This is a complete shape/count screening theorem, not a coefficient-feasibility claim. No fixed-target solving.
+
+### A binomial child yields a direct weak-budget removal
+
+Suppose an exposed k-factor almost-unit product includes a child with precisely two support positions, hence a binomial alpha+X^s. Group every other child into a normalized monic factor B. Its coefficients are at most one by positivity and leading-unit transport, and its constant beta lies in (0,1). The predecessor-support theorem of §62 for this two-factor grouping implies every position of B is a nonnegative integer multiple of s. If the degree of B is Ls, backwards from its leading coefficient1 the coefficient of the almost-unit product at j*s gives B_((j−1)s)=1−alpha*B_(j*s)>0 for all j from L down to1. Thus all and only positions 0,s,...,Ls occupy B, and restoring the unit constant gives the full progression 0,s,...,(L+1)s. This proves the support conclusion without using the paid-addend estimate of §17.2.
+
+For a positive skeleton with r vertices there are at most 2^r collected positions. A progression of N positions has direct cost at most 2 floor(log2 N) by even-length direct doubling and odd-length minimum deletion. Thus its direct cost is <=2r (and can be smaller by the exact interval grade §17.143). Every exposed unit component with z>=r is therefore replaced at its supplied q=z+r reciprocal-node budget. In particular a bad exposed rank-six dimension-one component has r=7,z>=11 by the ten-zero theorem §17.148, so it cannot have a binomial child. Any child with exactly one positive vertex is binomial (zero integration preserves its two support positions). Hence each child has at least two positive vertices.
+
+The full antichain case is already solved in §61 and all dimension>=2 rank-six cases in §63. The remaining dimension-one rank-six case has a non-antichain seven-vertex positive skeleton with arity/size partition exactly one of
+
+    2+5,    3+4,    2+2+3.
+
+No k>=4, 1+6 or other singleton-child composition remains. This is a weak-budget argument independent of any paid-scale lift.
+
+### Exact count screen: nineteen remaining unlabelled forest tuples
+
+For a candidate child forest P_i, let M_i=number of raw ideals, and U_i=max over its roots u of the number of raw ideals including u. By the root concentration theorem §53, any coefficient-one formal raw ideal of that subunit factor must contain a common positive root; all coefficients are <=1. If m_i is collected support size and p_i is number of collected unit coefficients, each singleton unit label must be among those <=U_i, while there are at most M_i−m_i nonsingleton fibers. Since the constant is subunit,
+
+    p_i <= min(m_i−1, U_i+M_i−m_i).
+
+Also m_i<=M_i, m_i>=3 (else binomial), and m_i>=1+height(P_i) because a maximal ancestor path gives a strictly increasing sequence of positions. With M=product m_i, P=product p_i, §56 gives |supp H|<=floor((M+P+1)/2). Independently, at every nonzero exponent of the union of factor supports there is a product contribution consisting of one positive coefficient times the other subunit constants; thus the label needs >=2 representations. There are at least max_i(m_i)−1 such occupied positions, so
+
+    |supp H| <= M−max_i m_i+1.
+
+Take the minimum of the two upper bounds for every integer m_i in the allowed range, and then the maximum over those ranges. If this conservative maximum is <=44, the canonical Universal44 gives replacement of the exposed unit component at no greater budget. We did not assume availability of an arbitrary p_i value, simultaneous attainability of caps, or generic weights.
+
+Enumerating the unlabelled rooted forest shapes on sizes 2,3,4,5 (respectively 2,4,9,20) via sorted rooted-parenthesis encodings gives the following exact shape counts. The all-antichain tuple in each partition has already been handled and is omitted:
+
+    partition    non-antichain tuples   eliminated by <=44   remaining
+    2+5                   39                   32               7
+    3+4                   35                   26               9
+    2+2+3                 11                    8               3
+
+Here parentheses encode a root enclosing its sorted child shapes, () is a leaf, and concatenation is an unordered root forest. The remaining list with their conservative maximum H support:
+
+```
+2+5      ()() + (())()()()            64   m=4,24
+2+5      ()() + (()())()()            56   m=4,20
+2+5      ()() + (())(())()            48   m=4,18
+2+5      ()() + (()()())()            52   m=4,18
+2+5      ()() + (()()()())            50   m=4,17
+2+5      (()) + ()()()()()            64   m=3,32
+2+5      (()) + (())()()()            49   m=3,24
+3+4      ()()() + (())()()            64   m=8,12
+3+4      ()()() + (()())()            56   m=8,10
+3+4      ()()() + (())(())            48   m=8,9
+3+4      ()()() + (()()())            52   m=7,9
+3+4      (())() + ()()()()            64   m=6,16
+3+4      (())() + (())()()            52   m=6,12
+3+4      (())() + (()())()            46   m=6,10
+3+4      (()()) + ()()()()            56   m=5,15
+3+4      (()()) + (())()()            46   m=5,12
+2+2+3    ()() + ()() + (())()         56   m=4,4,6
+2+2+3    ()() + ()() + (()())         48   m=4,4,5
+2+2+3    (()) + ()() + ()()()         56   m=3,4,8
+```
+
+These nineteen shape tuples are necessary profiles, not nineteen realizations. In particular the displayed m values are maximizers of the relaxed count bound, not the only allowed actual support sizes. This is a complete arity/non-antichain shape reduction, before further monoid-atom/reciprocal constraints, and does not yet improve the global D>=17 lower bound. It gives a small exact frontier for subsequent coefficient or support analysis.
+
+**Replay.** Enumerate each rooted forest through size5 by parent-before-child arrays; canonical parentheses remove duplicates. Enumerate all raw ideals to calculate M_i, U_i and the height lower bound; enumerate every allowed integer collected size tuple and compute the two bounds. The shape counts and surviving records above reproduce exactly. No numerical integer-complexity target is tested.
+
+```javascript
+console.log((()=>{function sh(p){function t(i){return '('+p.map((v,j)=>v===i?t(j):'').filter(Boolean).sort().join('')+')'}return p.map((v,i)=>v<0?t(i):'').filter(Boolean).sort().join('')}let lists={};for(let n=2;n<=5;n++){let H=new Map();function rec(p){if(p.length===n){let k=sh(p);if(H.has(k))return;let I=[];for(let m=0;m<1<<n;m++)if(p.every((v,i)=>v<0||!(m>>i&1)||(m>>v&1)))I.push(m);let u=Math.max(...p.map((v,i)=>v<0?I.filter(m=>m>>i&1).length:0));H.set(k,{shape:k,p,M:I.length,U:u,min:Math.max(3,1+Math.max(...p.map((_,i)=>{let h=1;for(let j=p[i];j>=0;j=p[j])h++;return h})))});return}for(let v=-1;v<p.length;v++)rec([...p,v])}rec([]);lists[n]=[...H.values()]}let parts=[[2,5],[3,4],[2,2,3]],rows=[],summary={};for(let part of parts){let k=part.join('+'),count=0,screen=0,antichain=0,max=0,remaining=[];function rec(ch){if(ch.length===part.length){if(ch.every(a=>a.p.every(x=>x<0))){antichain++;return}count++;let best=0,att=[];function sizes(M){if(M.length===ch.length){let prod=M.reduce((s,x)=>s*x,1),u=M.reduce((s,x,i)=>s*Math.min(x-1,ch[i].U+ch[i].M-x),1),b=Math.min(Math.floor((prod+u+1)/2),prod-Math.max(...M)+1);if(b>best){best=b;att=M.slice()}return}for(let i=ch[M.length].min;i<=ch[M.length].M;i++)sizes([...M,i])}sizes([]);max=Math.max(max,best);if(best<=44)screen++;else remaining.push([ch.map(a=>a.shape),best,att]);return}for(let v of lists[part[ch.length]]){if(ch.length&&part[ch.length]===part[ch.length-1]&&v.shape<ch.at(-1).shape)continue;rec([...ch,v])}}rec([]);summary[k]={count,screen,antichain,max,remaining:remaining.length};rows.push(...remaining.map(x=>[k,...x]))}return{shapes:Object.fromEntries(Object.entries(lists).map(([k,v])=>[k,v.length])),summary,rows}})());
+```
