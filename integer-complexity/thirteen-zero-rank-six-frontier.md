@@ -659,3 +659,75 @@ For first five rows run §71 exact A/F price with parity-specific raw caps, even
 For the remaining (58,2) row, even numerator digit mass exactly60, constant4037253028386652403702627036 / 3^58 > 2/3+64/729 (exact integer inequality). Even8 raw possibilities other than unary on odd7 are partitions 5+2,4+3,3+2+2 with raw caps52,46,46. (An active one-zero child is even so cannot contribute to an even root.) Unary on odd7 gives raw<=50 except for six-singleton raw65 odd child, by §9's partition menu. Thus mass60 forces the latter topology with total raw66: two outer reciprocal primitives plus scaled product of six two-token singleton factors. Its value is <=2/3+(2/3)^6=2/3+64/729, contradiction. This avoids any intermediate factor guard at depth58.
 
 **Frontier.** The binary L3 mode at thirteen zeros and positive rank six is entirely closed. Only one-dimensional binary L2 at z=13,d_+=6 remains at D=19. The global proved necessary bound is still D>=19; D>=20 is now equivalent to closing this final branch under the normalized witness hypotheses.
+
+
+## 12. Complete binary length-two exclusion and global collision-rank twenty (31 December 2026)
+
+**Swarm cross-lane synthesis / existing-idea audit at `13317c1aa4ef021889adf3f554ad8b341d979d76`.** Inspected all twenty existing project records (19 ordinary, one Work, zero eligible sends). Checked THEORY.md, both topical indexes, §§1–11 here, saturated forest §§60–64,71,73,80–85,89, canonical asymptotic §§17.2–4,13,18,29,140–148,159,165, state/feasibility §§32–35, and structural-divisibility/reconstruction. The twelve-zero L2 theorem (saturated forest §83), small-factor classification therein and §73, and thirteen-zero L3 closure (§11 here) are prior. The following is a strict extension to thirteen zero vertices. Unlike the previous L2 closure, there is no residual nonlattice geometry: the sharper §8 overlap criterion resolves every remaining row. This proves the global necessary actual collision-rank barrier **D>=20** in the normalized reciprocal witness model. It does not assert intrinsic integer complexity equality, a universal numerical support endpoint, or results from fixed-target solving.
+
+### Common constant and low-depth census
+
+At L2 the reduced constant is c=(3^d-3^(d-j)-1)/3^d,1<=j<=d. Pure complement is already excluded by §17.141. Both factors are strict subunit with coprime odd reduced numerators and values >c. Small total d<=3 covered by §§17.3–4; for d>=4 c>=53/81. Total active-zero budget11, maximal allocations (2,9),(3,8),(4,7),(5,6); their raw-product caps771,645,585,561 imply d<=386,323,293,281. Use the odd menus of saturated forest §81 and §9 here, and safe (raw,value) caps(129,1),(257,1) for O8,O9; other menus are stronger. In every case the small factor cap<=79/81, so j>=4 impossible (c>=79/81). Include j=4 in the relaxed loop without harm. For each d,j with a=3^d-3^(d-j)-1>1, require s3(a)=2d-1<=MN, c<=AB, c<A and c<B for a joint menu (M,A),(N,B).
+
+For d4..51 factor odd a exactly below verified 13-base primality threshold, assign indivisible prime powers to coprime nonunit bins (sort u<=v), test both menu orientations. In fact both depth choices are minimum strict-subunit depths because both constants exceed1/3; the at-most-one-excess enumeration from §10 suffices. Require exact individual canonical digit counts, product mass <= their product, menu value caps, each factor>c, sum>=1, and first/second bounded coefficient states. Counts:
+```
+joint complement    bin allocations    cap/depth   first-sum    first    second
+132                      532                26          26         12        6
+```
+All factor products rechecked, no high-depth factorization required.
+
+### Direct high-depth families and the new residual shape restriction
+
+High d52..386 leaves370 unique relaxed complements. Group masks (0=O2+O9, 1=O3+O8, 2=O4+O7, 3=O5+O6): 0:63,3:33,23:2,0123:58,013:15,01:199. Use exact small-factor families of §73 and §83 as follows:
+
+- g0,g1: j=1, alpha=2/3+3^-h, h>=2. This is the complete high-value shape for an odd factor of at most three active zeros: three-token sum with two thirds; the odd three-zero fork can exceed53/81 only with both singleton children2/3 and primitive1/3, giving7/9. Deduplicate using reduced (h,u), take u=2*3^(h-1)+1,h<=384. For g1 raw cap5 is conservative, and use the actual canonical mass3 in the product mass filter.
+- g2: raw9 four-zero star cap17/27<53/81 excludes it. The raw5 families are 8/9+3^-h for j2 and 2/3+3^-i+3^-l+3^-h,2<=i<=l<=h, not all equal, for j1; include both independent of j and allow the common menu to reject. Raw7 shapes as §73 give55/81,19/27,7/9+2*3^-h,h>=3, or a smaller-budget 2/3+3^-h due to internal units. Use h<=108: the joint caps for high g2 which pass c and product value imply d<=109 (max compatible raw7*31=217); the initial loose293 depth bound is not used to truncate any passing menu.
+- g3 with actual O5 raw9/11/13: use the full high-value classification of §83 (raw17 cap43/81 excludes it). Raw13:7/9,55/81. Raw11:55/81,19/27 and 5/9+(2/3)(1/3+3^-i)(1/3+3^-l),1<=i<=2,l>=i. Raw9:19/27,161/243,25/27 and 1/3+yx with y=4/9 or2/3 and x=2/3+3^-i+3^-h,2<=i<=h; also y=2/3,x=1/3+1/9+3^-i+3^-h. Use variable depths<=123: the largest passing g3 complement has d124, opposing depth>=2. All actual rational denominators reduced before tests; excess loop endpoints harmless. This is precisely the prior classification at c>=53/81, without assuming the other factor is size5.
+
+It remains to justify g3 **actual O5 raw7** with O6, rather than silently omitting it. Since d>=52, s3(a)>=103, O6 canonical mass must be >=15 (odd), raw>=15. Its only actual possibilities are15,17,19,21,25,33 by the child partitions of state §33 (5 gives<=11, 4+1 gives11,13,15,19, 3+2 gives13, 3+1+1 gives17,21, 2+2+1 gives19, 2+1+1+1 gives25, five singletons gives33). The caps of raw25,33 are respectively17/27 and113/243, below c. Raw15 must be carry-free, with product starting at depth>=2. Raw17 and raw21 have products starting at depth>=3, and respectively <=1 and <=3 carries. The raw19 [2,2,1] shape has product depth>=3 and <=2 carries. By the exact carry-depth price of state §35, reaching depth1 from depth3 costs four carries; impossible in these cases. Raw15 likewise cannot have a product digit earlier than depth2. In every such case product canonical mass<=20, all depths>=2; its exact packed value is <=1/3-3^-11. Adding the primitive gives <=2/3-3^-11 < 2/3-3^-d <= c. Treating internal unit children as raw reciprocal expansions is valid: their tokens still start at depth>=1 and their carries are included in the total carry count from actual raw mass.
+
+The only surviving shape is O6 raw19 [4,1], the four-zero child being the full three-singleton star. Write its value
+```
+beta=b0+p0*y0*(b1+p1*y1*y2*y3)
+```
+where each y is a singleton two-token constant <=2/3, b0,b1 primitive <=1/3, p0,p1 aggregate reciprocal scales <=1. Since beta>53/81, necessarily b0=b1=1/3, p0=p1=1, y0=2/3: decreasing any to the next allowed bound (b<=1/9, p<=1/3 or y0<=4/9) gives at most max(43/81,49/81,5/9,151/243,149/243), all below threshold. Two of y1,y2,y3 <=4/9 would give product<=32/243<4/27; but beta=5/9+(2/3)y1*y2*y3>53/81 requires product>4/27. Hence at least two equal2/3; the third y must exceed1/3, so y=1/3+3^-r. Thus beta=53/81+8*3^(-r-3). For d>=52 and beta>c>=2/3-3^-d, r<=2; the only values are61/81 and167/243. Their canonical masses are both5, below required15! (For uniform replay below include the two constants, but exact mass prepass rejects both.) Thus the last raw7 case is impossible independently of high factorization. This is an explicit synthesis of the new logarithmic carry-depth price with the older topology-specific raw/value menus.
+
+### High exact enumeration and complete lattice closure
+
+Generate each displayed direct family and dedup by reduced numerator, depth and raw class. Retain strict subunit values >53/81. Candidate catalogue sizes for g0,g1,g2,g3,raw7 opposing O6 are383,383,210040,8115,2. For every complement and every small state u/3^h set k=d-h>=2, require alpha>c and a<u*3^k; require the exact menu raw class and alpha value cap, and s3(a)<=s3(u)*opposing raw cap. Test a%u=0, v=a/u>1, gcd(u,v)=1, beta>c, actual opposite digit/value bound, product canonical mass, first sum and both unique coefficient rows. Opposite enumeration for raw7 would exchange the menu sides. Counts:
+```
+group       direct inputs   divisible   gcd+digit+cap   first-sum   first   second
+0               72360           77           42            42        20        9
+1               17160           33           16            16         7        3
+2             2668660           12            0             0         0        0
+3               40144            1            0             0         0        0
+raw7                0            0            0             0         0        0
+```
+All high candidates tested by exact divisibility, no assumptions about primality beyond low d51. The catalogue loops have no numerical target dependence; they enumerate symbolic reciprocal constant families within the derived digit-depth bound. For reproduction, numerator formulas are the rational expressions above cleared by the maximum term denominator, then divide by3 while possible; the product terms in g3 add one or two to the factor depth. Counts include duplicate small-family rows from g0/g1.
+
+There are six low and twelve high second-row occurrences (three repeated high states). One prior (2,3;7,23) is excluded by §17.13. For each of the other seventeen rows apply exact L(R-6xy). If nonempty, test the new §8 forced nonmultiple residual family R-3(C+mxy), with base cross C from §8, m>=0 bounded by C+mxy<=R/3. For seven rows the latter forces lattice-only support despite initially nonempty alternate. For the rest the alternate was already absent. Then iterate unique lattice rows L(R-3 sum_(i<n)x_i y_(n-i)). Every row fails at positive cross by index5. No renewal gaps, no truncated prefix, and **zero** nonlattice survivors. The fourteen distinct failure records (outer depth; factor depths; numerators; fail index; impossible residual) are:
+```
+16 ; 3,13 ; 23,1247731 ; 3 ; 4987386
+18 ; 3,15 ; 25,10331213 ; 3 ; 76302207
+20 ; 5,15 ; 167,13919299 ; 4 ; 485283621
+38 ; 6,32 ; 575,1566204890055643 ; 3 ; 228112613137641204
+47 ; 2,45 ; 7,2532268034186428884551 ; 5 ; 4523489212255557470154
+77 ; 2,75 ; 7,521371532325735179245443422244738263 ; 5 ; 145054637065219116924596503981459875
+86 ; 5,81 ; 163,440706080339706249887217424296333022295 ; 3 ; 18723489633543484811512183851960766459779
+119 ; 2,117 ; 7,57047946029029562235339042206654128245443670715487336711 ; 4 ; 83659232806419445493806233906551097689382409241662187655
+161 ; 2,159 ; 7,6242128586525489321208759000854352897876300029975071965946521128189409244343 ; 3 ; 7324946810718686448357217194880107992405862280072788531467856425936551664280
+174 ; 3,171 ; 19,3666514959009765472494872943980726385600308107833138243881383570137277084351697255 ; 3 ; 23481946219475284688111208439012297516642416469003367368015952393787769027759346409
+191 ; 2,189 ; 7,1285198921360104171783634037764179515943095456574295420387305273049706857991073674862691271 ; 3 ; 2531055018596939848512667033555986189561402276722847103415815486720341057064053257637749136
+228 ; 3,225 ; 19,213206880584130066988355746345222320544923790092927537929691297235150047399657590261607663344577781984201367 ; 4 ; 1145439123208179166567635963689790042414370783354619231511905446488797444474950046995934041466105697219248910
+233 ; 2,231 ; 7,140625166808132645612176925839413064850844734122720920374483531333526824120602727748263225951702231345865387383 ; 3 ; 126275659990976253202771117080289282723207516355096336662801538340309801251153469814766978405610166922817898875
+257 ; 2,255 ; 7,39716700679184209361411367654188943746919671659579753711887092694296020751361838840286219758317031291946190154442542695863 ; 4 ; 92981080598789854569135067715200355185937307121406828660773572692477273070972468188775027597459405619337582198301346311306
+```
+This proof does not need the small positive-rank assumption for L2 itself. In particular the previous twelve-zero nonlattice residual (5,15;167,13919299) now fails by the sharper overlap criterion rather than the older rank-six geometry. This is an additional reusable strengthening, not a duplicate of §83.
+
+### Global actual collision-rank theorem
+
+Under the canonical extraction and actual-collision hypotheses of saturated forest §§39–60, D=z+d_+, z>=11,d_+>=6, previously D>=19 by §83. At D=19 only (11,8),(12,7),(13,6) are possible. The entire (11,8) configuration is excluded by §85, and (12,7) by §§86–89 (including the exact joint four-by-four support replay). For (13,6), §63 removes dimension>=2, §64 restricts the exposed tuple to binary/triple; §§1–6 here eliminate all triple branches, §§7–11 all binary L>=3, and §12 now removes L2. Therefore
+```
+D >= 20.
+```
+for every genuinely improving fractional normalized ternary reciprocal witness in the established model. All hypotheses and historical certificates are preserved. The next frontier has allocations (z,d_+)=(11,9),(12,8),(13,7),(14,6), modulo previous rank transfers and any further general structural restrictions. None of these is implicitly solved. This is a stronger general obstruction, not a proof that every unrestricted integer has any particular complexity, and no fixed power-of-two target has been computed.
