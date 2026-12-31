@@ -1920,3 +1920,92 @@ return {fixtures,slackOnly,original,mixed,checks,even}
 ```
 
 Remaining open dependency: extend the double/odd-fiber obstruction to the smaller exceptional directions (notably the six/seven-coordinate 35/64 signed-sum family), and characterize necessary zero-shift modifications. The present theorem completely eliminates the large-support positive above-half stars from all-unit coefficient profiles; the earlier individual depth analysis remains useful for mixed profiles.
+
+
+## 36. Single-sum walls force a weighted binomial coefficient run and endpoint price (31 December 2026)
+
+**Weighted synthesis and overlap audit at `0d481c317642f8f7301496a882c3da31b4628bfb`.** Checked THEORY.md, both topical indexes, this note §§24–35, weighted normal form, structural-divisibility-and-reconstruction, general-tree-state-and-feasibility, canonical asymptotic proof §§17.130–133, sparse-digit chambers, cube-first-collision-and-reflection and canonical digit map. Section 17.132's full-cube result concerns independent signed blocks with multiplicity powers of two. Sections 26,28,32 establish single-sum directions at several large-fiber walls; §35 excludes large stars from all-odd positive profiles but leaves the single-sum family open. The new strict extension is a complete forced binomial run of collected coefficient fibers, sharp multiplicative endpoint inequalities, and the consequent exclusion of the central single-sum branch from WHOLE unit-coefficient profiles. This does not assume that the common prime weight slopes coincide, or that an arbitrary weighted tree has already been normalized. The underlying cube-section and order-ideal tools are [Groenland–Johnston](https://arxiv.org/html/1810.02729) and [Stanley](https://math.mit.edu/~rstan/pubs/pubfiles/66.pdf), with the prior quotient-lift proofs; the binomial run and endpoint inequalities here follow independently.
+
+### From one central single-sum witness to a full quotient binomial run
+
+Let P be any finite poset with strictly positive numerical weights w on its original vertices. Supply a rational relation subspace V contained in the weight kernel (numerical transfer assumes distinct quotient classes have distinct exponents). Include order slacks. Assume that all nonlinear pivot slope rows have, up to sign, the SAME signed sum on an exceptional set J of n>=3 pivot variables, and there is a fiber with every assignment in two adjacent INTERIOR levels h,h+1 on J permitted, 1<=h<=n-2, and all exterior pivot bits independently free. This is exactly the central single-sum family of §§26,28,32 with three or more active bits. Complement the pivot bits as required so the common sum is s=sum_(i in J)t_i.
+
+Partition original varying coordinates into B_i for unary slope +/-t_i, C for slope +/-s, and independent exterior blocks. Every B_i is nonempty because it contains its original pivot. C is nonempty: otherwise a slack difference of two original unary/constant slopes could never have nonlinear support n>=3. Each block has two complementary special assignments when its controlling parameter moves between the witness values. The two adjacent interior layers realize all four value combinations for two different pivot bits (both-one, both-zero and both orientations), and each individual bit varies in BOTH layers. Hence any two original vertices from different B_i blocks are incomparable, and every vertex of any B_i is incomparable to every vertex of C. Comparability would forbid one of the four indicator orientations realized by the witness. The exterior free pivot blocks are likewise incomparable to these and to each other. Each original coordinate in each of these blocks varies across the witness. The meet and join of all witness ideals therefore have all zeros and all ones, respectively, on their varying union with a fixed exterior. By the exact interval property of §15, ALL ideals of the induced poset on that union extend with this fixed exterior; because the blocks are pairwise incomparable, every combination of their local special assignments is legal.
+
+Fix the exterior independent blocks at all-zero or all-one extremes in this interval, so they cannot move within a quotient class (their signed direction is supported on their own block and mixed by positivity of w). Now restrict B_1,...,B_n,C to their special pairs. Denote the B_i state by t_i and the C state by u in {0,1}, chosen to increase in the same oriented sum direction as the higher witness layer. Each allowed original coordinate difference on B_i is its signed row multiplied by delta t_i; on C the common direction demands delta u=sum_i delta t_i. Thus within this entire (n+1)-cube of combinations, quotient classes are exactly the levels of
+
+```
+k = sum_i t_i + (1-u),        0<=k<=N=n+1.
+```
+
+These fibers cannot acquire additional ideals outside this special cube. A same-quotient move on a B_i block either leaves its current special assignment unchanged or flips the ENTIRE block to the other special assignment; the B_i pivot has two states, and no other direction affects the block. Similarly a nonzero allowed move on C changes the oriented sum by exactly one (every C coordinate is binary), flipping precisely to its complementary special assignment. The exterior blocks were frozen. Therefore for every k the entire quotient fiber consists of exactly binom(N,k) raw labels. In particular the two extreme fibers are singleton. When evaluation is injective on quotient classes, these are distinct occupied exponents in arithmetic progression (successive levels differ by a constant nonzero weight, from w dot V=0). The progression need not be consecutive in the full ordered support; it is an actual progression of N+1 distinct collected positions.
+
+### Exact weighted factorization and sharp price
+
+Assume the supplied raw token weight is affine multiplicative in the original and slack indicators, i.e. a positive weight of the form prod a_j^(ell_j(x)) for fixed positive factors a_j and integer affine forms ell_j (or an equivalent positive exponential of an affine real form). This includes the reciprocal-radix and multivariate odd-prime normalized grammars. It does not assume the profile already has intrinsic minimal cost.
+
+On the special cube above, with independent bits z_i=t_i on B_i and z_N=1-u on C, the raw weight factors as U prod_(i=1)^N r_i^z_i for some U>0, r_i>0, because every original and slack linear form is affine in z. Let U and W=U prod_i r_i be the two singleton endpoint coefficients. The FULL collected coefficients along the progression are exactly the coefficients of
+
+```
+U prod_(i=1)^N (1+r_i Z).
+```
+
+Unlike the full-kernel product law of §17.132, this is a binomial run ACROSS distinct coefficient fibers, derived from a single-sum wall and positive exterior freezing. If c_k denotes its kth coefficient, elementary AM-GM over the binom(N,k) distinct positive raw weights gives
+
+```
+c_k >= binom(N,k) U^(1-k/N) W^(k/N).                       (1)
+```
+
+Each factor r_i occurs in binom(N-1,k-1) products, giving the displayed geometric mean exactly. Equality holds for every k if all r_i coincide; for a fixed interior k equality likewise forces all r_i equal by comparing two subsets differing in one element. Thus the bound is sharp for any positive equal-ratio special-cube token assignment. Consequences include
+
+```
+c_k c_(N-k) >= binom(N,k)^2 U W,
+sum_k c_k >= (U^(1/N)+W^(1/N))^N.
+```
+
+If the profile has collected coefficient cap one, this forces
+
+```
+U W <= binom(N,floor(N/2))^-2,
+min(U,W) <= binom(N,floor(N/2))^-1.                          (2)
+```
+
+In the reciprocal radix-B case U=B^-a,W=B^-b, (2) gives a+b>=ceil(2 log_B binom(N,floor(N/2))) (depths a,b nonnegative because of the cap). In particular **the two endpoint coefficients cannot both be one**. Hence no complete normalized ALL-UNIT coefficient profile with strictly positive numerical weights can contain any such central single-sum witness with n>=3. This conclusion works in any radix, even with affine positive factors that are not odd units; the endpoint price (1) does not rely on parity. For the 35/64 wall n=6 or7 (§32), or the single-sum 5/8 wall n=4 or5, this excludes the entire branch in all-unit normalized profiles. The n=3 three-quarter single-sum branch is excluded as well. The n=2 branch may use a non-interior level and is not addressed by this argument.
+
+### Supplement: exact odd-count parity classification
+
+There is a useful separate combinatorial statement even without affine token weights. Suppose every quotient fiber in the positive supplied model has odd cardinality. The forced binomial row above requires N=n+1 to be of the form 2^t-1: over F_2, (1+Z)^m=prod_(j with binary bit1 of m)(1+Z^(2^j)), so all m+1 binomial coefficients are odd iff the binary digits of m are all ones.
+
+Moreover if any B_i or C had a third local ideal beyond its special pair in this full interval, choose that nonspecial assignment and keep all other blocks special. A same-quotient move cannot change that block: a nonzero adjustment of its single controlling parameter would be +/-1 on every original coordinate, requiring a complementary special assignment at the starting end. Hence the remaining special cube gives another FULL binomial run of order N-1 (fixing a B_i state or fixing the sum state C leads to the level count for the other bits). Both N and N-1 would have to be of the form 2^t-1, impossible for N>=4. All blocks must therefore have exactly two ideal assignments, which forces each to consist of a single original vertex (prefixes of a linear extension of a k-element poset give at least k+1 ideals). Positive weights then force these N incomparable active vertices to have exactly equal numerical weights: the kernel relation changes a B_i and C with opposite signs and zero weighted sum. Its V is exactly the sum-zero plane on these vertices, apart from independent exterior directions. In an odd profile there cannot be free exterior pivots at the high witness, so d=n and no such exterior directions remain.
+
+Conversely in this singleton-block case, for each fixed exterior indicator context, the allowed choices on the N active incomparable vertices are a cube with some bits forced. If m bits remain free, the entire local quotient histogram is the binomial row m. Thus odd fibers globally are equivalent to every nonempty exterior context having m of form 2^r-1 (including zero). For n=3..7 the central single-sum high branch could pass parity only at n=6,N=7, e.g. seven isolated equal weights with raw binomial multiplicities; the endpoint inequality above excludes that last case for an all-unit normalized coefficient profile regardless of fractional primitive depths. This clarifies the distinction between all-odd counts and actual unit coefficients.
+
+Consequently in positive normalized ternary all-unit profiles, in addition to §35's rank>=8 half-cap, the exceptional high raw count35 for d=6 is impossible by the mandatory single-sum structure of §32. The published large section spectrum and parity now leave only 2^5+1=33 above half at rank6; whether that remaining dyadic case can occur is not determined here. All transfers require actual quotient/exponent compatibility and positive shifts in the canonical §17.131 extraction; no arbitrary-weight cost lower bound or numerical carrying assertion is implied.
+
+**Exact controls.** Independently formed 705 disjoint sign-subposet fixtures on n=3..7 pivot groups plus the common sum group (actual positive conserved weights all ones, with signed group total1 and sum group total-1), with singleton and extra signed coordinates and random within-sign forest edges. Exhaustive exact quotient grouping gave 101,888 nonempty fibers. All odd-count classification tests matched, including all 28 all-odd cases and explicit parity tests for binomial rows m=0..15. In a separate 500-fixture run assigned arbitrary signed integer exponent slopes to original coordinates with bases3,5,15 and checked fiber membership and affine product weights on every special assignment (49,600 labels). The binomial-run coefficient counts and the exact power-cleared AM-GM inequality c_k^N>=binom(N,k)^N U^(N-k) W^k matched all3,500 progression levels. Replay code below uses exact arbitrary integers; the proofs are independent of this finite range.
+
+```javascript
+console.log((()=>{
+let s=5139721;function rnd(n){s=(Math.imul(s,1664525)+1013904223)>>>0;return (s>>>8)%n}
+let tests=0,allodd=0,bins=0,contextChecks=0;
+function test(n,sizes){let rows=[],p=[],blocks=[];for(let i=0;i<=n;i++){let sign=i<n?1:-1,start=rows.length,L=[];for(let j=0;j<sizes[i];j++){let v=j===0?sign:j%2===1?sign:-sign;let id=rows.length;rows.push({i,sign:v});let ps=L.filter(k=>rows[k].sign===v);p.push(ps.length&&rnd(2)?ps[rnd(ps.length)]:-1);L.push(id)}blocks.push(L)}
+let G=new Map();function walk(i,x){if(i===rows.length){let t=blocks.map(L=>rows[L[0]].sign===1?x[L[0]]:1-x[L[0]]);let z=rows.map(({i,sign},j)=>x[j]-sign*(i===n?t.slice(0,n).reduce((a,b)=>a+b,0):t[i])).join(",");G.set(z,(G.get(z)||0)+1);return}x.push(0);walk(i+1,x);x.pop();if(p[i]<0||x[p[i]]===1){x.push(1);walk(i+1,x);x.pop()}}walk(0,[]);let odd=[...G.values()].every(k=>k%2);let expected=sizes.every(x=>x===1)&&((n+2)&(n+1))===0;if(odd!==expected)throw Error(JSON.stringify({n,sizes,odd,expected}));tests++;bins+=G.size;if(odd)allodd++}
+for(let n=3;n<=7;n++){test(n,Array(n+1).fill(1));for(let j=0;j<140;j++){let a=Array(n+1).fill(1);for(let k=0;k<rnd(4);k++)a[rnd(n+1)]+=2;test(n,a)}}
+for(let m=0;m<=15;m++){let C=[1];for(let i=1;i<=m;i++){let A=Array(C.length+1).fill(0);C.forEach((x,j)=>{A[j]+=x;A[j+1]+=x});C=A}if(C.every(x=>x%2)!==(((m+1)&m)===0))throw Error("binom");contextChecks++}
+return{tests,allodd,bins,contextChecks}
+})());
+```
+```javascript
+console.log((()=>{
+let s=1428191;function rnd(n){s=(Math.imul(s,1664525)+1013904223)>>>0;return (s>>>8)%n}
+let fixtures=0,levels=0,inequalities=0,terms=0;
+for(let n=3;n<=7;n++)for(let rep=0;rep<100;rep++){let sizes=Array(n+1).fill(1);for(let q=0;q<rnd(3);q++)sizes[rnd(n+1)]+=2;let rows=[],p=[],blocks=[];for(let i=0;i<=n;i++){let sign=i<n?1:-1,L=[];for(let j=0;j<sizes[i];j++){let v=j===0?sign:j%2===1?sign:-sign;rows.push({i,sign:v});let id=rows.length-1,ps=L.filter(k=>rows[k].sign===v);p.push(ps.length&&rnd(2)?ps[rnd(ps.length)]:-1);L.push(id)}blocks.push(L)}
+let z=rows.map(()=>rnd(9)-4),shift=-z.reduce((a,v)=>a+Math.min(0,v),0),B=[3n,5n,15n][rnd(3)];function key(x){let t=blocks.map(L=>rows[L[0]].sign===1?x[L[0]]:1-x[L[0]]),sum=t.slice(0,n).reduce((a,b)=>a+b,0);return rows.map(({i,sign},j)=>x[j]-sign*(i===n?sum:t[i])).join(",")}
+function val(x){return B**BigInt(shift+x.reduce((a,v,i)=>a+v*z[i],0))}
+let G=new Map();function walk(i,x){if(i===rows.length){let k=key(x),r=G.get(k)||[0,0n];r[0]++;r[1]+=val(x);G.set(k,r);return}x.push(0);walk(i+1,x);x.pop();if(p[i]<0||x[p[i]]===1){x.push(1);walk(i+1,x);x.pop()}}walk(0,[])
+let C=Array.from({length:n+2},()=>[0,0n,null]);for(let y=0;y<1<<(n+1);y++){let t=Array.from({length:n+1},(_,i)=>y>>i&1),k=t.slice(0,n).reduce((a,b)=>a+b,0)+t[n];t[n]=1-t[n];let x=rows.map(({i,sign})=>sign===1?t[i]:1-t[i]);let h=key(x),r=C[k];r[0]++;r[1]+=val(x);if(r[2]!==null&&r[2]!==h)throw Error("same level");r[2]=h;terms++}
+let U=C[0][1],V=C[n+1][1],N=n+1;if(new Set(C.map(a=>a[2])).size!==N+1)throw Error("distinct");
+for(let k=0;k<=N;k++){let r=C[k],g=G.get(r[2]);if(g[0]!==r[0]||g[1]!==r[1])throw Error("fiber");let lhs=r[1]**BigInt(N),rhs=BigInt(r[0])**BigInt(N)*U**BigInt(N-k)*V**BigInt(k);if(lhs<rhs)throw Error("amgm");levels++;inequalities++}fixtures++}
+return{fixtures,levels,inequalities,terms}
+})());
+```
