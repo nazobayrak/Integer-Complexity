@@ -4141,3 +4141,92 @@ The two census loops are finite over general reciprocal normalized states, not a
 Independently, for any prime p, a normalized nonconstant factor C of an almost-unit product with constant1/p has all positive coefficients unit by the Newton grid. At the least common atom s, C_s=1 and C_(2s) cannot be one by §66's boundary argument (which only needs coefficient cap1). If its positive skeleton is an antichain of size >=2 and the smallest positive weight s is repeated, 2s is occupied, contradiction. If s is unique, the ideal consisting of that root and its complementary ideal consisting of ALL other roots are each unique in their numerical fibers: for the complement, the omitted total is the unique minimum weight. Their formal coefficients are both one, while the empty coefficient is 1/p and full coefficient one. LSM (§42) on these disjoint ideals would require 1/p>=1. Thus NO depth-one pure factor has a positive antichain of size >=2, even with arbitrary hidden zero-frontier interactions. This applies also when the factor's constant is pure but its original tree is not zero-free.
 
 At L4 with a pure factor, c<1/3 forces exactly two of the four preceding reciprocals to be thirds (three would exhaust the unit constant), hence c>=1/9 and the pure factor has constant1/3. For the rank-six ternary tuples of §64, a pure antichain child is impossible by the preceding theorem, while any nonbinomial pure child opposite two antichain-two factors is excluded by §67 (at depth1). The only remaining pure L4 tuple mode has a chain-two pure factor with the complementary two- and three-positive antichains. The L3 all-active modes and L4 all-active/remaining pure mode are not yet closed. Overall D>=17 still applies. No unconditional increase of the global rank bound is asserted.
+
+
+## 69. Complete eleven-zero higher-arity exclusion by unique-depth prime-power allocation (31 December 2026)
+
+**Exact-state synthesis / pre-commit overlap at `2a9887e28ebb0e8044f030a1974da509ddb17317`.** Read THEORY.md, both topical indexes, canonical asymptotic §§17.140–148,159,165, ranked-residue windows, structural reconstruction, weighted normal form, state/feasibility §§28–32 and this packet §§60–68. Section 68 excludes arity-three L=2,L>=5 and L3 with a pure factor. The sharp parity envelopes in state §32 reduce all-active L3 to the single complement family 1/3-3^-d. The new **strict extension** closes that family and all L4 modes, then excludes every arity>=4 by general size/value bounds. The exact-state acceleration is that the reduced numerator fixes its depth when the factor constant is >1/3; no denominator composition or coefficient-row search is required. This is a general reciprocal forest theorem, not a fixed numerical integer-complexity target. [Sorenson–Webster](https://arxiv.org/abs/1509.00864) proves the first-13-prime-base strong pseudoprime threshold used for the bounded factorization replay; the arithmetic and forest deductions below are independent of that paper.
+
+### L3, three active factors: one scalar state, then no first row
+
+Use the notation of §68. With three all-active factors, L3 and z<=11, by state §32 the branch constant is c=1/3-3^-d, a=3^(d-1)-1, d>=3. The possible maximal active budgets (even;odd,odd) are
+```
+(1;2,5), (1;3,4), (3;2,3), (4;2,2).
+```
+The largest raw-count product is 2*3*17=102, so d<=52. At least two factors have value cap <=8/9 in all four allocations. If ANY factor is <=1/3, another is <=8/9 and the remaining one is strict subunit, hence c<8/27, contrary to d>=3. Consequently every factor constant u_i/3^h_i lies strictly in (1/3,1). Its reduced numerator u_i determines the unique depth h_i=min{h:3^h>u_i}. Also each factor has nonpure numerator >1; pairwise coprimality permits assigning each entire prime power of a to exactly one factor, the two-power to the even factor. Use the table from state §32 and §17.147:
+```
+parity/budget    raw/digit cap    value cap
+even1                2              2/3
+even3                4              8/9
+even4                6             26/27
+odd2                 3              7/9
+odd3                 5              7/9
+odd4                 9             25/27
+odd5                17             79/81
+```
+For each d=3..52 factor a, allocate its prime powers, identify the two odd factors up to exchange, reject empty groups, compute the unique h_i and require their sum d, then require the digit-mass and value caps for some one of the four budget allocations (allow either order of odd groups). This is exhaustive; it relaxes actual constant-tree existence rather than assuming it.
+
+The entire census consists of 50 complement numerators, 95,503 ordered-even/unordered-odd nonempty coprime allocations, 49,567 with correct depth sum, and exactly ONE passing the relaxed parity-conditioned price caps:
+```
+d=7, a=728, (u1,u2,u3)=(8,7,13), (h1,h2,h3)=(2,2,3).
+```
+At the least positive support exponent, the scaled boundary row is 91x+104y+56z=729 with positive bounds x,y<=3,z<=9. Reducing modulo7 gives 6y=1 mod7, hence y=6 mod7, impossible. All L3 modes are now closed at this zero budget.
+
+### L4, pure or all active
+
+If there is a pure factor, §68 already shows its constant is1/3 and the outer constant has exactly two preceding thirds: c=1/3-3^-j-3^-d, 2<=j<=d. Put P=3c, the product of the other two constants. The pure depth-one factor has unit first coefficient, so P>=2/3 by the first boundary equation and the coefficient cap of the other product. The other children have odd numerators and available total active budget<=7; their maximal allocations are (2,5),(3,4), giving P<=(7/9)(79/81)<7/9. But if j=2 then P=2/3-3^(1-d)<2/3, and if j>=3 then P>=7/9. Both impossible. This eliminates ALL pure L4 modes, including the chain-two case left by §68, without shape assumptions.
+
+With all three factors active, parity is odd, budget<=7, so allocations are dominated by (2,2,3), raw product cap45 and d<=24. Every factor has constant<=7/9; thus c<=(7/9)^3. No preceding thirds would give c>=5/9, impossible. Exactly one preceding third requires exactly two further tokens of 1/9 and one smaller: if all three 1/9 then c=1/3 is a pure constant (excluded by §17.141), and if at most one 1/9 then c>=13/27>(7/9)^3. Therefore the only families to enumerate are
+```
+one third: c=4/9-3^-d, a=4*3^(d-2)-1, d>=3;
+two thirds: c=1/3-3^-j-3^-d, a=3^(d-1)-3^(d-j)-1, 2<=j<=d.
+```
+The pure d=2 two-third case is excluded. If any factor <=1/3 then c<=49/243. The only surviving displayed nonpure complement below that cap is c=5/27 (d=3), whose three positive depths would all be one. Odd numerators at depth one are all1, contradicting all nonpure. Thus again all factors >1/3, and reduced numerator uniquely determines depth. Enumerate d=3..24 and the displayed families. Sort all three allocated nonempty odd groups to avoid exchange duplicates. Require depth sum d, all value caps<=7/9, all canonical digit masses<=5 and at least two <=3. Of 297 reduced complement numerators, 384 nonempty coprime unordered allocations, 176 correct-depth allocations, ZERO pass these caps. Thus L4 is closed.
+
+### Reproducible exact-state replay and guards
+
+Only ordinary integer arithmetic is used. For both families the program factors each candidate numerator (greatest <=3^51-1<3317044064679887385961981). Test prime factors with the 13 first prime bases 2,3,5,7,11,13,17,19,23,29,31,37,41 by the cited threshold. Pollard-rho is only a divisor discovery routine: for c=1,2,... start x=y=2 and iterate f(t)=t²+c mod n, x=f(x), y=f(f(y)), gcd(x-y,n). If n itself or iteration cutoff300000 occurs, change c. Every returned proper divisor is checked by exact divisibility and split recursively, and every terminal factor checked by the guarded test. Previously certified primes can be reused for trial divisions. Verify product of prime factors equals a, and group their powers before allocation. ALL 347 numerators were fully factored/verified; there were no timeout exclusions. A slower exhaustive trial-division replacement for the factorization step gives exactly the same mathematical census. In particular allocation completeness uses pairwise coprimality of reduced numerators, not a squarefree assumption.
+
+Core replay (pseudocode, bigint operations):
+```
+for family in [L3,L4]:
+  for (d,a) in the complement lists above:
+    powers = factor_into_distinct_prime_powers(a)  # checked product
+    seen = {}
+    for assignment in {0,1,2}^len(powers):
+      if L3 and the even power is not assigned 0: continue
+      u = products_by_group(assignment,powers)
+      if min(u)==1: continue
+      if L3: sort only u[1:]; else: sort u
+      if u in seen: continue
+      seen.add(u); countAllocation++
+      h = [least h with 3^h>v for v in u]
+      if sum(h)!=d: continue
+      countDepth++
+      if L3:
+        if not any parity_digit_value_caps_match(u,h,Z)
+          for Z in [(1,2,5),(1,3,4),(3,2,3),(4,2,2)]
+          allowing exchange of the odd sizes: continue
+      else:
+        m = ternary_digit_masses(u)
+        if max(m)>5 or count(m<=3)<2: continue
+        if any 9*u_i>7*3^h_i: continue
+      countPrice++
+      # coefficient row unique in its bounded box if it exists
+      w = [a/u_i for each i]
+      x = [(3^(d-1)*inverse(w_i mod u_i,u_i)) mod u_i for each i]
+      if any x_i==0 or x_i>3^(h_i-1): continue
+      if dot(w,x)!=3^(d-1): continue
+      countFirst++
+```
+The unique bound-box test uses u_i>3^(h_i-1), which is why the >1/3 constant proof matters. There is no unresolved row: L3 gives one price row and zero first rows; L4 gives no price rows. This is a general exact algorithmic reduction for first-coefficient constraints whenever factor constants lie in (1/p,1), independent of the forest realization.
+
+### Higher arity k>=4
+
+There is at most one pure factor, by §68. For L>=6 the remaining budget<=5 is insufficient for at least three active odd factors (even L), or one even and two odd factors (odd L>=7). At L2 all factors active, at least four odd factors and budget9 imply at least three of size<=3; product <(7/9)^3<5/9. At L3 with all active, only k4 and allocation (even1;odd2,odd2,odd<=3) is possible. Product <=(2/3)(7/9)^3=686/2187<26/81. Yet c<1/3 would force two preceding thirds and c=1/3-3^-d>=26/81 since d>=4. With a pure factor at L3, pure constant1/3 and the other product P=1-3^(1-d)>=26/27 require all other children strictly exceeding26/27, at least five active zeros each, impossible. At L4 all active k4 already requires eight zeros; with a pure factor, the three odd children have at most seven in total, so each <=7/9 and their product <2/3, contrary to the pure first-row condition above. At L5 all-active k>=4 needs >=7 zeros, exceeding six. With a pure child, only k4, active sizes dominated by (1,2,3), is possible. At the least positive coefficient, the sum of complementary constant products is bounded by
+```
+(2/3)(7/9)^2+(1/3)[(7/9)^2+2(2/3)(7/9)]=77/81<1.
+```
+This contradicts a unit coefficient. All arity>=4 therefore also closed.
+
+**Conclusion.** Any genuinely improving exposed reciprocal ternary branch with at most eleven zero vertices MUST be binary. This eliminates the entire three-factor part (three of the nineteen one-dimensional rank-six tuples in §64) of the last rank-seventeen frontier: only the sixteen binary tuples remain when z=11,d_+=6. It also excludes higher arities for all larger positive ranks at this zero budget. It does NOT eliminate all binary rank-six shapes, so the previously proved global D>=17 remains unchanged.
