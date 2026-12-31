@@ -4592,3 +4592,53 @@ first x=(1,9,4), second y=(0,2,1), R=2187.
 For a general three-factor product the nonmultiple-support criterion extends §17.18: if t is the least nonmultiple of least positive exponent s, all contributions at t from previous positive indices are absent, hence first row x. At s+t only two distinct-factor positive indices s,t can contribute (three positive terms involving t require >=t+2s; prior multiples cannot sum to s+t). Their cross equals twice the first cross sum C=sum_(i<j)x_i x_j u_k. If R-6C<0 no such t can exist. Here C=643, R-6C<0, so every support lies on sZ. At lattice index3 the pair endpoint sum is163, triple term36, residual2187-3*163-9*36=1374; unique row(0,8,13). At4s, pair convolution sum989 and triple convolution17 give residual2187-3*989-9*17=-933, impossible. This closes L7. All exact counts can be reproduced by digit-vector recursion with the budget parity and prime-power allocations above; no probabilistic factorization or unsupported coefficient-state assumption is used.
 
 **Frontier consequence.** For z=12,d_+=6 the only arity-three shapes are still the three tuples of §64. They now require L in {3,4,5}; L3 and L4 cannot contain a pure child, and L4 must have one or two preceding thirds. All L2 and L>=6 arity-three modes are gone, independent of these positive shapes. Binary witnesses at twelve zeros and arity-three L3–5 are not yet resolved. Global D>=18 is unchanged.
+
+
+## 76. Twelve-zero length-four triple exclusion by exact prime-power and coefficient census (31 December 2026)
+
+**Literature synthesis / existing-idea audit at `32ccc74f3c1dfe69171375cc7ffc961bb4087056`.** Read THEORY.md, both topical indexes, this packet §§60–75, canonical asymptotic §§17.140–148,159,165, state/feasibility §§28–32, sparse-digit chambers, fixed-defect rank shells, and the ternary-digit/structural-reconstruction maps. Section 75 has already excluded pure L4 triples and supplied the all-active cap, but leaves one or two preceding thirds open. The eleven-zero L4 exclusions do not prove this twelve-zero case. This is a strict extension, using the same canonical structural machinery, with complete exact finite replay. Altman's [Representing Numbers of Bounded Defect](https://arxiv.org/abs/1603.06122) gives a finite low-defect polynomial representation of bounded intrinsic defects; Altman–Arias de Reyna [Stability and self-similarity](https://arxiv.org/abs/2111.00671) treats substantial low-defect polynomials and their eventual generic evaluations. Neither statement alone provides the collision-rank-specific reciprocal coefficient exclusion here. We use the normalized supplied forest hypotheses rather than identifying all bounded-defect integers with this restricted reciprocal family.
+
+**Theorem.** No genuine three-factor almost-unit normalized ternary reciprocal branch with four preceding unary zero roots and at most twelve zero vertices exists. This is independent of its positive-skeleton shape.
+
+Proof. The pure case is §75. Let the remaining all-active factors have reduced constants u_i/3^(h_i), pairwise coprime odd u_i>1 and sum h_i=d. Their active budgets are dominated by permutations of (2,2,4) or (2,3,3). By state §32, the pairs (raw-token cap, subunit value cap) are (3,7/9),(5,7/9),(9,25/27) at odd sizes 2,3,4. Their product c=a/3^d has c<=1225/2187. The raw-token cap M<=81 implies d<=floor((M+4-1)/2)=42 by the complement digit identity in §17.147. The reduced complement b=3^d-a has nonzero units digit, canonical ternary mass 2 or 4, and a>1. Enumerating this relaxed set gives 1,720 complements, so it is harmless to include a complement with additional representations not attainable by exactly four outer reciprocals.
+
+For each a factor it into prime powers, allocate these intact among three nonempty groups (coprime reduced numerators), sort the three numerators, then enumerate every positive ordered depth composition h1+h2+h3=d. Impose the two alternative raw/value budget allocations including product digit mass bound 81 or75. Each factor must be strict subunit and the first-coefficient necessary sum <= its upper bound, yielding c1*c2+c1*c3+c2*c3>=1. Seven rows remain:
+```
+d    u1,u2,u3          h1,h2,h3
+8    5,19,23           2,3,3
+10   7,23,163          2,3,5
+11   5,19,619          2,3,6
+12   5,7,5059          2,2,8
+13   19,29,643         3,4,6
+15   19,55,4577        3,4,8
+15   5,19,50347        2,3,10
+```
+By common least positive exponent s (§17.165), the coefficient row is sum_i (a/u_i)x_i=3^(d-1) with 1<=x_i<=3^(h_i-1). Only the final line admits a row, namely x=(3,1,17489). At 2s the cross terms are compulsory; C=3*1*50347+3*17489*19+1*17489*5=1235359. The remaining row has right side 4782969-3*C=1076892 and nonnegative variables. Reducing modulo5 requires x1 congruent4 modulo5, while its box upper endpoint is3. Contradiction. Thus even this relaxed constant/row census is empty.
+
+**Exact replay specification.** The following is sufficient to reproduce all counts without a heuristic pruning assumption. All integer operations are exact; primality was checked using Sorenson–Webster's proved [first thirteen prime-base threshold](https://arxiv.org/abs/1509.00864), 3317044064679887385961981, which strictly exceeds 3^42. The bases are 2,3,5,7,11,13,17,19,23,29,31,37,41 (separate small-prime divisibility checks). Pollard rho was used only to discover divisors; every returned split, primality claim and reconstructed product was checked. Exact trial division is an alternative, not required for speed.
+```
+counts = [0,0,0,0,0] # allocations, price, price+sum, first, second
+for d in 3..42:
+  for b in all d-digit ternary words with digit sum in {2,4} and b%3!=0:
+    a=3^d-b
+    if a<=1 or 2187*a>1225*3^d or s3(a)>81: continue
+    for distinct sorted u=(u1,u2,u3) from assignments of whole prime powers of a
+        to 3 nonempty bins:
+      counts[0]++
+      for h positive ordered composition of d into 3 parts:
+        if any ui>=3^hi: continue
+        if not any permutation z of (2,2,4) or (2,3,3) with:
+            s3(a)<=prod raw(zi), s3(ui)<=raw(zi),
+            ui/3^hi <= cap(zi) for all i: continue
+        counts[1]++
+        if u1*u2*3^h3+u1*u3*3^h2+u2*u3*3^h1<3^d: continue
+        counts[2]++
+        x=row(a,u,h,3^(d-1),1)
+        if x is absent: continue
+        counts[3]++
+        C=x1*x2*u3+x1*x3*u2+x2*x3*u1
+        if row(a,u,h,3^(d-1)-3*C,0) exists: counts[4]++
+```
+For row(A,u,h,R,lo), reject negative R. At most one ui<=3^(hi-1) by the first-sum cap (if two constants <=1/3, pair sum<7/9). For every other i solve xi=(R*(A/ui)^(-1)) mod ui, choose the least nonnegative representative, and reject unless lo<=xi<=3^(hi-1)<ui. Subtract these contributions. If one variable remains it is fixed by exact division; otherwise residual must vanish. This is valid for both rows, even when second-row support is absent in some factors. Measured counts [9842,7,7,1,0]. The complement count is 2d-2 at each depth d=3..42. All seven explicit candidate rows and the lone first row were inspected separately.
+
+**Frontier.** With §75 this leaves only L3 or L5 for arity three at twelve zeros (L3 all-active; L5 pure/all-active); binary modes are unchanged. Global D>=18 remains the proved necessary rank. The finite census is a general structural theorem about the normalized ternary grammar and not fixed-exponent solving or an intrinsic integer-complexity lower bound outside the stated model.
