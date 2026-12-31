@@ -722,3 +722,82 @@ For any fixed real 1<A<B and block multisets of §12, write S_i(A)=sum_(e in E_i
 In particular for declared block prices lambda_i S_i(A), lambda_i>0, the minimum of sum lambda_i exp(x_i) over x_i>=log(s_i) and sum_(i in I)x_i>=log R_{B,A}(P_I,T_I) is a convex lower relaxation of total leaf price. The all-block constraint alone gives p*(prod lambda_i * R_{B,A}(P,T))^(1/p) by AM-GM. Unlike the linear price mean proof, this exponential transfer is exact at the moment-factorization step; the relaxation in real x need not be a realizable block factorization. For A=B it reduces to a value constraint; A>B violates the monotone-carry-price condition and the greedy formula is no longer justified. A supplied gate fee can be added at fixed signature. No automatic assertion about ordinary literal-one complexity follows.
 
 **Exact controls.** For period menus (2),(3),(2,3),(3,2),(2,5,3),(4,2,5), t=1..25, compared greedy weighted cost to an independent memoized recurrence selecting q_e>=max(1,lower) (zero gaps can be omitted in constant radix but for variable radix the tested recurrence is restricted to positive entries until termination; the general proof above covers zeros). For weights e,e^2,2^e,floor(e/2), all 600 cost comparisons and 406 adjacent lower-requirement checks matched. Separately 360 layered finite-horizon profile comparisons (same menus, t=1..15, positions through t+2) permitting arbitrary intermediate zeros all matched, supporting the zero-gap case. In the common-radix raw-token DP, B=2..4,T=1..5, d at the margin threshold, +1,+2, tested phi=e+2 and, for B>=3, phi=2^e and e^2, using exact integer arithmetic. All 105 minima matched the nonlinear formula. Replay the abstract recurrence via enumerating positive q from max(1,lower) to t, charge w_e*q, recurse with residual t-q and lower floor(q/B_(e+1)); base t=0 feasible iff lower=0. The raw-token recurrence independently charges a*phi(e) on each transition as in §13. The boxed monotone-carry-price theorem includes arbitrary zeros and weights by its general dominance proof, not by induction on only the tested menus.
+
+
+## 17. Exact prescribed-digit carry optimization, including sparse long gaps (31 December 2026)
+
+**Overlap audit at `6288a30a94322ef4073d3a47fa7fdcdb2001587f`.** Checked THEORY.md, arithmetic-trees/index.md, gate §§12–16, state/feasibility §§24–27, structural divisibility/reconstruction, weighted normal-form README's sparse-token carry conservation and per-template inversion. Section 13 optimizes unconstrained final digit mass by numerical token-count DP; §§14–16 give sharp large-margin formulas and unconstrained profile dominance. The existing weighted sparse inversion handles a *fixed arithmetic template*, not a free multiset of raw power tokens. The following strictly extends the profile optimization to prescribed final digits, with no large-margin assumption, exact feasible carry intervals, polynomial bit-size dense algorithm and bounded-carry sparse evaluation. It is a relaxation for exponent-labelled arithmetic trees, not a solution of ordinary literal-one integer complexity at any fixed integer or exponent.
+
+### Exact feasibility and suffix intervals
+
+Fix common radix B>=2, c=B-1, positive final integer N with digits d_e in [0,c] at e=0,...,h, and d=sum d_e. Require exactly P raw tokens (unit powers of B) summing to N. A representation exists iff d<=P<=N and P≡d mod c. Indeed inverse carries each increase token population by c, and fully expanding every final token attains N copies at zero; any intermediate count in the progression occurs by stopping this expansion. The prescribed carry total is t=(P-d)/c.
+
+Let q_e be outgoing carries at position e, q_(-1)=0, q_h=0. The raw token counts are exactly a_e=d_e+Bq_e-q_(e-1). Thus feasibility for fixed digit vector means these are nonnegative and sum q_e=t. There is the sharp coordinate cap
+
+    U_e=floor(N/B^(e+1)),   U_h=0,
+    U_e=d_(e+1)+B U_(e+1).
+
+The cap follows by recursively applying the inequalities q_(e-1)<=d_e+Bq_e backwards from q_h=0. It is simultaneously attainable when all raw tokens are ones at zero. With incoming k=q_(e-1), the minimal permissible next count is
+
+    ell_e(k)=max(0,ceil((k-d_e)/B)).
+
+Fix any incoming k<=d_e+B U_e at the start of a suffix. Its minimum total carry mass is obtained by taking ell_e(k) then recursively ell_(e+1), etc.; its maximum is sum_(j>=e) U_j, independent of k. **Every integer between these two totals is feasible.** To prove the interval assertion start from the minimal suffix profile, which is componentwise least by monotonicity of ell. Repeatedly increase the latest position that is below its cap U by one. Its successor is already at its cap, so q_j+1<=U_j=d_(j+1)+B U_(j+1) stays feasible, and its predecessor constraint only becomes weaker. This reaches the all-cap profile by single increments, without changing the fixed incoming k. The terminal q_h=0 is enforced throughout.
+
+For a proposed q at e, define S_e(q) as the minimum *following* suffix mass (apply ell starting at e+1 with incoming q), and M_e=sum_(j>e)U_j as its maximum. S_e is nondecreasing. If the remaining total including e is T, the feasible interval for q is exactly
+
+    max(0,ell_e(k),T-M_e) <= q <= min(U_e,T),
+    q+S_e(q)<=T.                                               (1)
+
+The last inequality is monotone in q; thus maximization uses integer binary search. Given initial feasibility, the interval is nonempty.
+
+### Universal exact optimizer for fixed final digits
+
+Greedily choose the largest q satisfying (1), then decrement the remaining total and use q as incoming at the next position. This yields g. Its cumulative prefix masses dominate every feasible carry profile for these exact final digits and carry count. Hence g minimizes sum w_e q_e for **every** nondecreasing weight sequence w; it is uniquely forced if all consecutive weight jumps are strict, and equality with ties is exactly agreement of prefix totals at strict jumps.
+
+Proof (adapting §16 to the new digit caps). At each position e consider the adjusted minimum F_e(T) with incoming zero, fixed digit suffix, and weights w_j-w_e>=0. F_e is nondecreasing on its feasible mass interval 0..sum_(j>=e)U_j: from any nonzero profile decrement its first positive count, which does not violate its preceding nonnegativity constraint (incoming zero before it) and relaxes the following one. Its adjusted cost cannot increase. For first q and residual T'=T-q, the best suffix ignoring the incoming lower requirement has cost at least (w_(e+1)-w_e)T'+F_(e+1)(T'), a nondecreasing function of T'. Maximizing q among the feasible interval (1) minimizes this lower bound. For that chosen q, a feasible suffix with incoming q exists by the interval theorem. By backward induction on the finite remaining positions, the unconstrained greedy suffix (incoming zero) begins with the largest possible first entry, which is at least the first entry of this feasible suffix, so it also respects the stronger incoming lower requirement ell_(e+1)(q). Subsequent requirements are already enforced by its construction. Thus it attains the bound compatibly and completes the induction. Strict price jumps force the largest first q, recursively. Apply step weights zero through j and one afterwards for prefix dominance, and use summation by parts for the equality criterion. The argument permits negative weights because subtracting w_e on a prescribed total changes only a constant. It does not assume the unconstrained large-margin greedy sequence is feasible for the specified digits.
+
+**Cost consequences.** For raw exponent sum the price identity yields the exact optimum
+
+    sum e*d_e + c sum e*g_e - t.
+
+For a supplied position price phi(e) with nondecreasing carry weights B phi(e)-phi(e+1), its exact minimum is
+
+    sum d_e phi(e) + sum g_e*(B phi(e)-phi(e+1)).
+
+No packed-digit or large-margin hypothesis is needed: the final digits are prescribed. This holds for linear, suitable nonlinear, and multiple monotone-price coordinates simultaneously. Equality/uniqueness follows as above. It supplies an exact relaxed lower constraint for an arithmetic-block synthesis with requested final digit vector, without equating factor feasibility and arbitrary token feasibility.
+
+### Dense and sparse implementations
+
+For an ordinary dense radix input of length h+1 precompute U_e and suffix sums M_e. Each evaluation of S_e(q) uses at most h-e elementary updates; binary search over 0..min(U_e,T) has O(log(t+1)) steps per position. Thus the full carry profile and coefficients can be computed in O((h+1)^2 log(t+2)) integer arithmetic operations and O(h+1) stored integers of O(log(N+1)) bits (plus the specified price evaluation, if requested). This is polynomial in conventional input bit size even when P and the carry count are exponentially large in their own bit lengths.
+
+For a sparse final digit input, there is also an implementation avoiding scans across enormous zero gaps when t is numerically bounded. Any q_e>0 requires some occupied final digit at p>e within distance t: as long as the subsequent digits are zero, the recursion ell forces each outgoing count to stay at least one. Each such position consumes at least one unit of total t. Therefore only positions in the union of the length-t intervals [max(0,p-t),p-1] over occupied p can have positive carry counts. The q=0 case everywhere outside this union is forced, and the raw coefficients are supported on final digit positions, these active positions and their immediate successors.
+
+The suffix test can jump across an entire zero gap of length g. Starting with q>0 it produces ceil(q/B^i) after i zero positions, so its added minimal mass is exactly
+
+    g + sum_(i=1)^g floor((q-1)/B^i),
+
+and its last outgoing count is ceil(q/B^g). For q=0 the gap cost is zero. Evaluate the floor sum only until its terms vanish, and perform capped comparisons at t+1 to reject impossible long tails early. At each nonzero digit apply ell. For U_e and M_e only capped values up to t+1 matter, and sparse digit positions give
+
+    U_e=sum_(p>e) d_p B^(p-e-1),
+    M_e=sum_(p>e+1) d_p (B^(p-e-1)-1)/c.
+
+Compute these with saturated powers/geometric sums, not by constructing N. This also checks P<=N by a capped evaluation. For m occupied digit positions there are at most m*t active positions. Sorting them and applying (1) with gap-jumping gives an exact algorithm polynomial in m, numerical t, and bit lengths of the digit positions and radix, e.g. O(m^2 t log^2(t+2)) elementary bounded-integer calculations apart from sorting and output/price arithmetic. If a skipped gap follows a nonzero carry, the first skipped position must be able to absorb that incoming count; choosing via (1) guarantees feasibility, after which zero stays zero until the next active position. One can explicitly verify raw coefficients at all active positions and their successors. For t=0 just return the unchanged final digits. There is no claim that an explicit profile of length proportional to t can be returned in polynomial log(t) time on all sparse inputs.
+
+### Independent controls
+
+Exact greedy profiles checked for B=2..5, every N<=600 and every feasible token count P: all 371,206 reconstructions matched N, P and nonnegative raw coefficients. Independently enumerated sorted raw exponent multisets with P=1..7, exponents 0..5, B=2..4; restricted values below B^6 so all possible raw exponents were included. Compared both the exact exponent-sum and the increasing nonlinear-price minimum (phi=e^2 for B>=3, phi=e+1 for B=2). All 2,633 prescribed-output comparisons matched both minima. Dense versus sparse gap-jumping profiles matched in 800 mixed-digit random fixtures, and 200 synthetic long-gap inputs with one occupied position around 10^9 and t<=80 evaluated via the sparse representation, without expanding those integers or doing literal-one solving. In a one-digit long gap with t shorter than the gap length, the profile is a run of t ones immediately before the occupied position, independently validating the skip rule.
+
+Replay:
+```text
+digits=d_e; t=(P-sum d_e)/(B-1)
+U[e]=floor(N/B^(e+1)); M[e]=sum U[j] for j>e
+k=0
+for e=0..h:
+    S(q)=sum of subsequent iterates q<-max(0,ceil((q-d[j])/B))
+    g[e]=binary_search_max(0,min(U[e],t), lambda q:q+S(q)<=t)
+    assert g[e]>=max(0,ceil((k-d[e])/B),t-M[e])
+    a[e]=d[e]+B*g[e]-k
+    k=g[e]; t-=g[e]
+assert t==0 and k==0
+```
+Use the stated zero-gap identities and capped sparse sums instead of expanded N for sparse inputs. These controls test the general carry optimization and no fixed-exponent complexity certificates.
