@@ -555,3 +555,107 @@ Projected price replay rooted396, forest1564, divisor1116 memo entries, all prim
 For the first row both factors have s,2s,t,s+t strictly subunit and a separate leading unit, so the rank-six positive skeleton of seven vertices must split3+4. The three-vertex factor must be a chain-plus-singleton or antichain and satisfy the LSM inequality of saturated forest §80, u*gap>=3*x^2. First factor gives 19*4-3*8^2=-116<0, so second has three vertices. Its degree <=3s+t (chain-plus-singleton has the smaller bound max(3s,2s+t)). Newton homothety (§17.159) gives degree of A <=3/8*(3s+t)<s+t since t>s, contradicting occupied s+t. Thus the last candidate is impossible.
 
 **Frontier:** every thirteen-zero one-dimensional binary L4 case is closed at positive rank six. The only remaining rank-nineteen branches are binary outer lengths2 and3 at z=13,d_+=6. The global necessary barrier D>=19 remains unchanged; D>=20 requires both of these remaining modes. This proof does not claim an intrinsic complexity bound beyond the normalized witness hypotheses.
+
+
+## 11. Complete binary length-three exclusion through actual-shape carry bounds and independently certified sparse factors (31 December 2026)
+
+**Exact algorithm synthesis / overlap audit at `473442e612ddd47242c8632d9a07e01ba75451bb`.** Checked THEORY.md, both topical indexes, §§1–10 here, saturated forest §§64,71–72,80–83, asymptotic §§17.3,13,18,29,148,159,165, state/feasibility §§32–35, and structural-divisibility-and-reconstruction. The twelve-zero binary L3 proof is prior (§82); we extend to thirteen zeros by applying the exact carry-depth and one-carry star theorem (state §35), the actual raw-count partitions, and certified factorization only where it is complete. The scope is general normalized reciprocal-tree structure, not a fixed numerical integer-complexity target.
+
+### Pure and minimum even-one modes
+
+Pure L3 already excluded in §72 independently of zero budget. For an even numerator of digit mass2 the order argument of §72 likewise reduces to alpha=2/3, opposing numerator (3^k-1)/2 and k odd, or known small-depth cases. Active budget ten gives raw product cap 2*(1+2^8)=514 and depth d<=258, k<=257. For every odd k=17..257 run the exact first/second bounded row, L(R-6xy), and lattice recurrence as §82. All 121 have a unique first and second row, empty overlap and positive-cross failure, no gaps/truncations. Failure indices/counts: 4:61, 5:15, 6:30, 7:3, 8:8, 9:1, 10:1, 11:1, 14:1. Thus all canonical even mass2 cases can be discarded regardless of actual supplied active topology.
+
+### Common low/high screen
+
+For remaining active allocations use the six maximal groups
+```
+g=0 E3+O7; 1 E4+O6; 2 E5+O5; 3 E6+O4; 4 E7+O3; 5 E8+O2.
+even (raw,value) caps:
+(4,8/9),(6,26/27),(10,80/81),(18,728/729),(34,1-3^-17),(66,1-3^-33).
+```
+Use odd joint menus of saturated forest §81, and O7 menu §9 here. The respective raw products 260,198,170,162,170,198 yield d<=131,100,86,82,86,100. Enumerate b=3^d-a with nonzero ternary units digit, canonical mass1 or3, a>1 even. Test joint product mass s3(a)=2d+1-s3(b), product cap, A+B>=1, c=a/3^d>=min(A(1-A), B(1-B)), as §81. For d<=52, split a exactly into prime powers (even odd-part<=3^52/2 below verified threshold3317044064679887385961981); allocate whole prime powers to disjoint even/odd nonunit bins. Use first-sum's at-most-one-excess-depth rule as §10; discard even mass2; require individual menu caps and both coefficient rows.
+```
+low joint complements   allocations   cap/depth      first-sum   first   second
+3311                       46753           1106         1106        397     173
+```
+
+### High-depth shape-conditioned caps
+
+For d>=53 the product canonical mass is >=104. Complement c>26/81: for mass1 or3 and nonzero units digit at depth d, the largest strict complement is 2/3+3^-d, hence c>=1/3-3^-d. This bounds all small-factor catalogues below, since each strict subunit factor exceeds c.
+
+Before high factorization, replace the conservative odd cap by the following valid actual raw-count caps when paired with the indicated maximal even allocation. Every deduction uses canonical individual masses >=ceil(104/opposing raw cap), rounded up to the correct parity. Menus for smaller actual raw counts never need to be tightened to a cap for a different shape: explicitly consider the actual raw-count classes; those below the required canonical count are impossible.
+
+- g1 (E4+O6): odd canonical mass>=19. The complete actual raw possibilities at size six above17 are19,21,25,33 (state §33 partitions; e.g. [4,1], [2,2,1] for19; [3,1,1] for21; [2,1,1,1] for25; five singletons for33). Raw19 must be carry-free. In [4,1] its expanded form consists of outer primitive, two product tokens at depth>=2, and sixteen product tokens at depth>=4, giving value<=1/3+2/9+1/27=16/27. In [2,2,1] all product tokens have depth>=3, giving smaller cap4/9. Raw21 has at most one carry; product starts depth3 and has at most one new token at depth2, hence value<=5/9. Raw25 has at most three carries and product starts depth4; reaching depth2 would require four carries by state §35, so value<=4/9. Raw33 has at most seven carries and product starts depth5; reaching depth2 requires thirteen, hence cap4/9.
+- g2 (E5+O5): odd canonical mass>=11. Raw11 (child sizes3+1) is carry-free, outer primitive plus two product tokens at depth>=2 and eight at depth>=3. The packed eight have value<=1/9*(1-3^-4). Thus value<=485/729. Raw13 [2,1,1] has at most one carry and depth>=3 product, giving cap5/9; raw17 star [1,1,1,1] at most three carries and depth>=4 product so cap4/9.
+- g3 (E6+O4): odd canonical mass>=7. Raw7 carry-free product of a three-token and two-token child starts depth>=2; cap1/3+26/81=53/81. Raw9 star has at most one carry, and state §35 improves its cap to323/729 even with this carry.
+- g4 (E7+O3): odd canonical mass>=5 (3*34=102<104). Raw5 star carry-free, cap17/27 by state §34.
+- g0 and g5 retain original caps (left even mass4 for g0, right odd mass3 for g5).
+
+At d>=53 the original prepass leaves4042 unique complements; applying these necessary shape value caps and common prepass retains3703, with group visit counts1528,54,46,54,68,3672 respectively (visits overlap). The large high census is now concentrated in first and last groups, where there are only four or three canonical tokens on one side.
+
+### Factorization-free high paths for g0,g4,g5
+
+Generate direct small-factor catalogues, dedup by (h,u), requiring positive reduced u<3^h, correct digit mass, value>26/81. In g0 (even mass4) and g5 (odd mass3), at least one third is required: with all depths>=2 the packed maximum is <=8/27. In g4 (odd mass5) all raw tokens of the two-singleton fork survive. Use the exact families:
+```
+g0: h<=129, u=3^(h-1)+3^(h-j)+3^(h-l)+1, 1<=j<=l<=h;
+g5: h<=98, u=3^(h-1)+3^(h-j)+1, 1<=j<=h;
+g4: t>=2, 0<=r<=s, b>=1, h=max(b,t+r+s)<=84,
+    u=3^(h-b)+3^(h-t)+3^(h-t-r)+3^(h-t-s)+3^(h-t-r-s).
+```
+Catalogues have365888,4850,50184 states respectively. For each eligible complement and group, let chosen small factor be u, opposing depth k=d-h>=2. Filter by both cap on u and u/3^h>=max(1-B,c/B), with B opposing cap (one exact eligible menu suffices); require a<u3^k, test a%u=0, gcd(u,a/u)=1, opposite nonunit, individual and product canonical masses, opposite value cap, first-sum, and first and second bounded rows. Discard even canonical mass2. For fast exact comparison, sort each catalogue by u*3^(H-h) on common depth H; stop below the minimum required lower bound across eligible menus. The counts are:
+```
+group  cap/division inputs  divisible  gcd+digit+cap  first-sum  first  second
+0          198138              684         83           83        33     16
+4          525860               39         19           19         3      1
+5          273839              957        253          253       118     60
+```
+No large numerator factorization is needed for these three groups.
+
+### Certified high factorization and two residual direct paths for g1,g2,g3
+
+The union of remaining high complements applicable to these three groups contains76 distinct a. Trial division and bounded Pollard rho plus algebraic gcds with 3^j-1, j<=100, complete67 factorizations. Exact primality for large candidates is by Pocklington, not extrapolation of the thirteen-base threshold. Seven unknown composites belong to the single family a=3^(d-1)-1, d=60,68,74,80,86,90,98. The [Cunningham Project main tables of November 29, 2026](https://homes.cerias.purdue.edu/~ssw/cun/pmain1126a.txt), table 3-, supply candidate factors for these seven family members; none is accepted merely on authority. Divide exactly, multiply back, and prove primality of every factor as follows. The certified factor counts including multiplicity over all74 completed factorizations are590; every factor below threshold is independently tested by the proved thirteen-base criterion. For the eight larger primes, the following certificates give the full factorization F=n-1 and one Pocklington witness per distinct prime q|F. For every witness a, verified a^(n-1)=1 mod n, gcd(a^((n-1)/q)-1,n)=1, F^2>n, each q prime by the stated threshold. This is sufficient independently of the source:
+```
+48325533829475836199606057 : 2*2*2*23*1289*1435139*141975024803929 ; witnesses 2->3,23->2,1289->2,1435139->2,141975024803929->2
+52152966469726115193443723 : 2*17*191969*7990408756212494357 ; witnesses 2->2,17->2,191969->2,7990408756212494357->2
+3754733257489862401973357979128773 : 2*2*3*11*11*61*71*547*1093*2664097031*374857981681 ; witnesses 2->2,3->5,11->2,61->2,71->2,547->2,1093->2,2664097031->2,374857981681->2
+3745603812007166116831643 : 2*7*13*853*6037*3996503920492271 ; witnesses 2->2,7->2,13->2,853->2,6037->2,3996503920492271->2
+26273701844015319144827917 : 2*2*3*31*89*769*207169*4981237066807 ; witnesses 2->2,3->2,31->2,89->2,769->2,207169->2,4981237066807->2
+78958087694609321439660131899631 : 2*5*19*79*6917*760498135401509315602139 ; witnesses 2->7,5->2,19->3,79->2,6917->2,760498135401509315602139->2
+5042939439565996049162197 : 2*2*3*3*17*89*72919087*1269699947531 ; witnesses 2->2,3->2,17->2,89->2,72919087->2,1269699947531->2
+48845962828028421155731228333 : 2*2*3*7*7*31*97*27625994464180190188727 ; witnesses 2->2,3->2,7->2,31->2,97->2,27625994464180190188727->2
+```
+The two still-unfactored complements (d=61,64) apply only to g3 among the residual groups, with c>4/9 and odd raw7, canonical mass7 (carry-free). The O4 raw7 form is as §10, outer primitive plus three-token and two-token child product. Its outer primitive must be at depth1: otherwise value<=1/9+26/81<4/9. The product earliest depth must be2: otherwise <=1/3+26/243<4/9. Thus both child minima are1, and all candidates are
+```
+h=q+r<=d-2, u=3^(h-1)+(3^(q-1)+3^(q-p)+1)(3^(r-1)+1),
+1<=p<=q, 1<=r, mass7, strict reduced u, u/3^h>4/9.
+```
+Exact divisibility gives zero states for both complements. This closes the two guarded instances without an assumption that their residual composites were prime.
+
+For all74 factored a, allocate indivisible prime powers to even/odd bins as in low case, test both possible excess-depth placements, apply tightened group-menu caps and first-sum/both rows. Counts:71534 allocations,43 individual-state passes,43 first-sum,10 first rows,2 second rows. Both are subsequently excluded by the common recurrence (one duplicates a direct group state). All high cases are completely covered; no unknown factorization is counted as failure.
+
+### Complete 252-row common recurrence and final shape contradictions
+
+There are 173 low,77 direct high and2 factored high second-row occurrences (duplicates harmless). Apply known denominator exclusions as §10, then its sharper first-nonmultiple overlap lemma, then the general third-row interval. Counts prior depth3, symmetric small class2, equal depth1, positive-cross lattice failures206, interval failures4, nonlattice36. The sharper overlap criterion closed35 nonempty alternate rows before forced lattice contradictions; no zero-cross gap or truncation.
+
+29 nonlattice rows are the symmetric u=3^h-1,v=2*3^h+1,k=h+1, h=5..33. Their forced lattice recurrences all fail with positive cross, at successive indices:
+```
+7,8,9,9,10,11,12,13,14,17,18,18,19,20,21,22,23,25,26,27,27,27,28,29,30,31,32,34,35
+```
+The rank-six proof of saturated forest §72, extended to all h>=5 by §82, uses only the displayed diagonal congruences, M=3^(h-1) divisible by9, and the first nonmultiple state; it applies to every one of these rows. Alternatively the five positive occupied positions and negative LSM of both size-three possibilities as §80 already give the contradiction.
+
+The seven other rows:
+```
+h,k   u,v                               first                             second                             gap
+8,6   5828,547                          2041,82                           1219,73                            397,64
+13,8  1363886,5113                      515227,625                        310282,685                         105337,745
+4,21  80,7017153607                     23,1512937544                     15,909744273                        7,306551002
+19,13 990074606,1247731                 77484095,526217                   56477298,429144                     35470501,332071
+34,2  14294727171141836,7               3063155822388005,2                2479697570504263,1                 1896239318620521,0
+58,2  4037253028386652403702627036,7    865125719280775671051365285,2      700339821095346867821998903,1      535553922909918064592632521,0
+61,3  120480134045351315251152596516,19 28534768589688469401588774413,5    18689439076287184637297910036,3    8844109562885899873007045659,1
+```
+For first five rows run §71 exact A/F price with parity-specific raw caps, even factor budget<=8, remaining odd budget10-p. Prices respectively (8,none<=2),(8,none<=2),(5,5),(7,none<=3),(none<=8). All divisor guards completed, 4528 rooted,32877 forest,26850 divisor memo entries. The one surviving price row and the last high row both have positive gap entries and both LSM signs negative; five occupied positive slots in each require rank split3+4 and violate §80 irrespective of size-three orientation.
+
+For the remaining (58,2) row, even numerator digit mass exactly60, constant4037253028386652403702627036 / 3^58 > 2/3+64/729 (exact integer inequality). Even8 raw possibilities other than unary on odd7 are partitions 5+2,4+3,3+2+2 with raw caps52,46,46. (An active one-zero child is even so cannot contribute to an even root.) Unary on odd7 gives raw<=50 except for six-singleton raw65 odd child, by §9's partition menu. Thus mass60 forces the latter topology with total raw66: two outer reciprocal primitives plus scaled product of six two-token singleton factors. Its value is <=2/3+(2/3)^6=2/3+64/729, contradiction. This avoids any intermediate factor guard at depth58.
+
+**Frontier.** The binary L3 mode at thirteen zeros and positive rank six is entirely closed. Only one-dimensional binary L2 at z=13,d_+=6 remains at D=19. The global proved necessary bound is still D>=19; D>=20 is now equivalent to closing this final branch under the normalized witness hypotheses.
