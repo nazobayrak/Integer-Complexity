@@ -1122,3 +1122,64 @@ return {ct,skip,rank,partial,reschecks};
 ```
 
 **Open dependency.** Finding or certifying the true collision span from arbitrary binary weights is not supplied by this algorithm. Neither the residue histogram nor its total-mass moments recover the order of collision positions along the exponent axis. The algorithm can nevertheless classify every collision-size obstruction on a source-pinned symbolic relation chamber, generalizing the rank-one and rank-two cases and avoiding the independent-block approximation.
+
+
+## 25. Positive rank-two forest half-mass barrier and equality classification (31 December 2026)
+
+**Bounds synthesis and overlap audit at `7e6101f23834a724095e7ddfc5e39af056763889`.** Checked THEORY.md, both topical indexes, this note §§8–24, cube-first-collision-and-reflection, sparse-digit-chambers-and-cube-rigidity, fixed-defect-rank-shells, canonical ternary digit map, weighted normal form, gate-count theory and canonical asymptotic polynomial proof §§17.131–132,18–19. Section 9 already establishes the two/three-group classification and the exact half-mass result in the **full cube/antichain**. Section 10 treats gap-free antichains; §§20–21 classify the zero-containing rank-two separated forest, and §24 computes arbitrary fixed-rank multiplicities without classifying their extremizers. The strict extension below is a universal multiplicity inequality for **all positive posets** of actual collision rank two, plus the sharp half-mass barrier and complete equality structure in the no-double/no-quadruple stratum of arbitrary forests. The two/three-group reduction is reused, not a new cube-section theorem. Primary mathematical background: [Melo–Winter (2019)](https://arxiv.org/abs/1712.01763) for affine cube sections and [Stanley (1986)](https://math.mit.edu/~rstan/pubs/pubfiles/66.pdf) for order ideals. Neither reference is asserted to contain the following positive-poset inequality.
+
+### A sharp histogram inequality
+
+Let P be any finite poset with strictly positive integer weights w. Let J(P) be its ideals and V be the rational span of actual equal-weight differences of their binary indicators. Assume dim V=2. Write N_s for the number of weight fibers of cardinality s (1<=s<=4 by §8). Then
+
+```
+N_1 >= N_3 + 2 N_4.                                      (1)
+```
+
+In particular if every nontrivial fiber has size three (N_2=N_4=0), raw mass M=N_1+3N_3 satisfies 4N_3<=M. If these fibers are normalized to one distinct unit ternary digit each, the final support satisfies
+
+```
+k = N_1+N_3 = M-2N_3 >= M/2.                             (2)
+```
+
+This is a bound on the supplied unit-token order-ideal model, not an unrestricted bound on intrinsic integer complexity.
+
+**Proof of (1).** If there is no fiber with >=3 elements, the assertion is immediate. Otherwise select any three distinct indicators x,y,z in such a fiber. Their differences are independent by the binary line bound, so they span V. Let D be their varying coordinates. All vectors of V are supported in D, hence all members of every actual fiber agree outside D. Split by the fixed outside indicator K; every fiber lies entirely within one such context.
+
+After coordinate complements and a permutation of x,y,z, the active coordinates split into the two- or three-group form of §9: in three groups A,B,C, V has coefficient patterns (-1,-1),(1,0),(0,1), respectively. Any nonzero move changes exactly two entire groups between their two complementary special assignments, transferring a high bit between groups. When fewer than three groups are special, a class has at most two labels. If all three are special there are just eight binary configurations, with potential fibers the layers of high-bit count 0,1,2,3 of sizes 1,3,3,1. Restricting to the actual ideal lattice can delete labels but cannot enlarge or merge these potential fibers (every actual equal-weight difference belongs to V). Thus for a fixed K there are at most two triple fibers and no four.
+
+In the two-group form the two independent directions have disjoint supports. Potential nontrivial classes are products of the two-choice special patterns in the two groups. A class of size >=3 is necessarily the unique four-corner potential class where both groups are special; after restriction to ideals it can have three or four labels, and no other large fiber exists for that K.
+
+Now if a context K has any triple or quadruple fiber, take three distinct members. Their differences span V, so every coordinate of D varies among them (otherwise it would be identically zero on V). Their intersection I_- and union I_+ are actual ideals, have the same outside indicator K, and have, respectively, all zeros and all ones on D. Each has a singleton weight fiber: every move in V is supported on D, so any move from I_- to another binary indicator is nonnegative on every coordinate. Strict positivity of w and w dot V=0 force that move to be zero. Likewise moves from I_+ are nonpositive, hence zero. These two singleton fibers are distinct because D is nonempty and positive. They lie in the same context as the large fiber. In the three-group case two singletons pay for up to two triples; in the two-group case they pay for at most one triple or one quadruple at price two. Contexts without large fibers require no payment. Summing gives (1). No gap or forest hypothesis was used.
+
+### Equality in the pure triple stratum
+
+Assume N_2=N_4=0 and rank two (so N_3>0). Equality N_1=N_3 holds **if and only if** D consists of three isolated elements of P with a common weight u>0, and the actual collision span is precisely their zero-sum plane. The latter condition is already guaranteed by rank two once three isolated equal-weight elements exist. Here isolated means incomparable with every other element, including all elements outside D. Thus in a rooted forest they are three isolated roots, not merely three equal-weight children of a common parent.
+
+To prove necessity, each nonempty context has no doubles or quadruples, so if it has no triple, it contributes a positive singleton surplus. In any context containing triples, the per-context inequality of (1) has equality only if there are exactly two triples and exactly two singleton fibers, i.e. eight labels. This forces the three-group form. Every nonempty context must therefore consist of six special layer configurations of high-bit counts one/two, along with the all-zero and all-one configurations on D.
+
+Fix such a context. Because both extremal indicators on D are legal with exterior K, every ideal of the induced poset on D extends with this exterior (the original interval property of §15). In the six layer configurations, any pair of distinct groups realizes every combination of high/low bits. Even undoing the coordinate complements, any two vertices from different groups can occur in either containment orientation, so they must be incomparable. The induced poset on D is a disjoint union of its three group posets. Consequently its number of ideals is the product of their ideal counts. This product is eight; each factor is at least two, forcing each factor to be exactly two. Any finite poset on q elements has at least q+1 ideals by prefixes of a linear extension. Each group is therefore a singleton. Its three weights are equal, since the original three signed singleton increments must agree and positivity forces their signs to agree.
+
+Finally, take the exterior context of the empty ideal and that of the full ideal. Equality implies all eight active assignments are legal in each. If an exterior vertex were below an active element, the empty exterior context could not include all D; if an exterior vertex were above an active element, the full exterior context could not exclude all D. Thus D has no order relations with the exterior, proving isolation. Conversely, three isolated equal-weight elements produce the binomial multiplicities 1,3,3,1 over every ideal of the remaining poset. Rank two ensures no different exterior contexts can collide, so N_1=N_3=2|J(P\D)| and equality holds.
+
+**Separated ternary consequence.** For a positive unit-token forest of rank two, assume raw distinct exponents and final unit-digit exponents each have successive gaps >T, where T is the total number of elementary ternary carries, and there is a collision. The carry clusters cannot mix under this raw-gap hypothesis (§15): each carry advances by one and there are only T of them. Raw multiplicities at most four must therefore be pure powers of three: a two gives digit two, a four gives adjacent unit digits (excluded by final gap >T since T>=1). Thus N_2=N_4=0 and every triple shifts to the next exponent, giving (2). The sharp equality configuration is exactly three isolated equal-weight roots plus a collision-injective exterior whose shifts satisfy the given separation. This extends §9's half-cube result from arbitrary antichains to arbitrary positive forests, now in terms of raw ideal mass rather than 2^r. In the saturated low-defect extraction it restricts how much support a rank-two positive template can lose; it makes no claim that every normalized integer has such a template. For other declared weight/price menus the result holds only for the supplied positive unit-token model.
+
+The equality classification is strictly narrower than the no-double structure: for example two disjoint length-two chains, with root weights a,b and child weights b,a respectively, give raw polynomial (1+X^a+X^(a+b))(1+X^b+X^(a+b)). For example choose a=100,b=307, where the only repeated position is a+b, occurring three times. Its actual rank is two (the two independent swaps at weight a+b), raw mass nine and final unit support seven, with gaps >1, strictly above M/2. This example also shows why a full antichain classification cannot simply be applied to branching or chained forests.
+
+**Exact controls.** Exhausted parent-before-child forests of r=1..5 with weights in {1,2,3}; added 8,000 deterministic forests of 3..9 vertices with weights in [1,60] and 100 additional isolated-triple and chain fixtures. Of 39,387 tests, 8,070 had actual rank two, 2,497 contained triple fibers, 160 contained quadruple fibers (categories may overlap), 608 had triples and no double/quadruple. All rank-two histograms satisfied (1); all 89 equality cases in the pure triple stratum had exactly the stated isolated triple, and every isolated triple in that stratum gave equality. The additional 103 raw-gap controls gave distinct shifted final positions and support >=M/2. For r<=9 the modulus 1000003 exceeds the Hadamard bound for all nonzero {-1,0,1} minors, so the rank calculation is exact. The code below replays the finite controls; the independent proof above establishes the general claims.
+
+```javascript
+console.log((()=>{
+let s=9176101;function rnd(n){s=(Math.imul(s,1664525)+1013904223)>>>0;return (s>>>8)%n}
+function rank(rows,n){let a=[], piv=[],p=1000003;for(let x of rows){let v=x.map(t=>(t+p)%p);for(let i=0;i<a.length;i++){let k=piv[i],u=v[k],c=a[i][k];if(!u)continue;v=v.map((t,j)=>(t*c-u*a[i][j]+p*p)%p)}let k=v.findIndex(t=>t!==0);if(k>=0){piv.push(k);a.push(v)}}return a.length}
+let checked=0, r2=0,triple=0,four=0,nodouble=0,equality=0,sep=0;
+function test(p,w){let n=w.length, g=new Map(),M=0;for(let x=0;x<1<<n;x++){if(!p.every((v,i)=>v<0||!(x>>i&1)||x>>v&1))continue;M++;let t=w.reduce((v,a,i)=>v+(x>>i&1)*a,0);if(!g.has(t))g.set(t,[]);g.get(t).push(x)}
+let rows=[];for(let a of g.values())for(let b of a.slice(1))rows.push(w.map((_,i)=>(b>>i&1)-(a[0]>>i&1)));checked++;if(rank(rows,n)!==2)return;r2++;let N=[0,0,0,0,0],D=0;for(let a of g.values()){N[a.length]++;if(a.length>=3)for(let b of a)D|=b^a[0]}if(N[3])triple++;if(N[4])four++;if(N[1]<N[3]+2*N[4])throw Error("bound");if(N[2]||N[4]||!N[3])return;nodouble++;let active=w.map((_,i)=>i).filter(i=>D>>i&1),isolated=active.length===3&&active.every(i=>p[i]===-1&&!p.includes(i)&&w[i]===w[active[0]]);
+if((N[1]===N[3])!==isolated)throw Error("equality "+JSON.stringify({p,w,N,active}));if(isolated)equality++;
+let t=N[3],positions=[...g.keys()].sort((a,b)=>a-b),gap=positions.every((v,i)=>i===0||v-positions[i-1]>t);if(gap){let ds=positions.map(x=>g.get(x).length===3?x+1:x);if(new Set(ds).size!==ds.length||ds.length<M/2)throw Error("separation");sep++}}
+for(let n=1;n<=5;n++){function rec(p){if(p.length===n){for(let i=0;i<3**n;i++)test(p,Array.from({length:n},(_,j)=>1+Math.floor(i/3**j)%3));return}for(let j=-1;j<p.length;j++)rec([...p,j])}rec([])}
+for(let k=0;k<8000;k++){let n=3+rnd(7),p=Array.from({length:n},(_,i)=>rnd(i+1)-1),w=Array.from({length:n},()=>1+rnd(60));test(p,w)}
+for(let k=0;k<50;k++){let n=3+rnd(6),p=[-1,-1,-1],w=[100,100,100];for(let i=3;i<n;i++){let u=rnd(i-2)-1;p.push(u<0?-1:u+3);w.push(1000*2**(i-3))}test(p,w);test([-1,-1,0,1],[100,200,200,100])}
+return {checked,r2,triple,four,nodouble,equality,sep}
+})());
+```
