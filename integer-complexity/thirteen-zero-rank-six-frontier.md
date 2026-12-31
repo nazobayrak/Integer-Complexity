@@ -843,3 +843,84 @@ Random exact coefficient-path controls B=2..8,h=2..8,s=1..5,100 paths per tuple 
 Independently enumerate **all** exact early support choices for ternary h5,6 on integer grids s=1..7 through (h+2)s. There are468,117 feasible prefix branch placements before the last lattice comparison, 17,700 complete h5 prefixes and31,868 h6 prefixes; all49,568 fail at the predicted lattice position, with verified cross residue modulo9 of3 and6 respectively. No sampled rational geometry is used in the proof.
 
 Catalan digit valuation and the predecessor/split/special-case proof checked for odd primes3,5,7,11,13,17,19,23,29,31 and h2..2000:19,990 controls (15,122 mandatory synchronization,4,868 first-window obstructions), all matched. Exact extension tests for seventeen ternary symmetric h values with Catalan_h divisible3 (5,6,7,14,15,16,17,18,19,20,21,22,23,24,25,32,33), s=1..3, verify (4) and the difference equation at the first failed Catalan divisibility step. All3062 complete prefixes matched the residue and in these small grids failed, including small-grid examples for the three unresolved h values. These finite-grid failures are **not** asserted as global exclusions for h7,15,25; only the stated box and lattice lower-bound proofs justify unbounded exclusions. No fixed numerical integer-complexity target is evaluated.
+
+
+## 14. Uniform symmetric four-vertex obstruction and complete planar twelve-zero reduction (31 December 2026)
+
+**Swarm, literal-one and weighted structural synthesis / existing-idea audit at `49acfc0ed186d03d078715e20f2671df3c8b2477`.** Checked every existing project thread (19 ordinary and one Work, none eligible for supported direct sending), THEORY.md, both topical indexes, §§1–13 here, saturated forest §§52,59–64,71–74,79–89, canonical asymptotic §§17.2–4,13,18,29,148,159,165, state/feasibility §§28–35 and structural-divisibility/reconstruction. Earlier §85 proved the four-vertex symmetric obstruction at h5,6; §88 extended to h7,8, with the same profiles. Section 87 handled the small thin-ray scales2,3 at planar rank seven. New here: a **uniform** interval proof for every h>=5, and all remaining larger thin-ray constant modes at z<=12, giving a planar rank lower bound independent of the remaining one-dimensional nine-pair geometry. This is a strict extension of the prior finite depth list and planar rank-seven result; it does not assert a general intrinsic complexity bound.
+
+### 1. Uniform all-depth small-factor theorem for symmetric pairs
+
+Let the symmetric ternary constants be alpha=1-3^-h,beta=(2*3^h+1)/3^(h+1), h>=5. Suppose there is a first nonmultiple t of the least positive exponent s, and the obligatory coefficient profile of saturated forest §72:
+```
+slot     0     s     2s    3s (two choices)  t    s+t   full
+A        alpha 1     2/3   5/9 or2/9         1    1/3   1
+B        beta  1/3   2/9   5/27 or2/27       1/3  1/9   1
+```
+The third-slot identities follow from the first three synchronized rows of §13 and the pair-count argument in §72; no degree bound is assumed. At most three vertices on either side are already impossible by the exact §72 atom/LSM argument. To handle exactly four vertices, use the shared-root necessity of §85 and its geometry equations:
+```
+S*w=1, (X-2S)*w=0,(Y-3S)*w=0,(G-S-T)*w=0
+```
+for distinguished raw ideals of s,t,2s,3s,s+t, all distinct and earlier than full. Parent-before-child enumeration gives 24 labelled forests,4440 raw assignments,3262 consistent exact rational systems (2808 fixed,454 with one parameter). Replayed all crossings of ideal weights, individual weights and zero: for a varying early integer label (a*x+b)/D set x=(D*n-b)/a; earlier integer labels and t nonintegrality are congruences modulo |a|D, with exact open-interval intersection. There are93 fixed records,81 one-parameter points and1227 one-parameter intervals; dedup exact ordered fibers and seven mandatory slots yields the identical658 geometries of §85.
+
+**Uniform improvement:** rather than plug in each h, set the constant slot to the entire closed bounding interval [242/243,1] on A, [2/3,487/729] on B. This contains every h>=5, even the harmless limits. All other coefficient bounds, root-profile product equalities, component-full monotonicity, log-supermodular inequalities and three-sibling laminar branch alternatives are precisely §85. Run its conservative interval propagator with integer scale 3^64, which represents the listed exact rational slots and interval endpoints without rounding error initially (subsequent products use directed rounding). Every cap or interval conflict is a necessary contradiction; at iteration limit100 retain unresolved profiles. Results:
+```
+side,third slot     fiber reject    LSM/laminar reject    retained
+A,5/9                     251              398                9
+A,2/9                     127              531                0
+B,5/27                    150              499                9
+B,2/27                    136              522                0
+```
+No retained record hits the iteration cap. The exact survivor geometry list is IDENTICAL to §85: six relabellings of the three-leaf star and three of the rooted chain-child plus isolated leaf-child, all singleton fibers. Independently verified the same list with exact alpha,beta for h=5,6,7,15,25 (the three depths surviving §13). Counts in individual-depth runs give260,389 instead of251,398 in first row, all others identical. Crucially the uniform run enlarges the constant range and proves the contradiction without a depth cutoff.
+
+For completeness, final contradictions of §85 are exact and independent of constant depth. Let R=C_s=C_t (1 or1/3). In the retained star use root-selected child labels a,b,c, with c(a)=R,c(c)=R/3,c(ab)=2R/3,c(bc)=5R/9,c(abc)=1. Its measured K_bc>K_ab forces K_ac=K_ab by the laminar sibling theorem. Hence c(b)=10R²/27 and c(ac)=3/5, not in Z[1/3]. The retained chain-child plus leaf case has normalized weights (s,s/2,s/2,3s/2), t=3s/2, and same-component ratio C_(2s)/C_t=C_full/C_(3s), whereas these are2/3 and9/(5R). Contradiction. These are identities, not rounding-based rejections.
+
+Thus the symmetric profile requires **at least five positive vertices on each side for all h>=5**. In particular the only surviving Catalan-filter depths h7,15,25 of §13 cannot occur in one-dimensional rank20 with z12 or13 (nine or eight total positive vertices). Dimension-two symmetric realizations require at least ten free positive blocks on each of two independent origin rays, hence at least twenty positive vertices by §62. This is a direct generalization of the old h5..8 table; no claim that the remaining h themselves are globally impossible at unrestricted positive rank.
+
+### 2. Thin-ray transverse congruences for every remaining small scale
+
+Adopt precisely the first-transverse coset identity of saturated forest §59 and its normalization in §87, with smaller factor binomial on one origin ray, alpha=u/3^h, scale L>=2 integer. At h1, u=1 or2 and Q_j in {0,1}. The valuation identity gives v3(T_N)=0 and Q_r=1, where
+```
+T_N=sum_(j=0)^L (j+1)(-u)^j 3^(L-j).
+```
+Because Q_r is positive and every B ray coefficient is positive, all top L+1 coefficients P_(r+L),...,P_r equal1. Divide the integer-cleared identity of §87 by the unit (-u)^r, reduce modulo 3^(L+1), and obtain
+```
+P_N=sum_(i=0)^L (-u)^(L-i) 3^i
+    == T_N sum_(i=0)^L Q_(r-i) 3^i (-u)^(-i)      mod 3^(L+1).
+```
+Negative indices of Q are absent zero. In particular modulo3, L+1 must be1 mod3 since Q_r=1; if 3|L+1 the earlier valuation already fails. This immediately excludes scales4 and5 at h1 (indeed any L≠0 mod3). At L=6, the exact top-digit recursion for u=1,2 gives:
+```
+u=1: T_N=412; Q_r,...,Q_(r-5)=1,0,0,1,1,1; next required Q_(r-6)=2.
+u=2: T_N=457; Q_r=1; next required Q_(r-1)=2.
+```
+For replay, at step i take modulus3^(i+1), subtract from P_N/T_N the sum of the already assigned terms Q_(r-j)3^j(-u)^(-j), j<i, divide by3^i, then multiply by (-u)^i mod3. The result must be0 or1. Required2 contradicts the coefficient grid even if the position would otherwise be absent. This extends §87's h1 scales2,3 without any cap on transverse degree. At h2 the previous §87 excludes every scale2 constant and scale3 alpha4/9, exactly the other needed depth classes below. All proofs are independent of the total tree shape.
+
+### 3. Completeness of the twelve-zero planar reduction at every local rank below fourteen
+
+By §86 higher arities are impossible at z<=12. From the exhaustive scalar lists and price reconciliation of §§79–83,88, a one-dimensional ray restriction with the same constants is either impossible, binomial-factor, one of nine asymmetric states in §88, or a surviving symmetric state from its table. For the asymmetric states the lower bounds >=4 positive vertices on EACH side are side-specific in §88, not restricted to four-by-four; the symmetric states now require >=5 each.
+
+Check also that **none of the nine asymmetric constants can have a binomial origin ray**, because a binomial pair requires the smaller depth h, larger k=Lh and exact numerator v=sum_(i=0)^L(-u)^i3^((L-i)h) by §17.2/§58. Seven of the nine have nonintegral larger/smaller depth ratio. The two integral ratios (2,12;7,430214) and (2,10;5,47239) would instead require v=350407 and36844 respectively. Symmetric nonintegral (h,h+1),h>=5 cannot admit a binomial ray either. Thus if such a constant profile occurs in the planar product, EVERY origin ray has a nonbinomial profile requiring >=8 free positive blocks across the factors (>=10 in symmetric case). Choose two independent origin rays; menu-preserving restriction and raw span disjointness (§30 and §62) give total positive vertices >=16, so planar local collision rank r-2>=14. It is not sufficient merely to say a previously replaceable binomial ray makes the entire higher-dimensional product replaceable; we handle those constants separately.
+
+For all **binomial-ray constant profiles** arising out of the same complete second-state lists, screen by all positive integral ratios L>=2, not just the old short-ray L2,3. Exact resulting distinct (h,u,L) table (allow harmless low pure classes separately as in §87):
+```
+outer     alpha; L
+2         none
+3         2/3;2,3  (pure and minimum-even-one families considered separately below)
+4         pure 1/3;2
+5         2/3;2,3; 1/3;3; 2/9,8/9;2; 4/9;3
+6         1/3;2,4; 5/9,7/9;2
+7         2/3;2,3,4,5,6; 1/3;3,5; 2/9;2
+8         1/3;2,4,6; 1/9;2
+9         2/3;2,3,4; 1/3;3
+10        1/3;2
+11        none
+```
+This is the exact prior datasets' filter for all ratios: low/high second rows of §§79,80,81,82,83, orient smaller h<k; check k divisible by h, then the displayed alternating numerator relation. For L2 the small d<=3 exceptional cases cannot give product>=5/9 (even the maximum alpha=2/3,k=2 yields14/27); all larger depths already enumerated in §83. For L3 pure or canonical even-one omitted from the generic lists, §72 gives pure alpha1/3 at total depth2 (equal scale); for minimum-even-one alpha2/3 any case with only one outer third has total depth<=3, and with two thirds the family v=(3^k-1)/2,k odd. For k>=5 its beta<1/2, whereas the binomial constant (1-(2/3)^(k+1))/(1+2/3)>1/2. Thus only k=1 or3 and the earlier small depth cases can survive. For L4 pure handled separately by §71. Harmless extra 1/3;L2 entries from §87 also covered. At L12 both factors pure and first-sum impossible; larger L cannot occur. Every listed L>=4 has h1 and L<=6.
+
+For actual ratio1, Newton polytopes coincide by §17.159; since they have dimension>=2 choose distinct nonzero vertices, each having coefficient1 in both children. At their sum the two distinct cross terms already total2, impossible. For scale>=2 use the first-transverse coset modular obstructions in §87 and part2 above. This eliminates every binomial-ray constant for the entire planar twelve-zero model, independent of positive vertex count. Accordingly **any surviving planar witness at z<=12 requires d_+>=14**, with no unproved geometric case from §84. For dimension>=3 the older rank reserve §60 already gives d_+>=9, so cannot intervene at D20,z12.
+
+### 4. Current global frontier
+
+At D20 and z12 the geometry is now completely reduced to one-dimensional nine asymmetric pairs of §88, with r=9 positive vertices, sizes **4+5 or5+4** (both sides at least four, and symmetric five-by-five impossible because r=9). This is not yet a joint 4x5 exclusion; §89 proved only the 4x4 atlas and must not be reused as if it closed these higher-rank configurations. At z13,d_+=7 every symmetric h5..33 candidate in §11 is also impossible: §13 kills all but h7,15,25, and part1 of the present theorem closes them for r=8, with planar two-ray reserve as above. All remaining nonsymmetric and higher-arity z13 modes, and the z14,d_+=6 lane, still require independent rank-20 analysis.
+
+The global bounds remain D>=20,z>=12; the new planar bound at z<=12 is a strict rank-independent structural improvement. No fixed numerical complexity endpoint solved.
