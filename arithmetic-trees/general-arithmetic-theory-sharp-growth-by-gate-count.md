@@ -1159,3 +1159,58 @@ Solve it by gcd and modular inversion (if Delta=1 there is no restriction). This
 This theorem connects the carry-count state to the actual declared token-count resource rather than discarding mixed-radix dependence. In a supplied tree synthesis it remains an exact representation relaxation, with any additional block/gate/valuation constraints imposed separately.
 
 **Exact controls.** Enumerated all bounded mixed-radix profiles for digit menus with radices (2,2,3,3),(2,3,3,3),(2,2,4,4),(3,3,4),(2,2,2,2),(2,3,4),(2,4,5),(3,2,4), varying every digit with positive highest digit. All 17,099 profile dominance checks and 35,428 directed exchanges were exact, with nonnegative reconstructed multiplicities after each exchange. All 8,032 two-valued fixed-T progression checks and 4,851 prescribed-P feasibility comparisons matched full sets. Replay by enumerating q_h=0 and then q_(e-1)=0..d_e+B_e q_e backwards, bin by sum q; compare the lexicographic maximum with every prefix and follow the stated exchanges, compute counts D+sum(B_e-1)q_e and compare their sets against (1). The finite controls check the exchange and interval mechanism, not numerical complexity of a particular exponent.
+
+
+## 24. Exact block-mass states and the mixed-radix complexity boundary (31 December 2026)
+
+**Overlap and literature audit at `b574e830eefe8267efb70238addf2648d211c57b`.** Read THEORY.md, arithmetic-trees/index.md, gate §§17,21–23, general-tree-state-and-feasibility, structural-divisibility/reconstruction and weighted normal-form. Section 23 gives exact polynomial-bit decision for two monotone radix values but its exchange-path witness can take numerical T steps. It also gives a bounded-gap obstruction for larger menus but not a computational hardness theorem. The following proves a concise exact block-total state and *polynomial-bit witness* for the two-value result, and gives an NP-completeness boundary if the number of distinct monotone radices is allowed to grow. The classical input is [Karp, Reducibility Among Combinatorial Problems (1972), “Knapsack” zero-one exact sum formulation](https://sites.cc.gatech.edu/classes/AY2010/cs6505_spring/lectures/karp.pdf). The digit-to-coin reduction below is independent; these results concern the declared mixed-radix free-token problem only, not the complexity class of ordinary literal-one integer complexity and not P versus NP itself.
+
+Use §23's digit vector d_e, place radices B_e, carry profile q_e with q_(-1)=q_h=0, caps U_e and relation q_(e-1)<=d_e+B_e q_e. Partition the carry positions 0,...,h-1 into any prescribed contiguous nonempty blocks. For each block prescribe its carry total T_j. Raw total P is fixed by these block totals when each block has a constant radix. More than two blocks are allowed, and the radices need not be monotone for the block-state theorem.
+
+### Exact outgoing boundary state
+
+For a block [a,b] and given incoming k=q_(a-1), define the componentwise minimal forward counts
+
+    l_(a-1)=k,  l_i=max(0,ceil((l_(i-1)-d_i)/B_i)), a<=i<=b.
+    m=sum_(i=a)^(b-1) l_i, v=l_b.
+
+For a proposed outgoing s=q_b, recursively compute the backward prefix caps
+
+    u_b(s)=s,   u_(i-1)(s)=d_i+B_i*u_i(s).
+
+Each u_i(s) has integral affine form C_i+L_i s. Their sum over the block including s itself is A(s)=C+L s with L>=1. If v<=s<=U_b, the minimum block carry mass is m+s and the maximum is A(s). Every integer in between is attainable. Indeed the minimum uses the forward lower counts except the stipulated final s. The backward caps respect the incoming constraint because s>=l_b and successive backward application preserves dominance over the forward minimum. To realize any intermediate total start at that minimum profile and increase the latest available predecessor up to its backward cap, spending as much remaining total as possible at once. If more budget remains its successor is now at cap, and the following inequality permits the next full increase. This gives the same interval property as §17 but with both endpoints fixed, and uses at most b-a bulk updates rather than numerical individual transfers.
+
+Consequently, for block total T the least feasible outgoing count is the explicit candidate
+
+    s_min=max(v,0,ceil((T-C)/L)),
+
+and the block is feasible exactly when
+
+    s_min <= min(U_b, T-m).                                  (1)
+
+If not, no higher s works. For a feasible block choose its least outgoing boundary and reconstruct within the fixed total by the bulk cap procedure. This state is monotone in k: increasing the incoming lower requirement only reduces the set of feasible profiles and cannot decrease the least outgoing count when feasible.
+
+Process all blocks in increasing order using the least boundary (1), starting k=0. This is a complete exact decision and witness algorithm for the **entire prescribed block-total vector**. To justify the sequential choice, compare an arbitrary global feasible profile: inductively the chosen incoming at each block is no larger than the competing incoming. The competing block remains feasible under a weaker incoming lower constraint, so (1) succeeds and its least outgoing is no larger than the competing one. At the final block the cap U_(h-1)=d_h ensures terminal q_h=0 is valid. Conversely the block witnesses glue because the prescribed outgoing is used as the next incoming. All actual raw multiplicities a_i=d_i+B_i q_i-q_(i-1) are therefore nonnegative and have the required value and block totals. The caps, affine coefficients, forward recurrence, single ceiling division and bulk witness use O(h) big-integer operations for the whole dense input, with sizes polynomial in the bit length of the digits, radices and specified totals. No numerical iteration in the carry mass is required.
+
+This also completes the two-valued monotone result of §23 at the witness level: for fixed feasible (T,P), the high-radix block must have carry total Y=(P-D-(b_lo-1)T)/(b_hi-b_lo), and the low block total is T-Y. These are integers by the progression theorem. The present block algorithm returns the corresponding actual profile in polynomial bit complexity. For variable T, pick any T in the binary-searched interval and congruence class of §23, then use these two block totals. More generally for arbitrary monotone k-valued radices and a given vector of per-radix carry totals, (1) is an exact polynomial test; choosing those totals from a single aggregate weighted sum, however, has the following genuine hardness boundary.
+
+### NP-completeness with an arbitrary monotone radix menu
+
+Consider the dense mixed-radix decision problem: radices B_0<=...<=B_(h-1) binary-encoded, canonical output digits d_0,...,d_h, specified total carries T and specified raw token count P. Decide whether some nonnegative raw multiplicities represent that output with these two resources. Even under the restriction that every digit equals T and every carry radix is greater than T, the problem is NP-complete when the number of distinct radices is unbounded.
+
+Membership in NP: a carry profile q of length h+1 with q_h=0, nonnegative integers, sum q=T, weighted mass P-D=sum(B_e-1)q_e and inequalities q_(e-1)<=d_e+B_e q_e is the resource certificate. Every component is <=T, so all tests and certificate size are polynomial in binary input. The checked profile reconstructs raw tokens exactly; it is not an approximate arithmetic evaluation.
+
+For hardness start from positive-integer SUBSET SUM a_1,...,a_n with target W>=0. Choose an integer marker base M>max(n*max a_i,W,n). Introduce two positive coin weights for each item i=1,...,n:
+
+    c_i^no = M^i,
+    c_i^yes = M^i+a_i.
+
+Let C_target=sum_(i=1)^n M^i+W. Sort the 2n coin weights into nondecreasing order c_e, make carry radices B_e=c_e+1 for e=0,...,2n-1, and choose B_(2n) at least the last radix. Set all 2n+1 digits d_e=n, total T=n and P=(2n+1)n+C_target. These are valid canonical digits since B_e>n. Any nonnegative integer profile q_0,...,q_(2n-1) of total n automatically satisfies all adjacent inequalities: every q_(e-1)<=n=d_e, including the final terminal position. Thus the carry constraints impose no additional restriction, and the target raw mass is precisely the unbounded-choice exact cardinality coin equation
+
+    sum_e q_e c_e=C_target,   sum_e q_e=n.
+
+Under this total-count cap the low base-M digit sum of selected a_i is <=n*max a_i<M, so carries into marker positions cannot occur. The count in each marker position is <=n<M, so carries between markers are also impossible. Every marker digit of C_target is exactly one. Therefore q_i^no+q_i^yes=1 for each item: each original item was chosen once as yes or no. The low digit equation is exactly sum_i q_i^yes a_i=W. This proves both directions of the reduction. The coin weights and radices have binary size O(n log M) each, and there are 2n of them; all other inputs have polynomial size as well. Thus the reduction is polynomial and maintains monotone radices and identical digits. It uses large radix values from the source instance; no strong-NP-hardness claim is made.
+
+The contrast with §23 is mathematically precise: two constant radix blocks admit exact polynomial bit-size decision **and witness**; allowing the number of monotone radix types to grow gives NP-completeness of the joint resource problem despite trivial local carry inequalities in this construction. This does not settle the fixed-k or bounded-radix intermediate regimes, or imply NP-hardness of a classic integer-complexity evaluation. It shows that unrestricted resource merging cannot in general be reduced to a universal interval or greedy scalar price test.
+
+**Executed exact controls.** Enumerated all mixed-radix carry profiles for (2,2,3,3),(2,3,4,5),(3,2,3,2),(2,2,2,2,2), all canonical digit vectors of those lengths with positive highest digit, and every contiguous block segmentation. Compared all possible block-total vectors (including values just above each maximum) against (1) and the bulk witness. All 446,293 decisions matched; every one of 107,376 feasible witnesses was reconstructed with correct mass and adjacency. For the reduction, generated 400 independent subset-sum fixtures with n=1..5, compared exhaustive zero-one subsets with exact all-nonnegative-cardinality tagged coin assignments, and all matched (108 positive instances). Replay the first by enumerating q_h=0 and all q_(e-1) in [0,d_e+B_e q_e], binning the total vector for each segmentation, then checking (1) and the reconstructed profile. Replay the reduction by enumerating the n choices across 2n tagged weights and checking the target exact sum. No fixed dyadic or ordinary integer-complexity calculation.
