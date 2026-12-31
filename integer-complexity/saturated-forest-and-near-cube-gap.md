@@ -4729,3 +4729,70 @@ d  u                   h         x                second residue>box
 These follow by R=3^(d-1), C=sum_(i<j)x_i*x_j*u_k, residual R-3C, and reduction modulo the indicated u_j (multiply by inverse of a/u_j). Thus no admissible coefficient profile remains. The census is a direct exact finite algorithm, regardless of whether a value passing any single relaxed menu could itself be realized.
 
 **Frontier.** All twelve-zero arity-three modes are now excluded. At necessary actual collision rank D=18 only binary least branches remain (z=12,d_+=6); higher arities must also be treated, where not already excluded by their separate budget arguments. No increase in the global D>=18 bound is claimed before those branches close. The result is independent of the rank-six positive-shape list and applies to any positive-skeleton rank with the stated zero budget. No fixed-exponent work.
+
+
+## 79. Complete long-chain binary exclusion at twelve zeros (31 December 2026)
+
+**General bounds synthesis / existing-idea audit at `e5b244822bf58df1440299bd68f955d78e9ab35e`.** Checked THEORY.md, both topical indexes, this packet §§60–78, canonical asymptotic §§17.2–4,10,13,15,17–20,26,29–30,140–148,159,165, state/feasibility §§28–33 (six-zero sharp caps and finite reciprocal clipping), fixed-defect rank shells, the ternary digit/shell map and general weighted normal form. §70's long-chain result at eleven zeros, §71's exact projected price recurrence and §78's complete triple exclusion are prior. The new strict extension uses the sharp six-zero value caps and minimum constant price to eliminate **all binary L>=6 branches at twelve zeros**, irrespective of positive-skeleton rank. This is a general structural bound on the supplied reciprocal grammar, not a fixed endpoint calculation.
+
+Proof. For a binary strict subunit almost-unit product with L>=6 preceding unary zero additions, total zero budget 12 gives active budget m=12-L. The reduced constant c=a/3^d has b=3^d-a with nonzero units digit, canonical mass <=L congruent to L mod2; the two reduced constant numerators u,v are coprime, a=uv, depths h+k=d. The raw cap M from §17.147 at L=6,7,8,9,10,11 is respectively 33,18,9,6,3,2; at L12 both would be pure<=1/3, contradicting first-sum. Complement depth bounds floor((M+L-1)/2) are 19,12,8,7,6,6 respectively.
+
+Enumerate b by ternary digit recursion over those depths, with a>1 and s3(a)<=M. Allocate whole prime powers of a to two coprime groups, sort u<=v, allowing unity for a pure numerator (its relaxed cost is zero even if a supplied tree used extra zeros). For each positive h+k=d retain strict subunit values and at least one nonnegative active budget split i+j<=m with matching parity, and both raw-digit/value caps from state §§32–33:
+```
+z   odd (raw,cap)       even (raw,cap)
+0   1,1/3               -
+1   -                   2,2/3
+2   3,7/9               -
+3   5,7/9               4,8/9
+4   9,25/27             6,26/27
+5   17,79/81            10,80/81
+6   33,2173/2187        18,728/729
+```
+Use z0 exactly for numerator1, product raw bound and opposite-factor parity product equal to 1-L mod2. The unit first coefficient requires u/3^h+v/3^k>=1. Use unique row L(t) of §71, with R=3^(d-1), first positive w=(x,y) solving vx+uy=R and second bounded row solving vi+uj=R-3xy. No unbounded or approximate arithmetic. Exact replay counts:
+```
+L   complements  allocations   cap/depth  sum    first  second
+6   115308        385764        4800       3394   2789   240
+7    18731         81175        2240       1342   1064   412
+8     1565          2642         592        186    165    64
+9      461          1171         228         40     35    19
+10      50            61          55          4      4     4
+11      20            30          35          1      1     1
+```
+Different allocations sharing a numerator/depth tuple are deduplicated. All divisor products verified. Largest outer numerator <3^19, and all intermediate divisor inputs in the exact price recurrence below were handled with the checked primality guard of §71; none was incomplete.
+
+For every second-row state with a depth-one factor and opposing depth<=15, §§17.3,10,15,17,26 already imply binomial or impossible. These account respectively for 92,302,56,15,4,1 rows at lengths6–11. All other states (including 45 depth-one high-depth cases at L6) are subjected to the projected exact min-price recursion A/F of §71, rejecting when mu(u,h)+mu(v,k)>m. Reuse memo tables A,F,divisors; measured 1384 rooted states, 5666 forest states, 4600 divisor lists. The numbers rejected are 129,70,1,0,0,0; retained 19,40,7,4,0,0, respectively. No high-depth-one survivor remains. In particular the formerly relaxed pure high-depth L6 pairs (2,7;1,2105),(2,8;1,6317),(2,9;1,18953) fail the exact scalar price test even with six active zeros; this strengthens the earlier shape-specific exclusion §74 without assuming that constant price suffices for full factorization.
+
+Of the retained 70 rows, any depths (2,2),(2,3),(2,5),(2,6) up to exchange are impossible or binomial by §§17.4,13,29. Equal-depth rows with constants summing to1 are binomial by §70's elementary first-cross argument. The symmetric (3,4) numerator sum81 class is resolved by §17.20. Apply §17.18 to all remaining rows; each has empty L(R-6xy), hence support in sZ. The following list gives all remaining positive-cross failures, with factors in the stated numerator/depth order, the forced coefficient prefix, and next residual:
+```
+L  h,k   u,v       forced prefix                     residual
+6  2,4   7,41      (2,23),(0,15),(1,16)                   78
+6  3,4   13,55     (9,18),(3,6),(5,10)                   135
+6  3,4   11,65     (8,19),(2,13)                         303
+6  4,5   67,163    (16,59),(20,7)                       2685
+6  3,6   19,571    (6,165),(0,189),(5,16)               3798
+6  2,7   7,829     (3,582),(0,189),(3,339)             -1728
+6  3,7   13,1513   (8,583),(2,205),(4,401),(0,141)     11433
+6  3,8   19,2761   (9,1800),(3,114),(7,1076)           -8829
+7  2,4   5,64      (2,23),(0,21)                        117
+7  3,4   10,61     (9,18),(3,6),(5,10)                 135
+7  3,5   19,110    (9,63),(2,14),(8,29)                -192
+7  3,5   10,193    (9,45),(4,20)                       1107
+7  3,5   23,82     (9,63),(2,14)                       1431
+7  3,5   11,166    (9,63),(2,14)                       1431
+7  4,5   40,163    (27,54),(9,18),(15,30),(5,10)       3321
+8  3,4   19,55     (6,21),(5,4),(0,18)                  345
+8  3,4   13,55     (9,18),(3,6),(5,10)                  135
+```
+Each residual has no bounded integer row; the preceding cross is nonzero, so it cannot correspond to an absent coefficient. The four remaining rows are
+```
+L  h,k  u,v      prefix
+6  2,4  7,67     (3,6),(0,27),(0,0)
+6  2,4  5,61     (3,12),(0,27),(0,0)
+7  2,4  2,67     (3,21),(0,27),(0,0)
+8  2,4  1,73     (3,24),(0,27),(0,0)
+```
+For these the second and third slots already imply the only old cross positions are 2s and3s. If no later positive position exists, the first factor is binomial. If t>=4s is the next occupied position, there is no earlier positive-positive contribution there; hence its unique state equals the first state. At s+t the two forced cross terms violate the empty L(R-6xy), even allowing any additional positive terms, because old terms alone are confined to <=3s and there is no other contributing new pair at s+t. This is the renewal-gap argument of §70. Thus the first factor is binomial, giving the direct progression replacement (§17.2), at most d+1<=20 positions and grading <=2 floor(log2 20)=8, below the supplied twelve zero nodes alone.
+
+For exact implementation use the digit recursion, whole-prime-power allocations and row modular inversion of §71. For each surviving pair apply its minimum-price recurrence with total budget m, then the canonical denominator screens above. For the lattice rows, at index n with previous forced vectors (x_i,y_i) use L(R-3 sum_(i=1)^(n-1)x_i*y_(n-i)); stop as an exclusion only on a positive-cross impossible row or the proved renewal gap, not a finite truncation. Both factors' grid and common minimal exponent are the stated structural assumptions. All numbers above are general constant/profile states, not numerical integer-complexity targets.
+
+**Frontier.** All binary outer-chain lengths L>=6 at twelve zeros are closed. Together with §§75–78 and the local dimension rank bound, only binary lengths 2,3,4,5 remain at D=18 (z=12,d_+=6). Global D>=18 is unchanged pending those short-chain exclusions.
