@@ -5447,3 +5447,78 @@ for each returned row (h,k;u,v) of §§79–83 or earlier small class:
 The equality is exact integer arithmetic; no factorization or new target solver. All retained scale2 candidates have h<=2, and all retained scale3 candidates have either h1 or alpha4/9. Every candidate is ruled out by the transverse modular identities above. Thus the unmatched-coordinate geometry of §84 is unnecessary for this budget; it remains open independently of z<=12.
 
 **Rank consequence.** At z=12,d_+=7 all Newton dimension>=2 branches are now excluded. Together with §86, the remaining rank19 twelve-zero lane consists exclusively of **one-dimensional binary components of eight positive vertices**, partitions 2+6,3+5,4+4; the thirteen-zero rank-six lane remains. The global D>=19 barrier is unchanged pending these one-dimensional exclusions.
+
+
+## 88. Exact price reconciliation reduces twelve-zero rank-seven to nine four-by-four profiles (31 December 2026)
+
+**Swarm theorem synthesis / overlap audit at `bc0b010dd30564b3f9fb9f3021e0e8b1eb925907`.** Inspected entire active project roster (20 records, 19 ordinary, one Work, zero eligible supported sends). Checked THEORY.md, both indexes, canonical asymptotic §§17.140–148,159,165,168, this packet §§71–85,86–87, general state/feasibility §§28–33, structural divisibility/reconstruction. Prior §§80–83 eliminated the twelve-zero rank-six configurations using shape restrictions; this did not necessarily eliminate their remaining scalar profiles at rank seven. The new strict extension reopens ONLY their finite nonlattice survivor tables, applies the parity-refined exact price query, extends the four-vertex symmetric laminar obstruction, and consolidates all remaining rank-seven twelve-zero obligations to nine explicit constant pairs. No new chats, no fixed-target solving and no new unconditional D threshold asserted.
+
+### Parity-refined exact constant pricing
+
+For the §71 existential A/F recursion, a prescribed reduced numerator u fixes the raw-count parity (primitive ternary reciprocal token maps to1 mod2). Therefore the rooted A step may replace the unrestricted raw cap by the exact parity-specific cap of §17.147:
+```
+odd u:  z=1 unavailable; z>=2 cap 1+2^(z-1)
+even u: z=1 cap2; z=2 unavailable; z>=3 cap2+2^(z-2)
+z=0:    pure numerator1 only.
+```
+The bound applies also to unit intermediates. For the root primitive loop j<=h+floor((cap-s3(u))/2) this is an exact necessary clipping by reversing carries. Forest F retains its unrestricted raw cap 2^z, so no unproved coprime restriction is imposed on its INTERNAL product factors. This is the same exact existence recurrence as §71 with a valid parity speed/pruning improvement; its minimum price is not claimed sufficient for a prescribed polynomial. For the tests below all divisor factorizations completed under the checked first-thirteen-base Sorenson–Webster bound of §71; no incomplete test used as a rejection.
+
+### Length two: scalar price eliminates the last nonlattice profile
+
+In §83 the final twelve-zero L2 row (h,k;u,v)=(5,15;167,13919299) was excluded at rank six by the three-vertex LSM argument. The parity-refined exact price query now gives mu(167,5)=4, and no admissible rooted price <=6 for 13919299/3^15 (memo sizes40 rooted,130 forest,85 divisor lists). Since active budget ten, this rules out that constant pair independent of positive rank. All other L2 modes at twelve zeros were already closed without the rank assumption in §83. Thus **L2 is completely eliminated at z<=12**, not just at actual rank18.
+
+### Length three: only two asymmetric nonlattice pairs remain
+
+Section 82 has 26 nonlattice states after prior and lattice exclusions. Thirteen are symmetric u=3^h-1,v=2*3^h+1,k=h+1,h=5..17. For each, the odd price is2 (constant=2/3+3^(-h-1)); the even price under budget seven is respectively:
+```
+h=5,6: price6
+h=7,8: price7
+h=9..17: no price<=7.
+```
+Exact memo sizes935 rooted,3493 forest,2449 divisor lists. Hence only h5..8 can have total active budget nine. Section 85 already closes h5,6 for either side with <=4 positive vertices. Repeat its identical 658 exact weight/fiber geometry patterns, conservative directed interval arithmetic and laminar branch tests at h7,8 by substituting alpha=1-3^-h,beta=(2*3^h+1)/3^(h+1), leaving the mandated seven coefficient slots unchanged. For each h the measured counts are precisely those in §85:
+```
+side,3s             fiber  LSM/laminar  retained
+A,5/9                 260       389         9
+A,2/9                 127       531         0
+B,5/27                150       499         9
+B,2/27                136       522         0
+```
+All surviving patterns singleton: six reorderings of the star, three of the chain-child+leaf. Their exact contradictions in §85 (inadmissible coefficient3/5 and inconsistent same-root ratio) depend only on R=1 or1/3 and not on h. Thus h7,8 also require >=5 positive vertices on BOTH sides. The twelve-zero rank-seven dimension-one case has r=8, so cannot be symmetric. No need to increase the four-vertex geometry parameter dimension.
+
+For the other 13 nonsymmetric rows of §82, apply the exact parity-refined price query with even budget<=7, then the odd price up to remaining active budget9; complete results (dash denotes no price within that supplied budget):
+```
+h,k   u,v                               even min  odd min/within remainder
+2,9   8,14761                             3        6
+11,2  151736,7                            -        -
+12,2  430214,7                            7        2
+10,6  51788,553                           7        -
+12,6  397844,541                          -        -
+17,2  110691568,7                         -        -
+19,2  995996354,7                         -        -
+19,3  1101089798,19                       -        -
+20,2  2988663908,7                        -        -
+2,21  8,7845264811                        3        -
+4,21  80,7017153607                       5        -
+24,3  267564796064,19                     -        -
+2,31  8,462937313984419                   3        -
+```
+Memo sizes1604 rooted,10672 forest,8664 divisor lists. Exactly two asymmetric states survive. The rank-six proof of §82 excludes either factor having at most three positive vertices: in the (2,9) row the larger side fails the three-vertex LSM condition, and the smaller size-three profile is contradicted by monoid degree/ratio; in (12,2;430214,7) the smaller side fails LSM and a larger size-three factor would have degree ratio<2, not six. These side-specific exclusions do not require the opposing factor's exact positive count. Thus at rank seven both sides must have exactly four positive vertices.
+
+### Consolidated residual atlas for z12,d_+=7
+
+All higher arities have been excluded at z<=12 (§§78,86); §87 excludes all planar/higher dimensions at this rank. L>=6 is universally excluded by §79, and L2 by the first result here. For L4, §81's two nonlattice profiles each require >=4 vertices on both sides: (19,2059) has a missing gap on the smaller factor but §81 excludes either three-vertex possibility; (5,47239) has positive slots and fails the LSM small-side test both ways. For L5 the seven nonlattice states in §80 lose (4,5;80,163) by global §17.148 and (4,4;64,67) by equal Newton length/constant sum>1. The other five have both sides needing >=4: the three both-negative LSM rows and the two remaining larger-three ratio arguments are side-specific, not limited to r=7.
+
+The exact remaining necessary atlas at actual D=19,z=12 (all dimension one, binary, positive sizes4+4) is therefore:
+```
+outer L     h,k     u,v
+3           2,9     8,14761
+3           12,2    430214,7
+4           3,7     19,2059
+4           2,10    5,47239
+5           3,5     19,224
+5           4,5     76,163
+5           2,7     2,2065
+5           3,7     19,1952
+5           5,6     121,650
+```
+These are relaxed necessary states, not positive-skeleton or full polynomial realizations. Their compulsory first/s,t/second/gap coefficient rows and lattice failure are already tabulated in §§80–82. A natural next exact step is the four-by-four laminar support/monoid compatibility census using the §85 geometry and profile machinery with both factors and common degree ratio, allowing missing-gap rows separately. The eleven-zero rank19 lane is closed by §85; the thirteen-zero rank-six lane remains independently open. Global D>=19 continues to be the proved barrier within the normalized reciprocal model.
