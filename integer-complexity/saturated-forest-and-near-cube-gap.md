@@ -2553,3 +2553,60 @@ for(let d=1;d<=5;d++){let p=Array(2*d).fill(-1),w=p.map((_,i)=>3**Math.floor(i/2
 return{positive,proper,withZero,strict,lists,endpoints,certificates,sharp}
 })());
 ```
+
+
+## 45. Rectangular collision quotient rigidity and exact independent-block decomposition (31 December 2026)
+
+**Literature synthesis / overlap audit at `d76c78127b5bf5523e95a7ca694ede5c8f9c2ca2`.** Checked THEORY.md, both topical indexes, this packet §§14–15,24,39–44, cube-first-collision-and-reflection, canonical asymptotic proof §17.159, weighted normal form, structural-divisibility-and-reconstruction, canonical ternary digit map, and state/feasibility §§28–29. Section 15 already tensorizes raw local collision partitions, allowing accidental merges; §42 gives log-supermodularity, §43–44 locate exceptional blocks, and state §28 reconstructs the precise interaction hierarchy. The strict synthesis is an equality rigidity for **weighted coefficient pushforwards with a genuinely rectangular quotient**, its near-unit obstruction, and a canonical decomposition computable before primitive costs are known. The lattice inequality belongs to the classical total-positivity framework of [Karlin–Rinott, 1980](https://doi.org/10.1016/0047-259X(80)90065-2); [Fallat et al., Total positivity in Markov structures](https://arxiv.org/abs/1510.01290) studies probabilistic conditional independence and factorization. Neither is cited for the arithmetic collision quotient or primitive-cost conclusions. The proof below uses just a finite positive sum and exact arithmetic, not a probabilistic independence theorem.
+
+### Rectangular quotient and coefficient saturation
+
+Let P be a positive skeleton forest with strictly positive shifts w, and c(I)>0 its formal coefficient array after zero-shift integration as in state §28. Let V be a rational subspace of ker(w); in particular V may be the actual equal-weight collision span. Partition the vertices into two nonempty unions A,B of root components of P. Assume
+
+    V = (V intersect Q^A) direct sum (V intersect Q^B).          (1)
+
+All ideals are uniquely I union J with I in J(A), J in J(B). For the respective restricted quotient labels a,b, the global quotient fibers are exactly the Cartesian products of the restricted fibers. This follows immediately from (1) and holds even if V is supplied proper, rather than actual. The empty ideal is a singleton in each block by positive weights. Write
+
+    H(a,b) = sum_(I in a,J in b) c(I union J),
+    gamma = c(empty) = H(0,0).
+
+The coefficient lattice inequality, or state §28 cross-ratio formula, gives for every such disjoint pair
+
+    gamma c(I union J) >= c(I)c(J).
+
+Hence summing over the exact rectangular fiber proves
+
+    gamma H(a,b) >= H(a,0) H(0,b).                               (2)
+
+More precisely the difference is the sum of nonnegative individual cross-ratio excesses. If a zero-frontier cluster C crosses the partition, it is a cluster of positive ROOTS (all other sibling groups lie within one root component). Choose u in C intersect A, v in C intersect B. The ideals {u},{v} have cross-ratio at least lambda_C>1. For their respective labels a,b the excess in (2) is at least
+
+    (lambda_C−1)c({u})c({v}) > 0.                                (3)
+
+Conversely, if no recovered cluster crosses, the cross-ratio formula is identically one across the partition, so equality holds at every cell. Therefore (2) is a sharp **detectability criterion**: strictness in at least one cell is equivalent to a crossing branching interaction. This is not a claim that every arbitrary coordinate projection of a log-supermodular array is rectangular or that all scalar marginals preserve its lattice order.
+
+**Whole-unit rigidity.** If every occupied numerical quotient coefficient is one, then gamma=1 and both sides of (2) equal one. All individual summands are nonnegative, so they vanish individually. In particular c(I union J)=c(I)c(J), no zero frontier crosses, and the block tables themselves have unit quotient sums H(a,0)=H(0,b)=1. By induction over any number of independent blocks the full table factors into valid local whole-unit profiles, with no primitive block shared between factors. Conversely a product of local whole-unit profiles has whole-unit quotient coefficients under (1). Thus the canonical minimum reciprocal node cost from state §29 is additive over the blocks (each local full coefficient is one, by the local unit top singleton or by taking the full selected ideal). The same additivity applies to independent local marked-terminal fees. This is a supplied-forest/profile cost statement, not a universal cost decomposition of a scalar integer across its numerical prime factors.
+
+**Almost-unit obstruction.** Suppose instead 0<gamma<1 and all other occupied quotient coefficients are one. Each nonempty block has a nonzero label. For any such a,b, (2) requires gamma>=1, contradiction. Thus a positive-skeleton almost-unit branch (e.g. the locally exposed branch in §40) cannot admit ANY nontrivial split of the form (1). This needs neither reciprocal denominators nor a rank cap. It complements §17.159: Newton homothety uses reciprocal valuation; the present obstruction is instead a rank/interaction test valid for arbitrary strictly positive real primitives in the grammar.
+
+Quantitative version: if each nonzero occupied cell is in [1−epsilon,1+epsilon] for 0<=epsilon<1, any rectangular split requires gamma >= (1−epsilon)^2/(1+epsilon). If also gamma lies in this interval, the excess in (2) is at most 4 epsilon (subtract the squared lower endpoint from the squared upper endpoint). Equation (3) therefore prices any crossing cluster by (lambda_C−1)c({u})c({v})<=4 epsilon for each opposite-side root pair. The coefficient scale here is fixed at one.
+
+### Compute the finest independent partition from the relation space
+
+Construct a graph on the positive vertices: join each parent to its child in P; for each nonzero row of the reduced row-echelon basis of V join its support by a spanning star. The connected components are exactly the finest partition into unions of root components for which (1) holds across each cut. Indeed every row is supported on one component, and the rows spanning that component supply its entire restricted subspace (disjoint supports). Conversely any valid partition must contain every tree edge. In an RREF basis every row whose pivot belongs to a block is supported on that block: its projection onto any other block belongs to V by (1) and is zero at every pivot coordinate, hence is zero by injectivity of pivot projection on V. Thus no row support crosses a valid split. This also proves independence of the finest partition from coordinate ordering in RREF.
+
+This is a polynomial-time exact graph construction given a rational basis of V (Gaussian elimination, then at most r−1 forest edges and O(rd) star edges). No enumeration of ideals or primitive costs is needed to determine the partition; discovering the actual collision span from numerical weights is a separate problem. In a whole-unit instance the independent components can be reconstructed and priced separately. The actual ranks are additive, each factor's local quotient classes are its own, and the previous fixed-rank verification/search may be applied independently to each factor. In an almost-unit instance the graph MUST be connected. These tests are valid only for the correct actual or explicitly supplied quotient. A proper V cannot certify factorization of the actual numerical coefficients unless actual accidental merges are ruled out.
+
+The distinction is necessary: for a two-root antichain with equal positive shifts, the valid whole-unit relaxed profile is c(empty)=c(full)=1, c({u})=c({v})=1/2. Its numerical polynomial is 1+X^w+X^(2w). It has a single branching zero with primitive 3/4 and two positive primitives 1/2, so the crossing interaction is real. Its collision space contains e_u−e_v, which violates (1) for the split into individual roots. Conversely arbitrary independent copies of this pair with shifts placed at distinct base-three positions give exact whole-unit examples with one independent component per pair; their local normalized coefficient tables multiply and their primitive cost sums.
+
+**Exact controls.** 3,500 positive-skeleton forests with two independent root-block labels, arbitrary positive integer multiplicative k-factors in the state §28 profile and a possible root zero cluster (lambda>1): all 69,807 rectangular coefficient cells verified (2); 13,341 strict cells occurred, and strictness somewhere agreed exactly with crossing of the cluster in all 1,187 crossing cases. The scaled pair-antichain construction also gave 1,089 verified whole-unit quotient coefficients over five block counts. Integer arithmetic only; these controls independently exercise the inequality and equality condition, not evidence of a global integer-complexity theorem. The component graph statement follows from the RREF proof.
+
+```javascript
+console.log((()=>{let seed=18345;function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>9)%n}let cases=0,cells=0,strict=0,cross=0,unit=0;for(let t=0;t<3500;t++){let n=2+rnd(7),p=[],block=[],w=[];for(let i=0;i<n;i++){let j=i<2?-1:rnd(i+1)-1;p.push(j);block.push(j<0?(i<2?i:rnd(2)):block[j]);w.push(1+rnd(5))}let roots=p.map((x,i)=>x<0?i:-1).filter(i=>i>=0),F=(1<<n)-1;let subsets=p.map((_,i)=>1<<i);for(let i=n-1;i>=0;i--)if(p[i]>=0)subsets[p[i]]|=subsets[i];let cluster=roots.filter(()=>rnd(2)),mask=cluster.reduce((s,i)=>s|subsets[i],0),hasCross=cluster.some(i=>block[i]===0)&&cluster.some(i=>block[i]===1);if(hasCross)cross++;let k=p.map(()=>BigInt(1+rnd(3))),lambda=2n+BigInt(rnd(3));let A=new Map(),B=new Map(),M=new Map();function add(m,key,v){m.set(key,(m.get(key)||0n)+v)}for(let s=0;s<=F;s++){if(!p.every((j,i)=>j<0||!(s>>i&1)||(s>>j&1)))continue;let c=1n,a=0,b=0;for(let i=0;i<n;i++){if(!(s>>i&1))c*=k[i];else if(block[i]===0)a+=w[i];else b+=w[i]}if(cluster.length>1&&!(s&mask))c*=lambda;add(M,a+','+b,c);if(a===0)add(B,b,c);if(b===0)add(A,a,c)}let c0=M.get('0,0'),found=false;for(let [a,x] of A)for(let [b,y] of B){let z=M.get(a+','+b);if(z===undefined||c0*z<x*y)throw Error('inequality');if(c0*z>x*y){strict++;found=true}cells++}if(found!==hasCross)throw Error('interaction');cases++}
+// Paired antichains with equal shifts in each independent block:
+// coefficient table scaled by 2^h: each selected count 0/2 has weight 2,
+// each chosen one has weight 1. Cross zero root adds weight only at empty.
+for(let h=2;h<=6;h++){let full=(1<<(2*h))-1,scale=2n**BigInt(h),m=new Map();for(let s=0;s<=full;s++){let code=0,c=1n;for(let j=0;j<h;j++){let count=(s>>(2*j)&1)+(s>>(2*j+1)&1);code+=count*3**j;c*=count===1?1n:2n}m.set(code,(m.get(code)||0n)+c)}if([...m.values()].some(x=>x!==scale))throw Error('unit');unit+=m.size;
+}
+return{cases,cells,strict,cross,unit}})());
+```
+
