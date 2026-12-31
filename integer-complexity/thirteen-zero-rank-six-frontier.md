@@ -246,3 +246,125 @@ E6,O2,O2                               60              37             14        
 Counts may include overlapping cap menus; not claimed distinct underlying tuples. All 138 strict tuples fail the final canonical mass/value constraints; none reach a coefficient row. This is an exhaustive integer division/gcd/digit calculation, independent of primality claims for high numbers.
 
 **Global frontier consequence.** §§1–6 of this packet eliminate every L at arity three for thirteen zeros. Combined with saturated forest §§61,63 and 89, the only remaining allocation at actual rank nineteen is one-dimensional positive rank six, thirteen zeros, **binary first branch**. Global D>=19 remains established; D>=20 requires binary closure. No intrinsic complexity conclusion outside the stated normalized reciprocal hypotheses is asserted.
+
+
+## 7. Binary long-chain closure at positive rank six (31 December 2026)
+
+**Swarm synthesis and overlap audit at ab651e549af2f59afb1fe1042680142b3ef76b21.** Checked all 19 ordinary project chats plus one Work; none supports direct sends. Read THEORY.md, both topical indexes, §§1–6 here, saturated forest §§64,66,71,79–89, canonical asymptotic §§17.13,16,18,26,29,140–148,159,165, state §§29,32–34, fixed-defect ranks and sparse-digit chambers. The twelve-zero long-chain result is prior; the theorem below strictly extends it and adds a pure-factor fractional-ideal width obstruction using the positive-rank-six size bound. No fixed target integers.
+
+**Theorem.** For a normalized ternary two-factor almost-unit first branch at total zero budget thirteen and positive rank six, every outer unary zero chain length L>=7 is impossible or permits a no-greater weak-budget replacement.
+
+Use the parity-conditioned state caps of saturated forest §79. Available active budget m=13-L. At L>=12 both strict subunit factors would be pure or require unavailable parity budgets, failing first-sum (L12 odd product, budget1; L13 budget0). For L7..11 maximal raw count products M and depth bounds floor((M+L-1)/2) are respectively (34,20),(17,12),(10,9),(5,7),(4,7); these are safe relaxed budgets. Enumerate canonical complement words with nonzero units and digit mass <=L of parity L, a>1, s3(a)<=M. Factor a by checked prime-power decomposition, allocate whole prime powers to two coprime bins (allow unity), and try all positive ordered depth compositions. Apply parity-specific caps, individual digit masses and product mass, first-sum, exact first/second rows as §79. Exact replay:
+```
+L    complements   bins     cap/depth   sum     first  second
+7     515677       3471697     24757    19133    15470   4664
+8      33887         79060      5970     2918     2727    540
+9       4475         14498       987      251      215    104
+10       316           440       221       20       20     20
+11       181           383        35        1        1      1
+```
+All prime inputs <3^20. Independent product pre-pass (c<=AB and c>=min(A(1-A),B(1-B)) for the caps) reduced complement counts to 95518,8765,1938,34,51; reproduced exactly the same first-sum, first-row and second-row counts. No uncertified prime data.
+
+For depth-one with opposing depth<=15, the prior complete canonical class §§17.3,10,15,17,26 is impossible or binomial. All other second states receive the projected exact min-price A/F recurrence in §71, with parity-specific raw caps in A and the loose 2^z forest bound in F. Reject if total min price exceeds m. All computed divisors verified within the proved prime-base threshold. Counts:
+```
+L    known depth-one   high depth-one included  price rejects  retained
+7          2567                 763                 1988         109
+8           451                   0                   73          16
+9            88                   0                    8           8
+10           20                   0                    0           0
+11            1                   0                    0           0
+```
+Memo tables: 16381 rooted,179204 forest,137572 divisor lists. The high-depth-one count is a subset of price-test inputs, not additional rows. All price survivors are covered below, not merely heuristically pruned.
+
+### Canonical and lattice screens
+
+Apply canonical (2,2),(2,3),(2,5),(2,6) denominator classes, equal-depth constants summing to1 and symmetric (3,4) with numerator sum81. Then test L(R-6xy), with L denoting the UNIQUE bounded coefficient row, not the outer length. If empty, all supports on sZ by §17.18; iterate cross residual R-3 sum_{i=1}^{n-1} x_i y_(n-i) until positive cross contradiction or genuine renewal gap. Counts:
+```
+outer L   prior depth  equal-depth  symmetric   lattice fail   gap   nonlattice
+7             41          12            6           43          1         6
+8              8           0            0            7          1         0
+9              6           2            0            0          0         0
+```
+Exact positive-cross failure rows (outer length, depths, numerators, failing lattice index, residual):
+```
+7  2,4  5,64  3  117
+7  2,4  8,43  3  180
+7  3,4  10,61  4  135
+7  3,5  19,98  3  960
+7  3,5  19,110  4  -192
+7  3,5  23,82  3  1431
+7  3,5  11,166  3  1431
+7  3,5  20,121  4  159
+7  3,5  26,37  4  -123
+7  3,5  2,229  3  1431
+7  3,5  10,193  3  1107
+7  2,7  4,1631  3  243
+7  2,7  4,1571  4  654
+7  4,5  74,163  3  3306
+7  2,7  5,1252  3  4410
+7  2,7  7,1226  3  3246
+7  3,6  20,283  3  3162
+7  4,5  62,91  4  1251
+7  2,7  2,1741  3  4131
+7  2,7  1,2024  3  3870
+7  4,5  40,163  5  3321
+7  2,7  8,785  3  -702
+7  3,6  26,83  3  3294
+7  3,7  26,757  4  1863
+7  4,6  55,344  3  12879
+7  4,6  55,356  3  10917
+7  4,6  23,568  3  12879
+7  3,7  10,1949  3  7266
+7  2,8  5,5194  4  6213
+7  2,8  7,2684  3  13329
+7  2,8  4,4889  4  -1011
+7  4,6  29,526  3  12879
+7  2,8  4,4637  3  4617
+7  2,8  4,4717  3  3402
+7  2,8  4,4729  4  8868
+7  5,6  164,355  4  4554
+7  3,8  22,2351  4  16461
+7  2,9  8,4627  3  38052
+7  5,7  121,1460  4  32850
+7  2,10  4,37685  3  103032
+7  2,11  8,65881  3  397620
+7  2,11  4,103295  3  457326
+7  1,19  2,408943849  4  -1025050047
+8  3,4  13,55  4  135
+8  3,4  19,55  4  345
+8  3,4  1,79  4  135
+8  2,7  7,829  4  -1728
+8  2,7  7,785  4  297
+8  3,6  17,325  4  -1731
+8  5,6  121,487  7  34749
+```
+Two renewal gaps are (2,4;2,67) and (2,4;1,73) with first row (3,21) or (3,24), second (0,27), third (0,0), and cross zero at fourth. These are the exact binomial renewal pattern of saturated forest §79, or the already-resolved denominator-(2,4) class (§§17.13–16). Any one binomial leads to the weak-budget replacement by §64 since z=13>=r=7.
+
+### Six remaining nonlattice rows
+
+(2,4;5,74) is exactly the canonical complete obstruction in §17.16, no new proof needed. For the other nonpure rows apply the general first-nonmultiple overlap monoid of §17.29. For unique first x=(i,j), second (I,J) and candidate overlap row (a,b), test base C=i*b+j*a+i*J+j*I. Additional increments lie in the monoid with generators ij and i*d+j*c from all rows (c,d) in L(R-3mij), m>=0. For each of the following four cases every nonzero generator exceeds the available R/3-C; the zero increment does not admit L(R-3C). Thus lattice-only, and the forced recurrence fails:
+```
+h,k   u,v       C       R/3-C  minimum nonzero generator  fail index residual
+2,7   7,1514    1957      230        721                      3       3162
+4,6   79,244    5831      730       2076                      3       8418
+2,9   8,9001   17986     1697       6256                      3      28551
+2,11  8,61489 168889     8258      58744                      4     329397
+```
+
+### Pure residual (3,5;1,242): four-vertex fractional-ideal width
+
+The first and second rows here are (9,9) and (8,8), so the smaller-depth factor A has constant1/27, A_s=1, A_(2s)=8/9. Its other factor B has projected active price six, consuming the entire available six zeros. Thus A has **no actual zero vertices**, even hidden ones. A nonbinomial B requires at least two positive nodes, hence A has at most five by positive skeleton size seven.
+
+Every component root of A has strict subunit constant by unit-factor stripping §17.140 (otherwise it is a nonconstant unit factor of the almost-unit product); with zero actual zeros these are primitive powers <=1/3. If A has k>=2 roots, all its least positive coefficient contributions arise from singleton roots and are bounded by 3^(-(k-1)) each. Thus A_s<=k/3^(k-1)<=2/3, impossible. A has one root at s. The coefficient1 at that first slot implies the product of its child-tree constants is1, so every child root constant is1. Now A_(2s)=8/9 is the coefficient at s of the forest under this root, which has at most four strictly positive vertices and unit primitive constants at all its roots.
+
+Each raw ideal coefficient of this zero-free forest is one reciprocal ternary power. Such a coefficient can be fractional only if some nonroot vertex is omitted with its parent included: all root labels are unit, and an omitted vertex's primitive factor is counted only at the immediate frontier of the selected ideal. Equal positive shift-sum ideals are an antichain by strict positivity. The family of potential fractional ideals has width at most 3 in every forest on <=4 vertices. This exact small-combinatorial statement follows from the following full enumeration:
+```
+for n=1..4:
+  for p_i in {-1,0,...,i-1}, i=0..n-1:
+    F=[I subset {0,...,n-1}: I is downward closed by p
+       and exists i with p_i>=0 and p_i in I and i not in I]
+    width=max number of pairwise incomparable members of F
+```
+Topological labels cover every rooted forest; counts n=1,2,3,4 are 1,2,6,24 parent tuples, maximum widths 0,1,2,3. All subsets and all incomparable subfamilies enumerated. For a coefficient8/9<1 no raw unit term is allowed, and its digit mass4 requires at least four positive reciprocal terms (carries only reduce digit mass). Contradiction. This closes the last pure profile without any generic-weight assumption or unproved inference from price sufficiency.
+
+**Frontier.** At positive rank six, all thirteen-zero binary lengths>=7 now closed. The only remaining first branches in the whole rank-nineteen frontier are one-dimensional binary L in {2,3,4,5,6}. D>=19 remains the global proved necessary barrier.
