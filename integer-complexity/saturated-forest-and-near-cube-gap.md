@@ -4291,3 +4291,63 @@ These exhaust the rooted trees. This is a structural obstruction in the supplied
 At the rank-six dimension-one binary frontier there are seven positive vertices, all shapes in §64 of sizes2+5 or3+4. For the remaining three L6 rows A is the strictly smaller-degree factor by Newton homothety. If A had five positive vertices, the opposite larger factor would have two, and the larger-two-block short-ray theorem §63 forces A binomial, impossible here. Thus A has <=4 vertices and the new obstruction rules it out. All L6 cases at z=11,d_+=6 (not necessarily at greater positive rank) are eliminated.
 
 **Consequence.** After §69's arity exclusion, the final 16 binary shape tuples of rank17 now require outer chain length L in {2,3,4,5}; no L>=6 survives. The general higher-positive-rank problem at L6 retains the three explicitly listed rows. The necessary global D>=17 remains until the remaining shorter chains are resolved.
+
+
+## 71. Exact constant-price projection closes length-five binary branches (31 December 2026)
+
+**Literature synthesis / overlap audit at `5d3a7aa1f401ae3e8bccbcb3e1521c3f7dcf9338`.** Checked THEORY.md, both topical indexes, this packet §§60–70, canonical asymptotic §§17.2–4,10,13,15,17–20,26,29–30,140–148,159,165, state/feasibility §§28–32, ranked-residue windows, fixed-defect ranks and sparse-digit rigidity. [Altman, bounded-defect polynomials](https://arxiv.org/abs/1603.06122) gives finite low-defect polynomial coverings and exact defect truncation; [Altman–Arias de Reyna, stability and self-similarity](https://arxiv.org/abs/2111.00671) concerns substantial low-defect polynomials and stable families. These do not directly address the weak reciprocal-node support optimization of this section. Prior §§17.140,145 give exact constant-visible states including raw count, and §17.147 gives depth clipping. The following **strict extension** projects away the raw count for an exact minimum-active-zero-price query, combines it with unique coefficient rows, and closes every binary L5 branch at budget11. Prior denominator obstructions are used as canonical rather than relabelled new; no fixed exponent or global D increase.
+
+### Exact price recursion without a raw-count coordinate
+
+Let A(z,u,h) mean that a rooted normalized constant u/3^h in lowest terms, 0<u<=3^h, can be produced with exactly z active zero vertices, and F(z,u,h) the analogous forest state. For z=0 both mean u=1, allowing unit/reciprocal exits. The raw cap for A(z),z>=1 is M_z=1+2^(z-1), for F(z) is2^z. Reject digit mass above the corresponding cap. The direct existential recurrence is
+```
+A(z,u,h):
+  for j=1..h+floor((M_z-s3(u))/2):
+    c' = u/3^h - 3^-j
+    if c'>0 and F(z-1,reduced(c')) accepts: accept
+F(z,u,h):
+  for r=0..h with u<=3^(h-r):
+    if A(z,u,h-r) accepts: accept
+  for i=1..z-1, v|u, j=0..h:
+    if v<=3^j and u/v<=3^(h-j),
+       F(i,v,j) and F(z-i,u/v,h-j) accept: accept
+```
+This is exactly the existential projection of the count-conditioned grammar in §17.145, not merely an upper bound: a root adds a single reciprocal token, a forest multiplies constants and can aggregate any pure exits into a scale, and products separate reduced numerator divisors and add depths without cancellation in prime radix. The outer primitive depth cutoff follows by reversing at most floor((M_z-s3(u))/2) ternary carries from the reduced constant; any actual representation has no primitive deeper than that. Conversely every accepted route realizes a permitted constant with separated positive positions by §17.140. Raw count need not be retained because no other constraint in the price query refers to its exact value. This does NOT determine feasibility of a prescribed polynomial or a joint raw count. Minimum price mu=0 for u=1, otherwise first accepted A(z,u,h) in increasing z. Memoizing both state types separately is sufficient; recursion terminates by reducing z after a root step or splitting into smaller positive z.
+
+### L=5 binary finite census
+
+At z<=11 and L5, six active zeros remain; §17.147 bounds raw product by34 and collected depth d<=19. The two constants are strict subunit and sum >=1. For each d=2..19 generate complement b=3^d-a by radix digits with nonzero units digit, odd digit mass<=5; keep even a>1. Allocate each prime power of a wholly to one numerator, sort u<=v, and scan every positive h+k=d, u<3^h,v<3^k. As a preliminary necessary cap use state §32's table through z5, plus even z6 raw cap18 and greedy subunit value cap 1-3^-9=19682/19683. Odd z6 cannot coexist with any even active factor at total budget6, so is not needed.
+
+At least one numerator exceeds its corresponding upper coefficient bound X=3^(h-1) or Y=3^(k-1), since constants sum>=1. Thus each coefficient row L(t): vi+uj=t with 0<=i<=X,0<=j<=Y has at most one state; invert the coefficient of the variable whose modulus exceeds its allowed range, then solve the other exactly. If neither exceeds the bound then the first row is impossible. This extends §69's unique-depth all->1/3 shortcut to binary rows with a small constant, without losing any admissible coefficient row. Require positive first row L(R), R=3^(d-1), then second row L(R-3xy) for first state(x,y).
+
+The exact replay gave 31,368 complement numerators, 189,205 prime-power allocation pairs (before depth filtering), 1,737 relaxed price/depth partitions, 1,191 first rows, 221 second rows. Of these, 120 are depth-one; among those only 23 have opposing depth>15, all with depth-one numerator2 and opposing depth16..18. For these 23 evaluate the other constant's price with <=5 zeros by the exact recursion above; NONE accepts (408 rooted evaluated states, 1,660 forest states, 1,100 divisor-cache entries). The remaining depth-one classes are resolved by canonical §§17.3,10,15,17,26. Thus every surviving depth-one factor is binomial or impossible.
+
+For the 101 non-depth-one rows, the exact minimum-price test mu(u,h)+mu(v,k)<=6 retains 26 (283 rooted evaluated states, 1,444 forest states, 1,279 divisor-cache entries; 75 rejected). The retained numerator/depth classes, up to exchange, are:
+```
+(2,2;1,8),(2,2;2,7),(2,2;4,5),
+(2,3;1,26),(2,3;8,19),(2,3;2,25),(2,3;7,20),(2,3;4,19),
+(2,4;2,67),(3,3;8,19),(2,4;5,64),
+(2,5;8,91),(2,5;5,178),(3,4;26,55),(2,5;2,229),
+(3,4;19,62),(3,4;10,71),(2,5;7,172),
+(3,5;19,98),(4,4;26,55),(2,6;4,533),(2,6;4,485),
+(2,6;4,545),(2,7;4,1631),(3,7;26,757),(5,7;121,1460).
+```
+The (2,2),(2,3),(2,5),(2,6) classes are excluded or replaced by §§17.4,13,29. The equal-depth constants summing to one are binomial by the simple argument of §70. The (3,4) symmetric numerator sums81 are excluded by §17.20. For the remaining six rows the exact first row has empty L(R-6xy), so §17.18 forces lattice support. Five have the following unique prefixes (before no bounded state at the next positive-cross residual):
+```
+(2,4;5,64)       (2,23),(0,21)                 117
+(3,5;19,98)      (7,79),(5,2)                  960
+(2,7;4,1631)     (3,417),(0,702)               243
+(3,7;26,757)     (9,495),(0,243),(6,330)       1863
+(5,7;121,1460)   (76,547),(35,11),(70,124)     32850
+```
+For (2,4;2,67) the unique prefix (3,21),(0,27),(0,0) means every subsequent nonzero position t>=4s would have the first state, and then the forced two cross terms at s+t contradict the empty L(R-6xy) by the renewal-gap argument in §70. Thus the first factor is binomial.
+
+All factorizations checked exact divisor products. For the large intermediate constant-price divisors, the primality test was guarded below the proven Sorenson–Webster first-13-prime-base bound (see §69), with checked Pollard-rho divisors; there were no incomplete searches. For outer complements <=3^19 trial primes through34092 suffice. To reproduce: enumerate b by recursive digit placement with total remaining budget5 and nonzero lowest digit, reject even digit mass, factor a by trial primes, enumerate prime-power allocation and depths, apply table then row inversions, then run the displayed A/F recursion on the 101 non-depth-one and 23 high-depth-one survivors. All numeric examples are general symbolic constant states; neither the finite loops nor the price recursion involve specific integer-complexity targets.
+
+**Conclusion.** Every L5 binary witness with eleven zero vertices is impossible or contains a binomial factor. By §17.2 its restored unit output is a progression of at most d+1<=20 positions; the direct interval grade <=2 floor(log2 20)=8 (§17.143/§64) is below the supplied zero budget. Thus L5 is eliminated for all positive ranks at z=11. Combining §§69–70, at rank17 the sixteen remaining binary shapes now require L=2,3,4.
+
+### A further depth-one pure-factor restriction at L4
+
+For any normalized ternary almost-unit binary product A B with A constant1/3, all positive A coefficients unit by strict Newton grid. At least positive exponent s write B_0=beta, B_s=b=3(1-beta), so beta>=2/3. A_(2s) cannot be one because its boundary contribution plus B_s exceeds one; thus it vanishes. The forced product coefficient at 2s is b+B_(2s)/3=1. As B_(2s)<=1, b>=2/3 and beta<=7/9. This is the first-two coefficient screen underlying §17.10, stated in constant-only form.
+
+At L4 if one factor is pure reciprocal, the four outer terms necessarily have two thirds (otherwise c>=1/3), c>=1/9 and the pure factor must be1/3. Hence beta=1-3^(1-j)-3^(1-d), j,d>=2. If j=2 then beta<2/3, contradiction. If j>=3, beta>=7/9, with equality only at j=d=3. Thus only (1/3,7/9) can remain; canonical depth-three rigidity §17.3 makes it binomial and directly replaceable. Consequently L4 pure-factor modes are already eliminated regardless of positive skeleton rank, leaving only its two nonpure odd-numerator factors. This does not claim all L4 modes or a global D>=18 theorem.
