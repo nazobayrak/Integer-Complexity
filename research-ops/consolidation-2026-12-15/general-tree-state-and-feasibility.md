@@ -681,7 +681,7 @@ Proof. On a unary chain the actual subtree values strictly increase going outwar
 
 For every system of such equations one has an effective exact decision, as follows.
 
-1. Remove identically zero equations, reject a nonzero constant equality; if none remain, any positive pair in the residue field suffices.
+1. Remove identically zero equations, reject a nonzero constant equality; if none remain, any positive pair in the prescribed residue classes suffices.
 2. If an equation with a!=0 exists, rewrite it as
        (a x+c)(a y+b)=b c-a d0.
    If the right-hand constant is nonzero, enumerate signed integral divisors and solve the two factors for x,y; check integrality, positivity, residues and every other equation. If it is zero, split into two linear branches fixing x=-c/a or y=-b/a, reject invalid fixed coordinates, and solve the remaining univariate linear equations and residue constraints exactly.
