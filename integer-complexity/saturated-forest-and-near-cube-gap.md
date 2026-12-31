@@ -445,3 +445,69 @@ This is a new **necessary** rank-two branching-stratum classification, not suffi
 At fixed r these independent relations also bound the corresponding forest parameter strata by O_r(H^(r-z-m+1)) internal weight vectors at total weight <=H (fixed total gives one fewer power whenever the total is positive). This follows by taking the finite union over possible zero sets and projected first-fiber row choices, with rank supplied by the primitive sublattice. Specializing to the positive non-antichain forest improves the generic codimension bound for large radices B; in ternary it refines rather than replaces §8's codimension-two result.
 
 **Exact replay and limitations.** Enumerate parent-before-child arrays up to r=5; for each use weights 0..3 with leaves positive. Add 15,000 generated arrays r=6..9, LCG seed 294518, s <- 1664525s+1013904223 mod 2^32, rnd(n)=s mod n, parent(i)=rnd(i+1)-1, weights rnd(9) at nonleaves or 1+rnd(8) at leaves. Enumerate all lower-ideal masks; group by weighted sum, compare full difference rank with z+projected rank, and check (2)–(3) and first-projection differences modulo 2,3,5,7. All 71,211 forests matched (69,796 with repeated weights; 1,321 colliding unit ternary outputs). Independent arbitrary-poset controls: LCG seed 53100, rnd(n)=(s>>>8) mod n after each update. Generate 12,000 r=2+rnd(8), each earlier j selected as predecessor with probability 1/4 (rnd(4)==0), take transitive closure, weight rnd(8). At the first repeated weight independently enumerate each A_i's lower ideals and compare the entire set of projected extensions; test projected difference independence modulo 2,3,5,7,11,101; normalize in B=3..7 and test the separated divisibility consequence. Add 16 sharp family cases m=2..5,z=0..3,u=2,U=10 (here the possible difference of root contributions after a nonempty required positive child is strictly less than U). All 12,016 posets including the sharp family matched, 10,910 first-fiber exact profiles, 65,460 modular rank checks, 274 separated-carry divisibility cases. These are non-target-specific controls of the proof, not empirical claims about all integer complexity. Follow-up: use complete rank-two positive projected quotient geometry with the poset feasibility restrictions to obtain actual separated forest census.
+
+## 15. Tensorized convex-block collision certificates and separated carry dual (31 December 2026)
+
+**Cross-lane overlap audit at `d2715d105caee38d2803b5270940d1f0c259b32f`.** All 20 project chats were checked (19 ordinary, one Work; zero supported direct sends); this proof is independent work. Checked THEORY.md, both topical indexes, this note §§5,8–14, cube-first-collision-and-reflection §§1–5, sparse-digit-chambers-and-cube-rigidity, canonical asymptotic proof §§17.130–132,18–19 (especially §17.131(3), which ALREADY gives the exact induced-poset context count for a single rank-one pair), gate-count §§17,20,23–27, general-tree-state-and-feasibility, and the canonical ternary digit map. The single-pair context count, disjoint antichain swaps and cyclic-group price cone are existing results; the strict extension is their synthesis for **arbitrary simultaneous convex blocks**, using a multiplicative residue histogram rather than enumerating full forest tokens, and the exact separated terminal-capacity transfer. The elementary ideal-interval product is not claimed as new distributive-lattice theory; see [Stanley 1986](https://math.mit.edu/~rstan/pubs/pubfiles/66.pdf). The additive price viewpoint is the classical [Fekete–Schepers](https://www.ibr.cs.tu-bs.de/users/fekete/hp/publications/PDF/2001-New_Classes_of_Fast_Lower_Bounds_for_Bin_Packing_Problems.pdf) / cyclic-group valid inequality comparison already documented in §13.
+
+### Exact simultaneous context factorization
+
+Let P be a finite poset with nonnegative integer vertex weights a. Its raw token polynomial is Q_P(X)=sum_(I in J(P)) X^a(I). Choose any nonempty order-convex subset D: if x,z in D and x<=y<=z, then y in D. Partition outside D into
+
+    L=down(D)\D,   H=up(D)\D,   R=P\(D union L union H).
+
+Convexity implies L and H are disjoint; L is a lower ideal and H an upper ideal. Every vertex of R is incomparable to D. Consequently the interval of lower ideals satisfying L subset I subset P\H is exactly
+
+    I = L union A union K,     A in J(D), K in J(R).                 (1)
+
+Indeed all lower predecessors of D are in D or L, and lower predecessors of R are in R or L; outside vertices in H cannot precede an element retained in D union R. Conversely every ideal in the interval restricts to ideals of D and R. The associated raw subpolynomial (labelled subset of terms, not necessarily a disjoint support in exponent space) is X^a(L) Q_D(X) Q_R(X).
+
+For any specified family of ideal patterns I_i, take D=(union I_i)\(intersection I_i). It is a difference of nested ideals and hence convex. The allowed common outside assignments that simultaneously realize every pattern I_i intersect D are EXACTLY L union K, K in J(R): each varying coordinate is included in one pattern and excluded in some other, so every proper outside predecessor must be included, and every proper outside successor excluded. This extends the pair-context equality in canonical §17.131(3) to arbitrary families, with NO restriction on actual collision rank. If the original family consists of equal-weight distinct ideals, each of the |J(R)| assignments yields a disjoint forced equal-position component of cardinality |family|. The disjointness concerns labels, even if some different contexts happen to give identical exponents.
+
+More generally partition D into convex blocks D_1,...,D_s that are mutually incomparable across blocks (e.g. its comparability-connected components). Then J(D) is the Cartesian product of J(D_i). For block i, enumerate its local weighted-sum fibers with cardinalities g, and write h_i(g) for the number of distinct local sums with fiber size g. A choice of one fiber in EACH block and one fixed ideal K in J(R) yields a set of
+
+    g = product_i g_i
+
+distinct ideal tokens at exactly one raw exponent. All these forced components partition the interval (1). Other raw ideal labels can safely be included as singleton components. This tensorizes all local collision patterns simultaneously, rather than retaining only pair swaps or one first-collision group. Different components can still have accidental equal positions; the price application is designed to remain valid under such further merges.
+
+### Compute only the product-residue histogram
+
+For a modulus m>=2 define c_i(r)=sum_(g congruent r mod m) h_i(g). Initialize C(1)=1 and C(r)=0 otherwise, then for each block update by multiplication convolution on the finite residue monoid Z/m:
+
+    C_new(t) = sum_(uv congruent t mod m) C(u)c_i(v).
+
+Multiply all final counts by |J(R)|; add |J(P)|-|J(D)||J(R)| singleton components to C(1). The total mass is M=|J(P)|. This exactly reproduces the residue histogram of the forced components in (1), even when their actual exponents merge. No global coefficient sums, integer powers B^a, or full product-degree enumerations are needed.
+
+For a rooted forest, induced subposets D_i and R are again rooted forests (parents become nearest retained ancestors); the number of ideals is computed from the bottom upward by N_v=1+product_child N_child and multiplication over roots. For a supplied block limit b=max |D_i|, local enumeration takes O(s 2^b poly(b,log(2+sum a))) bit operations up to dictionary/sorting overhead. Using exact integer counts the convolution takes O(s m^2) arithmetic operations on O(r)-bit counts. The total mass and free-context counts also have O(r) bits. All costs are independent of the largest exponent as an integer magnitude. This is a block-size parameterized certificate, NOT polynomial in unrestricted b or log m, and general posets need not admit the forest ideal-count algorithm.
+
+### Two different exact local carry duals
+
+Let B>=3, and normalize Q_P(B) to base B with final digit cap L_digit, where 1<=L_digit<=B-2. For arbitrary gaps apply §13 at modulus m=B to the raw components, with cap L_digit. Thus the optimal additive local lower bound from the component histogram is
+
+    T >= ceil((M-min sum_r C(r) delta_r)/B),                     (2)
+
+with the finite potential LP (2) of §13. This is the gap-free capacity n<=B q+L_digit at a raw position. No assumptions about distinct context sums are required.
+
+Now assume any two different occupied final positions have distance >T, where T is the total number of ordinary B-to-1 carries. Follow labelled tokens in an actual normalization forest. Each source at exponent e can end only at e,...,e+T. Therefore a forced raw equal-position component cannot finish at two different output positions. At a fixed occupied final position e, group all its d_e<=L_digit final tokens into one bin. If t_e carries lie in their B-ary normalization trees, its source mass is EXACTLY
+
+    n_e=(B-1)t_e+d_e <= (B-1)t_e+L_digit.
+
+These are terminal rather than raw-position bins. Apply §13's SAME cone using modulus m=B-1 and cap L_digit, recomputing the product histogram modulo B-1. It yields a second, exact optimal additive price for this terminal-capacity relaxation:
+
+    T >= ceil((M-min sum_r C_(B-1)(r) delta_r)/(B-1)).           (3)
+
+This is optimal among universal additive prices for those local capacity inequalities, not necessarily optimal for actual positional arithmetic. In particular one must not change B to B-1 in the gap-free bound (2). For a unit-digit separated target with base three, m=2, delta_0=0, delta_1=1, so (3) reduces to the transparent parity certificate
+
+    T >= sum_components floor(g/2),
+    M-k >= 2 sum_components floor(g/2),
+    k <= # components of odd cardinality.                       (4)
+
+This generalizes the separated pair parity and Hamming-layer bounds of §§5,12, including arbitrary mixtures of components and incomparable branching blocks. For any B>=3, with prescribed multiplicity g in every one of c disjoint equal-position components, the sharp individual-price computation of §13 now uses gcd(g,B-1) and its inverse modulo B-1, not modulo B. Multiple residues can interact, so use the joint LP rather than summing incompatible individual optima.
+
+In intrinsic ternary complexity, for a saturated forest supplied by the efficient-cover extraction under §2, the final gap promise can be ensured by the same effective fixed-r separation threshold (T<=2^r/2). Then every candidate of that degree and cost must satisfy k<=odd component count. This is a general **necessary** structural digit-count bound; a failed candidate does not by itself exclude unrelated lower-degree templates. For declared arbitrary radices the result is about raw unit-token normalization only.
+
+### Strict example and exact replay
+
+Take two rooted stars, each with three leaves of a common positive weight in its own star (root weights 100 and 10000, leaf weights 200 and 20000). Their individual raw polynomials are 1+X^a(1+X^u)^3. In each star the five raw fibers have cardinalities 1,1,3,3,1 (nine labels). The two block product histogram consists of nine components of mass 1, twelve of mass 3 and four of mass 9. Thus (4) forces T>=12+4*4=28, whereas the floor(g/3) gap-free certificate gives only 24. Taking just one pair of equal leaves and its maximum translated contexts yields 2*9=18 forced pairs, so only T>=18 in the separated parity test (both stars symmetric). The full raw mass is 81. The actual ternary normalization gives 25 occupied unit digits with successive gaps >28; T=28 exactly. This verifies strict improvement and attainment for a non-antichain example. The point is not the specific values: choosing independent sufficiently separated exponent scales ensures the five-by-five translated positions and their bounded carry shifts remain distinct.
+
+Replay: 10,000 arbitrary posets with r=2..9, LCG seed 53537, update s=1664525s+1013904223 mod 2^32, rnd(n)=(s>>>8) mod n. Each earlier vertex is chosen as predecessor with rnd(4)==0, close transitively; weights rnd(8). Choose one initial ideal and 1..4 further randomly selected ideals to generate D (loop bound re-sampled at each iteration). Independently enumerate the entire ideal lattice, compare interval (1) to the full D/R product, and check all permissible common outside contexts for the specified patterns. Split D using comparability-connected components; enumerate every component and compare its partition and exponent equality, then compare the explicit size residues to multiplication convolution in B=3,4,5. For all-unit outputs check the raw floor-price bound; if output gaps exceed T check terminal floor-price with B-1. Include the two-star example. All 10,001 interval factorizations, 10,000 arbitrary-family context equalities, 180,172 labelled components, 30,003 histogram checks and 6,325 separated carry controls matched. Exact tests are checks of the proved identities, not fixed-target solves. Follow-up: optimize disjoint interval selection for bounded forest blocks, then combine with §14's first-fiber rank/zero classification for sharp separated counts.
