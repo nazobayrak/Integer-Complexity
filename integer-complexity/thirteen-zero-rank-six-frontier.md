@@ -994,3 +994,83 @@ To be explicit about completeness: true primitive coordinates satisfy at least o
 We have eliminated every nine-row twelve-zero configuration having a side with at most four positive vertices, regardless of the OTHER side's count. Size<=3 was already excluded by §88; size4 is the new proof. The symmetric states also require both sides>=5 by §14. Thus in dimension one at z=12, any potentially improving witness must have total positive vertices r>=10 and local collision rank d_+>=9. In dimension two, the prior §14 thin-ray exclusion applies; on each of two independent origin rays both sides now need at least five free blocks, so r>=20 and d_+>=18 (strengthens fourteen). Higher dimensions cannot occur at the proposed rank20 by §60.
 
 Consequently the whole D=20 equality allocation **(z,d_+)=(12,8) is closed**. The only remaining D=20 allocations after the global z>=12 theorem are (13,7) and (14,6). The global bound D>=20 is unchanged until these close. The new generic completion theorem is a reusable alternative to explicit two-sided tree arrangements, and a one-sided prescribed support can be eliminated directly even when the other positive skeleton is not known. No intrinsic complexity equality or fixed-target certificate is asserted.
+
+
+## 16. Complete thirteen-zero positive-rank-seven exclusion (31 December 2026)
+
+**Swarm and bounds synthesis / existing-idea audit at `463f542698034702d285e5fc5797f19d55275bed`.** Checked all twenty existing project chats (19 ordinary, one Work, zero supported sends), THEORY.md, both topical indexes, §§1–15 here, saturated forest §§60–64,68–74,79–89 especially §§86–89, asymptotic §§17.13,18,29,148,159,165, state §§32–35, structural-divisibility and the pinned [one-side completion replay](../code/rank20-one-side-completion.cjs). Prior §§1–6 here close arity three; §§7–12 closed thirteen zeros at positive rank six. Section 86 excludes higher arity at twelve zeros, not thirteen. The strict extensions here close arity>=4 at z<=13, the two additional planar thin-ray constants 5/9,8/9, and the five remaining asymmetric binary profiles with either side <=4 by the verified one-sided algorithm. The source-pinned [rank20-thirteen-zero-replay.cjs](../code/rank20-thirteen-zero-replay.cjs) reuses both canonical replay algorithms rather than duplicating them. No fixed complexity endpoint computed.
+
+### 1. Higher arity at thirteen zeros, independent of rank
+
+Let k>=4, total zeros<=13, outer unary length L>=2, complement c=a/3^d. The elementary first-sum condition e_(k-1)(constants)>=1 is necessary. Numerators are pairwise coprime with parity from §17.147; at most one pure reciprocal factor as §68. For L2, at least three odd factors have size<=3 (two of size>=4 plus two of size>=2 would use12>11), so c<=(7/9)^3<5/9. Pure impossible at L2 because c>=5/9.
+
+For any pure factor gamma at L3, c<gamma<=1/3 and c>=1/3-3^-d; d>=6 (pure depth1, one even depth>=1, two odd nonpure depths>=2) forces gamma=1/3. The other constants' product is 1−3^(1-d)>=242/243; each must exceed that threshold. Each odd needs at least six active zeros and even at least six, exceeding available10. For L even>=4 with a pure factor, the other three odd active factors have total<=9, cap product<2/3 (maximal allocations (2,2,5),(2,3,4),(3,3,3)). For odd L>=5 choose even and two odd active factors, total<=8, cap product<= (26/27)(7/9)^2<2/3, testing maximal (1;2,5),(1;3,4),(3;2,3),(4;2,2) with state §§32–33. Additional factors only decrease the product. But the grouped first row requires product>=1−gamma>=2/3. Thus no pure k>=4 mode. At L3 k>=5 must have at least four odd and one even, and budget10 gives product cap (2/3)(7/9)^4 <1/3−3^-9. At L>=4 the parity budget excludes k>=5; L>=6 even budget<=7 or odd budget<=6 excludes k4. Only k4,L3,4,5 all-active remain.
+
+**L3:** budget10 and parity give maximal (even;odd,odd,odd) allocations (1;2,2,5),(1;2,3,4),(1;3,3,3),(3;2,2,3),(4;2,2,2). All product caps <=(26/27)(7/9)^3<5/9−3^-7; hence exactly two outer thirds and a=3^(d−1)−1,d>=7. In even-one case the order argument of §72 forces alpha=2/3, N=d−1 odd. Remaining product approaches1/2 and exceeds(7/9)^3, excluding (1;3,3,3). For either (1;2,2,5) or (1;2,3,4), each selected odd2 factor exceeds5/9 from division by the other value caps; its numerator 2*3^(h−1)+1 is7 mod12, with Jacobi (3/u)=-1, impossible as divisor of 3^N−1 for odd N by §86. For (3;2,2,3), both odd2 constants exceed5/9 (divide c by (8/9)(7/9)^2), and even3 constant >2/3 (divide c by(7/9)^3), forcing canonical mass4 with two thirds, alpha=2/3+3^-i+3^-h,2<=i<=h. For (4;2,2,2) any odd2<=5/9 gives cap(26/27)(5/9)(7/9)^2<c. All three odd2 therefore have high numerator family 2*3^(h−1)+1. Raw product cap180 (first case) or162 (second) yields d<=91. For each d=7..91 enumerate the high odd2 numerator/depth pairs that divide a, choose two (or three) distinct coprime divisisors, then try the exact even3 four-token family or compute the even4 residual numerator. Require exact divisibility, remaining depth>=2 for odd3 (>=1 for even4), appropriate canonical mass/value cap. **Zero** candidates pass the final value/mass tests, even before pairwise coprimality and four-factor first-row feasibility.
+
+**L4:** budget9, allocation (2,2,2,3), cap(7/9)^4. The argument of §86 forces two preceding thirds (with one third and d>=8, c>=4/9−3^-8). If c=1/3−3^-j−3^-d and j>=3 it is >=8/27−3^-8. An odd2<=5/9 makes product too small; otherwise all three odd2 are distinct high values7/9,19/27,55/81 or smaller, product with O3 cap7/9 also too small. Thus j=2 and a=2*3^(d−2)−1. Raw cap135 gives d<=69. Each odd2 constant exceeds4/9 by dividing c>=2/9−3^-8 by(7/9)^3. Its exact reduced three-token family is either 2/3+3^-h or4/9+3^-h,h>=2 (at least a third, then a ninth if only one third). For each d8..69 test three distinct divisors from these forms, directly compute remaining odd3 numerator/depth and check mass<=5,value<=7/9. Again **zero** candidates.
+
+**L5:** budget8 forces (1;2,2,3), raw cap90,d<=47. In any first-sum feasible tuple each even constant is >=386/1323 and each odd constant >=145/399, by solving the linear e3 inequality with other factors at their caps (2/3 for even,7/9 for odd). Hence even alpha=1/3+3^-h, h>=1, and every selected odd2 has a nonzero first ternary digit and canonical mass3, u=3^(h−1)+3^(h−i)+1,1<=i<=h. Enumerate complement b with canonical mass1,3,5 and nonzero units, require s3(a)<=90, c<=(2/3)(7/9)^3 and c>=(386/1323)(145/399)^3. This leaves2132 unique complements. Even candidate list h1..42 has42 entries; odd2 list h2..43 with reduced numerator and value bounds has125. For each complement test direct even divisibility, then each odd2 divisibility against the quotient, select two distinct coprime odd2 states; compute remaining odd3 numerator and depth, enforce <=5 digits and value bounds. Counts:
+```
+even divisor visits   first odd divisors   exact two-odd divisibility   last cap
+4016                       2849                    1054                     5
+```
+Of five tuples passing last individual cap, one passes all coprimality, strict depths and product canonical digit bounds, and e3>=1; its unique positive first row is empty. For replay use v_i=a/u_i and solve sum v_i x_i=R=3^(d−1), x_i integers in [1,3^(h_i−1)]. At most one constant <=1/3 (otherwise e3<8/9), hence the modular solution is unique by coprimality, except possibly one coordinate recovered by subtraction. No factorization or external prime assumption needed in these direct divisibility tests.
+
+These deductions close all k>=4. Combined with §§1–6 here (all triple modes excluded without positive-rank assumptions), any improving branch at z<=13 must be binary.
+
+### 2. New thin-ray residues for the two extra depth-two constants
+
+At planar d_+=7, §60/§84 give t=2 and 4+5 positive coordinates, each side internal kernel rank>=2. The larger child has at most five positive coordinates; two independent origin-ray spans are disjoint by §62, so at least one larger ray has at most two positive free blocks. Section 63 then forces a smaller binomial ray with scale2 or3. Reuse the complete thirteen-zero scalar second-row lists of §§7–12 (including high direct states), filter by k=Lh,L=2 or3 and the exact alternating binomial numerator. Additional omitted pure/even-one/minimum-depth classes handled as §§72,87,14. Results from the generic lists:
+```
+outer  alpha; scale
+2      none
+3      none (special small even-one/pure modes as §72)
+4      none (pure as §71)
+5      8/9,2/9;2 | 2/3;2,3 | 1/3;3 | 4/9;3
+6      5/9,7/9;2 | 1/3;2
+7      2/3;2,3 | 1/3;3 | 2/9;2 | 4/9,5/9,8/9;3
+8      1/3,5/9,1/9;2
+9      2/3;2,3 | 1/3;3
+10     1/3;2
+11     none
+```
+All are covered by §87 except scale3,alpha5/9 or8/9. Equal Newton ratio1 is impossible in dimension2 by the duplicate mixed-vertex contribution of §14. Special minimum-even-one L3 has h1 and L2 or3, already covered; pure L4 has alpha1/3,L2. For h1 and scale2/3 §87 applies, and h2 scale2 applies to every reduced numerator.
+
+At scale3,D=9,u=5 or8, use §87's exact first-transverse coset identity. T_N=9³−2u9²+3u²9−4u³ is prime to3, hence Q_r=1. Let Q_(r-i)=m_i/3 with m_i∈{0,1,2,3}. Because Q_r>0 and all ray coefficients positive, top four P slots equal1. Dividing by (-u)^r gives
+```
+-u³+9u²−81u+729 = T_N [1−3m_1/u+27m_2/u²−243m_3/u³+...] .
+```
+Modulo9 forces m_1≡u mod3, so m_1=2 for both. Mod27 requires u+3−4m_1=0 mod9; u8 fails. For u5, T_N=94; mod81 forces m_2=2 uniquely. Mod243 the next m_3 term vanishes. The left residue is181, right 94*(1−6/5+54/25)≡19, contradiction. This exact grid obstruction is independent of layer length and missing earlier coefficients. Thus no planar case survives at d_+=7. At higher Newton dimension the old grouping rank reserve §60 gives d_+>=9.
+
+### 3. Five residual asymmetric scalar profiles
+
+For one-dimensional z13,d_+=7, total positive vertices r=8. The L2 proof §12 is rank-independent. Pure L>=7 (§7), the last case (3,5;1,242), has A without actual zero vertices and B consuming all six active zeros. At r8, if A has six vertices, the larger factor B has only two; §63 forces the smaller A binomial, contradicting A_s=1,A_(2s)=8/9. Hence A<=5 as needed by §7's fractional-ideal width argument, which closes the case. All other L>=6 modes are already impossible or directly replaceable (z13>=r). The symmetric L3 modes in §11 are either excluded by the Catalan sieve §13 or require both sides>=5 by §14, so impossible at r8.
+
+The remaining nonsymmetric profiles from §§9–11, after the prior exact scalar prices, are these five. Each has positive first,second and gap entries; if one side had<=2 vertices it cannot have the mandatory five occupied positive positions, and the prior side-specific three-vertex contradictions exclude <=3. Recompute lattice failure indices (including the formerly unprinted L4 forced lattice failure):
+```
+outer  h,k    u,v                               failure index, residual
+5      3,8    26,5131                            5,24723
+5      6,10   244,58805                          4,10668159
+4      3,8    19,6215                            5,21195
+3      4,21   80,7017153607                      4,128919401703
+3      61,3   120480134045351315251152596516,19  4,515847840294045013943464636095
+```
+Thus each factor would have exactly four positive vertices. The previous rank-six exclusions did not establish this larger-rank contradiction; the following one-side test does.
+
+### 4. Complete one-sided support replay
+
+Use precisely §15's new algorithm: each four-vertex geometry is generated by the pinned rank19 atlas machinery, with the five new mandatory profiles above and exact integer interval scale3^100 (covers even the large depth61 grid without initial rounding). Both orientations and the shared-root LSM test where necessary, and all nonmultiple/gap fiber arrangements. Retain the directed necessary interval screens only; counts of dedup geometries per side are (56,297),(28,116),(49,238),(32,35),(35,32). The one-side proof requires neither a five-vertex opposing geometry nor any factor-count cap. For lattice failure n the necessary monoid repair equality, strict positivity and ordered fiber constraints, first nonmultiple t<=n/2, and actual homothetic degree are imposed exactly as in §15. Initial systems by dimension:
+```
+numerators ; first-side 0/1/2 | second-side 0/1/2 ; explored regions ; event steps
+26,5131 ; 48/9/0 | 213/439/0 ; 65/1400 ; 410/5490
+244,58805 ; 18/4/0 | 55/42/0 ; 30/155 ; 183/939
+19,6215 ; 41/4/0 | 198/294/0 ; 53/1024 ; 311/3681
+80,7017153607 ; 19/4/0 | 22/4/0 ; 31/26 ; 184/28
+120480134045351315251152596516,19 ; 22/4/0 | 19/4/0 ; 26/31 ; 26/177
+```
+Totals 655 fixed,808 one-parameter,zero two-parameter =1463 initial systems. Lazy exact sign partitions produce1378 additional feasible comparison regions,2841 total;11429 coefficient-event steps, max positive opposite positions9, zero truncated or surviving regions. Every branch rejects by a bounded coefficient row or known support/leading constraint, never by a support prefix truncation. This exhausts all five four-side configurations with ANY opposing positive-vertex count. The new [standalone replay](../code/rank20-thirteen-zero-replay.cjs) imports byte-pinned earlier geometry and support-completion sources, so the algorithms are not duplicated. The exact checked V8 execution of those algorithms generated the counts, including the guarded depth61 profile using BigInt modular row inversion (no factoring).
+
+### 5. Frontier
+
+All arity>=3 modes at z<=13 are impossible by part1 and prior triple proofs. Planar at z13,d_+=7 is excluded by part2, and higher dimensions by §60. The binary one-dimensional scalar atlas reduces by part3 to the five profiles closed by part4. Consequently the whole equality allocation (13,7) at D20 is eliminated. The only remaining allocation at actual rank20 is **(14,6)**. The global necessary D>=20 and z>=12 remain; D>=21 now requires the fourteen-zero positive-rank-six exclusion. No fixed numerical endpoint or unrestricted pointwise integer complexity claim.
