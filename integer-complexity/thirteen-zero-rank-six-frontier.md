@@ -1495,3 +1495,77 @@ g2               10710                           0                         0
 The g0 selected divisor count includes tests with t<=d−3, and full pair count is after the even factor has divided the quotient. All evaluated with BigInt; no prime or factorization assumptions for high depths. All menu bounds and depth limits are necessary, so empty relaxed cap passes exclude every actual state.
 
 **Conclusion.** Both remaining L5 allocations are excluded. With §§21–22 this proves **complete fourteen-zero L5 triple exclusion**. Together with §§17–20, all triples except fully active L3 and L4 are closed, independent of positive support size. Binary branches remain. Global D>=20 still unchanged. The exact canonical-mass-conditioned scalar caps are separately reusable in later high-depth product bounds.
+
+
+## 24. Complete fourteen-zero length-four triple closure by depth-budget and sparse state families (31 December 2026)
+
+**Literature synthesis / existing-idea audit at `487802d5be6e1c14a10e567d7055156ec70c3813`.** Checked THEORY.md, both topical indexes, §§1–23 here, saturated forest §§68,75–78, state/feasibility §§32–36. Section 5's complete L4 result stops at thirteen zeros. The strict extension uses the canonical-mass bounds §23 and a new sharper high-mass O6 envelope from the minimum-depth carry budget of state §35, then factorization-free sparse pair reconstruction from §21. [Altman, Integer Complexity: Representing Numbers of Bounded Defect](https://arxiv.org/abs/1603.06122) gives truncated low-defect polynomial catalogues for intrinsic complexity; these factor-constant tests instead use the additional normalized reciprocal witness structure and exact coefficient equations. For bounded factorization the separately published [Sorenson–Webster](https://arxiv.org/abs/1509.00864) threshold applies below 3^51; high depths require no primality assumptions. No fixed target solving.
+
+### 1. L4 complement and high-mass O6 bound
+
+By §19 pure factors excluded. All odd nonpure constants have reduced depth>=2, so d>=6. Four preceding reciprocals give reduced canonical complement of mass2 or4. At most two thirds can occur in any strict positive complement; if two occur and mass4, one of the other depths is d and the other is at least2. Hence
+```
+c >= 2/9−3^-d >= 161/729.
+```
+With at most one third, or mass2, the bound is even stronger.
+
+Odd six-zero high-mass menu refinement: the state §33 child-size partitions (2,1,1,1) and (1,1,1,1,1) have respective total raw caps25 and33, with their product terms all at minimum fractional depth e=4 and5. For a root canonical mass m, their product carries are at most C=(rawcap−m)/2. By state §35 any earlier canonical product token at depth j<e costs (3^(e−j)−1)/2 carries. Pack at most two digits at each earliest depth, spending the remaining C greedily; then bound the entire tail starting at e by 3^(1−e), adding root primitive at most1/3. This bounds the value beyond the previous separately derived raw/value caps. For mass23 the raw25 case with C=1 is <=11/27, and raw33 with C=5 is <=32/81; for mass25 the corresponding caps are <=10/27 and31/81, and higher masses only decrease. Every other size-six partition has raw<=21. Consequently safe exact-mass envelope is:
+```
+canonical mass m   O6 upper value
+3,5,7,9,11         2173/2187
+13,15,17,19        79/81
+21                 59/81
+23                 11/27
+>=25               31/81
+```
+Every smaller dominated odd size is covered by these caps. For the L4 allocation O2/O2/O6, the two O2 are distinct coprime reduced numerators; each <=7/9, and at most one can be7/9, with the next value <=19/27. At O6 mass>=25 product <=(7/9)(19/27)(31/81)=4123/19683 <161/729. Hence O6 mass<=23 here. For O2/O3/O5, O5 masses15 and17 have cap65609/177147 by §23; if O3 mass3, it and O2 cannot both equal7/9, and if O3 mass5 it has cap17/27. Either way product<161/729. Thus O5 mass<=13 in this allocation. This is safe even when a raw structure has carries in both subproducts and root.
+
+### 2. Complete low-depth census
+
+At L4 total active budget10, exactly three odd nonpure factors, maximal allocations:
+```
+G0: O2/O2/O6
+G1: O2/O3/O5
+G2: O2/O4/O4
+G3: O3/O3/O4
+```
+Use exact canonical mass/value pairs in §23 (O2 mass3 cap7/9), plus the above O6 refinement. Use s3(a)<=product of individual canonical masses and §20's exact product interval for each menu. At d3..51 enumerate b mass2 or4, units nonzero, sorted coprime prime-power allocations, all menu permutations, exact masses, at most one excess depth, first-sum and first/second rows. Certified exact factorization (all a<3^51). Counts:
+```
+complements   allocations  cap/depth  E2  first  second
+11698            94160        27      27    3      0
+```
+No low-depth survivor. At d>=52 there are5760 distinct complement states (menu types overlap). Max d105 from canonical mass product3*3*23. These are handled without any factoring.
+
+### 3. Complete high-depth necessary sparse lists
+
+For high d, c>=2/9−3^-d. Use the following lists (all values reduced, nonunit, canonical digit mass and cap checked). A list is a superset of necessary projected constant values and need not itself assert realizability.
+
+- **A (mass3)**. Every selected mass-three factor here exceeds7/27 because its other two cap product is at most (7/9)(79/81), so it has a third. List u=3^(h−1)+3^(h−i)+1,1<=i<=h,2<=h<=101, cap7/9. An odd-three factor with canonical mass3 has the same cap as odd-two, so interchangeable in this relaxation.
+- **B (mass5 O3)**. Its value exceeds7/27 by the same division test. It is a carry-free two-child star (3^{-j}+3^{-r}(1+3^{-g})(1+3^{-k})), r>=2,0<=g<=k. If j>=2 and r>=3, cap<=7/27, hence j=1 or r=2. Reduced depth h=max(j,r+g+k)<=85, mass5 and cap17/27. Enumerate exactly these parameter families and deduplicate.
+- **C (mass5 O4)**. Used only when paired with mass7 or9 O4 and A (G2), so value at least c/[(7/9)(19/27)]>2/5. Its first canonical third is required; among the remaining four tokens at least one has depth<=3 (otherwise max root1/3+2/81+2/243<2/5). List canonical depths (1,i,j,k,h), i<=3, i<=j<=k<=h, 3<=h<=65, exact mass5, cap25/27, value>=2/5.
+- **D (mass7 O4, raw-seven realization)**. Used in G2 when both O4 mass7. If both had raw9 then by the one-carry star cap323/729 product would be <c; hence at least one is raw7, no carry. Its normalized constant is (3^{-j}+3^{-r}(1+3^{-g}+3^{-h})(1+3^{-k})), r>=2,0<=g<=h, k>=0, with value>2/5. Since no carry, r>=4 bounds whole value by1/3+1/27<2/5; j>=3 bounds it by1/27+1/3<2/5. Thus j=1,2; r=2,3, total reduced depth<=71, canonical mass7 and cap19/27. Enumerate all these parameters and deduplicate.
+- **E (mass9 O4)**. Used only when companion mass7 O4. Then mass-three factor >=c/[(323/729)(19/27)]>19/27, so exactly7/9. Mass9 star value >=c/[(7/9)(19/27)]>2/5. Its carry-free form is (3^{-j}+3^{-r}prod_{i=1}^3(1+3^{-g_i})), r>=3. If j>=2, the star product cap in state §34 gives whole value<2/5; if r>=4, that product cap decreases by at least factor3 and whole value<2/5. Thus j=1,r=3, sorted nonnegative gaps, reduced depth<=92, canonical mass9 cap323/729. Enumerate and deduplicate.
+
+Executed list sizes:
+```
+A 5150; B 52234; C 93282; D 63876; E 1938.
+```
+All limits follow from d bounds and other factors' positive depths>=2. In particular G0 M<=207,d<=105; G1 M<=165,d<=84 (mass3 O3 case M<=117,d<=60); G2 both mass9 impossible by c lower bound, so M<=189,d<=96 (mass5/9 M135,d<=69; mass7/7 M147,d<=75); G3 both O3 mass5 and O4 mass9 product<c, so M<=175,d<=89. The selected list of smaller depth for equal-type pairs only needs h<=floor((d−2)/2); the larger selected depth remains <=d−h−2.
+
+### 4. All high assignments exhausted without prime decomposition
+
+For each of the 5760 high-depth complements, keep exact menu types passing product interval and mass. Apply direct pair reconstruction §21. If selected factor classes identical, sort by depth (ties by numerator). First test u divides a, gcd(u,a/u)=1. Then v divides remaining quotient, require full coprimality and positive reduced residual w=a/(uv)>1, ell=d−h−k>=2. Only residual masses belonging to still compatible high menu types are allowed; check its canonical mass and value cap. For G2 mass9/7, select forced7/9 and list E; both mass7 select at least one raw7 using list D. For G3 mass3/5 use A,B, both mass5 use B,B. Exact counts:
+```
+group/menu    complement visits    first divisors  second divisor tests  full coprime tuples  residual cap
+G0 A,A               5760               3740          9197344                 1035                 0
+G1 A,B               2229               1348         32081488                  374                 0
+G1 A,A                  9                  2             2596                    0                 0
+G2 A,C                189                107          4364591                   46                 0
+G2 A,D               1500                892         34334689                   99                 0
+G2 7/9,E               45                  7             8694                    0                 0
+G3 A,B                156                 87           812585                   28                 0
+G3 B,B                766                254          3193569                   35                 0
+```
+The overlap of menu-specific complement visits is allowed; the unique union is 5760. The second divisor counts are exact BigInt tests with depth sum filter, and the coprime tuple count is before residual scalar mass/value bounds. No residual cap survives, so high states need no row computation or primality assertions.
+
+**Frontier.** All fourteen-zero L4 triples are excluded, including arbitrary positive skeleton sizes in this normalized scalar model. Together with §§17–23 this leaves only fully active L3 triples and binary branches at equality (14,6). Necessary D>=20 remains. The depth-budget high-mass O6 envelope and raw-seven sparse O4 support list are separately reusable in remaining higher-depth bounds.
