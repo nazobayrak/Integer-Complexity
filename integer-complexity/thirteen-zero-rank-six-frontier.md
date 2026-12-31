@@ -1569,3 +1569,86 @@ G3 B,B                766                254          3193569                   
 The overlap of menu-specific complement visits is allowed; the unique union is 5760. The second divisor counts are exact BigInt tests with depth sum filter, and the coprime tuple count is before residual scalar mass/value bounds. No residual cap survives, so high states need no row computation or primality assertions.
 
 **Frontier.** All fourteen-zero L4 triples are excluded, including arbitrary positive skeleton sizes in this normalized scalar model. Together with §§17–23 this leaves only fully active L3 triples and binary branches at equality (14,6). Necessary D>=20 remains. The depth-budget high-mass O6 envelope and raw-seven sparse O4 support list are separately reusable in remaining higher-depth bounds.
+
+
+## 25. Complete fourteen-zero length-three even-one triple exclusion (31 December 2026)
+
+**Literal-one synthesis / existing-idea audit at `7c3e6cc5c3055723fbdc94b2f28d26e07c032703`.** Checked THEORY.md, both topical indexes, §§1–24 here, saturated forest §§68,75–78, state/feasibility §§32–36, and canonical asymptotic §§17.140–148,159,165. Section 6 closes thirteen-zero L3 even-one modes only. The strict extension covers the four larger even-one allocations at fourteen zeros. New ingredients are exact high-value canonical conditions on five-zero factors and sparse evaluated divisibility; [Altman–Arias de Reyna](https://arxiv.org/abs/2111.00671) treats intrinsic stable complexity in substantial low-defect families, not these additional normalized reciprocal model obstructions. No fixed-target solving or unconditional intrinsic equality.
+
+### 1. Complement reduction for all fourteen-zero L3 triples
+
+Available eleven active zeros and one even numerator give maximal allocation list
+```
+E1/O2/O8, E1/O3/O7, E1/O4/O6, E1/O5/O5,
+E3/O2/O6, E3/O3/O5, E3/O4/O4,
+E4/O2/O5, E4/O3/O4, E5/O2/O4, E5/O3/O3,
+E6/O2/O3, E7/O2/O2.
+```
+Here caps for new O7,O8,E7 may initially be relaxed to1. Every nonpure odd factor has depth>=2, so d>=5. The largest unrestricted product cap in the list is (8/9)(25/27)^2=5000/6561, strictly below7/9−3^-5. If no outer third, complement canonical mass1 or3 has either a sole term <=1/9 or at most two ninths and a deepest term3^-d, so c>=7/9−3^-d. Thus at least one third. With two thirds c=1/3−3^-d; with one third c=2/3−3^-j−3^-d, j>=2. All pure factors already excluded.
+
+### 2. The even-one order lemma
+
+In any E1 mode with two thirds, alpha=c_even>c>=2/9, so alpha=1/3+3^-h. For h>=2, u=3^(h−1)+1 divides a=3^(d−1)−1. The order of3 modulo u is exactly2(h−1) (cf. §78: no smaller positive exponent dividing2(h−1) can have residue1, since any proper divisor is at most h−1 and 3^(h−1)≡−1). Thus 3^(d−1)−1 includes even quotient after dividing u: write exponent multiple of2(h−1), factor 3^(2(h−1))−1=(3^(h−1)−1)u; the first factor even. This contradicts pairwise coprimality of reduced numerators. Hence alpha=2/3 and N=d−1 odd (exact 2-adic valuation1). Every nonpure odd factor has value STRICTLY greater than (1−3^(1−d))/2>=121/243 (d even>=6). Any odd numerator divisor v congruent5 or7 modulo12 has Jacobi (3/v)=−1, impossible because 3^N≡1 mod v with odd N. The three-token factor above121/243 therefore fails by §68's gap/catalogue (forms 5/9 if one third, or 2/3+3^-h if two, all such numerators forbidden; with a single third and less than two ninths, value<=13/27). This excludes E1/O2/O8 for two thirds and also excludes O3 canonical mass3 when in this value range. With one third alpha>4/9 hence alpha=2/3; an O2 or O3 cap7/9 gives total<=14/27<5/9−3^-5, so E1/O2/O8 and E1/O3/O7 impossible in the one-third case as well.
+
+### 3. E1/O3/O7 all depths
+
+For two thirds, O3 must have the raw-five fork b+p M1 M2, b a primitive reciprocal, M1,M2 two-token size1 constants. Its value >121/243 forces p=1, and if b<=1/9 then both children2/3 would give forbidden5/9, every other case<=11/27. Thus b=1/3; if either child lacks a first-third token the value<=13/27. Both are first-third-plus-tail, and if both tails have depth>=2 either both are ninths (43/81 forbidden modulo12) or value<=121/243. Therefore one child2/3, and the other 1/3+3^-k, with k odd>=3 by Jacobi; k1 gives forbidden7/9, even k numerator5 mod12. Hence beta=5/9+2*3^(-k−1), numerator u=5*3^(k−1)+2, depth k+1. The odd-seven companion gamma > (1−3^(1-d))/(2*(47/81)) >=121/141>23/27. Its prior joint menu §9 therefore gives mass<=25 (mass>21 requires value<=25/27). Thus d<=126.
+
+Direct test even d6..126, odd k3..d−4, 2u | a=3^(d−1)−1, residual v=a/(2u), depth l=d−k−2>=2, reduced strict odd and coprime. Impose the stated O7 mass/value caps. **1830 tests, three division hits, three coprime strict tuples, one cap pass** (d24,u47,v1001523179,depths1,4,19,mass23). Exact first row (1,13,223744540); second residual R−3C=6083720586 has no bounded solution, with C=29353152747 and R=3^23. Thus E1/O3/O7 impossible.
+
+### 4. E1/O4/O6 all depths
+
+For one third, necessarily j2: otherwise c>=17/27−3^-5> (2/3)(25/27)(2173/2187). Then a=5*3^(d−2)−1, alpha2/3. O4 beta> (5/9−3^-5)/[(2/3)(2173/2187)]>19/27, in fact >7/9, forcing canonical mass5 by §23's sharper mass7/9 caps. Beta also exceeds23/27? not needed: it exceeds 2/3+2/27+1/81 (maximum mass5 with two thirds but no ninth), hence has two thirds and at least one ninth (a mass5 word with one third cannot exceed17/27). Thus its exact necessary numerator family is
+```
+u=2*3^(h−1)+3^(h−2)+3^(h−i)+1, 2<=i<=h.
+```
+Require canonical mass5, reduced subunit, cap25/27. O6 gamma > c/[(2/3)(25/27)]>59/81, so mass<=19 by the canonical menu §24. Thus d<=96, selected h<=93.
+
+For two thirds, O4 beta>1/2 because companion cap2173/2187 and d>=6 (lower >.5 exactly from 121/243 divided by2173/2187); mass9 excluded by cap323/729. The companion gamma> (121/243)/(25/27)>11/27, so mass<=21 (O6 mass23 cap11/27). For selected mass3/5, d<=106 and h<=103, and canonical word >1/2 must have a first third and a second token at depth1 or2 (otherwise even five tokens give<=1/3+2/27+2/81). Enumerate mass3 as (1,i,h), mass5 as (1,i,j,k,h), i<=2 and nondecreasing depths. For mass7, by §23 raw9 one-carry cap323/729<1/2, so the raw7 shape is carry-free; its root must be at depth1, product starts at depth2 (else whole value<1/2). Thus the complete family is
+```
+beta=1/3+3^-2*(1+3^-g+3^-t)*(1+3^-k), 0<=g<=t,k>=0.
+```
+d<=148,h=2+t+k<=145, canonical mass7, cap19/27. Exclude Jacobi-forbidden odd numerators in both two-thirds lists; keep reduced subunit and beta>1/2.
+
+Replayed list sizes105258 two-thirds states and4277 one-third states. For each compatible d test 2u|a, v=a/(2u), remaining depth l=d−1−h>=2, odd/coprime strict, O6 canonical mass/value caps from §24. The run permits even weaker companion mass<=21 also in the one-third case (still no pass), and filters true E2 before the first row. Counts:
+```
+case         divisibility tests  hits  strict tuples  residual cap  first  second
+two-thirds       3531829          38       31             1          0      0
+one-third         133952           7        1             0          0      0
+```
+Thus E1/O4/O6 excluded without large factorization.
+
+### 5. E1/O5/O5 one-third case
+
+If j>=3, both odd factors exceed (17/27−3^-d)/[(2/3)(79/81)]. Already at d>=5 this is >8/9, so depths each>=3, d>=7; then the lower bound is >235/243. The odd-five joint menu forces both equal79/81 (mass-seven next gap), contradicting coprimality. Thus j=2, c=5/9−3^-d. Both odd factors exceed7/9 and depth>=3, hence d>=7, and their values exceed23/27 by individual cap comparison. Thus raw<=9 each. The larger exceeds sqrt((5/9−3^-d)/(2/3))>9/10. A raw-nine O5 (size3 even times size1 under root) in this interval equals25/27: the next possible value in that shape is <=71/81 (four-token and two-token gaps). Its canonical mass5 means it is included in the following selected mass5 menu. Any other high factor has raw<=7. Canonical mass<=5 then forces mass5, two first-thirds and two ninths, hence 8/9+3^-h. For canonical mass7, its raw7 shape is three primitive reciprocals S plus product of two two-token constants (chain of three unary ancestors over a two-child fork), with no carries. The product has depth>=2, so <=1/3; beta>9/10 forces S>5/9, i.e. two thirds plus 3^-j, j>=2. Product value>9/10−7/9>1/9 forces depth2. The complete high family is therefore
+```
+2/3+3^-j+3^-2(1+3^-g)(1+3^-k), 0<=g<=k.
+```
+Selected mass<=7, remaining mass<=9 gives d<=64. Generate depth<=61 lists with mass5 or7, cap79/81, value>9/10. Direct 2u | 5*3^(d−2)−1 and residual tests O5 mass<=9 and cap (25/27 at mass9). **344 distinct candidates; 10038 divisibility tests, five hits, four strict coprime tuples, one residual cap pass, zero first rows.**
+
+### 6. E1/O5/O5 two-thirds case: exact high-value shape reduction
+
+The larger of the two odd constants beta exceeds sqrt(121/243)>514/729>19/27. Both exceed121/243, so by §23 neither has canonical mass>=13 (cap4/9); companion mass<=11. We show beta has canonical mass<=7 and give a complete sparse enumeration.
+
+Odd size5 partitions of its four child zeros allow raw7,9,11,13,17 (dominated smaller sizes included by canonical mass). Raw17 cap43/81 too small. Raw13 (size2 times two size1 under root), if the size2 child is strict, has value<=1/3+(7/9)(2/3)^2=55/81<514/729. If unit, collapse it to a single scalar token giving effective mass<=5.
+
+For raw11 (odd3 fork times size1 under root), beta>514/729 forces outer primitive1/3, scale1, outer size1 value2/3 (if <=4/9 the cap is1/3+(4/9)(7/9)<514/729). The inner odd3 fork exceeds (514/729−1/3)/(2/3)>5/9. Thus its primitive1/3, scale1, both two-token children with first-third (otherwise product<=4/27), and one equal2/3 (if neither, product<=16/81). Consequently beta=19/27+4*3^(-k−2), k>=1, which has canonical mass<=5 (carry the four raw tokens to one at previous depth and one at original depth).
+
+For raw9 (even3 times size1 under root), outer primitive must be1/3, scale1, and M either2/3 or4/9 (otherwise <=10/27 yields too small). With M4/9 the even3 constant >22/27, hence8/9 by the four-token gap, giving beta59/81 with mass5. With M2/3 the even3 value exceeds (514/729−1/3)/(2/3)>5/9. If it has mass2, effective mass<=5. If canonical mass4, its canonical first digit is2 or else it needs two ninths and one later token. A carry-free mass9 product would require all four even3 digits distinct (product doubles each token) and the maximum four distinct fractional token value40/81<5/9. Hence mass9 impossible. For resulting mass7 there can be only one carry, so the even3 constant must have two thirds and two further distinct depths i<t (if one first-third, the two ninths produce two successive carries; if two other tokens repeated, a second carry). Thus beta takes the necessary sparse form
+```
+7/9+2*3^-I+2*3^-H, 3<=I<H.
+```
+
+For raw7 with canonical mass7, beta=S+3^-r(1+3^-g)(1+3^-k) as in part5, r>=2,0<=g<=k. No carry. If S has no third, S<=7/27 and product<=1/3, impossible. If S has only one third, product's sharper no-carry maximum8/27 forces S>11/27, hence an additional ninth; r=2 (if r>=3 product<=1/9). The S-ninth forbids a leading product multiplicity2 and also forbids two S-ninths. Thus both gaps positive and S<=13/27; product<=16/81, gives <=55/81<514/729. Therefore S=2/3+3^-j,j>=2. If j>=6 and r>=4 then beta<=2/3+3^-6+3^-3=514/729, contradiction (tail starting at depth4 is at most1/27). Thus j<=5 or r<=3. This supplies the complete sparse high mass7 family:
+```
+2/3+3^-j+3^-r(1+3^-g)(1+3^-k),
+j>=2,r>=2,0<=g<=k, j<=5 or r<=3.
+```
+Every remaining high beta mass<=5 has two first thirds (one first third gives at most17/27), mass3 would force7/9 forbidden by Jacobi, so enumerate canonical mass5 as depths(1,1,i,j,h), 2<=i<=j<=h. Thus beta mass5 or7 and d<=78, depth cap53 for mass5 and75 for mass7 since companion mass<=11. Both sparse mass7 families above are complete. Filter value>514/729, cap79/81, exact mass, reduced numerator, and Jacobi mod12. Total **62736** selected states. For each even d6..78 with capacity test2*m*11>=2d−2, divide a=3^(d−1)−1 by2u, recover other numerator and depth, test coprime strict and O5 canonical mass/value caps through11. Results:
+```
+divisibility tests   hits  strict tuples  cap  first  second
+640739                14        14         3     1      0
+```
+No second survivors. This closes both E1/O5/O5 branches.
+
+**Conclusion:** every fourteen-zero L3 even-one triple is eliminated. The remaining triple modes at equality (14,6) are the nine E3/E4/E5/E6/E7 allocations displayed in part1; binary remains. Necessary global D>=20 unchanged. The high-value O5 canonical mass<=7 bound and sparse two-thirds families are independent reusable constant-menu results.
