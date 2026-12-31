@@ -1034,3 +1034,60 @@ The input has m occupied digit positions encoded in binary. Carry counts I_p nee
 All other original tokens remain unchanged. No digit-separation condition is required, and digits at zero simply stay unchanged. This complements the large-digit-mass formula of §14: sparse high-position targets admit an exact direct price threshold even when their total digit sum is one. The proof uses only fixed-digit token feasibility, not literal-one power complexity.
 
 **Exact controls.** Independently compared atomic lowest-positive reverse splits with the former carry-interval binary-search optimizer on B=2..5, N=1..220 and every feasible P: all 49,419 profiles matched. Compared the compact descendant-skipping implementation against actual atomic splits for B=2..5,N=1..180 and all feasible P; all 33,023 complete multiplicity comparisons matched. Finally 400 synthetic sparse one-root fixtures with heights around 10^15 and carry budgets around 10^12 verified interval length, total raw token count and closed moment formula without materializing the represented value or raw exponent list. These are free-token algorithm checks only, not ordinary integer-complexity certificates. Replay small fixtures by starting from canonical digits, find the least positive occupied exponent p, decrement its count, increase p-1 by B, and compare every step to §17's independently computed profile; for compact replay use the capped I_p recurrence, full child quotient and interval jump just proved. All validation used exact integers.
+
+
+## 22. Exact variable-token-count price and interval optimization (31 December 2026)
+
+**Overlap audit at `84e8550b913ac63a08cac8d8f736ee6eb2a073d6`.** Checked THEORY.md, arithmetic-trees/index.md, gate §§13–21, general-tree-state-and-feasibility §§24–27 and weighted normal-form's carry/resource price models. Earlier sections solve fixed token count/output, or an at-most carry cap with *free final digit mass* in a large-margin regime. Section 21 yields a nested depth-first optimum at fixed carry total. The following is a strict new consequence for **prescribed output and a variable token count interval**, including the unrestricted closed endpoint formula, a sparse interval optimization algorithm and exact affine-price specializations. The minimum price may occur strictly inside the allowed interval; one must not simply maximize the carry budget. No dyadic-specific or literal-one optimum inference is made.
+
+Fix common radix B>=2, c=B-1, prescribed final integer N, and a nonnegative position price phi(p). Assume its carry price w_e=B phi(e)-phi(e+1) is nondecreasing. The nested lowest-positive reverse-split sequence of §21 yields an optimal raw representation for each carry count t between zero and (N-s_B(N))/c, for this price simultaneously. We now minimize its raw price over a specified interval L<=t<=U, possibly with no bound except feasibility. A token-count interval converts to a carry interval by P=d+ct, where d is final digit sum; round to the nearest feasible counts, rejecting empty intervals.
+
+### Unrestricted optimum: choose complete or untouched subtrees
+
+For a single canonical token at exponent p, every admissible partial reverse-split expansion into raw tokens has price at least
+
+    min(phi(p), B^p phi(0)).                                 (1)
+
+Both choices are feasible (leave root intact or expand fully to zero). Proof by induction in p. If its top split price w_(p-1)<0, all split prices at lower positions are <=w_(p-1) and negative, so completing the entire tree cannot increase the price and attains the minimum. If w_(p-1)>=0, every split representation consists of B child subtrees, each of minimum at least min(phi(p-1), B^(p-1)phi(0)) by induction. Their total is >=min(B phi(p-1),B^p phi(0))>=min(phi(p),B^p phi(0)). The root-only case and p=0 are immediate. This applies to any partial tree, not just the greedy path. Decompose any raw representation into inverse-split trees rooted at the final digit tokens, as in §20. Then the unrestricted minimum is exactly
+
+    sum_(p occupied) d_p * min(phi(p), B^p phi(0)).          (2)
+
+Choose each root's optimal endpoint independently to realize it. This removes the fixed token-count and large-digit-margin restrictions entirely for this declared price model.
+
+For affine per-token price phi(p)=alpha+lambda p with rational alpha,lambda>=0, the weights are w_e=c(alpha+lambda e)-lambda and are nondecreasing. Thus the cost-minimal unrestricted representation either assigns a canonical token its direct exponent price or replaces it by B^p unit tokens, whichever is cheaper. If alpha>=lambda/c, all w_e>=0 and no reverse splits can improve the price. If alpha=0 expansion of every token is optimal. For alpha>0, the ratio phi(p)/B^p has successive difference -w_p/B^(p+1), increasing until the carry-price crossing and decreasing thereafter. Its comparison to phi(0) can therefore change from preferring full expansion to preferring the unsplit positive root at most once (ties allowed). Unbounded-output counts can be reported symbolically when B^p is enormous; the bounded-budget algorithm below caps all expansions at the permitted budget.
+
+### Exact interval algorithm for one root
+
+Let I_p=(B^p-1)/c. Denote by R_p([L,U]) the minimal price of the greedy depth-first prefix of a height-p root over integer t in [L,U] subset [0,I_p]. This is also the optimum over all free-token representations in that count interval, by §21. If [0,I_p] is the full interval, (1) is the endpoint answer. For an empty or invalid interval reject; for U=0 or p=0 return the root if allowed.
+
+If t>=1, the root is split and its B child trees are visited sequentially. Put J=I_(p-1), X=phi(p-1), Y=B^(p-1)phi(0). After completing j children and spending s carries in the next child, t=1+jJ+s, 0<=j<=B-1 and 0<=s<=J. Boundary times may admit two equivalent descriptions. The price minimum on the portion of the interval lying in this child block is exactly
+
+    j Y+(B-j-1) X + R_(p-1)(intersection of [L,U]-1-jJ with [0,J]).  (3)
+
+Include root cost phi(p) if L=0. For p=1 only t=0 or1 is possible, tested directly. For p>1 the requested interval intersects a consecutive set of child blocks. At most its first and last are partially covered. Every complete block can use (1), so its minimal price is affine in j; the minimum across any consecutive collection of complete blocks is attained at one of its endpoints. Thus evaluate at most two partial child calls and two complete-block boundary values, choosing the minimum and carrying a witness t if requested. Once an interval has split into a left suffix and right prefix, each has only one further partially covered child; recursion branches at most once into two active boundary paths. This handles arbitrary lower and upper carry caps, not only prefixes.
+
+For the simpler at-most U partial root, 0<U<I_p, set q=floor((U-1)/J), s=(U-1) mod J. The equivalent single-branch formula is
+
+    R_p([0,U]) = min(
+       phi(p),
+       B X + min(0,q*(Y-X)),
+       q Y+(B-q-1)X + R_(p-1)([0,s])
+    ).                                                       (4)
+
+The middle term covers every fully traversed child block by its better endpoint. A prefix need not minimize at root-only or at U: B=2 and phi(e)=e with p=4, U=9 has initial price 4 and final-at-9 price 4 but an intermediate price 3 at t=8. Thus the interval recurrence is necessary, not a purely endpoint rule for an incomplete prefix.
+
+### Sparse jump and global interval
+
+When p is very large compared with U use the same capped subtree sizes as §21. Let H be the least integer I_H>U; while current height exceeds H, the initial descent visits only first children. It lasts for u=min(U,p-H) steps before the usual short recursion can resume. At depth s<=u its total root price is
+
+    C(s)=phi(p-s)+c sum_(j=p-s)^(p-1) phi(j).
+
+The increments C(s+1)-C(s)=w_(p-s-1) are nonincreasing as s increases, so C is discretely concave. On any integer subinterval of this chain its minimum is attained at an endpoint. For the portion of the requested interval beyond u, add the accumulated untouched sibling price c sum_(j=p-u)^(p-1)phi(j) and recurse at height p-u with carry interval shifted by u. If U exhausts the chain, the endpoint rule alone solves it. This jump uses interval sums of phi rather than enumerating the run, and leaves height O(log(U+1)). The two boundary paths described above consequently have only logarithmically many remaining levels. Any needed full subtree with price Y is only evaluated if that subtree is traversed within U, so its size is O(BU) and has polynomial bit length.
+
+For the full sparse N, process original root groups by increasing exponent as in §21. Each group of d_p identical roots has d_p consecutive blocks of length I_p (zeros need no splits), with affine change per completed root Y_p-phi(p), Y_p=B^p phi(0). The requested interval [L,U] intersects a sequence of groups; for any consecutive range of completed whole roots the minimum is at one of its endpoint states, by (1) and the linear baseline change. Only the first and last partially covered roots need calls to (3); if both endpoints lie in the same root, make one interval call. The rest of the original digits remain untouched, and the cumulative cost shifts are known from the complete-expansion counts. Use capped I_p recurrence and integer division to locate the two boundary roots, without expanding their trees or enumerating d_p individual roots. Compare all group endpoint candidates within the interval and the partial-root results. This returns an actual feasible t and hence an optimal compressed raw representation via §21.
+
+For supplied affine rational price phi, interval sums of phi are arithmetic-series values and exact comparisons use polynomial-bit-size integers; the whole procedure uses polynomial work in the bit length of B,L,U and sparse exponent positions and the number of occupied digits, even for enormous U. For other prices the same exact recurrence works if their individual values and interval sums can be compared and manipulated in the chosen representation; no arbitrary real-price evaluation complexity is asserted.
+
+**Scope and use.** A raw token-count allowance is a real resource constraint in many supplied arithmetic-tree templates where the expansion size or a carry budget is controlled. The exact cost/occupancy/majorization results of §§17–21 now extend to arbitrary count intervals without assuming the optimum uses the most carries. In a fixed tree model these free-token prices are certified relaxations; attaining them does not by itself establish a particular prescribed factor or additive tree. No fixed-exponent computation is needed.
+
+**Exact controls.** Independent atomic lowest-exponent reverse splits enumerated every prefix for B=2..4, p=1..6, and affine integer prices e,3e+1,e+2 plus e^2 and 2^e for B>=3 (all satisfy monotone carry weights). All 12,243 one-root prefix comparisons and 34,793 whole-N prefix comparisons (N=1..100) matched (4) and complete-root endpoint grouping. Also 6,240 independent interval queries, chosen at varied interior ranges of these full one-root sequences, matched (3) and the affine complete-block endpoint rule. Replay by enumerating the atomic split sequence, storing price at each step, comparing its minimum on the selected interval to the recursive endpoint/partial-block formula. The sparse jump is proved by concavity of the exact step increments; no numerical target frontier is solved.
