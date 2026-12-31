@@ -2421,3 +2421,73 @@ for(let D=3;D<=15;D++)for(let a=0;a<=D;a++)for(let b=0;b<=D-a;b++)for(let c=0;c<
 return{cases,pairs,raychecks,shared,strict,minlabels,antichain,dominance}
 })());
 ```
+
+
+## 43. Collision-rank sparsity of primitive blocks and near-linear oracle reconstruction (31 December 2026)
+
+**Swarm cross-lane synthesis / overlap audit at `26676d45f9b8284426892ea31fb5c093fe35e5ec`.** Inspected all 20 project records (19 ordinary, one Work; zero supported sends). Checked THEORY.md, both indexes, this packet §§24,37–42, canonical asymptotic proof §§17.130–145, cube-first-collision-and-reflection, and general-tree-state-and-feasibility §§28–29. Section 38 bounded strict primitive *original forest* vertices by rank, §39 splits off zero coordinates, and §42 gives coefficient lattice supermodularity. The newly indexed exact weighted frontier hierarchy and canonical primitive additive-block inversion (§§28–29 of the state map) require a formal positive-skeleton coefficient table. **Strict cross-lane extension:** in the numerical whole-unit quotient, localize all exceptional collapsed blocks to bounded numbers of collided path and top-hole ideals in the zero-reduced skeleton. This yields an oracle reconstruction using only O(r 3^d) measurements rather than arbitrary coefficient enumeration, and localizes the exact reciprocal cost to a rank-bounded list of constants. No fixed-target solving or claim to recover coefficients from numerical unit values alone.
+
+Let P be the positive skeleton on r vertices with strictly positive numerical shifts, with actual equal-weight collision span V_+ of dimension d=d_+. Let c(I)>0 be the formal skeleton coefficient array of any admissible positive primitive forest giving a whole-unit numerical polynomial after projection. Thus the sum of c(I) within each actual fiber is one. Strict positivity of each coefficient implies
+
+```
+c(I)=1 iff I is singleton,
+and 0<c(I)<1 iff I is in a nonsingleton fiber.
+```
+
+The empty and full ideals are singleton because every shift is positive. Write Path_v for the ideal consisting of v and its proper ancestors, Hole_v=P minus the descendant subtree at v. Let M_path,M_hole be the numbers of nonsingleton path/hole ideals respectively.
+
+### Two rank-bounded exceptional lists
+
+Each of M_path,M_hole is at most 3^d−1 (and trivially at most r). For a collided Path_v choose any other equal-weight ideal and its ternary difference z in V_+. Strictly positive shifts force a nonzero difference to have both signs. Its negative support is contained in Path_v and contains v, because removing any ancestor would force v absent in the other ideal. Thus v is the unique deepest negative vertex, recovered from z. Distinct collided path vertices choose distinct directions. For Hole_v use §38's positive-root witness argument: the positive part of a difference is nonempty, lies inside the omitted subtree, and contains v; v is uniquely recovered as its ancestor-minimal positive coordinate. In either case projecting V_+ onto d independent pivot coordinates injects the direction catalogue into the ternary cube. The bounds require strictly positive skeleton weights, not zero-shift original vertices with arbitrary supplied relation subspaces.
+
+### Sparse observable hierarchy
+
+Use the formal coefficient reconstruction of general-tree-state-and-feasibility §28 with marginal ell_v=c(Path_v)/c(Path_parent), taking the empty path for roots. For siblings u,v with common proper ancestor path A, K_uv=c(A)c(A union {u,v})/(c(Path_u)c(Path_v))>=1. If both paths are singleton, the denominator is one while the numerator is <=1 by the unit coefficient cap. Thus K_uv is exactly one (also c(A)=1). In every recovered nonsingleton frontier cluster all pairs have K_uv>1, since lambda_C>1. So **each such cluster has at most one singleton path vertex**.
+
+Within a maximal cluster of size s, the laminar family of distinct nonsingleton clusters has <=s−1 members (view its strict hierarchy as a rooted tree with s singleton leaves and each internal vertex at least binary). At least s−1 of those leaves have collided paths. Maximal clusters in a sibling group are disjoint, and sibling groups partition the skeleton. Hence the number Z_branch of reconstructed branching zero blocks satisfies
+
+```
+Z_branch <= M_path <= 3^d−1.
+```
+
+Moreover if a parent path collides, at most one of its child paths can be singleton: otherwise the pair above would force c(A)=1. A nonunit marginal ell_v requires either its path or parent's path to collide; among singleton paths at most one child per collided parent can have a nonunit marginal. Thus at most 2 M_path marginals differ from one. All these statements concern the recovered hierarchy, not arbitrary original unary zero nodes. In particular if all path ideals are singleton, every ell_v=1 and every pair K_uv=1, so §28's formula gives c(I)=1 for every ideal, making any nontrivial collision impossible. A nontrivial unit quotient necessarily contains at least one collided path.
+
+### Top holes directly give canonical constants
+
+Consider the unique collapsed positive-skeleton realization F* of §28 of the state packet: one zero vertex per recovered nonsingleton cluster C, no singleton-frontier zeros, arbitrary effective positive constants. For a positive vertex v, its canonical primitive equals **b*_v=c(Hole_v)**. Indeed all positive vertices outside its own subtree are selected; every zero vertex outside the corresponding canonical subtree is forced included by some selected positive descendant. In particular every enclosing zero frontier is nonsingleton and contains some other sibling outside that subtree. All terms realizing this skeleton hole therefore contribute precisely the constant of the omitted subtree, and the selected exterior contributes the leading unit. The omitted positive-root constant is b*_v. The singleton-frontier zero chains were already absorbed into this positive primitive; the formula would fail for individual uncollapsed primitives.
+
+For a nonsingleton cluster C of siblings define Hole_C=P minus the union of the positive descendant subtrees at its members. Exactly the same reasoning shows c(Hole_C) equals the constant C*_C of its canonical branching-zero subtree: every strict enclosing frontier has an extra sibling outside C, hence is forced included. If U_C denotes its immediate canonical children (maximal proper subclusters and separate remaining positive vertices), its primitive is
+
+```
+b*_C = c(Hole_C) − product_(u in U_C) C*_u,
+C*_v=c(Hole_v) for positive vertices.
+```
+
+All b*_C are strictly positive (by construction), strictly below one (each c(Hole_C)<=1 and the child product is positive). Positive b*_v=1 exactly at singleton Hole_v, otherwise 0<b*_v<1. Therefore the entire canonical primitive list has **at most M_hole+M_path <=2(3^d−1)** exceptional blocks; all other positive vertices contribute exactly one node under reciprocal-radix costing. Every admissible primitive forest with the same formal table and skeleton contracts to these constants by §29 of the state map. In the reciprocal-B model, with unrestricted depths, the exact minimum compatible node count can consequently be evaluated as
+
+```
+(r−M_hole) + sum_(v: Hole_v collides) m_B(c(Hole_v))
+           + sum_(C recovered) m_B(b*_C).
+```
+
+Here m_B is the canonical reciprocal digit mass defined and proved in that state theorem. This is an exact sparse cost interface, not a bound on how many digits arbitrary actual collided coefficients can require; depth or digit masses could still be large. Restricted menus can use the independent local marked-terminal pricing recurrence on the same bounded exceptional list (ordinary unit blocks still need their applicable menu test).
+
+### Parameterized reconstruction with formal coefficient queries
+
+Given P, its positive weights and the supplied actual relation space, test membership in nonsingleton fibers of the O(r) path/hole ideals using the existing §24 pivot move catalogue: a label has at most 2^d−1 candidate moves and validity is a forced-bit test. This identifies which coefficients are known to be 1 without querying the formal array. Query only the collided paths, and in each sibling group only the pairs incident to at least one collided path (all other K_uv=1); there are at most r M_path such pairs, and each needed ancestor path coefficient is already known or queried. Threshold those ratios as in state §28 to recover all clusters. Query c(Hole_v) only for collided holes, and c(Hole_C) for recovered clusters (known singleton holes can also be skipped). Then compute all canonical constants by the exact top-hole formulas. The number of formal coefficient queries is O(r(3^d−1)) with O(3^d) nontrivial primitive blocks, instead of the potentially exponential number of ideals; all comparisons are exact rational if supplied that way. This is an oracle algorithm on a promised whole-unit normalized profile with actual V_+. The numerical projected coefficients alone all equal one and do not supply these hidden formal values. No claim of finding the unknown relation space or the optimum over all possible positive-skeleton tables is made.
+
+**Exact controls.** 6,500 deterministic positive-weight forests of sizes2..9 verified both move-injections with 67,253 valid path/hole move witnesses and exact fraction-free collision ranks. Tested the formal coefficient implications on 457 whole-unit fixtures, including 400 constructed fractional examples (radices2/3 branching constants, optionally wrapped in positive roots or multiplied by isolated unit factors). Across these, all 500 canonical branching-frontier blocks, 1,000 nonunit marginals and 1,000 exceptional top holes respected the derived counts and the exact top-hole constant identities; maximum path exceptional count was four. Finite controls use general small supplied examples and do not claim completeness of all possible unit profiles.
+
+```javascript
+console.log((()=>{function g(a,b){while(b)[a,b]=[b,a%b];return a}function Q(a,b=1n){let d=g(a,b);return[a/d,b/d]}const one=Q(1n),zero=Q(0n),mul=(a,b)=>Q(a[0]*b[0],a[1]*b[1]),add=(a,b)=>Q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),eq=(a,b)=>a[0]*b[1]===a[1]*b[0];
+let seed=100507;function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n}
+function rank(rows,n){let A=[],P=[];for(let r of rows){let v=r.map(BigInt);for(let i=0;i<A.length;i++){let a=A[i],q=P[i];if(v[q]){v=v.map((x,j)=>x*a[q]-a[j]*v[q]);let t=v.reduce((s,x)=>g(s,x<0n?-x:x),0n);if(t)v=v.map(x=>x/t)}}let q=v.findIndex(x=>x!==0n);if(q>=0){A.push(v);P.push(q)}}return A.length}
+function groups(p,w){let n=p.length,G=new Map(),M=new Map(),rows=[];for(let x=0;x<1<<n;x++){if(p.some((a,i)=>a>=0&&(x>>i&1)&&!(x>>a&1)))continue;let t=w.reduce((a,b,i)=>a+((x>>i&1)?b:0),0);if(!G.has(t))G.set(t,[]);G.get(t).push(x)}for(let L of G.values()){for(let x of L){M.set(x,L);if(x!==L[0])rows.push(p.map((_,i)=>(x>>i&1)-(L[0]>>i&1)))}}let d=rank(rows,n),path=p.map((_,i)=>{let m=0;while(i>=0){m|=1<<i;i=p[i]}return m}),sub=p.map((_,i)=>1<<i);for(let i=n-1;i>=0;i--)if(p[i]>=0)sub[p[i]]|=sub[i];let X=0,Y=0,seenP=new Map(),seenH=new Map();for(let i=0;i<n;i++){let x=path[i],y=((1<<n)-1)^sub[i];if(M.get(x).length>1)X++;if(M.get(y).length>1)Y++;for(let [z,seen,type] of [[x,seenP,0],[y,seenH,1]])for(let t of M.get(z)){if(t===z)continue;let a=t&~z,b=z&~t;if(!a||!b)throw Error('positivity');if(type===0&&!(b>>i&1))throw Error('path endpoint');if(type===1&&(!(a>>i&1)||(a&~sub[i])))throw Error('hole root');let k=a+','+b;if(seen.has(k)&&seen.get(k)!==i)throw Error('move injection');seen.set(k,i);moves++}}if(X>3**d-1||Y>3**d-1)throw Error('rank cap');return{G,M,d,path,sub,X,Y}}
+function testUnit(p,w,b){let n=p.length,U=p.map((_,i)=>i).filter(i=>w[i]>0),q=U.map(i=>{let a=p[i];while(a>=0&&!w[a])a=p[a];return U.indexOf(a)}),W=U.map(i=>w[i]),R=groups(q,W),C=new Map();for(let x=0;x<1<<n;x++){if(p.some((a,i)=>a>=0&&(x>>i&1)&&!(x>>a&1)))continue;let y=U.reduce((s,i,k)=>s+((x>>i&1)<<k),0),c=one;for(let i=0;i<n;i++)if(!(x>>i&1)&&(p[i]<0||(x>>p[i]&1)))c=mul(c,b[i]);C.set(y,add(C.get(y)||zero,c))}if(![...R.G.values()].every(L=>eq(L.reduce((s,x)=>add(s,C.get(x)),zero),one)))return;unit++;if(R.d)fractional++;let pathNon=0,margNon=0,holeNon=0,clusters=0,subtree=p.map((_,i)=>1<<i);for(let i=n-1;i>=0;i--)if(p[i]>=0)subtree[p[i]]|=subtree[i];for(let i=0;i<U.length;i++){let x=R.path[i],par=q[i]<0?0:R.path[q[i]],hole=((1<<U.length)-1)^R.sub[i];if(!eq(C.get(x),one))pathNon++;if(!eq(C.get(x),C.get(par)))margNon++;if(!eq(C.get(hole),one))holeNon++;if(!eq(C.get(hole),b[U[i]]))throw Error('canonical positive hole');if(!eq(C.get(x),one)){let k=q.map((_,j)=>j).filter(j=>q[j]===i&&eq(C.get(R.path[j]),one)).length;if(k>1)throw Error('singleton children')}}
+let constants=p.map(()=>one);for(let i=n-1;i>=0;i--){let child=p.reduce((a,k,v)=>k===i?mul(a,constants[v]):a,one);constants[i]=w[i]?b[i]:add(b[i],child)}let fronts=new Set();for(let i=0;i<n;i++)if(!w[i]){let F=U.map((v,k)=>({v,k})).filter(({v,k})=>(subtree[i]>>v&1)&&(q[k]<0||!(subtree[i]>>U[q[k]]&1))).map(({k})=>k);if(F.length>=2){if(F.filter(k=>eq(C.get(R.path[k]),one)).length>1)throw Error('cluster path');let omit=F.reduce((a,k)=>a|R.sub[k],0),hole=((1<<U.length)-1)^omit;if(!eq(C.get(hole),constants[i]))throw Error('canonical cluster hole');fronts.add(F.join(','))}}clusters=fronts.size;
+if(pathNon!==R.X||holeNon!==R.Y||clusters>pathNon||margNon>2*pathNon)throw Error('sparsity');if(R.d&&!pathNon)throw Error('collision-free criterion');branches+=clusters;maxPath=Math.max(maxPath,pathNon);allMarg+=margNon;allHole+=holeNon;}
+let arbitrary=0,moves=0,unit=0,fractional=0,branches=0,maxPath=0,allMarg=0,allHole=0;for(let k=0;k<6500;k++){let n=2+rnd(8),p=Array.from({length:n},(_,i)=>rnd(i+1)-1),w=p.map(()=>1+rnd(12));groups(p,w);arbitrary++;if(k<3500)testUnit(p,w,p.map(()=>Q(1n,BigInt(2+rnd(2))**BigInt(rnd(3)))))}
+for(let k=0;k<400;k++){let B=k%2+2,p=[-1,0,0],w=[0,1,1],b=B===2?[Q(3n,4n),Q(1n,2n),Q(1n,2n)]:[Q(7n,9n),Q(1n,3n),Q(2n,3n)];if(k%3===0){p=p.map(a=>a<0?0:a+1);p.unshift(-1);w.unshift(3);b.unshift(one)}if(k%4===0){let off=p.length;p.push(-1,off,off);w.push(0,11,11);b.push(Q(3n,4n),Q(1n,2n),Q(1n,2n))}for(let i=0;i<k%3;i++){p.push(-1);w.push(80*2**i);b.push(one)}testUnit(p,w,b)}
+return{arbitrary,moves,unit,fractional,branches,maxPath,allMarg,allHole}
+})());
+```
