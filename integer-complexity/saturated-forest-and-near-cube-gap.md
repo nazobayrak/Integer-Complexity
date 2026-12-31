@@ -2239,3 +2239,71 @@ test([-1,0,1,1],[0,0,1,1],[1,2,1,1],2); // (1/2+1/4)+(x+1/2)^2
 return {cases,zeroRank,zeroUnit,zeroFractional,branchExcluded,strictCap,rankOneBranch,unit};
 })());
 ```
+
+
+## 40. First-branch Newton rank reserve and rank-thirteen fractional-advantage barrier (31 December 2026)
+
+**Literature and overlap audit at `5288258ddb449bc5b5f8d2c670d959593dbfe94a`.** Read THEORY.md, both topical indexes, this packet §§22,37–39, fixed-defect ranks, canonical digit map and canonical asymptotic proof §§17.130,137–145,159,165,168. Primary sources checked: [Gao–Lauder, Decomposition of polytopes and polynomials, Lemma 1](https://arxiv.org/html/math/0012099), the classical Newton Minkowski-sum law; [Guàrdia–Montes–Nart](https://arxiv.org/abs/0807.2620), valuation Newton polygon context; [Altman–Arias de Reyna, §§2.2–2.3, Proposition 2.15 and Definition 2.30](https://arxiv.org/html/2111.00671v6), multilinear/read-once low-defect grammar. These are background, not claims they prove the rank barrier. Canonical §17.159 already supplies the precise multivariate almost-unit Newton homothety and pairwise distinct positive depth code in dimension at least two. Section 17.145 already supplies direct-support reduction for at most eight zeros; §39 supplies actual rank splitting and the rank-zero positive skeleton classification. **Strict extension:** connect homothety to each child's positive-coordinate span, rule out rank-one internal kernels supplying multiple thick rays, and combine with direct chain replacement. No dependence on the 44-term universal intercept theorem; no target-solving computation.
+
+### A rank-one quotient has at most one thick positive ray
+
+Let A:Q^s -> W be linear with one-dimensional kernel, and assume a positive linear weight on the original s coordinates factors through A. Consider the set of images of any collection of binary vectors. A thick ray from zero contains two distinct nonzero images on that ray. Then at most ONE ray is thick.
+
+Proof. For one such pair x,y choose orientation A(y)=lambda A(x), lambda>1. The nonzero vector v=y−lambda*x lies in the kernel. Its negative support is exactly the support of x (since x,y binary and lambda>1); its positive support is precisely supp(y) minus supp(x). All positive entries are one. The factored strictly positive weight forces both signs. For a second pair oriented to increasing image, its corresponding kernel vector is a nonzero multiple of v. If a positive multiple, the negative support is identical, so its smaller binary member is exactly x and its ray the same. If a negative multiple, all negative entries of v must have the same magnitude, since the second vector has its positive entries all one. The negative entries of v have magnitudes lambda or lambda−1, so either supp(x) is disjoint from supp(y), or supp(x) is contained in supp(y). In either case the support of the smaller member of the second pair is supp(y) minus supp(x), whose binary indicator is y or y−x respectively; its image is a strictly positive multiple of A(x). Therefore it again lies on the same ray. A zero-dimensional kernel has no thick rays because distinct nonzero binary vectors cannot be positive scalar multiples. The lemma concerns distinct **collected images**, not raw multiplicity at one image, and does not assert a bound on the number of points on its single thick ray.
+
+### Exposed fractional branch rank accounting
+
+In a unit normalized reciprocal-radix forest, strip products of monic unit factors and positive-shift unit roots as in §17.145 (monic integral product over Q implies integral monic factors by Gauss's lemma, and positivity plus leading coefficient one bounds each coefficient by one). Follow an exposed zero-shift root down its unary zero chain. If it ends at a positive-shift root, the chain constant sum is one and can be replaced by the corresponding unit positive root; then repeat on its unit child product. Otherwise it ends at a branching zero with k>=2 nonconstant child factors F_i. The component polynomial is the sum of the positive constants along the exposed zero chain and the product H=prod F_i. Thus H has subunit positive constant and every occupied nonconstant coefficient one. Each F_i is monic, has coefficients <=1, has positive constant and support at positive shifts except at zero.
+
+Use the actual collision quotient on the positive skeleton of THIS CHILD FOREST, not necessarily the ambient global quotient: every local equal-weight pair extends to original ideals with fixed exterior by adding the appropriate ancestor path, so its actual relation space is embedded in the global positive-skeleton space. As in §39, the quotient lattice is free after saturating the rational relation space, with numerical evaluation injective on the support of H and each F_i. Write W_i for the span of the positive coordinate images in child i, r_i for its positive vertex count, r=sum r_i, d_loc for the actual collision rank of this positive child forest. Each child support spans W_i because differences of path ideals give all its coordinate vectors. The positivity of actual shifts supplies a common positive functional.
+
+Apply canonical §17.159 to the lifted product. The Newton polytopes of the factors are homothetic to a common t-dimensional pointed polytope at zero, t>=1, so all W_i are the SAME t-dimensional space. In particular the full coordinate image has dimension t. Set a_i=r_i−t (the kernel dimension of the quotient restricted to child i's original positive-coordinate subspace). Then the exact reserve is
+
+```
+r = kt + sum_i a_i,
+d_loc = (k−1)t + sum_i a_i <= d_+ (global positive collision rank).
+```
+
+This accounts for internal coordinate kernels as well as the necessary cross-factor alignment. The internal a_i may include relations generated globally within the child forest, not merely equal sums within factor i.
+
+If t>=2, §17.159 forces the homothety depths to be distinct. If every a_i=0, each factor support on an origin extreme ray has just its positive endpoint (injective binary projection). The k distinct homothety lengths then give a unique smallest positive product exponent on that ray, contributed by exactly one factor; its coefficient is at most the product of the other subunit constants, strictly less than one. Contradiction. Thus at least one a_i>=1.
+
+For k=2, if either a_i=0 its support on every common origin ray is a binomial. On each ray the two factors' smallest positive support positions must coincide: otherwise the smaller position receives a single nonconstant term times the other subunit constant, strictly less than one. The binomial's positive position is its endpoint. The opposite factor must therefore be at least as long on every ray, and strictly longer since the homothety depths are distinct. It has two distinct positive positions on EACH common origin ray. A pointed t-dimensional polytope has at least t origin rays, so for t>=2 the rank-one quotient lemma excludes a_i=1 on that opposite side. Hence when exactly one child is injective, the opposite internal kernel dimension is >=2; if neither injective the sum is already >=2. In all cases k=2,t>=2 requires d_loc>=t+2. For k>=3,t>=2, the cross-factor reserve alone is >=4 (and the all-injective exclusion strengthens it by one). In particular
+
+```
+d_+ <= 3  implies t=1 at every exposed branching zero.
+```
+
+This does not impose homothety on arbitrary internal subunit children that are not an exposed almost-unit product.
+
+### Ternary rank barrier and constructive replacement
+
+For the normalized ternary unit grammar, EVERY profile with global positive-skeleton collision rank d_+<=3 has a direct-support realization of no greater node/addend budget. Strip unit products and positive roots, collapse unary zero chains as above, and induct on unit subproblems. At an exposed branching zero, if its entire unit component has <=8 zeros, use canonical §17.145. Otherwise its zero count z_C>=9 and t=1 by the reserve. All positive vertices of this component lie in the child forest, as the exposed chain is zero. The exact local rank formula gives r=d_loc+1<=4. Let N be its number of distinct occupied exponents. There are at most 2^r positive-skeleton ideals, and differences within each equal-sum class are generated by at most (class size−1) vectors. Summing yields
+
+```
+N <= 2^r−d_loc = 2^r−r+1.
+```
+
+Any unit polynomial with N distinct exponents starting at zero has a direct unit chain using N−1 additions, with successive positive shifts the gaps in sorted support. For r=2,3,4 the costs are at most 2,5,12 respectively (r>=2 from branching), all <=r+9<=r+z_C, so replace the entire unit component by that chain. This is an exact direct-support rewrite, not merely a lower bound on the number of terms. Recombine stripped factors: original coefficients one imply no product collisions after the replacements, since their polynomial values are unchanged and their representations individually direct. This completes induction without assuming unknown-depth bounds or universal direct-support equivalence at arbitrary ranks.
+
+Consequently a genuinely cheaper fractional ternary witness needs both z>=9 (canonical §17.145) AND d_+>=4 (above). By §39,
+
+```
+d=z+d_+ >= 13.
+```
+
+Every normalized ternary whole-unit forest of actual collision rank <=12 therefore admits an integral collision-free direct-support representation at no greater budget. This strengthens the previous rank-ten barrier and is only asserted for the stated normalized model; intrinsic ordinary/stable complexity transfer still requires the canonical extraction hypotheses.
+
+**Executed controls.** Exhaustive mixed-sign rational kernel generators with integer coordinates −2..2 in dimensions2..6, plus deterministic larger controls in dimensions7..9: 18,828 one-dimensional quotient fixtures, 1,407,840 distinct projected positive ray groups and 8,506 thick rays. No quotient had two thick rays; 1,694 fixtures had at least three distinct positive collected positions on a single ray, so the conclusion is specifically about the number of rays. Three exact cost envelopes matched the chain replacement bound. This finite replay independently tests the key new linear-algebra lemma; the Newton theorem, support-rank bound and induction are analytic.
+
+```javascript
+console.log((()=>{function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a}
+let seed=1924;function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n}
+let cases=0,rays=0,multi=0,opposite=0;
+function raycheck(z){let n=z.length;if(!z.some(a=>a>0)||!z.some(a=>a<0))return;let k=z.findIndex(a=>a!==0),D=new Map();for(let x=1;x<1<<n;x++){let v=z.filter((_,i)=>i!==k).map((_,j)=>{let i=j>=k?j+1:j;return z[k]*(x>>i&1)-z[i]*(x>>k&1)}),g=v.reduce(gcd,0);if(!g)throw Error('nonzero image');let sig=v.map(a=>a/g).join(','),key=v.join(',');if(!D.has(sig))D.set(sig,new Map());let S=D.get(sig);if(!S.has(key))S.set(key,x)}let M=[...D.values()].filter(a=>a.size>1);if(M.length>1)throw Error('multiple rays: '+z);cases++;rays+=D.size;multi+=M.length;if(M.length&&[...M[0].values()].length>2)opposite++}
+for(let n=2;n<=6;n++){for(let u=0;u<5**n;u++){let a=u,z=[];for(let i=0;i<n;i++){z.push(a%5-2);a=Math.floor(a/5)}raycheck(z)}}
+for(let k=0;k<1500;k++){let n=7+rnd(3),z=Array.from({length:n},()=>rnd(11)-5);raycheck(z)}
+let envelopes=0;for(let d=1;d<=3;d++){let r=d+1,M=2**r-d,cap=r+9;if(M-1>cap)throw Error('replacement');envelopes++}
+return{cases,rays,multi,threeOrMore:opposite,envelopes};
+})());
+```
