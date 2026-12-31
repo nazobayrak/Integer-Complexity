@@ -59,3 +59,35 @@ complements  allocations  cap/depth  E2  first  second
 No survivor. In particular the only pure modes were eliminated by the exact arithmetic and coefficient constraints, not a heuristic sampling.
 
 **Consequence.** At (13,6), a three-factor branch must be fully active and L in {2,3,4,5}; all pure triple modes are closed. The binary branch and these four triples are still open; D>=19 remains the proved global barrier.
+
+
+## 3. Complete length-two triple closure by joint token gaps and modular divisibility (31 December 2026)
+
+**Literature and overlap audit at 0e51b461713405979e5a39a57f0fa35807382313.** The current THEORY.md, both topic indexes, §§1–2 of this packet, saturated forest §§68,75,78,89, asymptotic §§17.140–148,159,165, state §§32–33, fixed-defect rank shells and sparse-digit chambers were checked. Section 75 closes L2 at twelve zeros, not the (2,4,5) allocation here. This is a strict extension. Published [Altman, Representing Numbers of Bounded Defect](https://arxiv.org/abs/1603.06122) gives finite low-defect polynomial representations, whereas [Altman and Arias de Reyna, Stability and self-similarity](https://arxiv.org/abs/2111.00671) establishes asymptotic behavior for substantial low-defect polynomials; [Altman and Zelinsky, Numbers with Integer Complexity Close to the Lower Bound](https://arxiv.org/abs/1207.4841) gives intrinsic bounded-defect classification and counting. None of those conclusions supplies the specific finite reciprocal-constant exclusion proved below. The supplied normalized forest grammar is an additional hypothesis, not a replacement for intrinsic defect classification.
+
+**Theorem.** No normalized ternary three-factor almost-unit branch at at most thirteen zero vertices has two preceding unary zero ancestors.
+
+By §2 all factors must be active. L2 forces all reduced numerators odd with minimum active budget2; sum of active sizes<=11. The maximal sorted allocations are (2,2,7),(2,3,6),(2,4,5),(3,3,5),(3,4,4). Except (2,4,5) and (3,4,4), two factors have odd size<=3 and constants<=7/9; then c<49/81<17/27. The only possible two-primitive complement in this range with d>=2 is5/9 of depth2, incompatible with three positive depths. In the remaining allocations the product cap is <7/9, and thus one of the two outer reciprocals is1/3, giving c=2/3-3^-d. Depth3 would force all three depths1, all odd numerators1, impossible for c=17/27. Hence d>=4.
+
+The small odd factor (size2 or3) has constant strictly greater than (2/3-3^-4)/[(25/27)(79/81)]>19/27. By the small three-token gap (§68) it is exactly7/9. Therefore 7 divides 2*3^(d-1)-1; order6 of3 modulo7 gives d=5 mod6, d>=5.
+
+For (3,4,4), both other factors strictly exceed (2/3-3^-5)/[(7/9)(25/27)]=161/175>73/81 and are therefore both25/27 by the odd4 joint cap and §75 gap. Their equal reduced numerators contradict pairwise coprimality.
+
+For (2,4,5), let beta be the odd4 factor. Its constant is strictly greater than (2/3-3^-5)/[(7/9)(79/81)]=483/553>23/27. The joint menu in state §32 implies raw cap5 (the other odd4 shape caps are23/27 and17/27). A canonical ternary fractional digit expansion with odd mass<=5 and value>23/27 must start with digits 2,2: starting 2,1 has maximum23/27 with the remaining two digits/tokens; starting below 2,1 is smaller. Its remaining odd digit mass is exactly one. Thus beta=8/9+3^-h, h>=3, reduced numerator u=8*3^(h-2)+1.
+
+The odd5 factor gamma exceeds (2/3-3^-5)/[(7/9)(25/27)]=161/175>23/27, so its raw cap is <=9 by the joint menu in state §33 (cap for raw>=11 is <=23/27). Consequently the product raw cap is M=3*5*9=135, and complement identity yields d<=floor((135+2-1)/2)=68. Its depth k=d-2-h>=1 forces 3<=h<=d-3.
+
+It remains only to test a direct, exact integer divisibility condition: the independently reduced coprime numerators7 and u must have product dividing a=2*3^(d-1)-1. This test is stronger than any coefficient row is needed here. The following standalone arithmetic loop uses no factoring, primality or numerical approximation:
+```js
+let tested=0, hits=[];
+for(let d=5;d<=68;d+=6){
+  let a=2n*3n**BigInt(d-1)-1n;
+  for(let h=3;h<=d-3;h++){
+    let u=8n*3n**BigInt(h-2)+1n;
+    tested++;
+    if(a%(7n*u)===0n) hits.push([d,h]);
+  }
+}
+if(tested!==330 || hits.length!==0) throw Error("unexpected L2 candidate");
+```
+Measured **330 exact pairs, zero hits**, even without imposing any further prime/cost or support constraints. This closes L2 at thirteen zeros independently of positive skeleton shape. The only remaining triple modes are fully active L=3,4,5. Binary modes remain; no D>=20 claim.
