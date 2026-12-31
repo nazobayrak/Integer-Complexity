@@ -1494,3 +1494,74 @@ let cases=[{"n":3,"max":10,"templates":[11,13,21,35,41,49,84,148,173,181]},{"n":
 let checks=0,distinct=[];for(let {n,max,templates} of cases){for(let S of [[3],[5],[3,5],[3,5,7]]){let L=S.map(()=>Array.from({length:n},(_,i)=>4**i));let C=new Set(templates.map(m=>String(val(m,n,L,S))));if(C.size!==max||C.has("1"))throw Error("sharp");distinct.push({n,max,S:S.join(","),count:C.size});for(let k=0;k<120;k++){let R=S.map(()=>Array.from({length:n},()=>rnd(9)-4));let T=new Set();for(let m of templates){let x=val(m,n,R,S);if(x%2n===0n)throw Error("odd");T.add(String(x));checks++}if(T.size>max)throw Error("bound")}}}return {checks,distinct}
 })());
 ```
+
+
+## 30. Inverse-excess support bound and polynomial high-fiber parallel counting (31 December 2026)
+
+**Exact-state synthesis and overlap audit at `cd876d6d3acfdfda780834a1cf381f5306f96888`.** Checked THEORY.md, both indexes, this note §§24–29, general-tree-state-and-feasibility, gate-count theory, weighted normal form, structural-divisibility-and-reconstruction, sparse-digit chambers and canonical asymptotic polynomial proof §§17.130–133,18–19. Section 24 counts all ideal quotient fibers jointly by supplied collision rank; §§26,28 obtain exceptional supports of size at most three/five at particular large-fiber walls. Canonical §17.133 imports the published affine cube spectrum using order slacks; it does not give a parallel-fiber counting algorithm parameterized by the excess over half. Reviewed [Groenland–Johnston, Corollary 8 and Lemmas 10–11](https://arxiv.org/html/1810.02729): the row-width restriction and a classification of minimal large linear-map shapes (stars) underlie their published cardinality spectrum. This is not a claim that bounded supports of large sections were previously unknown. The extension here is an elementary explicit inverse-excess bound on the union of ALL nonlinear row supports, including order slacks, together with the resulting exact residue-counting and weighted symbolic factorization algorithm for EVERY parallel ideal fiber. It generalizes the special-wall algorithms without requiring a classification of the remaining shapes.
+
+### Uniform support theorem above half
+
+Let A be a rational linear map on binary ideal indicators of any finite poset, with d-dimensional kernel. Fix a set of d original pivot coordinates giving an injective parameterization of all parallel affine fibers. Include every order-slack row x_parent-x_child as in §17.133 (one row per cover for a general poset). In this affine pivot parameterization let J be the union of supports of all slope rows involving at least two distinct pivot coordinates. These slope rows are independent of the affine output y. If some ideal fiber has density
+
+```
+rho = |{ideals x: Ax=y}| / 2^d = 1/2 + epsilon,    epsilon>0,
+```
+
+then every row slope belongs to {-1,0,1}; every nonlinear row has width at most seven; and
+
+```
+epsilon * 2^|J| <= 6.                                      (1)
+```
+
+In particular at a dyadic density 1/2+2^-l, |J|<=l+2 (l is an integer). At the exceptional published density 35/64, |J|<=7. At 5/8 the bound recovers |J|<=5; at 9/16 it gives <=6. At 3/4 the stepwise proof below recovers the sharper |J|<=3 because the first row must have width <=3 and no further support-expanding step could preserve that density. At the next dyadic walls it continues logarithmically. Bound (1) is sharp: a single seven-bit sum row admitting the two central Hamming levels has 70/128=35/64 good assignments, J of size seven, and epsilon*2^|J|=6. Extra independent pivots preserve density and J. The dyadic bound is sharp at l=3 (one five-bit central-sum row) and l=4 (two independent three-bit central-sum rows, density (3/4)^2=9/16 and J of size six).
+
+**Proof.** For the given above-half witness any slope outside {-1,0,1} would exclude at least one option on every corresponding pivot-bit edge and cap the density at half. A unary row is therefore either Boolean on the whole parameter cube or would cap density at half; the latter cannot occur. Every nonlinear row has all nonzero slopes +/-1. Complement its negatively signed bits when considering its individual admissibility. On k nonzero variables the admitted fraction is at most
+
+```
+f(k) = binom(k+1,floor((k+1)/2))/2^k.
+```
+
+This is the maximal sum of two adjacent Hamming layers. It is 3/4 for k=2,3; 5/8 for k=4,5; 35/64 for k=6,7; and below half for k>=8 (see elementary central-binomial monotonicity, also Groenland–Johnston Corollary 8). Thus every nonlinear row has width 2..7.
+
+If there are no nonlinear rows, J is empty and the inequality is immediate. Otherwise greedily select rows that introduce at least one previously unused pivot coordinate, until their support union is exactly J. This selection can ignore rows supported in the current union: omitting them only enlarges the surviving set, and the chosen rows still have final density at least rho. Let p_old be the density of accepted assignments on the current support union; adding a row that introduces s new coordinates has the following exact upper bounds.
+
+- If s>=2, condition on all previously used bits. The constraint on the new bits is one affine sum with s nonzero unit slopes, accepting fraction at most f(s)<=3/4. Hence p_new<=f(s)*p_old.
+- If s=1, at least one old coordinate occurs in this nonlinear row. Both values of the new bit are accepted only if the old signed sum equals one particular value. Over ALL old assignments that equality has density at most 1/2 (fix all but one old bit). On each of the other old assignments at most one new-bit value passes. Therefore total accepted density p_new<=p_old/2+(1/2)min(p_old,1/2). Since even the enlarged chosen-row model remains above half, this is p_new<=1/2+(p_old-1/2)/2. Thus each one-new step at least halves the excess over half, at the same time as it increases the support size by exactly one.
+
+The first selected row introduces k=2..7 coordinates with initial density <=f(k). If no later multi-new step occurs (s>=2), the quantity 2^support*(p_old-1/2) never increases over subsequent one-new steps. Its initial maximum over k=2..7 is six, attained at k=7. If a second multi-new step occurs, it must be directly after the first: if a one-new step intervenes, density drops to at most 5/8 and a later multi-new step gives at most 15/32<1/2. Likewise the first multi-new step must introduce only two or three bits, since f(k)<=5/8 for k>=4; the second must also introduce at most three bits or f(s)<=5/8 gives density below half even after an initial 3/4. With two such steps support size is at most six and density at most 9/16, so 2^support*(p_old-1/2)<=4. A third multi-new step would bring density below half. All remaining steps then only halve the excess as they add one bit. Thus at final chosen support J we have the quantity <=6. The true fiber may obey extra ignored rows, hence rho no greater than the chosen-row density. This proves (1). For dyadic epsilon=2^-l, the left quantity is a power of two, at most six and therefore at most four, so |J|<=l+2. For epsilon=3/64 it gives 2^|J|<=128. The examples above attain the stated constants (they can be complement-doubled to positive antichain scalar fibers by the established construction in §§27,29).
+
+### Polynomial algorithm for every parallel fiber and residue query
+
+For a supplied quotient A the slope rows and J can be computed once by rational linear algebra, without knowing a big fiber or enumerating ideals. In particular if some slope is outside {-1,0,1} or some nonlinear row has width>=8, NO ideal fiber can exceed half. Otherwise all fibers exceeding half satisfy rho<=1/2+6/2^|J|; if |J| is too large for a proposed threshold, this is a direct failure certificate. This is a necessary high-density condition, not a sufficient existence test for a big fiber.
+
+Given a promise of a fiber with excess at least epsilon>0, every other affine output y' has an exact counting algorithm as follows.
+
+1. Reject inconsistent Ax=y' by linear algebra; express all original and slack coordinates as affine forms of the fixed pivots. If any intercept cannot yield a binary value, reject. Inspect constant/unary rows; constants either pass or reject and each unary row fixes a bit, leaves it free, or rejects. Retain the combined restrictions.
+2. Enumerate at most 2^|J|<=6/epsilon exceptional bit assignments. Keep those satisfying every nonlinear and unary restriction on J. All nonlinear rows are entirely supported in J. Outside J every bit is independent and forced to zero/one or free.
+3. If a=number of kept exceptional assignments and f=number of free outside bits, the exact fiber cardinality is a*2^f. Witnesses follow by joining any kept assignment and outside choices. To rank/unrank in pivot order, count the completions of each prefix by filtering the stored exceptional assignments and multiplying the number of remaining free outside choices. Binary prefix decisions give exact rank/unrank in polynomial time in d and 2^|J|, including exponentially large counts.
+
+For one or several additional integer linear resource observations, ask for their residues in a finite product G of residue groups (numerical group size M). Each observation becomes an affine function on pivots, with integer slopes in the high-density setting. The intercept is integral for a nonempty fiber: all original rows have integral slopes, so one admitted binary assignment forces their offsets integral. If offsets are nonintegral reject as in step1. Tabulate the residue of each kept exceptional assignment, with fixed outside bits and the common offset absorbed as a shift. For each free outside bit with residue increment a, replace the current vector h by h+h shifted by a. This is exact because that bit chooses precisely one of the two independent resources increments. Complexity is O(2^|J| poly(input length)+d M poly(bitlength)) using direct circular shifts, counts of O(d) bits, and explicit residue vectors. The general alternative of §24 depends on collision rank via double-exponential moment tables; this above-half structural promise yields a SINGLE-exponential bound in |J|, equivalently polynomial in numerical 1/epsilon, independent of d except polynomial input size. Neither algorithm discovers the actual numerical collision span from arbitrary weights.
+
+Likewise an affine monomial token weight (as in §29) has a representation as a shared-offset monomial times a product of independent binomials times a sum of <=6/epsilon exceptional monomials. This is a compact factored symbolic coefficient representation; evaluating enormous integer powers still requires output-size work, and arbitrary declared weighted trees require a separate affine-token normalization. For actual numerical carry constraints, this algorithm computes exact supplied quotient fibers, not necessarily positions of the carries after collecting and shifting.
+
+**Exact controls.** Tested 2,379 affine-form models on 2..12 pivots, including arbitrary integer rows, single central-sum extremizers, one/two-center stars and two disjoint three-bit sums. In 160 above-half cases all slope/width and support bounds matched; six cases attained the constant six. For each high-density model tested six parallel offsets, with deterministic integer resource weights and moduli 1..13. All 960 parallel counts and all 6,744 residue-vector entries from the exceptional enumeration plus shift recurrence matched full cube enumeration. The controls enumerate affine-row predicates rather than requiring a forest, and thus also test the order-slack formulation as a special case.
+
+```javascript
+console.log((()=>{
+let s=201143;function rnd(n){s=(Math.imul(s,1664525)+1013904223)>>>0;return (s>>>8)%n}
+function count(d,R,C){let M=[];for(let x=0;x<1<<d;x++){let ok=true;for(let k=0;k<R.length;k++){let t=C[k]+R[k].reduce((v,a,i)=>v+a*(x>>i&1),0);if(t!==0&&t!==1){ok=false;break}}if(ok)M.push(x)}return M}
+function shape(d,R){let W=new Set(),bad=false;for(let a of R){if(a.some(x=>x!==0&&x!==1&&x!==-1))bad=true;let v=a.map((x,i)=>x?i:-1).filter(x=>x>=0);if(v.length>=8)bad=true;if(v.length>=2)v.forEach(i=>W.add(i))}return {W:[...W],bad}}
+function fast(d,R,C,W,w,m){let bit=Array(d).fill(-1),multi=[],out=Array(m).fill(0);for(let k=0;k<R.length;k++){let row=R[k],ix=row.map((v,i)=>v?i:-1).filter(i=>i>=0);if(ix.length===0){if(![0,1].includes(C[k]))return out}else if(ix.length===1){let i=ix[0],allowed=[0,1].filter(b=>[0,1].includes(C[k]+row[i]*b));if(!allowed.length)return out;if(allowed.length===1){if(bit[i]!==-1&&bit[i]!==allowed[0])return out;bit[i]=allowed[0]}}else multi.push(k)}
+for(let x=0;x<1<<W.length;x++){let v=Array(d).fill(0);W.forEach((j,k)=>v[j]=x>>k&1);if(W.some(j=>bit[j]>=0&&bit[j]!==v[j]))continue;if(multi.some(k=>![0,1].includes(C[k]+R[k].reduce((a,b,i)=>a+b*v[i],0))))continue;let t=W.reduce((a,i)=>a+w[i]*v[i],0);out[(t%m+m)%m]++}
+for(let i=0;i<d;i++)if(!W.includes(i)){let z=((w[i]%m)+m)%m;let q=out.map((_,j)=>out[(j-z+m)%m]);if(bit[i]===1)out=q;else if(bit[i]===-1)out=out.map((x,j)=>x+q[j])}return out}
+let tested=0,hi=0,parallel=0,sharp=0,maxprod=0,entries=0;
+function test(d,R,C){let M=count(d,R,C),D=1<<d;tested++;if(M.length*2<=D)return;hi++;let {W,bad}=shape(d,R);let k=W.length,prod=(1<<k)*(2*M.length-D);if(bad||prod>12*D)throw Error("bound");if(prod===12*D)sharp++;maxprod=Math.max(maxprod,prod/(2*D));for(let j=0;j<6;j++){let Q=j===0?C:R.map(a=>rnd(9)-4),w=Array.from({length:d},()=>rnd(25)-12),m=1+rnd(13),res=Array(m).fill(0);for(let x of count(d,R,Q)){let t=w.reduce((a,b,i)=>a+b*(x>>i&1),0);res[(t%m+m)%m]++}let z=fast(d,R,Q,W,w,m);if(z.some((a,i)=>a!==res[i]))throw Error("DP");parallel++;entries+=m}}
+for(let k=0;k<2300;k++){let d=2+rnd(10),r=1+rnd(5),R=Array.from({length:r},()=>Array.from({length:d},()=>rnd(5)===0?rnd(5)-2:(rnd(3)===0?(rnd(2)?1:-1):0))),C=R.map(a=>rnd(5)-2);test(d,R,C)}
+for(let d=2;d<=12;d++){for(let k=2;k<=Math.min(7,d);k++)test(d,[Array.from({length:d},(_,i)=>i<k?1:0)],[-Math.floor((k-1)/2)]);for(let type of [1,2]){if(d<=type)continue;let R=[];for(let j=type;j<d;j++)R.push(Array.from({length:d},(_,i)=>i<type||i===j?1:0));test(d,R,R.map(()=>type===1?0:-1))}}
+for(let d=6;d<=12;d++){let R=[Array.from({length:d},(_,i)=>i<3?1:0),Array.from({length:d},(_,i)=>i>=3&&i<6?1:0)];test(d,R,[-1,-1])}
+return {tested,hi,parallel,entries,sharp,maxprod}
+})());
+```
+
+The proof gives a general FPT state reduction for all above-half quotient chambers with explicit excess; finer all-fiber spectra and odd-prime numerator catalogues at lower dyadic walls can now be obtained by finite exceptional-row enumeration. The previous special-wall exact results remain stronger where they specify those spectra and catalogues.
