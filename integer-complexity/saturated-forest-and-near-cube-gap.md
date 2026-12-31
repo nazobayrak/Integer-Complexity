@@ -5376,3 +5376,74 @@ for a,d in complement families:
 All candidate factorizations reconstructed from verified divisors; largest input <3^42, below Sorenson–Webster's proved first thirteen prime-base threshold (https://arxiv.org/abs/1509.00864; see §71 for exact threshold and bases). No unverified factorization was rejected. At no stage was failure of a finite-support approximation treated as failure of a genuine candidate.
 
 **Consequence.** For all z<=12, arity>=4 is impossible, regardless of positive skeleton dimension. With §78, every exposed genuinely improving branch at twelve zeros must be binary (and at eleven zeros the earlier theorem already says so). In particular the dimension-one positive-rank-seven allocation (z,d_+)=(12,7) at D=19 has only binary partitions of eight positive vertices, i.e. 2+6,3+5,4+4 (no binomial child by §64 and z>=r). The rank19 frontier is reduced but not fully closed; z13,d_+=6 and the residual binary modes at z12 remain.
+
+
+## 87. Exact first-transverse modular obstruction closes twelve-zero planar rank seven (31 December 2026)
+
+**Literal-one synthesis / pre-commit overlap at `8a4469a6e702cc885a92681c0e390f013662f702`.** Checked THEORY.md, both indexes, canonical asymptotic §§17.2–4,13,18,26,29,140–148,159,165, this packet §§52,58–60,62–64,71–73,79–84,86, state/feasibility §§28–33, fixed-defect and sparse-digit shells. Section 84 reduced the last planar rank-seven geometry to a five-coordinate larger child with one unmatched coordinate, and forced a thin smaller ray of scale 2 or3. The exact transverse coset identity §59 is prior, as are the complete scalar/shape screens at twelve zeros (§§79–83). The new strict extension combines their surviving constant classes with high-coefficient modular contradictions, skipping the unresolved continuous geometry entirely for the twelve-zero budget. It closes **all dimension-two positive-rank-seven ternary cases with z<=12**. No scalar profile sufficiency or fixed numerical target assumed.
+
+### General new thin-ray obstructions at small denominator depth
+
+Use precisely §59's first-transverse coset setup in a planar normalized two-factor ternary almost-unit product with smaller A thin on at least one common origin ray u. Let alpha=u_0/D, D=3^h, h>=1, u_0 prime to3, and scale L (integer). B's ray coefficients are b_j=sum_(i=0)^(L-j)(-alpha)^i, j=0..L. On the first positive-transverse layer choose any nonempty A coset modulo Z u, its least longitudinal position z, and write its polynomial Q(Y)=sum_(j=0)^r Q_jY^j; Q_0,Q_r>0. Every positive A coefficient lies on grid1/3^(h-1), and every B ray coefficient positive. The common monoid and minimality give P=(alpha+Y)G+Q C, C=sum b_jY^j, with P having 0/1 coefficients and P_0=P_N=1. By §59's valuation theorem:
+```
+P(-alpha)=Q(-alpha) T_L,
+T_L=sum_(j=0)^L (j+1)(-alpha)^j,
+N=L+r,   v_3(D^L T_L)=-v_3(Q_r)<h.
+```
+Additionally P_{r+L-1}=P_{r+L-2}=1 for L>=2, because Q_r times B's corresponding ray coefficient makes each positive. Set T_N=D^L T_L (subscript here denotes scaled numerator, not degree). Clear denominators to obtain the exact congruence identity
+```
+sum_(j=0)^(r+L) P_j (-u_0)^j D^(r+L-j)
+  = T_N sum_(j=0)^r Q_j(-u_0)^j D^(r-j).
+```
+Terms on the right are integral after multiplying T_N, using the valuation equality for the final coefficient and the strict grid for earlier coefficients. Negative coefficient indices below mean absent zero.
+
+**Scale 2, h=1 or2, arbitrary admissible alpha.** Here T_N=D²-2u_0D+3u_0², divisible by3. h1 impossible immediately by the strict valuation identity. At h2, D=9, T_N/3=27-6u_0+u_0² has valuation zero, so Q_r=m/3 with m in {1,2}, and all preceding terms on the right are divisible by9 (D times a coefficient in (1/3)Z, multiplied by the factor3 in T_N). Likewise earlier left terms divisible9. Reduce modulo9 and divide by the unit (-u_0)^r:
+```
+u_0² == m(27-6u_0+u_0²) mod9.
+```
+Modulo3 forces m=1; then modulo9 requires 6u_0=0 mod9, impossible. This new direct radix-grid obstruction is independent of layer length and not a singleton or short-monic-layer hypothesis.
+
+**Scale 3, h=1, arbitrary admissible alpha.** Now D=3, u_0=1 or2, T_N=27-18u_0+9u_0²-4u_0³, prime to3. All Q_j are 0 or1 and Q_r=1. At modulus9, use P_(r+2)=1. Dividing by (-u_0)^r yields
+```
+-u_0³+3u_0² == -4u_0³+3 Q_(r-1) u_0² mod9,
+u_0+1-Q_(r-1) ==0 mod3.
+```
+For u_0=1 impossible; for u_0=2 this requires Q_(r-1)=0. At modulus27 use P_(r+1)=1 too. With u_0=2, T_N=-5, the left residue is -8+12-18=-14=13 mod27, while the right residue is -5*(1+9*Q_(r-2)/4)=22 or4 mod27 (4 inverse7). Neither equals13. Thus no such coset regardless of degree.
+
+**Scale 3, alpha=4/9 (h=2,u_0=4).** T_N=257, prime to3, gives Q_r=1; preceding Q_j=m_j/3 with m_j in {0,1,2,3}. Modulo9 the identity forces
+```
+-64 == 257(1-3*m_(r-1)/4) mod9,
+8 == 5-6*m_(r-1) mod9.
+```
+Hence m_(r-1)=1. At modulus27 all terms earlier than that on right vanish (D²/3=27), and P_(r+2)=1. Left is -64+9*16=80=26 mod27, right 257*(1-3/4)=14*(1-21)=17 mod27. Contradiction. This is again a layer-independent exact denominator obstruction.
+
+### Completeness of small constant classes at twelve-zero planar rank seven
+
+By §60 and §84 the only dimension>=2 allocation at positive rank7 is t=2, binary internal ranks (2,3) or(3,2), and the larger factor has a two-free-block origin ray. Thus the smaller is binomial on that ray and L in {2,3}. Its constants must satisfy (in reduced form) k=Lh, v=sum_(i=0)^L(-u)^i 3^((L-i)h); this follows directly from backward ray coefficients. It suffices to screen the scalar candidates already exhaustively enumerated at twelve zeros, regardless of whether they later fail their full shape or lattice profile. In particular we use the relaxed second-row lists, not the rank-six conclusions as if they were higher-dimensional proofs.
+
+For Lchain=2 use §83's direct three allocation enumerations (none of those second rows has ratio2 or3 with the required constant relation; d<=3 cannot meet c>=5/9 since the only small unequal depths (1,2) give alpha<=2/3,beta=7/9 and product<=14/27). Lchain=3 use §82's relaxed second rows; the discarded even-one family is covered separately by h=1,k=2 or3, and pure L3 already resolved (§72). Lchain=4 use §81's relaxed rows and pure pair(1,3). Lchain=5 use §80's all low/high-depth second rows before coefficient-price refinement. Lchain=6..11 use §79's second-row sets; Lchain12 has no two nonpure factors. For each row orient by smaller depth h and keep only k/h in {2,3} and the displayed alternating numerator test. Complete resulting DISTINCT candidates, allowing harmless extra pure/low-depth constant rows, are:
+```
+outer length   smaller alpha; scale L
+2              none
+3              1/3 or 2/3; 2    |  2/3; 3
+4              1/3; 2
+5              2/3; 2           |  1/3 or 2/3; 3
+               2/9 or 8/9; 2    |  4/9; 3
+6              1/3; 2           |  5/9 or 7/9; 2
+7              2/3; 2           |  1/3 or 2/3; 3
+               2/9; 2
+8              1/3 or 1/9; 2
+9              2/3; 2           |  1/3 or 2/3; 3
+10             1/3; 2
+11             none
+```
+For reproducibility the second-row filtering criterion is exactly:
+```
+for each returned row (h,k;u,v) of §§79–83 or earlier small class:
+   orient h<k; if k!=2h and k!=3h continue;
+   L=k/h; D=3^h;
+   if v==sum_(i=0)^L (-u)^i D^(L-i): retain (u,h,L)
+```
+The equality is exact integer arithmetic; no factorization or new target solver. All retained scale2 candidates have h<=2, and all retained scale3 candidates have either h1 or alpha4/9. Every candidate is ruled out by the transverse modular identities above. Thus the unmatched-coordinate geometry of §84 is unnecessary for this budget; it remains open independently of z<=12.
+
+**Rank consequence.** At z=12,d_+=7 all Newton dimension>=2 branches are now excluded. Together with §86, the remaining rank19 twelve-zero lane consists exclusively of **one-dimensional binary components of eight positive vertices**, partitions 2+6,3+5,4+4; the thirteen-zero rank-six lane remains. The global D>=19 barrier is unchanged pending these one-dimensional exclusions.
