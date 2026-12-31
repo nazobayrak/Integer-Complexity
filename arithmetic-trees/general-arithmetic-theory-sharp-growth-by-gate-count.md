@@ -200,3 +200,49 @@ Simplify the table: every +2-containing case yields powers-of-two multiples of f
 Conversely each family has a direct skeleton in the table passing the strict comparison for all its stated parameters; e.g. 9(2^b+1) has normalized charge ratio 2^(-3)*(3/2)^2*(1+2^(-b))>1/4, and 3(3*2^u+1),9*2^u+1 have witnessed cost u+5 and value >8*2^u. The constant 135=3*3*3*5 has cost 9 and 135>2^7. Scaling by an exterior 2^a adds a to the witnessed cost and leaves the defect bound unchanged. The first-band classification of §6 then certifies the exact minimum cost for every member: not first-band and strictly below defect two implies a(n)=ceil(log_2 n)+1.
 
 **Executed controls.** Exact dyadic truncation of the 43 ordered skeletons yielded the table counts above; independently enumerate their exponent assignments and exterior powers up to output 10,000, with 352 in-range inner template instances (before exterior powers). The resulting distinct set equaled the compact eight-family union exactly. Independent addition-cost DP over all sums and proper factors through n=10,000 matched every strict eligibility test 4n>2^a(n): 637 eligible values, of which 534 were not first-band. These are exact generic-input controls of the complete symbolic classification, not a fixed-target complexity search.
+
+
+## 8. Exact joint addition/leaf-cost profiles below binary defect two (31 December 2026)
+
+**Overlap audit at `7def4101889764ca7d11f250125cfe6314431717`.** Checked THEORY.md, arithmetic-trees/index.md, this file §§1,4–7, general-tree-state-and-feasibility.md §§8,16–20 and the weighted normal-form README. The fixed gate-count maximum and exact rank atlas, the addition-only minimum a(n), and the eight-family defect<2 classification are already established. The following is a strict joint-resource refinement: retain the actual number of leaf ones throughout the defect-two classification instead of projecting away its gate signature. It gives exact conditional minimum leaf cost and all attainable signatures in that defect band; it does not claim that an ordinary complexity minimizer must lie in that band.
+
+**Sharp general savings bound.** For any literal-one formula of value n, with A additions and L leaves, put s=2A-L. Then
+
+    n <= 2^A (3/4)^s,
+    A-log_2 n >= s log_2(4/3).                              (1)
+
+The inequality holds even when s<0; in nonunit unit-product-free formulas s>=0 by §1. Rotate to a product of additive blocks as in §1. A block of k>=1 ones contributes k-1 additions and k-2 savings, and satisfies k<=2^(k-1)*(3/4)^(k-2), i.e. k<=2*(3/2)^(k-2). Equality occurs exactly at k=2,3 (k=1 is strict, and for k>=3 the successive ratio k+1 over k is smaller than 3/2). Multiply the block inequalities. Equality in (1) for a nonunit formula requires it to have no unit product (deleting a unit product reduces L and strictly strengthens the bound), and to have no dirty addition because a rotation would be strict on a unit-product-free formula. Thus equality is attained precisely by products of pure additive blocks of sizes 2 and 3, in any association. For every nonnegative s with A>=2s (and a nonempty product), the product of s threes and A-2s twos realizes equality and the exact conditional maximum 2^(A-2s)3^s. This is a sharp linear resource tradeoff consequence of the existing balanced-envelope theorem, not a duplicate maximum proof. Its relevance is that binary projected defect<2 forces s<=4, independently of A, for every unit-free representation.
+
+**Complete table at every exact A below defect two.** Let A be any specified nonnegative integer satisfying A-log_2 n<2; it need not be addition-optimal. For n>=2, all unit-product-free representations are exactly covered, in terms of their (n,A,L) signatures, by the following finite families. The notation in each row is that the actual value is 2^a times the displayed n0, actual additions A=a+A0 and actual leaves L=2A-s; a,u>=0 and b,c>=1. Multiple rows can represent the same value and even the same A; keep all resulting signatures. Ignore the row n0=1,a=0 in this nonunit case.
+
+| Savings s | Base n0 | Addition count A0 |
+|---|---|---|
+| 0 | 1 | 0 |
+| 1 | 2^b+1 | b+1 |
+| 2 | 2^b+2 | b+2 |
+| 2 | (2^b+1)(2^c+1) | b+c+2 |
+| 2 | 2^u(2^b+1)+1 | u+b+2 |
+| 3 | 4(2^b+1) | b+4 |
+| 3 | 5 | 4 |
+| 3 | 4*2^u+1 | u+4 |
+| 3 | 9(2^b+1) | b+5 |
+| 3 | 3(3*2^u+1) | u+5 |
+| 3 | 9*2^u+1 | u+5 |
+| 3 | 18 | 6 |
+| 3 | 33,35 | 7 |
+| 3 | 75,65 | 8 |
+| 3 | 135 | 9 |
+| 4 | 36 | 7 |
+| 4 | 81 | 8 |
+| 4 | 135 | 9 |
+
+Proof. Apply §7's correction ledger with the actual addition count A, not minimum a(n); all subtree defects are nonnegative by growth, so the charge count, allowed constants and exact rational skeleton truncation apply unchanged. All smaller operands of retained sums are 1 or 2 (a value-one unit-free subtree is exactly a literal 1, and a value-two unit-free subtree is exactly 1+1). After the extraction, every terminal is a pure 2 atom, and multiplicative regions are products of these atoms and corrected child regions. With W atoms, q1 singleton corrections and q2 two-valued corrections, the formula has exactly
+
+    A=W+q1+2q2,     L=2W+q1+2q2,
+    s=2A-L=q1+2q2.
+
+Each unit-free skeleton from §7's table therefore contributes the value and addition count with savings equal to its fixed correction cost. Substitute the surviving exponents into those region expressions, collecting identical (n0,A0,s) rows. In particular do **not** delete rows merely because their values are in a smaller defect band: e.g. the value 36 in the s=4 row has a different signature from a scaled first-band formula for 9. The two-correction weighted rows give 4(2^b+1),18,5,4*2^u+1 at s=3. The three +1 rows supply the remaining s=3 families and constants; the one-2/two-1 row and four-1 rows give exactly 36,81,135 at s=4. Every row is an actual surviving skeleton (with the exterior factors restored), and the count identity proves its leaf cost. Conversely every normalized formula under the defect cutoff yields one of these rows by §7, so no signatures are missed. The n=1 case has A=0 and arbitrary positive L by pure unit multiplications; the unit-free version is the single leaf.
+
+**Exact conditional cost.** For a specified n>=2 and A in the strict band, let S(n,A) be the set of savings s for matching rows in the table, with a determined exterior exponent. If none match, there is no representation with exactly A additions. Otherwise the attainable unit-product-free leaf counts are exactly {2A-s:s in S(n,A)}; the minimum leaf cost with that exact addition count is 2A-max S(n,A). With arbitrary unit products, every integer L at least this minimum is realizable by multiplying by extra literal ones; and every padded formula reduces to a unit-free one at the same A. The joint (L,p) signature follows from p=L-A. This is an exact conditional integer-complexity formula for this high-addition-efficiency band. Example: n=135 and A=9 gives normalized costs 15 and 14 from the s=3 and s=4 rows, so its exact conditional minimum is 14. For n=9,A=4, the first and two-correction binomial cases give L=7 and 6 respectively. No claim that all values of ordinary C(n) arise in one of these conditional A choices; an ordinary optimum can have addition defect outside the band.
+
+**Executed controls.** Independent full literal-one attainable-set DP with and without units, through L=22 at every exact addition signature. For all 252 non-single-leaf (L,A) rows, compare the strictly eligible 4n>2^A output sets with the displayed table; all matched, comprising 530 normalized value/signature entries and 2,484 unrestricted padded entries (including the unit-only cases). Separately all 22,931 normalized value/signature entries (not restricted to defect two) satisfied the sharp integer cross-product n*4^s<=2^A*3^s; 51 equalities matched the product-of-2/3 block bound. These are exact general finite controls of signatures and normalization, not a fixed-target search.
