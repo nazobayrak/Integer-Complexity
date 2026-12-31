@@ -406,3 +406,66 @@ which is (2). The explicit mixed radix blocks realize every exponent from zero t
 **Arbitrary radices.** The direct-sum theorem (1) is base-independent when the required condition is distinct monomial exponents (unit coefficients). For B>=2 labels B^e, the same mixed-radix construction gives support [0,E-1] with value (B^E-1)/(B-1), and minimizes exponent cost within the collision-free unit-support subclass at the given gate profile. For B>2, ordinary base-B digit-sum saturation alone is weaker: powers at one position may repeat up to B-1 times without a carry. Thus (2) is an exact digit-sum saturation threshold specifically in binary, and cannot be transferred to B>2 without the distinct-support hypothesis. For p>A (q=1) unit padding in the all-ones tree may be admissible and the necessity of a balanced unit-free shape needs a separate argument; it is not claimed here.
 
 **Executed controls.** Eight direct-sum cardinality and weight menus: sizes (2,2),(2,3),(3,3),(2,2,2),(2,3,2),(3,2,2),(2,2,2,2),(2,3,2) with rates respectively (1,1),(1,1),(1,2),(1,2,3),(1,2,1),(2,3,1),(1,1,1,1),(3,2,1). Enumerate exponent sets containing zero in 0..15 and retain only distinct mixed sums; all 52,447 admissible tuples satisfied the exact weighted lower bound, the minima matched (1) in every menu, and all 35 observed extremizers satisfied the 45 applicable prefix-boundary equality tests. Shifting any block minimum to zero preserves distinctness and lowers its positive weight cost, so restricting this finite fixture is sound for testing the minimum. Separately full independent attainable-value DP on actual labels 2^e with total exponent budget<=14, L<=6, all gate signatures L>=2p: 135 signature/exponent rows and 22,538 values checked. No value exceeded E binary digits or saturated below (2); in all eight feasible minimum-exponent rows every saturated output was exactly 2^E-1. These are finite exact structural tests, not a fixed-target complexity calculation.
+
+
+## 12. Capacity-constrained radix saturation: exact prefix equality and finite cost states (31 December 2026)
+
+**Existing-idea audit at `4fadc3f567e37c5a5a13fa084413c5af67f394a7`.** Read THEORY.md, arithmetic-trees/index.md and README.md, this file §§1,4–5,10–11, general-tree-state-and-feasibility.md, weighted normal-form README, structural-divisibility-and-reconstruction.md and ternary-digits-growth-shells-and-sparse-factors.md. Section 11 explicitly leaves repeated exponent positions in radices bigger than two untreated. The following strictly extends its prefix-mean method to coefficient capacity, gives a complete equality decision (including tied prices), proves an arithmetic obstruction absent from the binary theorem, and supplies an exact finite state algorithm where the lower bound is not attained. No new intrinsic integer-complexity bound is inferred.
+
+**Capacity model.** Fix integer c>=1. In block i choose a multiset E_i of s_i>=1 nonnegative exponents, represented by the polynomial F_i(X)=sum_(e in E_i) X^e (multiplicities retained). Require every coefficient of F=prod F_i to be <=c. For radix B this is exactly the no-carry condition when c=B-1. All partial products also have coefficient capacity c, since any excessive coefficient would persist after fixing one term of each remaining factor. Prices lambda_i>0 per exponent, effective prices w_i=lambda_i s_i, total cost V=sum_i lambda_i F_i'(1). Sort w_i in nonincreasing order; put P_0=1, P_j=prod_(i<=j)s_i, w_(p+1)=0. For P=cq+r, 0<=r<c, write
+
+    H_c(P;X)=c*(1+X+...+X^(q-1))+r*X^q,
+    M_c(P)=[c*q*(q-1)/2+r*q]/P.
+
+For q=0 the geometric sum is empty; for r=0 omit the zero last term. The exact general lower bound is
+
+    V >= L_c = sum_j (w_j-w_(j+1))*M_c(P_j).       (1)
+
+Unlike the distinct-support case, equality need not be possible. Proof: a multiset of P nonnegative integers with each multiplicity <=c has minimum sum when the first q positions each contain c and the next r. Equality is unique as a multiset, by moving any occurrence into an earlier unsaturated position. The mean of the partial convolution equals sum_(i<=j) F_i'(1)/s_i by counting each occurrence. Apply weighted summation by parts as in §11. Every positive weight difference forces the entire prefix polynomial to be H_c(P_j;X), and these equalities suffice. For c=1 this recovers exactly §11.
+
+**Complete equality decision.** Partition the sorted blocks into groups of equal effective weight and let A and B denote the product cardinalities before and after one group (B=A*S). For the first group use H_c(1)=1. Equality is possible if and only if each group can factor the prescribed quotient H_c(B)/H_c(A) as a product of polynomials with nonnegative integral coefficients of evaluations at 1 equal to the individual block sizes. No quotient with negative or nonintegral coefficients can qualify. Necessity follows from the prefix equality and polynomial cancellation; sufficiency follows by multiplying the group factorizations. This is a finite exact decision: each factor degree is at most the quotient degree, each coefficient is between zero and its block size, and constants must be positive because the quotient has positive constant. Singletons have factor 1 in a minimizing tuple. The separate group decisions are independent.
+
+For S>1, a nonnegative integral quotient exists exactly in one of these cases:
+
+* B<=c: quotient S (all exponents zero).
+* A<c<B and A divides c: quotient H_(c/A)(S).
+* A>=c and c divides A: quotient 1+X^(A/c)+...+X^((S-1)A/c).
+
+Indeed, if A<c and B>c, H_c(A)=A is constant, so the coefficient c of the numerator requires A|c, and that also divides its last remainder. If c|A, the geometric quotient is immediate. In the remaining case A=cq+r with q>=1 and 0<r<c, B>=2A implies floor(B/c)>q. Both packed polynomials have first q coefficients c. Comparing the product with a putative nonnegative integral quotient forces its constant 1, coefficients 1..q-1 equal to zero, and at degree q requires c*d_q+r=c, impossible in integers. This proves the classification (S=1 is trivial).
+
+In particular for strictly descending effective prices this gives a necessary and sufficient arithmetic criterion without any factor search, and the minimizing block multisets are unique whenever the criterion holds. For tied prices, the B<=c and c|A cases always factor with the prescribed sizes (constant blocks or ordinary mixed radix applied after scaling exponents by A/c). Only the crossing group A<c<B, A|c needs the residual-capacity factorization. With distinct prices and sizes (3,3), c=2, L_c is not attained: the first prefix is 2+X, whereas the second packed polynomial is 2+2X+2X^2+2X^3+X^4, incompatible already at coefficient X.
+
+**Incomplete packed-polynomial obstruction, including ties.** If P>c and P=cq+r with 0<r<c, all complex roots of H_c(P) have modulus strictly greater than 1. Multiplication by 1-X gives c-(c-r)X^q-rX^(q+1). For |X|<1 the last two terms have combined modulus <c; for |X|=1 equality requires both powers equal 1, hence X=1, which is not a root of H_c(P). Each nonconstant positive-integral factor therefore has constant coefficient strictly greater than its leading coefficient, by the product of root moduli, hence constant at least two. Constant coefficients multiply to c and product of constant blocks divides gcd(c,r). Thus at most Omega(c) blocks can be nonconstant, counting prime factors of c with multiplicity. In particular if c is prime and c does not divide P, every block except one must have size one: the packed polynomial cannot be factored into two blocks of size >1. This follows because at most one factor can be nonconstant, and nontrivial constant factors would divide gcd(c,r)=1. So for ternary digit saturation (c=2), odd product of at least two nontrivial block sizes precludes equality in (1) even with tied prices. At a crossing group the same obstruction applies with reduced capacity c/A and total size S.
+
+**Exact finite minimum when equality fails.** The mixed-radix distinct-support construction of §11 supplies a feasible upper bound U for V; its capacity is 1<=c. A minimizer has minimum exponent zero in each block (translation downward preserves capacity and strictly lowers positive price). Each exponent of block i is <=floor(U/lambda_i). Enumerate the multisets of s_i exponents in this range containing zero, or equivalently their polynomial coefficient arrays. Start with the state polynomial 1 and cost zero. To advance one block, convolve the state with its polynomial, discard any coefficient >c or cumulative cost >U, and keep only the lowest cost and a witness for each identical resulting polynomial. This deduplication is exact since all future capacity and added costs depend only on the current polynomial, not on its factorization. Every feasible minimizer survives, and the finite terminal minimum gives the true threshold with an explicit witness. Rational prices may be scaled to integers for exact comparisons; for arbitrary supplied real prices this is a finite minimization formula requiring an exact price comparison oracle to implement. No polynomial complexity claim in the full size multiplicative P is made.
+
+**Gate-signature consequence.** As in §11, at L>=2p and balanced sizes q,q+1 the maximum raw monomial count E=q^(p-r)(q+1)^r is also the maximum possible base-B digit sum because every carry loses B-1 and mixed radix attains E. Equality forces the same product of balanced additive blocks. But the exponent multiset factors now need coefficient capacity B-1, not distinctness. Equation (1) with lambda_i=1 is a necessary exponent budget, the group criterion decides whether it is attained, and the finite algorithm supplies the exact minimum otherwise. When equality is attained, the unique output at that minimum is H_(B-1)(E;B) = B^floor(E/(B-1))-1 + (E mod (B-1))*B^floor(E/(B-1)), since the last weight drops to zero. For odd balanced sizes in radix three with at least two blocks this predicted packed digit configuration is impossible at any exponent cost. This is an actual structural obstacle, not just a failure of a greedy mixed-radix construction. Gate and base leaf fees add their fixed values as in §11.
+
+**Executed exact controls.** Tested the quotient classification for c=1..12, A=1..30 and S=2..8: all 2520 packed-polynomial integer-division tests matched. Independently enumerated normalized exponent multisets in 0..8 for capacities 1..4, six block size menus (2,2),(3,2),(3,3),(2,2,2),(3,2,2),(4,2), and unit or descending integer price schedules. Among 44,718 admissible complete tuples all satisfied (1), and all 49 equality tuples had exactly the required final packed polynomial. The (3,3), c=2, equal-price example had lower bound 16/3 and observed exact finite-menu minimum 6, attained by (2+X^3)(1+X+X^2); integer costs imply this is the global minimum. These controls are exact finite examples of a general theorem, not target-specific solver work.
+
+Replay pseudocode (integer arrays; trim trailing zeros):
+```text
+pack(P,c): [c]*floor(P/c) followed by [P mod c] if nonzero
+quotient(A,B):
+    R=B; Q=[]
+    for j=0..len(B)-len(A):
+        t=R[j]/A[0]
+        if t is negative or nonintegral: return FAIL
+        Q.append(t); R[j:j+len(A)] -= t*A
+    return Q if R is identically zero else FAIL
+for c=1..12, A=1..30, S=2..8:
+    B=A*S
+    assert (quotient(pack(A,c),pack(B,c)) != FAIL)
+        == (B<=c or (A<c and c%A==0) or (A>=c and A%c==0))
+# For each listed size/price fixture, sort by effective weight.
+# Enumerate nondecreasing multisets starting at 0 in [0,8].
+visit(j,F,V):
+    if j==p:
+        assert V>=L_c  # evaluate rationally
+        if V==L_c: assert F==pack(P_p,c)
+        return
+    for E in normalized_multisets(s_j,8):
+        G=convolve(F,histogram(E))
+        if max(G)<=c: visit(j+1,G,V+lambda_j*sum(E))
+visit(0,[1],0)
+```
