@@ -853,3 +853,69 @@ For separation, sort the actual form evaluations at the candidate e. The most re
 ### Exact finite controls
 
 For B=2..4, P=1..7, exhaust all sorted exponent multisets in 0..5. Group by actual integer N, compute g by §17, and compare every prefix sum and four independently sorted nonnegative rate menus (linear descending, quadratic descending, two-level, zero trailing rates). All 30,888 prefix and 20,580 weighted-price comparisons matched. Separately 3,000 random repeated-value arrays (including failing inequalities) gave identical full-prefix and group-endpoint decisions. Replay by cumulative sums of sorted exponents and of their greedy counterpart, then compare weighted dot products in decreasing-rate order. Exact upward polyhedron follows from the support-function proof, not from the finite tests. This result is general token/template theory; no numerical dyadic frontier was run.
+
+
+## 19. Exact raw-token prefix occupancy and digit-interval split bounds (31 December 2026)
+
+**Overlap audit at `b5bfe063c5b8c8ac985d7c4104555419cfc18d62`.** Read THEORY.md, arithmetic-trees/index.md, gate §§13–18, general-tree-state-and-feasibility, weighted normal-form's carry-conservation sparse inversion, fixed-defect-rank-shells and canonical ternary digit map. Section 17 provides optimal monotone carry weights and feasible suffix carry intervals; §18 provides lower prefix *moments* of the sorted raw exponent vector. Those do not give the exact possible number of raw tokens whose exponents fall at or below a prescribed position. The following strictly extends them via digit-interval splitting, with a polynomial digit algorithm for exact occupancy and sharp extrema; the occupancy set need not be an interval. It is an exact free-token relaxation for a supplied arithmetic representation and not an automatic intrinsic integer-complexity bound.
+
+Fix B>=2, c=B-1, positive specified integer N, and feasible raw token count P (s_B(N)<=P<=N and P≡N mod c). At cut e>=0 set F=B^(e+1), L=N mod F, H=floor(N/F), d_L=s_B(L), d_H=s_B(H). Use d=0 for zero. The number k of raw tokens with exponent <=e is called the raw prefix occupancy. Across the cut let q be the number of outgoing carries, so the low raw token value is L+q F and the upper raw token value, after rescaling by F, is H-q.
+
+### Exact occupancy decision
+
+For any 0<=k<=P define
+
+    q_lo=max(0,ceil((k-L)/F)),
+    q_hi=min(H,floor((k-d_L)/B),H-(P-k)).
+
+Then k is feasible **if and only if** q_lo<=q_hi and
+
+    min {s_B(y): H-q_hi <= y <= H-q_lo,
+                     y≡P-k mod c} <= P-k.                     (1)
+
+A minimum over an empty set is +infinity (for c=1 the residue restriction is vacuous). This can be evaluated by an ordinary two-tight-flag digit DP: scan equal-length padded base-B endpoint digits, track remaining residue mod c of the digit sum, and minimize total digit sum after choosing each digit in the permitted lower/upper prefix range. Since B≡1 mod c, this is exactly the numerical residue condition. The DP costs O((h+1) B c) operations for a dense base-B length h+1, polynomial for fixed radix, with exact witness reconstruction. Integer endpoint arithmetic uses O(log(N+1)+log(P+1)) bits. Trivial large cuts e>=h need no DP: k=P.
+
+Proof. A value X=L+qF using raw exponents at most e has minimum token count d_L+Bq: write the low digits of L and qB tokens at e (equivalently the unrestricted carry result must pay q carries across the prohibited next position). Its maximum count is X copies of exponent zero. Every intermediate count congruent to X mod c is produced by reverse splitting on the allowed exponents, from that restricted greedy representation to all ones. Similarly the unrestricted high value y=H-q admits exactly the token counts from s_B(y) to y congruent to y mod c, including y=0 only with zero tokens. Thus the low section requires d_L+Bq<=k<=L+qF and k≡d_L+q mod c; the high section requires s_B(H-q)<=P-k<=H-q and P-k≡H-q mod c. The count inequalities except for digit sum give precisely q_lo,q_hi; the two congruences are equivalent since P≡d_L+H mod c. Formula (1) follows, and from a digit-DP witness y one builds both raw representations via reverse carries independently, then shifts the high ones by e+1. This establishes exactness rather than a relaxation with missing compatibility.
+
+Occupancies can have holes even in the smallest examples. For B=2,N=6,P=3,e=0 one can take raw exponents (1,1,1) or (0,0,2), with occupancies zero and two, but occupancy one is impossible by parity. Thus bounds on min/max alone are not sufficient.
+
+### Closed exact minimal occupancy and digit-DP maximal occupancy
+
+An interval method avoids checking each possible k when only extrema are needed. Write
+
+    t=(P-d_L-d_H)/c,
+    C_L=(L-d_L)/c, M=(H-d_H)/c, A(q)=C_L+q*(F-1)/c,
+    S(q)=(s_B(H-q)-d_H+q)/c,  0<=q<=H.
+
+Here A(q) is the maximum total carries in positions <=e for fixed boundary q, and S(q) is the minimum total carries above e. To verify A, the maximal raw prefix count is L+qF; by carry conservation its count is d_L+c*T_prefix+q, giving A. The smallest prefix total is q, realized by its restricted greedy raw token list. All intermediate carry totals are feasible by reverse splitting. For the high half the minimal raw token count is s_B(H-q); by token conservation its count equals d_H+c*T_suffix-q, yielding S. Its maximum total carries is M, independent of q, since its largest raw count H-q gives T_suffix=M. Every intermediate suffix total is feasible. Also S is nondecreasing: subtracting one from H-q changes digit sum by at least -1, so the numerator change is nonnegative, or use the minimal-borrow recurrence of §17.
+
+For a boundary q the prefix carry total lies in the exact integer interval
+
+    max(q,t-M) <= T_prefix <= min(A(q),t-S(q)).
+
+The feasible q form the integer interval [u,v], with
+
+    u=max(0,ceil((t-M-C_L)/((F-1)/c))),
+    v=max{0<=q<=min(H,t):q+S(q)<=t}.
+
+The second uses monotone binary search. Feasibility assures u<=v: q<=A(q) automatically, S(q)<=M for q<=H, and the two remaining inequalities give the displayed interval. For a fixed q the raw prefix count is d_L+c*T_prefix+q. The minimum over all q is therefore attained at u, giving
+
+    k_min=d_L+c*max(u,t-M)+u.                              (2)
+
+For the maximum split the feasible q interval into two parts. Let z be the largest q in [u,v] with A(q)+S(q)<=t, or z=u-1 if none exists. Again this uses monotone binary search. On [u,z], the maximizing prefix total is A(q), so the count is increasing and the best is d_L+c*A(z)+z. On [z+1,v], the maximizing prefix total is t-S(q), so its raw prefix count is exactly
+
+    d_L+c*t+q-c*S(q)=P-s_B(H-q).
+
+Hence
+
+    k_max = max( d_L+c*A(z)+z        if z>=u,
+                 P - min_(H-v <= y <= H-(z+1)) s_B(y)
+                                               if z<v ).        (3)
+
+Use the two-tight digit DP without a residue requirement in the second term. Empty alternatives are omitted. Equations (2)–(3) are exact polynomial dense-input algorithms in the length of N and log(P+1), for fixed B, needing neither floating logarithms nor enumeration of arbitrary raw exponent multisets. All carries and extrema have witnesses by selecting the corresponding low and high token populations in their feasible progressions. They do not imply that every count between the extrema is attainable; (1) supplies the exact test.
+
+### Use as a template bound
+
+For a fixed common-radix arithmetic template expanded into P labelled coefficient tokens with affine exponent forms L_i(x), let k_e(x)=#{i:L_i(x)<=e}, retaining multiplicities. Equations (2)–(3) give necessary bounds on this count for every cut, and (1) is a stronger exact free-token filter even if those bounds both pass. In a partial affine assignment, count which token positions are *forced* to fall below or above the cut; if the resulting interval of possible occupancy does not intersect the feasible set in (1), reject. For exact occupancy, all the constraints can be used at once, but independent feasibility at individual cuts is not sufficient for a single joint token multiset or for arithmetic-factor realization. This complements, rather than replaces, the convex lower-moment inequalities of §18 or the exact sparse equality verifier.
+
+**Executed controls.** Exhaustive sorted raw exponent multisets with B=2..4,P=1..7 and exponents 0..5, retaining final values N<B^6, were grouped by N,P. For every cut e=0..5, (2)–(3) matched both brute extrema in all 15,798 comparisons. Checking every possible k from 0 through P against (1) matched all 105,210 feasibility controls, including 2,393 interior holes. Digit-DP minima were computed independently by two tight flags and, for (1), cumulative residue mod c. Replay by enumerating the sorted raw exponent multisets, adding their occupancies to a set indexed by (B,P,N,e), then checking the exact set via (1) and the endpoints via (2)–(3). These controls concern generic raw representations, not an exponent-specific ordinary complexity computation.
