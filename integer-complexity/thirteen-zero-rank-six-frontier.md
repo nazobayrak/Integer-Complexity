@@ -1251,3 +1251,65 @@ R=3^(d−1).
 First row lower bound1; second lower bound0, cross=3*(v*x_pure*x_u+u*x_pure*x_v+x_u*x_v). Because both other constants >1/3, their entries are uniquely obtained modulo u and v, followed by recovery of pure entry; this avoids any broad enumeration of coefficient boxes. All counts above are from executed exact BigInt checks, not projections from the seven-zero table.
 
 **Frontier.** All pure triples at fourteen zeros are now eliminated, independent of positive support size. The rank20 equality allocation (14,6) only has binary and fully active triple L>=3 branches. Necessary global D>=20 remains. This is a strict extension of §2 and §18; it does not settle arbitrary literal-one complexity.
+
+
+## 20. Sharp first-sum product price and complete all-active long triple closure (31 December 2026)
+
+**Swarm synthesis / existing-idea audit at `f2d58d26967622b7190d29ef7add1d4fb81f9da5`.** Checked the complete project roster (761 accessible threads, 20 project records, 19 ordinary, one Work, zero supported sends); THEORY.md, both indexes, §§1–19 here, saturated forest §§64,68,75–78, canonical asymptotic §§17.140–148,159,165, and state/feasibility §§32–35. Prior §4 uses coordinatewise lower bounds from E2 to relax the product, not the sharp joint minimum below. Prior §1 closes long triples at thirteen zeros only. The following strict extension provides a general arbitrary-arity price, then closes fourteen-zero all-active L>=6. No fixed-target solving.
+
+### 1. Exact arbitrary-arity product interval under the first-sum condition
+
+For k>=2 and strict positive real caps U_i<1, put e_(k−1)(x)=sum_i prod_(j≠i)x_j. Suppose e_(k−1)(U)>=1. For each possible nonmaximal coordinate i define
+```
+P_i=prod_(j≠i) U_j,
+Q_i=e_(k−2)(U_1,...,omit U_i,...,U_k),
+l_i=(1−P_i)/Q_i.
+```
+Then the exact possible products with 0<x_i<=U_i and e_(k−1)(x)>=1 are the closed interval
+```
+[min_i P_i*l_i, prod_i U_i].
+```
+In particular the lower bound is attained with all but one coordinate at its cap. This is a coefficient-first necessary condition only; equality of this real relaxation does not claim an actual reciprocal-tree realization.
+
+Proof. The feasible set is compact, uniformly separated from zero in each coordinate, because if x_i tends to zero then e_(k−1)<=P_i<1 in the limit. At a product minimum e_(k−1)=1, otherwise decrease one coordinate. Suppose two coordinates a,b are below their caps, holding all others fixed. Write C for the positive product of others and D for their elementary symmetric sum of degree k−3 (D=0 for k=2). The equality is C(a+b)+Dab=1. Here b=(1−Ca)/(C+Da), with a ranging over the closed interval determined by the two caps (strict positive since C times either cap <1). For D>0,
+```
+ab = −(C/D)*a + (1+C²/D)*a/(C+Da),
+```
+which is concave in a; for D=0 the product is a(1/C−a), also concave. Hence some minimizing endpoint fixes a or b to its cap. Repeat with pairs of uncapped coordinates; after at most k−1 steps a minimizer has all but one capped, giving exactly the displayed candidates. Each candidate is positive and <=its cap by the assumed e_(k−1)(U)>=1. Every intermediate product is possible along the line from a minimizing tuple to U, by monotonicity and continuity. If e_(k−1)(U)<1 the feasible set is empty. The binary classical lower cap is recovered at k=2; the higher-arity version is new within this proof chain.
+
+### 2. Exact coefficient and complement census
+
+In the fourteen-zero all-active triple, outer L>=6, at most 14−L active zeros remain. The odd active minimum is2, even minimum1, and exactly one even factor for odd L. Thus L>=10 impossible. For 6–9 the maximal allocations with parity are
+```
+L6  O2,O2,O4 | O2,O3,O3
+L7  E1,O2,O4 | E1,O3,O3 | E3,O2,O2
+L8  O2,O2,O2
+L9  E1,O2,O2
+```
+Here O2=(3,7/9), O3=(5,7/9), E1=(2,2/3), E3=(4,8/9); use the full joint O4 menu (5,25/27),(7,23/27),(9,17/27). Entries are (raw-token cap,value cap). Maximum raw products respectively 81,54,27,18; hence d<=43,30,17,13. For L6/7 use the new exact real product minimum and cap product for every menu; for L8/9 the weaker independent-coordinate lower product cap suffices. Generate reduced ternary complement b=3^d−a with units1/2, parity L and mass<=L; check s3(a)=2d+1−s3(b) against some menu raw product. Exact prime factorization below the proved thirteen-base threshold (all inputs <3^43). Assign each entire prime power to one of three bins, all>1, deduplicate by sorted tuple. Require individual canonical digit mass and parity compatible with one menu permutation. For each numerator u_i take minimum strict-subunit depth h_i^0 and distribute depth excess to at most one coordinate: if two depths exceed minima those constants are both <1/3, then E2<7/9, impossible. Thus complete for any first-sum feasible tuple. Evaluate individual value caps, E2 and unique bounded first and second coefficient rows as in §1. Counts from executed exact BigInt:
+```
+L    Dmax   complements  allocations   cap/depth  E2   first  second
+6     43     172503       1542271          100     89     7      0
+7     30     199800       2403008          635    541   146      7
+8     17      55199         51195           38     11     1      0
+9     13      20365         42081          183     33    12      1
+```
+All factor products checked. The larger enumeration here works on generic symbolic reciprocal constants, not target integers or fixed exponent complexity. To replay L6/7 efficiently, for each d take the minimum lower product and maximum upper product among menu states with raw capacity>=2d+1−L. Convert to an inclusive integer interval for b. Enumerate canonical digits from highest to lowest; a partial sum b0 with r tokens remaining at depth<=j cannot reach above b0+r*3^j, nor below b0+1 because a nonzero units digit remains. This prunes only impossible prefixes. At the leaf apply the exact individual menu product and mass filter. For L8/9 enumerate from units upwards and use the product of coordinate lower bounds (1−U_j U_k)/(U_j+U_k) for each i. Both are complete relaxations.
+
+### 3. Every surviving row forces and fails a lattice recurrence
+
+The exact eight survivor records (L9 shares one with L7):
+```
+L   d   numerators       depths  first row    second row    R−6C    failure n,residual
+7   8   2,7,187          1,2,5   1,1,36       0,1,20       −879       4,510
+7   8   2,19,55          1,3,4   1,9,4        0,2,1        −1671      4,−933
+7  10   2,5,1733         1,2,7   1,3,62       0,0,204      −15603     3,11277
+7  12   2,19,4639        1,3,8   1,8,389      0,0,657      −127215    4,−72864
+7  12   2,163,523        1,5,6   1,81,22      0,18,30      −119931    3,101241
+7  13   2,19,13237       1,3,9   1,7,2490     0,0,183      −517533    3,356454
+7  16   2,1459,4735      1,7,8   1,729,184    0,162,291    −9582351   4,−6203844
+9   8   2,19,55          1,3,4   1,9,4        0,2,1        −1671      4,−933
+```
+Here R=3^(d−1) and C is the first positive pair cross numerator (with the third constant numerator). R−6C<0 forces all support on the least-exponent lattice by §75. Use the exact scalar recurrence: at n>=3, sum products of previously determined numerator entries at index tuples totaling n, each index<n. With m positive indices multiply by 3^(m−1); subtract this positive cross contribution from R and solve the bounded boundary row (unique modulo the coprime large numerators, recover possible one small entry by subtraction). Each listed failure has strictly positive cross and an empty row, so an absent H position cannot evade the contradiction. No prefix truncation is counted as exclusion. All L>=6 all-active triple modes closed.
+
+**Frontier.** At fourteen zeros all pure triples are already eliminated (§19), L2 is closed (§17), and now every triple L>=6 is excluded. Only binary branches and fully active triple L=3,4,5 remain in equality (14,6). The exact e_(k−1) product interval also applies independently to arbitrary-arity normalized forests with real caps, and may substantially shrink future scalar censuses. Global necessary D>=20 unchanged.
