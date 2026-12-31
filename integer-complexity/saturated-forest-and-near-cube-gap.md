@@ -3696,3 +3696,76 @@ const admissible=R.passing.filter(([v])=>v.split(',')[0]==='1');
 if(admissible.some(([v,S])=>S.some((x,i)=>x!==i))) throw Error('noninterval survivor');
 console.log({templates:R.counts,relationTests:R.relChecks,ordered:R.ordered,candidates:R.candidates,passing:R.passing.length,discarded:R.passing.length-admissible.length,intervals:admissible.length});
 ```
+
+
+## 62. Complementary origin-ray face bases and bounded positive-support predecessor paths (31 December 2026)
+
+**Bounds / exact-state overlap audit at `5ffee615954b5bd69238e43ebb20585e28377d9d`.** Checked THEORY.md, both topical indexes, this packet §§40–42,47,50,52–61, canonical asymptotic §§17.130–131,159–161,165,168, sparse-digit chambers, fixed-defect ranks, digit map, state/feasibility §30 and weighted normal form. Prior §57 proved rank-dropping facet descent, state §30 preserves actual normalized forests on exposed faces, and §17.165 proves common generated monoids and p-adic word-price bounds for prime-reciprocal factors. The new strict extension combines exact equality-block face spans with an incidence determinant: the critical four-coordinate larger child has two complementary two-block ray faces and a unimodular coordinate basis. A separate positive-convolution predecessor bound gives degree-ratio limits in terms of the actual face support size in any reciprocal radix. Together these reduce the remaining planar rank-six allocation to a small explicit normal-form family. No fixed integer target or improved global rank threshold yet.
+
+### Independent projected faces have disjoint raw face spans
+
+Let O be the lower-ideal order polytope of an r-element finite poset, and A its pointed projection with strictly positive coordinate weight w factored through it, as in §57. For an origin-containing exposed face G of A(O), its preimage F is a face of O with origin. Its linear span L_F consists of all vectors constant on each free connected equality block, zero on the pinned block (Stanley §1; §57). The free block indicators form a nonnegative disjoint-support basis.
+
+Suppose two such projected faces have linear spans intersecting only in zero. Then L_F1 and L_F2 also intersect only in zero. Indeed their intersection consists of the solutions of the combined homogeneous equality/zero equations, so is itself a block-constant space with some pinned blocks. If nonzero it contains the nonnegative indicator of an unpinned equality block. But every vector in that intersection projects into both projected face spans and hence lies in ker A, which has no nonzero nonnegative vector because of the strictly positive w. Contradiction. Thus
+
+    span F1 intersect span F2 = {0}.                            (1)
+
+In particular if t=2, let F1,F2 be the preimages of the two origin radial edges. Both ranks are one, and if a ray is thick then its preimage uses at least two free blocks (one block gives only zero and one positive label). Write r_i=dim F_i. Their kernel spaces are independent by (1), so a child of total internal kernel rank a satisfies
+
+    (r_1−1)+(r_2−1) <= a.                                      (2)
+
+This holds irrespective of collected label collisions. For the larger factor in a two-factor almost-unit planar product, both rays are thick by §41. If it has the minimal possible internal rank a=2 (§57), then each ray preimage has exactly two free blocks, and the two spans are complementary in its entire four-coordinate space. In particular each ray restriction has at most four occupied support positions: either a two-block chain (three raw ideals) or a two-block antichain (four raw ideals, possibly collected).
+
+### Unimodular two-ray basis and exact small-family parametrization
+
+In the complementary four-coordinate case, form T whose four columns are the indicators of the two free blocks of F1 followed by those of F2. They are independent by (1). Every row has at most one 1 in each two-column group. Change the signs of the last two columns: the transpose is now an oriented graph incidence matrix with one omitted ground vertex, since each column has at most one +1 and at most one -1; a single nonzero column is the edge to ground. It is totally unimodular. For completeness, any square subdeterminant with a column of at most one nonzero expands to a smaller one, and if all columns have both entries their column sums vanish so the determinant is zero. Since T has full rank,
+
+    det T=+1 or -1,   T^(-1) integral.                          (3)
+
+Choose positive coordinates p,q for the images of the first ray's free blocks, and r,s for the second ray's free blocks. In axes along those rays, every raw ideal indicator m projects exactly to
+
+    x = (p,q,0,0) T^(-1) m,
+    y = (0,0,r,s) T^(-1) m.                                    (4)
+
+The primitive positive weights of the original coordinates are the sum x+y of those two coordinates after choosing each axis normalized by the given positive functional. Formula (4) is an integral parametrization in four positive scalar weights. It is an exact geometric normal form, not an assumption of disjoint raw ray blocks across the two faces. For both factors' joint actual coefficients, the parameters still need homothety, coefficient and common-monoid tests.
+
+The next finite shape screen is now simple and exact at the geometry level. For each parent-before-child four-vertex forest enumerate all two-dimensional raw faces containing zero by selecting cover-equality/leaf-zero constraints and extracting the corresponding ideal sets. Retain ordered-up-to-swap pairs whose ideal sets meet only at empty; reject singular T. Require that the projections by (4) lie in the nonnegative quadrant and that each coordinate vanishes exactly on its assigned opposite raw face. Require positive p,q,r,s and positive x+y for each original coordinate. All these nonzero tests are homogeneous strict linear inequalities with integral coefficients, and the zero tests are exact linear identities. Scaling the four parameters converts the finitely many >0 tests to >=1; exact Fourier–Motzkin elimination proves feasibility or failure. This validates the support geometry but not almost-unit coefficients. Finally apply the necessary distinguished-root cone condition of §53: one original root component must contain a nonempty ray ideal on each ray, since its cone spans both origin rays.
+
+Exact enumeration over all 24 parent-before-child labelled four-vertex forests gives 169 two-block origin faces and 191 candidate unordered pairs with only the empty label in common; 46 are singular, 59 more infeasible under the inequalities, and 86 geometrically feasible. The root-cone concentration test leaves 74. Their counts by number of raw root components and ray-face shapes (C=chain, A=antichain) are
+
+    #roots      CC    CA    AA
+       1        28     0     0
+       2         0    28     6
+       3         0     0    12
+       4         0     0     0
+
+All nonsingular T in this replay have determinant ±1 as required. Counts refer to labelled forest/face pairs, not inequivalent unlabeled coefficient solutions. This is a finite exact **geometric superset** of all potential larger factors of internal rank two in the planar product. No remaining feasible geometric shape is asserted to have compatible reciprocal coefficients.
+
+### Independent predecessor-chain bound in any positive almost-unit product
+
+Suppose H=A_pol B_pol has subunit constants and all other occupied coefficients one. For any nonzero exponent y in B_pol's support, H_y is occupied. The contribution from the constant of A_pol times B_y is strictly less than one, so there must be another positive contribution A_x B_(y−x) with x nonzero. Positivity of the common weight ensures this predecessor y−x has strictly smaller weight. Iterating terminates at the constant, and chooses a descending chain of distinct B support positions. Consequently every B exponent is a sum of at most |supp B_pol|−1 nonzero A exponents. No prime-radix arithmetic is needed, and within any origin face each step stays on that face, since its supporting functional is nonnegative on the cone.
+
+If B is the larger Newton factor with scale ratio L>1, on any origin ray its endpoint has weight L times A's endpoint. Since each predecessor step on the ray has weight at most A's endpoint, at least ceil(L) distinct nonzero B positions occur on that ray. Distinct rays share only zero. Writing M for the number of origin rays, we obtain
+
+    |supp B_pol| >= 1+M ceil(L).                                (5)
+
+In the rank-two planar larger-child normal form above, each contracted ray face has at most three nonzero positions, so L<=3; if either ray face is a chain, L<=2. If A has any thin ray then by common monoids (or simply the predecessor proof restricted to that ray) L is an integer, so it is 2 or3, and exactly2 in the chain case. This specializes the general all-ratio algebraic state to a small finite ratio list without bounding the denominator depths.
+
+A further implementation-ready consequence: if the smaller factor support comes from r_A original positive coordinates, every B position admits a form vector over those coordinates with entries in [0,n_B−1], n_B=|supp B|, since each A ideal has a binary indicator. Choose such a bounded form vector for each B root-to-vertex path position. B's original positive shifts are differences of adjacent path forms; their integer coordinates over the A-shift basis have absolute values <=n_B−1. Thus for full local collision rank r_A+r_B−t the image of its collision space under the form map (identity on A coordinates) has rank r_A−t, and is generated by relation rows with coordinate magnitudes <=1+r_B(n_B−1). In the dimension-one case, choose r_A−1 independent rows and take their cofactors. The primitive positive A shift vector has each coordinate bounded by
+
+    [sqrt(r_A−1) * (1+r_B(n_B−1))]^(r_A−1)                      (6)
+
+for r_A>=2, by Hadamard, and the one-coordinate case uses primitive shift1. B shifts follow by the bounded form differences (expressing all shifts over A also proves the full integer gcd equals the gcd of A shifts). This supplies a finite word-form/primitive-ratio search with no dependence on actual numerical exponent gaps or denominator depth. In prime radix, the inverse-depth price of §17.165 can independently shorten the word limit when it is smaller. The necessary support rules are not sufficient for coefficient realizability; after choosing an exact support pattern, the bounded primitive-label algorithm (§17.130) or the finite rank-polynomial atlas (§49) supplies the appropriate coefficient test with its own hypotheses and caps.
+
+### Frontier and validation
+
+For the remaining rank-six planar allocation (a_A,a_B)=(2,2), the larger child is now restricted to the 74 labelled geometric face-pair records above, with L<=3 (and <=2 whenever one ray chain occurs). If both factors are thick on both rays, the same complementary basis theorem applies to A. The non-antichain one-dimensional cases remain separate. The global D>=17 from §60 is unchanged. This is an exact structural reduction, not a statement that all 74 records are reciprocal-feasible.
+
+The exact enumeration and Fourier–Motzkin replay below verifies the stated counts and inverse determinants. The linear block-space proof and predecessor argument establish general completeness of the reductions; no numerical integer-complexity instance was tested.
+
+```javascript
+console.log((()=>{const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),norm=x=>{let g=x.reduce(gcd,0);return g?x.map(v=>v/g):x},dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),bits=m=>Array.from({length:4},(_,i)=>(m>>i)&1);function det(A){if(A.length===1)return A[0][0];return A[0].reduce((s,v,i)=>s+(i%2?-1:1)*v*det(A.slice(1).map(r=>r.filter((_,j)=>j!==i))),0)}function inv(A,d){return A.map((_,i)=>A.map((_,j)=>(i+j)%2?-det(A.filter((_,k)=>k!==j).map(r=>r.filter((_,k)=>k!==i)))/d:det(A.filter((_,k)=>k!==j).map(r=>r.filter((_,k)=>k!==i)))/d))}
+function feasible(ineq,dim){let R=[...new Map(ineq.map(x=>[x.join(','),x])).values()];for(let k=dim-1;k>=0;k--){let P=R.filter(x=>x[k]>0),N=R.filter(x=>x[k]<0),Z=R.filter(x=>x[k]===0).map(x=>x.filter((_,i)=>i!==k));for(let p of P)for(let n of N)Z.push(norm(p.map((a,i)=>a*(-n[k])+n[i]*p[k]).filter((_,i)=>i!==k)));let M=new Map();for(let v of Z){if(v.slice(0,-1).every(x=>!x)){if(v.at(-1)>0)return false;continue}let k=v.slice(0,-1).join(',');if(!M.has(k)||v.at(-1)>M.get(k).at(-1))M.set(k,v)}R=[...M.values()]}return true}
+let forests=0,faces=0,pairs=0,singular=0,eqReject=0,lpReject=0,accepted=0,patterns={},concentrated=0,types={},bothChain=0,oneChain=0;function test(p){forests++;let I=[];for(let m=0;m<16;m++)if(p.every((a,i)=>a<0||!(m>>i&1)||(m>>a&1)))I.push(m);let constraints=[];for(let i=0;i<4;i++){if(p[i]>=0)constraints.push(m=>(m>>i&1)===(m>>p[i]&1));if(!p.includes(i))constraints.push(m=>!(m>>i&1))}let FF=new Map();for(let f=0;f<1<<constraints.length;f++){let J=I.filter(m=>constraints.every((q,i)=>!(f>>i&1)||q(m)));let blocks=new Map();for(let i=0;i<4;i++){let s=J.map(m=>m>>i&1).join('');if(s.includes('1'))blocks.set(s,(blocks.get(s)||0)|(1<<i))}if(blocks.size===2)FF.set(J.join(','),{J,blocks:[...blocks.values()]})}let F=[...FF.values()];faces+=F.length;let mcount=0;for(let i=0;i<F.length;i++)for(let j=0;j<i;j++){let A=F[i],B=F[j];if(A.J.some(m=>m&&B.J.includes(m)))continue;pairs++;let X=[...A.blocks,...B.blocks],T=bits(0).map((_,i)=>X.map(m=>m>>i&1)),d=det(T);if(!d){singular++;continue}if(Math.abs(d)!==1)throw Error('not unimodular');let V=inv(T,d);let ok=true,ineq=[[1,0,0,0,1],[0,1,0,0,1],[0,0,1,0,1],[0,0,0,1,1]];for(let m of I){let x=V.map(row=>dot(row,bits(m))),u=[x[0],x[1],0,0],v=[0,0,x[2],x[3]];for(let [vec,Z]of [[u,B.J],[v,A.J]])if(Z.includes(m)){if(vec.some(Boolean))ok=false}else ineq.push([...vec,1])}if(!ok){eqReject++;continue}for(let l=0;l<4;l++)ineq.push([...V.map(row=>row[l]),1]);if(!feasible(ineq,4)){lpReject++;continue}accepted++;mcount++;let roots=p.map((v,i)=>{while(p[i]>=0)i=p[i];return i}),good=[...new Set(roots)].some(root=>[A,B].every(F=>F.J.some(m=>m&&roots.every((v,i)=>!(m>>i&1)||v===root))));if(good){concentrated++;let rt=A.J.length===3&&B.J.length===3?'CC':A.J.length===3||B.J.length===3?'CA':'AA',key=p.filter(v=>v<0).length+':'+rt;types[key]=(types[key]||0)+1}}let k=p.filter(x=>x<0).length;patterns[k]=(patterns[k]||0)+mcount}
+function rec(p){if(p.length===4){test(p);return}for(let j=-1;j<p.length;j++)rec([...p,j])}rec([]);return{forests,faces,pairs,singular,eqReject,lpReject,accepted,patterns,concentrated,types}})());
+```
