@@ -1325,3 +1325,68 @@ c_max(m) = 1/3 + 2*3^(-m) * (1-3^(-2^(m-1)))/(1-1/3).
 In particular m=2 (odd three-zero fork) gives17/27 instead of the unrestricted7/9 when canonical mass is5. At m=3 (odd four-zero star), it gives323/729 instead of17/27 when mass is9. At m=4 (odd five-zero star), it gives 1/3 + 3^(-3)(1-3^-8) instead of43/81 when mass is17. All have the explicit extremizing zero gap followed by binary gaps. This only strengthens high-depth product-constant menus where maximal raw mass is actually forced to survive; it must not be applied simply because the raw token bound is large. More generally s_B(product of positive constants)<=product of canonical individual masses: when a large complement numerator forces all child canonical masses to their raw caps, this theorem can replace their unrestricted star value caps. No assumption of equality of weighted and intrinsic literal-one costs is used.
 
 **Exact controls.** Enumerated every ordered nondecreasing gap multiset for B=2..10, m=2..6 with each gap<=min(12,2^(m-1)), forming P by integer polynomial multiplication. Exactly 227592 fixtures, 122032 carry-free; all satisfied the refined bound using BigInt arithmetic on common denominator B^100. Independently constructed and tested all 25 sharp (B,m) cases in this range with the displayed gap pattern even when a gap exceeds the fixture grid; all equalities and digit-cap conditions held exactly. The proof is unbounded in gaps and number of factors.
+
+
+## 35. Exact minimum-depth carry budgets and one-carry star rigidity (31 December 2026)
+
+**Weighted structural synthesis / existing-idea audit at `d5b09b49599d57663f2e1e022aff2dcb59692c3c`.** Read THEORY.md, both topical indexes, this packet §§29–34, general-weighted-formula-normal-form, structural-divisibility-and-reconstruction, gate-count theory §§16–19 (in particular prescribed-digit optimization and general prefix occupancy), the canonical ternary digit map, fixed-defect ranks, canonical asymptotic proof, saturated forest §§12–13,18,23,34, and thirteen-zero frontier §10. The inverse split-tree grammar in §29 is upstream, and gate §19 gives general fixed-output occupancy via digit DP. The closed minimum-depth formula below is an exact specialization of that token relaxation, not a new general carry mechanism. Its greedy *free-output* value envelope, prescribed leading-multiplicity closed test, and the small-carry star obstruction are strict extensions/synthesis. In particular §34 treats only fully carry-free stars, whereas the sharp value bound will persist even with one carry under an explicit threshold. This is a declared reciprocal-token model; factor realizability and intrinsic literal-one cost require separate arguments.
+
+### 1. Exact depth-deficit price and free-output extremum
+
+Fix radix B>=2, K=B-1, minimum allowed raw fractional depth e>=1, raw token count T>=1, and strict subunit positive value c. Write its finite canonical fractional digits d_j, j>=1, in {0,...,K}, with digit mass M=sum d_j. There exists a raw token list of exactly T reciprocal powers B^(-r), all r>=e, representing c **iff** M<=T, T-M is divisible by K, and
+```
+C=(T-M)/K;
+F=sum_(j<e) d_j (B^(e-j)-1)/K <= C.              (1)
+```
+In fact F is the minimum number of carries needed to reach those canonical digits from raw depths>=e. A token at depth j<e requires a full B-ary refinement to depth e, with exactly (B^(e-j)-1)/K internal nodes. Canonical tokens spawn disjoint split trees, so the sum is necessary, and performing exactly these mandatory splits is sufficient for the minimal raw count M+KF. Thereafter repeatedly split an arbitrary remaining token; each step adds K raw leaves and preserves the minimum-depth condition. Thus all larger congruent counts are attained. With an additional raw upper depth J>=e, also require the canonical value is on the B^-J grid and T<=B^J c. The latter ensures the required intermediate count is reached before splitting every leaf to J. This is exact, not merely a necessary lower count.
+
+If M=T-KC>=1 is fixed, maximize c over all such lists with unrestricted maximum depth. Define w(j)=(B^(e-j)-1)/K for 1<=j<e. Start at the smallest j with w(j)<=C (equivalently e-j<=floor(log_B(1+KC)), using integer powers). For each j<e in increasing order choose
+```
+d_j=min(K, remaining M, floor(remaining C / w(j))).
+```
+Subtract chosen mass and price; then greedily pack the remaining M into depths e,e+1,... with capacity K each. The finite word is feasible by (1), even if mandatory cost is strictly less than C (spend remaining splits at a deeper leaf). It is lexicographically maximal: at every earliest slot the digit is bounded by the listed three constraints and any choice of that size can be completed by placing the remaining mass at depths>=e. A strictly earlier increased digit strictly outweighs any finite later tail, proving the exact value maximum. In addition to the old bound using earliest possible depth e-C, the new reach is logarithmic in C and charges each early digit separately. E.g. with C=1, only depth e-1 can newly occur, and at most one canonical digit token there. No claim about tree-factor realization of the maximizing list.
+
+### 2. Exact leading raw multiplicity, with or without maximum depth
+
+Also prescribe exactly L raw tokens at the minimum allowed depth e (allow L=0). In addition to C and F define
+```
+Q=sum_(j<=e) d_j B^(e-j), x=Q-L.
+```
+A representation exists iff
+```
+0<=x<=Q,  C>=F+x,
+and (C=F+x or x>0 or some d_j>0 with j>e).      (2)
+```
+Proof: the forced refinements counted by F have exactly Q leaves at depth e. Precisely x of them must be split once, as each such split removes one entry at depth e and creates B descendants at depth e+1. These operations cost x further carries and leave exactly L. All further splits must be below e; this is possible iff no extra splits are required, or at least one deeper leaf exists (from a split or a deeper canonical digit). This proves necessity, sufficiency, and explicit witness construction. With maximum depth J>=e the extra conditions are c B^J integral, x=0 if J=e, and
+```
+T <= L + B^J (c - L B^(-e)).                  (3)
+```
+Indeed retain L shallow leaves and fully split all deeper leaves to depth J for this precise maximum; every intermediate count in the congruence class is visited. Conditions (2)–(3) are a closed test for the minimum-depth/leading-layer special case of general gate §19. This avoids digit DP over a cut and directly accommodates a template with known first raw multiplicity. The allowed L need not be guessed from canonical digits alone.
+
+### 3. Star amplification of carries and sharp one-carry extension
+
+For a star of m two-token factors as §34, align the pair minima at e=p+sum min(a_i,b_i)>=m. Its raw product polynomial is P(X)=prod(1+X^{g_i}) with g_i>=0, T=2^m, and L=2^z where z=#zero gaps. Every raw coefficient is divisible by L. Let C_prod be the number of elementary carries in the product alone. Then
+```
+C_prod >= (T/L) floor(L/B).                   (4)
+```
+Proof: write each raw coefficient as L n_j. At its own depth normalization must perform at least floor(L n_j/B) carries, even before considering any incoming carries. This is >=n_j floor(L/B). Summing and using sum n_j=T/L proves (4); no gap restriction. If L0 is the smallest power of two >=B, then any L>=B has L>=L0 and floor(L/B)/L >= floor(L0/B)/L0, because each successive doubling cannot decrease that ratio. Hence when
+```
+T<L0  or  C_prod < (T/L0) floor(L0/B),         (5)
+```
+the raw leading multiplicity L<=B-1.
+
+If C_prod<=1 and (5) forces L<=B-1, **all canonical product digits at depths <e are zero**. To create a digit at e-1 would require a carry at e; as the raw count at e is <=B-1, that carry would need at least one incoming carry from deeper positions, requiring two. If no carry at e, none can occur shallower. This argument remains valid for e chosen as the exact minimum raw depth. A one-carry star can therefore be much more restricted than the general depth-deficit bound (1).
+
+Assume the total root digit mass is >=1+T-K (at most one carry in the full sum of the outer primitive and product). Product carries are a subset of the carries in a legal normalization order (first normalize product), so C_prod<=1. Whenever (5) holds for C_prod=1 and K is a power of two or T<=K, §34's sharp carry-free maximum remains the **sharp** maximum on the entire zero-or-one-carry class. All product digits start at >=e>=m, total canonical mass<=T, so their value is bounded by the K-capacity greedy packing of T at depth m. Under the stated K condition this greedy value is realized by §34's carry-free star; add outer primitive<=1/B. If exactly one product carry is required, the product canonical mass is T-K and the corresponding smaller packed bound applies, without assertion of attainment.
+
+For ternary B=3 and m>=3, L0=4 and T/L0>=2, so this theorem applies:
+```
+root c <= 1/3 + 3^(-(m-1)) (1-3^(-2^(m-1))).
+```
+The maximum is attained in the admitted zero-or-one-carry class by the explicit binary-gap star. In particular the nine-raw-token four-zero star retains the bound323/729 even with one carry; the seventeen-raw-token five-zero star retains 1/3+3^-3(1-3^-8). No such extension to m=2: both gaps zero gives product4/9 with exactly one carry and root7/9, larger than carry-free17/27. This sharply explains why the length-four proof's weaker one-carry bounds were sufficient but not optimal. A generic raw digit ceiling alone would miss the amplification (4). When applying to product-constant complement screens, check the actual raw mass and the forced individual canonical mass; do not assume the carry budget from a large raw cap without a digit-mass premise.
+
+### 4. Exact independent controls
+
+For B=2..6, e=1..4, J=e..e+4, enumerate all nonnegative raw multiplicity lists on depths e..J with total<=12, retain positive strict subunit values. Record (scaled numerator, raw count, leading count). Across 150775 enumerated raw fixtures, independently check (2)–(3) for every scaled numerator 1..min(B^J-1,12 B^(J-e)), each congruent T<=12, L=0..T. All 1310850 decisions matched (108870 feasible). The same proof without L yields (1). Replay loops are just bounded weak compositions, then canonical division by B and the displayed tests; no target factorization.
+
+Separately enumerate nondecreasing gap multisets B=2..10, m=2..7, each gap<=min(8,2^(m-1)); integer polynomial multiplication then exact positional carries. Across 101349 star configurations, 22220 zero-carry,1425 one-carry, every (4) held. Of 22503 zero-or-one-carry cases satisfying the strict threshold at their actual C_prod (including T<L0), all had no earlier canonical digit; all applicable packed bounds held, with 20 equality fixtures. The analytic proof and §34's explicit extremizers establish sharpness beyond this finite gap grid. These controls test general arithmetic-tree structure and do not compute a fixed numerical complexity exponent.
