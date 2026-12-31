@@ -1091,3 +1091,71 @@ For supplied affine rational price phi, interval sums of phi are arithmetic-seri
 **Scope and use.** A raw token-count allowance is a real resource constraint in many supplied arithmetic-tree templates where the expansion size or a carry budget is controlled. The exact cost/occupancy/majorization results of §§17–21 now extend to arbitrary count intervals without assuming the optimum uses the most carries. In a fixed tree model these free-token prices are certified relaxations; attaining them does not by itself establish a particular prescribed factor or additive tree. No fixed-exponent computation is needed.
 
 **Exact controls.** Independent atomic lowest-exponent reverse splits enumerated every prefix for B=2..4, p=1..6, and affine integer prices e,3e+1,e+2 plus e^2 and 2^e for B>=3 (all satisfy monotone carry weights). All 12,243 one-root prefix comparisons and 34,793 whole-N prefix comparisons (N=1..100) matched (4) and complete-root endpoint grouping. Also 6,240 independent interval queries, chosen at varied interior ranges of these full one-root sequences, matched (3) and the affine complete-block endpoint rule. Replay by enumerating the atomic split sequence, storing price at each step, comparing its minimum on the selected interval to the recursive endpoint/partial-block formula. The sparse jump is proved by concavity of the exact step increments; no numerical target frontier is solved.
+
+
+## 23. Directed carry exchanges and exact two-radix token-count feasibility (31 December 2026)
+
+**Overlap audit at `cbdf2bde4a70306ff4bad91ee113b4b817d649c2`.** Read THEORY.md, arithmetic-trees/index.md, gate §§16–22, general-tree-state-and-feasibility §§1,24–27, structural-divisibility/reconstruction and weighted normal-form. Section 16's variable-radix majorization treats an abstract fixed number of carries and explicitly does not impose the different raw token-count increases at different positions. Sections 17 and 21–22 solve the prescribed-output optimizer and nested profiles in a **common** radix. The following is a strict extension to genuinely mixed-radix output, gives a directed feasible exchange path, then uses it to close joint carry-count/raw-count feasibility when just two radix values occur in monotone order. It is a free-token representation theorem and not a claim about arbitrary gate costs or ordinary literal-one integer complexity.
+
+### Prescribed output in a mixed radix
+
+Fix integers B_0,...,B_h>=2, place values R_0=1, R_(e+1)=B_e R_e, and specified digits 0<=d_e<B_e with d_h>0. Let N=sum d_e R_e and D=sum d_e. In a multiset of place-value tokens representing N, denote raw multiplicities a_e and outgoing carries q_e, with q_(-1)=q_h=0. Then
+
+    a_e = d_e+B_e q_e-q_(e-1),
+    q_(e-1) <= d_e+B_e q_e,
+    U_e=floor(N/R_(e+1)),   q_e<=U_e,
+    T=sum q_e,   P=sum a_e=D+sum_(e<h)(B_e-1)q_e.
+
+The caps obey U_(e-1)=d_e+B_e U_e, and U_h=0. Feasible carry profiles of total T exist for every integer 0<=T<=sum U_e. With incoming k at position e the minimal permissible outgoing count is ell_e(k)=max(0,ceil((k-d_e)/B_e)), and the all-cap profile gives the largest suffix mass. As in §17, any intermediate integer suffix mass is attained by increasing the latest count below its cap by one at each step, preserving both adjacent inequalities. This proof works without identical radices.
+
+For fixed T choose the largest feasible first count, recursively, using the suffix minimum from ell and the fixed suffix-cap sum. The proof of §17 (subtract the first price weight, use monotonicity of the suffix infimum by decrementing its first positive count, then enforce the incoming lower bound) gives a unique **prefix-dominating** profile g(T): every feasible q satisfies sum_(i<=j)q_i<=sum_(i<=j)g_i. The proof uses only the interval property and monotonicity of ell, not a constant radix. Equivalently g minimizes every nondecreasing linear carry-price vector. The first feasible maximum increases by at most one as T increases by one, by the strict integral increase of q+minimum_suffix_mass(q). That maximum is independent of the incoming requirement when it is feasible. The same induction as §21 therefore gives g(T+1)=g(T)+one unit at a single position. Computing g uses the dense bit-size binary-search algorithm of §17 with the respective B_e in each recurrence. We do not assume that changing T by one changes the raw token count by a constant.
+
+There is also a prefix-minimal profile v(T): fill the counts to caps beginning at e=h-1 and proceeding downward until total T is reached. It is feasible, since each increased predecessor has its successor already full, and all lower unfilled predecessors are zero. Its prefix sums equal max(0,T-sum_(i>j)U_i), the lower bounds on every feasible profile's prefix. It too is nested by a unit as T increases. Thus it maximizes all nondecreasing carry-price vectors.
+
+### Directed exchanges
+
+For any feasible q of the fixed total T there is a path to g using at most T moves of the form
+
+    q_i <- q_i+1,   q_j <- q_j-1,   i<j,
+
+every intermediate profile feasible. Moreover the increased coordinate is a current deficit relative to g, and the decreased coordinate a current surplus. This is not an assertion that all adjacent single-step transfers work; nonadjacent transfers are essential.
+
+Proof. If q differs from g, take any deficit i. If increasing q_i by one violates its next-digit constraint, then q_i+1>d_(i+1)+B_(i+1) q_(i+1). Feasibility of g and g_i>=q_i+1 imply g_(i+1)>q_(i+1), so advance the chosen deficit to the next position. Repeating reaches a deficit whose increment does not violate the following constraint; this must occur before the terminal q_h=g_h=0. Its own upper cap permits the increment because q_i+1<=g_i<=U_i. Prefix dominance and equality of totals ensure there is some surplus strictly after this chosen i: otherwise all prefix differences after i would remain positive, contradicting total equality. Let j>i be the first such surplus. Then q_(j-1)<=g_(j-1) (and if j=i+1 the incremented predecessor q_i+1 still satisfies that inequality). Since q_j-1>=g_j, feasibility of g gives
+
+    q_(j-1) (after possible increment) <= g_(j-1)
+                 <= d_j+B_j g_j <= d_j+B_j(q_j-1).
+
+Thus decrementing q_j is compatible with its predecessor, and only loosens its following constraint. All unchanged constraints remain valid. This moves two coordinates toward g and reduces L1 distance by two. The path terminates in at most half the initial distance, <=T. It decreases every nondecreasing linear carry-price objective throughout. In general the coordinates cannot be restricted to adjacent positions: for common radix two and final digits (0,1,0,1), the total-one profile with its carry at e=2 cannot be moved to the optimal e=0 using only feasible adjacent exchanges.
+
+### Exact raw token counts for two monotone radix values
+
+Assume the carry radices B_0,...,B_(h-1) are nondecreasing and use only two distinct values b_lo<b_hi. Write c=b_lo-1, Delta=b_hi-b_lo. For any given total T define
+
+    P_min(T)=D+sum (B_e-1) g_e(T),
+    P_max(T)=D+sum (B_e-1) v_e(T).
+
+These are exact extrema of raw token count because the weights B_e-1 are nondecreasing. Furthermore the **entire** feasible raw count set at this T is
+
+    { P : P_min(T)<=P<=P_max(T),
+          P≡D+c*T mod Delta }.                              (1)
+
+Every profile has this congruence, and the directed path from v to g has raw count increments either 0 or -Delta (moving a unit from a high-radix position to a low-radix one), so it hits every displayed value. This supplies the missing mass constraint beyond §16's abstract carry majorization. In any ordering of just two radix values, the raw counts still form a full arithmetic progression between their true extrema: both exact extremizers connect by exchanges through g, and each move changes count by 0 or +/-Delta. The monotone ordering is essential for obtaining those extrema by the two simple prefix profiles.
+
+For arbitrary nondecreasing radices the same path shows successive attainable raw counts at fixed T are separated by at most max B_e-min B_e, and one has the common congruence modulo gcd_e(B_e-B_0). It does NOT follow that all intermediate congruent counts occur if three or more values appear. Example carry radices (2,4,7) with a final digit one at positions 1,2,3 and no digit at zero: at total one there are exactly three possible split positions, so raw count increments are {1,3,6} despite gcd of their pair differences equal to one. This demonstrates why independent mass/carry relaxation alone is insufficient in general.
+
+### Polynomial bit-size decision for a prescribed raw count
+
+Suppose the carry radices are two-valued nondecreasing as above, but T is *not* prescribed. Both P_min(T) and P_max(T) strictly increase with T, since g and v are nested by a single unit with positive coefficient B_e-1. Hence the total-carry values for which the interval in (1) contains a prescribed P form an integer interval
+
+    T_lo=min {T:P_max(T)>=P},
+    T_hi=max {T:P_min(T)<=P},
+
+intersected with [0,sum U_e]; empty if either endpoint does not exist or T_lo>T_hi. Find the endpoints by binary search and the exact dense profile calculations. Feasible T values are exactly that interval intersected with the elementary linear congruence
+
+    c*T ≡ P-D mod Delta.
+
+Solve it by gcd and modular inversion (if Delta=1 there is no restriction). This is polynomial in the dense mixed-radix input bit length and log(P+1), since U_e and total cap have O(log(N+1)) bits in the conventional radix input representation. If the radices are constant, use the simpler exact condition P=D+cT. If h=0 the only representation has P=D and T=0. Optional carry-count bounds intersect the same interval, so minimizing or maximizing T subject to raw P and a carry cap, or any linear objective of T at fixed P, is equally decidable. The exchange path gives an explicit realizing profile at a feasible T, but the path may have length proportional to numerical T; polynomial-bit witness generation for arbitrary two-radix resource inputs is not claimed here.
+
+This theorem connects the carry-count state to the actual declared token-count resource rather than discarding mixed-radix dependence. In a supplied tree synthesis it remains an exact representation relaxation, with any additional block/gate/valuation constraints imposed separately.
+
+**Exact controls.** Enumerated all bounded mixed-radix profiles for digit menus with radices (2,2,3,3),(2,3,3,3),(2,2,4,4),(3,3,4),(2,2,2,2),(2,3,4),(2,4,5),(3,2,4), varying every digit with positive highest digit. All 17,099 profile dominance checks and 35,428 directed exchanges were exact, with nonnegative reconstructed multiplicities after each exchange. All 8,032 two-valued fixed-T progression checks and 4,851 prescribed-P feasibility comparisons matched full sets. Replay by enumerating q_h=0 and then q_(e-1)=0..d_e+B_e q_e backwards, bin by sum q; compare the lexicographic maximum with every prefix and follow the stated exchanges, compute counts D+sum(B_e-1)q_e and compare their sets against (1). The finite controls check the exchange and interval mechanism, not numerical complexity of a particular exponent.
