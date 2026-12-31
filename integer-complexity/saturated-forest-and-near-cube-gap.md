@@ -2814,3 +2814,73 @@ for(let t=0;t<110;t++){let r=1+rnd(3),p=Array.from({length:r},(_,i)=>rnd(i+1)-1)
 return{fixtures,pairs,counts,closed,IE,forcedTests,shapeFixtures,shapes,assignments,valid}})());
 ```
 
+
+
+## 49. Universal finite polynomial atlas and unbounded real-primitive topology decision (31 December 2026)
+
+**Cross-lane synthesis / overlap audit at `60a886c160d0bff346e7878b2a4671f096a09dd0`.** All 20 project records checked (19 ordinary, one Work; zero supported sends). Reviewed THEORY.md, both topical indexes, this packet §§24,37–49 (through existing §48), canonical asymptotic proof §§17.130–145, state/feasibility §§28–29, weighted normal form, and gate-count theory. Section 37 verifies supplied integral reciprocal depths by numerical moment identities; §48 searches unknown zero topology and depths with a supplied additional zero budget; state §29 provides exact reciprocal price for known effective rational constants. The new result removes the depth and zero-budget parameters in the **relaxed positive-real grammar**, by constructing the complete simultaneous polynomial coefficient system on a rank-bounded variable list. It also gives an exact reciprocal decision for finite real solution sets and an explicit positive-dimensional example. Effective real closed field feasibility and algebraic sampling are standard, see [Basu, Algorithms in Real Algebraic Geometry, survey](https://arxiv.org/abs/1409.1534); the rank-bounded conversion of all forest coefficients to this input is the derived theorem. No numerical target work, and no assumption that arbitrary positive-dimensional rational feasibility follows from real feasibility.
+
+### Exact polynomial atlas, not independent coefficient bounds
+
+Fix P, its strictly positive weights and the ACTUAL collision span V of rank d. For each admissible candidate collapsed hierarchy from §48, let F be the positive skeleton plus its q<=2d canonical branching zeros. In the arbitrary positive-real primitive model we may collapse all duplicate/unary zero chains by simple scalar addition, without a reciprocal-depth constraint. The actual collision space of F is V direct sum Q^q, rank D=d+q<=3d. Every nonexceptional positive primitive is 1 and every exceptional primitive b_i is in (0,1), by §43 (the coefficient argument there holds for arbitrary strictly positive real constants). Let S be the list of exceptional positive vertices and branching nodes, s<=4d. Introduce one independent real variable b_i for each i in S. Initially do NOT assign values or choose denominators.
+
+The local boundary of an ideal x consists of its unselected vertices whose parent is selected (virtual parent selected). Its formal raw coefficient is a squarefree monomial
+
+    M(x) = product_(i in S intersect boundary(x)) b_i.
+
+Let K contain S and all their nonvirtual original parents, so |K|<=2s<=8d. Given x restricted to K and any valid known move z, M(x+z) is determined; no other coordinate of x participates. Use the §24 pivot-conditioned list of at most 2^D−1 possible moves D_a for each pivot assignment a. Enumerate a, all assignments t to K, and every subset A of D_a. Determine whether there exists an ideal with exactly that move set and these assigned bits: jointly forced-bit counts N_T for T subset D_a plus superset Möbius inversion give precisely
+
+    E_A = sum_(T superset A) (-1)^|T minus A| N_T.
+
+Discard inconsistent assignments and E_A=0. For every surviving state form the actual polynomial
+
+    P_(a,t,A)(b) = M(t) + sum_(z in A) M(t+z),                  (1)
+
+where notation M(t+z) means use only the boundary bits on K. This polynomial is EXACTLY the collected coefficient of the complete fiber of every ideal with that state. Indeed the pivot projection is injective on the relation space, and the valid moves enumerate every other fiber member once. Every occupied fiber appears in at least one surviving state. Consequently a primitive assignment produces a whole-unit polynomial if and only if it satisfies the single simultaneous system
+
+    P_(a,t,A)(b)=1 for every surviving state,   0<b_i<1.          (2)
+
+There is no independent relaxation of the equations and no hidden exponential variable per occupied exponent. All polynomials have nonnegative integral coefficients, multiaffine monomials in s variables, degree<=s, and total coefficient mass<=2^D. Equal polynomials may be deduplicated; row reduction on the augmented coefficient vectors in the squarefree monomial basis removes redundant linear equations among monomial values and can certify inconsistency even before the nonlinear decision. Retain the nonlinear monomial equalities implicit in the b_i variables: an arbitrary solution of the row-reduced linear system over freely independent monomial variables is NOT sufficient.
+
+Construction takes at most 2^D 2^(8d) 2^(2^D−1) poly(r,L) arithmetic/bit work up to the Möbius transform factor, using the exact forest counting routine. For fixed d there are only finitely many possible distinct systems (2) even when r, shifts and weight bit lengths are unbounded: the variable count, monomial catalogue and bounded integral coefficient vectors all depend only on d. This is an effective universal polynomial atlas by rank, not a catalogue of actual numerical support positions.
+
+### Unbounded real-primitive decision and the precise rational boundary
+
+Enumerate the rank-bounded laminar families of §48 (after its singleton-preorder feasibility test), form (2), and decide its semialgebraic feasibility over the real closed field by exact quantifier elimination or algebraic sampling. Because the entire resulting polynomial input size and coefficients are bounded by a computable function of d, this is f(d) poly(r,L) bit time, with no need for a zero budget Z. A nonempty system supplies an exact real algebraic sample point, giving a valid original forest directly: no unary duplicate zeros are needed in the relaxed grammar. Minimize the number q of canonical clusters among feasible families to find the minimum zero-vertex count; every other original realization collapses to one of these q-branch forms. This result applies to arbitrary positive real primitives, not ones or a reciprocal-radix-restricted menu.
+
+For a fixed radix B, if for **each** candidate topology the feasible set of (2) is finite (zero-dimensional after inequalities, or empty), exact real algebraic sampling enumerates every isolated feasible point. Test whether each coordinate is rational and positive in Z[1/B] (reduce its denominator and repeatedly divide gcd with B until 1 or a coprime remainder). For these points state §29 computes the exact minimum reciprocal node cost by radix digit mass; choose the least among all feasible points and topologies. This gives a complete unbounded reciprocal decision in the finite-solution stratum. Some positive-dimensional systems can be solved by explicit arithmetic parametrizations, but a real algebraic sample alone does not establish a rational, let alone radix-localized, point. Accordingly the general unbounded restricted-menu decision remains open here; the bounded-budget algorithm §48 remains valid for every instance. No arbitrary Diophantine decidability assertion is made.
+
+### Smallest nontrivial positive-dimensional system: exact all-radix price
+
+For two equal-weight positive roots, rank1, the only possible nontrivial hierarchy joins them under a zero root (otherwise the unit whole profile would factor without resolving the collision). Its collapsed variables u,v,z satisfy
+
+    u+v=1,     z+uv=1,     0<u,v,z<1.
+
+The complete solution set is u=t, v=1−t, z=1−t(1−t), 0<t<1. Thus real feasible does not mean finite even at rank one. For reciprocal radix B and t in Z[1/B], let D_t>=1 be its minimum base-B fractional depth; write t=a/B^D_t with 1<=a<B^D_t, B not dividing a. The exact digit-mass identity
+
+    m_B(t)+m_B(1−t)=1+(B−1)D_t
+
+follows from the base-B complement addition: the lowest nonzero fractional digits add to B, every higher fractional pair to B−1, and the carry finishes at one. The remaining node price m_B(1−t(1−t)) is at least one. For D_t>=2 the full price is therefore >=2B. At D_t=1, the choice a=1 gives price exactly 2B (the root constant numerator B^2−B+1 has digit mass B). So a minimum always occurs at D_t=1 and the exact unrestricted reciprocal node budget for the equal pair is
+
+    K_B = B + min_(1<=a<B) s_B(B^2−a(B−a)),                    (3)
+
+where s_B is the ordinary digit sum. There are K_B−2 zero vertices at the optimum (two positive shifts). For example K_2=4, K_3=6, K_4=7; in base four the midpoint t=1/2 makes the zero-root constant 3/4 with digit mass three. This proves the exact unbounded price of this fixed positive skeleton for every radix, not an intrinsic complexity formula for an integer. It is an example of handling a positive-dimensional atlas by arithmetic analysis instead of claiming real feasibility is sufficient.
+
+**Independent exact controls.** 2,440 retained forest fixtures with positive subtree mass gave 38,485 actual collected groups and 63,181 raw ideal state evaluations; the polynomial atlas reconstructed every complete fiber polynomial from pivot moves and boundary bits. The independent complete forced-bit/Möbius DP reproduced the set of fiber equations on 350 rank<=2 fixtures (1,219 nonempty DP states), and 2,440 randomly supplied rational-depth assignments matched direct raw coefficient evaluation. Separately 11,011 reduced reciprocal parameter values at depths one through three in radices 2–14 matched the analytic lower bound (3), including the composite-radix improvement. These are exact controls for the reduction and the pair price; a general real closed field decision implementation was not benchmarked, since its use follows from the standard theorem.
+
+```javascript
+console.log((()=>{let seed=80249;function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n}function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a}
+function data(p,w){let n=p.length,F=(1<<n)-1,I=[],G=new Map(),paths=p.map((_,i)=>{let m=0;while(i>=0){m|=1<<i;i=p[i]}return m}),holes=p.map((_,i)=>F^paths.reduce((m,x,j)=>m|((x>>i&1)?1<<j:0),0));for(let x=0;x<=F;x++)if(p.every((a,i)=>a<0||!(x>>i&1)||(x>>a&1))){I.push(x);let a=w.reduce((s,v,i)=>s+v*(x>>i&1),0);if(!G.has(a))G.set(a,[]);G.get(a).push(x)}if(holes.some(x=>w.reduce((s,v,i)=>s+((x>>i&1)?0:v),0)===0))return null;let count=new Map(),rows=[],moves=new Map();for(let A of G.values()){for(let x of A)count.set(x,A.length);for(let x of A.slice(1))rows.push(p.map((_,i)=>(x>>i&1)-(A[0]>>i&1)));for(let x of A)for(let y of A)if(x!==y){let z=p.map((_,i)=>(y>>i&1)-(x>>i&1));moves.set(z.join(','),z)}}let R=[],P=[];for(let v of rows){v=v.slice();for(let k=0;k<R.length;k++){let q=P[k];if(v[q]){let a=v[q],b=R[k][q];v=v.map((c,i)=>b*c-a*R[k][i]);if(v.some(x=>!Number.isSafeInteger(x)))throw Error('unsafe');let g=v.reduce(gcd,0);if(g)v=v.map(x=>x/g)}}let q=v.findIndex(x=>x);if(q>=0){P.push(q);R.push(v)}}return{I,G,count,holes,P,moves:[...moves.values()]}}
+function cnt(p,on,off){if(on&off)return 0;let ch=p.map((_,i)=>p.map((a,j)=>a===i?j:-1).filter(x=>x>=0));function rec(v){let C=1,req=!!(on>>v&1);for(let j of ch[v]){let [a,b]=rec(j);C*=a;req=req||b}return[(off>>v&1?0:C)+(req?0:1),req]}return p.reduce((a,q,i)=>q<0?a*rec(i)[0]:a,1)}
+function sig(A){return A.slice().sort((a,b)=>a-b).join(',')}
+let fixtures=0,groups=0,patterns=0,exactDP=0,dpPatterns=0,evals=0,radix=0,radixChecks=0;for(let t=0;t<4200;t++){let n=2+rnd(8),p=Array.from({length:n},(_,i)=>rnd(i+1)-1),w=p.map(()=>rnd(6)?1+rnd(15):0),D=data(p,w);if(!D)continue;let S=p.map((_,i)=>i).filter(i=>D.count.get(D.holes[i])>1),K=[...new Set(S.flatMap(i=>p[i]<0?[i]:[i,p[i]]))],Kmask=K.reduce((m,i)=>m|1<<i,0),piv=D.P,actual=new Set(),map=new Map(),atlas=new Set();function mask(x){return S.reduce((m,i,j)=>m|((!(x>>i&1)&&(p[i]<0||x>>p[i]&1))?1<<j:0),0)}
+for(let A of D.G.values()){let a=sig(A.map(mask));actual.add(a);for(let x of A)map.set(x,A)}
+let plans=[];for(let b=0;b<1<<piv.length;b++){let yes=0,no=0;piv.forEach((i,j)=>{if(b>>j&1)yes|=1<<i;else no|=1<<i});let moves=[];for(let z of D.moves){let a=yes,c=no;for(let i=0;i<n;i++){if(z[i]<0)a|=1<<i;if(z[i]>0)c|=1<<i}if(a&c)continue;for(let i=0;i<n;i++){let q=p[i];if(q<0)continue;if(z[q]<0&&z[i]===0)c|=1<<i;else if(z[i]>0&&z[q]===0)a|=1<<q;else if(z[i]>0&&z[q]<0){a|=1<<i;c|=1<<i}}if(a&c)continue;moves.push({a,c,z})}plans.push({yes,no,moves})}
+function maskAt(x,z){let m=0;for(let j=0;j<S.length;j++){let i=S[j],q=p[i],v=(x>>i&1)+(z?z[i]:0),a=q<0?1:(x>>q&1)+(z?z[q]:0);if(!v&&a)m|=1<<j}return m}
+for(let x of D.I){let b=piv.reduce((m,i,j)=>m|((x>>i&1)<<j),0),M=plans[b].moves.filter(({a,c})=>(x&a)===a&&!(x&c));let a=sig([maskAt(x&Kmask),...M.map(v=>maskAt(x&Kmask,v.z))]);if(a!==sig(map.get(x).map(mask)))throw Error('polynomial atlas');atlas.add(a);patterns++}
+if(atlas.size!==actual.size||[...atlas].some(x=>!actual.has(x)))throw Error('atlas set');let j=S.map(()=>1+rnd(3)),scale=1n<<BigInt(j.reduce((a,b)=>a+b,0));function val(a){return a.split(',').reduce((s,x)=>{let k=j.reduce((q,v,i)=>q+v*(Number(x)>>i&1),0);return s+(scale>>BigInt(k))},0n)}if([...atlas].every(a=>val(a)===scale)!==[...D.G.values()].every(A=>val(sig(A.map(mask)))===scale))throw Error('evaluation');evals++;
+if(piv.length<=2&&exactDP<350){let B=new Set();for(let plan of plans)for(let k=0;k<1<<K.length;k++){let on=plan.yes,off=plan.no;K.forEach((i,j)=>{if(k>>j&1)on|=1<<i;else off|=1<<i});if(on&off)continue;let M=plan.moves.filter(v=>!((on|v.a)&(off|v.c))),T=Array(1<<M.length).fill(0);for(let l=0;l<T.length;l++){let a=on,c=off;M.forEach((v,j)=>{if(l>>j&1){a|=v.a;c|=v.c}});T[l]=cnt(p,a,c)}for(let j=0;j<M.length;j++)for(let l=0;l<T.length;l++)if(!(l>>j&1))T[l]-=T[l|1<<j];for(let l=0;l<T.length;l++)if(T[l]){if(T[l]<0)throw Error('negative');B.add(sig([maskAt(on&Kmask),...M.filter((_,j)=>l>>j&1).map(v=>maskAt(on&Kmask,v.z))]));dpPatterns++}}if(B.size!==actual.size||[...B].some(x=>!actual.has(x)))throw Error('DP polynomial set');exactDP++}groups+=D.G.size;fixtures++}
+function mass(n,b){let s=0;while(n){s+=n%b;n=Math.floor(n/b)}return s}for(let b=2;b<=14;b++){let opt=Infinity;for(let a=1;a<b;a++)opt=Math.min(opt,b+mass(b*b-a*(b-a),b));for(let D=1;D<=3;D++){let q=b**D;for(let a=1;a<q;a++){if(a%b===0)continue;let s=mass(a,b)+mass(q-a,b)+mass(q*q-a*(q-a),b);if(s<opt)throw Error('pair optimum');radixChecks++}}radix++}
+return{fixtures,groups,patterns,exactDP,dpPatterns,evals,radix,radixChecks}})());
+```
+
