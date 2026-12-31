@@ -1074,3 +1074,56 @@ Totals 655 fixed,808 one-parameter,zero two-parameter =1463 initial systems. Laz
 ### 5. Frontier
 
 All arity>=3 modes at z<=13 are impossible by part1 and prior triple proofs. Planar at z13,d_+=7 is excluded by part2, and higher dimensions by §60. The binary one-dimensional scalar atlas reduces by part3 to the five profiles closed by part4. Consequently the whole equality allocation (13,7) at D20 is eliminated. The only remaining allocation at actual rank20 is **(14,6)**. The global necessary D>=20 and z>=12 remain; D>=21 now requires the fourteen-zero positive-rank-six exclusion. No fixed numerical endpoint or unrestricted pointwise integer complexity claim.
+
+
+## 17. Fourteen-zero length-two triple exclusion (31 December 2026)
+
+**Bounds synthesis / existing-idea audit at `dbaf95d92d6a4e87e78ad5f30f49eecf2f82ba03`.** Checked THEORY.md, both topical indexes, this packet §§1–16, saturated forest §§63–64,68,75–78,89, and state/feasibility §§32–35. The former length-two triple theorem §3 has thirteen zeros only. The strict extension below handles fourteen zeros, including the new (2,4,6), (2,5,5), and (4,4,4) size allocations without large-integer factorization. No fixed target solving.
+
+At the remaining equality (z,d_+)=(14,6), §§63–64 of saturated forest exclude dimension>=2 and any binomial child; since r=7, arity is at most three. Here close the arity-three L=2 lane. In fact the new scalar obstruction is independent of the positive-vertex budget.
+
+With two preceding unary zero ancestors, the product c of the three strict constants satisfies c>=5/9, so no pure reciprocal factor can occur. Their reduced numerators are odd and pairwise coprime; every nonpure odd factor has depth>=2 and at least two active zeros. Since the total active count<=12, the three maximal ordered allocations not containing two sizes<=3 are (2,4,6), (2,5,5), (3,4,5), (4,4,4). Any allocation having two sizes<=3 has product <=49/81, incompatible with c>=2/3−3^-6: indeed total denominator depth d>=6, and the outer complement with two terms is either exactly 5/9 (depth2), or at least 2/3−3^-d. The four retained allocation product caps are all <8/9−3^-6, hence one outer primitive is exactly1/3. Consequently
+
+    c=2/3−3^-d,   a=2*3^(d−1)−1,   d>=6.
+
+All bounds below permit domination by smaller active allocations; the parity menus of state §§32–33 cover those as well.
+
+### Three direct sparse-divisibility families
+
+For (2,4,6), the O2 constant exceeds (2/3−3^-6)/[(25/27)(2173/2187)]>19/27; hence it is 7/9. The O4 factor exceeds (2/3−3^-6)/[(7/9)(2173/2187)]>23/27, forcing canonical mass<=5 and form 8/9+3^-h (h>=3). The O6 factor exceeds (2/3−3^-6)/[(7/9)(25/27)]>59/81, so its raw cap is19. Therefore d<=floor((3*5*19+1)/2)=143. Directly test 7*(8*3^(h−2)+1) | a, for d6..143, h3..d−4. Only d with 7|a need be examined. Zero hits among 1633 candidate pairs.
+
+For (3,4,5) the proof in §3 already covers the dominated allocation: O3 small forced7/9, O4 has the same mass-five high family, O5 has raw cap9. Direct replay over d<=68 and h<=d−4 gives 320 divisibilities tested, zero hits (the former 330 count includes unnecessary lower depths).
+
+For (4,4,4) write the upper cap U=25/27. At least one value exceeds23/27 since (23/27)^3<c. If at most one does, each other value is at least c/[U*(23/27)]>67/81. A strict odd4 value in (67/81,23/27] must be exactly23/27: the raw-five form has either two first-thirds followed by at least one ninth (then a mass-five value <=23/27 has at most one ninth and two later tokens, attaining23/27 only with both at depth3), or a smaller leading prefix, giving at most67/81 below23/27; the raw-seven shape is 1/3 plus a scaled two-zero times a one-zero constant, with next smaller value <=65/81 by state §32 and the three-token gap. A unit two-zero child gives <=7/9; raw nine gives <=17/27. Thus the two low factors would have the same numerator23, impossible. At least two factors exceed23/27, each of the form 8/9+3^-h with raw cap5. The third exceeds c/U²>17/27, giving raw cap7. Depth d<=88. Directly test distinct high numerator pairs h<j (the matching depth would duplicate the numerator), h+j<=d−2. Prefilter first divisor, then test the pair product. 160 such tests, zero hits.
+
+### The two-size-five allocation
+
+For (2,5,5), if the small value is <=19/27, each large value exceeds (2/3−3^-6)/[(19/27)(79/81)]>235/243. Only the raw-seven menu can reach this interval and its next canonical mass-seven value below79/81 is at most235/243; both would equal79/81, contradicting coprimality. Thus the small factor again equals7/9. Each O5 exceeds (2/3−3^-6)/[(7/9)(79/81)]>71/81>23/27, hence raw cap9. A raw-nine O5 has a three-zero even child and one-zero child under its root (raw4*2+1). To exceed71/81 the outer primitive and product scale must be maximal and both children must attain their own maxima (8/9 and2/3). If a child is smaller, use the four-token next bound22/27 or the two-token next bound4/9. Therefore any such raw-nine factor is exactly25/27. Both cannot equal this by coprimality. At least one factor has raw cap7. If the other is raw-nine its companion must exceed c/[(7/9)(25/27)]>223/243; if both are raw-cap-seven the larger exceeds sqrt(c/(7/9))>223/243. In either case a canonical odd mass<=7 value above223/243 (= 2/3+2/9+2/81+1/243) must begin with ternary digits 221 or222: a first three digits <=220 gives at most223/243. The complete reduced menu is therefore
+```
+25/27
+25/27 + 3^-i + 3^-h, 4<=i<=h
+26/27 + 3^-h, h>=4 .
+```
+The remaining canonical mass after221 is zero or two; after222 it is exactly one. No omitted deeper digits. This factor has raw cap7, so d<=floor((3*7*9+1)/2)=95. Check every high-menu numerator u at depth h<=d−4 against 7u | a. 21960 exact tests, zero hits.
+
+### Standalone direct replay
+
+No prime test or factorization is used. In each loop only the necessary numerator divisibility is tested; because none passes, no support atlas or row assumptions are required.
+```js
+const P=[1n];for(let j=1;j<=143;j++)P.push(3n*P[j-1]);
+const Q=(h)=>8n*P[h-2]+1n;
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a}
+function run(limit,make){let tests=0,hits=0;
+ for(let d=6;d<=limit;d++){let a=2n*P[d-1]-1n;
+ make(d,a,(u,v)=>{tests++;if(gcd(u,v)===1n&&a%(u*v)===0n)hits++})}
+ return [tests,hits]}
+const small=(d,a,test)=>{if(a%7n===0n)for(let h=3;h<=d-4;h++)test(7n,Q(h))};
+const A=run(143,small),B=run(68,small);
+const C=run(95,(d,a,test)=>{if(a%7n)return;test(7n,25n);
+ for(let h=4;h<=d-4;h++){test(7n,26n*P[h-3]+1n);
+ for(let i=4;i<=h;i++)test(7n,25n*P[h-3]+P[h-i]+1n)}});
+const D=run(88,(d,a,test)=>{for(let h=3;h<=d-5;h++){let u=Q(h);if(a%u)continue;
+ for(let j=h+1;j<=d-h-2;j++)test(u,Q(j))}});
+console.log(A,B,C,D); // [1633,0] [320,0] [21960,0] [160,0]
+```
+Thus all fourteen-zero triple L=2 allocations are impossible, and at rank20 only binary and triple L>=3 remain. Global necessary D>=20 remains unchanged. The new proof is a general normalized reciprocal-tree constraint and not an intrinsic complexity lower bound without the surrounding hypotheses.
