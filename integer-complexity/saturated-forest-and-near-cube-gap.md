@@ -1183,3 +1183,81 @@ for(let k=0;k<50;k++){let n=3+rnd(6),p=[-1,-1,-1],w=[100,100,100];for(let i=3;i<
 return {checked,r2,triple,four,nodouble,equality,sep}
 })());
 ```
+
+
+## 26. Three-quarter fiber rigidity: one exceptional block and the global multiplicity spectrum (31 December 2026)
+
+**Literature and overlap audit at `80778e7188c11a50c695d2ac84f3d5a81fe77d2b`.** Checked THEORY.md, both topical indexes, this note §§8–25, cube-first-collision-and-reflection, sparse-digit-chambers-and-cube-rigidity, fixed-defect-rank-shells, canonical digit map, weighted normal form, gate-count theory, general-tree-state-and-feasibility, and canonical asymptotic polynomial proof §§17.131–133,18–19. The three-quarter cap itself and full-fiber block rigidity are already in §17.132; §17.133 embeds order constraints by slack coordinates and imports the general large-cardinality spectrum. Section 25 treats actual rank two and the positive histogram inequality. The strict extension below concerns **attainment of the SECOND largest cube-section cardinality** and its simultaneous implications for EVERY parallel fiber; it is not a new proof or claim of the published numerical cube spectrum.
+
+| Primary source | Used here | Status |
+|---|---|---|
+| [Melo–Winter, Theorem 3.1](https://arxiv.org/pdf/1712.01763) | Second largest section cardinality is 3 times 2^(d-2). | Existing, also in §17.132. |
+| [Groenland–Johnston, large-section classification, especially the row-support analysis](https://arxiv.org/html/1810.02729) | Large affine cube sections have powerful restrictions on row supports; a single row with two/three nonzero unit slopes can attain three quarters. | Published combinatorics; §17.133 already imports the dimension-only spectrum. |
+| [Stanley, Two poset polytopes](https://math.mit.edu/~rstan/pubs/pubfiles/66.pdf) | Order-ideal indicator geometry. | Classical; §17.133 supplies the exact binary slack lift. |
+
+The new deduction is a sharp two/three-coordinate exceptional component in the shared **direction space**, all remaining components independent binary blocks, the common all-fiber spectrum, and a positive-poset binomial histogram lower bound in the full-fiber branch. The local scalar-row calculation below is included to make the inference self-contained.
+
+### Exact three-quarter threshold: one exceptional sum
+
+Let P be a finite poset on r vertices, and let A:Q^r->Q^q be any rational map with kernel dimension d>=2. Consider the ideals of P in any affine fiber Ax=y. Suppose some fiber has exactly 3*2^(d-2) ideals. Then for EVERY nonempty fiber, its cardinality is
+
+```
+2^k   or   3*2^k       for an integer k>=0,                 (1)
+```
+
+with the uniform cap 3*2^(d-2) in this branch. More precisely there is a fixed set J of two or three pivot coordinates such that the ideal fiber factors into independent one/two-choice parameters outside J and one exceptional sum constraint on J. There is no fiber with an odd prime factor >=5 in its cardinality. In particular the published general possible sizes 5, 35, and their power-of-two multiples cannot coexist in the same quotient map with a three-quarter fiber.
+
+**Proof.** Use the injective slack map of §17.133: append one coordinate x_a-x_b for each cover relation a<b. Binary original and slack coordinates exactly encode order ideals. Choose d ORIGINAL pivot coordinates giving a bijective affine parametrization of each nonempty rational affine space Ax=y. Denote their values by t in Q^d. Every original or slack coordinate is an affine form in t; every slope row is identical across all parallel fibers (only intercepts vary). At the given three-quarter fiber exactly 3*2^(d-2) binary pivot assignments pass all forms.
+
+A constant or one-variable form is either Boolean-valued on the entire binary cube or admits at most half of its vertices. All constant and unary rows in the given fiber must therefore be Boolean-valued everywhere. Some form must depend on at least two coordinates since otherwise all 2^d pivot assignments would pass.
+
+Fix any two nonzero slopes of such a form. For fixed remaining bits, at most three of the four assignments to the selected pair can give a binary value. Since the common fiber attains three quarters, every such two-bit square has exactly three admissible assignments and the form's forbidden set must equal the common forbidden set. The three admitted corners contain two independent adjacent edges; their nonzero value differences are necessarily +1 or -1. Complement the selected bits as needed to make the two slopes +1. The four values in a square are then c,c+1,c+1,c+2; exactly three belong to {0,1} iff c=-1 or0. As the remaining bits vary, c is affine taking values only in {-1,0}. An affine function of binary bits with range in these two values has at most one nonzero slope (otherwise selecting maximizing and minimizing bits gives range at least two); that nonzero slope is +1 or -1. This proves that the form depends on exactly two or three bits with unit slopes. After pivot complements:
+- Two bits: precisely one specified two-bit corner is forbidden.
+- Three bits: precisely the two opposite three-bit corners 000 and 111 are forbidden.
+
+Each description is independent of all other bits. The set of variables on which the forbidden predicate actually depends is therefore exactly this support J. Every other form with multiple nonzero slopes has the SAME forbidden set, by the same three-quarter argument. Thus its support is J too; for two bits the forbidden corner determines the slope signs up to simultaneous negation, and for three bits the opposite corner pair determines the signs up to simultaneous negation. Equivalently, after the same pivot complements every such form has slope +sum_(j in J)t_j or -sum_(j in J)t_j. All other forms have constant or unit unary slope. This includes all order slack rows, so there are no hidden cross-component order constraints.
+
+Now pass to any other fiber of A. Pivot complements remain fixed. Its slope rows have not changed. Constants may reject the fiber, unary rows either fix a single pivot bit, leave it free, or reject. Every multi-variable row requires the exceptional sum h=sum_(j in J)t_j to lie in a set of two consecutive integers (or rejects for nonintegral offset); intersecting all such constraints gives at most two consecutive admissible values. Consequently the permitted assignments factor into:
+- a free or fixed binary choice on each coordinate outside J;
+- assignments on J with some coordinates fixed and with the sum of remaining free coordinates in a prescribed singleton or adjacent pair of integer levels.
+
+If n<=|J|<=3 coordinates in J remain free, the latter count is the sum of at most two adjacent binomial coefficients of order n, with out-of-range terms zero. The possible positive counts over n=0,1,2,3 are 1,2,3,4,6; for a two-coordinate exception the cap is three. Multiplying by a power of two proves (1) and the uniform three-quarter cap (at most three or six exceptional choices, respectively). This is an exact factorization for the supplied map, not merely a bound. It also provides a cheap all-fiber counting routine after the slope pattern is identified: given y, solve for offsets, intersect unary and sum restrictions and use the binomial formula, without enumerating 2^d assignments.
+
+The geometric structure is sharp in both cases: in free binary bits a supplementary row t1+t2 (two-variable) or t1+t2+t3-1 (three-variable) gives precisely three quarters. Complement doubling as in §17.133 realizes positive-weight arithmetic antichains for such rational affine sections; the statements concern supplied quotient maps, and actual numerical collision fibers require the full collision span or the genericity conditions of §17.131. If a normalized odd-radix coefficient has an odd raw count, this shared direction structure forces that count to be 1 or3; for odd B>=5 no nontrivial unit reciprocal coefficient can be assembled within such a fiber. At B=3 a unit coefficient made from three reciprocal tokens must use exactly three copies of 1/3, since none can be 1 and each is <=1/3. In a whole unit-coefficient profile of dimension d>=3 the three-quarter witness itself has even count and is already excluded by the old parity test; the new joint restriction is most useful for mixed coefficients and structural count data or supplied raw numerical exponents. Numerical carries between different exponents must not be treated as within-coefficient carries.
+
+### Full-fiber positive histogram reinforcement
+
+There is a complementary sharp result in the full-fiber case already characterized qualitatively by §17.132. Let V=ker A lie in the kernel of a strictly positive weight vector w. Denote by N_s the count of nonempty ideal quotient fibers of size s. If a full 2^d fiber exists (d>=1), then all nonempty sizes are powers of two by the existing result, and
+
+```
+N_(2^k) >= binom(d,k) * 2^(d-k) * N_(2^d),     0<=k<=d.   (2)
+```
+
+This strengthens §25's rank-two large-fiber singleton payment in the full-fiber branch, e.g. N_1>=2^d N_(2^d), N_(2^(d-1))>=2d N_(2^d). The inequalities hold for arbitrary finite posets.
+
+To prove it, use the signed independent kernel blocks B_i of §17.132, with active support D their union. Strict positivity implies each signed block contains both signs, because its generator is annihilated by w. The full fiber exhibits all binary choices of its block states. Thus there are no order comparisons between different blocks or between opposite signs of a block (an independently selectable forbidden assignment would otherwise be present). This conclusion is global for the poset, not just the exhibited context. A fiber lies in one exterior indicator context on P outside D. For any context containing a full fiber, the meet and join of that fiber have all active coordinates respectively zero and one. Therefore all ideals on D extend to the chosen exterior context. The induced poset is the disjoint union of the d signed pairs of subposets. On block i denote the total count of its independent ideal assignments by t_i=|J(B_i^+)| |J(B_i^-)|>=4. Exactly the two complementary special assignments form one doubled quotient component on that block (their difference is its signed generator); every other assignment is singleton. The full context's exact size histogram, using Z to mark log2 of size, is hence
+
+```
+prod_(i=1)^d ((t_i-2) + Z).
+```
+
+In particular exactly one full fiber occurs in this context and its coefficient of Z^k is at least binom(d,k)2^(d-k). Distinct exterior contexts are disjoint fiber families. Summing over the contexts with full fibers and dropping all other nonnegative contributions proves (2). This is sharp simultaneously in all k: take d isolated pairs of equal weights, distinct pairs having sufficiently separated weights so the only actual collisions are swaps within each pair; each t_i=4, with only the active context (or independent exterior factors). For example take pair weights 3^0,...,3^(d-1) so the pair multiplicity digits 0,1,2 determine the exponent uniquely. This sharpness concerns quotient/weight fibers, not normalization of the raw polynomial.
+
+**Exact controls.** Tested 4,000 supplied rational quotient maps, using pivot rows of identity, random extra integral rows, and parent-before-child forests (3,300), explicit two/three-coordinate extremal forms (300), and separate signed-pair fixtures (400). There were 499 models attaining the three-quarter boundary (377 two-coordinate and 122 three-coordinate), and every multi-slope row including all order slacks was parallel as proved. All 4,364 nonempty fiber counts in these models satisfied (1). Of the 146 full-fiber models, 101 were signed-pair models with explicitly positive conserved weights; all 453 coefficientwise inequalities (2) matched. Finite tests use exact small integers and group by the complete quotient output, not by hash or an assumed scalar weight. The proofs above are independent of this finite range.
+
+```javascript
+console.log((()=>{
+let s=1450321;function rnd(n){s=(Math.imul(s,1664525)+1013904223)>>>0;return (s>>>8)%n}
+let models=0,found=0,counts=0,type2=0,type3=0,full=0,positive=0,poschecks=0;
+function check(d,L,p,w=null){let n=d+L.length,G=new Map();for(let x=0;x<1<<n;x++){if(!p.every((v,i)=>v<0||!(x>>i&1)||x>>v&1))continue;let k=L.map((r,i)=>(x>>(i+d)&1)-r.reduce((a,b,j)=>a+b*(x>>j&1),0)).join(",");if(!G.has(k))G.set(k,[]);G.get(k).push(x)}
+models++;let K=3*(1<<(d-2));let edge=[...G.values()].find(a=>a.length===K);if(edge){found++;let rows=Array.from({length:d},(_,i)=>Array.from({length:d},(_,j)=>+(i===j))).concat(L);let all=rows.concat(p.flatMap((v,i)=>v<0?[]:[rows[v].map((a,j)=>a-rows[i][j])]));let multi=all.filter(r=>r.filter(Boolean).length>=2),a=multi[0];if(!a)throw Error("no exceptional row");let J=a.map((u,i)=>i).filter(i=>a[i]);if(J.length===2)type2++;else if(J.length===3)type3++;else throw Error("support");for(let row of multi){if(!row.every((v,j)=>v===a[j])&&!row.every((v,j)=>v===-a[j]))throw Error("different support")}
+for(let f of G.values()){let z=f.length;while(z%2===0)z/=2;if(z!==1&&z!==3)throw Error("spectrum");counts++}}
+if([...G.values()].some(a=>a.length===(1<<d))){full++;if(w){positive++;let N=Array(d+1).fill(0);for(let f of G.values()){let k=Math.log2(f.length);if(!Number.isInteger(k))throw Error("full");N[k]++}let choose=(n,k)=>{let a=1;for(let i=1;i<=k;i++)a=a*(n-i+1)/i;return a};for(let k=0;k<=d;k++){if(N[k]<choose(d,k)*2**(d-k)*N[d])throw Error("hist");poschecks++}}}}
+for(let k=0;k<3300;k++){let d=2+rnd(4),l=1+rnd(5),L=Array.from({length:l},()=>Array.from({length:d},()=>rnd(3)-1)),p=Array.from({length:d+l},(_,i)=>rnd(i+1)-1);check(d,L,p)}
+for(let d=2;d<=6;d++)for(let k=0;k<60;k++){let j=d>=3&&k%2===0?3:2,a=Array.from({length:d},(_,i)=>i<j?1:0),L=[a];if(k%3===0)L.push(a.map(x=>-x));if(k%3===1)L.push(Array.from({length:d},(_,i)=>+(i===d-1)));check(d,L,Array(d+L.length).fill(-1))}
+for(let d=2;d<=5;d++)for(let k=0;k<100;k++){let L=Array.from({length:d},(_,i)=>Array.from({length:d},(_,j)=>i===j?-1:0)),p=Array.from({length:2*d},(_,i)=>k%4===0?-1:rnd(i+1)-1);check(d,L,p,Array(2*d).fill(1))}
+return {models,found,counts,type2,type3,full,positive,poschecks}
+})());
+```
+
+**Scope and remaining dependency.** The common-direction condition is essential: unrelated maps with individual fibers in the published spectrum may have different structures. The result does not classify smaller boundary sizes (e.g. the 5/8 section), discover the actual collision span, or assign an intrinsic cost to arbitrary declared-weight trees. It supplies a joint necessary filter in the existing quotient-rank machinery and exact positive histogram bounds in the full-cube branch.
