@@ -19,7 +19,7 @@ Pure least exponent and least numerical mixed counterexample are different quant
 
 This lane uses positive literal-one formulas without reuse.
 
-**Current normalized reciprocal-witness barrier: D≥20.** [Complete rank-19 exclusion](integer-complexity/thirteen-zero-rank-six-frontier.md#12-complete-binary-length-two-exclusion-and-global-collision-rank-twenty-31-december-2026). This is a necessary actual collision-rank bound in the canonical witness model, not an intrinsic pointwise complexity bound. Next equality allocations (zero vertices, positive collision rank): (11,9), (12,8), (13,7), (14,6).
+**Current normalized reciprocal-witness barrier: D≥20.** [Complete rank-19 exclusion](integer-complexity/thirteen-zero-rank-six-frontier.md#12-complete-binary-length-two-exclusion-and-global-collision-rank-twenty-31-december-2026). This is a necessary actual collision-rank bound in the canonical witness model, not an intrinsic pointwise complexity bound. The [Catalan congruence staircase](integer-complexity/thirteen-zero-rank-six-frontier.md#13-catalan-congruence-staircase-and-elimination-of-the-eleven-zero-lane-at-every-positive-rank-31-december-2026) also proves **z≥12** at all positive ranks. Remaining equality allocations (zero vertices, positive collision rank): (12,8), (13,7), (14,6).
 
 | Question | Start with |
 |---|---|
