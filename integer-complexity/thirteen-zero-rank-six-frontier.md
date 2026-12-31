@@ -368,3 +368,63 @@ for n=1..4:
 Topological labels cover every rooted forest; counts n=1,2,3,4 are 1,2,6,24 parent tuples, maximum widths 0,1,2,3. All subsets and all incomparable subfamilies enumerated. For a coefficient8/9<1 no raw unit term is allowed, and its digit mass4 requires at least four positive reciprocal terms (carries only reduce digit mass). Contradiction. This closes the last pure profile without any generic-weight assumption or unproved inference from price sufficiency.
 
 **Frontier.** At positive rank six, all thirteen-zero binary lengths>=7 now closed. The only remaining first branches in the whole rank-nineteen frontier are one-dimensional binary L in {2,3,4,5,6}. D>=19 remains the global proved necessary barrier.
+
+
+## 8. Length-six binary closure and a sharper first-nonmultiple overlap theorem (31 December 2026)
+
+**Bounds synthesis / overlap audit at 7a89221f106b94d521f287f1a9810202330ae77d.** Checked current THEORY.md, both topic indexes, §§1–7 here, saturated forest §§64,71,79–83, canonical asymptotic §§17.13,16,18,28–30,140–148,159,165, state §§29,32–34, fixed-defect ranks, canonical ternary-digit map and weighted normal form. §79 handles L6 at twelve zeros, not thirteen. The first-nonmultiple overlap monoid of §17.29 permits a strictly larger family of additional pairs than can actually occur at its first nonmultiple. The new precise refinement gives a reusable stronger test, not just an enlarged search. No fixed target or unrestricted intrinsic complexity claim.
+
+### General sharper overlap lemma
+
+In the positive almost-unit split, use the unique bounded rows notation of §17.29: least positive exponent s has state (i,j), 2s has (I,J), both i,j positive. Suppose t is the first positive exponent of the union of the two factor supports not in sZ. At t the state equals (i,j); at s+t the state (a,b) is the unique row of R-6ij. At 2s+t, the forced base cross is C=i*b+j*a+i*J+j*I.
+
+**Refinement:** if t>2s, the extra cross is zero; if s<t<2s, every additional contributing ordered pair lies strictly in (t,2s) in *both* coordinates, hence contributes exactly ij. Consequently the necessary residual is
+```
+R-3(C+mij), m>=0 integer, C+mij<=R/3;
+m=0 if t>2s.
+```
+Proof of the refinement: for s<t<2s, any pair of positive exponents summing to 2s+t<4s has a smaller entry <2s. The possibilities s and t give precisely the counted forced endpoint pairs; no positive entry in (s,t) is possible by first-nonmultiple minimality. If the smaller entry r is >t, its complement is 2s+t-r<2s and >=r>t. Both entries are in (t,2s), with no positive-positive convolution at their own positions, hence both have the first row. This covers diagonals and both orientations of distinct pairs. For t>2s, the proof of §17.29 already gives no extra pair. Strict positivity ensures the base product contribution is occupied, and an impossible residual cannot be replaced by absent support. This sharpens the older monoid using generators from later states; it is valid without bound on degree, support cardinality or cost. A finite loop over m now suffices to show lattice-only support.
+
+### Constant price and complete L6 census at thirteen zeros
+
+Here active budget seven, odd reduced product. In an all-active split odd sizes are dominated by (2,5),(3,4) with joint raw/value menus of §4; raw cap51 gives d<=28. Pure child gamma=3^-h necessarily exceeds c>=1/27 (six reciprocal tokens sum at most26/27 when strict subunit by the greedy bound). Thus h=1 or2. The other factor must have constant>=1-gamma>=2/3. An odd seven-zero root has raw cap65, realized as a root on six one-zero children; that star's value <=1/3+(2/3)^6<2/3. Every other child partition has a child size r>=2 with raw bound 1+2^(r-1)<=(3/4)2^r, whence total raw cap<=1+(3/4)2^6=49. Thus pure mode d<=27.
+
+Enumerate complement words with units nonzero, mass2,4,6, a>1. In active mode apply joint product raw cap and c in [min(A(1-A),B(1-B)),AB]; factor exact a<3^28, allocate whole prime powers to two distinct nonunit bins, sorted numerators, test individual digit/value caps and strict subunit. The first-sum condition implies at least one of the two constants exceeds or equals1/3 and at most one depth exceeds its minimal depth h_i^0 (a larger depth gives constant<1/3; if both so, sum<1). Thus put the total depth excess at one position, complete for first-sum feasible configurations. For pure mode no factorization: directly test h1 or2, other numerator a and depth d-h, a<3^(d-h), and gamma+other>=1; cap s3(a)<=49. Evaluate first/second rows as usual. Exact counts:
+```
+mode      complement  bins/direct  cap/depth  sum    first   second
+active      54944        160419       4427    3499     932     329
+pure        20426         20426      20426   20426   20426     322
+```
+Every factor product checked using the proved thirteen-base threshold, which exceeds the inputs. In pure mode identical intermediate counts are from the upfront strict value and sum test, not a claim of equal counts before filtering.
+
+Apply previously complete denominator classes (1,q<=15),(2,2),(2,3),(2,4),(2,5),(2,6), plus equal depths (constants sum>=1, impossible above1 by common leading slot, binomial at equality) and symmetric (3,4) numerator sum81. For remaining states, the exact L(R-6xy)=empty test and lattice recurrence from §17.18 give:
+```
+mode      prior depth   equal depth  lattice positive-cross fail  nonlattice
+active         15            6                  284                    24
+pure           94            0                  209                    19
+```
+No renewal-gap or truncated state occurred. To reproduce the lattice checks use n from3 onward, w starts at first two rows and residual R-3 sum_{i=1}^{n-1} x_i y_(n-i); in each of the 493 cases the cross is positive and the unique bounded row is absent before n=100. The bound n=100 is only a fixture limit; it is not used to infer exclusion from a surviving prefix.
+
+Apply the exact projected scalar price recurrence A/F of §71 only to the 43 nonlattice candidates, using parity-refined rooted raw bound from §79 and state §32. Rooted states3474, forest16498, divisor lists12301. Active: 19 price rejects, 5 retain. Pure:18 rejects,1 retains. The six fully retained states:
+```
+h,k   u,v      first      second      s+t row       prices
+2,7   7,1865   3,138      2,227       1,316          2,5
+2,7   7,1765   2,433      1,314       0,195          2,5
+2,8   7,5203   3,582      2,577       1,572          2,5
+2,9   7,13943  3,2460     2,1289      1,118          2,5
+2,9   7,14023  2,4429     1,2636      0,843          2,5
+2,7   1,2105   3,246      2,137       1,28           0,7
+```
+Prior §17.29's overlap monoid already eliminates the first four via empty nonmultiple test followed by exact lattice failure. For reproduction, with base C as above, generators ij and i*d+j*c of all bounded rows at R-3mij, and reachable increments k<=R/3-C, each has no L(R-3(C+k)); subsequent lattice failure data (u,v,C,index,residual):
+```
+7,1865   2043    3    3690
+7,1765   1451    3    3378
+7,5203   5193    3   10998
+7,13943 11601    4   30381
+```
+
+For (7,14023) the older monoid relaxation retains increment3372, but the new theorem rules it out. R=59049, i*j=8858, C=11387, R/3-C=8296<8858. Therefore m=0 only, residual24888 has no bounded solution. All support is lattice-only. The forced prefix (2,4429),(1,2636),(0,4278),(0,3639),(0,3483) fails at 6s with residual27234.
+
+For pure (1,2105), use the even simpler arbitrary-support 3s equation of §17.13. R=6561, i*j=738, iJ+jI=903. Its only possible residuals R-3(903+m*738) are 3852 and1638 (m=0,1), both without bounded solution (and m>=2 gives negative residual). Thus no coefficient at 3s is possible despite forced positive endpoint contributions. This does not require nonmultiple minimality or shape information.
+
+**Consequence.** No thirteen-zero binary L6 branch survives, independent of positive rank except the weak-budget binomial replacement of §64. Together with §7, only binary lengths L=2,3,4,5 remain at rank nineteen. D>=19 remains the proved global necessary barrier.
