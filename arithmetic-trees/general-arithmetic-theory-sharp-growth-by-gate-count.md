@@ -353,3 +353,56 @@ We maximize the product. If the weights do not equal 1,2,4,..., let j be the fir
 The inequality prod(1+t_i)<=1/(1-sum t_i) for nonnegative terms of sum<1 follows by comparing elementary symmetric sums with the geometric series. The strict final inequality is equivalent to 3x<1, true for x<=1/4. Hence the entire competitor tail is worse than even the next canonical factor 1+2^(-B), without needing its later canonical factors. If B=1 (first weight is at least 2), then for s>=2 the competitor product is at most (5/4) exp(1/4)<5/3, while the first two canonical factors already give (3/2)(5/4)=15/8; for s=1 the claim is immediate. Thus the unique maximizing weights are powers of two. The identity prod_(i=0..s-1)(1+2^(-2^i))=2(1-2^(-2^s)) gives the stated defect. Every exterior factor changes A and log value equally and does not affect the criterion. This proves sharpness over all fully digit-saturated normalized formulas, not merely a specific number of leaves. It does not claim minimum ordinary complexity of these Mersenne values.
 
 **Executed controls.** Independent full unit-product-free value/signature DP through L=23: all 33,397 value/signature entries satisfied the binary digit bound, 162 attained equality, and 500 met the >=3/4 saturation condition (337 exactly at the threshold). An independently generated binomial-product catalogue plus the single nested three-term factor matched the full high-saturation value sets on all 132 feasible signature rows; the minimum-A threshold for equality also matched. Separately enumerate strictly increasing weights in 1..22 for s=1..5, retaining only distinct-subset-sum sets: 31,171 candidate extensions and 9,301 full admissible sets. Exact rational cross-product comparison gave the unique maximizing sequence of powers of two at every s. These checks validate the algebraic classification and sharpness mechanisms, not a search for a fixed counterexample. General theory only.
+
+
+## 11. Weighted direct-sum digit extremizers and the exact mixed-radix exponent cost (31 December 2026)
+
+**Overlap audit at `9404ebd1818f3d86e5f4dc9501d982f98caaed8b`.** Checked THEORY.md, arithmetic-trees/index.md, this file §§1,4–5,8–10, weighted normal-form README and structural-divisibility-and-reconstruction.md. The coefficientwise block maximum and binary binomial Mersenne threshold are established. The following is a strict generalization from binary binomial weights to arbitrary block cardinalities and positive exponent prices, with a sharp application to the whole fixed gate-count digit envelope. It is a theorem for a supplied exponent-label menu and no-carry direct-sum structure, not an automatic bound on ordinary literal-one cost when such shifts are unavailable.
+
+**Weighted direct-sum theorem.** Let E_i be finite sets of nonnegative integer exponents of sizes s_i>=1, i=1,...,p. Assume that all P=prod_i s_i mixed sums sum_i e_i, e_i in E_i, are distinct (the multiplication of polynomials with unit coefficients on these exponent sets has no support collision). For given positive real prices lambda_i per exponent in block i, write mu_i=(sum_{e in E_i} e)/s_i and w_i=lambda_i s_i. Sort the block indices in nonincreasing order w_1>=...>=w_p and put P_0=1, P_j=prod_(i<=j) s_i. Then
+
+    min sum_i lambda_i sum_(e in E_i)e
+       = (1/2) sum_i w_i (P_i-P_(i-1))
+       = (1/2) sum_i lambda_i s_i (s_i-1) P_(i-1).          (1)
+
+The minimum is attained by the mixed-radix sets
+
+    E_i=P_(i-1)*{0,1,...,s_i-1}.
+
+Proof. For any subset J the partial sums are distinct, since any collision could be extended by the same choices in its complement. There are prod_(i in J)s_i of them, all nonnegative integers, so their mean is at least (prod s_i-1)/2. Each individual exponent appears with the same multiplicity, hence their mean is sum_(i in J) mu_i. In particular for each ordered prefix j,
+
+    sum_(i<=j) mu_i >= (P_j-1)/2.
+
+With w_(p+1)=0, weighted summation by parts gives
+
+    sum_i w_i mu_i = sum_j (w_j-w_(j+1)) sum_(i<=j) mu_i
+                    >= (1/2) sum_j (w_j-w_(j+1))(P_j-1)
+                     = (1/2) sum_j w_j(P_j-P_(j-1)).
+
+The mixed-radix sets make every prefix sumset exactly {0,...,P_j-1}, each element uniquely, giving equality in every constraint. This proves the global optimum, not just optimality among digit sets already known to have contiguous support. Sorting by effective price lambda_i s_i, not merely lambda_i or cardinality alone, is essential when rates differ.
+
+**Exact equality structure.** In a minimizing tuple, for every strict price drop w_j>w_(j+1) (including the last positive weight to zero) the prefix sumset must be precisely [0,P_j-1] in integers, because equality of the nonnegative weighted terms forces equality of the corresponding means. Conversely these prefix equalities suffice. Thus if all effective prices are distinct, each block is forced to be the displayed mixed-radix set: once the previous prefix fills [0,P_(j-1)-1], the intervals translated by the next block must be disjoint and tile [0,P_j-1], forcing those translates to start at multiples of P_(j-1) with no gaps. More generally group tied weights into consecutive classes. At any group boundary the full prefix is contiguous. If the previous prefix has cardinality Q, the combined sumset of the next tied group equals Q*{0,...,S-1}, where S is the product of cardinalities in that group, by exactly the same disjoint-interval tiling argument. As all summands are nonnegative and their combined set contains zero, each individual group set contains zero and consists of multiples of Q. After dividing by Q these group sets form an arbitrary direct-sum decomposition of [0,S-1] with the prescribed cardinalities. This is a necessary and sufficient description of all equality cases, without imposing uniqueness inside a tied group. In all cases the full sumset is [0,P-1].
+
+**Application: exact binary digit-saturation cost at arbitrary balanced gate signatures.** Now allow a supplied alphabet of labels 2^e for integers e>=0, with declared per-leaf scalar price w0+lambda e (lambda>0), fixed nonnegative addition and multiplication fees, and repeated leaves separate. More generally one can attach the same nonnegative vector coefficient to the exponent sum; here we treat its positive scalar rate, and the minimal exponent sum is the simultaneous optimum when the only varying resource is that sum. Fix L>=2 leaves and p=1+#products with L>=2p, so q=floor(L/p)>=2 and r=L-pq, 0<=r<p. Set
+
+    E=q^(p-r)(q+1)^r.
+
+The maximal conceivable binary digit sum at this gate signature is E, and the exact minimum total leaf exponent sum needed to attain it is
+
+    T_min = [ q E + (q+1)^r - q - 1 ]/2.                   (2)
+
+Thus the minimum declared total cost among formulas at this signature with binary digit sum E equals
+
+    w0 L + lambda T_min + a(L-p) + m(p-1).
+
+At this minimum the represented integer is uniquely 2^E-1 (though the expression can have different tied-block factorizations and associations). This is a joint-exponent/gate resource theorem, not an estimate of C(2^E-1) in the ordinary literal-one model. A bounded exponent menu retains the lower bound but may not attain it; the mixed-radix construction gives an explicit sufficient range of available exponents.
+
+Proof. Substitute value one at every labelled leaf in the formula. Its resulting value equals the number of unit-coefficient monomials of the read-once expanded leaf polynomial. Indeed + concatenates disjoint supports and * combines disjoint variable sets, so the raw monomial count satisfies exactly the ones-tree recurrence. Each actual monomial at labels 2^e is a binary unit power; every binary carry reduces their count. Hence actual binary digit sum <=ones-tree value<=E by §1. At equality both inequalities are equalities. The ones tree cannot contain multiplication by a value-one subtree: removing such unit padding would keep A=L-p but reduce p, when p<=A, and §5 proves the normalized maxima strictly increase with p up to A. Thus its value would have been strictly below E. With no unit products, any dirty addition admits a strict value-increasing rotation as in §4, also impossible at the maximum. The tree is therefore a product of additive blocks of sizes q or q+1, exactly r of the latter. No binary carries means the exponent sets of these blocks have all mixed sums distinct. Apply (1) with lambda_i=1; the effective prices are the block sizes, so choose all q+1 blocks before all q blocks. The geometric sum gives
+
+    T_min = (q+1)/2 *((q+1)^r-1) + q/2 *(q+1)^r*(q^(p-r)-1),
+
+which is (2). The explicit mixed radix blocks realize every exponent from zero through E-1 exactly once, so their product has E binary digits equal to one and value 2^E-1. Conversely positivity of all effective weights forces the full sumset to be exactly this interval at any exponent-minimizer. The fixed leaf and gate counts add the displayed constant price. QED.
+
+**Arbitrary radices.** The direct-sum theorem (1) is base-independent when the required condition is distinct monomial exponents (unit coefficients). For B>=2 labels B^e, the same mixed-radix construction gives support [0,E-1] with value (B^E-1)/(B-1), and minimizes exponent cost within the collision-free unit-support subclass at the given gate profile. For B>2, ordinary base-B digit-sum saturation alone is weaker: powers at one position may repeat up to B-1 times without a carry. Thus (2) is an exact digit-sum saturation threshold specifically in binary, and cannot be transferred to B>2 without the distinct-support hypothesis. For p>A (q=1) unit padding in the all-ones tree may be admissible and the necessity of a balanced unit-free shape needs a separate argument; it is not claimed here.
+
+**Executed controls.** Eight direct-sum cardinality and weight menus: sizes (2,2),(2,3),(3,3),(2,2,2),(2,3,2),(3,2,2),(2,2,2,2),(2,3,2) with rates respectively (1,1),(1,1),(1,2),(1,2,3),(1,2,1),(2,3,1),(1,1,1,1),(3,2,1). Enumerate exponent sets containing zero in 0..15 and retain only distinct mixed sums; all 52,447 admissible tuples satisfied the exact weighted lower bound, the minima matched (1) in every menu, and all 35 observed extremizers satisfied the 45 applicable prefix-boundary equality tests. Shifting any block minimum to zero preserves distinctness and lowers its positive weight cost, so restricting this finite fixture is sound for testing the minimum. Separately full independent attainable-value DP on actual labels 2^e with total exponent budget<=14, L<=6, all gate signatures L>=2p: 135 signature/exponent rows and 22,538 values checked. No value exceeded E binary digits or saturated below (2); in all eight feasible minimum-exponent rows every saturated output was exactly 2^E-1. These are finite exact structural tests, not a fixed-target complexity calculation.
