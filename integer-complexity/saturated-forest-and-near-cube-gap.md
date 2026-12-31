@@ -4021,3 +4021,50 @@ H_(2a) >= D_a + P C_(2a).
 In particular C_(2a) cannot be one, because (1-P)/c0+P>1. If two distinct atoms exist, the two cross terms at their sum give P>=1-c0/2. For c0=1/p the strict Newton grid (§17.159) forces every positive coefficient of C to be integral and hence unit: in that case 2a is ABSENT, not just forbidden as a unit. These necessary conditions apply to any of the surviving small pure child shapes, with no two-antichain or two-atom assumption. The special two-atom triple mode was already excluded more strongly in state §31; the present extension does not eliminate all single-atom rank17 modes.
 
 **Exact finite controls.** Seed17, 1,400 parent-before-child random forests, n=2..8, parent uniform in {-1,...,i-1}, shifts 0..5, ternary primitive depths 0..2, LCG seed=(1664525 seed+1013904223) mod 2^32, draw=(seed>>>8) mod range. Retain only forests with a positive descendant in each subtree. Enumerate every original ancestor ideal, aggregate by positive-skeleton ideal using integer scale 3^(sum primitive depths) (boundary absent vertices whose parents are present, or absent roots, pay their primitive depth). For every positive-skeleton ideal compare the integer cross products in (1), and the iterated disjoint-root LSM bound. Build the actual numerical support, extract its atoms in increasing order by additive reachability from preceding atoms, and test (3) using exact integer masses. 801 retained forests, 13,529 root-profile equalities, 682 strict root LSM cases, 1,423 repeated-atom tests, all passed. The explicit three-root fixture above demonstrates strictness algebraically. The proofs do not depend on these finite controls.
+
+
+## 67. Sparse first-three-coefficient obstruction for two antichain children and a pure fork (31 December 2026)
+
+**Literature synthesis / overlap audit at `944051ca27ee82d3e1e03d4eff0fc612319997f9`.** Checked THEORY.md, both topical indexes, this packet §§42,61–66, canonical asymptotic §§17.141,145–148,159,165, state/feasibility §§28–31, sparse-digit chambers, fixed-defect ranks, digit map and weighted normal form. Primary source [Guàrdia–Montes–Nart, Newton polygons of higher order](https://arxiv.org/abs/0807.2620) builds arithmetic factorization from Newton-polygon valuation geometry; our exact common degree-depth rule is already proved independently in §17.159. [Yang–Chen, general h-fold sumsets](https://arxiv.org/abs/1406.7346) studies bounded-multiplicity sumset size rather than positive rational coefficient feasibility. Neither is claimed as a source for the following coefficient contradiction. Section 66 gives the pure-child unit-atom and 2a restriction; state §31 previously eliminates a special **two-atom, z=11** triple mode. The strict extension below excludes the pure three-vertex fork with two antichain-two children at ANY prime reciprocal depth and for **either** number of ordinary monoid atoms, irrespective of the total zero budget. It also gives a larger sparse-prefix class without requiring a fork.
+
+### General sparse three-row obstruction
+
+Let H=A B C be a nonnegative almost-unit univariate product in Z[1/p], p prime, with all factors nonconstant and normalized monic. Let A,B have two-positive-vertex ANTICHAIN skeletons with arbitrary zero-frontier hierarchies and hence supports
+```
+{0,a,u,a+u}, {0,b,v,b+v}
+```
+respectively (allow collisions). Suppose C_0=c=1/p^g, g>=1, and every positive coefficient of C is unit. Put alpha=A_0, beta=B_0, P=alpha beta. By the Newton and common monoid theorems §§17.159,165, all three constants are strictly subunit, there are at most two common ordinary atoms, and the factors' degrees are proportional to their reduced denominator depths. The least positive atom s occurs in all factors. The first coefficient in H gives
+```
+P+c(beta A_s+alpha B_s)=1.
+```
+Grouping D=AB, its coefficient cap is one, since C is monic and nonnegative. Thus P>=1-c. In particular alpha>P and beta>P, so the depth e_A of alpha and e_B of beta must each be STRICTLY GREATER than g: a subunit number of denominator depth at most g cannot exceed 1-p^(-g). Therefore both A and B have degree strictly greater than deg C. Moreover C_(2s) cannot be one, since at 2s the terms C_s D_s+P C_(2s) would give (1-P)/c+P>1. By the all-positive-unit assumption it is absent.
+
+If the common monoid has a single atom s, all positive shifts are integral multiples of s: each support element is generated recursively by ordinary atoms, and A,B have their two positive shifts explicitly in their supports. Scale s to one. If deg C>=4, degree comparison implies A,B each have their second shift >=4 (degree at least5). The only positive coefficients of D below degree4 are then
+```
+D_1=M=beta x+alpha y=(1-P)/c,
+D_2=xy, D_3=0, x=A_1>0, y=B_1>0.
+```
+Since C has no coefficient at2 and both M and xy are positive, H_2=1 forces M+c xy=1, hence M<1. At3, the contribution xy from C_1 D_2 is positive. If C_3=0 then xy=1, so x=y=1 and M=alpha+beta>1 (because P>=1-c>=1/2), impossible. Thus C_3=1 and H_3=1 gives xy+P=1. The two exact equations imply
+```
+(1-P)(1/c+c)=1,
+P=1 - p^g/(p^(2g)+1).
+```
+The displayed denominator is coprime to p and also to the numerator (their difference is p^g), hence P is NOT in Z[1/p]. Contradiction. This proof uses no data at later positions and applies whenever both other factors have no positive positions at 2 or 3 and the same common atom1. For g=1 the weaker degree hypothesis deg C>=3 suffices since e_A,e_B>=2 imply degrees >=6. If g=1 and C is nonbinomial, absence of2 implies deg C>=3 automatically. At g=1 and two distinct atoms s<t, both A and B have support {0,s,t,s+t}; since e_A>=2 while C depth is one, deg C< t, contradicting t occurring in C. Thus at depth one, two antichain children cannot have ANY nonbinomial C as the third normalized factor, not only a zero-free fork.
+
+### Application to every pure fork, all denominator depths
+
+Suppose now C is a connected zero-free three-positive-vertex fork: root shift s and distinct positive child shifts u<v (equal child shifts will be excluded). Its polynomial is
+```
+C=c+X^s (b_1+X^u)(b_2+X^v), c=p^(-g),
+```
+with b_i reciprocal powers of p, <=1. Its least positive coefficient is b_1 b_2. Since D=AB has coefficient cap1, P<1 and c<=1/p, the first coefficient equation forces C_s >=(1-c)/P>1-1/p>=1/p. As C_s is a single reciprocal power, it is one and b_1=b_2=1. Equal u=v would now produce coefficient2, impossible. We have the pure unit support
+```
+S={s,s+u,s+v,s+u+v}.
+```
+The previous degree and 2s restrictions apply. If the common monoid has one atom s then u,v are distinct positive integral multiples of s; absence of2s implies u,v>=2s, hence deg C>=6s. The three-row obstruction excludes it for EVERY g.
+
+If the monoid has two atoms s<t, the supports of A and B are each {0,s,t,s+t}. Because both have degree strictly greater than C, ALL positive C positions are <s+t. In the monoid generated by s,t any element less than s+t is either a multiple of s or t itself (two copies of t already exceed s+t). An atom t cannot be the root s. If t is one of the two intermediate fork positions, the other intermediate position is a multiple of s, so the terminal position exceeds or equals t+s, contradiction. If t is the terminal position, both intermediate positions are multiples of s, implying the terminal position is their sum minus s, a multiple of s, inconsistent with being an atom. Thus the two-atom case is excluded too.
+
+Consequently the rank-six dimension-one tuple ()()+()()+(()()) of §64 is impossible whenever its third fork child is zero-free, regardless of g, total zero count or outer-chain length; this includes and strictly extends state §31's two-atom z=11 subcase. For the corresponding zero-free chain-plus-isolate third child in ()()+()()+(())(), §66 excludes multiple pure roots in p>=3. No exclusion is claimed for a fork with positive zero-node budget, or all remaining rank17 modes. The general necessary D>=17 therefore remains.
+
+**Exact controls.** For each prime p in {2,3,5,7,11}, g=1..3, E=p^(g+2), Q=p^g, enumerate all grid numerators a,b in (E-E/Q,E), retain P=ab/E²>=1-1/Q. 52,059 pairs, 26,543 retained; none satisfies (E²-ab)(Q²+1)=E²Q. These include nonreduced numerator grids, so cover every shallower denominator. Separately for s=1..12, 1<=u<v<=24 form S, extract ordinary monoid atoms by increasing additive reachability: 407 one-atom forks, all with no2s satisfy max S>=6s; 1,283 two-atom forks satisfy max S>=sum of the two atoms. The proof itself covers all sizes and depths; no fixed-target computation or claimed literature priority.
