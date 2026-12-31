@@ -2491,3 +2491,65 @@ for(let k=0;k<400;k++){let B=k%2+2,p=[-1,0,0],w=[0,1,1],b=B===2?[Q(3n,4n),Q(1n,2
 return{arbitrary,moves,unit,fractional,branches,maxPath,allMarg,allHole}
 })());
 ```
+
+
+## 44. Sharp linear path/hole collision-rank bound and polynomial exceptional support (31 December 2026)
+
+**Bounds synthesis / overlap audit at `ef99ce2619c8de34a61f1320b92798aa1356fc25`.** Checked THEORY.md, both indexes, this packet §§24,37–43, canonical asymptotic proof §§17.130–145, fixed-defect-rank-shells, canonical ternary digit/growth map, and state/feasibility §§28–29. Section 38 used injective ternary move directions for a 3^d−1 strict-support cap, §39 gave exact zero-rank splitting, and §43 gave the analogous exponential path/hole cap for canonical reciprocal primitive costing. The new argument is a **strict strengthening** to sharp linear bounds on the collided path/hole lists, by grouping equal weights and block-triangular linear independence. It also sharpens original strict support in the nonnegative actual collision model, without any new carry or digit-mass assumption. No numerical target solving.
+
+### General linear bound, including a supplied relation subspace
+
+Let P be a rooted forest with strictly positive real weights w and supplied rational V subset ker(w) of dimension d. Partition its ideals by differences in V. Let Path_v be the path ideal of v and ancestors, Hole_v the complement of its descendant subtree. For either one of the two lists, retain exactly the vertices whose listed ideal is in a nonsingleton quotient fiber. Write M for the retained number. Partition the retained ideals by quotient class, and order classes for paths by increasing path weight W_v=sum_(u in Path_v) w_u; for holes order by increasing omitted subtree weight Q_v=sum_(u in T_v) w_u (equivalently decreasing ideal weight). If classes have the same numerical weight, order them arbitrarily. Let m_g denote class size within the retained list. Then
+
+```
+d >= sum_g max(1,m_g−1) >= ceil(M/2).
+```
+
+In particular
+```
+M_path <= 2d,          M_hole <= 2d.
+```
+
+If all retained path weights are distinct, M_path<=d; likewise for distinct omitted subtree weights. For the ACTUAL relation span, equal numerical weights within a list are precisely its quotient classes and the displayed grouped bound uses just multiplicities; for a supplied proper V the quotient classes may split a numerical tie and are used as stated.
+
+**Path proof.** Restrict all chosen difference rows to the coordinates of the retained vertices. If a class is a singleton v in the retained list, choose any other ideal J in the same quotient fiber as Path_v and use z=J−Path_v. The endpoint v must be absent from J: otherwise ancestor closure contains the whole path and strict weights forbid a different equal-weight ideal. Thus z_v=−1. For any retained vertex u of greater path weight W_u>W_v, u cannot lie in Path_v, and cannot lie in J since all of Path_u would lie in J and exceed its weight. Thus z_u=0. For an equal-weight endpoint u in a DIFFERENT class, u is absent from Path_v (positive shifts make different tied vertices incomparable), and if u lay in J, strict weights would imply J=Path_u, putting it in the same class, contradiction. Thus that coordinate too is zero.
+
+For a class of m>=2, choose one anchor v_0 and the m−1 differences Path_v−Path_v0 for the other members. On the class coordinates these are e_v−e_v0, linearly independent. All coordinates in later classes of greater or equal path weight vanish by strict positivity, because such endpoints cannot be in either path. For a singleton class the chosen row has its nonzero class coordinate as above. Consequently in increasing class order the selected rows have zeros in all later group columns and have full row rank on their own class. Consider the last class with nonzero coefficient in any dependence: its own class block forces all those coefficients zero, and continue backward. Thus the selected restricted rows, and hence their original versions in V, are independent, proving the sum bound.
+
+**Hole proof.** For a singleton class v choose J unequal to Hole_v in its fiber, z=J−Hole_v. Some positive vertex must be added because otherwise J is a proper subideal with lower weight; additions lie in T_v and ancestor closure forces v added. Thus z_v=+1. If Q_u>Q_v, u cannot be a descendant of v, and cannot be newly excluded in J: the complement of J is upward closed, so omitting u would omit the entire T_u of mass Q_u, exceeding its total omitted mass Q_v. Hence z_u=0. At equal omitted weight a different u is incomparable to v; if J omits u, its omitted filter must be exactly T_u by positivity and total mass, so J=Hole_u. This is impossible for a different quotient class. For a tied class m>=2, differences of Hole ideals restrict to signed e_v−e_v0 on own endpoints and vanish on later greater/equal omitted-weight group coordinates (larger-mass vertices cannot belong to either smaller omitted subtree). The same triangular certificate proves the bound.
+
+This proof covers different numerical ties and all ancestor/descendant configurations, not merely antichains. It needs positive weights for the strict containment and ordered-weight arguments. The bound is SHARP even simultaneously for both lists: take an antichain of d pairs of equal shifts 3^j for j=0,...,d−1. Its subset sum determines counts 0,1,2 in each pair by unique base-three digits, so the actual collision span is generated by the d within-pair swaps and has rank d. Every single-vertex path and every one-vertex-complement hole collides, giving 2d in both lists. This sharp example is a structural quotient example, not a whole-unit normalized polynomial claim.
+
+### Consequences for the canonical weighted reconstruction
+
+For a whole-unit numerical profile on the positive skeleton of §43 with rank d_+, the number of recovered nonsingleton zero-frontier clusters is <=M_path<=2d_+, the number of nonunit marginals <=2M_path<=4d_+, and the number of exceptional positive constants is M_hole<=2d_+. Hence the exact reciprocal primitive cost formula from §43 has **at most 4d_+ nontrivial blocks**, all other positive nodes being unit. The formal coefficient oracle query bound improves from O(r(3^d_+−1)) to O(r d_+) (use the same prior exact pivot catalogue to identify collision status; this statement counts coefficient queries, not total kernel discovery complexity). If all retained path weights and all retained omitted masses are pairwise distinct in their respective lists, the exceptional block cap improves to 2d_+. This is a linear bound on how many special constants need digit/price computation, not a bound on their individual denominator magnitudes.
+
+### Linear original strict-support cap including zero shifts
+
+For a nonnegative-shift original forest with positive total subtree mass, use the ACTUAL collision span of total rank D. Let z be the number of zero-shift vertices, d_+=D−z via §39, and n_1<=z the number of zero vertices having precisely one child and that child positive. As proved in §39, the recovered set S={v: Hole_v nonsingleton} contains all zero vertices. Every admitted positive v with a witness adding v projects to a collided Hole_v of the positive skeleton; otherwise a nonpositive witness forces its parent to be a unary zero vertex. Distinct positive v of the latter type are counted in n_1. The new linear hole cap therefore gives
+
+```
+|S| <= z+n_1+M_hole <= z+n_1+2d_+ <= 2D.
+```
+
+This is a strict improvement over §38/39's exponential cap when D grows, under the stated actual-span hypothesis. For arbitrary supplied V and nonnegative shifts with zero coordinates, keep the earlier §38 bound unless the actual splitting hypotheses have been verified.
+
+Combining the linear support cap with §37's rank-D unit-depth upper bound L=floor((2^D−1)/(B−1)), an exact reciprocal primitive search on a supplied original forest with ACTUAL quotient rank D needs at most max(1,L)^(2D) primitive-depth assignments after strict-pattern recovery, rather than max(1,L)^(3^D−1). Each assignment can use the existing fixed-rank depth-moment/sparse carry verifier. No claim is made that this bound removes its separate move-pattern costs or discovers the actual V. The maximum total primitive depth in a unit profile is also <=2D L, by the old per-vertex reverse-carry bound. These are arithmetic-tree structural complexity refinements and hold with any reciprocal radix B>=2; literal-one transfer still requires the canonical normalization.
+
+**Exact controls.** Deterministic tests on 9,777 strictly positive actual-span forest fixtures (including five sharp paired antichains), plus 1,200 proper supplied-subspace cases, checked 21,954 separate path/hole lists. All 47,069 collided endpoints and 36,092 selected restricted difference rows matched the full-rank triangular certificate, and equality M=2d at nonzero d was observed 1,717 times. Separately 688 nonnegative-shift positive-subtree-mass fixtures verified the linear original strict-support cap including 2,370 strict vertices. Exact fraction-free rank arithmetic was used throughout. The grouped bound and search refinement follow from the analytic argument, not these finite examples.
+
+```javascript
+console.log((()=>{let seed=10241;function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n}
+function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b)[a,b]=[b,a%b];return a}
+function basis(rows){let A=[],P=[];function red(v){for(let i=0;i<A.length;i++){let a=A[i],q=P[i];if(v[q]){v=v.map((x,j)=>x*a[q]-a[j]*v[q]);let t=v.reduce(gcd,0n);if(t)v=v.map(x=>x/t)}}return v}for(let row of rows){let v=red(row.map(BigInt)),q=v.findIndex(x=>x!==0n);if(q>=0){A.push(v);P.push(q)}}return {A,P,red}}
+function test(p,w,partial){let n=p.length,F=(1<<n)-1,sub=p.map((_,i)=>1<<i),path=p.map((_,i)=>{let m=0;while(i>=0){m|=1<<i;i=p[i]}return m});for(let i=n-1;i>=0;i--)if(p[i]>=0)sub[p[i]]|=sub[i];const mass=x=>w.reduce((a,b,i)=>a+((x>>i&1)?b:0),0);if(sub.some(m=>mass(m)===0))return;let G=new Map(),rows=[],M=new Map();function diff(y,x){return p.map((_,i)=>(y>>i&1)-(x>>i&1))}for(let x=0;x<=F;x++)if(p.every((a,i)=>a<0||!(x>>i&1)||(x>>a&1))){let t=mass(x);if(!G.has(t))G.set(t,[]);G.get(t).push(x)}for(let L of G.values()){for(let x of L)M.set(x,L);for(let y of L.slice(1))rows.push(diff(y,L[0]))}
+let V=basis(partial?rows.filter(()=>rnd(2)):rows),d=V.P.length;function equivalent(x,y){return mass(x)===mass(y)&&(!partial||V.red(diff(x,y).map(BigInt)).every(a=>!a))}
+let group=x=>M.get(x).filter(y=>equivalent(x,y));if(w.every(v=>v>0)){for(let L of [path,sub.map(m=>F^m)]){let S=p.map((_,i)=>i).filter(i=>group(L[i]).length>1),groups=[];for(let v of S){let a=groups.find(Q=>equivalent(L[Q[0]],L[v]));if(a)a.push(v);else groups.push([v])}groups.sort((a,b)=>{let ma=mass(L[a[0]]),mb=mass(L[b[0]]);return L===path?ma-mb:mb-ma});// holes sorted by omitted mass ascending
+let R=[],expected=0;for(let a of groups){if(a.length===1){let i=a[0],x=L[i],y=group(x).find(y=>y!==x);R.push(diff(y,x));expected++}else{for(let i of a.slice(1))R.push(diff(L[i],L[a[0]]));expected+=a.length-1}}
+let actual=basis(R.map(row=>S.map(i=>row[i]))).P.length;if(actual!==expected||actual>d||S.length>2*d)throw Error('group rank');lists++;endpoints+=S.length;certificates+=expected;if(S.length===2*d&&d)sharp++}if(partial)proper++;else positive++}else if(!partial){let z=w.filter(v=>v===0).length,N=p.filter((_,i)=>w[i]===0&&p.filter(k=>k===i).length===1&&w[p.indexOf(i)]>0).length,S=sub.filter(m=>group(F^m).length>1).length;if(S>z+N+2*(d-z)||S>2*d)throw Error('zero support');withZero++;strict+=S}
+}
+let lists=0,endpoints=0,certificates=0,sharp=0,proper=0,positive=0,withZero=0,strict=0;for(let k=0;k<8500;k++){let n=2+rnd(8),p=Array.from({length:n},(_,i)=>rnd(i+1)-1),w=p.map(()=>1+rnd(10));test(p,w,false);if(k<1200)test(p,w,true);if(k<4500)test(p,w.map(a=>rnd(4)?a:0),false)}
+for(let d=1;d<=5;d++){let p=Array(2*d).fill(-1),w=p.map((_,i)=>3**Math.floor(i/2));test(p,w,false)}
+return{positive,proper,withZero,strict,lists,endpoints,certificates,sharp}
+})());
+```
