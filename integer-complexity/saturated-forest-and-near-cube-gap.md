@@ -4671,3 +4671,61 @@ The only survivor has d=7, a=710, u=(2,5,71), h=(1,2,4), first x=(1,2,9), second
 These row steps are compulsory: every positive cross coefficient requires an occupied term of H, hence total exactly one. More explicitly, at level n use C_n=sum_(i=1)^(n-1) [w1(i)w2(n-i)u3+w1(i)w3(n-i)u2+w2(i)w3(n-i)u1] and T_n=sum_(i+j+k=n;i,j,k>=1) w1(i)w2(j)w3(k). Apply row(a,u,h,R-3*C_n-9*T_n,0), with previously forced w rows. No assumption on subsequent degree or shape is needed. All 28 first-row outcomes were checked; the three displayed forced rows and negative residual were separately evaluated exactly.
 
 **Frontier.** By §§75–77 a twelve-zero arity-three branch can occur only at L3 and must be all-active. Binary branches at twelve zeros remain open; global D>=18 is unchanged. This is a normalized reciprocal structural theorem and not an unrestricted intrinsic lower bound.
+
+
+## 78. Complete twelve-zero length-three triple exclusion by odd-prime order and finite coefficient state (31 December 2026)
+
+**Exact structural synthesis / overlap audit at `02b3775162971c31624eeb5784abbda1aba3499e`.** Read THEORY.md, both topical indexes, this packet §§60–77, canonical asymptotic §§17.140–148,159,165, state/feasibility §§28–33, structural-divisibility-and-reconstruction and weighted normal form. The eleven-zero L3 census (§69), prior symmetric pair order argument (§72), twelve-zero L4/L5 exclusions (§§76–77), and new six-zero joint scalar cap (§33 of state/feasibility) are prior. The new strict extension combines ternary quadratic characters, raw-shape prices and exact coefficient states to close every remaining twelve-zero triple. Compare bounded-defect polynomial theory (https://arxiv.org/abs/1603.06122); this theorem is about the normalized reciprocal model and does not presume such a model captures all unrestricted optimal expressions.
+
+**Theorem.** No three-factor almost-unit normalized ternary reciprocal branch with three preceding unary zero ancestors and at most twelve zeros exists. Together with §§75–77, every arity-three branch at twelve zeros is excluded.
+
+Proof. Pure factors were excluded in §75. The first branch constants c_i=u_i/3^(h_i) have pairwise coprime reduced numerators, exactly one even, all u_i>1; product c=a/3^d, sum h_i=d. Available active budget nine. Maximal allocations (even;odd,odd) are
+```
+(1;2,6), (1;3,5), (1;4,4), (3;2,4), (3;3,3), (4;2,3), (5;2,2).
+```
+State §§32–33 give c<=1400/2187 (8/9*7/9*25/27 is the largest relevant product), so the three outer primitive reciprocals must include at least one third. With two thirds c=1/3-3^-d, a=3^(d-1)-1. With one third c=2/3-3^-j-3^-d, 2<=j<=d; j>=4 would give c>=52/81>1400/2187, hence j=2 or3. These families have reduced denominator depth d, and cover all allowed outer descriptions including repeated smaller reciprocals.
+
+### Even-one mode: order and shape compression
+
+Let the even one-zero constant alpha be present. With two preceding thirds, c>=2/9; since the other constants are strict subunit, alpha>2/9. Therefore its two primitive tokens include a third and alpha=1/3+3^-h, h>=1. If h>=2, u=3^(h-1)+1 divides 3^(d-1)-1. The order of 3 mod u is exactly 2(h-1) (if exponent is less than h-1 the residue is not1; between h-1 and 2(h-1), reduce by 3^(h-1)=-1). Consequently the quotient (3^(d-1)-1)/u is even, since 3^(h-1)-1 divides that quotient. This violates pairwise coprimality because u is even. Thus alpha=2/3, and N=d-1 is odd by the exact 2-adic valuation of 3^N-1. In particular no numerator v with Jacobi symbol (3/v)=-1 can divide a: 3^N=1 mod v would contradict multiplicativity for odd N. For odd v prime to3, quadratic reciprocity gives (3/v)=-1 when v=5 or7 mod12. This is a useful directional obstruction, not the reverse implication.
+
+If either odd factor has at most two active zeros, it has a three-token constant beta. Since d>=5, the product of the odd factors is (1-3^(1-d))/2>=40/81, so beta>40/81>13/27. Its three-token value must be5/9 or 2/3+3^-h (h>=2). Indeed with one third but fewer than two ninths it is <=13/27, and without a third <=1/3. These reduced numerators are5 or 2*3^(h-1)+1=7 mod12, all forbidden by the odd-N Jacobi argument. Hence (1;2,6), including every lower budget with a size-two odd factor, is eliminated here without factoring.
+
+In the remaining even-one allocations it suffices to bound d<=51; the following checks even strengthen that implication in some margins. If odd budgets <=4 each, raw count product at most2*9*9. A depth d>51 requires one raw9 odd-four star and the other raw>=7. Two raw9 stars have value<=17/27 each and cannot have product >=(1-3^(1-d))/2. If one raw9 and other raw7, the latter has cap23/27. The star must exceed43/81: otherwise product <=(43/81)(23/27), below the required value for d>51. Above43/81 the star must have its primitive1/3 and all three one-zero child constants2/3 (else one child<=4/9, or primitive<=1/9), so its constant is17/27. Numerator17 has (3/17)=-1, contradiction. When neither raw9, the raw product<=98 gives d<=50.
+
+For budgets3+5 with both odd factors larger than two, the odd-three child has raw5 and constant<=7/9. A depth d>51 requires the odd-five raw count>=11. Its only possible high-raw shapes are raw17 (four singleton children, cap43/81), raw13 (children2,1,1, cap7/9), raw11 (odd three-zero child plus one-zero, cap23/27). The raw17 mode fails the product requirement even at the largest other value. At raw13, the odd-three constant must exceed17/27, hence be7/9. At raw11 it must exceed47/81: otherwise product <=1081/2187, below the required value. The odd-three fork is b+p*c1*c2, each c_i two-token <=2/3; to exceed47/81 it must have b=1/3,p=1 and either both c_i=2/3 or one 2/3 and one4/9. Any further reduction (one below4/9 is at most10/27, both <=4/9, or smaller b or p) gives <=47/81. The possible values 7/9 and17/27 have forbidden numerators7,17. This closes all d>51 in the two-thirds even-one mode.
+
+With exactly one preceding third, c>=4/9, and the other-factor product is at most max(7/9*2173/2187,7/9*79/81,(25/27)^2)=(25/27)^2. Hence alpha>1/2 and is2/3. Allocations (1;2,6),(1;3,5) have total value cap strictly below14/27, impossible since the one-third complement has c>=14/27 at d>=3. The only even-one menu is (1;4,4), with j=2; j=3 gives c>=16/27 above its cap. As d>=5 both odd factors exceed23/27 by product comparison against the other's cap25/27 and alpha2/3. Thus both must use raw5 chains rather than raw7/raw9 shapes. Now M<=2*5*5=50, so d<=26.
+
+### Remaining exact bounded depth and finite state
+
+For other even budgets, only (3;2,4) has raw cap above100: M<=4*3*9=108 and d<=55; all other menus give d<=51. At depth>51 this high raw menu requires raw9 four-zero star, so its constant <=17/27. With one third its total cap <=(8/9)(7/9)(17/27)=952/2187<4/9, impossible. With two thirds, the odd two-zero factor must exceed5/9, because otherwise total cap <=(8/9)(5/9)(17/27)=680/2187 < 1/3-3^-d. Thus beta=2/3+3^-h and its numerator has Jacobi symbol -1. Consequently if N=d-1 is odd this high-depth case fails. For N even, factor a exactly via a=(3^(N/2)-1)(3^(N/2)+1). Both factors are far below the proved first thirteen prime-base threshold 3317044064679887385961981 of [Sorenson–Webster](https://arxiv.org/abs/1509.00864). Merge prime powers of the two factors, including the shared 2-power, before assigning them to bins. At d<=52 the two-thirds numerator itself is below the threshold; at d<=51 so is any one-third numerator. No unverified probable-prime assumption is used.
+
+Now enumerate the two-thirds family for d=3..55 (omit d54 by odd N), and one-third for d=3..51 and j=2,3 where j<=d, imposing the global cap. Allocate each whole prime power of a to one of three nonempty groups, even group first, the odd groups in increasing order. For every ordered positive depth composition apply these relaxed menus (raw count/value cap):
+```
+even1 2,2/3; even3 4,8/9; even4 6,26/27; even5 10,80/81
+odd2 3,7/9; odd3 5,7/9; odd4 9,25/27; odd5 17,79/81; odd6 33,2173/2187.
+```
+Require each c_i<1, raw mass s3(u_i) <= its cap, s3(a)<= product of caps, and associated value cap for at least one displayed allocation (also permute the two odd positions). The even-one menu enforces u1=2,h1=1,d<=51. In two-thirds exclude its odd2 allocation; in one-third use only (1;4,4) with d<=26 and both odd raw caps5. For other menus using larger relaxed caps in the census is safe after the depth proof.
+
+Next impose sum c_i*c_j>=1; use the exact bounded modular coefficient row solver of §76, then its second row. At most one numerator is <= its first coefficient box endpoint by the first-sum bound. The exact counts are
+```
+complement rows       150
+coprime allocations   125385
+menu/depth accepted   11
+first-sum accepted    11
+first row accepted    5
+second row accepted   0
+```
+Each prime factorization reconstructed and each split checked by exact integer arithmetic. All five first-row survivors belong to the two-thirds family. Display u,h and first-row x, then one of the second-row modular contradictions:
+```
+d  u                   h         x                second residue>box
+13 5840,7,13           8,2,3     1091,3,5         j3:11>9
+13 15184,5,7           9,2,2     2603,2,3         j1:13052>6561
+16 2,1573,4561         1,7,8     1,224,1631       j3:3517>2187
+18 2,1871,34511        1,7,10    1,648,5303       j3:33368>19683
+19 8,7,6918223         2,2,15    1,2,4076810      j1:5>3
+```
+These follow by R=3^(d-1), C=sum_(i<j)x_i*x_j*u_k, residual R-3C, and reduction modulo the indicated u_j (multiply by inverse of a/u_j). Thus no admissible coefficient profile remains. The census is a direct exact finite algorithm, regardless of whether a value passing any single relaxed menu could itself be realized.
+
+**Frontier.** All twelve-zero arity-three modes are now excluded. At necessary actual collision rank D=18 only binary least branches remain (z=12,d_+=6); higher arities must also be treated, where not already excluded by their separate budget arguments. No increase in the global D>=18 bound is claimed before those branches close. The result is independent of the rank-six positive-shape list and applies to any positive-skeleton rank with the stated zero budget. No fixed-exponent work.
