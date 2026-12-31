@@ -1763,3 +1763,79 @@ let g=0;for(let x=0;x<1<<n;x++){if(fixed.some((v,i)=>v>=0&&v!==(x>>i&1)))continu
 return{rowChecks,retained,models,nonempty,odd}
 })());
 ```
+
+
+## 34. Exact radix carry ladders for an odd star unit coefficient (31 December 2026)
+
+**Literal-one overlap and literature audit at `cf0bc96c6cd314748d483d116e0a86884e0f65cb`.** Checked THEORY.md, both topical indexes, this note §§26–33, canonical asymptotic polynomial proof §§6,10–19, especially §§17.61–67 (global raw grammar), §§17.128–133 (primitive reciprocal depth, quotient lifting, constant-denominator obstruction), sparse-digit chambers, fixed-defect shells, ranked-residue windows, canonical digit map and weighted normal form. Section 17.132 already gives the binomial numerator factor law for a FULL fiber; §17.133 excludes certain large *constant*-denominator reciprocal fibers. Section 33 gives the two-product star coefficient form, but no classification when one summand is a pure reciprocal and the sum is a pure reciprocal. The new result is an elementary exact product classification, two possible ternary denominator ladders, and a sharp minimum primitive-depth pressure on all-unit high star fibers. The normalization interface uses the existing low-defect framework (see [Altman–Arias de Reyna, Stability and self-similarity](https://arxiv.org/abs/2111.00671)); the star dependency is the shared-direction synthesis of [Groenland–Johnston](https://arxiv.org/html/1810.02729), §33. No new assertion of a published number-theoretic theorem's priority is made.
+
+### Exact repunit-minus-one binomial products in odd radix
+
+Let B>=3 be an odd integer (not necessarily prime). Consider
+
+```
+B^a - 1 = prod_(i=1)^j (1+B^(m_i)),      a>=1, m_i>=0.        (1)
+```
+
+The exact solutions, up to factor permutation, are the following.
+
+- Necessarily B-1 is a power of two, write B-1=2^s, and a=2^t for integer t>=0.
+- If B>=5, the list of m_i is s copies of zero and one each of 1,2,4,...,2^(t-1) (the latter empty when t=0).
+- If B=3, one family consists of one zero and one each of 1,2,4,...,2^(t-1) for every t>=0. A second family, for t>=1, consists of three zeros and one each of 2,4,...,2^(t-1), with the power1 omitted. Both lists are exact and there are no others.
+
+**Proof.** Each factor 1+B^m with m>0 divides B^a-1, so 2m divides a. In fact write a=qm+r, 0<=r<m, reduce B^a congruent to (-1)^q B^r modulo B^m+1. If r>0, neither B^r-1 nor B^r+1 can be zero modulo this strictly larger modulus; if r=0 the sign must be positive, hence q even. An odd prime dividing one of these factors has even multiplicative order of B modulo that prime: B^m=-1 there, so an odd order is impossible. No odd prime dividing B-1 (order one) can therefore divide the right side of (1); the m=0 factors are two. This forces B-1 to be a power of two.
+
+Write a=2^t b with b odd. If b>1, B^b-1 divides B^a-1, and (B^b-1)/(B-1) is an odd integer >1 (sum of b odd terms). It has an odd prime divisor whose order of B divides odd b. Such a divisor cannot occur on the right of (1). Thus b=1 and a=2^t. Every positive m dividing a/2 is a power of two. Put F_k=1+B^(2^k). The repeated difference-of-squares identity gives
+
+```
+B^(2^t)-1 = (B-1) prod_(k=0)^(t-1) F_k.
+```
+
+Two different F_k cannot share an odd prime divisor, since that prime's order of B would have to be both 2^(k+1) and 2^(ell+1). Each F_k for k>=1 is 2 mod8 and >2, hence has some odd prime divisor. If B>=5 with B-1=2^s, s>=2, then F_0=B+1 is 2 mod4 and >2 and likewise has an odd prime divisor. Comparing valuations of one odd divisor from each F_k forces that factor to occur exactly once. The remaining power of two on the left is 2^s, hence exactly s zero exponents. If B=3, F_0=4 is exceptional. When t=0 the result is (2=2), with one zero. When t>=1 all F_k for k>=1 occur once, and what remains is 2*4=8. Hence the number u of zero exponents and the number v of exponents one satisfy u+2v=3; the possibilities are (1,1) and (3,0). This proves both necessity and sufficiency by the displayed factorization. No primitive-divisor theorem is needed.
+
+### The exact depth ladders
+
+Suppose a collected coefficient equal to B^-f (f>=0) consists of one raw monomial reciprocal and a product branch of j>=1 independent two-term reciprocal binomials, as in an odd non-singleton star coefficient of §33. After factoring out the minimum branch term, dividing the whole coefficient by B^-f puts it in the exact form
+
+```
+1 = B^-a + B^-b prod_(i=1)^j (1+B^(m_i)),       m_i>=0.
+```
+
+Both a and b are positive (all raw terms of this rescaled sum are strictly below one). The product is coprime to B. Multiplying by B^a gives B^a-1=B^(a-b)*product, forcing a=b (if a<b there is an uncancelled denominator, and if a>b a prime divisor of B would divide the left). Apply (1).
+
+For B>=5 of the permitted form, and also the first B=3 family, the rescaled denominator depth multiset is EXACTLY B copies at depth a, and B-1 copies at each depth 1,...,a-1. Indeed the nonzero exponents of the product form a binary place basis through a/2, with subset sums 0,...,a-1 each once, and the zero exponents supply multiplicity B-1. The extra singleton raises the deepest multiplicity to B. This is the ordinary full carry ladder. In the second ternary family the subset sums are all even values from 0 to a-2, each with eight copies. The singleton adds one, giving precisely nine copies at depth a and eight at each positive even depth <a, with no odd-depth terms. This is an exact two-level carry ladder. For the original coefficient B^-f, add f to every depth.
+
+At B=3 write N=1+2^j for the raw multiplicity. The full ladder has j=t+1, a=2^(j-1)=(N-1)/2; the grouped ladder has j=t+2, a=2^(j-2)=(N-1)/4 and requires j>=3. In all cases
+
+```
+max raw depth >= f + (N-1)/4,
+diameter of raw depths >= (N-1)/4 - 2.                       (2)
+```
+
+The two possible ladder depths and exact multiplicities are stronger than the scalar inequality. For j=1 or2 only the full family is possible. For B>=5 with B-1=2^s, N=1+(B-1)a and a=(N-1)/(B-1), with the exact full ladder. For odd B whose B-1 is not a power of two, no such nontrivial pure reciprocal coefficient exists. This is a genuine obstruction for odd-radix weighted menus, under this particular binomial-branch hypothesis.
+
+### Consequence for high unit fibers in large common stars
+
+Apply §33 to a normalized ternary forest with a unit coefficient attaining above-half raw multiplicity and with n>=8 exceptional nonlinear pivot coordinates. Every raw coefficient is a reciprocal power of three, computed by boundary antichain depth j(x)=sum_(v in boundary(x)) j_v. A unit coefficient has odd raw count (carry reduces count by two). Therefore the extra d-n exterior bits cannot be free in the high witness: all exterior bits of that witness were independently free by the above-half property, so d=n. The two-center star with no central row has even high count 2^(d-1)+2 and is impossible for this unit coefficient. The remaining high star types have exact raw count 2^(d-1)+1; the odd-star factorization in §33 gives precisely one singleton branch and one product of j=d-1 binomials (including the mixed-center binomial when applicable). Thus the maximum primitive boundary-antichain depth
+
+```
+J_ant = max_(antichains C in F) sum_(v in C) j_v
+```
+
+satisfies the new exponential-in-deficiency pressure J_ant>=2^(d-3), and more precisely the high unit coefficient has one of the explicit ladders of depth 2^(d-2) or2^(d-3). The total primitive reciprocal budget J_total=sum_v j_v bounds J_ant from above; any extraction or declared menu with J_total<2^(d-3) therefore rejects these high-star unit candidates. If primitive depths are individually bounded by L on a forest of q nodes then qL<2^(d-3) suffices as well. The common exterior shift does not affect this depth bound. The independent nonzero slope magnitudes in the binomial branch are forced to be the dyadic list in (1), and the singleton depth equals the depth of a least-weight term in that branch (a=b). The conclusion holds for an individual unit coefficient even in a mixed profile, provided it is the above-half witness. It goes beyond §17.133's constant-denominator obstruction, where pure reciprocal coefficients already had no high-half count; here we describe exactly the nonconstant denominator pattern needed to permit such a high count.
+
+These are necessary restrictions for the literal-one normalized quotient extraction with explicitly supplied primitive reciprocal depths. The original intrinsic complexity transfer still requires §17.131 and the bounded-addend normalization. In particular no universal bound relating J_total to C(n), or exclusion of *all* variable-denominator star profiles, is presumed without additional proof. No claim that the depth ladder alone suffices to realize a whole unit-coefficient profile.
+
+**Exact general arithmetic controls.** Independently factored B^a-1 by every permissible binomial factor 1+B^m (including repeated factor2), on all odd B=3..31 and a=1..64, returning all multisets by exact recursive division. All 960 sets agreed exactly with the formulas in (1); 34 solution multisets occurred in this finite range. Replayed all 13 ternary solutions by enumerating their raw binomial terms and adding the singleton, verifying every denominator depth multiplicity of both ladders. This tests general algebraic identities, not any fixed exponent of the integer-complexity conjecture.
+
+```javascript
+console.log((()=>{
+function pow(b,k){return BigInt(b)**BigInt(k)}
+function factorizations(B,a){let N=pow(B,a)-1n,F=[2n];for(let m=1;m<=a;m++){let v=1n+pow(B,m);if(v>N)break;if(N%v===0n)F.push(v)}let M=F.map(v=>{let m=0;while(1n+pow(B,m)!==v)m++;return m}),ret=[];function dfs(n,i,L){if(n===1n){ret.push(L);return}if(i>=F.length||F[i]>n)return;dfs(n,i+1,L);if(n%F[i]===0n)dfs(n/F[i],i,[...L,M[i]])}dfs(N,0,[]);return ret.map(x=>x.join("," )).sort()}
+function expected(B,a){let q=B-1,s=0;while(q%2===0){q/=2;s++}if(q!==1)return [];let t=0,z=a;while(z%2===0){z/=2;t++}if(z!==1)return [];if(B!==3)return [Array(s).fill(0).concat(Array.from({length:t},(_,j)=>2**j)).join(",")];let A=[0,...Array.from({length:t},(_,j)=>2**j)];if(!t)return[A.join(",")];let C=[0,0,0,...Array.from({length:t-1},(_,j)=>2**(j+1))];return [A.join(","),C.join(",")].sort()}
+let checks=0,sols=0,ladders=0;for(let B=3;B<=31;B+=2)for(let a=1;a<=64;a++){let f=factorizations(B,a),e=expected(B,a);if(f.join(";")!==e.join(";"))throw Error(JSON.stringify({B,a,f,e}));checks++;sols+=f.length;if(B===3)for(let m of f){let L=m.split(",").map(Number),H=new Map();for(let x=0;x<1<<L.length;x++){let t=a-L.reduce((s,v,i)=>s+((x>>i&1)?v:0),0);H.set(t,(H.get(t)||0)+1)}H.set(a,(H.get(a)||0)+1);let v=L.filter(x=>x===0).length===3;for(let i=1;i<=a;i++){let q=v?(i%2?0:i===a?9:8):i===a?3:2;if((H.get(i)||0)!==q)throw Error("ladder")}ladders++}}
+return {checks,sols,ladders}
+})());
+```
+
+Open direction: combine the forced depth ladders across different unit coefficients of the same star with the shared denominator slope vector and boundary-antichain geometry. This may constrain or exclude whole high-star unit profiles; the present proof supplies the exact individual pattern and lower bound without assuming that cross-fiber completion.
