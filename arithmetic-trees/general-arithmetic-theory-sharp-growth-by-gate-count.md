@@ -528,3 +528,74 @@ for B=2..5, P=1..7:
         for T=t..C: m[T]=min(m[T],sum(E))
     for T=0..C: assert m[T]==R(B,P,T)
 ```
+
+
+## 14. Logarithmic carry profile and exact large-digit-margin exponent cost (31 December 2026)
+
+**Overlap audit at `0821c44591b701fef65fda9d75ad73e1264a5f80`.** Read THEORY.md, arithmetic-trees/index.md, gate §§10–13, fixed-defect-rank-shells.md, ternary-digits-growth-shells-and-sparse-factors.md, weighted normal-form README (carry-conservation inversion and sharp digit-defect coefficient). The existing §13 solves the general relaxed raw-token problem by a DP polynomial in the *numerical* number of tokens. The following is a strict improvement in the large residual-digit regime: unique optimal carry profile obtained by logarithmically shrinking integer inversion, sharp exact exponent cost, and a polynomial-bit-size evaluation rather than numerical-size DP. It applies to §13's subset lower bounds, not intrinsically to arbitrary literal-one integer complexity.
+
+Use radix B>=2, c=B-1, raw P tokens, total t carries and final digit count d=P-ct>0. Let a_e,d_e,q_e be respectively raw coefficients, final digits (0<=d_e<=c) and elementary carry counts at position e, with incoming q_(e-1), q_(-1)=0. Thus
+
+    a_e=d_e+B q_e-q_(e-1),   sum q_e=t,   sum d_e=d.
+    sum e*a_e = sum e*d_e + c sum e*q_e - t.                (1)
+
+Nonnegative raw coefficients necessarily imply q_e>=floor(q_(e-1)/B) for each e>=1, since d_e<=B-1. Conversely a finitely supported nonnegative integral q satisfying this condition can be realized with full digits c wherever needed. First minimize the carry moment A_B(t)=min sum e*q_e over all such carry sequences of total t, ignoring the residual-digit-count constraint. Define
+
+    L_B(q)=sum_(j>=0) floor(q/B^j)=(Bq-s_B(q))/c,
+    Q_B(t)=max {q>=0 : L_B(q)<=t},
+    r_B(t)=t-Q_B(t).
+
+For a given initial q, L_B(q) is the smallest possible total including its forced decaying tail. Thus Q_B(t) is the maximum feasible first entry (any extra total can be appended in ones, each compatible with the floor constraint). The exact unique minimizing sequence, apart from trailing zeros, is obtained by
+
+    t_0=t; q_i=Q_B(t_i), t_(i+1)=r_B(t_i), until t_i=0.
+    A_B(t)=t_1+t_2+... ;  A_B(0)=0.                         (2)
+
+**Proof of greedy optimality and uniqueness.** A_B(t) is nondecreasing: take any minimizer for t+1 and decrement its first positive entry, which cannot violate its preceding lower bound (all earlier entries zero) and only weakens the following bound. This gives a feasible profile for t with no greater cost. If the first entry of a profile is q, its tail of total r=t-q has cost at least r+A_B(r), by ignoring the initial lower bound imposed on the tail and accounting for the shift of positions. The function r+A_B(r) is strictly increasing in integral r. Since q<=Q_B(t), this is uniquely minimized in q by Q_B(t). For this choice the tail budget r contains the minimal forced tail starting at floor(q/B), that is L_B(floor(q/B))<=r. By induction Q_B(r)>=floor(q/B), so the greedy optimal tail is compatible with the chosen first entry. This attains the lower bound and proves uniqueness inductively. At t=0 the only profile is zero. Formula (2) follows by telescoping the tails.
+
+**Logarithmically shrinking exact recurrence.** For t>0 put q=Q_B(t), delta=t-L_B(q). Then 0<=delta<=nu_B(q+1), where nu_B(n) is the largest integer v with B^v|n (no primality assumption). This is because L_B(q+1)-L_B(q)=1+nu_B(q+1). The number q has at least nu_B(q+1) final digits equal to B-1, so s_B(q)>=c*delta. Consequently
+
+    t-B r_B(t)=s_B(q)-c*delta>=0.
+
+In particular r_B(t)<=floor(t/B), so at most m+1 positive carry positions occur for m=floor(log_B t). Define the nonnegative integer saving K_B(t)=t-c A_B(t). Equations (2) give the exact recurrence
+
+    K_B(0)=0,
+    K_B(t)=t-B r_B(t)+K_B(r_B(t))
+          =s_B(Q_B(t))-c*(t-L_B(Q_B(t)))+K_B(r_B(t)).        (3)
+
+Every term is nonnegative. Since each q_i<=t_i<=t/B^i, it has at most m-i+1 base-B digits, and therefore
+
+    0<=K_B(t)<=c*(m+1)*(m+2)/2.
+
+This logarithmic-square bound need not be sharp for every t; equation (3) is exact. Inversion of L_B uses monotone integer binary search on 0..t, evaluating L_B by digit divisions. Together with the geometric shrink this uses polynomially many bit operations in log(t+1)+log B (for fixed B, O(log^3(t+1)) elementary integer arithmetic steps). It avoids the full numerical-state DP.
+
+**Exact large-margin theorem.** Write J_c(d)=c*q*(q-1)/2+r*q for d=cq+r. For prescribed exact t, (1) implies
+
+    raw moment >= J_c(d)-K_B(t).                            (4)
+
+For t>0 this is attained whenever d>=c*(2+floor(log_B t)); t=0 always attains it. Indeed take the unique packed final digits H_c(d) from §12 and the greedy profile in (2). If h is the number of positive carry positions, h<=floor(log_B t)+1, so the packed digits are c at every position 0..h. For e<=h, set a_e=d_e+Bq_e-q_(e-1); by the floor inequality this is nonnegative. For e>h no carries are active and a_e=d_e. These raw coefficients produce exactly the stipulated profile and digit representation: using incoming q_(e-1) gives d_e+Bq_e, so its quotient and remainder are exactly q_e,d_e. Their total is d+ct=P; their moment attains (4). Both packed final digits and the carry profile are uniquely forced at equality, so the raw multiset is unique. The sufficient margin can also be checked directly from the profile, requiring d_e>=max(0,q_(e-1)-Bq_e) only at its occupied positions.
+
+For an **at-most T** carry budget, assume T>0 and P-cT>=c*(2+floor(log_B T)). Then
+
+    R_B(P,T)=J_c(P-cT)-K_B(T),                              (5)
+
+with a unique minimizing raw multiset and exactly T carries. To prove the latter, every t<=T lies in the sufficient margin of its own fixed-t theorem. Appending one carry at the first free position of the minimizing profile for t-1 is feasible (the trailing incoming constraint is already zero, and floor(1/B)=0). Hence A_B(t)-A_B(t-1)<=h(t-1)<=1+floor(log_B T), with h(0)=0. The change in correction c A_B(t)-t is at most c*h(t-1)-1. But increasing t by one decreases J_c(P-ct) by exactly P-ct, because J_c(d+c)-J_c(d)=d. This exceeds the possible correction increase under the stipulated margin. So the fixed-t optimum strictly decreases up to T. At T=0 use J_c(P).
+
+**Scope and applications.** For fixed radix in the large-margin regime, the exact relaxed moment is quadratic in the residual digit mass, down to an explicitly bounded O(log^2(T+1)) carry saving. It is possible to evaluate (5) directly for enormous *symbolic token cardinalities*, without expanding the represented integers, via the bit-size formula for J and greedy recurrence. For each subset I in §13, insert its own P_I and replicated budget floor(T P_I/P), and use (5) only if its corresponding margin holds, otherwise the exact DP or a valid lower bound. This improves the numerical-size computation of the means g(I) and gives the unique sharp unconstrained multiset; it does not imply that such multisets factor into the requested arithmetic blocks. The margin cannot simply be removed: binary P=4,T=2 gives d=2, formula (5) predicts zero, but true at-most minimum is one by §13. The unique packed-plus-greedy construction fails because digit capacity is unavailable where the incoming carry requires it.
+
+**Executed exact controls.** Compared the greedy recursion to the independent dynamic optimization min_(q>=lower) [t-q+F(t-q,floor(q/B))] for B=2..8, t=0..150: all 1,057 matched. For B=2..16 and t=1,138,...<=99999, all 10,950 checks matched the shrink, nonnegative saving, total carry and logarithmic-square bound. Independently compared (5) to the §13 raw-token DP at B=2..5, T=1..12, residual d equal to the sufficient threshold, threshold+1 and threshold+3: all 144 exact minima matched. Below-margin controls found 60 differences from the unqualified formula, retained as scope checks.
+
+```text
+greedy(B,t):
+    A=0; K=0; profile=[]
+    while t>0:
+        q=binary_search_max(0,t, lambda q: sum_floor_powers(q,B)<=t)
+        r=t-q
+        profile.append(q)
+        A+=r; K+=t-B*r; t=r
+    return A,K,profile
+F(t,lo):
+    if t==0: return 0 if lo==0 else infinity
+    return min(t-q+F(t-q,q//B) for q=max(1,lo)..t)
+# Memoize F. Compare F(t,0) to A; use §13's independent raw-token
+# DP for the large-margin comparisons, not a second copy of (5).
+```
