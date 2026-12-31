@@ -731,3 +731,115 @@ Under the canonical extraction and actual-collision hypotheses of saturated fore
 D >= 20.
 ```
 for every genuinely improving fractional normalized ternary reciprocal witness in the established model. All hypotheses and historical certificates are preserved. The next frontier has allocations (z,d_+)=(11,9),(12,8),(13,7),(14,6), modulo previous rank transfers and any further general structural restrictions. None of these is implicitly solved. This is a stronger general obstruction, not a proof that every unrestricted integer has any particular complexity, and no fixed power-of-two target has been computed.
+
+
+## 13. Catalan congruence staircase and elimination of the eleven-zero lane at every positive rank (31 December 2026)
+
+**Literature synthesis / existing-idea audit at `e52a3d5b364301893893a6b8ad082cb30b04f05d`.** Checked THEORY.md, both topical indexes, §§1–12 here, saturated forest §§42,60–66,69–74,79,82,84–85,89, canonical asymptotic §§17.13,18,20,29,140–148,159,165, state/feasibility §§28–35, structural-divisibility-and-reconstruction, cube-first-collision and sparse-digit chambers. The early diagonal identities through the third lattice slot in §72 and the higher-rank laminar exclusion of §85 are prior. The modulus-staircase proof below is a strict general extension independent of vertex count, and supersedes the need for a five-by-five geometry census on the eleven-zero lane.
+
+**Primary literature comparison.** Altman's [bounded-defect representation theorem](https://arxiv.org/abs/1603.06122) gives finite low-defect polynomial coverings for intrinsic integer complexity. Stanley's [Two poset polytopes](https://math.mit.edu/~rstan/pubs/pubfiles/66.pdf) relates order-ideal geometry, chain and order polytopes, and counting; Fortuin–Kasteleyn–Ginibre [Correlation Inequalities on Some Partially Ordered Sets](https://math.bme.hu/~balint/oktatas/perkolacio/percolation_papers/fortuin_kasteleyn_ginibre.pdf) proves monotone association under log-supermodular lattice weights. These support the conceptual interfaces of the repository's forest/coefficient geometry, not the following arithmetic congruence proof. The Catalan recurrence itself is classical. The new deduction is its appearance as the exact associated-graded law of the symmetric complementary coefficient system, the resulting divisibility obstruction, and rank-independent exclusion of both eleven-zero constants. No outside priority claim.
+
+### 1. Diagonal synchronization window
+
+Let p be an odd prime, h>=2, and A,B be positive normalized one-dimensional reciprocal factors with constants
+```
+alpha=(p^h-1)/p^h, beta=((p-1)p^h+1)/p^(h+1),
+u=p^h-1, v=(p-1)p^h+1.
+```
+Assume all positive coefficients of H=AB are1, all factor coefficients are in [0,1], and the strict reciprocal grids hold: for positive exponent e, x_e=p^(h-1) A_e and y_e=p^h B_e are nonnegative integers bounded by M=p^(h-1), K=p^h. These are the grids of §17.159 for the symmetric constants; the lemma can also be used independently when the grids are given. Let s be the least positive exponent of either factor. Exponents may be arbitrary positive real numbers with finite support. At any occupied output exponent e the exact equation is
+```
+v x_e + u y_e + p sum_(a+b=e, a,b>0) x_a y_b = R=p^(2h).
+```
+When there is no output coefficient, every term on the left is zero. First row x_s=y_s=M. For every e<(h+1)s, put n=floor(e/s). Then
+```
+x_e=y_e, and p^(h-n) divides x_e.                 (1)
+```
+Induct on increasing occupied positive exponents, including zero states for missing coefficients. Each previous cross term has valuation at least 2h-n since floor(a/s)+floor(b/s)<=n. Thus p^(h+1) divides the residual when n<=h. As v+u=p^(h+1), gcd(u,p)=1, the congruence forces y_e−x_e divisible by p^(h+1); the boxes force equality. Dividing the equation by p^(h+1) gives the claimed divisibility. In particular A_e=p B_e throughout this window. This is not a generic-support or lattice-only assertion.
+
+### 2. Exact Catalan coefficients in the graded band algebra
+
+Normalize s=1. For n>=1 and 0<=theta<1 write H_n(theta)=H_(n+theta) and Z_n(theta)=p^(n-1) A_(n+theta), integers wherever (1) holds (for later synchronized bands the fixed grids still make Z_n integral). Put Y=H_1=A_1, with Y(0)=1 and entries 0 or1. Define formal basis E_theta, where multiplying two fractional labels adds their theta values modulo one and inserts factor pX when their sum is >=1:
+```
+E_theta E_phi = E_(theta+phi),                      theta+phi<1;
+              pX E_(theta+phi-1),                  theta+phi>=1.
+Z = sum_(n>=1) X^n sum_theta Z_n(theta) E_theta;
+W = sum_(n>=1) X^n p^(n-1) sum_theta H_n(theta) E_theta.
+```
+This associative ring over any Z/p^k (or rational coefficient ring) simply counts each integer-band carry once; associativity follows because the total floor of a sum of fractional parts is independent of bracketing. Finite support per band suffices for coefficient operations. In a synchronized prefix the product equations are exactly
+```
+Z+Z^2=W.
+```
+The unique formal zero-constant solution is
+```
+Z = sum_(m>=1) (-1)^(m-1) Catalan_(m-1) W^m.        (2)
+```
+This follows by the classical Catalan convolution recurrence (or formal quadratic inversion); coefficient arithmetic is integral, including characteristic p. The equality of actual Z and the formal solution applies through every synchronized band; at the next band their squares already agree because products involve only previous bands.
+
+Modulo p, W=X Y, fractional wraps vanish, and therefore the first h bands have
+```
+Z_n ≡ (-1)^(n-1) Catalan_(n-1) Y^n                  (mod p),
+```
+with products restricted to fractional sum <1 (no wraps). Thus at exact lattice e=ns, the coefficient is the signed Catalan number, not dependent on hidden nonlattice support: only fractional parts all zero can contribute there without wrapping.
+
+For general n=h+r,1<=r<=h, suppose the earlier bands are synchronized. Set q_e=p^(n-2)(U^2)_e where U=A−alpha. This is integral at the next band by the grid bounds and floor inequalities. A term with m W factors in (2) at band n carries at least p^(n-m): any choice above W's first band and any fractional wrap raises the band and pays one p per step. Consequently if
+```
+p^(j+1) divides Catalan_(h+j),   j=0,...,r-2,       (3)
+```
+the entire contribution from m<n vanishes modulo p^r. The term m=n has no wraps or higher W inputs. W itself has coefficient divisible by p^r in band n. Therefore the square coefficient obeys
+```
+q_(n+theta) ≡ (-1)^(n-2) Catalan_(n-1) (Y^n)_theta (mod p^r).
+                                                            (4)
+```
+Here Y^n uses only the nonwrapped fractional convolution. In particular on the lattice q_ns≡(-1)^(n-2)Catalan_(n-1) mod p^r. The formula does not assume that the next band is synchronized.
+
+### 3. Box obstruction and the Catalan staircase
+
+At band n=h+r, assuming synchronization in preceding bands, put a=2h-n+1>=1. The cross term in the scaled product is p^a q_e, so y_e−x_e is divisible by p^a. Write y_e−x_e=p^a j. At any occupied output the exact equation divided by p^a gives
+```
+u j + p^r x_e = p^(n-1)-q_e.
+```
+Because r<=h, u≡−1 mod p^r, so j≡q_e mod p^r. Its permissible range is j in [0,1] if r=1, and [-p^(r-2),p^(r-1)] if r>=2. The range has width <p^r. The zero-output case has no cross and both coefficients zero; it cannot invalidate an obstruction with nonzero q residue.
+
+It follows inductively that (3) ensures synchronization through band h+r−1: at each step the relevant Catalan congruence (4) is zero and the only allowed j=0. At band h+r itself the same condition with j=r−1 advances synchronization one band farther, up to r=h. If the lattice residue in (4) lacks a representative in the permitted box, NO realization exists, for any positive rank. When the only possible j=p^(r−1), necessarily x=0,y=K (a B-exclusive unit, not assumed leading). In that case the product equation gives U²_e=p^(1-h), hence exactly q_e=p^(r−1). Define least residues
+```
+b_i = ((-1)^(i-1) Catalan_(i-1)) mod p in {0,...,p-1};
+L_n = sum_(i=1)^(n-1) b_i b_(n-i).
+```
+For synchronized earlier integer positions, nonnegativity and the preceding mod-p law give q_ns>=L_n, since every lattice pair contributes Z_i(0)Z_(n-i)(0), and other pairs are nonnegative. Thus L_n>p^(r−1) excludes a forced B-exclusive unit. These are general closed tests needing only Catalan residues, not explicit support geometry, factorization or computation of any integer endpoint.
+
+### 4. First extension is obligatory at every odd prime
+
+For odd prime p, one can sharpen the first r=1 test: every valid pair necessarily has p | Catalan_h. Suppose otherwise. At e=(h+1)s the outgoing q residue from (4) is nonzero, hence j=1 must hold, a B-exclusive unit. Before this band all A terms are synchronized; q=p^(h-1)U²_e=1 is a sum of positive integers (one term per ordered support pair, each in multiples of the same unit). There must be exactly one ordered pair. It must be diagonal, so e=2r0 and A_(r0)^2=p^(1-h). If h even, the square root is not rational (p odd prime); contradiction. For h odd it remains possible only if every distinct integer lattice pair i+j=h+1 has at least one zero Catalan residue and Catalan_h≡1 mod p.
+
+In fact these conditions are impossible for odd prime p. Here is a short digit proof; it uses factorial valuations and Lucas congruence, which follows by coefficient comparison in (1+X)^p≡1+X^p mod p. The valuation of Catalan_n=binom(2n,n)/(n+1) is the number of base-p carries in n+n minus the number of trailing p-1 digits of n (the factorial valuation formula is obtained by counting multiples of p^k). Thus nonzero residue iff after a trailing block of t digits p-1, the next digit is at most (p-3)/2 if t>0 and all higher digits <=(p-1)/2; if t=0 all digits <=(p-1)/2.
+
+For our odd h:
+- If t=0, h−1 has nonzero Catalan residue as well. Decrementing a nonzero final digit preserves the half-digit bound; if trailing zeros borrow, the new trailing p-1 block ends at a decremented digit <=(p-3)/2. Then i=1,j=h is a distinct lattice pair with both coefficients positive by (2), contradiction.
+- If t>0, write h=p^t q+p^t−1, q odd and >=1. If q>1, a=p^t−1 and b=p^t q−1 both have nonzero Catalan residues by the same digit test, and a+b=h−1, a!=b. Indeed for b the predecessor q−1 either reduces its final nonzero digit or borrows through zeros, leaving the required decremented half-digit. Taking i=a+1,j=b+1 is again a forbidden distinct pair.
+- If q=1, h=2p^t−1. Lucas gives binom(2h,h)≡0, binom(2h,h+1)≡3 mod p (the low digits of h+1 are zero and the high digit comparison is 3 choose2). Hence Catalan_h≡−3 mod p by the difference of adjacent binomials, not1 for any odd prime. For p=3 this is already zero, contrary to assumption.
+
+This completely proves the obligatory first extension and synchronization through e<(h+2)s for any surviving odd-prime symmetric pair. It requires neither a finite topology bound nor a restriction to power-of-s exponents.
+
+### 5. Consequences for ternary symmetric families and the whole eleven-zero lane
+
+At p=3,h=5 or6, Catalan_5=42, Catalan_6=132, Catalan_7=429. The first staircase step forces synchronization through band h+1. At r=2, lattice residue q_(h+2)s mod9 is negative132≡3 for h5, positive429≡6 for h6. The allowed j range is [-1,3]. For h6 residue6 has no representative. For h5 residue3 forces the B-exclusive unit, q=3. But L_7=12>3 (even the pair of 3s and4s alone pays 4>3, since A3s>=2/9,A4s>=1/27). Contradiction. This eliminates BOTH symmetric families of §72 without any bound on positive vertices, in every one-dimensional normalized reciprocal realization.
+
+The same staircase gives a compact uniform filter on larger symmetric lists from §§82,11 here. For h=5..33 ternary only h=7,15,25 survive these particular necessary tests. For h=5,17,20,32 the r2 B-exclusive residue violates the lattice lower bound; h6,16,18,19,21,33 fail the r2 box; h14,23,24 fail the r3 box; h22 has r3 B-exclusive residue9 but L_25=12>9. The remaining h with Catalan_h nonzero fail §4. The r3 cases first satisfy Catalan_h≡0 mod3 and Catalan_(h+1)≡0 mod9, so all earlier bands are synchronized as required. The three remaining depths are **not** claimed realizable or excluded here; they retain exact next-state constraints (h7 and25: r2,j=1 at (h+2)s; h15: r3,j=-3 at (h+3)s). This is a substantial rank-independent shortening of the old symmetric families.
+
+Moreover, saturated forest §84 identifies the only potentially nonreplaceable z=11 binary constant families as precisely h5,6, with all higher arities excluded by §69 and the formerly remaining L6 pure cases closed by §79's exact price. For a higher-dimensional realization, restrict to one common extreme origin ray of the Newton cone (homothety §17.159 and menu-preserving face restriction state §30). Both factors have positive support on the ray, retain constants and coefficient grids, and all positive output coefficients there are1. Thus the new one-dimensional contradiction applies at ANY positive rank. Together with the prior ten-zero barrier this proves
+```
+z >= 12
+```
+for genuinely improving fractional normalized ternary witnesses. In particular the whole rank-twenty equality allocation (11,9) is now closed; the current remaining D=20 frontier is (12,8),(13,7),(14,6), still with overall D>=20. This sharpens the number of zero vertices independently of the collision rank. It is not an unrestricted intrinsic integer-complexity claim.
+
+### 6. General degree and support consequences for unclosed symmetric families
+
+Whenever the diagonal window extends through band n, leading coefficient1 on B is impossible in that window, since its positive coefficients are A_e/p. Newton homothety gives deg B/deg A=(h+1)/h, yielding deg B>= (n+1)s, deg A>=h(n+1)s/(h+1). In particular n=h+1 (universal odd-prime extension) gives deg B>=(h+2)s. At every earlier A unit position e, the cross in H_e must vanish, so e cannot be a sum of two earlier positive A support positions (B shares them). Any such positive raw ideal spans only one root component, by decomposition into disjoint nonempty component ideals. If the A monic top lies within this synchronized window, A must therefore be connected. This is a further exact shape constraint for the surviving higher-rank families, not a sufficient realization criterion.
+
+### 7. Exact controls and replay scope
+
+Random exact coefficient-path controls B=2..8,h=2..8,s=1..5,100 paths per tuple (24,500), 358,534 successful row placements before contradiction or cutoff. All342,864 early-window valuation/synchronization checks and269,364 leading Catalan residues matched; 15,670 next-strip cross residues matched, including 8,037 obligatory odd-radix synchronized checks. All34 actual exclusive-unit next-strip occurrences were binary h3, and every one was a single diagonal cross. For replay at each coefficient grid position, if earlier cross is zero optionally choose absent (otherwise require unit H), solve the exact bounded pair via modular inverse and compare scaled residues. These are relaxed polynomial coefficient paths, not supplied-tree witnesses.
+
+Independently enumerate **all** exact early support choices for ternary h5,6 on integer grids s=1..7 through (h+2)s. There are468,117 feasible prefix branch placements before the last lattice comparison, 17,700 complete h5 prefixes and31,868 h6 prefixes; all49,568 fail at the predicted lattice position, with verified cross residue modulo9 of3 and6 respectively. No sampled rational geometry is used in the proof.
+
+Catalan digit valuation and the predecessor/split/special-case proof checked for odd primes3,5,7,11,13,17,19,23,29,31 and h2..2000:19,990 controls (15,122 mandatory synchronization,4,868 first-window obstructions), all matched. Exact extension tests for seventeen ternary symmetric h values with Catalan_h divisible3 (5,6,7,14,15,16,17,18,19,20,21,22,23,24,25,32,33), s=1..3, verify (4) and the difference equation at the first failed Catalan divisibility step. All3062 complete prefixes matched the residue and in these small grids failed, including small-grid examples for the three unresolved h values. These finite-grid failures are **not** asserted as global exclusions for h7,15,25; only the stated box and lattice lower-bound proofs justify unbounded exclusions. No fixed numerical integer-complexity target is evaluated.
