@@ -5114,3 +5114,81 @@ A_(s+t)/A_t = A_(3s)/A_(2s).
 All displayed denominators positive. The left side is (1/3)/(1/3)=1, the right is 1/(1/3)=3. This contradicts the exact laminar root-profile factorization. Hence every remaining length-three pair is excluded at positive rank six.
 
 **Frontier.** At actual collision rank18, z=12,d_+=6, all modes except binary outer length2 have been excluded. The global D>=18 theorem still holds, and the only remaining obligation for D>=19 is the twelve-zero binary L2 mode. No claim is yet made that this obligation is empty.
+
+
+## 83. Complete twelve-zero binary length-two exclusion at positive rank six and global collision rank nineteen (31 December 2026)
+
+**Weighted/general synthesis / overlap audit at `75290212311e01c7496ca695da329cb1ebe0365d`.** Checked current THEORY.md, both topical indexes, canonical asymptotic §§17.2–4,13,18,140–148,159,165,168, this packet §§60–82, general-tree-state-and-feasibility §§28–33, structural-divisibility-and-reconstruction and weighted normal form. The eleven-zero L2 exclusion §73, sharp six-zero and joint parity menus of state §33, exact price recurrence §71, and the rank-six nonlattice LSM screen §80 are prior. The following strict extension resolves the last remaining actual rank18 mode, proving the necessary global barrier **D>=19** in the canonical normalized reciprocal witness model. It uses direct finite reciprocal-shape inversion instead of unrestricted factorization; neither this result nor earlier barriers assert unrestricted intrinsic integer complexity equality.
+
+Let L=2 and total zero budget12. The reduced constant is c=a/3^d=1-3^-j-3^-d,1<=j<=d, a=3^d-3^(d-j)-1. Pure product is already excluded by §17.141; otherwise c>=5/9 and both factors strict subunit, >c, with pairwise coprime odd reduced numerators. The maximal active allocations (2,8),(3,7),(4,6),(5,5) have raw product caps387,325,297,289 respectively. Hence d<=194. The canonical small total depths <=3 are already treated by §§17.3–4, so assume d>=4.
+
+For every direct constant-family enumeration below, write alpha=u/3^h, beta=v/3^k, k=d-h; require u<3^h, u prime to3, alpha>c, exact divisibility v=a/u, gcd(u,v)=1, beta<1, beta>c, and the indicated other-factor digit/value menu. The product mass bound s3(a)<=raw(alpha)*raw(beta) is also checked when using a joint menu. Use R=3^(d-1), positive first row L(R)=(x,y), second row L(R-3xy), with bounded unique states L as in §71. All arithmetic is exact; no large numerator factorizations are needed in the large-depth direct families.
+
+### Small active-budget factor (size <=3)
+
+The argument of §73 requires j=1 and alpha=2/3+3^-h,h>=2, because odd size<=3 has cap7/9, and d>=4 gives c>=53/81. Use d<=194, h<d, u=2*3^(h-1)+1. For this screen allow alpha raw5 and complementary raw129 with value<=1 (relaxation including both possible small budget sizes). Exact counts:
+```
+candidate alpha/depth pairs 18527; coprime divisibilities 38;
+joint price 26; first 13; second 5.
+```
+Four second rows are classified as follows:
+```
+d    h,k     u,v                                        result
+5    2,3     7,23                                      prior §17.13
+47   2,45    7,2532268034186428884551                   lattice failure index5
+77   2,75    7,521371532325735179245443422244738263     lattice failure index5
+86   5,81    163,440706080339706249887217424296333022295 lattice failure index3
+```
+In the three noncanonical cases L(R-6xy) is empty, and the exact recurrence yields impossible positive-cross residuals respectively 4523489212255557470154, 145054637065219116924596503981459875, 18723489633543484811512183851960766459779. For reproduction use the generic row recurrence below.
+
+The last row d119 has h=2,k=117,u=7,v=57047946029029562235339042206654128245443670715487336711. Its complementary numerator has digit mass119. Odd size<=7 gives raw cap65. In size8, any root shape other than the star on seven singleton children has some child size r>=2. Its raw bound 1+2^(r-1) <=(3/4)2^r reduces the root raw cap to 1+(3/4)2^7=97. Thus the large numerator must use the raw129 star with seven one-zero factors. Its value <=1/3+(2/3)^7<5/9, contradicting beta>c. This correlated raw/value exclusion does not assume the independent extrema are attained by the same shape.
+
+### Odd four-zero factor (other budget <=6)
+
+Now j<=2 because alpha<=25/27, and j>=3 would give c>=25/27. The complete classification identifying alpha's raw5/raw7 families in §73 remains valid: raw9 with three one-zero children has cap17/27<53/81. At j2, alpha>71/81 forces the five-token chain alpha=8/9+3^-h,h>=3. Use raw cap5*33, d<=83, u=8*3^(h-2)+1. With the sharp joint odd-six menu from state §33 the counts (alpha/depth,divisibilities,price,first,second) are (3240,12,2,0,0). Hence j2 closes.
+
+At j1 the raw7 families (besides the smaller-budget family already closed) are alpha=55/81,19/27,7/9+2/3^h,h>=3; raw5 chains are alpha=2/3+3^-i+3^-j'+3^-h, 2<=i<=j'<=h, not all equal. The deepest h is reduced denominator depth; all three equal carry into the size-two family or the forbidden unit. Use d<=116 for raw7, d<=83 for raw5, and the exact same state §33 joint menu (raw/value), respecting s3(a)<=raw(alpha)*raw(beta):
+```
+raw7: 6666,19,5,4,2
+raw5: 1926180,16,6,5,4.
+```
+Raw7 second rows are (d,h,k;u,v)=(5,3,2;23,7),(16,3,13;23,1247731); raw5 has those two and (18,3,15;25,10331213),(20,5,15;167,13919299). The first is canonical §17.13. The second has no nonlattice row and next lattice residual4987386 impossible. For (3,15;25,10331213), exact projected min-price §71 with parity raw cap §17.147 gives mu(25,3)=4, and no price<=6 for 10331213/3^15 (98 rooted,313 forest,215 divisor-list entries; all factorizations completed under checked guard). Thus the latter cannot occur at total active budget ten. This leaves only (5,15;167,13919299), to be resolved below at positive rank six.
+
+### Both factors five active zeros: complete high-value reciprocal shapes
+
+Odd size5 permits raw counts7,9,11,13,17; the last has four singleton children and cap43/81<5/9, so is unavailable. All other root shape caps and forms are as follows. Write b for a primitive reciprocal, p for a possible aggregate reciprocal scale <=1, x for an inner subtree constant, and y,z for one-zero constants. We require alpha>c>=53/81 throughout.
+
+**Raw13 (child sizes2,1,1):** alpha=b+p*x*y*z. Necessarily b=1/3, p=1, y=z=2/3: b<=1/9 gives <=5/9; p<=1/3 or either y,z<=4/9 gives insufficient product. Then x>13/18, hence the three-token x is1 or7/9, so alpha=7/9 or55/81.
+
+**Raw11 (child odd-three fork and one-zero):** alpha=b+p*x*y. Since x<=7/9, y<=2/3, require b=1/3,p=1. y<=10/27 gives insufficient product. y=4/9 requires x=7/9, giving55/81. If y=2/3 then x>13/27. Its fork has x=b_x+p_x*y_1*y_2. For b_x<=1/9 or p_x<1 the only possible high case is b_x=1/9,p_x=1,y_1=y_2=2/3 (a smaller child would give <=11/27; b_x<=1/27 with both max yields alpha<=53/81). This gives alpha=19/27. Otherwise b_x=1/3,p_x=1, y_1*y_2>4/27; both y_i must contain a third, so y_i=1/3+3^-r_i. If both r_i>=3 the product <=(10/27)^2<4/27. Hence the direct family, including all possible high profiles, is
+```
+alpha=5/9+(2/3)(1/3+3^-i)(1/3+3^-j'), 1<=i<=2, j'>=i.
+```
+
+**Raw9 (child even-three chain and one-zero):** x is a four-token sum with cap8/9. If b<=1/9 then require p=1,y=2/3 and x>22/27, hence x=8/9. Only b=1/9 can give alpha>53/81; it gives19/27. If b=1/3 require p=1. A one-zero y below10/27 is <=28/81 or <=2/9 and gives insufficient product. For y=10/27, x>13/15 forces8/9; alpha=161/243. For y4/9, x>13/18 forces two thirds, x=2/3+3^-i+3^-j', i,j'>=2. For y2/3, x>13/27 forces either two thirds as just displayed or one third and at least one ninth, x=1/3+1/9+3^-i+3^-j', i,j'>=2. Include alpha=1/3+yx from these three families, retaining only strict subunit and high enough. At j2 the stronger c>=71/81 forces y=2/3,x=8/9,b=1/3,p=1, hence alpha=25/27; raw11 and13 excluded by their caps23/27,7/9. At j3, c>=77/81>25/27, so only raw7 can occur. j>=4 impossible by the strict size-five cap79/81.
+
+**Raw7 (unary above even-four):** a seven-token sum. If both factors raw7, total raw cap49 gives d<=25. For one raw7 and one higher raw count, the other factor is already parametrized above. The high families (raw9/11/13) with other raw cap <=13 have d<=85 by the product digit identity. Run the direct test for all parametrized alpha at j1 and j2 with the joint other-factor menu, retaining only strict alpha>c. At j1 enumerate the fixed constants and displayed products with all exponents up to d-3 for raw9/11's variable parts (the denominator depths of the product terms are h_x+1 or h_x+2, or i+j'+1, their exact reduced depths computed before testing). This upper loop bound is safe: for raw9 with y=2/3, the only way deepest x-depth d-2 can yield reduced alpha-depth d-2 or less is carry of at least three deepest terms, impossible for the two variable tokens i,j'>=2 except x's all three identical ninths, already included at tiny depth; the term y=2/3 itself adds one to denominator depth, with no 3-divisibility in its numerator. For raw11 with both factors two-token constants, deepest product numerator prime to3, hence alpha depth i+j'+1<d with each i,j'<=d-3 for other factor depth>=2. The loops also include one extra borderline h before value checking, not an omission. Deduplicate identical numerator, depth and raw count before exact divisibility. For both raw7, directly factor the small a at d<=25,j<=3, assign whole prime powers into two nonempty coprime groups, sort, enumerate both depth compositions and require both digit masses <=7, value <=79/81, product digit cap49. Such inputs are within the proved primality guard of §71; exact products verified.
+
+Measured counts (candidate alpha/depth,coprime divisibilities,joint price,first,second):
+```
+direct higher-raw: 102327,53,4,4,4 (duplicates across shape classes)
+both raw7:              1, 1,1,1,1 (after individual raw7/value caps)
+```
+The complete deduplicated second-row list across both enumerations is (d,h,k;u,v)=(5,2,3;7,23),(16,3,13;23,1247731), the same two already excluded above. To verify the direct formulas mechanically: raw11 product family denominator i+j'+1 and numerator 5*3^(i+j'-1)+2*(3^(i-1)+1)*(3^(j'-1)+1); raw9 four-token x numerator 2*3^(h-1)+3^(h-i)+1 or 3^(h-1)+3^(h-2)+3^(h-i)+1, for 2<=i<=h, then add the outer primitive and multiply by y4/9 or2/3 as specified. Raw13 and fixed constants as above. At j2 include25/27 only. All rational values reduced exactly before comparing. This resolves size5+5.
+
+### Last rank-six row and global rank theorem
+
+For (5,15;167,13919299) the scaled first row is (47,3042242), second (31,1807228), and nonlattice row (15,572214). If support is lattice-only then next forced failure at index4 has residual485283621 with positive cross. Otherwise earliest nonmultiple t>s gives the first row at t, and gap row at s+t by §80. All four slots s,2s,t,s+t are strictly positive, both gap coefficients strictly below the leading unit. Thus each factor needs at least five positive positions, and at rank six the partition is 3+4. The necessary small-factor LSM inequality of §80 fails on either factor:
+```
+167*15-3*47^2 = -4122;
+13919299*572214-3*3042242^2 = -19800891401706.
+```
+Contradiction. This closes L2 at twelve zeros and positive rank six, independently of its residual unlabelled shape.
+
+All lattice checks above use L(R-3 sum_(i<n)x_i y_(n-i)) with exact modular inversion and integer coefficient box, and use empty L(R-6xy) to establish lattice-only support unless a nonlattice case is explicitly treated. Every impossibility is at positive cross. Only the final rank-six row required the positive-skeleton restriction.
+
+Combining §§73–74 and §§75–82 with this theorem, actual D=z+d_+, z>=11, d_+>=6, previously D>=18. At D=18 the two possible allocations are (11,7),(12,6). The entire first is excluded by §74. For the second, §63 rules out planar and higher dimension, §64 limits to binary or triple arity, §§75–78 remove all triple branches, §§79–82 remove binary L>=3, and the present section removes binary L2. Therefore
+```
+D >= 19.
+```
+This is a necessary actual collision-rank barrier for genuinely improving fractional ternary reciprocal-tree witnesses under canonical extraction §§39–60, **not** an intrinsic lower bound for every positive integer or a solution of the unrestricted conjecture. The equality frontier moves to (z,d_+)=(11,8),(12,7),(13,6), subject to prior proofs and any further rank transfers. No prior numerical certificate is modified.
