@@ -1752,3 +1752,82 @@ G8 A,A                        170               247            1151091          
 Every residual cap fails, even with the selected list value lower/upper checks relaxed beyond their preliminary necessary bounds. Thus none reaches first coefficient rows. The quotient-based reconstruction achieves complete coverage without large-number factoring.
 
 **Global frontier consequence.** All nine higher-even L3 allocations are excluded. With §25 and §§17–24 this proves complete **fourteen-zero triple exclusion**, in fact independently of positive-vertex rank for these scalar branches. At equality (14,6) only one-dimensional binary branches remain by saturated forest §§63–64. Global D>=20 still holds; D>=21 requires closing fourteen-zero binary cases. All prior proofs preserved.
+
+
+## 27. Complete fourteen-zero long binary closure at positive rank six (31 December 2026)
+
+**Exact structural algorithm / existing-idea audit at `c398cdb8044af01ad62c1a7b5aba0392c59c039a`.** Checked THEORY.md, both topical indexes, §§1–26 here, saturated forest §§63–64,71,79–83, canonical asymptotic §§17.13,18,20,26,29,148,159,165, and state/feasibility §§32–36. Section 7 closes L>=7 at thirteen zeros, §26 leaves binary at fourteen zeros. The strict extension combines the canonical-mass-conditioned caps from §§23–24,26, exact binary product interval §20, the projected constant-price recurrence (§71), the refined overlap criterion §8 and explicit smaller-side geometry (§80). Existing symmetric denominator theorems are referenced rather than claimed new. No fixed complexity endpoint.
+
+### 1. Uniform exact scalar census at outer lengths L7..13
+
+At total zero budget14, active budget m=14−L, parity: two odd numerators for even L, one odd and one even for odd L. Canonical odd pure value cap1/3 (mass1); at most one pure branch because two such constants fail first-sum. Odd nonpure active minimum2, even nonpure minimum1 or3 for more than the two-token state. Use all budget-compatible pairs (including dominated smaller budgets), exact canonical mass caps from §§23–24 and even refinements §26; for O6 masses25,27,29,31,33 the safe greedy depth-budget caps are respectively31/81,30/81,30/81,29/81,28/81 from the §24 calculation (no longer exclude mass>=25 in the binary case). For L>=14 no positive budget to obtain a first-sum feasible pair.
+
+For each cap pair A,B with A+B>=1, the necessary product interval is [min(A(1−A),B(1−B)),AB] by §20. Canonical mass product bounds d<=floor((M+L−1)/2). Enumerate every b=3^d−a of allowed canonical mass<=L, parity L, units nonzero. Screen some exact mass menu's product interval and digit bound; factor a into verified prime powers, allocate wholly to one of two bins (allow numerator1), sort u<=v, and consider each positive depth assignment in which excess over minimal strict-subunit depths goes to at most one factor (otherwise both <=1/3, contradicting sum>=1). For numerator1 the minimum depth is1. Apply exact canonical masses/value caps, first-sum, first and second bounded coefficient rows. All a<3^36; prime threshold far above this. Counts:
+```
+L   Dmax  complements   allocations  cap/depth  first-sum    first   second
+7    36    190223        1332373        60750     45631       36340    10700
+8    17     55445         154997        11529      5879        4669      908
+9    13     12600          49571         2955      1688        1387      677
+10    9      2255           4134          225        99          65       46
+11    8       432           1226           97        56          48       28
+12    7         6              7            6         5           5        5
+13    7         1              1            1         1           1        1
+```
+To replay efficiently use interval-pruned descending ternary digit recursion as §20. Every factor product and divisor checked.
+
+### 2. Exact canonical and overlap screens
+
+For each second row use previously complete classes min depth1/max<=15 (§17.26), min depth2/max<=6 (§§17.13–16,29), equal depths (common leading contribution forces sum of constants=1, directly replaceable), symmetric (3,4;u+v=81) (§17.20). For the remainder test the unique bounded row L(R−6xy). If empty, lattice-only by §17.18; the exact recurrence at ns either produces a positive-cross contradiction or a renewal gap. Counts:
+```
+L    prior depth  equal depth  symmetric  lattice fail  gap  nonlattice
+7       3729           29          12        6653        1       276
+8        711            2           0         161        0        34
+9        629           12           1          34        0         1
+10        43            0           0           3        0         0
+11        27            0           0           1        0         0
+12         5            0           0           0        0         0
+13         1            0           0           0        0         0
+```
+No truncations or unclassified lattice states. The L7 renewal row (h,k;u,v)=(3,6;8,577), initial rows(9,171),(0,243),(0,0), has cross zero at 4s. Any subsequent first occupied t>=4s would have first row and force the impossible L(R−6xy) at s+t, as §79. Thus first factor binomial. Every canonical replacement is valid at z14>=r7 by §64.
+
+At L7 apply §8's sharper first-nonmultiple test: write (x,y),(X,Y) for first/second rows, (a,b)=L(R−6xy); set C=xb+ya+xY+yX. The necessary residual is R−3(C+mxy), m>=0 with C+mxy<=R/3. If all bounded rows empty, lattice-only then test its exact positive-cross recurrence. This eliminates214 of276 nonlattice states (all fail), leaving62. No gap or truncation.
+
+Use exact constant-price projection A/F of §71 on the 62 L7 and35 L8–9 remaining pair states. A(z,u,h) tries primitive depth1..h+floor((1+2^(z−1)−s3(u))/2), subtracts and reduces positive residual, then F(z−1,residual). F multiplies smaller active budget states across every divisor of reduced numerator and every depth partition, or a single rooted factor with reciprocal scale. Unit/pure exit price0. Test mu(u,h)+mu(v,k)<=14−L. All divisor products checked, finite prime tests guarded; **no guard or timeout counted as rejection**. L7 53 reject,9 retain (19691 rooted,19440 forest,16369 divisor-cache states). L8–9 30 reject,5 retain (1839 rooted,1658 forest,1329 divisor-list states).
+
+All five L8–9 retained profiles close by the same §8 overlap test; table includes signed room R/3−C, step xy, and forced lattice failure:
+```
+L   h,k  u,v      C    room  step  failure n,residual
+8   3,5  13,217   432   297   162    4,111
+8   3,5  13,191   432   297   324    3,1107
+8   3,5   1,241   432   297   162    3,1431
+8   3,5   1,239   432   297   324    3,1107
+9   3,5  20,163   432   297   324    3,1107
+```
+No bounded row for m=0,1 when step162 or m=0 when step324. Positive endpoint contributions guarantee each recorded lattice failure. Thus L>=8 completely gone.
+
+### 3. Final nine L7 profiles and rank-six geometry
+
+Six retained profiles have depths4,5 and numerator sum243: (80,163),(55,188),(53,190),(29,214),(28,215),(19,224). The **complete** universal symmetric theorem §17.148 excludes all such numerators independently of degree or cost; no new assumption made.
+
+Remaining profiles:
+```
+h,k   u,v       first row     second row    overlap row     price    lattice failure
+3,5   2,241       9,9          8,8           7,7            1,6        4,888
+4,6   28,673     27,54        21,42         15,30           1,6        3,12879
+5,6   121,650    78,69        58,43         38,17           3,4        3,36981
+```
+All have positive-cross lattice failure; hence any realization has first nonmultiple t>s, first-state entries at t, and the indicated overlap-state entries at s+t. The four distinct positive positions s,2s,t,s+t are mandatory for BOTH factors, and the overlap coefficients are nonunit, forcing at least five positive occupied slots. At r=7 each side has at least three vertices (two vertices cannot supply five slots), so partition3+4. The smaller-vertex three-node side must be antichain or two-chain plus isolated singleton. By the exact raw LSM argument in §80, both of these satisfy C0*C_(s+t)>=C_s*C_t: for the antichain both s,t are singleton root atoms (sum over disjoint root pairs); for the chain+singleton the five distinct slots imply roots s,t and the remaining chain slot2s. The latter side has degree <=2s+t (or <=3s when the other root is lattice; §80 covers both possibilities). The signed tests u_i*(overlap_i)−3*(first_i)^2 are:
+```
+2,241       -229,1444
+28,673      -1767,11442
+121,650     -13654,-3233
+```
+Thus the last profile fails in either orientation. This repeats the same LSM exclusion recorded for that profile in §80, so no new claim for it.
+
+In the first two, the larger-depth factor B must be the three-vertex child. The shorter A has degree>(s+t) by its nonunit overlap coefficient. Newton homothety gives degA/degB=3/5 or2/3. If B is a two-chain plus singleton, its degree <=max(3s,2s+t); since t>s, multiplying either by these ratios gives <s+t (for 3s the larger ratio2/3 gives2s<s+t). Impossible. Thus B has antichain-three positive roots, two weights s,t; the mandatory 2s slot requires the third root weight s or2s. If it equals s then degB=2s+t yields the same contradiction. Therefore B weights s,t,2s, degree3s+t and common generated monoid generated by s,t (by §17.165).
+
+For ratio3/5, degA=(3/5)(3s+t)>s+t implies t<2s and degA<3s. The only monoid point strictly between s+t and3s is 2t (if present below3s), so degA=2t and t=9s/7. At 2t the product receives B0*A_(2t)+B_t*A_t. Here B0=241/243, A_t=1, B_t=9/81, A_(2t)=1; their sum >1. Contradiction. This extends the same geometric proof of §80 to its new constant pair.
+
+For ratio2/3, degA=2s+(2/3)t>s+t gives s<t<3s. This endpoint belongs to monoid <s,t>. Write degA/s=m+n(t/s), integers m,n>=0. Since degA/t<8/3, n=0,1,2. Let lambda=t/s. Then lambda=(2−m)/(n−2/3). For n=0 the only lambda in (1,3) is3/2 (m3); n1 has no value in that interval; n2 only lambda3/2 (m0). Thus t=3s/2 and degA=3s=2t. Then B0=673/729, B_t=54/243=2/9, A_t=1 and A_(2t)=1; the two contributions at2t sum835/729>1. Contradiction.
+
+**Frontier.** Every fourteen-zero binary L>=7 is impossible or weak-budget replaceable at local positive rank six. By §26 all triples are excluded. Thus at rank20 only binary lengths L=2,3,4,5,6 remain. Global D>=20 unchanged. All scalar/geometry arguments are generic, not fixed-target solving.
