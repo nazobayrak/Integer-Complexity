@@ -4642,3 +4642,32 @@ for d in 3..42:
 For row(A,u,h,R,lo), reject negative R. At most one ui<=3^(hi-1) by the first-sum cap (if two constants <=1/3, pair sum<7/9). For every other i solve xi=(R*(A/ui)^(-1)) mod ui, choose the least nonnegative representative, and reject unless lo<=xi<=3^(hi-1)<ui. Subtract these contributions. If one variable remains it is fixed by exact division; otherwise residual must vanish. This is valid for both rows, even when second-row support is absent in some factors. Measured counts [9842,7,7,1,0]. The complement count is 2d-2 at each depth d=3..42. All seven explicit candidate rows and the lone first row were inspected separately.
 
 **Frontier.** With §75 this leaves only L3 or L5 for arity three at twelve zeros (L3 all-active; L5 pure/all-active); binary modes are unchanged. Global D>=18 remains the proved necessary rank. The finite census is a general structural theorem about the normalized ternary grammar and not fixed-exponent solving or an intrinsic integer-complexity lower bound outside the stated model.
+
+
+## 77. Complete twelve-zero length-five triple exclusion (31 December 2026)
+
+**Literal-one synthesis / overlap audit at `3dc547a9eeafb67156addf9391db1284aaf7c92d`.** Read THEORY.md, both topical indexes, canonical asymptotic §§17.140–148,159,165, this packet §§60–76, state/feasibility §§28–32, sparse-digit chambers, fixed-defect rank shells and ranked-residue windows. The eleven-zero length-five census (§68) and twelve-zero L4 exclusion (§76) are prior results, not proofs of L5 at twelve zeros. The following strict extension completes that mode, leaving only L3 at arity three. It is an exact general grammar exclusion with no fixed endpoint solving; compare Altman's bounded-defect representation (https://arxiv.org/abs/1603.06122) for the distinction between a supplied normalized reciprocal grammar and all intrinsic low-defect expressions.
+
+**Theorem.** No normalized ternary three-factor almost-unit branch preceded by five unary zero roots has total zero budget <=12, regardless of its positive-skeleton shape.
+
+Proof: put c=a/3^d=1-sum_(j=1)^5 3^(-r_j), in lowest terms, with factors c_i=u_i/3^(h_i). Product numerator a is even, exactly one factor has even numerator, positive depths sum d, numerators are pairwise coprime. All factors strict subunit, common least positive exponent, and positive coefficients integral on the corresponding Newton grid as in §§17.141,159,165. Available active-zero budget is seven.
+
+If a pure reciprocal factor has constant gamma, group the other two into D. Every coefficient of D is <=1 by multiplication with the leading term of the pure factor; first row entails D0>=1-gamma. Gamma<=1/9 is impossible because both active budgets sum <=7, and their parity-conditioned value product is <8/9: possible allocations dominated by (even1,odd6),(even3,odd4),(even4,odd3),(even5,odd2), with the odd-six cap <1 sufficient for the first allocation. Thus gamma=1/3, and c>=2/9. In the even-one case, first-coefficient bound forces even factor >1/2, hence exactly2/3. Two depth-one factors with constants summing to one are impossible by §68. The remaining pure allocations are (even3,odd4),(even4,odd3),(even5,odd2) with maximum raw product 36, giving d<=20.
+
+All-active allocations are dominated by (even1;odd2,odd4), (even1;odd3,odd3), (even3;odd2,odd2). Maximum raw product54 gives d<=29. Product value <=392/729 (state §32); the bound applies to the pure modes as well. For all modes enumerate d=3..29, b=3^d-a with nonzero units digit and canonical ternary mass 1,3,5, a>1, s3(a)<=54, c<=392/729; for pure modes additionally d<=20 and c>=2/9 (a relaxed extra cap c<=800/2187 was imposed and is automatic for any pure factor1/3). This gives 4,841 complements, including 1,140 pure candidates. Next allocate whole prime powers of a to distinct nonempty numerator groups; put even group first and other active odd groups in increasing order. Pure gamma=1/3 is appended as u3=1,h3=1. Enumerate all ordered positive depth compositions; impose strict subunit, individual raw digit mass/value caps of at least one matching allocation, and product digit mass cap for that allocation. For reproducibility the menu pairs (raw,value) are
+```
+even1 (2,2/3)    even3 (4,8/9)    even4 (6,26/27)    even5 (10,80/81)
+odd2  (3,7/9)    odd3  (5,7/9)    odd4  (9,25/27)
+pure  (1,1/3)
+```
+Use all permutations of the odd positions of a menu, with the even group first. Apply the first-sum inequality, first row, and second row defined in §76, with exact modular inversion on the large-numerator boxes. The same complete prime-base check applies since 3^29 is below its threshold; all splits and products verified. Exact replay totals:
+```
+                 allocations   price   price+sum   first   second
+all-active          60158        100       82        28       1
+pure                 5527          0        0         0       0
+```
+The only survivor has d=7, a=710, u=(2,5,71), h=(1,2,4), first x=(1,2,9), second y=(0,0,6). R=3^(d-1)=729, first cross C=223, and R-6C=-609<0. Thus the general triple nonmultiple criterion (§75) confines all support to multiples of the common first exponent s. At 3s pair convolution C3=54, triple T3=18 and residual R-3*C3-9*T3=405. Unique row z=(1,0,5). At 4s pair convolution C4=232, triple T4=12 and residual 729-696-108=-75<0. Contradiction.
+
+These row steps are compulsory: every positive cross coefficient requires an occupied term of H, hence total exactly one. More explicitly, at level n use C_n=sum_(i=1)^(n-1) [w1(i)w2(n-i)u3+w1(i)w3(n-i)u2+w2(i)w3(n-i)u1] and T_n=sum_(i+j+k=n;i,j,k>=1) w1(i)w2(j)w3(k). Apply row(a,u,h,R-3*C_n-9*T_n,0), with previously forced w rows. No assumption on subsequent degree or shape is needed. All 28 first-row outcomes were checked; the three displayed forced rows and negative residual were separately evaluated exactly.
+
+**Frontier.** By §§75–77 a twelve-zero arity-three branch can occur only at L3 and must be all-active. Binary branches at twelve zeros remain open; global D>=18 is unchanged. This is a normalized reciprocal structural theorem and not an unrestricted intrinsic lower bound.
