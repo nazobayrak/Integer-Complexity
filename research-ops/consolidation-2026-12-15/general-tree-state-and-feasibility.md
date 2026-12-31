@@ -1390,3 +1390,72 @@ The maximum is attained in the admitted zero-or-one-carry class by the explicit 
 For B=2..6, e=1..4, J=e..e+4, enumerate all nonnegative raw multiplicity lists on depths e..J with total<=12, retain positive strict subunit values. Record (scaled numerator, raw count, leading count). Across 150775 enumerated raw fixtures, independently check (2)–(3) for every scaled numerator 1..min(B^J-1,12 B^(J-e)), each congruent T<=12, L=0..T. All 1310850 decisions matched (108870 feasible). The same proof without L yields (1). Replay loops are just bounded weak compositions, then canonical division by B and the displayed tests; no target factorization.
 
 Separately enumerate nondecreasing gap multisets B=2..10, m=2..7, each gap<=min(8,2^(m-1)); integer polynomial multiplication then exact positional carries. Across 101349 star configurations, 22220 zero-carry,1425 one-carry, every (4) held. Of 22503 zero-or-one-carry cases satisfying the strict threshold at their actual C_prod (including T<L0), all had no earlier canonical digit; all applicable packed bounds held, with 20 equality fixtures. The analytic proof and §34's explicit extremizers establish sharpness beyond this finite gap grid. These controls test general arithmetic-tree structure and do not compute a fixed numerical complexity exponent.
+
+
+## 36. Weighted logarithmic loss concentration and the exact axis-switch frontier (31 December 2026)
+
+**Weighted structural synthesis / existing-idea audit at `739142320763cb72aa62fa87ad93f68f20126312`.** Checked THEORY.md, both topical indexes, this packet §§9,12,14,32–35, structural-divisibility/reconstruction, general-weighted-formula-normal-form, sharp gate-growth, and [fourteen-zero frontier §20](../../integer-complexity/thirteen-zero-rank-six-frontier.md#20-sharp-first-sum-product-price-and-complete-all-active-long-triple-closure-31-december-2026). The integer-fiber convex score candidate theorem here is prior (it handles discrete budget fibers); §20 gives the equal-weight real product minimum for e_(k−1) by a two-coordinate argument. The following strict extension derives the exact weighted price for any positive posynomial observation, classifies ALL equality cases, and proves the monotone axis-switch law for positive multiaffine tree observables. The logarithmic change of variables is standard: [Boyd et al., A Tutorial on Geometric Programming](https://web.stanford.edu/~boyd/papers/gp_tutorial.html) describes convex reformulations for posynomial upper constraints. Here the desired observation is a **lower** constraint; no claim is made that general reverse-posynomial programs are convex or globally tractable. The special simplex and vertex extremum below are independently derived. These are declared real resource prices on a supplied positive polynomial/tree, not intrinsic literal-one complexity lower bounds.
+
+### 1. Exact weighted loss-concentration theorem
+
+Let U_i>0 be individual scalar caps, w_i>0 declared loss weights, and
+```
+F(x)=sum_m c_m prod_i x_i^(a_mi),   c_m>0, a_mi>=0.
+M(x)=prod_i x_i^(w_i),    M0=prod_i U_i^(w_i).
+q=log(M0/M(x)),  t_i=log(U_i/x_i)>=0.
+```
+This includes arbitrary positive arithmetic-tree evaluations and coefficient-derived positive polynomial observations once leaf/constant slots and support are fixed. No independence of actual tree prices is inferred; the cap box is a real relaxation of those prices.
+
+At fixed q>=0 the exact maximum observable is
+```
+G(q)=max_i F(U_1,...,U_i exp(-q/w_i),...,U_n).
+```
+Every maximizing profile at q>0 is characterized as follows. Define the normalized exponent column v_i=(a_mi/w_i)_m. The active loss set I={i:t_i>0} must lie in one equivalence class of identical v_i, and its common axis must attain G(q). Conversely every such profile maximizes.
+
+Proof. In logarithmic loss coordinates
+```
+F(U exp(-t))=sum_m C_m exp(-a_m dot t),
+C_m=c_m prod_i U_i^(a_mi)>0.
+```
+The weighted simplex w dot t=q has vertices (q/w_i)e_i and convex weights lambda_i=w_i t_i/q. The displayed sum of exponentials is convex in t. Jensen's inequality gives the exact reusable bound
+```
+F(U exp(-t)) <= sum_i lambda_i F(U exp(-(q/w_i)e_i)) <= G(q).
+```
+The upper bound is attained at a maximizing vertex. Since each coefficient C_m is positive, equality in the first inequality holds iff all positively weighted exponent arguments are identical term by term, i.e. columns v_i coincide over I. Equality in the second inequality requires their axis scores to be maximal. This proves the complete equality characterization, including flat directions when several slots have proportional cost-weighted multiplicities. At q=0 the sole point is U.
+
+**Exact minimum product for a lower observation threshold.** Suppose F(U)>=T>0. Set A_i=lim_{x_i->0} F(U with slot i=x_i) (drop every term with a_mi>0). If some A_i>=T, the infimum of M is zero by sending that slot to zero along an axis while preserving F>=T. Otherwise each axis score decreases strictly and continuously from F(U) to A_i<T, hence has a unique crossing q_i>=0 of T. The exact minimum over the cap box is
+```
+M_min=M0 exp(-max_i q_i).
+```
+Every feasible product between this and M0 occurs by varying the maximizing axis continuously. The equality characterization above applies at the minimum. If F(U)<T no feasible point exists. With an additionally prescribed positive lower cap on each x_i, logarithmic feasible sets become bounded boxes intersected with one resource hyperplane; convex maximization at a vertex means at most one slot strictly between its two caps. With r independent resource equalities, the corresponding vertex has at most r strictly interior slots. This last vertex statement is consistent with the existing general allocation-fiber convex theorem; the new conclusion is the explicit single-axis price and exact equality classes for real loss.
+
+### 2. Closed form and monotone switch law for multiaffine observations
+
+For a nonnegative-coefficient multiaffine polynomial F, with F0=F(U) and A_i=F(U with slot i zero), every axis score has the special form
+```
+g_i(q)=A_i+(F0-A_i) exp(-q/w_i).
+```
+If all A_i<T<=F0 and B_i=F0-A_i>0, no numerical root solver is required:
+```
+q_i=w_i log(B_i/(T-A_i)),
+M_min=M0 min_i ((T-A_i)/B_i)^(w_i).
+```
+For equal w, every q>0 maximizes the axis with largest A_i (equivalently smallest absolute marginal B_i); the dominant axis does not depend on q. In particular for F=e_(k−1) and U_i<1, A_i=prod_(j≠i)U_j, so the smallest cap is the single optimal slot for equal weights. This simplifies the min over k candidate prices in §20 to an explicit choice. In this elementary symmetric polynomial the normalized exponent columns are pairwise distinct (the monomial omitting one slot includes the other), hence every maximizing profile at q>0 has just ONE active deficit even in a tie: spreading the deficit across different maximizing axes strictly decreases the score.
+
+For unequal w, (A_i>=A_j,w_i>=w_j) implies g_i>=g_j at every q, by the explicit formula. More generally **two distinct non-identical axis curves can have at most one crossing at q>0**, since their difference vanishes at zero and its derivative is the difference of two single exponentials, with at most one zero unless identically zero. By Rolle's theorem two strictly positive crossings would require at least two derivative zeros. If the A-values are equal, the greater w dominates (except equal curves). Otherwise, as q tends to infinity the larger A dominates. Therefore any actual change of maximizing axis as q increases must move to a strictly larger A (after permanently tie-breaking identical curves); a return to a smaller A would force two positive crossings. The upper envelope has at most n−1 genuine switches. For A_i<A_j, i can beat j for some positive q only when w_i>w_j and B_i/w_i<B_j/w_j: these conditions ensure i starts higher and eventually loses; failure of either condition implies j dominates. In the slope equality with w_i>w_j, the slower curve has the more negative initial second derivative of the difference and is immediately below; equivalently compare the two exponential derivatives. This gives a finite deterministic pairwise frontier for any finite family of positive multiaffine observation templates at fixed caps.
+
+### 3. Sharp limitation for several simultaneous lower constraints
+
+A single posynomial lower observation is essential. Even with two slots x,y<=1 and both observations vanishing on every zero-coordinate face, impose
+```
+x² y >= 1/8,    x y² >= 1/8.
+```
+Multiplying gives (xy)^3>=1/64 hence xy>=1/4. Equality requires x=y=1/2 and achieves that product. Any one-axis reduction (x=1 or y=1) requires product>=sqrt(1/8)>1/4. Thus two simultaneous lower tests may force spread of loss; simply intersecting their individually sharp axis bounds does not produce an exact joint theorem. Upper observation constraints or signed polynomial coefficients likewise do not meet the monotonic positive-exponential hypotheses.
+
+### 4. Exact discrete controls
+
+For n2..5 and 100 deterministic positive polynomial fixtures per size choose integer declared weights1..3, 2..7 terms with coefficients1..7 and exponent coordinates0..3, including identical normalized columns every tenth fixture. At U_i=1 sample all n-tuples of integer deficits 0..5 in base2, positive q=sum w_i deficit_i divisible by lcm(w) so all axis points lie on the exact same dyadic grid. Evaluate polynomial and axis maxima as integer sums scaled by a common power of2. Across 218144 points (400 fixtures), 22127 equality and196017 strict cases matched both the inequality and complete column-class equality criterion. These controls avoid floating-point comparisons.
+
+For the axis-switch law take F0=2..12, A_i,A_j integers0..F0−1, w_i,w_j=1..4. Evaluate q=(log2)*lcm(w_i,w_j)*s for s1..15 by exact dyadic integer scaling. 10384 curve pairs, 155760 sample comparisons, 794 observed nonzero sign switches; none switched twice or toward a smaller A. The analytic derivative argument, not the finite grid, proves the continuous theorem. All fixtures use general declared resource weights, not a particular integer-complexity target.
+
+The normalized loss-column equivalence and monotone active-axis change are transferable to positive coefficient-tree bounds in the earlier reciprocal grammar, subject to cap-box relaxation and the same single-observation condition. No unrestricted complexity claim.
