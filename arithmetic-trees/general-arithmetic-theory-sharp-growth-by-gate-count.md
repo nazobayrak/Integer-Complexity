@@ -662,3 +662,63 @@ The variance error follows by Cauchy-Schwarz applied to the coupling difference.
 Thus typical savings are asymptotically one half of the sharp maximum, with m^(3/2) fluctuations. This proof concerns the supplied uniform carry-budget distribution, not a probabilistic claim about optimal arbitrary arithmetic expressions or about intrinsic integer complexity. In the large-digit-margin regime of §14 these savings are literally the difference between the packed final-digit exponent moment and the exact relaxed raw-token minimum; outside that margin one must use the prior DP or valid inequalities. No unproved local limit result is transferred from the literature.
 
 **Exact controls.** Compared (1) to the original recursive saving law for B=2..8, q=0..5999, and every allowed plateau delta: all 57,534 exact comparisons matched. Independently enumerated all t in complete blocks B=2..6,m=1..6, confirming 30 exact maxima and all 870 generating-polynomial coefficient comparisons. Replay the recurrence K(t)=t-B*(t-Q_B(t))+K(t-Q_B(t)) with Q from integer binary search; generate the histogram by integer increments, and convolve the displayed digit factors for the independent generating polynomial. The limiting law is proved above, not inferred from the finite histograms.
+
+
+## 16. Universal carry-profile majorization and nonlinear position prices (31 December 2026)
+
+**Overlap audit at `82a5b1ea503a58960c814ed8087823c831a3e60e`.** Read THEORY.md, arithmetic-trees/index.md, gate §§11–15, weighted normal-form README, state/feasibility §§6–9,24–27 and structural-divisibility/reconstruction map. Section 14's greedy profile minimizes the *linear* index moment in a constant radix; §15 identifies its saving. Section 11 handles linear leaf exponent prices and §13 subset carry costs. The following strictly generalizes the abstract carry optimization to position-dependent radices and *all* monotone position weights, then obtains sharp nonlinear cost results in a common radix and a multiplicative moment transfer to actual supplied exponent-labelled blocks. It does not assert that an arbitrary nonlinear price can be pushed through the mean-addition argument of §11.
+
+### Universal prefix dominance for variable radix profiles
+
+Let B_e>=2 be a supplied integer radix at each position e>=0. Consider finitely supported nonnegative integral profiles q_e subject to sum q_e=t and
+
+    q_(e+1) >= floor(q_e/B_(e+1)).
+
+An initial lower requirement q_0>=l is permitted if feasible. Set
+
+    L_e(q)=q+floor(q/B_(e+1))+floor(q/(B_(e+1)B_(e+2)))+...,
+    Q_e(t)=max{q>=0:L_e(q)<=t}.
+
+L_e(q) is exactly the minimum total profile mass from position e onward when its first entry is q, by repeated floors; any larger total can be accommodated by appending ones. The greedy profile g_e is Q_e(t_e), t_(e+1)=t_e-g_e starting at t_0=t. The recursion terminates and respects all lower bounds: L_(e+1)(floor(g_e/B_(e+1)))<=t_(e+1), hence the next greedy entry is at least that required lower. Since B_i>=2, L_e(q)<=2q-1 for q>0 (sum of binary floors), so g_e>=ceil(t_e/2) and t_(e+1)<=floor(t_e/2).
+
+**Dominance.** This one profile minimizes sum w_e q_e for *every* nondecreasing real weight sequence w_0<=w_1<=...; if weights strictly increase it is unique (up to trailing zero). Equivalently for every feasible profile q,
+
+    sum_(i<=j) q_i <= sum_(i<=j) g_i        for every j.       (1)
+
+For ties, a profile minimizes exactly when its prefix sum equals the greedy sum at every strict price jump w_j<w_(j+1).
+
+Proof. At any starting position e subtract w_e from every weight; this changes the objective by the same fixed w_e*t. Let the residual minimum with no incoming lower bound be F_e(t). All adjusted weights are nonnegative. F_e(t) is nondecreasing in t: from a feasible profile of positive total decrement its first positive entry; its preceding lower bound remains zero and the following requirement only weakens. This cannot raise adjusted cost. The decrement argument proves monotonicity of the infimum even before the existence of a minimizer has been established; the greedy construction below establishes attainment. For first entry q, residual t'=t-q, the unconstrained suffix lower bound is (w_(e+1)-w_e)*t'+F_(e+1)(t'), a nondecreasing function of t'. It is minimized by q=Q_e(t); when the weight jump is strict this choice is forced. Induction on total t now proves the greedy suffix attains the infimum, and satisfies the incoming lower bound as above. A leading zero with t>0 cannot defeat the conclusion: for any feasible profile beginning with zeros, apply the same suffix lower bound, F_(e+1)(t) >= F_(e+1)(t') by monotonicity, and compare to the greedy suffix at smaller positive-decremented t'. The induction only needs that attaining suffix at smaller t'. This proves simultaneous minimization; use step weights 0 up to j and 1 thereafter to obtain (1). Summation by parts with equal totals then expresses every objective difference as sum_j(w_(j+1)-w_j)*(greedy prefix minus actual prefix), giving the equality classification.
+
+This is an abstract relaxation of mixed-radix normalization. If digits at e are capped by B_e-1, outgoing carry q_e satisfies a_e=d_e+B_e q_e-q_(e-1), so the inequality above is necessary. Mixed-radix token conservation is sum a_e-sum d_e=sum (B_e-1)q_e, not a constant times t; thus physical feasibility at fixed input/output mass requires that additional constraint. The majorization theorem does not silently replace it.
+
+### Exact nonlinear common-radix price threshold
+
+Return to common radix B and c=B-1. Give each raw token at exponent e a supplied nonnegative strictly increasing position price phi(e), and put
+
+    w_e = B phi(e)-phi(e+1),
+    J_phi(d) = c sum_(e=0)^(q-1) phi(e) + r phi(q),
+                 d=cq+r, 0<=r<c.
+
+The minimum packed final-digit price is J_phi(d). Suppose w_e is nondecreasing, equivalently
+
+    phi(e+2)-phi(e+1) <= B*(phi(e+1)-phi(e)).
+
+This includes linear prices and exponential prices phi(e)=A^e with 1<A<=B, and many nonlinear prices. Given exactly t carries and final digit mass d=P-ct, the raw cost identity is
+
+    sum a_e phi(e) = sum d_e phi(e) + sum q_e w_e.
+
+(The positions e of the incoming carry term shift by one.) The universal profile therefore gives the sharp lower bound J_phi(d)+sum g_e w_e where g is the constant-radix greedy profile. Under the same margin d>=c*(2+floor(log_B t)) of §14 for t>0, the packed digits plus greedy profile can be realized as nonnegative raw coefficients. At t=0 no margin is needed. Thus in this regime the bound is exact for any such phi, simultaneously across all these declared prices; for strict w_j<w_(j+1) the unique minimizer is the very same raw multiset as in §14, regardless of which price is chosen. If weights have ties, equality requires packed final digits and a feasible profile whose prefix sums agree at every strict jump; no claim is made that the other abstract tied profiles always satisfy the particular mass constraints.
+
+For an at-most T budget use the analogous margin P-cT>=c*(2+floor(log_B T)). The optimum has exactly T carries. Indeed compare consecutive fixed-t costs. Append one carry at the first free position h of the preceding greedy profile, which is abstractly feasible and shows the carry objective increment is <=w_h. Under the margin h<=1+floor(log_B T) and the new packed digit mass d is >=c*(h+1), so the c removed digits are all at positions >=h+1. This decreases packed price by at least c*phi(h+1). Strict increase of phi gives c*phi(h+1)>B*phi(h)-phi(h+1)=w_h. Therefore total optimal price decreases strictly at every t up to T. The exact expression (using all T) has O(log T) nonzero carry terms plus the packed digit sum. Actual evaluation complexity additionally depends on the supplied price representation and output magnitude; there is no bit-size complexity assertion for an arbitrary real price oracle.
+
+**Essential price condition.** Mere convexity of the leaf price is insufficient. At B=2, phi(e)=e^2 gives w_0=-1,w_1=-2. With exactly one carry and d>=3 packed final digits, reverse-splitting the token at exponent 2 instead of exponent 1 decreases price by two instead of one. Thus the linear-price greedy profile is strictly suboptimal in this declared nonlinear cost model despite a sufficiently large digit margin. This is a concrete failure of a universal optimizer claim without the monotone-carry-price hypothesis.
+
+### Transfer to product-block exponential leaf prices
+
+For any fixed real 1<A<B and block multisets of §12, write S_i(A)=sum_(e in E_i) A^e. For each subset I, raw monomial moment is exactly prod_(i in I) S_i(A), by distributivity, and its carry budget is at most T_I=floor(T P_I/P), by §13. Let R_{B,A}(P_I,T_I) denote the minimum raw phi=A^e price of P_I tokens with at most T_I carries. The just-proved formula supplies its exact value in the margin regime, and its then-valid lower bounds outside that regime can instead be obtained by minimizing the fixed-t lower inequalities or by the finite DP with transition price a*phi(e) from §13. For all subsets we have
+
+    prod_(i in I) S_i(A) >= R_{B,A}(P_I,T_I).
+
+In particular for declared block prices lambda_i S_i(A), lambda_i>0, the minimum of sum lambda_i exp(x_i) over x_i>=log(s_i) and sum_(i in I)x_i>=log R_{B,A}(P_I,T_I) is a convex lower relaxation of total leaf price. The all-block constraint alone gives p*(prod lambda_i * R_{B,A}(P,T))^(1/p) by AM-GM. Unlike the linear price mean proof, this exponential transfer is exact at the moment-factorization step; the relaxation in real x need not be a realizable block factorization. For A=B it reduces to a value constraint; A>B violates the monotone-carry-price condition and the greedy formula is no longer justified. A supplied gate fee can be added at fixed signature. No automatic assertion about ordinary literal-one complexity follows.
+
+**Exact controls.** For period menus (2),(3),(2,3),(3,2),(2,5,3),(4,2,5), t=1..25, compared greedy weighted cost to an independent memoized recurrence selecting q_e>=max(1,lower) (zero gaps can be omitted in constant radix but for variable radix the tested recurrence is restricted to positive entries until termination; the general proof above covers zeros). For weights e,e^2,2^e,floor(e/2), all 600 cost comparisons and 406 adjacent lower-requirement checks matched. Separately 360 layered finite-horizon profile comparisons (same menus, t=1..15, positions through t+2) permitting arbitrary intermediate zeros all matched, supporting the zero-gap case. In the common-radix raw-token DP, B=2..4,T=1..5, d at the margin threshold, +1,+2, tested phi=e+2 and, for B>=3, phi=2^e and e^2, using exact integer arithmetic. All 105 minima matched the nonlinear formula. Replay the abstract recurrence via enumerating positive q from max(1,lower) to t, charge w_e*q, recurse with residual t-q and lower floor(q/B_(e+1)); base t=0 feasible iff lower=0. The raw-token recurrence independently charges a*phi(e) on each transition as in §13. The boxed monotone-carry-price theorem includes arbitrary zeros and weights by its general dominance proof, not by induction on only the tested menus.
