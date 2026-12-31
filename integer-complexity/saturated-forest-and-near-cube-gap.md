@@ -4068,3 +4068,76 @@ If the monoid has two atoms s<t, the supports of A and B are each {0,s,t,s+t}. B
 Consequently the rank-six dimension-one tuple ()()+()()+(()()) of §64 is impossible whenever its third fork child is zero-free, regardless of g, total zero count or outer-chain length; this includes and strictly extends state §31's two-atom z=11 subcase. For the corresponding zero-free chain-plus-isolate third child in ()()+()()+(())(), §66 excludes multiple pure roots in p>=3. No exclusion is claimed for a fork with positive zero-node budget, or all remaining rank17 modes. The general necessary D>=17 therefore remains.
 
 **Exact controls.** For each prime p in {2,3,5,7,11}, g=1..3, E=p^(g+2), Q=p^g, enumerate all grid numerators a,b in (E-E/Q,E), retain P=ab/E²>=1-1/Q. 52,059 pairs, 26,543 retained; none satisfies (E²-ab)(Q²+1)=E²Q. These include nonreduced numerator grids, so cover every shallower denominator. Separately for s=1..12, 1<=u<v<=24 form S, extract ordinary monoid atoms by increasing additive reachability: 407 one-atom forks, all with no2s satisfy max S>=6s; 1,283 two-atom forks satisfy max S>=sum of the two atoms. The proof itself covers all sizes and depths; no fixed-target computation or claimed literature priority.
+
+
+## 68. Eleven-zero three-factor outer-chain census and depth-one antichain exclusion (31 December 2026)
+
+**Literal-one synthesis / overlap audit at `46d9053f2176f5694bfe2883e5a2994c8aac50b1`.** Read THEORY.md, both indexes, this packet §§60–67, canonical asymptotic §§17.140–148,159,165, sparse-digit chambers, fixed-defect ranks, ranked-residue windows, state/feasibility §§28–31 and the digit map. The canonical ten-zero theorem is prior; §17.147 supplies the parity-conditioned raw cap without fixing arity three; §17.145 supplies exact coefficient rows and the equality obstruction. Section 67 excludes a particular sparse triple independently of budget. The following **strict extension** closes all ternary arity-three eleven-zero modes with outer length L=2 or L>=5, and L=3 with a pure reciprocal factor. This is an arity-specific general symbolic census, not a fixed target or complete rank17 closure.
+
+### Parity-specific small constants
+
+Use a first genuine normalized ternary product of three nonconstant monic factors with strict subunit constants c_i, and L>=2 preceding unary zero ancestors. The active-zero budgets z_i sum to <=11-L; the number of all zero nodes is eleven. The product c=1-sum_(j=1)^L 3^(-r_j)=a/3^d in lowest terms. By §§17.141,147 the reduced numerators are pairwise coprime, at most one even, and the product has even numerator iff L is odd. Raw active counts for z=0,1,2,3,4 are:
+```
+z     odd raw cap     even raw cap
+0        1               -
+1        -               2
+2        3               -
+3        5               4
+4        9               6
+```
+A strict subunit constant of z<=2 is <=7/9, z<=3 <=8/9, z<=4 <=26/27 (§§17.144–145). **Odd numerator with z<=3 has improved cap 7/9**: at z=3 the only odd raw-count shape has root plus two one-zero children, both <=2/3 (a two-token constant cannot be unit). Thus its value <=1/3+(2/3)^2=7/9. A reciprocal scale or hidden zero only decreases this bound. If this shape's value is >2/3 then it must equal 7/9: a primitive smaller than1/3 reduces the bound to5/9, or one child smaller than2/3 is at most4/9, reducing it to17/27. For z=2 its three-token odd constant >2/3 necessarily has two 1/3 tokens and equals 2/3+3^-h,h>=2. The largest strictly subunit value of this form other than7/9 is19/27. Thus for ANY odd factor with z<=3, either constant7/9 or <=19/27 (including pure constants).
+
+Every first positive coefficient obeys
+```
+c_1 c_2+c_1 c_3+c_2 c_3>=1.                              (1)
+```
+If equality holds all three first coefficients are unit, and the cross contributions at twice the same least exponent then total c_1+c_2+c_3>1 (since (1) equality and c_i<1), impossible. Two pure reciprocal factors are impossible at ANY arity: group remaining factors, and the first coefficient has upper bound 2/3+1/9<1.
+
+### Symbolic exclusions L=2, L=3 with a pure factor, and L>=6
+
+At L=2 a pure product constant is already excluded in §17.141; all factors then exceed c>=5/9, hence all active, odd budgets >=2. With total budget <=9 at least two factors have odd z<=3; their product is <=49/81<17/27. Thus c<17/27 and the only nonpure complement of two reciprocal terms in that range is c=5/9 (d=2), incompatible with three positive denominator depths. This extends the L2 arity exclusion of the ten-zero theorem.
+
+At L=3 with a pure child, c<1/3 and the three outer terms must include exactly two thirds. Hence c=1/3-3^-d>=2/9 and the pure child equals1/3. The other product is P=1-3^(1-d). Since d>=3, P>=8/9, both other constants strictly exceed8/9, requiring at least four active zeros each. Available budget8 forces four each, so P<=(26/27)^2<26/27; consequently d=3, and three depth-one factors have other product <=4/9, contradiction.
+
+For L>=8, at most three active zeros remain. There must be at least two nonpure factors, and if L even, both odd active counts require >=2 zeros each; if L odd>=9, one even and one odd require >=3, more than the available <=2. Thus impossible. For L=7 at most four zeros and even raw product force a pure child, an even one-zero child and an odd child of size2 or3. The bound (1) is at most (2/3)(7/9)+(2/3+7/9)/3=1, excluded by equality.
+
+At L=6 at most five active zeros and odd product force a pure child and odd children of sizes <=2 and <=3. If the pure child is <=1/9, (1) fails even with both others7/9; hence its constant is1/3. Both others must exceed2/3 by (1) and equality exclusion. If neither is7/9, their caps19/27 give first-sum upper bound703/729<1. One is7/9, and the other cannot equal7/9 by numerator coprimality; consequently it must be 2/3+3^-h, h>=3, from a two-active-zero shape. The raw product cap is 3*5=15, hence d=h+3<=floor((15+6-1)/2)=10. For h=3..7 the complement numerator digit masses are 6,8,10,12,14, so only h=3 can have L=6. The normalized constants are then (1/3,19/27,7/9), and the exact first row is 7i+19j=110 with 1<=i<=9,1<=j<=3, which has no solution. This eliminates L6.
+
+### Exhaustive L=5 finite coefficient census
+
+Here the available active budget is six, raw product even. We give both pure and all-active cases; this is an exact necessary-row enumeration with every surviving row excluded, not a claim that raw constant caps are sufficient.
+
+If a pure child occurs, the other two sizes (even,odd) are dominated by (1,5),(3,3),(4,2). A pure constant <=1/9 fails (1) for all three maximal cap pairs (2/3,1), (8/9,7/9), (26/27,7/9). Thus it is1/3. In the even-one-zero case, (1) with beta<1 forces alpha>1/2; two reciprocal tokens can exceed1/2 only at2/3. Both depth-one factors have first coefficient1 by strict Newton grid. The first-row equation for the remaining factor of constant beta and first coefficient b is beta+2b/9=1. The cross at2s is at least beta+b>1, impossible. More generally two depth-one factors whose constants sum to one cannot coexist with a third strict subunit factor in such a product (their cross and first-row equations give the same contradiction with coefficient c_1 c_2<1).
+
+The remaining pure cases have even budget<=3 and odd<=3, or even<=4 and odd<=2. Their raw caps are 20 and18 respectively, giving d<=12 by complement clipping. Write H=3^h,K=3^k, h+k=d-1, even numerator u, odd numerator v, pure numerator1. For each reduced complement c=a/3^d with a=uv, generate every such divisor split, require u,v>1, gcd=1 and subunit constants, and use the relaxed caps
+```
+option 1: s3(u)<=4, 9u<=8H, s3(v)<=5, 9v<=7K;
+option 2: s3(u)<=6, 27u<=26H, s3(v)<=3, 9v<=7K.
+```
+The exact first row is v i+u j=3^(d-1)-uv, with 1<=i<=H/3,1<=j<=K/3. At2s the necessarily occupied cross has numerator ij+vi+uj on scale3^(d-2), and must not exceed that scale. Enumerate d=3..12, all b=3^d-a with nonzero units digit, odd digit mass<=5, and a even >1. There are 3,792 such complements, 18 relaxed partitions, 5 admissible positive first rows and ZERO passing the second cross cap.
+
+With all factors active, parity and size force even budget1, odd budgets dominated by2,3. Their raw caps 2,3,5 give d<=17. Order factor numerators (u,v,w) by these assigned budgets (even,odd,odd), each >1, pairwise coprime, with
+```
+s3(u)=2, 3u<=2*3^h;
+s3(v)<=3, 9v<=7*3^j;
+s3(w)<=5, 9w<=7*3^k; h+j+k=d.
+```
+For exact replay generate b digit vectors from least significant position, digits0..2 (first digit1 or2), total mass odd and <=5; set a=3^d-b even>1. Factor a by trial division, group each entire prime power in one of the three factors (2-power necessarily in u). Enumerate every ordered depth composition and apply the displayed caps. The exact first row, for positive entries x,y,z bounded respectively by 3^(h-1),3^(j-1),3^(k-1), is
+```
+vw x+uw y+uv z=3^(d-1).
+```
+Iterate the two entries having smaller bounds, solve the third exactly. Reject if cross xy w+xz v+yz u>3^(d-2). The complete census: 18,713 complements, 19 relaxed partitions, 8 first rows, 2 second-cross survivors:
+```
+(h,j,k)  (u,v,w)     first row (x,y,z)
+(1,2,3)  (2,7,17)   (1,2,4)
+(1,3,6)  (2,19,517) (1,7,69)
+```
+No positive-positive pair other than s+s contributes at2s, because s is the least positive support position. First survivor has cross numerator78, second row residual 3^5-3*78=9; all boundary weights119,34,14 exceed9, so no nonnegative row. Second survivor has cross numerator5896, residual3^9-3*5896=1995, boundary weights9823,1034,38: the first is too large and both remaining are even, so again impossible. This closes L5.
+
+The two census loops are finite over general reciprocal normalized states, not a specific numerical target. In the pure branch replay use ordinary trial divisors u>=2 of a, v=a/u>1, even u and odd v, no shared prime; in the all-active replay use prime-power allocation as described. All arithmetic fits exact integers (largest 3^17=129140163; the products in rows are <= this scale). These counts include relaxed states with incompatible deeper coefficients, rejected only by the explicit tests above.
+
+### Depth-one pure antichain obstruction and L4 scope
+
+Independently, for any prime p, a normalized nonconstant factor C of an almost-unit product with constant1/p has all positive coefficients unit by the Newton grid. At the least common atom s, C_s=1 and C_(2s) cannot be one by §66's boundary argument (which only needs coefficient cap1). If its positive skeleton is an antichain of size >=2 and the smallest positive weight s is repeated, 2s is occupied, contradiction. If s is unique, the ideal consisting of that root and its complementary ideal consisting of ALL other roots are each unique in their numerical fibers: for the complement, the omitted total is the unique minimum weight. Their formal coefficients are both one, while the empty coefficient is 1/p and full coefficient one. LSM (§42) on these disjoint ideals would require 1/p>=1. Thus NO depth-one pure factor has a positive antichain of size >=2, even with arbitrary hidden zero-frontier interactions. This applies also when the factor's constant is pure but its original tree is not zero-free.
+
+At L4 with a pure factor, c<1/3 forces exactly two of the four preceding reciprocals to be thirds (three would exhaust the unit constant), hence c>=1/9 and the pure factor has constant1/3. For the rank-six ternary tuples of §64, a pure antichain child is impossible by the preceding theorem, while any nonbinomial pure child opposite two antichain-two factors is excluded by §67 (at depth1). The only remaining pure L4 tuple mode has a chain-two pure factor with the complementary two- and three-positive antichains. The L3 all-active modes and L4 all-active/remaining pure mode are not yet closed. Overall D>=17 still applies. No unconditional increase of the global rank bound is asserted.
