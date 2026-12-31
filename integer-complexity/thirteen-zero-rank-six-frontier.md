@@ -1313,3 +1313,55 @@ L   d   numerators       depths  first row    second row    R−6C    failure n,
 Here R=3^(d−1) and C is the first positive pair cross numerator (with the third constant numerator). R−6C<0 forces all support on the least-exponent lattice by §75. Use the exact scalar recurrence: at n>=3, sum products of previously determined numerator entries at index tuples totaling n, each index<n. With m positive indices multiply by 3^(m−1); subtract this positive cross contribution from R and solve the bounded boundary row (unique modulo the coprime large numerators, recover possible one small entry by subtraction). Each listed failure has strictly positive cross and an empty row, so an absent H position cannot evade the contradiction. No prefix truncation is counted as exclusion. All L>=6 all-active triple modes closed.
 
 **Frontier.** At fourteen zeros all pure triples are already eliminated (§19), L2 is closed (§17), and now every triple L>=6 is excluded. Only binary branches and fully active triple L=3,4,5 remain in equality (14,6). The exact e_(k−1) product interval also applies independently to arbitrary-arity normalized forests with real caps, and may substantially shrink future scalar censuses. Global necessary D>=20 unchanged.
+
+
+## 21. Factorization-free sparse pair reconstruction closes L5 allocation E1/O2/O6 (31 December 2026)
+
+**Exact-state synthesis / existing-idea audit at `7e49ac7daa49f4726ec1116cef7499abce0929d4`.** Checked THEORY.md, both topical indexes, §§1–20 here, saturated forest §§68,75–78, state/feasibility §§32–36, and structural-divisibility/reconstruction. Section 17 uses direct sparse divisibility for selected L2 families; §4's L5 census relies on certified factorization and closes thirteen zeros only. The following strict extension gives a general factoring-free conditional reconstruction algorithm and closes the first, deepest allowed fourteen-zero L5 allocation E1/O2/O6. The positive-box price uses the new exact product interval §20 and weighted loss theorem state §36. [Lenstra's sparse polynomial factorization theorem](https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1999a/art.pdf) concerns factors over number fields; evaluated integer divisibility need not agree with polynomial divisibility. The present exact direct-divisibility sieve does not rely on that implication or on any unproved primality. No fixed complexity endpoint solved.
+
+### 1. General sparse pair reconstruction without factoring
+
+For normalized ternary k-factor constant product c=a/3^d (reduced, a coprime to3), suppose k−1 selected constants have finite canonical digit mass caps T_i and declared individual scalar intervals. Their depth menus can be generated directly: for each h_i>=1, enumerate nondecreasing primitive depths j_1,...,j_m in [1,h_i] with multiplicity<=2, m<=T_i and prescribed parity, maximum exactly h_i. Numerator u_i=sum 3^(h_i−j_l), coprime to3. Reject u_i>=3^h_i and out-of-interval values. This enumerates the complete necessary canonical menu, whether or not a normalized tree realizes each entry. Given a and d, choose the k−1 pairs (u_i,h_i), checking exact divisibility into the successive quotient and coprimality of selected factors (including the residual quotient). The last numerator is the remaining quotient, last depth is d−sum h_i. Test its scalar caps, mass and exact parity. Then apply first-sum and coefficient rows.
+
+Completeness follows from every true factor having its reduced canonical digit expansion in the selected menu, and pairwise numerator coprimality. No prime factorization is needed at any depth, and no "probably prime" residual can discard a case. For fixed token ceilings and arity, each menu has size polynomial in D (depth<=D), with bit length O(D) for radix3; the complement menu of bounded mass L also has polynomial size in D. A crude product enumeration is therefore polynomial in the *numeric depth bound* D for fixed L,T_i,k (not polynomial jointly in unrestricted token caps and not an intrinsic complexity algorithm). One can use joint price intervals, first-digit lower bounds and sorted depth sums to remove most candidates. At k=3 the residual factor and its depth are determined by two sparse divisors. The exact row inverse from §1 then applies independently of whether a primality decomposition is known.
+
+### 2. New L5 allocation E1/O2/O6
+
+At fourteen zeros and L5, parity requires one even and two odd nonpure factors. Maximal active allocations are (1;2,6),(1;3,5),(1;4,4),(3;2,4),(3;3,3),(4;2,3),(5;2,2). This section handles the first, including dominated smaller allocations. Use E1=(2,2/3), O2=(3,7/9), and O6's joint raw/value menu in state §33:
+```
+(11,2173/2187), (13,235/243), (19,79/81),
+(21,59/81), (25,17/27), (33,113/243).
+```
+Each is a raw upper bound and value upper bound, not a joint realization claim. M<=2*3*33=198 gives d<=floor((198+4)/2)=101, far beyond the certified finite strong-pseudoprime threshold if one factors the entire a. The sharper first-sum product minimum §20 applies to each menu. At any such feasible state the E1 constant >=(1−(7/9)*(2173/2187))/[(7/9)+(2173/2187)]>2/27. Thus its two-token canonical expression has a primitive at depth1 or2. The O2 constant >=(1−(2/3)*(2173/2187))/[(2/3)+(2173/2187)]>5/27. Its mass is exactly3 (a carry would make mass1 and a pure reciprocal, excluded by §19). If it has no first-third digit, it must contain two ninths: at most one ninth and two later terms give <=5/27. Therefore the two selected numerator/depth menus are EXACT necessary classes:
+```
+even one: u=3^(h−j)+1,   j=1 or2, 1<=j<=h;
+odd two:  v=3^(k−1)+3^(k−i)+1, 1<=i<=k, k>=2,
+          or v=2*3^(k−2)+1, k>=3.
+```
+For each reject canonical numerator multiple of3 or non-subunit; cap value of odd factor at7/9. Further restrict each menu member by its own lower bound (1−A_j A_k)/(A_j+A_k), not a stronger joint realizability assumption. For d3..101 generate b=3^d−a of odd ternary mass1,3,5 and nonzero units. Apply §20's sharp product lower/upper and raw-cap mass test. For each menu passing, directly test u at h<=d−4 divides a and residual odd (full 2-part in u), with gcd(u,a/u)=1. Then for each odd-menu v,k with ell=d−h−k>=2, test v divides a/u and gcd(v,a/(uv))=1; the remaining numerator w=a/(uv)>1, and ell fixed. Check its mass and value against the chosen O6 menu, deduplicate (d,u,h,v,k,w,ell), then E2, exact first row, second row.
+
+Executed BigInt results (menu visits counted explicitly; residual cap passes and beyond deduplicated):
+```
+complement states                    52124
+even divisor/2-part visits           174346
+odd divisor tests                   89414069
+two divisor and coprimality passes   119576
+unique residual cap/depth              566
+E2 passes                              543
+first row                              199
+second row                               7
+```
+The high depth menu reaches d101 with no external factorization at all. This is a complete necessary-menu enumeration, not a runtime claim for arbitrary weights. For exact replay one may loop h,k up to d−2 in the displayed families, filter j and i as above, and use descending complement digits as §20. The actual run precomputed depth<=98 lists (safe for d<=101,h+other depths positive, odd nonpure depths>=2); lower bounds and remaining depth check ensure completeness. All arithmetic on integers, denominators powers of3. The only second-row survivors:
+```
+d  numerators        depths     first row          second row      R−6C            fail n,residual
+7  2,5,71            1,2,4       1,2,9              0,0,6           −609                 4,−75
+17 2,19,1132789      1,3,13      1,2,447173         0,0,141975      −32256621            3,25201332
+17 2,5,4303943       1,2,14      1,1,1291912        0,0,300474      −37037241            3,25109559
+21 2,5,348146999     1,2,18      1,2,35346141       0,0,44355660    −2599671201          3,1652951043
+21 2,7,245981257     1,2,18      1,2,55785041       0,0,12142179    −3146803389          3,2081961756
+21 2,7,242906497     1,2,18      1,1,92901852       0,0,17836779    −2987354589          4,−1206167646
+23 2,7,2241504205    1,2,20      1,3,160107496      0,0,354523530   −21454400769         3,13231739547
+```
+Every R−6C<0, forcing lattice support by §75. In the last column the unique nonnegative bounded row is absent despite positive cross, by recurrence §20 (previous index tuples totaling n, weighted by 3^(number of positive entries−1)). Exact checks all seven reached contradiction at n3 or4, no truncation. The first two profiles are known §4; the other five are genuinely additional and now excluded.
+
+**Frontier:** arity-three L5 at fourteen zeros still requires six maximal allocations (E1/O3/O5,E1/O4/O4,E3/O2/O4,E3/O3/O3,E4/O2/O3,E5/O2/O2), along with L3,L4 and binary. The global D>=20 barrier remains. The new direct sparse pair algorithm avoids incomplete or uncertified high integer factoring; its explicit cost menus are reusable for the remaining allocations.
