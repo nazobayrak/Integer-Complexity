@@ -275,3 +275,59 @@ Combining with (1) gives the exact structural **necessary** bound
 The B=3 threshold is attained and its complete equality structure is §10. Sharpness at B>=4 is not asserted. As all positive weights give a nonzero real linear functional annihilating V, d<=r-1; in particular a colliding all-unit antichain with at most B vertices is impossible in every radix B>=4. This is a strong cross-lane structural screening rule even when the raw positions are adjacent. The proof uses canonical carry propagation (the same state as §25), but does not attach this rank to arbitrary weighted coefficients automatically. No statement of (3) for B=2 is needed because binary nonzero digits are already units.
 
 **Exact controls.** Enumerated nondecreasing weight tuples from 1..7 for r=2..7, and 600 generated equal-group menus (B=3..8, 100 each; unsigned LCG seed 50531, update 1664525s+1013904223 mod 2^32, u=1+rnd(50), begin B copies of u, every third fixture split one copy into a,u-a with a=1+rnd(u-1) when u>=2, every even fixture append 1+rnd(200)). Across 4,024 tested cubes, 3,976 had a collision: all 18,486 pairwise first-fiber disjointness comparisons matched. Exact integer elimination gave the collision rank, and all 1,069 equality-case quotient decompositions matched the entire set of raw fibers. For each colliding cube normalized independently in bases 3 through min(12,r+1), performing 20,714 base evaluations. All 106 all-unit outcomes respected (3); there were 944 tested first-collision equal-rank cases with m=B including 302 odd-B>=5 and 439 even-B>=4 cases, with no counterexample. Replay by grouping all cube masks by their weight, taking the least non-singleton group, computing rank from within-fiber differences, and when equality holds binning quotient classes by fixed inactive patterns, outside bits and number of full special groups. Normalize with ordinary carry division at each coordinate. These controls support the universal proof, which is independent of the numerical test sizes.
+
+
+## 12. Gap-free loss bounds from forced collision components and carry-price duals (31 December 2026)
+
+**Overlap correction and audit at `39531554d17a7c471bc527ed981325c9015b064a`.** Checked THEORY.md, both indexes, this note §§4–11, [cube-first-collision-and-reflection](cube-first-collision-and-reflection.md) §§1–5, canonical asymptotic proof §§17.130–135, fixed-defect-rank-shells, sparse-digit-chambers, gate §§17,20,23–27, canonical digit map and weighted normal form. The pairwise disjointness of first-collision subsets was already proved for the separated ternary problem in cube-first-collision §1; the forced equal-block Hamming-layer component structure and parity count were proved in its §2. Thus those portions of §11 should be read as rederivations/general-radix specializations, not wholly new discoveries. Its exact actual-fiber equality classification under minimal rank, gap-free linear rank consequence and strict exclusion of rank B-1 for B>=4 are the additional parts. The new contribution here is a **gap-free** loss certificate using the carry state, not the odd-component assumption from the earlier separated theorem. In particular forced equal-exponent groups can split between final digits when adjacent positions interact; that is precisely why the old separated parity proof cannot simply be applied without its hypotheses.
+
+### Local additive prices valid under arbitrary extra collisions
+
+Fix B>=3 and a positive antichain unit-token expansion as in §11, whose final canonical digits are all zero or one. Let raw size be M=2^r, final digit count K, total carries T, and E=M-K=(B-1)T. At exponent e let n_e be the total raw multiplicity and q_e the outgoing carry, so n_e+q_(e-1)=d_e+B q_e with d_e in {0,1} and q_(e-1)>=0. This immediately gives
+
+    n_e <= B q_e+1.                                      (1)
+
+Suppose an arbitrary collection of **forced** equal-exponent components partitions the raw tokens; each component lies entirely at one actual exponent. Distinct forced components may have identical exponents. Let their sizes be g_1,...,g_L. The following two prices give valid additive lower bounds on total carries despite any further coincidences or adjacent carries:
+
+    p_B(g) = floor(g/B) + (g mod B)/(B+1) if g mod B>=2,
+             floor(g/B) otherwise;
+    m_B(g) = floor(g/2)/floor((B+1)/2).
+
+More precisely,
+
+    T >= sum_i p_B(g_i),       T >= sum_i m_B(g_i).       (2)
+
+For the first inequality, work at one fixed exponent. Write n_e=B F+R, where F is the sum of the individual floor quotients floor(g_i/B) and R the sum of indiviual remainders over forced components at that exponent. These are not necessarily the quotient and remainder of n_e itself. By (1),
+
+    q_e >= F + ceil((R-1)/B).
+
+If R<=1, the residual price is zero. Otherwise t=ceil((R-1)/B)>=1, and R<=B t+1<=(B+1)t. Therefore t is at least the sum of all individual remainders >=2 divided by B+1; discarding remainder-one groups only decreases the price. This proves the first bound locally. For the second, pair disjoint tokens within each forced component: total pairs at this exponent <=floor(n_e/2). When q_e=0 this is zero. When q_e>=1, (1) gives floor(n_e/2)<=q_e floor((B+1)/2): for even B use floor((Bq_e+1)/2)=Bq_e/2, and for odd B use (Bq_e+1)/2<=(B+1)q_e/2. Sum over positions to obtain (2). The prices describe actual carry work, not literal-one complexity. Taking the ceiling of either total price is lawful because T is integral. No hypothesis of separated digits, independence of additional collisions, or isolated carry trees is needed.
+
+### Apply the prices to the disjoint first-collision blocks
+
+Let the first-collision subsets of §11 have m>=B members (as required by the first nonunit coefficient), choose any l<=m of them with sizes n_1,...,n_l and c=r-sum n_i unused coordinates. They are disjoint and have equal positive weight. By the forced swap mechanism of cube-first-collision §2, for each active subset A of these groups the forced components of the corresponding cube are their Hamming layers: sizes binom(|A|,j), for j=0..|A|. There are 2^c product_(i notin A)(2^n_i-2) copies, keeping all inactive-group patterns and unused bits fixed. This is a partition into forced components, not necessarily the actual equal-exponent fibers. Thus for either price f=p_B or m_B, (2) gives
+
+    E >= (B-1) ceil( 2^c sum_(A subset [l])
+                   product_(i notin A)(2^n_i-2)
+                   sum_(j=0)^|A| f(binom(|A|,j)) ).        (3)
+
+The formula remains true with extra actual equalities, because (2) was proved directly at a merged position. It is independent of numerical exponents and sizes of their gaps. This is the exact forced-component dual certificate, not an assertion that the loss is attained; the earlier separated parity certificate can still be stronger on its own domain.
+
+For a **ternary** all-unit output choose three first blocks, l=3. Components of size 1 contribute zero p_3, size 2 contribute 1/2, and size 3 contribute 1. The number of forced triples is 2*2^c, and forced pairs are 2^c sum_i(2^n_i-2). Hence
+
+    E >= 2^c (2^n1+2^n2+2^n3-2).                        (4)
+
+The proof does not say that a pair itself must end at a single final digit. Two independent pair components can share a carry; the half-price exactly accommodates that possibility. For fixed r, the minimum of (4) uses all coordinates (moving an unused coordinate into a block cannot increase the expression because the other two powers sum to at least four), and balances the three sizes (moving one from a block at least two larger reduces the sum). Writing r=3a+b, 0<=b<3, gives the explicit gap-free bound
+
+    E >= 2^a(3+b)-2                                      (5)
+
+whenever there is any collision. For r=3 the value four is sharp; more generally sharpness is not established. One can retain the actual first-block sizes for the stronger instance-specific structural certificate (4), or use all first blocks in (3). The separated bound from cube-first-collision §2 is larger in general and remains valid under its own separation assumption. When some two weights equal (not necessarily belonging to the first collision), apply the second price to their 2^(r-2) disjoint pairs; then E>=2^(r-2) in ternary without separation. The existing half-cube result from that note requires its stated separation; do not infer it for arbitrary adjacent carries.
+
+For **all radices B>=3**, choose the two smallest among m>=B disjoint first-collision subsets, sizes n_i+n_j<=floor(2r/m)<=floor(2r/B). They force 2^(r-n_i-n_j) disjoint pairs by swapping those two full/empty groups, freezing all other coordinates. Thus
+
+    E >= (B-1) ceil( 2^(r-floor(2r/m)) / floor((B+1)/2) )
+      >= (B-1) ceil( 2^(r-floor(2r/B)) / floor((B+1)/2) ). (6)
+
+For fixed B>=4 this gives an exponential-in-r forbidden near-full-cardinality band of order 2^(r(1-2/B)), **without a raw or final gap assumption**, complementing §11's gap-free minimum relation-rank requirement. The lower bound increases if the earliest collision is larger than B. More detailed forced-component prices (3), known rank information, or universal carry budgets can be imposed jointly by taking the maximum of these valid lower bounds. In the common literal-one ternary model, whenever the separated saturation theorem guarantees an antichain witness, all these certificates are additional necessary conditions on that witness; without that structural hypothesis they are not lower bounds on arbitrary integer complexity.
+
+**Exact controls.** Initial random fixture set: unsigned 32-bit LCG seed 51031, update 1664525s+1013904223 mod 2^32, rnd(b)=s mod b, 2,000 draws r=3+rnd(6), weights 1+rnd(20), every third draw setting weights 2 and 3 equal to the first. Direct normalization across bases 3..min(8,r) gave 282 colliding all-unit outcomes (1,509 cubes had any collision); every dual bound, triple bound, and two-group bound passed, with 5,640 forced-layer terms checked. To broaden the control, use the same LCG update with independent seed 987654321, rnd(b)=floor(s*b/2^32), 600 draws of r=3+rnd(6), weights 1+rnd(50), every other draw beginning with an equal triple. Also include spaced equal-triple products with a=2..8, r=3..8, append remaining weights by iterating w=2+current total; and for r>=6 use two equal triples of weights a,3a+2 then append the same way. The 2,098 base test evaluations gave 215 further colliding all-unit outcomes, all bounds matched. Finally tested the local residue/matching inequalities directly for B=3..15, with 0..8 components of size 2,3,B+2 respectively and incoming carry 0..5. Of 56,862 exact local states, 15,899 had an allowed digit; all satisfied both prices. These last tests include mixed residual charges even where no all-unit binomial product of that radix was found. The inequalities themselves are the proof for arbitrary sizes and any radix, not extrapolations from the tested ordinary examples.
