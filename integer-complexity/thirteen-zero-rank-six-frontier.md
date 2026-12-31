@@ -428,3 +428,67 @@ For (7,14023) the older monoid relaxation retains increment3372, but the new the
 For pure (1,2105), use the even simpler arbitrary-support 3s equation of §17.13. R=6561, i*j=738, iJ+jI=903. Its only possible residuals R-3(903+m*738) are 3852 and1638 (m=0,1), both without bounded solution (and m>=2 gives negative residual). Thus no coefficient at 3s is possible despite forced positive endpoint contributions. This does not require nonmultiple minimality or shape information.
 
 **Consequence.** No thirteen-zero binary L6 branch survives, independent of positive rank except the weak-budget binomial replacement of §64. Together with §7, only binary lengths L=2,3,4,5 remain at rank nineteen. D>=19 remains the proved global necessary barrier.
+
+
+## 9. Complete binary length-five exclusion by joint odd-seven price caps and two small-rank geometric contradictions (31 December 2026)
+
+**Literature synthesis / overlap audit at c426c804879670621f904d88b02b22325890cdf0.** Checked THEORY.md, both topical indexes, §§1–8 here, saturated forest §§64,71–72,79–83, asymptotic §§17.13,16,18,26,29,140–148,159,165, state §§29,32–34, sparse-digit chambers, fixed-defect ranks and ranked-residue windows. [Altman, Integer complexity: algorithms and computational results](https://arxiv.org/abs/1606.03635) uses bounded-defect structure for exact stable complexity algorithms; [Altman–Arias de Reyna, Stability and self-similarity](https://arxiv.org/abs/2111.00671) treats the stable defect spectrum and substantial low-defect families. These do not give the supplied reciprocal-tree coefficient feasibility test. [Sorenson–Webster](https://arxiv.org/abs/1509.00864) gives the finite strong-pseudoprime thresholds used only for checked factorizations. The twelve-zero L5 proof is prior; the following is a strict extension in the normalized reciprocal model, with a guarded factorization failure retained and closed geometrically instead of counted as a price rejection.
+
+### Joint odd-seven envelope
+
+For an odd reduced numerator in a rooted active seven-zero constant, the child-size partition sums to six, and its raw token count is one plus the product of child raw counts. At least one child raw count is even. The following joint upper menu (raw-token cap, value cap) is complete, not a sufficiency claim:
+```
+(21,1), (25,25/27), (31,23/27), (37,7/9),
+(41,137/243), (49,43/81), (65,307/729).
+```
+Proof by all unordered partitions:
+- 6, 4+2, 3+3 give raw<=21 and value<=1 (2-size child has odd raw3, so 4+2 uses even4).
+- 5+1 uses a one-zero factor of value<=2/3. Odd5 raw7,9,11,13,17 and even5 raw<=10 give respectively upper raw15,19,23,27,35 or21. Allow unit in the odd5 raw7 case; other odd5 shape caps in state §33 are valid also for unit allowance since they are strictly below1 by product maxima. The resulting bounds are dominated respectively by menu entries21,21,25,31,37 or21.
+- 4+1+1 and 2+2+1+1 give raw<=37 and value<=7/9 even allowing unit children.
+- 3+2+1 gives even3 raw4 and cap8/9 or odd3 raw5 and cap7/9, size2 may be unit: respectively (25,25/27),(31,23/27).
+- 3+1+1+1 gives (33,145/243) or (41,137/243), the former dominated by37.
+- 2+2+2 gives odd product raw and hence even root, not eligible.
+- 2+1+1+1+1 gives (49,43/81) allowing unit child.
+- six singleton children give (65,307/729).
+These are every partition of six; value caps follow from one outer primitive<=1/3 and the child product bound. No assumptions about simultaneous realizability of extrema.
+
+### Exact three-mode census
+
+L5 leaves active budget eight, even product numerator. Nonpure allocations dominated by (even;odd)=(1;7),(3;5),(4;4),(5;3),(6;2). In the non-one mode use joint menus of §§4–5; M<=68 implies d<=36. Factor exact a below3^36 and whole-prime-power split (even group first); discard any even numerator of canonical mass2 here (it belongs to the one-mode direct enumeration regardless of its supplied shape). Use c lower/upper product prepass as §7, individual raw and value bounds, first sum and at-most-one-excess depth test as §4.
+
+In even-one mode, alpha=(1+3^(h-j))/3^h with 1<=j<=h, and j<=2 because c>=2/27 for a strict complement of five reciprocal tokens and alpha>c. The O7 joint menu above gives M<=130 and d<=67. For each sparse complement with nonzero units and mass1,3,5, use the same joint product prepass; directly try the finite alpha choices h=1..d-1, j=1,2 up to h and require some menu with alpha>=1-beta_cap. Then test u divides a, v=a/u>1, gcd(u,v)=1, strict value and individual/product mass caps. No factoring large complements.
+
+In pure mode h=1 or2 (gamma=3^-h>c>=2/27). Even8 raw cap66 gives d<=35. Directly test other numerator a, depth d-h, strict value and first-sum. As in prior proofs all rows are unique for the first-sum class, and first/second rows computed exactly.
+```
+mode       complements   bins/divisibilities  cap/depth  sum    first  second
+active        44413             339013          5607     5175    1859    733
+even-one      38510              34001         11759    11067    9629   2260
+pure           6577               6577          6577     6577    6577     35
+```
+For pure the up-front cap and sum conditions are applied already in complement count; for even-one the divisibility counts can include multiple depths for a complement. All factor products checked within the proved threshold; high cases use direct divisibility.
+
+### Canonical, new overlap and interval eliminations
+
+Use the canonical depth classes and same-depth test as §8, symmetric (3,4) numerator sum81. For every other second state, apply §8's sharper nonmultiple overlap lemma rather than the old monoid alone: try the exact residual progression R-3(C+mij) when L(R-6ij) is nonempty. Empty implies lattice support, after which run the exact prefix recurrence. Counts:
+```
+mode       prior depth   same depth  symmetric  lattice failure   nonlattice
+active          20          16           3           646              48
+even-one       122           1           1          2133               3
+pure            16           0           0            19               0
+```
+The sharper nonmultiple test resolved 117 initially nonempty overlap rows before lattice failure. Every one of the 2798 lattice failures has positive cross and empty bounded coefficient row before index100, no renewal gap or silent prefix truncation. The remaining 51 rows receive the general 3s interval test of §17.13: C=iJ+jI, and enumerate bounded residuals R-3(C+mij) for m>=0. In 33 rows every residual is impossible, so they are eliminated without price. This interval test covers even when an early nonlattice atom contributes and is not justified by lattice-only recurrence.
+
+Of the 18 remaining states, four are the prior symmetric pairs from §§17.148 and saturated forest §72: (4,5;80,163), (5,4;164,79) (both u+v=243), (5,6;242,487), (6,7;728,1459). The first two are impossible independent of rank; the last two are already excluded at positive rank6. Exact projected price A/F of saturated forest §71, parity-conditioned bounds, on the remaining active states rejects 12 of 13 and retains one. The last even-one case hits the guard for intermediate divisors beyond the proved primality threshold; it is explicitly retained, NOT rejected or claimed factored. Memo tables: 9960 rooted,64115 forest,52083 divisor lists from this guarded replay; the proof below avoids dependence on that unknown price.
+
+### Two residual geometric contradictions (including the guarded row)
+
+```
+h,k   u,v       first       second      s+t row    lattice fail index,residual
+3,8   26,5131   9,495       6,573       3,651          5,24723
+6,10  244,58805 243,243     240,240     237,237        4,10668159
+```
+Fix s least positive exponent and t first nonmultiple. Both entries of first, second, and overlap rows are positive, the overlap coefficients strictly fractional. Thus both factors have at least five positive occupied positions counting the monic top after s+t, so the positive-vertex split must be3+4 (total seven), not2+5. By saturated forest §80, the three-vertex factor must be an antichain or chain-plus-singleton and satisfies alpha*A_(s+t)>=A_s*A_t (same for B), equivalently u*gap>=3*x^2. Signed differences in the displayed factor order are (-165,2605206) and (-119319,13759638); A cannot have three vertices. Therefore B has three and A four. Newton homothety gives deg A=(h/k)deg B. In a chain-plus-singleton B, the mandatory s,2s,t,s+t and top force deg B<=max(3s,2s+t) (§80); in a three-root antichain the roots include s,t and r=s or2s, so deg B<=3s+t.
+
+For the first pair ratio3/8 gives deg A< s+t even at deg B=3s+t, contradiction. For the second ratio3/5, only antichain with r=2s could give deg A>s+t. Then s<t<2s and deg A<3s; common generated support monoid is generated by s,t (B's only roots are s,t,2s). Above s+t and below3s the only possible monoid element is2t. Thus deg A=2t, with t=9s/7, exactly the degree constraint from §80. But A_t=1,B_t=243/19683=1/81, A_(2t)=1 monic; its product coefficient at2t is at least 58805/59049+1/81=59534/59049>1, impossible. The argument does not require exact minimum price for 58805. Hence every residual, including the guarded arithmetic row, is closed without unsupported claims.
+
+**Frontier.** All thirteen-zero binary L5 modes are closed at positive rank six, together with L>=6 and every triple. Only binary L=2,3,4 remain at rank19; global D>=19 is unchanged until all three close.
