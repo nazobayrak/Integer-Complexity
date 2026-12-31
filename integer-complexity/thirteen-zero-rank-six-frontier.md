@@ -1175,3 +1175,79 @@ Pure h=1 throughout. This exhausts L7.
 **L8–9 and longer.** At L8 with pure child, O2/O4 or O3/O3 dominate. O3/O3 product<2/3 impossible. Thus gamma=1/3, O2>= (2/3)/(25/27)>19/27 forces7/9; O4>=6/7>23/27 forces8/9+3^-h. Raw cap15, depth d<=11 and h3..8. Filter complement mass <=8 of even parity and coprimality, leaving h3,4 only (both mass8); neither has a positive first row. At L9, E1/O4 or E3/O2 dominate. Pure gamma=1/3, E1 impossible. The first row grouping gives O2>=3/4 hence7/9, E3>=6/7 hence8/9 by the four-token gap. The tuple (1,8,7) with depths (1,2,2) has complement mass7 (compatible with L9) but no positive first row. At L10 at most four active zeros permit O2/O2 only with product<2/3. At L11 at most three active zeros permit E1/O2 only with product<2/3. Larger budgets cannot contain two nonpure factors.
 
 **Frontier.** Combined with §17 every pure arity-three mode at fourteen zeros is excluded except L5,L6; every triple L2 is excluded even without a positive rank limit. Binary and all-active L>=3 remain. Necessary D>=20 remains. The sparse high-numerator catalogues are reused directly rather than duplicating their proofs.
+
+
+## 19. Complete fourteen-zero pure triple closure (31 December 2026)
+
+**Literal-one synthesis / existing-idea audit at `7435b7823fbd4ab7695249f6f65edc6d44fc887b`.** Checked THEORY.md, both topical indexes, §§1–18 here, saturated forest §§64,67–68,75–78, canonical asymptotic §§17.140–148,159,165, state/feasibility §§32–35, sparse-digit chambers, fixed-defect ranks and ranked-residue windows. Section 18 proves pure L3,4,7+ impossible but leaves L5,6. The strict extension below closes those two modes by a new effective raw-price bound on even seven-zero factors, followed by exact smaller scalar censuses. [Altman–Arias de Reyna v6](https://arxiv.org/abs/2111.00671) concerns substantial low-defect polynomials and their intrinsic stability; the normalized reciprocal first-row obstructions here require the additional supplied forest model. [Sorenson–Webster](https://arxiv.org/abs/1509.00864) supplies the deterministic finite strong-pseudoprime threshold used for factoring the finite complement census only, not any claim about complexity of specific exponents.
+
+### 1. Effective even-seven raw cap in the high-value region
+
+Let an even-numerator strict subunit rooted reciprocal forest constant have at most seven active zeros and value >=6/7. Its canonical ternary mass is bounded by **26**. In a positive normalization one may replace a unit child constant by a single token1 for this scalar-only bound. No implication about reconstructing or deleting its actual positive skeleton.
+
+Indeed, for exactly seven active zeros the child-size partition of six has all child raw counts odd, since root raw count is one plus their product. No size-one child (raw2) is permitted. The only partitions are (6), (4,2), (3,3), (2,2,2). For (6), a unit child collapses to one effective token. Otherwise its constant must be >=6/7−1/3=11/21>113/243, so by the six-zero odd joint menu raw<=25 and root<=26. For (4,2), a unit child collapses, leaving effective cap<=10. If both are strict, the only raw product exceeding25 is 9*3; raw9 O4 has cap17/27, and root <=1/3+(17/27)(7/9)=200/243<6/7. For (3,3), raw root<=5*5+1=26. For (2,2,2), if any child is unit the effective root cap is10; otherwise the value <=1/3+(7/9)^3<6/7. Smaller even active counts have raw<=18. This proves the claimed effective mass cap; a loose bound34 would increase the maximum denominator horizon and unnecessarily require larger-integer factorizations. Multiplying such effective raw caps across strict child factors is safe because unit replacement is equality at the scalar level.
+
+### 2. Complete pure L5 census
+
+By §18 gamma=1/3, even E1 is excluded, and the available nine active zeros permit maximal pairs E3/O6,E4/O5,E5/O4,E6/O3,E7/O2. Necessary other product P>=2/3 sharpens their raw menus:
+
+- E3/O6: odd value >=(2/3)/(8/9)=3/4>59/81, so O6 raw<=19.
+- E4/O5: odd value >=(2/3)/(26/27)=9/13>43/81, so O5 raw<=13.
+- E5/O4: odd value >=(2/3)/(80/81)=27/40>17/27, so O4 raw<=7.
+- E6/O3: O3 raw<=5, E6 raw<=18.
+- E7/O2: even value >=(2/3)/(7/9)=6/7, so part1's effective raw<=26, O2 raw<=3.
+
+Thus use the following relaxed individual raw and value caps, dominated smaller allocations included:
+```
+even raw,value      odd raw,value
+4,8/9               19,2173/2187
+6,26/27             13,79/81
+10,80/81            7,25/27
+18,728/729          5,7/9
+26,1                3,7/9
+```
+Maximum raw product M=90, so d<=floor((90+5−1)/2)=47. Generate every reduced complement b=3^d−a with ternary units nonzero and mass 1,3,5, a even positive. Use c=a/3^d>=2/9 and s3(a)=2d+1−s3(b). Require some menu's mass product and maximum value product divided by3 to contain c. Factor a into coprime prime powers, putting 2-primary part in even u and allocating each other whole prime power to either u or v; both>1. For h,k>=1 with h+k=d−1, check both individual mass/value caps against the same menu. With constants (1/3,u/3^h,v/3^k) evaluate E2, first bounded positive row and second row as in §§1,18. Exact counts:
+```
+complements  allocations  cap/depth  E2  first  second
+818            7771          7        7    2      0
+```
+Thus all L5 pure configurations fail by the second lattice row, even before imposing exact active-zero price or positive skeleton. All factored integers <=3^47 are below the proved thirteen-base threshold 3317044064679887385961981; all prime-power products checked.
+
+### 3. Complete pure L6 census
+
+Available eight active zeros give maximal O2/O6,O3/O5,O4/O4. Every other product cap is below8/9, so gamma=1/3; P>=2/3. For O2 or O3 with a larger companion, the larger must be at least6/7, giving respectively O6 raw<=19 and O5 raw<=9 from the joint menu. For O4/O4 both exceed17/27, so raw<=7 each. Relaxed menus:
+```
+odd raw,value      odd raw,value
+3,7/9              19,2173/2187
+5,7/9              9,79/81
+7,25/27            7,25/27
+```
+M=57, d<=floor((57+6−1)/2)=31. Repeat exactly part2 with b mass2,4,6 (a odd); sort the two nonpure numerators u<=v and include both menu orientations. Results:
+```
+complements  allocations  cap/depth  E2  first  second
+609            1570          6        6    1      1
+```
+The sole second state is (d=11; numerators 1,25,1837; depths 1,3,7), first row (1,2,378), second row (0,7,182). Its first cross C=1837*2+25*378+2*378=13880, R=3^10=59049, so R−6C=−24231<0; by §75 every support is on the lattice of the least positive exponent. At the third row the necessary cross residual is
+```
+R − 3*(1*7*1837 + 1*182*25 + 2*182 + 378*7) − 9*(1*2*378)
+= −9012.
+```
+It is strictly negative and its cross is positive, so no nonnegative coefficient row can exist. This closes L6.
+
+### 4. Replay specification and scope
+
+The same generic exact sieve as §18 suffices. For each d=3..D, generate b by digits0,1,2 starting with units1 or2, sum bounded with prescribed parity; evaluate a=3^d−b. Precheck by cross multiplication:
+```
+9*a >= 2*3^d;
+s3(a)<=T_u*T_v;
+3*a*den_u*den_v <= 3^d*num_u*num_v.
+```
+Factor a with product check and deterministic bounded primality (first13 prime bases, threshold given above); ordinary trial division is also an exact replay independent of the primality theorem. Enumerate distinct prime-power allocations, depths and caps. E2 check u*3^k+v*3^h+3uv>=3^d. At each row solve
+```
+uv*x_pure + v*x_u + u*x_v = R-cross,
+0<=x_i<=3^(depth_i−1),
+R=3^(d−1).
+```
+First row lower bound1; second lower bound0, cross=3*(v*x_pure*x_u+u*x_pure*x_v+x_u*x_v). Because both other constants >1/3, their entries are uniquely obtained modulo u and v, followed by recovery of pure entry; this avoids any broad enumeration of coefficient boxes. All counts above are from executed exact BigInt checks, not projections from the seven-zero table.
+
+**Frontier.** All pure triples at fourteen zeros are now eliminated, independent of positive support size. The rank20 equality allocation (14,6) only has binary and fully active triple L>=3 branches. Necessary global D>=20 remains. This is a strict extension of §2 and §18; it does not settle arbitrary literal-one complexity.
