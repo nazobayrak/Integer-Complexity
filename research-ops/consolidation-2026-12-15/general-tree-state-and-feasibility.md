@@ -1289,3 +1289,39 @@ For even six-zero roots the only partitions with all child raw counts odd are [5
 The inner fork uses two one-zero children, the outer product includes one more one-zero child, and the two unary ancestors bring the total six. Here 4/9=1/3+1/9 and10/27=1/3+1/27. All intermediate constants <=1.
 
 **Exact controls.** For the finite clipping theorem the DP at full clipping horizon gives, for B=2,z=3,D=6: rooted 3326 states, maximum31/32; B=3,z=4,D=5: 30542 rooted states, even26/27 odd25/27; B=4,z=3,D=2: 68 rooted states, raw residue1 max13/16, residue2 max1/2; B=5,z=3,D=2: 69 rooted states, residue0 max4/5, residue1 max9/25. For the six-zero joint menu, exact depth-D primitive/scale controls D2 and D3 gave 15819 and248623 distinct rooted states, including 10597 and169686 strict odd-root states; all satisfy the joint menu. The narrower D3 grid attains even728/729 and odd241/243 (so its odd maximum is NOT the unrestricted answer). The explicit depth4 odd witness reaches2173/2187; independent high-medium check for 2<=h,k<=20 found this sole maximum among 361 pairs. The proof above, not the bounded grid, excludes deeper possibilities. No fixed integer endpoint checked.
+
+
+## 34. Sharp carry-free star constants and power-of-two radix capacity (31 December 2026)
+
+**Weighted structural synthesis / overlap audit at 1b92eddcd11a0450ef2d65806730758c1fac0911.** Read current THEORY.md, both topic indexes, this packet §§29–33, the general weighted formula normal form, structural-divisibility/reconstruction, saturated forest §§68,75–89 and the thirteen-zero frontier §§1–5. §32 prices stars by raw-token cap independently of canonical mass; §33 clips large primitive exponents to maximize unrestricted root value. Neither guarantees a prescribed digit mass survives clipping. This strict extension conditions the star bound on using its entire raw count without carries, and gives a general arbitrary-radix sharp theorem with disclosed hypotheses. This is a positive reciprocal menu in declared node-cost trees, not an unrestricted intrinsic integer-complexity estimate.
+
+**Theorem (carry-free reciprocal star).** Fix radix B>=2 and m>=2. Consider a normalized reciprocal constant
+```
+c = B^(-j) + B^(-p) prod_(i=1)^m (B^(-a_i)+B^(-b_i)),
+j,a_i,b_i >=1, p>=0.
+```
+All exponent parameters are integers. This supplies m one-zero two-token factors and a single outer zero addition (m+1 active zeros); pure exits may contribute the reciprocal scale. Suppose the root is strict subunit and its canonical base-B digit mass is exactly 1+2^m, the expanded raw token count. Write T=2^m, K=B-1, L=min(T,2^floor(log2 K)), and T-L=Kq+r with 0<=r<K. Then
+```
+c <= 1/B + B^(-m) [ L + K sum_(j=1)^q B^(-j) + r B^(-q-1) ].
+```
+When K is a power of two, or T<=K, equality is attainable. For K not a power of two and T>K the displayed bound is strictly below the unrestricted K-capacity greedy mass bound; equality in the refined bound is not asserted in those radices.
+
+**Proof.** Align each pair by its smaller exponent; the product is B^(-e) P(B^-1), e=p+sum min(a_i,b_i)>=m, with P(X)=prod(1+X^g_i), g_i=|a_i-b_i|>=0. The mass of the raw expansion decreases by B-1 for every elementary carry; since final mass equals raw count, no carry ever occurs. Thus every raw product coefficient is <=K (including any position shared with the outer primitive, which can only strengthen this restriction). The constant coefficient of P is exactly 2^t where t is the number of zero gaps. Thus it is at most L. Among nonnegative digit words of total mass T with first coefficient<=L and all other coefficients<=K, the largest value at X=B^-1 places L at exponent0, fills q following positions with K and places r at q+1. This follows by moving one unit from a later occupied slot to any earlier available position, strictly increasing value. Shifting the whole word to e=m only increases the product, and j>=1 gives outer primitive<=1/B. These arguments prove the bound without requiring fixed-support clipping.
+
+For K a power of two, write t=min(m,log2 K). Choose t zero gaps and the other gaps 1,2,4,..., acquiring
+```
+P(X)=2^t (1+X+...+X^(2^(m-t)-1)).
+```
+Its coefficients are <=K, every remaining gap factor is positive, and the greedy word is attained exactly. If T<=K choose all gaps zero, giving P= T. In either case choose a_i=1, b_i=1+g_i, p=0 and j=1. The product's earliest slot is m>=2, so no collision with the outer primitive at exponent1; all coefficients fit the fractional digit positions and the value is strictly below1. The two-token components themselves are <=2/B<=1, including unit internal nodes when B=2. These are valid constant-menu witnesses, independent of full polynomial support requirements.
+
+If K is not a power of two and T>K, the leading coefficient of the unrestricted greedy word would be K, which cannot equal a power of two. The strengthened bound is strictly below that greedy maximum (the missing leading mass is transferred to strictly later slots). This is an explicit structural obstruction beyond separate digit count and value envelopes.
+
+### Ternary specialization and transfer
+
+For B=3, K=2, the exact upper bound is
+```
+c_max(m) = 1/3 + 2*3^(-m) * (1-3^(-2^(m-1)))/(1-1/3).
+```
+In particular m=2 (odd three-zero fork) gives17/27 instead of the unrestricted7/9 when canonical mass is5. At m=3 (odd four-zero star), it gives323/729 instead of17/27 when mass is9. At m=4 (odd five-zero star), it gives 1/3 + 3^(-3)(1-3^-8) instead of43/81 when mass is17. All have the explicit extremizing zero gap followed by binary gaps. This only strengthens high-depth product-constant menus where maximal raw mass is actually forced to survive; it must not be applied simply because the raw token bound is large. More generally s_B(product of positive constants)<=product of canonical individual masses: when a large complement numerator forces all child canonical masses to their raw caps, this theorem can replace their unrestricted star value caps. No assumption of equality of weighted and intrinsic literal-one costs is used.
+
+**Exact controls.** Enumerated every ordered nondecreasing gap multiset for B=2..10, m=2..6 with each gap<=min(12,2^(m-1)), forming P by integer polynomial multiplication. Exactly 227592 fixtures, 122032 carry-free; all satisfied the refined bound using BigInt arithmetic on common denominator B^100. Independently constructed and tested all 25 sharp (B,m) cases in this range with the displayed gap pattern even when a gap exceeds the fixture grid; all equalities and digit-cap conditions held exactly. The proof is unbounded in gaps and number of factors.
