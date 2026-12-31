@@ -124,3 +124,47 @@ d     u                 h            x                y               R-6C
 Both are confined to the least-exponent lattice by saturated forest §75. The d7 row is the earlier §77 residual, forced third (1,0,5) then residual -75 at fourth. For d17, R=43046721, C=12550557, third pair convolution3265425 and triple convolution894346. Third residual R-3*3265425-9*894346=25201332. Third variable congruent543952 modulo1132789, while its coefficient box is <=3^12=531441: impossible. A positive cross forces that product slot to be occupied, so absent-support relaxation cannot evade the row. There are no survivors.
 
 **Consequence:** all thirteen-zero triple modes are now excluded except fully active L=3,4. The proof depends on the parity-conditioned joint state caps, exact coprime allocation and row uniqueness. It leaves binary configurations at (13,6) open; D>=19 remains the global proved barrier.
+
+
+## 5. Complete length-four triple closure, including factorization-free high depths (31 December 2026)
+
+**Swarm / existing-idea audit at 32dfe9555ded50fa165bb5748f60ed3b8b927d77.** Rechecked all 19 ordinary project chats and one Work (zero eligible sends), THEORY.md, both topic indexes, this packet §§1–4, saturated forest §§68,75–78,89, asymptotic §§17.140–148,159,165, state §§32–33, sparse-digit chambers, fixed-defect ranks and structural reconstruction. Strict extension of the twelve-zero L4 result. The large-depth part is a direct sparse-numerator divisibility proof rather than unverified factorization past a primality threshold.
+
+**Theorem.** There is no three-factor almost-unit normalized ternary product with thirteen total zero vertices and four preceding unary zero ancestors.
+
+Pure cases are §2. Every reduced numerator is odd; active budget nine and minimum active odd size2 give maximal allocations (2,2,5),(2,3,4),(3,3,3). The joint menu is §4's O2–O5, all permutations. Product raw cap at most153 gives d<=78. Use the §4 product lower/upper and digit mass filters with L4, nonzero units and complement mass2 or4. For d<=52, exact prime-power binning and depth excess/first-sum/rows as in §4 gives:
+```
+complements  allocations  cap/depth   E2   first  second
+   2197         16181         11      11     1      0
+```
+Every actual prime assertion was within the proved thirteen-base threshold and every divisor/product checked. No large unverified primality assumption is needed for the remainder.
+
+### Direct high-depth digit enumeration
+
+At d>=53, s3(a)>=2d-3>=103. Thus for (2,2,5) both small factors must have canonical digit mass3 and the other is in O5 raw13/value<=7/9 or raw17/value<=43/81. For (2,3,4) the first two must have canonical mass3 and5 respectively; the third is in O4 raw7/value<=23/27 or raw9/value<=17/27. For (3,3,3) each canonical mass is5. This follows because s3(a)<=product s3(u_i), using digit masses of each reduced numerator, and all menu raw limits. The maxima for d in the three families are respectively 78,69,64 (floor((M+3)/2) for M153,135,125).
+
+For a four-reciprocal complement at d>=53, c>=2/9-3^-d: at most two thirds can precede a strict positive complement; with exactly two thirds the other two reciprocals are <=1/9 and the smallest term is3^-d since a is reduced. With fewer thirds the bound increases. Every small factor considered below is strictly >1/3, since its value is at least c divided by the product of the other caps. The largest relevant product in the high menus involving a small factor is (7/9)(23/27); (2/9-3^-53)/[(7/9)(23/27)]>1/3. This justifies limiting the three-token numerator menu to a superset with constant>1/4 and the five-token menu to constant>1/3.
+
+Let A be the list of canonical reduced odd numerator/depth states (u,h) with mass3, h<=76, 1/4<u/3^h<=7/9. It has 2926 states. A can be enumerated as u=3^(h-i)+3^(h-j)+1, 1<=i<=min(2,j), j<=h, retaining u>1, u<3^h, u%3!=0, canonical digit mass3, and the stated value limits. If no digit occurs in positions1,2, the constant is <=3/27<1/4, so this is complete. For mass5 with constant>1/3, its canonical first digit is nonzero (even the largest five-token word without a first digit is 2/9+2/27+1/81<1/3). Let B(H) be the list of reduced odd numerator/depth states of mass5 with h<=H, 1/3<u/3^h<=7/9. Enumerate
+```
+u=3^(h-1)+3^(h-j)+3^(h-k)+3^(h-l)+1,
+1<=j<=k<=l<=h, h>=3.
+```
+Exclude three identical exponents (j=k=1, j=l, or k=l=h) and enforce value bounds, reduction and u>1. This is exactly a canonical ternary word with first and last tokens, and covers every relevant mass-five state. B(67) has 907985 states; B(31) has 44486 states.
+
+The product lower/upper and raw mass filters of §4 give 1059 high-depth complement states, allowing overlapping menu types. For each:
+- For (2,2,5), enumerate both distinct-depth/numerator states from A (any ordering, pairwise coprimality, h1+h2<d). Retain a divisible by both, first state product-feasible against other caps. Compute third numerator v=a/(u1*u2), depth k=d-h1-h2. Require nontrivial strict reduced value and coprime numerator, then third canonical mass, corresponding joint value cap and product mass.
+- For (2,3,4), take the first state in A, second in B(67), using the same direct tests. The degree bound d<=69 ensures this covers all possible positive depths.
+- For (3,3,3), sort by depth, enumerate first in B(31) with h1<=floor(d/3), second with h1<=h2<=floor((d-h1)/2), then compute third. Require all coprime, strict subunit, canonically bounded. The middle depth never exceeds31.
+Any remaining state would face the usual E2 and exact coefficient row test.
+
+Measured counts (menu-specific complement states, first divisors, coprime exact strict product tuples before final third cap test, third-cap passes, E2 passes, first rows):
+```
+allocation    comp   first-divisor   tuples    cap   E2   row
+(2,2,5)       506         201          16       0     0    0
+(2,3,4)      1022         216          43       0     0    0
+(3,3,3)       702         161          10       0     0    0
+```
+Tuple counts can include repeated orderings of the same value with distinct menu assignments; all direct divisions and gcd checks were exact. In the first two cases the first-divisor test can compare only against compatible menu cap products; in the third compare against (7/9)^2. All 69 candidate tuples fail the last scalar price/value cap. This excludes every high-depth case, without factoring any high numerator or assuming a prime distribution.
+
+Together with the low-depth census all L4 triple branches are gone. The only remaining triple mode at (13,6) is all-active L3. Binary modes remain, and global proved necessary rank is still D>=19.
