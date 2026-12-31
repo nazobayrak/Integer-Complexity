@@ -246,3 +246,61 @@ Each unit-free skeleton from §7's table therefore contributes the value and add
 **Exact conditional cost.** For a specified n>=2 and A in the strict band, let S(n,A) be the set of savings s for matching rows in the table, with a determined exterior exponent. If none match, there is no representation with exactly A additions. Otherwise the attainable unit-product-free leaf counts are exactly {2A-s:s in S(n,A)}; the minimum leaf cost with that exact addition count is 2A-max S(n,A). With arbitrary unit products, every integer L at least this minimum is realizable by multiplying by extra literal ones; and every padded formula reduces to a unit-free one at the same A. The joint (L,p) signature follows from p=L-A. This is an exact conditional integer-complexity formula for this high-addition-efficiency band. Example: n=135 and A=9 gives normalized costs 15 and 14 from the s=3 and s=4 rows, so its exact conditional minimum is 14. For n=9,A=4, the first and two-correction binomial cases give L=7 and 6 respectively. No claim that all values of ordinary C(n) arise in one of these conditional A choices; an ordinary optimum can have addition defect outside the band.
 
 **Executed controls.** Independent full literal-one attainable-set DP with and without units, through L=22 at every exact addition signature. For all 252 non-single-leaf (L,A) rows, compare the strictly eligible 4n>2^A output sets with the displayed table; all matched, comprising 530 normalized value/signature entries and 2,484 unrestricted padded entries (including the unit-only cases). Separately all 22,931 normalized value/signature entries (not restricted to defect two) satisfied the sharp integer cross-product n*4^s<=2^A*3^s; 51 equalities matched the product-of-2/3 block bound. These are exact general finite controls of signatures and normalization, not a fixed-target search.
+
+
+## 9. Sharp joint savings-defect dimension of exact gate shells (31 December 2026)
+
+**Overlap audit at `055dba61cbfc82d24fb1e6e71605ececdc2511a8`.** Checked THEORY.md, both topical indexes, this file §§1,5–8, fixed-defect-rank-shells.md and general-tree-state-and-feasibility.md on finite cores. The sharp universal savings inequality §8, general addition-defect shell exponent §6, and exact second-band joint table are established. The following strictly refines the **all fixed defect bands** shell dimension when the joint gate signature is fixed: the savings resource consumes an exact amount of defect before any free exponent dimensions occur. It proves matching upper and lower exponents, not just an interpolation from the small second-band table.
+
+**Statement.** For an integer savings s>=0 and real fixed D>=0, let B grow through integer addition counts. Define the unit-product-free joint gate shell
+
+    J_B(D,s)={n: some normalized positive literal-one formula has
+                 A=B, L=2B-s, B-log_2 n<=D}.
+
+Take n>=2 (the standalone literal 1 is immaterial at large B). Let gamma=log_2(4/3). If D<gamma s, the shell is empty by §8. Otherwise define
+
+    d(D,s)=min(s, floor((D-gamma*s)/(1-gamma))).
+
+Then, for every fixed D,s with D>=gamma s,
+
+    |J_B(D,s)| = Theta_(D,s)((1+B)^d(D,s))
+
+as B grows through all sufficiently large integers. In particular at exactly D=gamma s there is only the sharp 2/3-block maximum for large B; the dimension jumps by one at each threshold gamma*s+j(1-gamma), j=1,...,s, and reaches s at D=s. The bound also controls the number of higher attainables above any eligible value at the same signature; it is not a claim about unrestricted ordinary complexity or fixed output congruence. Note that all formula costs in this statement are actual joint counts, not minimizers of a(n).
+
+**Proof: a two-resource defect ledger.** For every normalized tree T write A(T), L(T), s(T)=2A(T)-L(T), and delta(T)=A(T)-log_2 value(T). At product roots both s and delta add. At a sum x+y, 1<=x<=y, let X be the smaller subtree and record the local savings and defect charges
+
+    h(X)=2A(X)+2-L(X),       tau(X,y)=A(X)+1-log_2(1+x/y).
+
+Then s(T)=s(Y)+h(X) and delta(T)=delta(Y)+tau(X,y). The exact identity follows directly from A(T)=A(X)+A(Y)+1 and L(T)=L(X)+L(Y). A normalized unit subtree is one literal, yielding h=1 and A(X)=0. For x>=2, §1 gives L(X)<=2A(X), so h>=2; in all cases L(X)>=A(X)+1 (at least one more leaf than additions), hence h<=A(X)+1. Since h>=1,
+
+    A(X)+1 >= h >= gamma h+(1-gamma).
+
+Retain large-sum corrections exactly as in §6. Each tau is nonnegative and at least A(X), so all smaller children of a tree of defect<=D have A(X)<=D and value x<=2^D. Choose a constant epsilon>0 sufficiently small, and a threshold N>2 so that at every retained sum of value>=N,
+
+    log_2(1+x/y)<=epsilon,
+    tau(X,y)>=gamma h(X)+(1-gamma)-epsilon.
+
+This threshold is uniform because the smaller value is bounded and y>=N/2. Recurse through product children and the larger subtrees of these sums; stop at values below N. Every reached terminal is nonunit: the initial n>=2, product children in normalized trees are nonunit, and larger retained children have y>=N/2>1. Thus its savings is nonnegative and its defect satisfies the sharp inequality delta>=gamma s of §8. Summing the two exact ledgers over q_c retained corrections and all terminals gives
+
+    s=sum_(corrections) h + sum_(terminals) s_T,
+    delta >= gamma*s + q_c*(1-gamma-epsilon).
+
+In particular q_c<=s because each h>=1 and all terminal savings are nonnegative. If d(D,s)<s, choose epsilon sufficiently small so that gamma*s+(d(D,s)+1)*(1-gamma-epsilon)>D, which is possible by the definition of the floor, including when D is exactly a threshold. This excludes q_c>=d(D,s)+1. If d(D,s)=s the first bound already suffices. This is the additional dimension-saving mechanism: an unbounded correction uses not only its local savings but at least one full additive gate in the large-argument limit.
+
+**Finite cover and upper counting.** As in §6, the smaller correction values and their actual addition counts are bounded; their normalized formulas have L<=2A or are the literal 1, so only finitely many realized correction choices need be recorded. Terminals have value below N and defect<=D, so their addition counts are bounded, and only boundedly many strictly positive-defect terminals occur by the positive finite minimum defect. Zero-defect terminals are pure powers of 2 with savings zero, witnessed by products of 2 atoms. Replace these with products of 2 atoms, preserving actual A,L. Flatten multiplicative regions and record the fixed correction and positive-defect terminal costs. At most d retained corrections give at most d+1 integer exponent variables for products of 2 atoms. Every valid template produces a positive sparse multilinear polynomial in these powers; its actual addition count equals c+sum e_i for a fixed cost c. Here A=B is exact, so the sum of exponents equals B-c. There are O((1+B)^d) nonnegative assignments; finite template union and duplicate removal can only reduce that upper bound. Keeping the joint savings constraint exactly is legitimate because each tight 2 atom adds one addition and two leaves and hence zero savings. The preceding argument establishes the finite catalogue for every fixed D,s, without using the special enumeration in §7. For numerical implementation choose conservative effective epsilon,N when the relevant fixed threshold comparisons are supplied exactly.
+
+**Matching lower family, uniform at the thresholds.** Put d=d(D,s) and for large B consider formulas
+
+    n = 2^a * 3^(s-d) * prod_(i=1..d)(2^(k_i)+1),
+    a = B - 2(s-d) - d - sum_i k_i >=0.
+
+All 3 factors are pure sums of three ones, and all powers of 2 are products of two-one atoms. Each binomial has addition count k_i+1 and leaf count 2k_i+1; the fixed threes have A=2,L=3, and every exterior 2 factor has A=1,L=2. Thus the displayed formula has precisely A=B and L=2B-s. Its defect equals
+
+    gamma*(s-d) + sum_i [1-log_2(1+2^(-k_i))]
+    <= gamma*s+d*(1-gamma) <= D.
+
+The inequalities are strict at the first comparison when d>=1, so the exact jump threshold is included, not just a one-sided limit. For d=0 the unique constructed value 2^(B-2s)*3^s attains the sharp savings bound exactly. For d>=1 choose positive ordered superincreasing k_i from intervals of widths proportional to B around suitably small increasing fractions of B, leaving a>=0. There are Theta(B^d) choices. Their values are distinct: v_2(n)=a because the other factors are odd; divide by 2^a and the fixed 3^(s-d), then use the binary support of the product to recover its superincreasing weights by greedy subset-sum reconstruction, just as the ternary sharp families in fixed-defect-rank-shells.md. This proves the matching lower bound on every sufficiently large B.
+
+**Interpretation and limits.** Below the first jump, the number of accessible values stays bounded even while the total gate budget grows. Each succeeding jump adds a full free exponent dimension. The result separates the fixed A-only exponent floor(D) of §6 from the simultaneous leaf/signature count: when s is fixed and D is near gamma*s, the actual number can be much smaller. The lower-family formulas also show the exact floor cannot be improved in general at any fixed threshold. A separate residue may remove further dimensions. Multiplication by unit leaves changes the observed L/s; do not apply the normalized signature formula to an arbitrary padded signature without using the union over normalized counts from §5.
+
+**Executed controls.** Checked 326 possible smaller-child normalized (A,L) profiles through A=25 against the exact integer inequality 2^A*3^(h-1)>=4^(h-1) (equivalent to A+1>=gamma h+(1-gamma)). All matched. Constructed 1,263 distinct exact integer family values in 75 groups with s=0..6, d=0..min(s,4), B=1000,1800,3000; checked their joint resource counts, distinct binary-support construction, and the sharp defect-threshold inequality by integer cross-products against 2^(-d)*(3/4)^(s-d). These controls check the resource charge and matching family, not the full large-B finite catalogue; the theorem establishes the universal exponent. No fixed-target complexity solving.
