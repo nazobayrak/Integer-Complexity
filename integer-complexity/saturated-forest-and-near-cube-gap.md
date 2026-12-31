@@ -4796,3 +4796,123 @@ For these the second and third slots already imply the only old cross positions 
 For exact implementation use the digit recursion, whole-prime-power allocations and row modular inversion of §71. For each surviving pair apply its minimum-price recurrence with total budget m, then the canonical denominator screens above. For the lattice rows, at index n with previous forced vectors (x_i,y_i) use L(R-3 sum_(i=1)^(n-1)x_i*y_(n-i)); stop as an exclusion only on a positive-cross impossible row or the proved renewal gap, not a finite truncation. Both factors' grid and common minimal exponent are the stated structural assumptions. All numbers above are general constant/profile states, not numerical integer-complexity targets.
 
 **Frontier.** All binary outer-chain lengths L>=6 at twelve zeros are closed. Together with §§75–78 and the local dimension rank bound, only binary lengths 2,3,4,5 remain at D=18 (z=12,d_+=6). Global D>=18 is unchanged pending those short-chain exclusions.
+
+
+## 80. Twelve-zero length-five binary closure at positive rank six (31 December 2026)
+
+**Literature synthesis / pre-commit overlap at `a5de221bd71ee574cf642174b6bcdaec505b618f`.** Checked THEORY.md, both topical indexes, this packet §§60–79 (especially §§42,63–64,71–74), canonical asymptotic §§17.2–4,13,15,20,26,29,148,159,165,168, state/feasibility §§28–33, sparse-digit chambers, fixed-defect ranks and ranked-residue windows. Altman's [bounded defect representation](https://arxiv.org/abs/1603.06122) characterizes intrinsic bounded-defect integers by finite low-defect polynomial families, and [integer complexity algorithms](https://arxiv.org/abs/1606.03635) compute stable representatives. Those finite algorithms do not supply the present exact inverse support test in a prescribed normalized reciprocal tree. The eleven-zero L5 theorem §71 and twelve-zero long-chain theorem §79 are prior. This new strict extension leaves no length-five improving binary branch at positive rank six.
+
+### Exact scalar/profile census
+
+At L5 and total zero budget12, active budget seven. The even/odd parity raw product cap66 gives d<=35. Use §79's parity-conditioned digit/value table and add the safe even-seven cap raw34, strict value<=1-3^-17 (from §32's greedy bound). For d<=20 execute precisely the §79 complement, coprime prime-power bin, depth, price caps, first-sum and coefficient row enumeration, with L=5. Exact counts:
+```
+d<=20: complements 39843; allocations 254329; cap/depth 5674;
+       first-sum 5199; first row 4153; second row 529.
+```
+For larger depths, all menus except even-one+odd-six have raw product<=36 (pure even-seven cap34), hence d<=20. Instead of factoring large a, use the even-one factor directly: its two primitive tokens sum to alpha=(1+3^(h-j))/3^h with 1<=j<=h. Because five reciprocal tokens sum strictly below1, state §32 gives c>=2/27. Since alpha>c, j<=2. If the even factor has depth h, enumerate h=1..d-2 and j=1,2 up to h. For odd-six factor apply state §33's joint (raw,value) menu. For admissible raw count t we need t>=d-2 by complement clipping and alpha>=1-cap by first-sum. Skip any (h,j) with alpha<=2/27 or no menu satisfying these two bounds. For each reduced complement (same digit recursion with L5, d=21..35 and s3(a)<=66), test u=1+3^(h-j) divides a, v=a/u>1 odd, gcd(u,v)=1 and v<3^(d-h). Require some joint menu with s3(v)<=t,s3(a)<=2t and v/3^(d-h)<=cap. Then the first-sum, first and second row tests are unchanged. Exact counts:
+```
+d21..35: complements 521002; divisibility/depth 33152; joint cap 570;
+         first-sum 444; first row 398; second row 143.
+```
+This direct route avoids assuming any unverified primality for large complements. Smaller complements and exact price recursion factorization use the checked Sorenson–Webster primality bound as in §71 (https://arxiv.org/abs/1509.00864); all factorizations completed.
+
+For d<=20 the 127 depth-one states with opposing depth<=15 are binomial or impossible by prior §§17.3,10,15,17,26. Apply §71's exact projected constant-price recurrence with total budget seven to the other 402 states (99 high depth-one), retaining 92 (including seven high depth-one), rejecting310. Memo tables: 7372 rooted, 42006 forest, 33213 divisor lists. For high depths all 143 second-state rows receive the same price test: 139 reject, four remain (all depth-one), with 8201 rooted,48702 forest,36067 divisor-list states. The following proof excludes all 96 retained states or replaces their output at the given twelve-zero weak budget.
+
+### Lattice-only and canonical exclusions
+
+29 of the lower-depth retained rows fall in already-resolved classes (2,2),(2,3),(2,5),(2,6) up to exchange, equal depths with constants summing to one, or (3,4) with numerator sum81. Of the other 63 lower-depth rows, 56 have empty L(R-6xy); so by §17.18 their support lies on the least-exponent lattice. The four high-depth rows also have empty L(R-6xy). Apply the exact coefficient recurrence L(R-3 sum_(i<n) x_i y_(n-i)) at lattice index n, with first and second rows already fixed. All output failures below have positive cross, so no alternative zero state; entries are (depths; numerators; failure index; residual):
+```
+2,4;7,68;4;78
+2,4;8,59;3;84
+2,4;5,64;3;117
+3,5;23,190;4;1125
+4,4;58,67;3;822
+3,5;16,131;3;1431
+3,5;11,184;5;897
+3,5;19,98;3;960
+3,5;7,208;4;-321
+3,6;22,595;5;2628
+2,7;7,932;4;-489
+2,7;4,1631;3;243
+2,7;4,1619;3;2790
+3,6;22,287;3;444
+3,6;11,508;3;4560
+3,7;25,1486;3;5526
+2,8;8,4465;3;8163
+3,7;26,1009;3;8772
+3,7;26,757;4;1863
+2,8;8,2459;3;14724
+2,8;7,2810;4;5661
+4,6;31,634;3;10926
+3,7;19,1034;4;1059
+4,6;56,337;3;12879
+4,6;67,272;3;-420
+2,8;4,4313;3;14184
+2,9;8,9811;4;19086
+3,8;20,2947;3;28731
+2,9;4,14699;3;23742
+5,6;239,244;5;29247
+2,9;4,14215;3;9234
+2,9;4,13115;3;40671
+2,10;4,44273;5;58926
+5,7;121,1460;4;32850
+2,10;8,21323;3;-18684
+3,9;20,7861;3;115716
+5,8;91,5840;4;290199
+4,9;80,6643;4;56133
+2,11;4,127939;4;246792
+3,10;22,22367;5;-112587
+3,10;10,47239;3;62721
+3,11;22,72469;4;-213810
+1,16;2,21523279;4;2690145
+5,12;121,355754;3;22260024
+3,14;26,1655587;3;5331432
+1,16;2,21522631;5;39014784
+1,16;2,21516799;4;2668275
+1,16;2,20991919;4;896805
+1,16;2,16740391;3;37665882
+1,18;2,150663523;4;-250209069
+1,19;2,581130733;6;-417687720
+2,18;8,145281043;4;-144435195
+2,18;8,134521003;3;-133932474
+2,18;4,225995285;3;998818452
+1,20;2,1743385639;6;-1253132655
+1,20;2,1700345479;6;-1709089350
+1,20;2,1355971711;3;3050936352
+1,22;2,12203745403;4;-20266934334
+```
+The two renewal-gap cases are (2,4;8,73) with prefix (3,3),(0,27),(0,0) and (2,4;2,67) with (3,21),(0,27),(0,0). As in §79, any later occupied t would force the first row at t and the impossible two endpoints at s+t. Hence first factor binomial. Direct progression replacement by §17.2 and §64 costs at most 2 floor(log2(d+1))<=10 <12 (or <=2r from the support count). Thus all 60 empty-nonlattice-row cases close without a positive-rank assumption.
+
+### Nonlattice rank-six exclusions
+
+Of the remaining seven lower-depth constellations, (4,5;80,163) is the full symmetric class excluded by §17.148. The other six have a positive-cross impossibility on the lattice, so require a first occupied exponent t not in sZ, t>s. All earlier positive exponents are integer multiples of s. At t the first coefficient row recurs, because positive-positive sums of earlier indices cannot contribute. At s+t the only cross terms involving nonlattice exponents are precisely the two endpoints (any larger nonlattice exponent leaves a slot smaller than s); previous lattice exponents cannot sum to s+t. Thus the coefficient row at s+t is L(R-6xy). In all six cases both entries of the first, second and s+t rows are strictly positive, and both s+t entries are strictly below their leading unit bounds. The four distinct mandatory positive slots s,2s,t,s+t and their larger monic endpoint give each factor at least five positive occupied positions. For explicit replay:
+```
+h,k  u,v       first   second  s+t     lattice failure (index,residual)
+4,4  64,67     25,8    17,7     9,6     3,1254
+3,5  19,224    9,9     8,8      7,7     4,375
+4,5  76,163    23,37   12,27    1,17    5,2925
+2,7  2,2065    3,183   2,392    1,601   3,1935
+3,7  19,1952   4,625   3,333    2,41    3,10062
+5,6  121,650   78,69   58,43    38,17   3,36981
+```
+The equal-depth pair (4,4;64,67) has equal Newton length by §17.159 and constant sum 131/81>1. At their common leading exponent the two leading-times-constant contributions already exceed one; impossible independently of rank.
+
+In positive rank six, §63 excludes Newton dimension>=2, §64 gives seven positive vertices. No child can have two or fewer positive vertices (at most three positive support slots), so the partition is 3+4. A three-vertex factor with >=5 positive slots must be the full antichain or a two-chain plus isolated leaf; chain-three and fork-three have fewer slots. We claim that any such three-vertex factor C necessarily satisfies
+```
+C0*C_(s+t) >= C_s*C_t.                                  (*)
+```
+For the antichain, s and t are both atoms of the support monoid (t cannot be a sum of smaller multiples of s). Raw ideals representing atoms are singleton roots. All pairs of roots with different weights s,t are distinct; their unions give disjoint raw labels at s+t. State §28/§42 gives log-supermodularity, and summation over these pairs proves (*), including repeated singleton masses. For a two-chain plus singleton, raw positive weights are p,p+q,r,p+r,p+q+r with p,q,r>0. All five must be distinct, and top is last. If p,r are multiples of s then p+r is another multiple distinct from s,2s (distinct p,r and both >=s), contradicting the only two multiple slots allowed among four pretop slots. If a root is nonlattice, the first such t must be a root: the only alternative is p=s, p+q=t<r nonlattice, but then r must equal s+t from the four slots and p+r exceeds that slot, impossible. Hence roots are s,t, union s+t and (*) is the raw LSM inequality. This also proves that for this forest B of three vertices, remaining slot p+q=2s, so its degree is either 3s or 2s+t.
+
+In scaled coefficient variables (*) reads u*gap>=3*x^2 for one factor, with u its reduced numerator, x its first scaled coefficient and gap its scaled s+t coefficient. For the five remaining rows the signed differences in factor order are
+```
+19,224    -110,1325
+76,163    -1511,-1336
+2,2065    -25,1140598
+19,1952   -10,-1091843
+121,650   -13654,-3233
+```
+Thus three rows fail whichever factor is size three. Only (3,5;19,224) and (2,7;2,2065) remain with the *larger-depth* factor B necessarily size three. Let A be the shorter factor. Newton homothety §17.159 gives deg A=(h/k) deg B (linear coordinate along common normalized positive ray), and deg A>s+t by both positive gap entries nonunit. In the chain-plus-singleton case just proved, deg B<=max(3s,2s+t); both h/k=3/5 and2/7 give deg A < s+t for t>s. So B is a three-root antichain. Its root weights include s,t and a third r. Its positive coefficient at2s forces r=s or2s because t>s is nonlattice and there is only one other root. If r=s, deg B=2s+t and again deg A<s+t. If r=2s, deg B=3s+t. The ratio2/7 still makes deg A<s+t, excluding (2,7;2,2065).
+
+For the ratio3/5, deg A=(3/5)(3s+t)>s+t forces s<t<2s. In particular deg A<3s. The common generated support monoid (§17.165) is generated by s,t, since B has root weights s,t,2s. Below3s the only member strictly above s+t is 2t (when 2t<3s). Hence deg A=2t and t=9s/7. The first state has A_t=1 and B_t=9/81=1/9, and A_(2t)=1 is its monic leading coefficient. But H_(2t) has at least the two contributions B0*A_(2t)+B_t*A_t=224/243+1/9=251/243>1. Contradiction. No assumptions on unobserved larger coefficients were used.
+
+**Frontier.** All L5 binary branches at z=12,d_+=6 are now excluded, together with L>=6 and all triples. Only binary L2,L3,L4 remain at actual D=18. For higher positive rank the finite nonlattice list is a necessary screen, not a general exclusion. No global increase in D>=18 is asserted, nor an intrinsic general complexity lower bound outside the normalized model.
