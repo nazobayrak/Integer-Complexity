@@ -469,3 +469,62 @@ visit(j,F,V):
         if max(G)<=c: visit(j+1,G,V+lambda_j*sum(E))
 visit(0,[1],0)
 ```
+
+
+## 13. Near-radix-saturation carry budgets: exact relaxed costs and all-subset pruning (31 December 2026)
+
+**Overlap audit at `e054cc3e60d2971cca7f1923d7f98a889ad23c97`.** Checked THEORY.md, arithmetic-trees/index.md, §§4–5 and 10–12 of this gate file, ternary-digits-growth-shells-and-sparse-factors.md, general-tree-state-and-feasibility.md, and the weighted normal-form README's “Exact per-template inversion with carry conservation”. The latter already counts carries exactly for a fixed target and template. The literal-one ternary digit/defect coefficient is a different model. Section 12 solves *zero carries* via capacity and partial-convolution means. This is a strict extension to permitted carries: an exact polynomial numerical-size token-budget relaxation, replicated carry bounds over every subset, and a sharp gate-rank transfer. No fixed target or intrinsic literal-one complexity bound is asserted.
+
+**Token budget.** Fix radix B>=2, c=B-1, P>=1 raw tokens (unit powers of B at nonnegative exponents), and integer 0<=T<=floor((P-1)/c). Define R_B(P,T) as the minimum total raw exponent sum over all multisets of P tokens whose radix carry normalization takes at most T elementary carries. The resulting integer has digit sum at least P-cT. Every carry consumes B tokens at a position e and creates one token at e+1, so the number t of elementary carries is independent of normalization order and equals (P-digit_sum)/c. Let J_c(d)=c*q*(q-1)/2+r*q for d=cq+r, 0<=r<c. Then
+
+    R_B(P,T) >= max(0,J_c(P-cT)-T),       R_B(P,0)=J_c(P).
+
+In fact the final digit moment is at least J_c(P-ct), and the change in exponent sum during a carry at e is 1-ce<=1. Since J_c is nondecreasing and t<=T, the lower bound follows. At T=0 it is attained by the packed coefficient polynomial H_c(P) in §12. For T<=c and P-cT>=2c, the elementary lower bound is exact: start from the packed final digits, split T tokens at exponent 1 into B copies of exponent 0. This retains precisely P tokens, the normalization uses T carries and raw moment decreases by T. For larger T the naive bound can be strictly low: B=2,P=5,T=2 gives lower bound 1, true minimum 2 (raw exponents 0,0,0,1,1 represent 7 with three binary digits). Raw moment <=1 would leave either all five tokens at zero (value 5, two digits) or four at zero and one at one (value 6, two digits), neither feasible.
+
+**Exact relaxation in polynomial numerical P,T.** Let a_e be the raw coefficient at position e, k_e the incoming carry count (k_0=0), q_e=floor((a_e+k_e)/B), and d_e=a_e+k_e-Bq_e. Normalization gives k_(e+1)=q_e and total t=sum q_e. In any minimum there is no interior empty position with a_e=k_e=0 below a higher nonzero raw token: shift the entire higher raw suffix down one position. There is no carry bridging the empty position, no new interaction with lower digits, and the raw exponent sum strictly decreases. Beyond the last raw token, any nonterminal position must have an incoming carry. The number of positions with positive raw count is <=P, while the number with positive incoming carry is <=T (since each such position uses at least one earlier elementary carry). Hence in a minimizer all positions used in normalization lie in 0..P+T-1. A no-carry construction always supplies feasibility.
+
+Use a rolling DP indexed by (p,t,k), meaning used raw tokens, carries paid so far, incoming carry. Cost is the accumulated raw exponent sum; start (0,0,0) at zero. For e=0,...,P+T-1, choose each integer 0<=a<=P-p; set q=floor((a+k)/B); if t+q<=T retain the least cost at (p+a,t+q,q) with candidate cost previous+e*a. The terminal minimum over (P,t,0), t<=T, is exactly R_B(P,T); predecessor links recover a minimizer. Zero padding after normalization is allowed. Exact digit sum P-ct is obtained by selecting the particular t terminal instead of minimizing. There are O(P(T+1)^2) states per layer, O(P) transitions each, and P+T layers, giving O((P+T)P^2(T+1)^2) integer operations and O(P(T+1)^2) rolling memory. This is polynomial in *numerical raw token count*, not its bit length; P may itself be exponential in a formula's leaf count. Unlike a dense enumeration of represented integers, this DP only stores carry/resource states.
+
+**Replicated carries in product blocks.** Use arbitrary exponent-price blocks from §12, with F=prod_i F_i and P=prod_i s_i, raw monomial exponents the mixed sums. For every subset I of blocks, put P_I=prod_(i in I)s_i and t_I=carry count of F_I evaluated at B. Normalizing the partial product before multiplying the other factors gives
+
+    digit_sum_B(F(B)) <= digit_sum_B(F_I(B))*(P/P_I),
+    t_full >= t_I*(P/P_I).
+
+Indeed the product of the normalized digit tokens of the partial product and the raw suffix tokens is another representation, with (P_I-c*t_I)*(P/P_I) tokens; subsequent carries can only decrease this. The inequality holds simultaneously for *every* subset, not merely arranged prefixes. Consequently any solution with t_full<=T satisfies
+
+    sum_(i in I) mu_i >= R_B(P_I, floor(T P_I/P))/P_I =: g(I),
+    mu_i=F_i'(1)/s_i.
+
+The empty subset has mean zero. These inequalities give a finite linear relaxation minimizing sum_i w_i mu_i over nonnegative means, with one constraint per subset. In particular for prefixes I_j sorted by effective w_i=lambda_i s_i,
+
+    V >= sum_j (w_j-w_(j+1))*g(I_j).                       (2)
+
+This exactly reduces to the §12 capacity lower bound at T=0. The all-subset linear program can be strictly stronger than (2). Example binary, s_1=s_2=2,T=1. Both singleton budgets are zero, forcing each mean >=1/2 and each block exponent sum >=1. The full scalar relaxation has R_2(4,1)=2, mean >=1/2. Equal unit exponent rates yield prefix lower bound 1 but singleton constraints yield 2. The actual minimum is 3: normalized blocks with total cost 2 both have exponents {0,1}, giving value 9 and two carries; {0,1} and {0,2} give no carries and sum 3. If exactly one carry is prescribed the minimum is 4, attained by {0,2} twice. To see the latter minimality, any total cost <=3 with two nonconstant normalized binomial blocks has increments (1,1) or (1,2) in some order; these give two or zero carries. Translation of blocks cannot change carry count and only increases cost. A repeated exponent in either block is ruled out by the zero singleton budget. Thus even the stronger linear relaxation need not be exact for actual product factorizations.
+
+**Exact product-state pruning.** In the finite polynomial-convolution algorithm of §12, replace capacity rejection by rejection when t_I>floor(T P_I/P) at each partial product, evaluating the carry count by sparse token normalization. Keep the same minimum cost per identical polynomial. All feasible full outputs survive, and at the terminal state enforce at most T (or exactly a prescribed t). For the at-most case the distinct-support upper bound U of §11 remains feasible, so enumeration of exponents <=U/lambda_i terminates. For an exact-t problem no such upper bound follows from the zero-carry construction; a supplied feasible witness with finite cost suffices, otherwise this finite algorithm is asserted only for a declared cost cap. Subset lower bounds can additionally be used to reject infeasible resource assignments without claiming that the relaxation ensures factorizability.
+
+**Transfer to the gate-rank atlas.** For an arithmetic tree on supplied labels B^e, let E be the maximum raw all-ones value at a fixed gate signature and E_2 the second-largest distinct raw value (if it exists), computed in §§4–5. For actual digit sum d, its unknown raw count R must satisfy R>=d and R≡d mod c. If d>E_2 (or only one raw count exists), necessarily R=E. With L>=2p the maximizing raw tree is then the same balanced product of blocks of sizes q,q+1 from §11, even when there are carries. Thus its weighted exponent sum is subject to (2) and the all-subset constraints with exact total t=(E-d)/c; the cost-capped product algorithm gives an exact decision in this high-digit band. For lower d, other raw counts and tree shapes can occur; the raw rank atlas may prune candidates but the balanced-block inference no longer follows. This is the intended cross-lane implication from gate rank and carry conservation to declared exponent price, without claiming a bound on the standard literal-one cost of arbitrary n.
+
+**Executed controls.** Independent brute enumeration of all sorted P-token exponent multisets in 0..P+floor((P-1)/c)-1 for B=2..5, P=1..7 evaluated actual integers and digit sums, then obtained the exact minima for every permitted T. All 66 DP minimum comparisons matched across 85,999 enumerated multisets; 6 minima strictly exceeded the elementary bound. Separately 6,225 exact subset checks on normalized exponent multisets in 0..4, B=2..4 and sizes (2,2),(2,3),(3,2),(2,2,2),(3,3) verified both carry replication and the subset cost bound. The following replay (integer costs; missing states +infinity) reproduces the DP independently of represented integer evaluation.
+
+```text
+R(B,P,T):
+    D={(0,0,0):0}
+    for e=0..P+T-1:
+        N={}
+        for (p,t,k),v in D:
+            for a=0..P-p:
+                q=(a+k)//B
+                if t+q<=T:
+                    N[p+a,t+q,q]=min(N.get(p+a,t+q,q,infinity),v+e*a)
+        D=N
+    return min(D.get(P,t,0,infinity) for t=0..T)
+for B=2..5, P=1..7:
+    C=(P-1)//(B-1)
+    m=[infinity]*(C+1)
+    for E in combinations_with_replacement(0..P+C-1,P):
+        n=sum(B**e for e in E)
+        t=(P-digit_sum_B(n))//(B-1)
+        for T=t..C: m[T]=min(m[T],sum(E))
+    for T=0..C: assert m[T]==R(B,P,T)
+```
