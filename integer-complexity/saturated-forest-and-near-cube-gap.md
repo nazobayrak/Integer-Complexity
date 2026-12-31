@@ -3903,3 +3903,57 @@ These nineteen shape tuples are necessary profiles, not nineteen realizations. I
 ```javascript
 console.log((()=>{function sh(p){function t(i){return '('+p.map((v,j)=>v===i?t(j):'').filter(Boolean).sort().join('')+')'}return p.map((v,i)=>v<0?t(i):'').filter(Boolean).sort().join('')}let lists={};for(let n=2;n<=5;n++){let H=new Map();function rec(p){if(p.length===n){let k=sh(p);if(H.has(k))return;let I=[];for(let m=0;m<1<<n;m++)if(p.every((v,i)=>v<0||!(m>>i&1)||(m>>v&1)))I.push(m);let u=Math.max(...p.map((v,i)=>v<0?I.filter(m=>m>>i&1).length:0));H.set(k,{shape:k,p,M:I.length,U:u,min:Math.max(3,1+Math.max(...p.map((_,i)=>{let h=1;for(let j=p[i];j>=0;j=p[j])h++;return h})))});return}for(let v=-1;v<p.length;v++)rec([...p,v])}rec([]);lists[n]=[...H.values()]}let parts=[[2,5],[3,4],[2,2,3]],rows=[],summary={};for(let part of parts){let k=part.join('+'),count=0,screen=0,antichain=0,max=0,remaining=[];function rec(ch){if(ch.length===part.length){if(ch.every(a=>a.p.every(x=>x<0))){antichain++;return}count++;let best=0,att=[];function sizes(M){if(M.length===ch.length){let prod=M.reduce((s,x)=>s*x,1),u=M.reduce((s,x,i)=>s*Math.min(x-1,ch[i].U+ch[i].M-x),1),b=Math.min(Math.floor((prod+u+1)/2),prod-Math.max(...M)+1);if(b>best){best=b;att=M.slice()}return}for(let i=ch[M.length].min;i<=ch[M.length].M;i++)sizes([...M,i])}sizes([]);max=Math.max(max,best);if(best<=44)screen++;else remaining.push([ch.map(a=>a.shape),best,att]);return}for(let v of lists[part[ch.length]]){if(ch.length&&part[ch.length]===part[ch.length-1]&&v.shape<ch.at(-1).shape)continue;rec([...ch,v])}}rec([]);summary[k]={count,screen,antichain,max,remaining:remaining.length};rows.push(...remaining.map(x=>[k,...x]))}return{shapes:Object.fromEntries(Object.entries(lists).map(([k,v])=>[k,v.length])),summary,rows}})());
 ```
+
+
+## 65. Two-atom antichain child constant price and a four-zero reserve (31 December 2026)
+
+**Swarm / cross-lane overlap audit at `c2071e856fcd818461e95e2ace51a4d4f1464385`.** Checked all 20 active project records (19 ordinary, one Work, zero supported sends). Read THEORY.md, both indexes, this packet §§42,53,56,60–64, canonical §§17.140,145–148,159,165,168, state/feasibility §§28–30, sparse-digit/cube rigidity, fixed-defect ranks and the digit map. The preceding work gives monoid-atom root overlap and the short-ray closure; the following **strict extension** charges the constant of a particular surviving small child using its exact two-atom coefficient equations and two-node laminar hierarchy, then obtains a necessary lower zero count in ternary. The nineteen shape tuples of §64 are not assumed feasible; no fixed-target computation or universal rank-threshold increase.
+
+### Quantitative two-root atom corner for arbitrary positive scalars
+
+In an exposed almost-unit product, select any child that has exactly two incomparable positive vertices, and group the others into B as in §60. Suppose the common support monoid has two distinct atoms a,b. By the predecessor/common-monoid theorem every factor generates that same monoid, so this child has projected support {0,a,b,a+b}, with a,b distinct and indecomposable in the common monoid (each atom must be one of its two coordinate weights). Write
+
+    A = alpha + x X^a + y X^b + X^(a+b),    B_0=beta.
+
+Here alpha,beta in (0,1), x,y in (0,1], and log-supermodularity of the two-root coefficient array gives xy<=alpha. Let u=B_a,v=B_b. The atom equations are beta*x+alpha*u=1 and beta*y+alpha*v=1, since no positive-positive sum gives either atom. In particular x,y>=(1−alpha)/beta=:l. The coefficient at a+b includes beta+x*v+y*u (and possibly alpha*B_(a+b)), hence
+
+    beta + (x+y−2 beta*x*y)/alpha <=1.                           (1)
+
+Set d=sqrt(x*y), so l<=d<=sqrt(alpha). Since x+y>=2d, the lower bound for the left side is beta+(2d−2 beta*d^2)/alpha, a concave quadratic in d. Its minimum on that interval is at an endpoint. At d=sqrt(alpha) it equals 2/sqrt(alpha)−beta>1. Thus the lower endpoint must satisfy (1):
+
+    beta + 2(1−alpha)/beta <=1,
+    alpha >= 1−beta(1−beta)/2 >= 7/8.                            (2)
+
+Furthermore x,y must both be strictly below one. If x=1 then y<=alpha. For beta<=1/2 the left side of (1) is >=beta+1/alpha>1. For beta>1/2 it decreases in y, so even at y=alpha it is 1+1/alpha−beta>1. Interchange x,y for the other case. These are real scalar constraints, independent of radix and of how many grouped factors constitute B.
+
+### Exact minimum zero reserve in ternary
+
+In the reciprocal ternary forest, the two-root child above has the exact formal coefficients alpha,x,y,1. Since A is not a binomial, a product with no connecting zero-frontier cluster between its two positive roots would split into two binomials (hierarchy reconstruction, state §28). Flattening those into the exposed product forces progression support by §64, contrary to the common monoid having two atoms. Thus one nonsingleton frontier cluster is necessary. Its collapsed normalized primitive, and the two positive collapsed primitives, are
+
+    z=alpha−xy>0,   x,   y.
+
+By state §29 the exact minimum node price compatible with this formal coefficient table is m_3(x)+m_3(y)+m_3(z), where for subunit positive scalars m_3 is the finite ternary digit mass. Here z<1 and x,y<1. We prove this sum is >=6.
+
+If it were <=5, all three digit counts are positive. A subunit value of digit mass <=1,2,3 is at most 1/3,2/3,7/9 respectively; in mass2 the next distinct value after 2/3 is at most4/9, and in mass3 the next after7/9 is at most19/27. With two positive collapsed values of mass at least1, the following exhaustive allocations bound alpha=xy+z:
+
+- If both x,y mass1, then z has at most mass3. To meet alpha>=7/8 the only possibility is x=y=1/3,z=7/9, yielding alpha=8/9 (any next lower choice gives <=22/27).
+- If x or y has mass2 and the other mass1, z has at most mass2. Again the only possibility is {x,y}={2/3,1/3},z=2/3, alpha=8/9 (the next options give <=22/27).
+- If both x,y mass2, alpha<=4/9+1/3=7/9. If one has mass3 and the other mass1, alpha<=7/27+1/3. These exhaust the allocations of total<=5; smaller masses are included.
+
+The second displayed possible profile violates (1) directly: beta+(1−4beta/9)/(8/9)=9/8+beta/2>1. For x=y=1/3, alpha=8/9, atom coefficient bounds u,v<=1 require beta>=1/3, while (2) in its exact pre-optimization form (1) gives 3/4+3beta/4<=1, so beta=1/3. Then A's denominator depth is2 and B's depth1; Newton homothety §17.159 forces A to be the larger factor by ratio2. But its two-root antichain support has two distinct monoid atoms and three nonzero positions. The short-ray theorem §63 (in dimension one use the whole factor as its ray) makes a two-block larger factor's smaller side binomial, impossible when the common monoid has two atoms. Thus no allocation of total<=5 works.
+
+Consequently this specific two-positive antichain child in a two-atom exposed product needs at least six original primitive nodes, i.e.
+
+    z_child >=4.                                                (3)
+
+This node bound applies to normalized ternary reciprocal forests; an arbitrary real coefficient price does not acquire that digit cost.
+
+### Consequences for the rank-six frontier
+
+The screen applies to every antichain child with two positive vertices among the nineteen tuples of §64 whenever the common monoid has two atoms, also in the three-factor case by grouping the complementary factors. In particular a rank-six exposed shape with two such children requires >=8 zero shifts just in those children. For total zero count11, at most three zeros remain for the outer chain and any third child. Using the earlier necessary true-branch outer chain length L>=2 from §17.145, the L=2 option requires the third child to have <=1 zero: zero zeros gives a pure reciprocal <=1/3, incompatible with the L=2 branch constant >=5/9 (apart from the pure reciprocal branch already ruled out). One zero gives exactly two raw constant tokens and an even numerator; the parity-conditioned branch count for even L in §17.147 forbids any even child count. Hence with two atoms and both two-positive antichain children a rank-seventeen witness (z=11,d_loc=6) must have **L=3, exactly four zeros in each of those children, and no zeros in the third child**. This is a conditional small subcase reduction, not its elimination. The general one-atom case, other shapes, and larger zero budgets remain; the global D>=17 theorem is unchanged.
+
+**Exact controls.** Enumerated 73,015 scalar grid tuples at denominators6,9,12,27 satisfying x,y>=l and xy<=alpha. All 1,304 tuples passing (1) satisfy (2) (finite minimum 8/9 on these grids). This checks the real numerical inequality, not sufficiency of the coefficients or the tree model. The exact digit-cost arguments above handle arbitrary ternary depth. Replay:
+
+```javascript
+console.log((()=>{let total=0,feasible=0,min=[1,1],boundChecks=0;for(let D of [6,9,12,27])for(let A=1;A<D;A++)for(let B=1;B<D;B++){let low=Math.ceil(D*(D-A)/B);for(let x=low;x<=D;x++)for(let y=low;y<=D;y++){if(x*y>A*D)continue;total++;if((x+y)*D*D-2*B*x*y>A*(D-B)*D)continue;feasible++;if(2*A*D<2*D*D-B*(D-B)||8*A<7*D)throw Error('constant bound');boundChecks++;if(A*min[1]<min[0]*D)min=[A,D]}}return{total,feasible,min,boundChecks}})());
+```
