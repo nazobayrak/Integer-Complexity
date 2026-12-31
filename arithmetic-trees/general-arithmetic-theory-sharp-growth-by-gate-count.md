@@ -304,3 +304,52 @@ The inequalities are strict at the first comparison when d>=1, so the exact jump
 **Interpretation and limits.** Below the first jump, the number of accessible values stays bounded even while the total gate budget grows. Each succeeding jump adds a full free exponent dimension. The result separates the fixed A-only exponent floor(D) of §6 from the simultaneous leaf/signature count: when s is fixed and D is near gamma*s, the actual number can be much smaller. The lower-family formulas also show the exact floor cannot be improved in general at any fixed threshold. A separate residue may remove further dimensions. Multiplication by unit leaves changes the observed L/s; do not apply the normalized signature formula to an arbitrary padded signature without using the union over normalized counts from §5.
 
 **Executed controls.** Checked 326 possible smaller-child normalized (A,L) profiles through A=25 against the exact integer inequality 2^A*3^(h-1)>=4^(h-1) (equivalent to A+1>=gamma h+(1-gamma)). All matched. Constructed 1,263 distinct exact integer family values in 75 groups with s=0..6, d=0..min(s,4), B=1000,1800,3000; checked their joint resource counts, distinct binary-support construction, and the sharp defect-threshold inequality by integer cross-products against 2^(-d)*(3/4)^(s-d). These controls check the resource charge and matching family, not the full large-B finite catalogue; the theorem establishes the universal exponent. No fixed-target complexity solving.
+
+
+## 10. Sharp binary digit/savings tradeoff and complete near-carry-free profile (31 December 2026)
+
+**Overlap audit at `066d65161fa36cd5731ec4195f4d269254cf14c3`.** Checked THEORY.md, this file §§6–9, general-weighted-formula-normal-form README, integer-complexity/ternary-digit-sum-defect/README.md and general-tree-state-and-feasibility.md. The sharp ordinary ternary digit-defect coefficient and weighted positive-leaf analogues are known; the projected addition-defect and savings ledgers are existing. The following proves a distinct resource-dependent binary digit theorem, structural classification at the 3/4 digit-saturation threshold, exact feasibility of maximal digit sum in a gate signature, and a sharp *second* defect penalty when all possible binary digit branches must survive. These concern actual literal-one read-once formulas with addition count and savings fixed, not the ordinary ternary defect or a claim of ordinary integer-complexity equality.
+
+**Binary digit/savings inequality.** Let T be a unit-product-free literal-one tree of value n>=2, A additions, L leaves, s=2A-L>=0, and let w_2(n) be its binary digit sum. Then
+
+    w_2(n) <= 2^s.
+
+Moreover equality holds exactly when the formula is a product of powers of two and s binomials 2^(b_i)+1, b_i>=1, where each power of two is a product of literal-two atoms and the b_i have pairwise distinct subset sums. Here and below structural product descriptions permit any association and any product-factor ordering, with no hidden sharing. To prove the inequality, use induction on normalized trees. At product roots s adds and w_2(xy)<=w_2(x)w_2(y), since the expanded sum of binary unit powers loses one unit at every carry. In this inequality equality holds precisely when no two occupied exponent sums coincide. At the atom 1+1, s=0,w_2=1. For a sum 1+y, y>=2, savings is s_y+1 and w_2(1+y)<=1+w_2(y)<=1+2^(s_y)<=2^(s_y+1), with equality only if s_y=0 and no carry. For a sum x+y with x,y>=2, savings is s_x+s_y+2, so
+
+    w_2(x+y)<=2^(s_x)+2^(s_y)<=2^(s_x+s_y+1) < 2^s.
+
+A zero-savings normalized nonunit formula can have no addition other than a 2 atom by the exact savings ledger of §9, hence is a pure product of twos. These observations give the equality description inductively; for a product of binomials its raw binary expansion contains one token at every subset sum, so precisely the no-collision condition prevents any carry. In particular, for the minimum-addition projection a(n), combine the inequality with §8 and an addition-optimal normalized tree to obtain
+
+    a(n)-log_2 n >= gamma * log_2 w_2(n),    gamma=log_2(4/3).
+
+The coefficient gamma is sharp at 3. Equality holds exactly for powers of two and 3 times powers of two (including n=1 separately): simultaneous equality in §8 requires a product of twos and threes, and two or more threes make repeated weight 1 and hence carry loss in the digit bound. No positive-leaf scalar price hypothesis is needed for this proof.
+
+**Near-saturation structural threshold.** Define R(T)=w_2(n)/2^s. If R>3/4, the formula must be a product of powers of two and ordinary binomials as in the equality description, except that subset sums may collide. Their precise carry loss is 2^s-w_2(n); hence the admissible product patterns are exactly those whose ordinary binary normalization uses fewer than 2^(s-2) carries. At R=3/4 there are only two possibilities:
+
+1. A product of s ordinary binomials and an exterior power of two, with exactly 2^(s-2) carries.
+2. One nested factor 2^u(2^b+1)+1 with u,b>=1 (savings two), s-2 ordinary binomials and an exterior power of two, **with no carries at all** when multiplying those factors.
+
+The statement is a structural type classification of normalized witnesses, not a uniqueness assertion for n. Proof: at a product root R<=R(X)R(Y), and each normalized nonunit child's ratio is <=1. At a sum with both children nonunit the ratio is <=1/2, so it cannot occur in a witness at or above 3/4 as established by induction. For a +1 correction to a subtree of savings s_y>=1 the ratio satisfies R<= (1+2^s_y)/2^(s_y+1) <=3/4, with equality only when s_y=1, child has full digit weight 2, and adding 1 causes no carry (the child is even). Thus the child is 2^u(2^b+1), with u,b>=1, by the equality classification. Any additional such nested correction above it would have savings at least two and ratio strictly below 3/4; any second in a separate product factor would give ratio <=9/16. At a product involving the single ratio-3/4 factor, all other factors must have ratio one and multiplication must cause no carry. A +1 on a zero-savings power of two gives an ordinary binomial. These inductive cases establish the classification, including propagation of a ratio below 3/4. When s<2 the exact 3/4 equality conditions are void if the required carry count is not integral.
+
+**Exact maximal-digit feasibility at a joint gate signature.** For s>=1, at actual additions A and leaves 2A-s, the maximum bound w_2=2^s is attainable if and only if
+
+    A >= s + 2^s - 1.
+
+Necessity: the equality description gives s positive weights b_i with 2^s distinct subset sums all in [0,sum b_i]; consequently sum b_i>=2^s-1, and the witnessed addition count is A=a+s+sum b_i with a>=0. Sufficiency: take weights 1,2,4,...,2^(s-1) and exterior exponent a=A-s-(2^s-1). At equality of the displayed cost threshold, a=0 and the ordered weights must be exactly these powers of two. Indeed the distinct subset sums then fill every integer from 0 to 2^s-1; the smallest weight must be 1, and after an initial block of powers of two the next weight is the least remaining subset sum, otherwise there is a gap or a collision. The unique value at this minimum joint cost is the Mersenne integer 2^(2^s)-1, by the geometric product identity. When s=0 the normalized nonunit spectrum consists of a single power of two at each positive A, as before.
+
+**Sharp binary defect among all fully digit-saturated formulas.** More strongly, at any fixed s>=1 over all A, the smallest possible addition defect among formulas attaining w_2=2^s is
+
+    D_digitmax(s)=s - 1 - log_2(1-2^(-2^s)),
+
+attained exactly by exterior powers of two times the Mersenne value 2^(2^s)-1 with the power-of-two subset weights. This is a substantial additional penalty beyond the savings-only lower bound gamma*s when s>=2. Proof. Sort the positive weights b_1<...<b_s; all subset sums must be distinct. The defect for a product of binomials is
+
+    s - log_2 prod_i(1+2^(-b_i)).
+
+We maximize the product. If the weights do not equal 1,2,4,..., let j be the first departure from the power-of-two sequence and put B=2^(j-1). The previous subset sums fill [0,B-1], so b_j>=B+1 (a smaller new weight would collide). Any two later individual weights must differ by at least B: otherwise their difference is a previous subset sum, causing a collision. For B>=2 the remaining ordered weight sequence therefore has b_(j+i)>=B+1+iB. Put x=2^(-B)<=1/4. Their product is at most
+
+    prod_(i>=0)(1+2^(-B-1-iB))
+      <= 1/[1-x/(2(1-x))] < 1+x.
+
+The inequality prod(1+t_i)<=1/(1-sum t_i) for nonnegative terms of sum<1 follows by comparing elementary symmetric sums with the geometric series. The strict final inequality is equivalent to 3x<1, true for x<=1/4. Hence the entire competitor tail is worse than even the next canonical factor 1+2^(-B), without needing its later canonical factors. If B=1 (first weight is at least 2), then for s>=2 the competitor product is at most (5/4) exp(1/4)<5/3, while the first two canonical factors already give (3/2)(5/4)=15/8; for s=1 the claim is immediate. Thus the unique maximizing weights are powers of two. The identity prod_(i=0..s-1)(1+2^(-2^i))=2(1-2^(-2^s)) gives the stated defect. Every exterior factor changes A and log value equally and does not affect the criterion. This proves sharpness over all fully digit-saturated normalized formulas, not merely a specific number of leaves. It does not claim minimum ordinary complexity of these Mersenne values.
+
+**Executed controls.** Independent full unit-product-free value/signature DP through L=23: all 33,397 value/signature entries satisfied the binary digit bound, 162 attained equality, and 500 met the >=3/4 saturation condition (337 exactly at the threshold). An independently generated binomial-product catalogue plus the single nested three-term factor matched the full high-saturation value sets on all 132 feasible signature rows; the minimum-A threshold for equality also matched. Separately enumerate strictly increasing weights in 1..22 for s=1..5, retaining only distinct-subset-sum sets: 31,171 candidate extensions and 9,301 full admissible sets. Exact rational cross-product comparison gave the unique maximizing sequence of powers of two at every s. These checks validate the algebraic classification and sharpness mechanisms, not a search for a fixed counterexample. General theory only.
