@@ -919,3 +919,76 @@ Use the two-tight digit DP without a residue requirement in the second term. Emp
 For a fixed common-radix arithmetic template expanded into P labelled coefficient tokens with affine exponent forms L_i(x), let k_e(x)=#{i:L_i(x)<=e}, retaining multiplicities. Equations (2)–(3) give necessary bounds on this count for every cut, and (1) is a stronger exact free-token filter even if those bounds both pass. In a partial affine assignment, count which token positions are *forced* to fall below or above the cut; if the resulting interval of possible occupancy does not intersect the feasible set in (1), reject. For exact occupancy, all the constraints can be used at once, but independent feasibility at individual cuts is not sufficient for a single joint token multiset or for arithmetic-factor realization. This complements, rather than replaces, the convex lower-moment inequalities of §18 or the exact sparse equality verifier.
 
 **Executed controls.** Exhaustive sorted raw exponent multisets with B=2..4,P=1..7 and exponents 0..5, retaining final values N<B^6, were grouped by N,P. For every cut e=0..5, (2)–(3) matched both brute extrema in all 15,798 comparisons. Checking every possible k from 0 through P against (1) matched all 105,210 feasibility controls, including 2,393 interior holes. Digit-DP minima were computed independently by two tight flags and, for (1), cumulative residue mod c. Replay by enumerating the sorted raw exponent multisets, adding their occupancies to a set indexed by (B,P,N,e), then checking the exact set via (1) and the endpoints via (2)–(3). These controls concern generic raw representations, not an exponent-specific ordinary complexity computation.
+
+
+## 20. Sharp separated-digit extremum for radix partitions with fixed carry budget (31 December 2026)
+
+**Existing-idea and primary-literature audit at `de665b2a49547fa9f6a1f68bbbcc0262e886df80`.** Read THEORY.md, arithmetic-trees/index.md, gate §§13–19, state/feasibility, weighted normal-form's carry conservation and inverse-token matching, sparse-digit-chambers-and-cube-rigidity and fixed-defect ranks. The previously used labelled inverse-carry **forests** encode possible decompositions; different forests can produce the same unlabelled token multiset. The new conclusion is the exact maximum **number of distinct unlabelled raw multisets** at fixed carry count and fixed final digit multiplicities, including necessary and sufficient equality conditions and a cost-refined counting series.
+
+| Primary literature | Established input | Relation |
+|---|---|---|
+| [Lisa Hui Sun and Mingzhi Zhang, On the Enumeration and Congruences for m-ary Partitions, arXiv:1706.07148, Theorems 1.1–1.2](https://arxiv.org/abs/1706.07148) | Bijection with bounded integer digit-associated sequences and nested summation for the total number of unlabelled radix partitions | The reverse-carry count sequence itself is equivalent to the established bijection; no novelty claim for it. |
+| [Maciej Ulas and Błażej Żmija, On arithmetic properties of binary partition polynomials, 2019](https://doi.org/10.1016/j.aam.2019.07.001) | Refines binary partition enumeration by the number of parts and studies its recurrences and congruences | Fixing part count is equivalent to fixing carry mass; the result below is an independent separated-digit extremal/counting deduction, not a new definition of that enumerator. |
+| [Krenn and Wagner, Compositions into Powers of b, Algorithmica 75 (2016)](https://doi.org/10.1007/s00453-015-0061-3) | Ordered representations and transfer-matrix asymptotics | Related but different counting convention; their ordered composition counts are not substituted for unordered raw token multisets. |
+
+### Local reverse-split series
+
+Fix radix B>=2 and write c=B-1. For a positive integer N with occupied digit positions p_1<...<p_m and digits d_i in 1..c, let D=sum d_i. Write A_B(N,t) for the number of raw power-token multisets summing to N with P=D+ct tokens, equivalently exactly t elementary carries. Regard this as zero if the carry budget is infeasible. For a local population a>=0 define W_a(z)=sum W_a(t)z^t as the count of finite sequences of nonnegative integral inverse-split counts s_0,s_1,... with
+
+    0<=s_0<=a,  0<=s_(j+1)<=B s_j,  sum_j s_j=t.
+
+After a zero all subsequent entries are zero; trailing zeros are not distinguished. Here a is a population of tokens of the same starting exponent, not necessarily a canonical digit (the recurrence may visit a>B-1). These counts are well defined, since positive entries sum to t. They obey
+
+    W_a(0)=1, W_0(t>0)=0,
+    W_a(t)=sum_(j=1)^min(a,t) W_(Bj)(t-j) for t>0,
+    W_a(z)=1+sum_(j=1)^a z^j W_(Bj)(z).                         (1)
+
+Choosing j initial splits creates Bj children available for the next level; the rest of the state is then independent. If a cluster starts at exponent p>=t there is no lower-bound restriction from exponent zero, so W_a(t) counts exactly its local raw multisets: its raw multiplicities are a-s_0 at p, B s_(j-1)-s_j at p-j. The map to such multiplicities is injective by recovering the counts successively. For smaller p restrict to at most p split layers. These reverse-count variables agree with the established nested-summation description of Sun–Zhang.
+
+### Sharp universal extremum and exact equality
+
+For every N,t,
+
+    A_B(N,t) <= [z^t] prod_(i=1)^m W_(d_i)(z).                 (2)
+
+For t=0 equality always holds. For t>0 the following condition is **necessary and sufficient for equality**:
+
+    p_1>=t, and p_(i+1)-p_i>=t for every consecutive pair.     (3)
+
+In particular the right side is the exact attained maximum over positions for any fixed list of positive digit multiplicities. It is independent of their order; separated positions arbitrarily high realize it.
+
+Proof. Normalize any raw multiset by elementary carries, keeping a rooted inverse-split forest identifying which tokens contributed to each final digit token. Group roots at each occupied position, with multiplicity d_i. Within each group the level counts satisfy (1) and the actual bottom restriction; the sum of their split masses is t. Forgetting original labels and combining their raw multiplicities recovers the raw multiset. Thus the product of local unlabelled choices with total t, height-restricted if needed, maps onto all representations; this proves the upper bound even though the inverse forest is not unique.
+
+Under (3) all local profiles of mass <=t are physically feasible, and a cluster at p_i has nonzero *carry-count* positions only in [p_i-t,p_i-1]. These intervals are disjoint. A raw multiset determines its complete outgoing carry profile uniquely by normalization (the linear digit equations of §17); thus it recovers each local profile from its own interval. The product-to-raw map is injective as well as surjective. Note that raw exponent positions themselves may touch at a boundary; using outgoing carry positions gives the exact gap threshold t rather than an unnecessary extra unit.
+
+Conversely if p_1<t, the formal local sequence consisting of t consecutive single splits at the bottom cluster is counted in the product but not feasible (it goes below zero). The actual domain is a strict subset, so equality is impossible. Otherwise p_i>=t for all i. Suppose adjacent roots have gap g=p_(i+1)-p_i<t. Take all t splits as one consecutive chain from the upper cluster, with other groups unchanged. Compare the distinct local tuple performing a chain of g splits from that upper cluster and a chain of t-g splits from the lower cluster. Both are legal and use t splits. Their combined outgoing carry counts agree exactly (ones on [p_(i+1)-t,p_(i+1)-1]), hence their raw multisets are identical. Thus the map is not injective, proving strict inequality. This proves the necessity of every requirement, including when t is much larger than the first gap. No restriction to labelled forest counts is used.
+
+**Fixed digit mass, free digit multiplicities.** More generally if only total digit mass D is fixed,
+
+    A_B(N,t) <= [z^t] W_1(z)^D.                               (4)
+
+For t>0 equality holds iff all occupied digits equal one, their smallest position is at least t, and successive gaps are at least t. Proof: decompose into D individual root-token clusters instead of grouping equal final positions and use the same surjection. With a repeated position, two distinct individual labels carrying the single chain of t splits yield identical raw output (if their height is too low the chain is already infeasible). Thus equality forces distinct roots; (3) then proves the remaining characterization. These are exact finite extremal counts of free radix-token representations, not ordered compositions or realizability by a given arithmetic expression.
+
+For fixed t>=2 as D tends to infinity, W_1(z)=1+z+z^2+O(z^3) for every B>=2, so the maximum in (4) equals
+
+    binom(D,t) + D*binom(D-1,t-2) + O_t((1+D)^(t-2))
+      = D^t/t! + D^(t-1)/(2*(t-2)!) + O_t((1+D)^(t-2)).
+
+The leading term selects t distinct one-split roots; the next includes one root with two splits. The remainder uses at most t-2 active roots. For t=1 the exact maximum is D, and for t=0 it is 1. For a fixed multiplicity histogram with m occupied positions, m_2 of which have digit>=2, replace the second term by (m+m_2)*binom(m-1,t-2) and the leading binomial by binom(m,t), since W_a(2)=1 when a=1 and 2 when a>=2. The bounds on fixed-degree coefficients are uniform in B,a (each positive sequence of total t is a composition of t, at most 2^(t-1) choices).
+
+Truncating at T, recurrence (1) needs only population states 0..T (cap Bj and a at T). For each increasing t, compute W_a(t) as the running sum over initial split count j<=a; this is O(T^2) integer arithmetic operations for the full table. Products by multiplicity histogram use truncated generating functions (or repeated squaring); no represented integer expansion is needed. Coefficient growth is bounded by compositions and distributing t among the occupied roots. This provides a cheap count ceiling before inverse template matching and exact counts on the separated chambers.
+
+### Cost-refined partition polynomial
+
+Record the local depth moment u=sum j*s_j by
+
+    V_a(z,y)=sum_s z^(sum s_j) y^(sum j*s_j)
+            =1+sum_(j=1)^a z^j V_(Bj)(zy,y).
+
+For the cluster at p_i, reverse-splitting a token at position p_i-j into B children at position p_i-j-1 changes the raw exponent sum by c*(p_i-j-1)-1. The baseline exponent sum of the final digits is J=sum p_i d_i. Therefore the Laurent polynomial
+
+    y^J prod_i V_(d_i)( z*y^(c*(p_i-1)-1), y^(-c) )
+
+counts formal local tuples by total carries and raw exponent moment. Each actual partition has at least one height-legal local decomposition with that exact moment; coefficients bound the actual count from above. At every carry degree t satisfying (3) they are exact by the already-proved injection, not merely the total unrefined count. Negative formal exponents from illegal low positions are irrelevant to bounds on actual nonnegative raw moments; one may enforce local height restrictions for tighter coefficients. This gives an independent literature-compatible refinement of the carry-cost minima in §§17–19. For a supplied template, the target raw exponent moment is a linear function of its parameter exponents, so a zero coefficient at that moment excludes its compatibility; a nonzero coefficient is not a proof of factor realization.
+
+**Exact controls.** Independent ordinary unbounded-coin count DP with part number on B=2..5, N=1..1800, t=1..6 gave 43,200 matched upper bounds and equality classifications for (2), and 43,200 for (4), including 2,579 and 1,192 actual equality cases respectively. Independently enumerated raw multisets (B=2..4,N=1..350,t<=4) and compared the cost-refined polynomial; all 25,058 observed coefficient upper bounds and 2,505 separated exact coefficient comparisons matched. Replay the unrestricted count with D[0,0]=1 and for each denomination B^e update D[n,p]+=D[n-B^e,p-1] in increasing n,p; check D[N,D+ct] against the truncated products. For moment controls enumerate multiplicities under sum a_e B^e=N, retain (t,sum e*a_e), and compare them with the independent local depth-count recurrence. These controls concern generic radix representations, not fixed dyadic integer complexity.
