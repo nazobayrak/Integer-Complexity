@@ -1262,3 +1262,64 @@ Sort the 2n coins, set carry radices B_e=c_e+1, and d_e=n for all 2n+1 positions
 Membership in #P: when W>=0 every q_e<=W, giving a fixed-width binary certificate with one string per profile. Verify the h adjacency inequalities, terminal state and weighted excess in polynomial time, also checking T if specified. No separate choices of carry order are represented in the certificate. Berbeglia–Hahn Theorem 4 supplies #P-hardness of the source; Karp's decision subset-sum reduction supplies NP-hardness. This closes a limitation in §24: the hardness is not caused merely by imposing two simultaneous counts. Even the one-resource raw-count slice is hard in unrestricted radix menus, while the low-dimensional monotone case of §23 is exactly decidable in polynomial bit complexity.
 
 **Exact controls and replay.** A deterministic unsigned 32-bit LCG (seed 31122026; update s=1664525s+1013904223 mod 2^32; output s mod limit) generated 240 menus: h=1+rnd(5); h radices 2+rnd(6); lower digits rnd(B_e); highest digit 1+rnd(3). Enumerated profiles independently backwards from q_h=0, choosing each q_e in [0,d_(e+1)+B_(e+1)q_(e+1)] and pruning only if both t>7 and w>12; bounding w by max(12,7 max B_e) is safe for all tested states. The joint table at t<=7 (all w<=t max c_e) matched all 33,616 coefficients, and the one-resource table for w<=12 matched 3,120 coefficients. The backward enumeration visited 23,170 full profiles in their union. For the reduction continue the LCG for 250 fixtures: n=1+rnd(5), a_i=1+rnd(9), L=rnd(1+sum a_i). Enumerate all subsets, then all multiplicities in the sorted tagged coin list with remaining excess nonnegative and total <=n. All 250 exact counts matched (137 positive instances; 181 solutions in total). Replay transfers by direct prefix sums using (1) and its one-resource form; use arbitrary-precision counters and marker arithmetic. No fixed target, dyadic solver or intrinsic integer-complexity bound is claimed.
+
+
+## 26. Independent block-prefix optimizers and polynomial feasibility for three monotone radices (31 December 2026)
+
+**Overlap audit at `7f5f67adb978603a4fac85bf01495df0979d42d4`.** Checked THEORY.md, both topical indexes, gate §§17,21–25, canonical general-tree-state-and-feasibility, structural-divisibility/reconstruction and general-weighted-formula-normal-form. Section 23 proves one-block mixed-radix prefix dominance and two-value feasibility; §24 proves fixed vector block feasibility and NP-completeness with an unbounded radix alphabet; §25 gives exact pseudopolynomial counts. The fixed-three monotone regime was explicitly unresolved in §24. The following resolves it in polynomial *binary* input size by independent block boundary states. It also gives a weighted optimization transfer conditional on prescribed block totals. This is a structural theorem for the declared mixed-radix representation relaxation, not a claim for intrinsic ordinary integer complexity.
+
+### Independent blockwise prefix maxima
+
+Use the canonical digits d_e, radices B_e, caps U_e and nonnegative profile q_e of §§23–24. Partition carry positions into any contiguous nonempty blocks J=[a,b]. For a fixed total t in [0,sum_(i in J) U_i], temporarily ignore the incoming requirement from the previous block, i.e. set incoming k=0. Retain the terminal cap q_b<=U_b and all internal inequalities. Let G_J(t) be the lexicographically maximal profile on this truncated block with total t.
+
+The one-block prefix and nesting arguments of §23 apply without modification: the minimum suffix mass is obtained by the forward ceiling recurrence, the upper caps obey U_(i-1)=d_i+B_i U_i, every integer between minimum and cap mass is attainable, and q_b<=U_b is the endpoint constraint. Equivalently attach a terminal digit U_b at b+1, which need not itself be canonical but imposes exactly the same inequality q_b<=U_b. The proof in §23 uses only the caps/inequalities, not canonicality of this auxiliary terminal digit. Thus for every feasible local profile v,
+
+    sum_(i=a)^j (G_J(t))_i >= sum_(i=a)^j v_i     (a<=j<=b),
+    G_J(t+1)=G_J(t)+one unit in one coordinate.           (1)
+
+In particular G simultaneously has **largest first count** and **smallest last count**, including when a=b. Define the two boundary functions
+
+    A_J(t) = d_a + B_a (G_J(t))_a,
+    Z_J(t) = (G_J(t))_b.                                 (2)
+
+A_J is the largest allowable incoming count among any locally feasible total-t profiles, and Z_J the least outgoing count. Both are nondecreasing in t by nesting. These extrema are attained by a single local profile, not by incompatible separate relaxations. They can also be obtained without constructing the whole profile: G_a is the largest first q below its cap with q+minimal suffix mass(q)<=t, as in §23; Z_J(t)=max(0,ceil((t-C)/L)) by §24 with incoming zero and backward-cap affine mass C+L s. The full G is computed by successive first-count binary searches on the integer cap interval, propagating local remaining total and minimum suffix. All arithmetic uses polynomial bit length.
+
+**Exact gluing.** For a proposed vector t_1,...,t_k of local block totals, check the local ranges, and then simply check each independent boundary inequality
+
+    Z_(J_j)(t_j) <= A_(J_(j+1))(t_(j+1)),   1<=j<k.      (3)
+
+If a global profile exists, its last count in block j is >=Z_j and its first count in the next block is <=(G_next)_first, so (3) is necessary. Conversely concatenate the independent G_J(t_j). Within blocks their local constraints hold, and (3) is exactly the constraint across the adjacent boundary. The initial and final inequalities hold by the zero initial incoming and terminal cap. Thus the independent concatenation is itself a witness, proving sufficiency. This gives an alternative to §24's sequential least-boundary algorithm, with the additional property that it simultaneously maximizes every global prefix: within-block prefix domination combined with the fixed preceding block totals gives the comparison directly.
+
+Consequently for any carry weights w_e that are nondecreasing *within each block* (they may decrease arbitrarily across boundaries), concatenated G minimizes sum w_e q_e over all global profiles of these totals. To see this, apply summation by parts separately on each block: the objective is w_b t minus sum_(j=a)^(b-1) (w_(j+1)-w_j) prefix_j. A strict increase within every nontrivial block makes the minimizer unique. For a declared raw token price phi_e, its cost is sum d_e phi_e + sum_(e<h)(B_e phi_e-phi_(e+1))q_e; hence take w_e=B_e phi_e-phi_(e+1). This is an exact optimizer whenever those carry price increments are blockwise monotone and the block totals are fixed; no universal assumption on symbolic tree leaf prices is made. In particular with two monotone radices and fixed (T,P), both block totals are determined and the previous decision algorithm now optimizes all such weighted objectives in polynomial bit complexity.
+
+### Three monotone values: an exact interval of Diophantine solutions
+
+Suppose the carry radices are nondecreasing and have exactly three distinct values b_1<b_2<b_3, so there are three contiguous constant-radix blocks J_1,J_2,J_3. The final digit radix does not need to be one of these three. Put c_i=b_i-1, W=P-D, and prescribe total T and raw count P. Required block totals x,y,z satisfy
+
+    x+y+z=T,   c_1 x+c_2 y+c_3 z=W.
+
+Let alpha=c_3-c_2, beta=c_2-c_1, g=gcd(alpha,beta). Eliminating y gives -beta x+alpha z=W-c_2 T. If g does not divide the right side there is no solution. Otherwise use extended gcd to obtain one integer solution (x0,y0,z0), with y0=T-x0-z0. Every integer solution is exactly
+
+    x(s)=x0+(alpha/g)s,
+    y(s)=y0-((alpha+beta)/g)s,
+    z(s)=z0+(beta/g)s,    s in Z.                         (4)
+
+Intersect the three inequalities 0<=x_i(s)<=sum_(e in J_i) U_e. This is an explicit finite integer interval I obtained by floor/ceiling operations. (Empty intervals reject.) It is the range of locally possible block totals, before cross-boundary tests.
+
+The first boundary test is
+
+    Z_1(x(s)) <= A_2(y(s)),
+
+whose left side is nondecreasing in s and right side nonincreasing. Hence its truth set in I is an initial interval, possibly empty. The second test
+
+    Z_2(y(s)) <= A_3(z(s))
+
+has left side nonincreasing, right side nondecreasing, and its truth set is a final interval. Their intersection is exactly the global feasible parameter set, by (3). It is a single integer interval, with no interior holes. Find each endpoint by binary search using the exact boundary functions (2); perform both searches even if the unrestricted congruence would allow many points. Every point in the final interval yields an actual raw multiset by concatenating G and reconstructing the a_e. This is not a claim that every feasible raw count across three values has the progression property (see the counterexample in §23); it solves the decision/witness problem for a specified P,T by a different monotone parameter.
+
+The number of evaluations of the boundary functions is O(log(2+|I|)), and each evaluation uses ceiling recurrences and binary searches of poly-bit bounded integers. The cap sizes and |I| have binary length polynomial in that of the dense digit/radix data and P,T. Hence joint feasibility and witness construction with **three monotone radix values** are in P. Cases of one or two values remain as in §§23–24. Any objective linear in block totals, including a charge constant on each of the three blocks, is affine in s and is optimized by the appropriate endpoint of the feasible interval. For blockwise monotone but nonconstant carry weights the concatenation optimizes conditional on each s, not necessarily across s. This leaves four or more distinct fixed radix values and nonmonotone three-value orderings unresolved; it is compatible with §24's arbitrary-alphabet NP-completeness result.
+
+### Why there need not be a simultaneous prefix minimum
+
+The gluing argument relies on the local prefix maximum maximizing incoming capacity while minimizing outgoing count. It cannot be reversed naively. In common radix two take four carry positions and digits d_0=0,d_1=1,d_2=0,d_3=1,d_4=1; fix total one in each block [0,1] and [2,3]. The two feasible profiles (0,1,1,0) and (1,0,0,1) minimize the first and third positions respectively. Any global prefix-minimizing profile would need q_0=0 and q_2=0, hence q_1=1=q_3, contradicting q_1<=d_2+2 q_2. Thus weighted maximization needs extra state; the positive and negative price directions are genuinely different under these resource constraints.
+
+**Exact controls.** Generated 200 three-constant-block menus with starts b1=2+rnd(3), b2=b1+1+rnd(4), b3=b2+1+rnd(5), each block length 1+rnd(2), lower digits rnd(B_e) and highest digit 1+rnd(3); another 100 arbitrary menus had h=2+rnd(5), radices 2+rnd(5), analogous digits and random contiguous cuts (cut if rnd(2) is one or at end). LCG unsigned 32-bit seed 41231, update 1664525s+1013904223 mod 2^32, output s mod limit. For each fixture enumerate every global profile backwards subject to total carries <=min(12,sum U_e). Independently enumerate all bounded local total vectors, construct each local G by first-count binary searches with minimum suffix recurrence, and apply (3). All 115,625 vector decisions matched, with 95,200 feasible reconstructed witnesses; all 521,025 actual profiles passed 2,665,885 prefix dominance comparisons. The nested local state check matched 9,432 consecutive pairs. For the 200 three-value fixtures, group local vectors by (T,W), order by x and check the two opposite monotone boundary tests and contiguity of accepting vectors: all 90,782 checks matched. The caps were not truncated in the local greedy recurrence; only the general-input test total was bounded. These exact controls support the proof, not a fixed numerical exponent verification. The predecessor-minimum counterexample above follows by direct substitution.
