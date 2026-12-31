@@ -2185,3 +2185,57 @@ for(let B=2;B<=6;B++)for(let k=0;k<100;k++){let p=Array.from({length:B},(_,i)=>i
 return {cases,positive,negative,posPatterns,unit,fractional,maxS,ranks};
 })());
 ```
+
+
+## 39. Exact zero-shift rank splitting, sharper strict support and collision-free positive-skeleton classification (31 December 2026)
+
+**Bounds synthesis / overlap audit at `9a9dd5bb5dab7c90de79ff289104a183af176617`.** Checked THEORY.md, both indexes, this packet §§24,37–38, fixed-defect-rank-shells, canonical ternary digit map, gate-count growth and weighted normal form, and canonical asymptotic proof §§17.130–145 (including deletion of zero nodes in §17.137 and unary unit-root/first-branch reductions). Zero-node deletion preserves the unweighted support and prior constant-path results give direct-support reductions under bounded zero budgets; neither is new. The strict extension below splits actual numerical collision rank exactly, improves the strict-vertex bound by the zero-reduced rank, and gives a complete primitive-coefficient classification in the zero-reduced rank-zero stratum, without a zero-budget cap. Distinguish the actual numerical span from an arbitrary supplied kernel subspace.
+
+Let F have nonnegative shifts w and positive total mass in every descendant subtree. Let Z={v:w_v=0}, z=|Z|, P=F minus Z with the induced ancestor order (connect each positive vertex to its nearest positive ancestor if present), and V the **actual** rational span of differences of equal-weight ideals. Write V_+ for the corresponding actual collision span on P, with d_+=dim V_+, d=dim V.
+
+**1. Rank identity.** Projection of F ideals to P ideals is surjective: take the downward closure in F of the selected positive vertices. Every zero vertex u has e_u in V: the ideal consisting of its proper ancestors can be enlarged by u alone without changing weight. Hence V contains the entire zero-coordinate subspace. Projecting any original equal-weight pair to P gives an equal-weight pair, and every equal-weight pair on P lifts by the stated downward closures. Therefore
+
+```
+V = Q^Z direct-sum V_+   (under the original coordinate splitting),
+d = z + d_+.
+```
+
+The rank identity is exact and does not merely count the zero vertices as a lower bound.
+
+**2. Sharper strict support.** Let n_1 be the number of zero vertices having exactly one original child, which is positive. For the recovered set S of §37 (even before checking a unit profile),
+
+```
+|S| <= z + n_1 + 3^(d-z)-1 <= 2z+3^(d-z)-1.
+```
+
+Proof: every zero vertex is in S, since adding it to I_v preserves weight. Consider any positive v in S. If I_v has a valid witness move z' with nonempty positive support, that support contains v and is wholly within its subtree, as in §38. Its projection onto P still contains v and determines it as unique ancestor-minimal positive support element. Projection is a nonzero ternary vector in V_+, so there are at most 3^d_+−1 distinct possible v of this witness type. Otherwise every witness is nonpositive; §38 proves parent(v) is zero and has v as its sole child. There are at most n_1 such v. Taking the union proves the bound, and the search of §38 may use its minimum with 3^d−1 and r. When d_+=0, the description of S is exact: all zero vertices and precisely the positive children of unary zero parents. Indeed deleting that zero parent alone from I_v is legal (its only descendant child is already absent) and weight-preserving; the preceding proof excludes every other positive strict vertex.
+
+**3. Exact all-unit profiles when d_+=0.** In this stratum the primitive depths j_v>=0 produce a whole-unit normalized reciprocal-B polynomial if and only if:
+- Every zero vertex is unary (zero leaves were already ruled out by subtree mass).
+- Partition F into maximal zero chains together with their terminal positive vertex; positive vertices with no preceding zeros are singleton blocks. For each block C, sum_(v in C) B^-j_v=1.
+
+To prove necessity, replace each positive shift by its own distinct variable x_v and every zero-shift factor by 1, obtaining a multiaffine forest polynomial. Its support consists of positive-skeleton ideals; d_+=0 says distinct skeleton ideals cannot collide under numerical evaluation. Consequently this multivariate polynomial itself has all occupied coefficients exactly one. Different forest roots have disjoint variable sets and every factor's full monomial has coefficient one (unique all-selected original ideal). Coefficients of a product of disjoint-variable factors are products, so by selecting the full monomial of every other factor, each individual factor must also have all coefficients one. Proceed recursively. A positive root of a unit subtree requires its primitive constant one, with its child product unit. At a zero root of a unit subtree, follow the unary zero chain until reaching the first branching zero or positive terminal vertex; all preceding primitive constants contribute only to the overall constant. If the terminal vertex is a branching zero, its product contains at least two nonconstant disjoint-variable factors. For ANY coefficient in one factor, choose the complete monomials of the other factors; the result is a nonconstant monomial, hence its coefficient is one and unaffected by the outer additive constants. Thus every child factor has constant one, and the overall constant exceeds one by positivity of the primitive constants. This is impossible. If the terminal vertex is positive, the sum of primitive constants on the chain and terminal equals one, and its child product is all-unit. Repeat. The converse follows by collapsing each block's sum to unit and using the injective positive-skeleton evaluation; the resulting forest has all primitives one. This argument uses disjoint *formal* variable sets, not a claim of numerical disjointness when d_+>0.
+
+The condition can be checked and each actual block reduced by the sparse carry routine of §37. Every nontrivial block has length congruent to 1 modulo B−1, and maximum depth at most (|C|−1)/(B−1), by reverse carry. A nontrivial block contains at least B vertices, so every nonzero zero budget in this stratum is at least B−1. The exact strict set agrees with part2: in a block of length>1 every primitive is strictly subunit; singletons have j=0.
+
+**4. Rank bound for genuine fractional advantage.** For the established ternary normalization, the existing nine-zero necessary condition for a strictly cheaper fractional realization (canonical first-branch reductions through the eight-zero range) combines with d=z+d_+ and the zero-reduced collision-free classification. Such a witness must satisfy z>=9 and d_+>=1, hence **actual collision rank d>=10**. Equivalently every supplied normalized ternary whole-unit forest at actual collision rank <=9 admits an integral direct-support forest at no greater budget: if z<=8 use the canonical reduction; if z=9, d_+=0 and use part3. This is a rank-relative strengthening, not an unconditional exact intercept theorem or fixed-target result. If d_+ is positive, zero branching is not universally excluded: in radix2, a two-vertex zero chain with primitive constants 1/2 then 1/4, ending at a branching zero with two positive unit-shift leaves of constant1/2, realizes 3/4+(x+1/2)^2=1+x+x^2. (The root zero has one child and the second zero has two.) Its z=2,d_+=1, showing why the rank-zero hypothesis in part3 cannot be dropped. This example admits a cheaper direct support and is not a genuine fractional advantage.
+
+**Exact controls.** In 12,360 deterministic positive-subtree-mass forest fixtures (including generated unary carry blocks, invalid block mutations, and the explicit rank-one branching example), exact fraction-free ranks matched d=z+d_+ and the refined strict bound. 2,385 fixtures strictly tightened the prior bound. Among 5,398 zero-reduced rank-zero cases, the two-part criterion matched every exact scaled coefficient evaluation, including 942 unit profiles (400 fractional), and 126 zero-branch exclusions. The unique deliberately constructed rank-one branching fixture passed. Finite controls are not used as the proof.
+
+```javascript
+console.log((()=>{
+let seed=51173;function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n}
+function rank(rows){let A=[],P=[];function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b)[a,b]=[b,a%b];return a}for(let v of rows){v=v.map(BigInt);for(let i=0;i<A.length;i++){let a=A[i],q=P[i];if(v[q]){v=v.map((x,j)=>x*a[q]-a[j]*v[q]);let g=v.reduce(gcd,0n);if(g)v=v.map(x=>x/g)}}let q=v.findIndex(x=>x!==0n);if(q>=0){A.push(v);P.push(q)}}return A.length}
+function groups(p,w){let n=1<<p.length,G=new Map();for(let x=0;x<n;x++){if(p.some((j,i)=>j>=0&&(x>>i&1)&&!(x>>j&1)))continue;let t=w.reduce((a,b,i)=>a+((x>>i&1)?b:0),0);if(!G.has(t))G.set(t,[]);G.get(t).push(x)}let rows=[];for(let a of G.values())for(let x of a.slice(1))rows.push(p.map((_,i)=>(x>>i&1)-(a[0]>>i&1)));return {G,d:rank(rows)}}
+function test(p,w,j,B){let r=p.length,n=1<<r,sub=p.map((_,i)=>1<<i),ch=p.map((_,i)=>p.map((v,k)=>v===i?k:-1).filter(k=>k>=0));for(let i=r-1;i>=0;i--)if(p[i]>=0)sub[p[i]]|=sub[i];if(sub.some(m=>w.reduce((a,b,i)=>a+((m>>i&1)?b:0),0)===0))return;
+let Z=w.map((a,i)=>a===0?i:-1).filter(i=>i>=0),U=w.map((a,i)=>a>0?i:-1).filter(i=>i>=0),z=Z.length, pp=U.map(i=>{let a=p[i];while(a>=0&&w[a]===0)a=p[a];return U.indexOf(a)}),W=U.map(i=>w[i]),R=groups(p,w),Q=groups(pp,W),d=R.d;if(d!==z+Q.d)throw Error('split');let sizes=new Map();for(let L of R.G.values())for(let x of L)sizes.set(x,L.length);let S=p.map((_,i)=>i).filter(v=>sizes.get((n-1)^sub[v])>1),N=Z.filter(v=>ch[v].length===1&&w[ch[v][0]]>0).length;if(S.length>z+N+3**Q.d-1)throw Error('bound');if(S.length>z+2**z*(3**Q.d-1)+z)throw Error('bad');
+let J=j.reduce((a,b)=>a+b,0),target=BigInt(B)**BigInt(J),depth=x=>j.reduce((a,b,i)=>a+(!(x>>i&1)&&(p[i]<0||(x>>p[i]&1))?b:0),0);let ok=[...R.G.values()].every(L=>L.reduce((a,x)=>a+BigInt(B)**BigInt(J-depth(x)),0n)===target);
+if(Q.d===0){let expect=Z.every(i=>ch[i].length===1);if(expect){for(let v of U){let block=[v],a=p[v];while(a>=0&&w[a]===0){block.push(a);a=p[a]}if(block.reduce((a,i)=>a+BigInt(B)**BigInt(J-j[i]),0n)!==target)expect=false}}if(expect!==ok)throw Error('classification');zeroRank++;if(ok){zeroUnit++;if(z)zeroFractional++}if(Z.some(i=>ch[i].length>1))branchExcluded++}
+if(ok&&Q.d===1&&Z.some(i=>ch[i].length>1))rankOneBranch++;if(ok)unit++;if(z+N+3**Q.d-1<3**d-1)strictCap++;cases++}
+let cases=0,zeroRank=0,zeroUnit=0,zeroFractional=0,branchExcluded=0,strictCap=0,rankOneBranch=0,unit=0;
+for(let k=0;k<16000;k++){let n=2+rnd(8),p=Array.from({length:n},(_,i)=>rnd(i+1)-1),w=Array.from({length:n},()=>rnd(8)),j=Array.from({length:n},()=>rnd(4));test(p,w,j,2+rnd(4))}
+for(let B=2;B<=5;B++){for(let k=0;k<100;k++){let p=Array.from({length:B},(_,i)=>i-1),w=Array(B).fill(0),j=Array(B).fill(1);w[B-1]=1+rnd(3);p.push(-1);w.push(100);j.push(0);test(p,w,j,B);let bad=j.slice();bad[0]=2;test(p,w,bad,B)}}
+test([-1,0,1,1],[0,0,1,1],[1,2,1,1],2); // (1/2+1/4)+(x+1/2)^2
+return {cases,zeroRank,zeroUnit,zeroFractional,branchExcluded,strictCap,rankOneBranch,unit};
+})());
+```
