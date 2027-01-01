@@ -2773,3 +2773,71 @@ by clearing denominators (positive difference d_j d_k), and L is at least each F
 
 **Matched controls.** 66 primitive balance rays across 2x2,2x3,2x2x2 feature grids;3,360 masks of rational powers-of-two kernels checked against independent exact strict/nonstrict Fourier–Motzkin elimination:1,044 feasible prescribed masks,912 exact masks,132 forced-extra cases,2,316 violated. On128 separate rational e_1/e_2 kernels with increments1,2,3 and varying baselines, trade maxima are126 size4 and two size5. On256 additive three-cube kernels varying increments and ties, explicit classification agrees:168 size4,72 size5,16 size6. General claims follow from symbolic proofs; finite replay neither solves a numerical complexity target nor asserts full forest coefficient feasibility. Four binary D=22 tuples remain.
 
+
+
+## 66. General sorted-path collision atlas and bounded exact integer representatives (1 January 2027 UTC)
+
+**Weighted arithmetic-tree / cross-lane synthesis and existing-idea audit at `148b564af2d16ae3ddad614246d97935dcc36365`.** Checked current THEORY.md, both topical indexes, general-weighted-formula-normal-form, structural-divisibility-and-reconstruction, this state packet §§28–30,55–65, saturated forest §§53,62–65 and literal frontier §§124,133–135 with the local-predecessor, 2+5 and 3+4 path-label replays. Literal §124 supplies the projection row-space theorem with local heights for fixed numerical geometry, §§133–134 specialize a sorted path-label search to one-dimensional positive rank six, state §63 reconstructs coefficients after supports are specified. **Strict extension:** generalize the sorted-label atlas to arbitrary rooted forests, arbitrary actual quotient dimension and grouped products; exact rational realizability of all equality bins, a finite enumeration bound, and an explicit small positive integer representative of every feasible collision partition. This is a geometric theorem requiring one-way positive support predecessors, not a claim that a geometry admits its scalar or declared-cost constraints. [Exact replay](../../code/general-sorted-path-collision-atlas-replay.cjs). No numerical target.
+
+### Setup and predecessor hypothesis
+
+Let A,B be positive-skeleton rooted forests (possibly disjoint unions of several rooted trees), with a,b positive vertices. Their ideals are ancestor-closed sets; write M_A,M_B for the numbers of raw ideals. A weight vector consists of a strictly positive real weight at each vertex; the weight of an ideal is their sum. Let the projected raw full-product labels be pairs of ideals of A and B, equivalently ideals of their disjoint union. Their numeric collision subspace R is the rational span of differences of the original (a+b)-coordinate zero/one indicator labels at exactly equal weights; t=a+b−dim R is the **actual collision quotient dimension**, not the real dimension of the scalar line. Assume the one-way predecessor condition:
+
+Every positive occupied B weight y has y−x occupied in B for some positive occupied A weight x.
+
+This is necessary in the almost-unit model with strict positive constant of A, because the coefficient contributed by that constant at a positive B slot is strictly below one and needs another positive contribution. It applies with B grouped from any number of opposing factors of a positive monic almost-unit product. The following theorem needs only that geometry condition; arbitrary declared weights or fees need not imply it. No prime radix, cost, integrality or fixed denominator is assumed.
+
+### Complete sorted path-label atlas, any shape
+
+Use symbolic A coordinates e_1,...,e_a. For B vertex v write P_v for its root-to-v path ideal, and P_par for the path at its parent (empty at a root). In any actual solution the weights y_v of the positive path ideals are positive and increase strictly along ancestry. Sort them in nondecreasing actual order, with arbitrary tie order preserving ancestry. Each path weight y_v has a predecessor y_v−x in B. Since this is strictly smaller, an ideal J representing it cannot include any not-yet-assigned vertex: the path of such a vertex is contained in that ideal and would already have weight >=y_v. Hence it is an ideal of the assigned initial forest. Pick an A ideal I of weight x>0. If the earlier B vertex forms are T_u in Z^a, set the next form
+
+```
+T_v = 1_I + sum_(u in J) T_u − sum_(u in P_par) T_u.
+```
+
+The path label P_v then equals I+J symbolically. Enumerate every ancestry-compatible path order (at most b! orders), every nonempty A ideal and every ideal of the assigned partial B forest, deduplicating identical candidate T_v. At stage j the partial forest has at most 2^j ideals, so the total number of complete tuples is at most
+
+```
+L_B (M_A−1)^b 2^(b(b−1)/2),
+```
+
+where L_B is the number of linear extensions of B's ancestor poset. All actual predecessor-compatible weights have a representative in this finite formal atlas. Unlike chain/isolate-only cases, signed formal T_v are allowed; actual numerical positivity, not coordinatewise formal positivity, is required.
+
+For each such tuple let M=M_A*M_B and list the full-product formal forms F(I,J)=1_I+sum_(v in J) T_v. Their differences determine a finite set of at most binom(M,2) distinct nonzero rows (possibly primitive/sign-reduced). An actual geometry of quotient dimension t must have 1<=t<=a: the map L:Q^(a+b)→Q^a is identity on A and sends B vertices to T_v. Its kernel has dimension b. Each chosen path equation is an actual label collision with index of the new B vertex equal to ±1 and no later index, so the b path rows are independent and lie in ker L. They span it. For any actual weights reproducing these assigned path equations we therefore have exactly
+
+```
+ker L subset R; dim L(R)=a−t.
+```
+
+This equality is stronger than just a lower bound via projection, and shows why only a−t independent image relations are needed regardless of the opposing positive count.
+
+### Exact realizability of the full collision partition
+
+For a fixed target t, enumerate every independent (a−t)-subset of distinct formal difference rows, let E be their rational span, and quotient the full formal labels by E (t=a uses E=0 and the empty subset). Impose the following linear conditions on w in E^perp:
+
+1. All A coordinates w_i and every B original vertex weight <T_v,w> strictly positive.
+2. In the chosen path order, every successive path difference not belonging to E has positive evaluation; differences in E vanish automatically (ties).
+
+If these inequalities are infeasible the template is rejected. Otherwise the feasible set is relatively open in E^perp. Every remaining formal difference outside E defines a proper hyperplane there, since the annihilator of E^perp is E. A finite union of such hyperplanes cannot cover a nonempty relatively open set. Choose rational w in the open complement, and scale to positive integral weights. Then two raw product labels have equal weight **if and only if** their formal difference lies in E. All selected path equations hold, and the kernel argument above gives actual collision space dimension b+dim E, exactly the requested t. If the one-way predecessor condition is required for every B slot, rather than merely the chosen path labels, check it directly on the quotient bins: a B slot must have the bin equality to B' + A' with A' positive. This is an exact additional finite combinatorial filter; it depends only on equalities and positivity and is independent of w. For an actual almost-unit product check the reverse predecessor condition by the same method. No spurious scalar feasibility is inferred.
+
+Conversely, actual weights satisfy the order choices, give E=L(R) spanned by actual differences, and avoid every hyperplane outside it. Thus this procedure is an exact catalogue of predecessor-compatible collision partitions of actual quotient dimension t, not just a rational-height relaxation. An a−t independent row set can always be chosen from actual differences. The enumeration of subspaces multiplies the path-template count by at most binom(binom(M,2),a−t), with the usual zero convention. Quotient support cardinalities, unique raw unit assignments, prescribed deficient block visits and collision multiplicity are determined directly from this geometry. In particular the two rank-six literal proofs' unit pattern screens extend as exact necessary symbolic checks before numerical realization.
+
+### Explicit universal integer representative bound
+
+Let h_v=max_i |(T_v)_i|. In a path assignment the difference J−P_par has coordinates in {-1,0,1} among earlier B vertices, even if either ideal has many vertices. Consequently along the selected order
+
+```
+h_new <= 1+sum_(prior v) h_v,
+sum_(v) h_v <= 2^b−1.
+```
+
+Every difference of two raw product labels has symbolic coordinate bound H=2^b (the A indicator difference contributes at most1 and B indicator difference at most sum h_v). This also bounds path-order, B-original positivity and A-coordinate rows. Choose any generic feasible real w realizing the exact partition above and select the signs of all outside-E differences from it. With equality rows a basis of E from formal differences, and all strict signed inequalities scaled to be >=1, the resulting rational polyhedron is nonempty. It includes w_i>=1, so minimizing sum_i w_i attains its minimum on a compact sublevel and has a vertex (the optimal face is a nonempty compact polytope). At a vertex select a linearly independent collection of a active rows, with integer entries <=H in absolute value and RHS 0 or1. Cramer's rule and column-norm Hadamard bound the numerator of every coordinate by a^(a/2)*H^(a−1); the RHS column norm is at most sqrt(a), every other at most sqrt(a)*H. Multiply the vertex by the absolute nonzero integer determinant. The resulting positive integer representative preserves all exact equality bins and strict signs, with
+
+```
+max A original weight <= a^(a/2) 2^(b(a−1)),
+max B original weight <= a 2^(b−1) a^(a/2) 2^(b(a−1)).
+```
+
+A primitive normalization divides by the gcd without changing the partition or order. Thus even in higher actual dimension every feasible predecessor-compatible partition has a bounded integral representative, independent of original weight magnitude, depth, prime and declared fees. At t=1 the specialized §124 cofactor cap may be much tighter for small B support; keep that result rather than replacing it. This general atlas is a structural finite-state reduction for later rank/shape screens and does not preserve coefficient magnitudes, exponent-dependent declared costs, or scalar realizability by itself.
+
+**Exact controls.** 4,000 generated positive parent-before-child forest fixtures,1,053 predecessor-compatible;3,532 reconstructed path equations,46,568 actual collision rows and1,053 exact fraction-free rank identity checks. All positive path forms, triangular kernel ranks, and 2^b coordinate-height assertions pass. 500 small independent representative searches preserve the full ordered collision partition,89 find a strictly smaller positive A weight sum. Separate exhaustive two-coordinate path-template enumeration on eight shape pairs visits2,131 nodes and1,867 leaves; within all original coordinate weights1..4 it recovers exactly1,441 valid numeric configurations, matching independent direct enumeration with no missing or extra tuples. Symbolic proof supplies full dimensions/weights, not the finite samples. The weighted/arbitrary-label scope is distinct from canonical literal-one replacement; no fixed numerical complexity target.
