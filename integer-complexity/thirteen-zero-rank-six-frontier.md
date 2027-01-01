@@ -4178,3 +4178,24 @@ For z14,d_+=8,t=1 we have r=9 and z>=r, hence no binomial child by saturated for
 The only apparent dependence of those 66 orientations on total positive count r8 is the valid opposing-support cutoff (at most2^(8−n)−1 opposing positive positions). Audit every recorded reason in the pinned expected report: aggregate reasons across all 66 orientations are row7966, A-support55302, A-top4801, earlier-prefix16243, B-top5713, B-beyond2248. These sum to92273 exact rejected regions, every one independent of an upper bound on opponent support cardinality. In particular **zero regions were excluded by the opposing support-count cutoff**; no truncation or survivor. Removing that unused check leaves precisely the same explicit necessary contradictions, and the source enumerates all selected n3/n4 raw-support geometries. No opposing tree is assumed. Thus the same exact side atlas excludes all nonsymmetric r9 profiles. The entire one-dimensional (14,8) allocation is closed. Its higher-dimensional case t2 remains to audit; global D>=22 unchanged.
 
 Reproducible report audit: parse the immutable expected-report JSON literal of the above source, check all survivor arrays empty and truncations zero, and sum its reasons, rejecting any reason other than `row,A support,A top,prefix,B top,B beyond`. This verifies that no count cutoff was invoked (as opposed to merely increasing a guard). This reuse explicitly retains the canonical proof and does not create another numerical solver.
+
+## 99. Complete thirteen-zero positive-rank-nine exclusion (1 January 2027 UTC)
+
+**Exact-state / existing-idea audit.** At `f120b6f52251f6f2a56486139ed242ac7f58bde8` and replay `26eac4d9492155ad233cb0de97c23140e18bff05`, checked THEORY.md, both topical indexes, §§16,40–43,93,95,97–98 and the pinned earlier projective and rank-repair kernels. The higher-dimensional/symmetric and pure parts of (13,9) are already closed in §§93,95. The strict extension is the complete residual five-profile five-side atlas, using the §95 necessary rank repair and §97 exact persistent continuation. [Combined exact replay](../code/rank22-thirteen-zero-five-side-asymmetric-replay.cjs), blob `050fbfce1c8c413a900e27ba42b39a40d93f1b0b`; each recorded disjoint constituent initial-system range executed to completion, wrapper syntax and committed bytes verified. No claim of a duplicate whole traversal, no fixed target.
+
+At (z,d_+)=(13,9), dimension one gives r10, both children require >=5 positive vertices and hence exactly five each. The five remaining profiles are those in §95. For each choose side0 except the large depth61/depth3 pair choose side1 (negative LSM sign on both, but smaller grid on side1). Use the complete 20 unlabelled five-vertex forests and the exact §42 shared-root triples S,T,X,G; the only rank-two repair cases are handled by a mandatory weight3 slot or (odd diagonal extra-pair count) weight3/2 as proved in §95. Enforce all first/second/t/s+t rows and the first-nonmultiple range, positive vertex/ideal weights, exact homothety and monic endpoints. The exact projective event traversal partitions every feasible sign comparison, with no tolerance. The five-by-five opponent raw positive support maximum31 is valid (and never attained). Old event-prefix restarting and new persistent continuation are mathematically equivalent by §97, so disjoint initial-system intervals can use either.
+
+Complete execution: the first cut initial systems of each row were handled by the old exact kernel, then the remaining systems by the verified persistent-prefix method. Counts:
+```
+u,v                     cut/initial  total regions   event steps   splits
+26,5131                  2101/2110       87492          748804        85382
+244,58805                 701/1259       99741          618512        98482
+19,6215                  1226/2110       91638          505512        89528
+80,7017153607             701/1259       89997          509046        88738
+120480134045351315251152596516,19
+                          626/1259       90587          501939        89328
+total                                  459455         2883813       451458
+```
+Every initial system covered once in the proof (the old logged prefix was frozen at the last completed index; any unlogged work is ignored and recomputed by the tail). Maximum generated opposing positions17, zero survivors and zero truncated regions. The matched §97 control of the first50 old vs persistent systems gives identical region and reason counts. Hence every residual asymmetric five-by-five configuration is excluded. This establishes **complete (13,9) exclusion** at D=22 in the normalized reciprocal witness model.
+
+In conjunction with §98, the next equality frontier consists of (12,10), (14,8) higher dimension only, (15,7), and (16,6); (13,9) is entirely removed. The proved global D>=22 remains, not D>=23 yet. No unrestricted intrinsic complexity assertion.
