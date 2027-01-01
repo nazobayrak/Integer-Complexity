@@ -2355,3 +2355,96 @@ for(let r=1;r<=7;r++)for(let mask=0;mask<3**r;mask++){let z=mask,R=[];for(let j=
  }}
 if([divisors,windows,pass,thin,thinPass].join(",")!=="230,14758,4966,1662,566")throw Error("count mismatch");
 ```
+
+
+## 59. Exclusive support windows and compressed resource-refined gap bounds (1 January 2027)
+
+**Weighted-tree synthesis / existing-idea audit at `9f4c73b1358637f4647ace29a0e5f97c054a16a8`.** Checked THEORY.md, both topical indexes, this packet §§28–30,55–58, general weighted-formula normal-form README (blob `331fadfdd1eeb38783bc3f9e41933e2e5534a849`), structural-divisibility-and-reconstruction, canonical asymptotic §§17.27,152,159 and saturated forest §§53,64. Prior mandatory shifted-support compatibility uses positivity, and §56 forces a new prefix event by a deficient endpoint. §§57–58 add fractional-rational valuation and residue restrictions; they do not give a general real-positive adjacent-gap resource automaton. **Strict extension:** a two-neighbor exclusive-window lemma valid over arbitrary positive real coefficients, an exact bit-polynomial compressed dynamic program for the resulting local gap-and-unit-count relaxation, and an explicit sharp closed-form envelope in an important first-atom case. All statements are about supplied normalized weighted polynomial interfaces, not unconditional literal-one cost bounds or an exponent target.
+
+### Every gap is bounded even without rational coefficients
+
+Let H=A B, where A,B are positive finite univariate monic factors; constants alpha,beta are in (0,1), all occupied coefficients of each factor are in (0,1], and every occupied positive coefficient of H equals one. Use any additive positive real position coordinate on the line; let e=deg B. If consecutive occupied positions a<b of A have b−a>e, then H_b receives only the term A_b B_0: all earlier A positions plus any B position are <b and all later positions exceed b. This coefficient is strictly between zero and one, contradiction. Exactly the same bound applies to a gap of H: A support is a subset of H (positive B constant), and if b−a>e, all A terms below b are at most a, so positivity at b forces that same unique subunit product. Therefore
+```
+every gap of A or H is <= deg B.
+```
+This uses positivity and the *strict* complementary constant, not the rational Gauss or Newton integrality proof in §57; that theorem supplies sharper near-maximal congruences in its own domain. If A gap equals e then the same endpoint equation instead gives 1=A_a+beta A_b, so A_a<1 and A_a>=1−beta. This is necessary, not a sufficient renewal condition.
+
+### Exclusive-window lemma
+
+At any occupied position t of A, write g_minus and g_plus for the preceding and following gaps, with infinity at the respective endpoints. Define
+```
+J_sub(B) = {j in supp B : B_j<1},   J_all(B)=supp B.
+I_t = (e−g_minus, g_plus).
+```
+For j in supp B intersect I_t the coefficient at t+j has a unique term A_t B_j. A previous A position plus any B position is at most t−g_minus+e<t+j, and a following A position plus any nonnegative B position is at least t+g_plus>t+j. Consequently whenever t+j>0, both coefficients must equal one. It follows that
+
+- if A_t is unit, I_t cannot contain any index of J_sub(B);
+- if A_t is subunit, I_t cannot contain any occupied B index (except the pair t=j=0 at the initial constant).
+
+This exact local obstruction handles both near-maximal and two neighboring gaps, even for incommensurable real exponents. It also retains more information than simply counting multiple representations. In particular if B_s<1 at its least positive position s, then any gap of A of length >e−s **must be followed** by a gap <=s. If such a long gap were terminal, t+s would have a unique subunit contribution. At the first A gap the same uniqueness with the subunit A_0 requires length<=s. More generally at the final A position with coefficient one, the last gap must be <=e−max J_sub(B). All these bounds are independent of the denominators and hold even if the factors' interior coefficients are irrational.
+
+### Exact compressed local resource automaton
+
+For a supplied B with occupied positions 0=s_0<s_1<...<s_l=e, define for J subset supp B
+```
+psi_J(g) = min({j in J : j>e−g} union {e}),   0<g<=e.
+```
+Let A have n+1 occupied positions, so n gaps, and at most U unit coefficients among its n−1 interior occupied positions (leading coefficient1 is not counted, constant is subunit). A gap sequence must satisfy
+
+1. first gap <=s_1 and all gaps in (0,e];
+2. at the internal position between consecutive gaps g,g', choose the actual interior coefficient tag t (unit or subunit). Then g'<=psi_J(g), with J=J_sub(B) for a unit tag and J=J_all(B) for subunit;
+3. final gap <=e−max J_sub(B).
+
+The tag-unit count is <=U. This is an exact necessary *local relaxation* of almost-unit realization. Its maximum possible sum of gaps is an upper bound on deg A. To solve it, keep the largest accumulated total for each last-gap state g and used-unit count u. Initialize with every admissible g_1 and zero used interior units. A transition from g to g' adds g' and the chosen tag's unit indicator (if applicable) under the displayed inequality. At the end impose the terminal condition and take the maximum over u<=U. This computes the exact optimum of those local conditions, not of all product coefficient equations.
+
+There is no need to enumerate a large numerical degree or exponent denominator. Partition (0,e] into right-closed cells by the cut endpoints
+```
+{j, e−j : j in supp B} union {e},
+```
+discarding nonpositive cuts and sorting distinct values. All tests g<=j, g>e−j, initial and terminal bounds are constant on each cell; psi_J(g) depends only on that cell. Replacing a gap by its cell's upper endpoint preserves every local transition, initial/final condition and tag, and weakly increases the objective. Thus at most2|supp B| states (the positive cut endpoints themselves) suffice, either for positive integer gaps or unconstrained real gaps. For rational positions, comparisons and additions are exact and the algorithm is polynomial in input bit lengths, n and U. The direct dynamic program is O(n U K^2) arithmetic operations for K compressed states; because psi_J is nonincreasing in g, for fixed output gap the allowed earlier states form an initial segment. Prefix maxima reduce each tag transition to O(K), hence total O(n(U+1)K) after sorting and computing both limits, without claiming any bound on actual supplied n encoded in binary. This removes the pseudo-polynomial dependence on the numerical degree e.
+
+For a supplied weighted expression, the raw ideal count bounds the collected support counts of its factors, and the earlier unit concentration inequalities provide a sound U upper bound when their hypotheses apply. One can maximize over the possible n up to that support cap. None of these statements permits replacing a declared operation fee or using the resulting support bound as a literal-one lower bound without the existing explicit transfer lemma.
+
+### Closed-form first-atom envelope and sharpness within the local model
+
+Suppose the least positive B position is s with B_s<1, and e>=2s. Set n=|supp A|−1. Call a gap long when >e−s. Each long gap has a following short gap <=s, so long-short pairs are disjoint (a short gap cannot be long since e>=2s). The first gap is <=s and is not paired as a successor. Every other unpaired gap is <=e−s, and each long-short pair has total <=e+s. Therefore
+```
+deg A <= s + (n−1)(e−s) + floor((n−1)/2) max(0,3s−e).      (2)
+```
+In particular for e>=3s this is s+(n−1)(e−s), rather than the crude n e bound, even in the arbitrary-real weighted model. For B support exactly {0,s,e} and J_sub(B)={0,s}, equation (2) is the **exact optimum of the local gap relaxation for every U>=0**: if e>=3s choose first s then all remaining e−s; if 2s<=e<3s choose first s, disjoint pairs (e,s), then e−s if one gap remains. The only nontrivial transition is long followed by short, with terminal gap<=e−s. Both possible tag types yield the same local allowed transitions in this three-position example, so even the all-subunit interior assignment works in the relaxation. Full product coefficients may still fail: for A=B=1/2+(1/2)X+X^3 the sequence (1,2) passes the local constraints (even with subunit interior A_1) but [X](AB)=1/2 is not one. Sharpness is therefore specifically a statement about the stated local model, not arbitrary-real almost-unit existence or any cost bound.
+
+For a multi-factor almost-unit product of at least three strict subunit children, §116 supplies B_s<1 for each single child B, while the grouped complement A has positive constant<1. Apply (2) directionally to any such split when e>=2s (automatic for a single-atom integral monoid and a nonbinomial B). It yields an additional scalar degree-ratio restriction based on the actual collected support count of the complementary group. It is independent of the prime-depth transfer and can be combined with the exact near-maximal arithmetic-lattice obstruction of §§57–58 when those additional hypotheses hold.
+
+### Matched exact controls
+
+Enumerated every support B of integer degree2..8 with both endpoints occupied, every assignment of unit/subunit tags for its interior exponents (constant subunit, leading unit), every n=1..6 and every U=0..n−1. Dense degree-state and compressed-cut-state algorithms give identical maximum sums in all68,859 cases, including15,869 strict improvements when the interior unit budget is relaxed by one in this local model. The three-position special formula matches all336 eligible cases. Also checked the32 genuine positive rational products from the §57 grid enumeration: all64 orientations,140 output gaps,64 unique occupied-window positions and6 instances of the uniform envelope pass exactly. Those bounded controls compare exact local transitions and are not used to prove the general real-valued theorem.
+
+```javascript
+
+function solve(e,J,S,n,U,compressed){
+ const cuts=compressed?[...new Set([...J,...S,...S.map(j=>e-j),e])].filter(x=>x>0&&x<=e).sort((a,b)=>a-b):Array.from({length:e},(_,i)=>i+1);
+ const psi=(g,L)=>L.find(j=>j>e-g)??e;
+ let D=Array.from({length:U+1},()=>Array(cuts.length).fill(-Infinity));let s=S[1],last=e-J.at(-1);
+ for(let i=0;i<cuts.length;i++)if(cuts[i]<=s)D[0][i]=cuts[i];
+ for(let k=1;k<n;k++){
+ let E=Array.from({length:U+1},()=>Array(cuts.length).fill(-Infinity));
+ for(let u=0;u<=U;u++)for(let i=0;i<cuts.length;i++)if(isFinite(D[u][i]))for(let tag=0;tag<=1;tag++){
+ if(u+tag>U)continue;let lim=psi(cuts[i],tag?J:S);for(let j=0;j<cuts.length&&cuts[j]<=lim;j++)E[u+tag][j]=Math.max(E[u+tag][j],D[u][i]+cuts[j]);}
+ D=E;
+ }
+ return Math.max(...D.flatMap(R=>R.filter((_,i)=>cuts[i]<=last)));
+}
+let cases=0,valid=0,formula=0,smaller=0;
+for(let e=2;e<=8;e++)for(let mask=0;mask<1<<(e-1);mask++){
+ let S=[0,...Array.from({length:e-1},(_,i)=>i+1).filter((_,i)=>mask>>i&1),e];
+ for(let t=0;t<1<<(S.length-2);t++){
+ let J=[0,...S.slice(1,-1).filter((_,i)=>t>>i&1)];
+ for(let n=1;n<=6;n++)for(let U=0;U<n;U++){
+ let a=solve(e,J,S,n,U,false),b=solve(e,J,S,n,U,true);cases++;
+ if(a!==b)throw Error("compressed DP");if(isFinite(a))valid++;
+ if(U>0&&a>solve(e,J,S,n,U-1,true))smaller++;
+ if(S.length===3&&J.length===2&&J[1]===S[1]&&e>=2*S[1]){let s=S[1],f=s+(n-1)*(e-s)+Math.floor((n-1)/2)*Math.max(0,3*s-e);if(a!==f)throw Error("sharp formula "+[e,J,n,U,a,f]);formula++;}
+ }}}
+if([cases,valid,smaller,formula].join(",")!=="68859,68859,15869,336")throw Error("count mismatch");
+
+```
