@@ -1,0 +1,101 @@
+'use strict';
+// §146 mode atlas supplies exact prior minimum-root and mandatory leaf-pair branches.
+const prior=(typeof require==='function')?JSON.parse(require('child_process').execFileSync(process.execPath,[require('path').join(__dirname,'strict-grid-mirror-and-leaf-deficit-replay.cjs')],{encoding:'utf8',maxBuffer:32*1024*1024})):replayInput;
+const pop=m=>{let c=0;while(m){m&=m-1;c++}return c},roots=p=>p.reduce((z,x,i)=>z|(x<0?1<<i:0),0);
+const ideals=p=>Array.from({length:1<<p.length},(_,m)=>m).filter(m=>p.every((v,i)=>v<0||!(m>>i&1)||(m>>v&1)));
+const omit=p=>{let top=(1<<p.length)-1;return ideals(p).map(m=>top^m).filter(Boolean)};
+const closed=U=>{let S=new Set(U);for(let a of U)for(let b of U)if(!S.has(a&b)||!S.has(a|b))return false;return true};
+const plus=(a,b)=>a.map((x,i)=>x+b[i]),minus=(a,b)=>a.map((x,i)=>x-b[i]);
+let stats={inputShapes:0,inputModes:0,inputBranches:0,fractionBranches:0,signReject:0,zeroReject:0,minimumReject:0,pairedReject:0,capReject:0,unitReject:0,prefixOnlyReject:0,prefixDeficientChecks:0,closureRows:0,closureBranches:0,closureReject:0,closurePosReject:0,closureCapReject:0,prefixUnitForbid:0,extraPrefixLabels:0,rawVisits:0,rawMasks:0,retainedBranches:0};
+function screen(A,B,R,S,leaf,U,V){
+ const a=A.length,b=B.length,dim=a+b+1,z=Array(dim).fill(0),basis=i=>z.map((_,j)=>i===j?1:0);
+ let wa=Array.from({length:a},(_,i)=>R>>i&1?basis(0):basis(i+1)),wb=Array.from({length:b},(_,i)=>S>>i&1?basis(0):basis(a+i+1));
+ const sum=(W,m)=>W.reduce((v,w,i)=>m>>i&1?plus(v,w):v,z);
+ if(leaf){let x=plus(sum(wa,leaf.U),sum(wb,leaf.V));wa=wa.map(w=>w.map((v,i)=>i===0?0:v+w[0]*x[i]));wb=wb.map(w=>w.map((v,i)=>i===0?0:v+w[0]*x[i]));}
+ let s=wa[Array.from({length:a},(_,i)=>i).find(i=>R>>i&1)];
+ let deltaA=sum(wa,U),deltaB=sum(wb,V),row=minus(deltaA,deltaB);
+ if(row.some(x=>x)&&(!row.some(x=>x>0)||!row.some(x=>x<0))){stats.signReject++;return 0;}
+ function project(row){let pivot=row.findIndex(x=>x!==0);if(pivot<0)return; if(row[pivot]<0)row=row.map(x=>-x);let proj=w=>w.map((x,i)=>row[pivot]*x-w[pivot]*row[i]);wa=wa.map(proj);wb=wb.map(proj);s=proj(s);deltaA=proj(deltaA);}
+ project(row);
+ let ia=ideals(A),ib=ideals(B),ta=ia.length-1,tb=ib.length-1;
+ const prefA=ia.map((m,i)=>i).filter(i=>{let w=((1<<a)-1)^ia[i];return w!==U&&(w&U)===w});
+ const prefB=ib.map((m,i)=>i).filter(i=>{let w=((1<<b)-1)^ib[i];return w!==V&&(w&V)===w});
+ let enc,d,m,LA,LB,topA,topB,closure=0;
+ // Exact unit-prefix closure: every product of known integral pre-fractional
+ // tail coefficients is one. Any other representation of its sum must be
+ // the SAME pair of collected factor positions.
+ for(;;){
+   if([...wa,...wb].some(w=>!w.some(x=>x>0))){stats.closurePosReject++;return 0;}
+   if(A.some((par,i)=>par<0&&!(R>>i&1)&&!minus(wa[i],s).some(x=>x>0))||B.some((par,i)=>par<0&&!(S>>i&1)&&!minus(wb[i],s).some(x=>x>0))){stats.closurePosReject++;return 0;}
+   let bound=Math.max(...z.map((_,i)=>[...wa,...wb].reduce((t,w)=>t+Math.abs(w[i]),0)),1),base=BigInt(2*bound+1);
+   enc=w=>w.reduce((v,x)=>v*base+BigInt(x),0n);
+   d=enc(deltaA);m=enc(s);
+   if(d===0n||m===0n){stats.zeroReject++;return 0}
+   if(d===m){stats.minimumReject++;return 0}
+   LA=ia.map(x=>enc(sum(wa,x)));LB=ib.map(x=>enc(sum(wb,x)));topA=LA[ta];topB=LB[tb];
+   // Positive remaining original coordinates give additional certified prefix orderings.
+   for(let i=0;i<ia.length;i++)if(!prefA.includes(i)){let diff=minus(deltaA,sum(wa,((1<<a)-1)^ia[i]));if(diff.every(x=>x>=0)&&diff.some(x=>x>0)){prefA.push(i);stats.extraPrefixLabels++;}}
+   for(let j=0;j<ib.length;j++)if(!prefB.includes(j)){let diff=minus(deltaA,sum(wb,((1<<b)-1)^ib[j]));if(diff.every(x=>x>=0)&&diff.some(x=>x>0)){prefB.push(j);stats.extraPrefixLabels++;}}
+   let targets=new Map;
+   for(let i of prefA)for(let j of prefB){let k=LA[i]+LB[j];if(!targets.has(k))targets.set(k,i);}
+   let force=null;
+   outer:for(let i=0;i<LA.length;i++)for(let j=0;j<LB.length;j++){let k=LA[i]+LB[j],q=targets.get(k);if(q!==undefined&&LA[i]!==LA[q]){force=minus(sum(wa,ia[i]),sum(wa,ia[q]));break outer;}}
+   if(!force)break;
+   if(!force.some(x=>x>0)||!force.some(x=>x<0)){stats.closureReject++;return 0;}
+   project(force);closure++;stats.closureRows++;if(closure>8)throw Error('rank closure');
+ }
+ if(closure)stats.closureBranches++;
+ if(LA.slice(1).includes(0n)||LB.slice(1).includes(0n)){stats.zeroReject++;return 0}
+ let defA=LA.slice(0,-1).map(x=>topA-x),defB=LB.slice(0,-1).map(x=>topB-x),setB=new Set(defB);
+ if(defA.some(x=>setB.has(d-x))){stats.pairedReject++;return 0}
+ let F=new Map,uniqA=new Map,uniqB=new Map;for(let i=0;i<LA.length;i++)for(let j=0;j<LB.length;j++){let k=LA[i]+LB[j];F.set(k,(F.get(k)||0)+1);if(!uniqA.has(k))uniqA.set(k,i);else if(uniqA.get(k)!==i)uniqA.set(k,-1);if(!uniqB.has(k))uniqB.set(k,j);else if(uniqB.get(k)!==j)uniqB.set(k,-1);stats.rawVisits++}
+ if(F.get(0n)!==1){stats.zeroReject++;return 0}
+ let N=F.size;if(N<=44){stats.capReject++;return N}
+ let single=[...F.values()].filter(x=>x===1).length;
+ // Fractional first tail forbids a raw unit at every known projection of its factor label.
+ let eligibleA=ia.map((_,i)=>i).filter(i=>topA-LA[i]!==d),eligibleB=ib.map((_,i)=>i).filter(i=>topB-LB[i]!==d);
+ let ea=eligibleA.length,eb=eligibleB.length;eligibleA=eligibleA.filter(i=>prefB.every(j=>uniqA.get(LA[i]+LB[j])===i));eligibleB=eligibleB.filter(j=>prefA.every(i=>uniqB.get(LA[i]+LB[j])===j));stats.prefixUnitForbid+=ea+eb-eligibleA.length-eligibleB.length;
+ if(!eligibleA.includes(ta)||!eligibleB.includes(tb)){stats.unitReject++;return 0;}
+ let good=ia.map((_,i)=>ib.map((_,j)=>F.get(LA[i]+LB[j])===1)),best=0,capBest=0,seen=new Set;
+ let ca=new Map,cb=new Map;for(let x of LA)ca.set(x,(ca.get(x)||0)+1);for(let x of LB)cb.set(x,(cb.get(x)||0)+1);
+ const preA=prefA.filter(i=>ca.get(LA[i])===1),preB=prefB.filter(i=>cb.get(LB[i])===1);
+ for(let r=0;r<a;r++)if(A[r]<0){
+   let optional=eligibleA.filter(i=>i!==ta&&(ia[i]>>r&1)&&good[i][tb]);
+   for(let k=0;k<1<<optional.length;k++){
+     let is=[ta,...optional.filter((_,j)=>k>>j&1)],key=is.slice().sort((x,y)=>x-y).join(',');
+     if(seen.has(key))continue;seen.add(key);if(!closed(is.map(i=>ia[i])))continue;stats.rawMasks++;
+     let allowed=eligibleB.filter(j=>is.every(i=>good[i][j]));if(!allowed.includes(tb))continue;
+     let defA=preA.filter(i=>!is.includes(i)).length,ma=ca.size-Math.ceil(defA/2);stats.prefixDeficientChecks+=defA;
+     for(let q=0;q<b;q++)if(B[q]<0){let Bs=allowed.filter(j=>ib[j]>>q&1),ub=Bs.length;if(!ub)continue;
+       let defB=preB.filter(j=>!Bs.includes(j)).length,mb=cb.size-Math.ceil(defB/2);stats.prefixDeficientChecks+=defB;
+       let pa=Math.min(ma-1,is.length+ia.length-ma),pb=Math.min(mb-1,ub+ib.length-mb);
+       let c1=N-Math.ceil((single-1-is.length*ub)/2),c2=Math.min(Math.floor((ma*mb+pa*pb+1)/2),ma*mb-Math.max(ma,mb)+1);
+       best=Math.max(best,is.length*ub);capBest=Math.max(capBest,Math.min(c1,c2));
+     }
+   }
+ }
+ if(!best){stats.unitReject++;return 0}
+ let cap=N-Math.ceil((single-1-best)/2);if(cap>44&&capBest<=44)stats.prefixOnlyReject++;if(capBest<=44)stats.capReject++;
+ return capBest;
+}
+let result={},atlas={};
+for(let [shape,data] of Object.entries(prior.atlas)){
+ let {A,B,kept}=data,p=A.length+'+'+B.length,z=result[p]??={inputShapes:0,inputModes:0,remainingShapes:0,remainingModes:0,remainingLeafBranches:0,remainingFractionBranches:0};stats.inputShapes++;z.inputShapes++;
+ let remaining=[];
+ for(let mode of kept){let {R,S,cap}=mode;stats.inputModes++;z.inputModes++;let bb=[];
+   let leaves=mode.branches??[null];
+   for(let leaf of leaves){stats.inputBranches++;
+     let aa=omit(A),bb0=omit(B);if(leaf){aa=aa.filter(x=>!(x&roots(A)));bb0=bb0.filter(x=>!(x&roots(B)));}
+     let fr=[];
+     for(let U of aa)for(let V of bb0){stats.fractionBranches++;let c=screen(A,B,R,S,leaf,U,V);if(c>44){stats.retainedBranches++;z.remainingFractionBranches++;fr.push({U,V,cap:Math.min(c,leaf?.cap??cap,cap)});}}
+     if(fr.length){bb.push({leaf,fr});z.remainingLeafBranches++;}
+   }
+   if(bb.length){remaining.push({R,S,cap,branches:bb});z.remainingModes++;}
+ }
+ if(remaining.length){z.remainingShapes++;atlas[shape]={A,B,kept:remaining};}
+}
+// Independent exact reverse-prefix tests, scaled by common denominator 6.
+const menu=[0,2,3,4,6],arr=[];for(let a of menu)for(let b of menu)for(let c of menu)if([a,b,c].some(x=>x>0&&x<6))arr.push([6,a,b,c]);
+let prefixControls=0,prefixAccepted=0,firstDepthChecks=0;for(let A of arr)for(let B of arr){prefixControls++;let da=A.findIndex(x=>x>0&&x<6),db=B.findIndex(x=>x>0&&x<6),d=Math.min(da,db),H=[];for(let i=0;i<=d;i++){let v=0;for(let j=0;j<=i;j++)v+=A[j]*B[i-j];H.push(v)}if(H.some(x=>x!==0&&x!==36))continue;prefixAccepted++;if(da!==db||A[d]+B[d]!==6||H[d]!==36)throw Error('first fractional mismatch');for(let j=1;j<d;j++){if(A[j]*B[d-j]!==0)throw Error('first fractional cross');firstDepthChecks++;}}
+const out={stats,result,atlas,controls:{prefixControls,prefixAccepted,firstDepthChecks}};
+if(typeof module!=='undefined')console.log(JSON.stringify(out));

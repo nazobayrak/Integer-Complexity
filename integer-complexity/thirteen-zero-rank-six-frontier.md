@@ -6334,3 +6334,65 @@ The [executable replay](../code/strict-grid-mirror-and-leaf-deficit-replay.cjs) 
 Of the368 modes surviving the reflected-factor theorem,280 force a leaf relation; the complete1,160 possible upper-set-pair branches lose176 to support<=44 under the relaxed quotient tests, closing29 more minimum modes. There are113,100 raw pair visits and15,204 exact first-side unit masks. Independently, exact p-grid rational controls at p=2,3,5 and small depths give847 first rows and10,150 mirror candidates, zero compatible nonconstant-tail mirrors;1,344 unit-first residual cases verify the strict p-unit slack. The proof is uniform, not inferred from those finite controls.
 
 The prior global D>=23 and d_+>=7 remain unchanged. At the (16,7) equality allocation dimension one has only58 conservative shape tuples,339 minimum-root modes (including explicit upper-set branches where required); the higher-dimensional binary4+5 case remains separate. No unrestricted intrinsic integer-complexity claim.
+
+## 147. Shared first fractional reverse deficit and collective unit-fiber closure (1 January 2027 UTC)
+
+**Exact-state / cross-lane synthesis and existing-idea audit at `7d6704e9bd2e130454900b9890bce5764867cf26`.** Read THEORY.md, both indexes, canonical asymptotic §§17.152–165,168, saturated forest §§53,60–65, state §§66–69, this packet §§123,126,132,143–146, and [minimum quotient](../code/rank-seven-minimum-root-quotient-replay.cjs), [strict grid and leaf deficit](../code/strict-grid-mirror-and-leaf-deficit-replay.cjs), [formal coefficient state](../code/formal-coefficient-ranked-state-replay.cjs) dependencies at blobs `654f2c6792244c4f84aec9687989da51107e8ba0`, `de855202e7a7a25e6d5557090429760d99ac70eb`, `b5578082dd8638b444f8cde66931151f99338769`. Prior §146 derives the forced opposing leaf deficit; state §67 supplies disjunctive rank obligations, §69 the formal unit-lattice for supplied scalars. The new strict synthesis supplies a common *first fractional reverse deficit*, a family of known collected prefix units, and a deterministic equality closure which correctly treats collected unit coefficients differently from raw unit ideals. This additional exact finite census uses no guessed numerical weights or reciprocal depths. No fixed target.
+
+### Common first fractional reverse deficit
+
+Let H=AB be a positive almost-unit polynomial of strict positive subunit constant, monic factors A,B with strict constants. Put e=deg A,f=deg B and reverse both factors:
+```
+A*(Z)=Z^e A(1/Z), B*(Z)=Z^f B(1/Z).
+```
+Their constants are one, and every coefficient is in [0,1]. The reversed product H* has all coefficients zero or one through exponents <e+f, with strict fractional coefficient at e+f. Each reverse factor has a fractional coefficient (its original constant). Let δ_A,δ_B be their least positive positions with nonintegral coefficient. At δ=min(δ_A,δ_B), earlier positive contributions in both factors are integral. If just one factor has a fractional coefficient at δ, adding the integral terms cannot give integral H*_δ. Hence δ_A=δ_B=δ. Both fractional coefficients lie in (0,1), their sum must be a positive integer, and the product coefficient is at most one. Thus
+```
+A*_(δ)+B*_(δ)=1,
+A*_u B*_v=0 whenever u,v>0 and u+v=δ.
+```
+Every occupied factor deficit below δ is unit. This proof works for arbitrary positive real coefficients, not just rational grids; no prior palindromic support hypothesis is used. With any number of factors the *earliest* fractional reverse position must be shared by at least two, the fractional coefficients at that position sum to one, and all other terms there vanish (the preceding integer part is nonnegative). It need not be the first fractional position of every individual factor when arity>2.
+
+Now impose canonical prime reciprocal normalization. The common Newton slope λ=h/e=k/f, where h,k are reduced denominator depths, bounds the reduced depth of A*_(δ) and B*_(δ) by floor(λδ). The complementary fractional pair has the same reduced depth j>=1 (otherwise its sum cannot be integral), and has the exact form
+```
+A*_(δ)=u/p^j, B*_(δ)=(p^j−u)/p^j,
+1<=u<p^j, p does not divide u, 1<=j<=floor(λδ).
+```
+In particular λδ>=1. This is a synchronized prime-digit state, independent of the unknown rest of the factors.
+
+In a nonbinomial binary factorization the shared first fractional δ is **not the common minimum forward position s**: at δ=s the two reverse fractional coefficients sum to one with no complementary pair, precisely the impossible strict-grid mirror of §146. If an isolated minimum occurs, or more generally one has a positive tail coefficient at s, then δ<s. Indeed δ=s is impossible; δ>s would make the direct tail at s unit and all smaller tail coefficients integral. The mandatory complementary pair at s from §146 would then itself contribute one, contradicting the occupied direct tail. Thus an isolated minimum forces λs>1, and the first common fractional deficit lies strictly below s. Its raw omitted upper sets can contain no root. More generally δ cannot equal a common forward monoid atom distinct from both leading degrees, by the atom form of §146.
+
+### Collective unit-fiber equality closure
+
+Consider finite supplied formal factor support arrays, whose exponent labels lie in a rational vector space W of dimension d; let R≤W be an already known collision subspace, contained in the actual equality kernel. In a partial quotient labels may be identified, but additional actual equality is still allowed. Suppose certain collected factor positions are known to have coefficient one. No assertion is made that any individual raw contribution to such a position is unit.
+
+For any tuple of these collected unit positions, the product contributes one at its sum. If another formal product tuple has equal sum modulo R, positivity forces every factor's actual position in that tuple to coincide individually with the unit tuple's position. Otherwise there is an additional strictly positive collected product contribution. Hence for every factor i add the individual difference between its two labels to R. This is a necessary equality, not merely a prohibited raw-fiber collision. It is the stronger appropriate closure when **collected** coefficients are unit, whereas an extra raw origin at a raw unit ideal would be impossible outright.
+
+Repeat this operation until stable, recomputing equal sums in the larger quotient. It is monotone in R, and every nontrivial step raises dimension; at most d rank increases suffice. Every actual feasible equality space containing the input R contains the fixed point, by induction. Equivalently this is the unique smallest closed superspace, independent of order of eligible operations. Its construction is polynomial in the explicitly listed formal tuples/label dimension (not claimed polynomial in the size of an arbitrary compressed formula). It can be inserted as a deterministic propagation step before the branching rank-obligation algorithm of state §67. Any contradicted strict positive-weight inequality, mandatory distinct-position relation, or rank cap rejects the branch.
+
+For the first fractional deficit δ, all supplied earlier occupied reverse positions in both factors are collected units, including their reverse constants. Enumerating a raw upper set U in A and V in B that represent δ imposes the exact equality of their weight sums. Every proper upper subset of U (respectively V) has smaller weight, hence its collected tail coefficient is one; empty omitted set gives the monic leading unit. Other earlier positions can be certified whenever their deficit difference from δ is a nonzero vector with nonnegative entries in the remaining positive-coordinate basis. These unit labels can be accumulated monotonically as the closure adds equalities. The first fractional position itself is excluded from the unit sets, and no positive-positive formal deficit pair may have the same sum as δ even in the partial quotient.
+
+There are two further exact consequences for a supplied partial quotient and raw unit-mask relaxation.
+
+* If a known collected prefix unit of B is multiplied by a candidate **raw** unit ideal of A, every raw pair at that formal sum must use that same A ideal. If a different A raw ideal mapped to the same actual A position, its positive contribution would make the A coefficient exceed one. If it mapped to a different position, a second collected product contribution would exceed one. Thus this exact compatibility test rejects the candidate raw A unit; the symmetric test applies to B. No injectivity of the other factor's formal fibers is presumed.
+* A singleton formal factor-label at a known earlier integral reverse position which is not a candidate raw unit must receive another contribution from a different formal label at evaluation. If a factor currently has M' formal labels and D such designated deficient singleton prefix labels, its actual collected size is <=M'−ceil(D/2), the same counting argument as §123 localized to that factor. For each candidate A unit mask and compatible B common-root containing superset (safe relaxation of B's exact closed unit family), compute these factor-size caps m,n. With raw ideal counts M_A,M_B and raw-unit caps u,v, apply saturated §64:
+```
+p<=min(m−1,u+M_A−m), q<=min(n−1,v+M_B−n),
+N_H<=min(floor((mn+pq+1)/2),mn−max(m,n)+1).
+```
+These bounds are nondecreasing in m,n over their admissible ranges: increasing m changes its unit cap by at most one, and n>=q, likewise on the other side. Thus it is safe to use their respective upper caps. Take the minimum with the separate partial-quotient singleton-fiber cap, not a sum of possible collision losses. This uses state information about the earlier integral tail without assuming coefficients individually given.
+
+### Complete first-fractional branch census of the retained rank-seven modes
+
+For each of §146's58 shape tuples and339 minimum-root modes, start with each of its surviving opposing leaf-deficit branches if forced (otherwise one initial quotient). Enumerate all nonempty complements of ideals on the two sides as the possible raw origins of δ. When an isolated minimum is present, δ<s so restrict both to root-free upper sets. Add equality of these two omitted weight sums. Use integer elimination with a positive pivot multiplier to retain an exact quotient map (the remaining coordinates have the actual original positive weights); a sign-definite nonzero equality or a projected weight with no positive coordinate is impossible. Likewise non-minimum root weights must remain strictly larger than s. A balanced radix encoding of integer projected forms, choosing radix greater than twice a bound on absolute subset-sum coordinates, is injective for all the enumerated subsets. This is not numerical sampling.
+
+The [exact replay](../code/first-fractional-reverse-closure-replay.cjs) obtains its complete input by rerunning the pinned §146 atlas, then performs the above deterministic closure and prefix count screens. It emits all surviving min-root modes, leaf-deficit branches and first-fractional upper-set-pair branches for exact continuation. The result:
+
+| partition | prior shapes / minimum modes | retained shapes / minimum modes | retained first-fractional branches |
+|---|---:|---:|---:|
+| 3+5 | 34 / 190 | 33 / 153 | 4,455 |
+| 4+4 | 24 / 149 | 22 / 123 | 3,314 |
+| total | 58 / 339 | 55 / 276 | 7,769 |
+
+From1,072 initial leaf/mode quotients this gives13,181 complete first-fractional upper-set branches;5,412 fail these necessary tests. The unit-fiber closure rejects684 by sign-definite required equality and375 by positive-coordinate contradictions after a forced row. A further4,353 fail the support caps, of which384 use the additional factor-local prefix deficiency cap beyond the singleton-product cap. There are1,084,987 raw product visits,66,369 first-side closed-mask checks,122,170 marked prefix-deficiency visits,91,180 candidate raw-unit exclusions (counted across branches), and271 extra certified prefix labels. Prior-mode cap remains in force; neither retained branches nor their relaxed coefficient masks assert realizability. The univariate rank-seven frontier narrows to55 shape tuples and276 original minimum modes, with explicit additional obligations; higher-dimensional cases still separate. D>=23 unchanged.
+
+**Independent exact reverse-prefix controls.** Exhausted13,689 pairs of finite rational reversed prefixes (denominator6, each has a fractional term). In the2,121 pairs whose product through the first fractional candidate is binary, equality of the first fractional positions and complement identity always hold;267 exact cross-term checks at that row are zero. The analytic proof is uniform; these controls and the branch atlas are valid general structural tests, not fixed exponent solving.

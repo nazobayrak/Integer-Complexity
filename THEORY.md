@@ -59,6 +59,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Strict prime-grid mirror obstruction (§146)](integer-complexity/thirteen-zero-rank-six-frontier.md#146-strict-prime-grid-mirror-obstruction-universal-reflected-factor-elimination-and-leaf-deficit-quotient-1-january-2027-utc): nonbinomial canonical mirror saturation is impossible, uniformly excluding reflected supports, and isolated minima force an opposing leaf-deficit relation. Only 58 shapes and 339 minimum modes remain.
 
+[First fractional reverse deficit and unit closure (§147)](integer-complexity/thirteen-zero-rank-six-frontier.md#147-shared-first-fractional-reverse-deficit-and-collective-unit-fiber-closure-1-january-2027-utc): synchronized complementary reverse fractional state, collected-unit equality propagation and factor-prefix count reserve reduce the univariate frontier to 55 shapes and 276 minimum modes.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
