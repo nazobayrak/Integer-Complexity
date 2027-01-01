@@ -2681,3 +2681,54 @@ Use §125's first-gap cap and uniform no-renewal condition before queue expansio
 
 **Matched controls.** Exhaustively enumerated 11,858 small rational factor pairs at p=3,h,k in {1,2}, degrees<=3, with compatible reduced coprime constants and one large numerator;28 actual almost-unit products. Grouped by selected support, both constants and opposing degree into798 keys. Across1,596 support-cap tests, sparse completion agrees exactly with direct polynomial multiplication:52 acceptances (some repeat under different caps),108 accepted coefficient events,56 cross emissions, exact recovered coefficient profiles. Two nonbinomial selected-prefix controls pass §125. Independently all labelled parent-before-child forests with a=2,3 and weights in [1,12] give10,656 box fixtures;274 have both1 and2 occupied. The compressed catalogue makes600 proposals and recovers exactly the same sets in each forest. No numerical complexity target and no claim of closure of the binary (16,6) rank22 branch.
 
+
+
+## 64. Mixed-sign block coefficient geometry and sharp staircase unit capacity (1 January 2027 UTC)
+
+**Weighted-tree / cross-lane synthesis and existing-idea audit at `22647cef15d244fd53b9a58f12d429259695dbf4`.** Checked THEORY.md, both topical indexes, this state packet §§28–30,55–63, weighted normal form, structural-divisibility-and-reconstruction, saturated forest lattice/interaction §§42,48–53,62–65, canonical asymptotic §§17.2,140,159,165,168, and literal frontier §§123,126–130. The exact laminar cross-ratio and within-factor log-supermodularity (§28) and deficient block visits (literal §123) are prior. Classical marginal log-supermodularity and elementary-symmetric Newton inequalities are not claimed as new. Strict extension: apply their opposite-sign effects to intermediate shared-atom coefficients, with a sharp weighted staircase capacity computable by dynamic programming, a quantitative two-corner defect, and a paired-isolate obstruction under the canonical witness hypotheses. [Exact replay](../../code/shared-atom-mixed-monge-replay.cjs). No fixed target.
+
+### Block coefficient arrays: different signs in different directions
+
+For l>=2 factors, each contains a collection of positive binomial blocks separated internally by the same atom increment s. Write block i as L_i(1+r_i X^s) shifted by its fixed ideal choice, with L_i>0,r_i>0. For an intermediate degree j in 1,...,l−1 the coefficient inside their product is
+```
+M_j=(prod L_i) e_j(r_1,...,r_l).
+```
+In a positive almost-unit product all these intermediate coefficients are <=1, including when block shifts collide (they contribute positively to a collected unit bin).
+
+Fix all but two factor choices, letting their ratios be r and t. Up to positive separable row/column scales the kernel is
+```
+K(r,t)=E_j+(r+t)E_(j−1)+rt E_(j−2),
+```
+where E_k is the elementary symmetric polynomial of the other l−2 positive ratios (E_0=1 and outside range zero). For r<r',t<t', direct determinant expansion gives
+```
+K(r,t)K(r',t')−K(r,t')K(r',t)
+  =(r'−r)(t'−t)(E_j E_(j−2)−E_(j−1)^2) <0 .
+```
+Strictness is the strict ordinary log-concavity of elementary symmetric coefficients at index j−1 (including endpoints with outside neighbor zero). One elementary proof adds positive variables one at a time: for a nonnegative consecutive log-concave sequence q, set f_i=q_i+z q_(i−1). Expand f_i^2−f_(i−1)f_(i+1) into the two ordinary log-concavity differences and z times q_i q_(i−1)−q_(i−2)q_(i+1), nonnegative by successive ratios. Starting from1 gives strictness at every occupied index for positive variables. This proves the displayed mixed log-submodularity even though the raw ideal array within each factor is log-supermodular.
+
+Within one factor's fixed remaining ideal choices, if selected and omitted block endpoints b(I),c(I) form a positive log-supermodular array on the product lattice (as for an independent root choice in §28), the corresponding intermediate coefficient is a positive weighted marginal of b,c. Such a marginal remains log-supermodular. For I,J, meet m and join M, same-layer products satisfy the ordinary inequalities. The two cross products P=b(I)c(J),Q=c(I)b(J) each <=X=b(m)c(M) with Y=c(m)b(M)<=X and PQ<=XY. These imply P+Q<=X+Y: if both<=Y immediate, otherwise optimize p+XY/p on [Y,X] (convex, maximum at endpoints). Expanding the desired weighted marginal inequality now proves it, for any positive weights. Thus the intermediate coefficient's unit ideal set is intersection/union closed within each factor slice when capped at1, but its mixed directions have the opposite sign stated above. Do not assume the full intermediate table is log-supermodular.
+
+### Sharp weighted staircase bound for unit visits
+
+For a fixed choice in every other factor, sort the two varying factors' blocks by their respective positive ratios, grouping equal ratios. Let row multiplicities a_1,...,a_m and column multiplicities b_1,...,b_n. Any two unit visits in strictly increasing row AND column classes would imply by the strict determinant that the crossed product exceeds1, impossible. Thus unit-containing cells have no two such concordant class indices, irrespective of within-class coefficient scales. Their count is bounded by the maximum weight of a monotone path from (1,n) to (m,1), moving down or left, giving weight a_i b_j to each visited cell. Indeed for any two distinct occupied rows all occupied columns of the later row are <= every occupied column of the earlier row. Such a family can be covered by a path, filling missing intermediate cells (all weights positive). Conversely the path itself obeys the no-concordance condition. The exact maximum W is given by
+```
+W(i,j)=a_i b_j + max(W(i−1,j), W(i,j+1)),
+W(1,n)=a_1 b_n
+```
+with absent predecessors excluded. This is O(mn) arithmetic operations. With all ratios distinct the bound becomes m+n−1 instead of mn. Over l factors apply any pair and multiply by the number of remaining block choices; take the minimum. This upper bounds **unit intermediate visits**, not occupied output positions. Use the blocked overlap inequality (literal §123) to turn certified deficient visits into support bounds.
+
+The path capacity is sharp in the separable-scaling relaxation. For any such path, the incident row/column edges form a spanning tree (every next path step introduces exactly one new row or column). Choose positive scales recursively to make all its entries equal1. Consecutive rows share the boundary column; by the strict mixed determinant, entries right of this boundary in the later row are strictly smaller than the corresponding entries in the earlier row. Starting at the first row proves that off-path entries on the right are <1. Symmetric induction from the last row proves the same on the left. Copy identical scales within each ratio class to attain its full weighted cell count. This shows the combinatorial/log-determinant bound cannot be improved for arbitrary positive separable scales. It does not claim the maximizing scales satisfy individual endpoint caps, a formal forest hierarchy, or a particular mandated first row.
+
+### Paired isolates and quantitative corner deficit
+
+For two factors with s-binomial blocks, write initial pairs (alpha,x),(beta,y), and top pairs (a,1),(b,1), where these are formal coefficients of the same independent toggled isolate among initial/full remaining choices. The opposing middle coefficients at the other two corners are alpha+x b and beta+y a respectively. Exact determinant expansion for the middle array gives
+```
+(alpha+b x)(beta+a y) − (alpha y+beta x)(a+b)
+   = (alpha−a x)(beta−b y).
+```
+Each factor on the right is nonnegative by the lattice inequality with the isolate and its complement, and is **strict** iff a nonsingleton zero-frontier cluster joins that isolate to another root (state §28 exact cross-ratio). Consequently if cross corners each <=1, the product of coupling deficits on the right is at most 1−(alpha y+beta x)(a+b). This quantifies how much first/top raw collision loss is needed to accommodate interactions in both factors.
+
+If both selected isolates are the sole raw contributions at their respective first atom slots and at their top-minus-s slots, and at least one factor's terminal gap is exactly s, then the initial and final middle coefficients are both1 by first row and mirror equality. The above identity forces at least one isolate to be uncoupled. In a canonical exposed witness that factor splits as a binomial (collapsed scalar plus X^s) times its monic remaining factor by §28. A strict binomial implies progression replacement by saturated §64 at z>=r; a unit-constant split is forbidden by canonical §17.140 (or unit-binomial oscillation for arbitrary reals). Thus the paired-isolate configuration cannot be genuinely improving. Example of scope: in the anti3/chain2-two-isolates tuple, if A has unique smallest root s, B has a unique smallest isolated root s and its chain child is not of weight s, their first and tail singleton fibers are unique (other B root weights>s, omitting the whole chain costs>s). That mode is excluded without any numerical depth bound. Repeated min roots or another leaf of weight s can destroy this argument; then the quantitative inequality, not its zero-defect corollary, remains valid. No unrestricted intrinsic integer-complexity transfer is claimed.
+
+**Matched exact controls.** 200 elementary-symmetric kernels with5,726 strict mixed determinants; 3,509 spanning staircase paths constructed exact rational scales,67,670 cells verified at/below one with precisely the path unit. On250 small weighted class grids, exhaustive88,512 masks match the dynamic-program maximum.16,187 random admissible binary lattice margins and33,295 cross-product inequality cases also match. These are independent checks; the symbolic determinant, lattice and path arguments give full generality.
+
