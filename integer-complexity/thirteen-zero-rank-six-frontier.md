@@ -2351,3 +2351,55 @@ strict quotient8615; cap/sum471; first166; second64.
 48 empty-alternate lattice failures, 16 initially nonlattice; refined overlap closes13 by forced lattice failure. Remaining even u8 at h2, odd depths43,59,79. All three fail general arbitrary-support third-row residual with every m>=0 tested. Hence every even canonical mass4 case is closed without factorization, including E3/O8.
 
 **Frontier.** At actual D20, L3 pure and all even canonical masses<=4, all odd canonical mass3, and O3/E8 entirely gone. Remaining maximal groups E4/O7,E5/O6,E6/O5,E7/O4, with even canonical mass>=6 and odd mass>=5 (plus any dominated shapes within these bounds). L2 remains. Global D>=20 unchanged. The exact first/third-row and inverse support certificates extend prior scalar screens to higher depths without guarded factorizations.
+
+
+## 36. Complete low-depth L3 closure and recursively sharpened canonical-mass envelopes through active budget seven (1 January 2027 UTC)
+
+**Swarm / overlap audit at `c72d87d0df92d9944fd21894b2c52d010a2d2aaa`.** Inspected 761 accessible records, 16 pages, 20 project threads (19 ordinary, one Work), zero supported sends. Checked THEORY.md, both topical indexes, §§1–35 here, saturated forest §§71,80–82, state/feasibility §§32–36. Prior §29 applied the child-partition depth-price convolution to O8/E8/E9 but used looser lower-budget menus. Strict extension: recursively intersect each smaller menu with the convolution at that active budget before passing to larger budgets. This reduces the four remaining L3 maximal groups substantially and resolves their complete low-depth census. No fixed endpoint.
+
+### Nested carry-price envelopes
+
+For each budget n=3..7 in increasing order and parity, take its existing canonical mass cap menu. For every unordered positive child budget partition summing to <=n-1, take tuples of known refined child mass/value caps (including collapsed unit (1,1) when a supplied child can be reduced to unit; treating a pure reciprocal as unit is a safe value and depth relaxation). Even size2 is dominated by even-one plus unused resource, and may use the same menu. For child masses m_i and caps V_i, parent raw relaxed count T=1+prod m_i, product-value cap prod V_i, product raw minimum depth e=#nonunit children. Each nonunit strict subunit fractional child has minimum canonical depth>=1; multiplying canonical words incurs no more than floor((T-M)/2) carries before parent canonical mass M when T-M is nonnegative even. Use the §29/state §35 early-digit carry price with e and C=(T-M)/2: pack at most two digits at j<e under costs (3^(e-j)-1)/2; bound later tail by 3^(1-e), add outer primitive<=1/3. For e<=1 use cap1. Intersect with min(1,1/3+prod V_i), maximize across viable child partitions/tuples, then intersect with old parent canonical cap at each M. Induction proves all actual states survive. This is an upper envelope, not a realizability assertion. The extra induction is significant: crude child mass/value caps can inflate both product value and early token placement at subsequent roots.
+
+Exact rational tables, compressed equal values across parity-compatible masses, entries inclusive upper mass and cap:
+```
+O4: 5,25/27; 7,2/3; 9,323/729
+O5: 7,79/81; 9,183/243; 11,2/3; 13,4/9; 17,65609/177147
+O6: 11,2173/2187; 13,21/27; 15,6/9; 19,4125/6561; 21,12/27; 23,11/27; 25,31/81; 29,30/81; 31,29/81; 33,28/81
+O7: 3,7/9; 5,25/27; 7,79/81; 9,241/243; 11,727/729; 13,2185/2187; 15,6559/6561; 17,19681/19683; 19,59047/59049; 21,21/27; 23,2/3; 27,1443/2187; 35,925095/1594323; 37,12/27; 39,11/27; 41,31/81; 45,90/243; 47,89/243; 49,88/243; 53,87/243; 55,86/243; 57,85/243; 61,84/243; 63,83/243; 65,82/243
+E4: 2,2/3; 4,8/9; 6,26/27
+E5: 2,2/3; 4,8/9; 6,26/27; 8,80/81; 10,566/729
+E6: 2,2/3; 4,8/9; 6,26/27; 8,80/81; 10,242/243; 12,728/729; 14,600/729; 18,124658/177147
+E7: 2,2/3; 4,8/9; 6,26/27; 8,80/81; 10,242/243; 12,728/729; 14,2186/2187; 16,6560/6561; 20,18936/19683; 22,63/81; 24,60/81; 26,174/243; 30,19/27; 32,168/243; 34,165/243
+```
+For example O7 at mass37 now <=4/9 (old joint cap7/9), at mass41 <=31/81 (old137/243); O5 mass11 <=2/3 (old23/27). These are structural scalar bounds arising from the normalized reciprocal grammar, not pointwise intrinsic complexity bounds.
+
+### Four remaining L3 groups: low-depth census
+
+Use groups g0 E4/O7, g1 E5/O6, g2 E6/O5, g3 E7/O4, with even mass>=6 and odd mass>=5 by §35. For each compatible exact canonical-mass pair, use §20's product interval, first-sum, and canonical mass product constraint. Generate complement b=1 (mass1) or 1+3^i+3^j (mass3, 0<=i<=j<d, not i=j=0). At d<=52 use the old, looser menus (safe superset); a even, odd cofactor<=3^52/2 below the independently proved thirteen-base threshold. Exact factorization and coprime prime-power allocation, at most one excess depth and individual cap/mass, first-sum then bounded coefficient rows:
+```
+complements4002; coprime nonunit bins56998; cap/depth/sum897;
+positive first246; second85.
+```
+One equal-depth and65 empty-alternate lattice cases closed;19 initially nonlattice. Refined overlap forces12 more lattice failures, arbitrary support third-row criterion rejects2 of remaining7. Exact projected §71 prices on remaining five with budget11 (even<=8, odd residual budget):
+```
+u,v               projected (even, odd)
+5828,547                     (8, >3)
+2724476,79                   (8, >3)
+1363886,5113                 (8, >3)
+80,7017153607                (5,5)
+990074606,1247731            (7, >4)
+```
+All guarded divisor calls completed (rooted11279, forest11329, divisor lists8383). The sole retained profile (4,21;80,7017153607) already known §11: mandatory positive first, second and overlap and negative scaled LSM on both factors, so rank split3+4 impossible by §80. Thus entire residual d<=52 closed with old menus, independently of new tightening.
+
+### High-depth state reduction
+
+Use new recursively intersected tables in the exact complement prepass over d53..196. Results (group-specific visits may overlap):
+```
+group       old high visits      tightened visits   two-third family  one-third other  no first third
+E4/O7           7254                  1239               120              750               369
+E5/O6           6500                   326                81              245                 0
+E6/O5           1962                   756                51              705                 0
+E7/O4           3747                   627                68              559                 0
+```
+Unique high complements reduced from8226 to1248; largest remaining d172. None of these is counted as excluded merely on computational difficulty. Remaining high groups need exact sparse reconstruction/direct factorization and coefficient rows. The nested mass-conditioned convolution and the complete low-depth closure are established. Both L3 high and L2 remain at D20.
