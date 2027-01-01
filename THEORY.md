@@ -49,6 +49,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Complete rank-seven 2+6 exclusion (§141)](integer-complexity/thirteen-zero-rank-six-frontier.md#141-lucas-forbidden-slope-intervals-and-complete-rank-seven-26-exclusion-1-january-2027-utc): open Lucas slope intervals leave only two finite boundary parameter rows; all 144 inverse profiles fail, uniformly in zero budget.
 
+[Uniform antichain prefix rigidity (§142)](integer-complexity/thirteen-zero-rank-six-frontier.md#142-uniform-antichain-prefix-separation-theorem-and-direct-interval-price-reserve-1-january-2027-utc): two endpoint singleton fibers plus min1 imply interval at every rank; full-antichain nonreplacement requires local D≥28.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |

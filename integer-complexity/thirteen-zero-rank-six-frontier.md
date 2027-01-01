@@ -6105,3 +6105,39 @@ Both have d=1. Use the full finite inverse of canonical §17.165 for each p-unit
 The two-antichain small child is removed by §130, antichain opponent and interval cases by §126, zero Newton gap by §138, strict unit-first and small-primitive subunit branches by §139, and the whole remaining strict subunit branch by the interval atlas and finite boundary inverse above. Thus **all 2+6 binary univariate positive-rank-seven witnesses are replaceable or impossible**, at every zero budget covered by the canonical hypotheses (the earlier geometry and Universal44 reductions were zero-budget-independent). This removes one entire arity partition from the (16,7) candidate at D=23 and from every other higher-zero copy of this rank-seven lane. Other d_+=7 shapes and larger positive-rank allocations remain; D>=23 and d_+>=7 are unchanged. No unrestricted intrinsic complexity claim or fixed exponent calculation.
 
 **Matched exact controls:** four exact interval atlases at E=11 and independent E=14 cover,45 surviving-slope/depth parameter rows,43 boundary valuation exclusions; exact finite inverse on the final two parameter rows and all144 prime-unit profiles gives144 unavoidable forbidden-strip coefficients. Enumeration coverage is justified by the preceding proved inequalities, not extrapolated from arbitrary samples. All results use exact integer arithmetic.
+
+
+## 142. Uniform antichain prefix-separation theorem and direct interval price reserve (1 January 2027 UTC)
+
+**Swarm / cross-lane synthesis and existing-idea audit at f760a5d44506e3f7841eba2d7b639295a485fbe2.** Inspected all762 active threads across16 pages, including19 ordinary project chats and one Work, zero supported sends. Checked THEORY.md, both indexes, saturated forest §§39–46,60–65, canonical asymptotic §§17.143,148,168, this packet §§13,92,134–141 and state §§28–30,66–68. Saturated §46 establishes singleton Boolean rigidity of the restored whole-unit positive rational log-supermodular antichain; §61 proves common single atom for an exposed almost-unit antichain and contains the finite seven-vertex rank-six interval census. Strict extension and consolidation: the interval conclusion follows from an elementary prefix-separation argument for *all* positive vertex counts, so the old seven-vertex enumeration is logically unnecessary for that conclusion (its unique controls are preserved). A sharper explicit binary interval price gives a uniform total-rank reserve. [Exact replay](../code/antichain-prefix-separation-price-replay.cjs). No fixed target.
+
+### Pure combinatorial statement
+
+Let 0<w1<=...<=wr be positive integers. Suppose exactly two raw binary subset labels have singleton fibers under the weight-sum map: the empty and full subsets. Put M_i=sum_(j<=i) w_j. Then for every i<r,
+
+    w_(i+1) <= M_i.
+
+Indeed if the next weight were greater than M_i, no subset using any later vertex could attain M_i, while among the first i vertices only the full prefix has that sum (all weights strictly positive). This is a third interior singleton, contradiction. This statement needs neither scalar coefficients nor rank. It is stronger than the familiar contiguous-sum condition w_(i+1)<=M_i+1. In particular if w1=1, induction on the prefix shows every prefix subset-sum support is the full integer interval [0,M_i]: the next translated interval starts at w_(i+1)<=M_i and overlaps. Furthermore M_(i+1)<=2 M_i, hence M_r<=2^(r−1), and the actual number N=M_r+1 of occupied support positions is <=2^(r−1)+1. Conversely the prefix inequalities alone need not guarantee every interior fiber is repeated; only the necessary implication is asserted.
+
+### Uniform canonical antichain consequence
+
+Take a genuinely improving exposed normalized positive antichain component with r positive vertices, strict constant in its almost-unit product before outer constant restoration, and all positive occupied coefficients one. Saturated §61's common-root atom inequality implies it has exactly one positive monoid atom: two distinct atoms necessarily have disjoint one-coordinate root origins, contradicting the strict constant price. Thus all coordinate weights are positive integer multiples of one atom and after primitive compression w1=1; the actual projected quotient is one-dimensional, d_loc=r−1. Restore the positive constant to one as in saturated §40. The rational log-supermodular whole-unit coefficient table now satisfies §46, whose Boolean singleton identity gives exactly 2^(r−d_loc)=2 raw singleton subsets. The support did not change on constant restoration. Apply the preceding prefix theorem to obtain a full interval directly, at every r. This uses both established coefficient/atom hypotheses; it is not claimed for an arbitrary positive forest or an arbitrary subset-sum polynomial without them.
+
+The old explicit seven-positive §61 enumeration (378 interval survivors) remains a useful independent finite control but is not required here. The argument handles the eight-positive rank-seven antichain and all higher counts without an exponent search.
+
+### Exact interval price bound and rank reserve
+
+Let P_N=1+X+...+X^(N−1) on the primitive atom (and allow its common exponent scaling). The direct recursive factor construction for an even N=2m is P_m(1+X^m), costing at most one additional addend; for odd N=2m+1, remove the final unit term and use the even construction, costing two. With P_1 cost0 this gives the explicit upper bound
+
+    R_direct(P_N) <= floor(log2 N)+popcount_2(N)−1.
+
+Proof: each halving discards a binary digit and charges 1 plus that digit; stop at the leading1. This is a constructive upper bound, not asserted minimal for all N. For 1<=N<=2^(r−1)+1, if N<2^(r−1) its binary length is at most r−1 and popcount<=r−1, so the charge <=2r−4. At N=2^(r−1) it is r−1, and at N=2^(r−1)+1 it is r. Thus for r>=4 the charge is at most2r−4; for smaller r the bound max(r,2r−4) suffices.
+
+The supplied reciprocal-token node budget of our component is z_loc+r. For r>=4 a genuinely improving full antichain must therefore satisfy z_loc+r<2r−4, i.e. r>=z_loc+5, and
+
+    d_loc=r−1 >= z_loc+4,
+    D_loc=z_loc+d_loc >= 2z_loc+4.
+
+For r<4 direct replacement is immediate at the canonical z lower bound. By the previous eleven-zero exclusion (§13 under canonical extraction), z_loc>=12, hence a nonreplaceable exposed **full antichain needs local full collision rank at least28**. In particular no full antichain exposed component can occur in any equality-allocation search with D<=27 (local rank embeds in the ambient rank). The bound on rank for this particular shape is uniform in arbitrary zero counts. This eliminates all t=1 full-antichain partitions at the present D=23 frontier, including r=8, as well as the corresponding r up to12 branches. Non-antichain rank-seven and higher-rank cases remain; the general normalized bound D>=23,d_+>=7 is unchanged. No unrestricted integer complexity claim.
+
+**Exact controls.** Exhaustive 43,747 sorted positive integer vectors of lengths2..8 with weights<=10:4,634 have only endpoint singletons,3,025 of those have min1 (including2,167 length-eight cases), every one is a full interval and satisfies the support bound.36,160 prefix separation singleton checks pass.65,549 interval price checks through r=16 match the explicit binary price bound. These are supplemental exact controls; the proof is uniform and replaces the need for any finite weight catalogue in this antichain branch.
