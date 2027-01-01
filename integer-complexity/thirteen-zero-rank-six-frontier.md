@@ -2217,3 +2217,29 @@ h,k  u,v         first    second    s+t
 All four mandatory pretop s,2s,t,s+t slots are positive on both sides and overlap nonunit, hence each has >=3 positive vertices. At r=7 the partition is3+4. A-side scaled LSM u*gap-3*first^2 is respectively -118 and -11970, so A cannot be the three-vertex factor by §80. B has three vertices hence degB<=3s+t. Both ratios h/k<1/2 contradict degA>s+t and degA=(h/k)degB. All residuals close. None of the arithmetic tests requires factoring a large numerator or a guessed polynomial factorization.
 
 **Frontier.** L4 O4/O6 completely gone (including O4 mass3 via §30), leaving only O5/O5 at L4. Binary L2,L3 still open; global D>=20 unchanged. The raw-nine/one-carry common residue sieve and high-depth raw-seven shape classification are reusable.
+
+
+## 33. Four-length odd-five/odd-five high-mass closure (1 January 2027 UTC)
+
+**Swarm / overlap audit at `6c737d03be88806ca98e84e4bf757582c4bf2f2d`.** Full accessible roster inspected: 761 records, 16 pages, 20 project threads (19 ordinary and one Work); zero supported sends, so independently proceeded. Checked THEORY.md, both topical indexes, §§1–32 here, saturated forest §§71,80–81, state/feasibility §§32–35. Section23's O5 cap and §31's anchored residue join are prior. The new strict extension excludes all high canonical mass (13,15,17) O5/O5 binary L4 allocations; no fixed target.
+
+If either factor has canonical mass3 or5, prior §§30 and32 already exclude the pair: the greedy canonical value bounds are respectively7/9 and25/27, and the O5 companion cap at every canonical mass is bounded by O8 or O6 respectively. In §32 the mass5 route used no raw-shape hypothesis. Thus both masses>=7. Use O5 mass7 cap79/81, mass9 cap25/27, mass11 cap23/27, mass13 cap4/9, mass15 or17 cap65609/177147 (§23). If either mass M>=13, the other mass m<=11, since two caps <=4/9 violate first-sum. Thus h+k=d<=floor((11M+3)/2) =73,84,95 for M=13,15,17. Canonical m>=ceil((2d-3)/M), odd, and k>=(m+1)/2; h<=67,78,89 respectively. Since both odd masses>=7, d>=8.
+
+Write alpha for high-mass factor and beta for companion. Then b/3^d>=1-(4/9)(79/81)=413/729>5/9+3^-d; consequently complement has canonical mass4, two thirds, and b=2*3^(d-1)+3^i+1 (0<=i<=d-2). By §23 the high factor is raw17 star (at most two carries), or at mass13 only, raw13 carry-free root on children sizes(2,1,1). By §35 or the no-carry depth floor, its product part is strictly below1/9. If outer primitive at depth>=2, alpha<2/9, hence as a 3^-h grid value alpha<=2/9-3^-h<2/9-3^-d, violating alpha>c. Therefore outer depth1. The complete shape families:
+```
+raw17: alpha=1/3+3^-r prod_(t=1)^4(1+3^-g_t),
+       r>=4, sorted g_t>=0, raw deepest H=r+sum g_t <= h+2 <=91;
+raw13: alpha=1/3+3^-r(1+3^-g+3^-l)(1+3^-p)(1+3^-q),
+       r>=3, 0<=g<=l,0<=p<=q, h=r+l+p+q<=67.
+```
+The raw13 three-token child may be over-relaxed by all canonical gap pairs; exact carry-free mass13 still required. Enumerate every shape, compute exact numerator and reduced depth, retain only allowed canonical mass and value/depth cap, deduplicate by (u,h). For each u,h precompute power residues modulo u for all needed exponents, and for d from h+4 through its M-specific maximum, require m0=max(7, smallest odd >=(2d-3)/M) <=min(11,2k-1), and first-sum with canonical cap(m0). Query the residue bucket 3^i ≡ 3^(d-1)-1 mod u. For each matching i<=d-2 verify exact division a/u, nonunit strict companion, gcd1, actual canonical odd mass>=m0 and <=11, value cap, sum and first row. Two-row condition never reached in either route.
+
+Exact BigInt counts:
+```
+family   raw shapes   unique selected   eligible depth lookups  congruence hits  strict quotients  cap/sum  first
+raw17    2408140          2014026            31363974                   2              2            0      0
+raw13    5828977          5440076            64622516                   7              7            1      0
+```
+Raw17 unique states by mass13,15,17:24761,12727,1976538 respectively. Raw13 list includes only mass13. No primality oracle, approximate floating screen, or unsupported factorization. The single-token join is exact and all matches are tested; raw-shape permutations are deduplicated only at the scalar/depth state, which does not lose necessary coefficient-row feasibility.
+
+**Frontier.** All O5/O5 cases with either canonical mass>=13 or <=5 are gone. The remaining L4 binary active lane has both masses in {7,9,11}, so d<=62; at d>=52 only the (11,11) mass pair can supply the required digit mass. This is a strict finite reduction; L4 not yet closed. L2,L3 remain; D>=20 unchanged.
