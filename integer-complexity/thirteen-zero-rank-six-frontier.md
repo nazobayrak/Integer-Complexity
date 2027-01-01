@@ -4477,3 +4477,30 @@ At every occupied sum of support positions, the positive product has coefficient
 At z<=15, L5 the maximal all-active even-four allocation is O2/O2/O2/E4 (three odd2 and even4, total10 zeros). Its caps are7/9 on each O2 and26/27 on E4, raw maximum masses3,3,3,6 and total depth<=floor((3³*6+4)/2)=83. Section46's first-sum individual bounds for the selected O2 factors are913/4599>5/27. Thus their canonical three-token numerator word either has a first-third or two ninths: without a third and with at most one ninth its value is <=1/9+2/27=5/27. The complete extended O2 menu of §46 suffices; the final E4 numerator/depth is determined by exact quotient. Use the identical sharp fixed-product interval and all reduced outer complements of mass<=5, odd parity, and exact finite depth bound. All coprime and strict cap checks precede the unique positive coefficient row.
 
 Exact completed counts:98,482 complements,93,771 first divisor visits,58,177 subsequent divisor visits, one final cap pass, one coprime first-sum pass, **zero positive first rows**. Thus the entire E4 group at L5 is excluded before support geometry. The alternate E1/O2/O2/O5 calculation in the wrapper remains separate; no unfinished branch is treated as exclusion. Remaining L5 maximal classes are E1/O2/O2/O5, E1/O2/O3/O4, E1/O3/O3/O3 and E3/O2/O2/O3. Active L3 with even size>=3 and L4 also remain. D>=22 unchanged; no unrestricted intrinsic integer complexity assertion.
+
+
+## 109. Complete fifteen-zero rank-seven binary exclusion (1 January 2027 UTC)
+
+**Bounds synthesis / existing-idea and proof-overlap audit at `d81285b84f57e8cb478d8fde90fab17b0e45951b`.** Checked THEORY.md, both indexes, §§14,47,67–92,97,102–103,107–108 here and the pinned prior eight scalar residual sources. The §102 scalar/key union and rank-independent three-side reasoning are prior. Strict extension closes every new four-side geometry, additionally reusing the all-depth symmetric obstruction rather than duplicating its proof. [Consolidated exact atlas with full per-profile count assertions](../code/rank22-z15-binary-atlas.cjs), blob `9ab92d31c2d5652bbff70eb82aa5b87891d41f4c`.
+
+At z15,d_+=7 higher dimension is fully excluded by §103. For the remaining dimension-one binary model r=8, the complete §102 reduction retains 301 scalar records from the earlier z15 rank-six study. After exact geometry-key dedup (outer length changes no event equation) there are265 keys. Of these31 already belong to the complete §47 atlas for the same total r=8. The prior active 3-side checks had no opposing-support cardinality exclusion, so they apply to 3+5 as proved in §102. Only 4+4 remains for the active scalar profiles; the three pure profiles are conservatively rechecked with both three/four-side choices.
+
+From the234 new keys, exactly32 have h>=5, k=h+1, u=3^h−1, v=2*3^h+1 and scaled first, second and overlap rows
+```
+w=(3^(h−1),3^(h−1)), q=(2*3^(h−2),2*3^(h−2)), gap=(3^(h−2),3^(h−2)).
+```
+These are precisely §14's uniform symmetric profiles after division by the respective coefficient grid. They require at least five positive vertices **on each side at every h>=5**, hence r>=10, impossible. This is an exact equivalent reuse irrespective of initial L or lattice failure time. The replay asserts the32 matched indices by checking all the displayed constant and row equalities; it skips them in new runs. Some were already completed by direct geometry too, but those redundant computations are not needed for the proof.
+
+The remaining202 distinct nonsymmetric/new keys were fully traversed using the source-pinned §47 raw-ideal geometry and §97 persistent event-prefix continuation. For each active 4+4 key select one orientation, the positive overlap side where possible; pure rows use both orientations and three/four-side shapes. All disjoint index slices reconciled with actual completed per-key records and duplicate records byte-equal; no guarded or unfinished state counted. Counts over the202 key subset:
+```
+orientation records205
+initial systems40896
+exact projective regions255608
+coefficient event visits561792
+alternate sign branches214712
+maximum opposing positive positions14
+truncated0, surviving0
+```
+Rejections: selected support151880, prefix44299, empty row26323, selected top20382, opposing top12371, opposing beyond353. The updated adapter stores and verifies each key's full summary including reason counts; the previously matched restart/persistent first-row control from §102 and an independent final-profile replay (index221,1252 regions,2899 events,1147 splits) also agree. No arbitrary cardinality cutoff occurred. The certified 31+32+202 exact union covers every one of the265 geometry keys. All genuine binary one-dimensional witnesses at this allocation must pass one of those keys, or a prior rank-independent scalar condition/binomial replacement already excluded in §§67–92.
+
+Thus **the entire (15,7) binary branch is excluded**, both dimensions. Only the active single-atom arity-four L3 with even size>=3 and L4–5 lanes from §§105–108 remain there (L5 E4 already excluded). The (16,6) allocation remains separate. Global D>=22 unchanged; no unrestricted intrinsic integer complexity or numerical target claim.
