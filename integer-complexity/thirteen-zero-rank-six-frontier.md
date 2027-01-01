@@ -3810,3 +3810,23 @@ At j2 individual alpha>8/9. Start from the complete O6 M9/11 raw-origin catalogu
 Use raw deepest H boundary enumeration; exact sparse carry normalization for M9/11, one raw-depth menu at a time; reduced h<=H<=h+3. For the eleven j2 pending complements Hmax98. The small-prime divisibility mask is a necessary but not sufficient test: if a selected numerator is divisible by one of 5,7,11,13,17,19,23,29,31 and a is not, it is not a divisor. Reject only by that exact residue implication, otherwise test BigInt a mod u. Apply strict coprime quotient and exact type/row filters. Counts:17940709 raw shape visits;219048 selected words (counted over raw H menus, allowing repeat scalar appearances across H);931004 interval divisor trials,445040 excluded by small-prime implication, **zero remaining exact divisor hits**. Committed-source j2 replay matches every count. No unverified factors or unfinished branch treated as negative evidence.
 
 Thus 31 of48 previously pending O6/O7 complements are closed; j2–4 types all excluded, leaving only **17 j1** complements. L2 not yet fully closed since the complete j1 streamed origin run remains underway. Together with L3 and L4, these are the genuine remaining rank21 branches. Necessary D>=21 unchanged.
+
+## 78. Fifteen-zero L4 two small-odd allocations and complete low-depth remaining allocations (1 January 2027 UTC)
+
+**General exact-state / bounds synthesis audit at `04278790807c46239a6e90c0dc8600fd2a8d30e8`, replay `04278790807c46239a6e90c0dc8600fd2a8d30e8`.** Checked THEORY.md, both topical indexes, §§1–77, state/feasibility §§32–41 and pinned common source. Sections30–34 close the fourteen-zero L4 binary frontier. Sections69–74 supply general high sparse origin menus and the seven-positive-vertex exact projective method. Strict extension closes two maximal active L4 allocations and every low-depth case in the other two. [Replay](../code/rank21-fifteen-zero-binary-l4-partial-replay.cjs), blob `942e139a49c5fa2522a5420afcfd9f51b4bce675`, imports the hash-pinned L6 common kernel. No fixed target.
+
+Active budget11 at L4, both factors odd. Maximal pairs O2/O9,O3/O8,O4/O7,O5/O6, with dominated smaller budgets covered. Apply canonical product mass cap and first-sum interval §68; choose O2 canonical mass3 and O3 mass3/5, the latter high raw-five fork template. Use exact indexed sparse divisor reconstruction of §70, no factoring, through all actual relaxed depths387 and195. Counts (complement, divisor hit, strict coprime quotient, type cap, first, second, indexed trials; selected menu):
+```
+O2/O9: 200145,48209,42257,13000,5185,1888,14284702; 47503
+O3/O8: 44147,10516,9354,2853,986,362,36528221; 1376729
+```
+O2/O9 second classes prior2,equal3,lattice1491,third369,residual23; O3/O8 prior2,equal1,lattice302,third53,residual4. No zero-cross gap or truncation. All residuals have positive s,2s,t on both sides; at r7 use the same exact three-vertex projective atlas; O2/O9 368 initial systems,515 regions,1603 steps; O3/O8 88 systems,124 regions,374 steps. Zero survivors. Both complete computations were repeated independently after runtime replacement with identical results.
+
+For O4/O7,O5/O6 low d<=51, odd numerator a<3^51<3317044064679887385961981, the proved first-13-prime-base threshold. Check full integer factorization and every ordered nonunit indivisible prime-power allocation; all depth-compatible strict subunit factors, actual mass/cap then first-sum and two bounded rows. Counts (complements,bins,cap/depth,sum,first,second):
+```
+O4/O7:43186,537556,1852,1819,543,199
+O5/O6:39624,434622,1245,1211,313,114
+```
+Classes O4/O7 prior3,equal4,lattice160,third29,residual3; O5/O6 prior3,equal4,lattice92,third12,residual3. Exact three-side geometry 36/40 initial systems,71/88 regions,238/300 steps, respectively; zero survivors and no truncation. The source bytes and dependency hash verified; standalone wrapper checks all counts, with separately executed constituent algorithms as reported (no claim of an extra wrapper rerun).
+
+Remaining L4 branches are precisely higher depths d>=52 of O4/O7 (17116 relaxed complement visits, actual dmax164) and O5/O6 (7784, actual dmax117). The latter may need new raw-origin or verified partial-factor decomposition; incomplete factoring is not exclusion. L2 j1 and L3 still open. D>=21 unchanged, no unrestricted intrinsic complexity assertion.
