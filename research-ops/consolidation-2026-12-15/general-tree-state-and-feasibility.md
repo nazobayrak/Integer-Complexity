@@ -3592,3 +3592,68 @@ For fixed selected counts in complete compatibility, this gives exact target-spe
 ### Independent controls
 
 [Load polymatroid replay](../../code/divisible-token-load-polymatroid-replay.cjs):1600 small mixed-radix allocation fixtures with independent exhaustive indivisible load generation (29,255 reachable vectors),19,964 subset rank comparisons,437,128 submodular inequalities,30,785 simultaneous prefix checks and1600 signed reward optimizations. All19,200 hinge/subset membership tests agree;1007 sampled integral hull holes are certified by the exact residue cuts, and871 feasible all-mandatory instances use every token under all tested priority orders. A further100 tests with 20–79 digit ratios and count magnitudes verify grouped simultaneous prefix attainment. The laminar restriction and integral-hole counterexamples are explicitly checked. This is for the declared divisible indivisible-token complete group; in applications to supplied arithmetic-tree labels the actual candidate sets and raw term indivisibility must be verified before transferring an optimum. No intrinsic complexity or fixed numerical exponent claim.
+
+
+## 80. Size-refining eligibility forests: exact load polymatroid and hierarchical separation (1 January 2027 UTC)
+
+**Weighted-tree synthesis / existing-idea audit at `a9cb1a7638b5bc27148957d0ca4e9225f21abdfe`.** Checked THEORY.md (blob fdb58c2844c6d351ef2ea4cbc1f3b5a157a02d9e), both indexes, weighted normal form (331fadfdd1eeb38783bc3f9e41933e2e5534a849), structural divisibility/reconstruction (655bf4ce0c512a835a984ef9d64d4792ea0050bd), state §§73,75–79 and [global load hull replay](../../code/divisible-token-load-polymatroid-replay.cjs), [laminar exact profile](../../code/laminar-single-pass-integer-relaxation-replay.cjs). Prior §75 and §77 give mandatory feasibility on arbitrary laminar groups; §79 gives a polymatroid for global compatibility and a counterexample for arbitrary laminar optional groups. **Strict extension:** a precise size-refining partition hierarchy under which the projected optional-load polymatroid, simultaneous priority optima and a compact exact continuous hull survive despite nonglobal eligibility. The direction of refinement is essential; do not confuse it with general laminar matching. Known context: [Biró–McDermid, nested machine restrictions](https://doi.org/10.1016/j.dam.2011.11.003) for mandatory binary matching, [Edmonds, Submodular functions, matroids, and certain polyhedra](https://doi.org/10.1007/3-540-36478-1_2) for general polymatroid optimization, and [Detti, sequential multiple knapsack](https://arxiv.org/abs/1406.3131) for the global divisible-size problem. This proof concerns the stated **projected destination load** and a special direction of eligibility; no priority claim about general restricted knapsack is made.
+
+### Model and exact rank recurrence
+
+Let T be a finite target set with integer capacities B_t, and 1=w_0<...<w_(L−1) a divisible denomination chain. At scale j specify a partition G_j of T into disjoint nonempty groups. For each G in G_j there are n_(j,G) optional indivisible tokens of weight w_j eligible exactly for targets in G. Empty-supply groups are allowed. Assume every group at j+1 is contained in a group at j: **larger denominations have finer eligibility, and smaller tokens can reach every target that a larger token in their ancestor group can reach**. Repeated partitions are allowed. This is stronger than mere laminar incidence, since it prohibits a larger globally compatible token above a smaller restricted one. Regard these nested partitions as a layered forest; a group may have a single child with the same target set.
+
+For subset S⊆T define local rounded capacity
+```
+U_(j,G)(S)=Σ_(t in G∩S) w_j floor(B_t/w_j),
+s_(j,G)=w_j n_(j,G).
+```
+At the largest scale there is no heavier load. Define the recursion backward over descending j:
+```
+r_(j,G)(S)=min(U_(j,G)(S),
+                  s_(j,G)+Σ_(children H at j+1) r_(j+1,H)(S)),
+r(S)=Σ_(G in G_0) r_(0,G)(S).
+```
+The child sum is zero at the last level. This computes the exact maximum mass that can physically be packed in S (not a splittable-flow relaxation). Necessity follows by induction: each child contributes at most its rank, current local supply adds at most s_(j,G), and all placed denominations are multiples of w_j, so the rounded capacity bound holds.
+
+To attain every prefix simultaneously, order all targets by an arbitrary priority. Process j=L−1,...,0. At each group G distribute the w_j tokens in descending target priority within G, as many as fit; do not expand the token count. For any fixed prefix S, every heavier token eligible within G was already processed in one of its children, and its placed mass in G∩S is an exact multiple of w_j. Hence the available w_j capacity inside that prefix is precisely U_(j,G)(S) minus the previously placed heavier mass there. All targets of S are served before the rest at this denomination. The priority fill inside every G∩S therefore obeys the displayed rank recursion with equality. Induction proves this simultaneously for every priority prefix. In particular selecting any S as an initial prefix establishes attainability of r(S); the algorithm uses O(L|T|) grouped placements on an explicitly represented hierarchy (plus counts/partition preprocessing).
+
+With any fixed signed per-unit destination rewards, use the positive-reward destinations in decreasing priority when tokens are optional; they attain every corresponding positive prefix. The weighted objective is the telescoping rank-increment value from §79. If all supplied tokens are mandatory, feasible exactly when r(T) equals their full mass, the full priority ordering uses them all. Signed rewards then may be shifted by a common constant without affecting comparisons.
+
+### Submodularity survives this precise compatibility restriction
+
+We prove by induction that each r_(j,G) is normalized, nonnegative, monotone, submodular and has individual marginal increment bounded by u_(j,t)=w_j floor(B_t/w_j) for t∈G (zero outside). At the top level and at each intermediate group, write U for the additive rounded capacity and C=s+Σ_child r_child. Both are monotone and all increments of C are at most u_(j,t) by disjoint children and divisibility, since the child singleton bound is <=u_(j,t). The minimum r_G=min(U,C) is monotone, normalized (U(empty)=0), and has the same marginal upper bound: compare using the branch attaining the minimum at the smaller set.
+
+For submodularity observe that H=U−C is supermodular and nondecreasing by the marginal cap. For any nondecreasing supermodular set function H (not necessarily nonnegative), H_+=max(0,H) is supermodular: if both H(A),H(B)>0 the original inequality suffices after replacing a possibly negative intersection by zero; if only one is positive use monotonicity at the union, and if neither is positive it is immediate. Therefore
+```
+r_G=U−H_+
+```
+is submodular. Summing the disjoint bottom groups proves that r is a polymatroid rank, integer-valued without numerical magnitude restrictions.
+
+Let A be the set of actual optional destination-load vectors. Necessarily A⊆P_r={x>=0:x(S)<=r(S) for all S}. Since every sorted linear objective over P_r is bounded above by the greedy prefix telescoping value, and an actual indivisible assignment attains that value by the previous argument, both compact sets have identical support functions after taking the convex hull. Thus **conv(A)=P_r**. If all tokens are mandatory and feasible, their load hull is the base face x(T)=r(T). The proof establishes exact hull and attainable vertices; it does not assert every integer point is physically attainable.
+
+### Hierarchical hinge separation and compact extended formulation
+
+For any nonnegative proposed real load vector x, evaluate
+```
+m_(j,G)(x) = min_(S subset G) [r_(j,G)(S)−Σ_(t in S)x_t].
+```
+The pointwise minimum in the rank recursion commutes with minimizing over S. At the capacity alternative, the minimizing set consists exactly of targets with x_t>u_(j,t), producing −Σ_(t in G)(x_t−u_(j,t))_+. At the supply alternative, disjoint child groups permit independent choices of their minimizing sets; at the last level there are no heavier tokens, giving s_(j,G)−Σ_(t in G)x_t. Thus
+```
+m_(j,G)=min(−Σ_(t in G)(x_t−u_(j,t))_+,
+              s_(j,G)+Σ_child m_child)        (nonterminal),
+m_(L−1,G)=min(−Σ_(t in G)(x_t−u_(L−1,t))_+,
+                 s_(L−1,G)−Σ_(t in G)x_t).
+```
+As the bottom groups partition T,
+```
+min_(S subset T) (r(S)−x(S)) = Σ_(G in G_0)m_(0,G).
+```
+Hence x is in the hull iff that sum is nonnegative (equivalently zero). If negative, recover the violated subset by following the selected min alternative, choosing the positive-deficit targets at a capacity cut and uniting child witnesses at a supply alternative. This is exact separation in O(L|T|) arithmetic operations, not exponential subset search.
+
+For a linear extended formulation take auxiliary real h_(j,t)>=0,h_(j,t)>=x_t−u_(j,t); and signed z_(j,G) with z_(j,G)<=−Σ_(t in G)h_(j,t) and z_(j,G)<=s_(j,G)+Σ_child z_child (or s_(L−1,G)−Σ_G x_t at terminal). Require Σ_(G in G_0)z_(0,G)>=0. These constraints and x>=0 describe the exact hull projection. Necessity uses minimal h and actual m; sufficiency follows because any such z is bounded above by the true m by descending induction. There are O(L|T|) variables and constraints including all partition groups, and counts/capacities may be binary encoded.
+
+This also gives a complete integer hole certificate: for integer x with 0<=x<=B, apply the rank recursion with x_t as capacities. It is attainable as an exact load vector iff the resulting r_x(T)=Σ_t x_t; otherwise the maximum attainable mass below x equals r_x(T), with a direct priority realization. The reflected integrality obstruction of §79 (size2 token, capacities2,2, proposed (1,1)) still applies. Conversely the §79 laminar counterexample with a size2 root token and a unit token localized at A violates the direction of partition refinement and disproves removing that condition. The present rank/hull theorem therefore cannot be inferred simply from laminarity or from known mandatory feasibility.
+
+### Independent replay and coefficient-model scope
+
+[Size-refining load hull replay](../../code/size-refining-load-polymatroid-replay.cjs):1400 randomized nested-partition mixed-radix fixtures checked against independent complete physical enumeration of81,007 load vectors;18,002 subset rank comparisons,406,436 submodular inequalities,20,473 priority prefix checks,1400 signed linear objectives,16,800 hierarchical hinge separations with exact violating subsets. Of572 feasible all-mandatory fixtures every token is assigned under all tested priorities. 8591 exact-load tests agree with exhaustive enumeration, including955 hull holes. Another100 fixtures with enormous 20–79 digit radix ratios and counts verify the grouped prefix and separation algorithms without enumerating counts. The hierarchy is for genuinely indivisible tokens of a supplied coefficient model. If compatible labels in a positive arithmetic tree satisfy this size-refinement and the weights divide, linear reward/relaxation bounds can be used exactly for that abstract interface; arbitrary tree geometry or target-specific valuation extrapolations do not inherit them. No fixed exponent or general intrinsic integer-complexity claim.
