@@ -2403,3 +2403,51 @@ E6/O5           1962                   756                51              705   
 E7/O4           3747                   627                68              559                 0
 ```
 Unique high complements reduced from8226 to1248; largest remaining d172. None of these is counted as excluded merely on computational difficulty. Remaining high groups need exact sparse reconstruction/direct factorization and coefficient rows. The nested mass-conditioned convolution and the complete low-depth closure are established. Both L3 high and L2 remain at D20.
+
+
+## 37. Length-three E4/O7 and E7/O4 complete high-depth exclusions by order-indexed sparse reconstruction (1 January 2027 UTC)
+
+**Bounds synthesis / overlap audit at `40f213d3dd5154f331054e8814776268b641c498`.** Checked THEORY.md, both topical indexes, §§1–36 here, saturated forest §§71,80–82, and state/feasibility §§32–36. Prior §36 closes all d<=52 and gives the refined cap prepass of 1,248 high complements. This new strict extension closes the first and fourth remaining high groups, using order-indexed direct reconstruction and full canonical raw-shape catalogues without any high primality assumption. No fixed numerical target.
+
+For a two-first-third complement b=2*3^(d-1)+1, a=3^(d-1)-1. Given selected reduced u, gcd(u,3)=1, the divisibility u|a is equivalent to ord_u(3)|(d-1). In general for radix B and gcd(B,u)=1, if the candidate exponent bound is N, repeat multiplication modulo u through N; the first return to1 is the least order, and if there is none then no exponent<=N can work. This is exact for the entire exponent **interval**, not a primality assertion, does not require factoring u or phi(u), and replaces all target-divisor tests by one modular orbit. For other L3 complements use §31’s anchored residue join. At u/3^h<5/9, the h-grid spacing excludes every complement with only one first-third: c>=5/9-3^-d and h<d. Hence low-value states require the two-third family, so only the order test is needed. This combines already-known multiplicative-order facts and the recent grid/anchored caps in an exact state algorithm.
+
+### E4/O7: canonical even mass6
+
+At E4 after §35, even canonical mass6 must be full raw6 (root over raw-five odd3 fork). Its shape, absorbing pure scale, is
+```
+alpha=3^-j+3^-l+3^-r(1+3^-g)(1+3^-p),
+1<=j<=l, r>=2,0<=g<=p, h=max(l,r+g+p).
+```
+No carries; product value<=8/27 at r2 and <=8/81 at r>=3. From alpha>c>=1/3-3^-d, grid spacing and mass6 give alpha>1/3. Thus j=1 or r=2 (if j>=2,r>=3, alpha<=2/9+8/81<1/3).
+
+**Non-two-third complements:** §36 prepass gives 750 one-third-other states at d53..106, 369 no-first-third states at d53..58. In both types alpha>5/9 by h-grid spacing and mass6. Necessarily j=1, and either l=1 or r=2: j>=2 gives at most2/9+8/27=14/27; j1,l>=2,r>=3 gives at most1/3+1/9+8/81=44/81<5/9. The six-token product capacity requires h<=88 for d<=106. Generate all j1,l1 (r arbitrary) and j1,r2 (l arbitrary) shapes; exact mass6/cap26/27 and value>=5/9. For each u,h reuse complete residue map through106. For b with first-third other, query 3^i≡2*3^(d-1)-1 mod u, i<=d-2. For no first-third, alpha>=7/9 required by grid, d<=58 via prepass; use two-token join for b=1+3^i+3^j, i<=j<=d-2. Retain only prepass complement, actual strict coprime odd quotient, canonical O7 caps, first-sum and rows.
+```
+shapes226181; selected66779; eligible depths1719315; one-token lookups1719315;
+no-first-third last exponent lookups169512; eligible congruence hits496;
+strict quotients113; cap/sum4; first3; second1.
+```
+The sole second profile (3,55;26,120689696315426448673644553) has empty alternate and positive-cross lattice impossibility.
+
+**Two-third family:** exactly d53..172, hence h<=143 by m0=least odd >=(2d-2)/6 and k>=(m0+1)/2. If both j,l>=2, r=2 and alpha<=14/27; at d>=107, m0>=37, O7cap<=4/9, so first-sum requires alpha>=5/9, contradiction. Therefore the j>=2 branch has d<=106,h<=88. Enumerate j1 with l through143 and arbitrary r,g,p; j>=2,r2 with h<=88. For each h the eligible depth list consists of all d in53..172 with k>=3 and m0<=2k-1. Compute lower alpha L_h=max(1-B,c/B) at the earliest such d using B=refined O7cap(m0). It is nondecreasing in h because eligible lists shrink, c increases with d, and B is nonincreasing. In each shape loop increasing the final primitive depth decreases alpha and cannot decrease L_h (h is nondecreasing), so stop below L_h. Deduplicate valid canonical six-token u,h. For each u test the multiplicative order of3 through171 and only depths with order dividing d-1. Check all matches as above.
+```
+shape visits327817; above lower bound327817; unique selected313342;
+orders <=171:644; depth matches1551; strict quotient106;
+cap/sum37; first8; second3.
+```
+Second profiles even (u,h)=(26,3), opposing depths61,157,163. Two fail empty-alternate lattice recurrence. Depth157 alternate is nonempty but §8 minimum overlap cross3311010722429034821730905327632282070707276919063074652548461465896022842710 exceeds allowed R/3 by883516272113566752371943493966700388199826907406102221347036582711252581021; forced lattice third residual 3432827410252102802908340713231567633063420006812360592712301745081785665355, no bounded row. Thus E4/O7 completely closed.
+
+### E7/O4: all odd masses5,7,9
+
+§36 gives only first-third complements, d53..120. Select odd factor A, h, with every possible O4 canonical mass>=5; even E7 mass>=6. For unanchored mass5, h<=69 from d<=86. A>1/3 by grid spacing, so at least one first-third (maximum without it is2/9+2/27+1/81<1/3). Enumerate reduced canonical depths (1,i,j,l,h), sorted, mass5, cap25/27.
+
+For mass7 raw-seven realization, use §32 shape 3^-j+3^-r(1+3^-g+3^-l)(1+3^-p), r>=2,g<=l, h<=103 from d<=120. Since j>=2,r>=3 gives <=53/243<1/3, require j1 or r2. For mass7 from raw9 one carry, or mass9 raw9 carry-free, product cap80/729 and alpha<=323/729. If j>=2 then alpha<1/3, impossible; so j1. Moreover beta>=(1/3-3^-53)/(323/729)>60/81, so even mass<=22 by new E7 table. Therefore d<=78/100 and h<=67/89 respectively, with raw depth H<=h+1. Enumerate three-gap raw-nine star r>=3 and exact reduction. For every h,M compute eligible d list with k>=3 and m0=max(6,least even >=(2d-2)/M)<=min(34,2k); first d gives monotone lower alpha from cap(E7), used to clip increasing primitive depths, as above. Deduplicate scalar states across shapes. For alpha<5/9, use order through119; otherwise anchored single-token join; require complement in actual group prepass and strict even coprime quotient, actual canonical caps and rows.
+```
+shape visits6264470; lower-bound passes315681; unique selected304993
+(canonical5 72132, raw7 184595, raw9 48266);
+low-value orders <=119:59; eligible depth checks1437470;
+congruence hits1618; eligible complement hits443; strict quotient292;
+cap/sum28; first5; second0.
+```
+Every high profile gone without high factorization. Thus E7/O4 completely closed.
+
+**Frontier.** Combining §36 low closure and this section, only E5/O6 and E6/O5 high-depth groups remain at L3. Their respective high complement visits are326 and756, overlapping; L2 remains. D>=20 unchanged.
