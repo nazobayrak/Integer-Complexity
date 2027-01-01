@@ -3141,3 +3141,26 @@ The last three second-row visits in the first group were already encountered in 
 (2,163,523),(1,5,6): R−6C=−119931; lattice failure index3 residual101241
 ```
 Positive-cross contradiction in all three, no gap or truncation. The second group has no second row at all. Together with §§51–52, **every fifteen-zero L7 triple is excluded**, not just the high-depth portion. With §§48–50 only all-active triple L3–6 and binary L>=2 remain in the last rank21 allocation (15,6). Necessary global D>=21 unchanged. The depth-indexed interval algorithm is reusable for the upcoming higher-budget groups; no unrestricted intrinsic complexity claim.
+
+## 54. Complete fifteen-zero active length-six triple exclusion (1 January 2027 UTC)
+
+**Bounds synthesis / existing-idea audit at `7590d0d6a1d07df7f0d0b569b8cea5012d4424aa` and replay `21e30c5ec55a83a57922c51220aee56ca0322044`.** Checked THEORY.md, both topical indexes, §§1–53 here, state/feasibility §§32–36. Section50 gives the complete L6 complement count and §53 gives the depth-indexed conditioned divisor interval. The strict extension closes all L6 maximal allocations, including every high-depth case by direct sparse division and a new narrow all-mass-five scalar family. [Standalone replay](../code/rank21-fifteen-zero-l6-indexed.cjs), blob `3c2fcd92d20cba67dffc2a36fce93fa780b928b1`. No fixed numerical endpoint.
+
+At fifteen zeros,L6, active budget9 gives odd triples dominated by (2,2,5),(2,3,4),(3,3,3). For O2/O2/O5 each O2 must exceed88/639>1/9 by the elementary first-sum bound, hence each mass-three word has a primitive at depth1 or2. The complete sparse first/second factor family is 3^-j+3^-i+3^-h, j1/2, j<=i<=h. O5 residual checked against refined cap, including the §39 strict high-mass correction. In O2/O3/O4, both selected O2/O3 must be >=34/207>1/9. O3 mass3 belongs to the same sparse family; O3 mass5 is the carry-free raw-five shape of §53. When its primitive j>=3 and its product minimum depth r>=4, its value<=1/27+4/81=7/81<34/207. Thus j1/2 or r2/3 exhaust the family (with arbitrary allowed gaps). For the O3/O3/O3 group with any mass3, orient such a factor first; all three identical active budgets permit this orientation, and the other O3 uses the same menu.
+
+For the remaining O3/O3/O3 all-mass-five case, all three caps<=17/27, so each value >=220/459 by first-sum. A carry-free four-token product of minimum depth2 is at most2/9+2/27=8/27, so an outer primitive at depth>=2 gives at most11/27<220/459. Thus j1. Similarly product minimum depth>=3 gives at most2/27+2/81, so r=2. If both child gaps satisfy g,l>=2, maximal value is 1/3+(1/9)(10/9)^2=343/729<220/459. Hence the complete two sparse one-parameter families are
+```
+1/3 + 3^-2 (1+3^-g)(1+3^-l), g in {0,1}, l>=g,
+```
+retaining reduced canonical mass5 and the lower cap. This is much smaller than an unrestricted digit-word list, even at high depth. The exact canonical product bounds d<=79,70,40,65 respectively imply selected depths <=75,66,36,61 (other two odd depths each>=2). Common menus are O2 5623, general O3 35329, narrow all-mass-five S5 117 distinct reduced candidates. All are conservative scalar lists, not a shape realization claim.
+
+### Exact conditioned reconstruction
+
+Use the complete §50 complement prepass by group/type, and §53's depth-indexed conditional quotient interval for the second sparse divisor. First sparse numerator tests satisfy exact parity and coprimality, remaining candidate tests exact integer div/mod, then enforce strict subunit residual at the remaining depth, actual canonical mass/value menus, E2, and unique first/second rows. At d<=33 tests use exact binary64 integer operands; above d33 they use BigInt. Exact counts (complements, first divisor visits, conditioned cap passes, strict coprime quotients, exact type cap, E2, first, second, indexed trials):
+```
+O2/O2/O5:             430374,731464,647905,7904,128,123,13,0,2657752
+O2/O3/O4:             185738,314238,278191,17258,156,145,12,0,7032693
+O3/O3/O3 some mass3:    32680,55017,48689,2460,45,45,6,0,298492
+O3/O3/O3 all mass5:     41723,4907,4679,63,0,0,0,0,14859
+```
+The group counts overlap (the complete unique complement census remains442367 from §50). Every compatible type is retained; the high-depth visits respectively80715,18018,0,22077 do not require a primality test. All31 positive first-row visits fail at the second coefficient equation. Thus **every L6 active triple is excluded at fifteen zeros**, independent of positive rank. Combined with §§48–53, the final rank21 allocation (15,6) now allows only all-active triple lengths3,4,5 and binary L>=2. Global D>=21 unchanged.
