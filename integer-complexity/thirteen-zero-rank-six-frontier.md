@@ -2969,3 +2969,42 @@ O2/O5/O6, d<=116 : 25,1458321,4,0
 O4/O4/O5, d<=88  : 35,5,4,0
 ```
 No first-row geometry or prime certificate required. The total15-zero collision-rank6 lane therefore cannot have arity3,L2. Triple L>=3 and binary L>=2 remain. Necessary global D>=21 unchanged; no intrinsic complexity lower bound asserted outside canonical extraction.
+
+## 49. Complete fifteen-zero pure triple exclusion with refined mass-conditioned complement census (1 January 2027 UTC)
+
+**Literal-one synthesis / existing-idea audit at `3667a0f7aa85721a7911bd492d9448268d505595` and replay `198609cc3ca690442ade059a53c1951129c83093`.** Checked THEORY.md, both topical indexes, §§1–48 here, state §§32–36 and saturated forest §§64,68,71–78. Sections18–19 are the fourteen-zero pure triple closure; §48 covers fifteen-zero L2. The strict extension uses the exact refined scalar cap tables §§36,39 at fifteen zeros. [Standalone replay](../code/rank21-fifteen-zero-pure-triples.cjs), blob `b83c9f3bc19567e8b1f5245b33baf8c488b96421`, independently re-executed after reading the committed bytes. All prime divisions verified; prime testing only below the Sorenson–Webster threshold used in §§38–39. No fixed target.
+
+For a pure factor gamma=3^-g with two nonpure others alpha,beta, group the first row as before: P=alpha*beta>=1−gamma, and c=gamma P<gamma. At most one pure factor (two pure constants give grouped first sum <1). At L3 c>=1/3−3^-d forces gamma1/3 and exactly two outer thirds, P=1−3^(1−d). Then both others>8/9, both depths>=3, d>=7, P>=728/729. Available active budget12 gives maximal E4/O8,E5/O7,E6/O6,E7/O5,E8/O4 after discarding any small-side cap<=8/9; all product caps are below728/729 (including E6/O6's sharp cap (728/729)(2173/2187)). Thus L3 pure impossible.
+
+At L4 c>=1/9 so g1 only. At L5 c>=2/27 so g<=2. For g2, c<1/9 forces b=8*3^(d−2)+1, P=1−3^(2−d). Since both others>8/9 from grouped first-sum, d>=8 and P>=728/729, exceeding every product cap at active budget10. At L6 c>=1/27 so again g<=2; for g2 the six-token complement necessarily has two thirds, two ninths, two later tokens, c=1/9−3^-j−3^-d. Then P=1−3^(2−j)−3^(2−d)>=8/9 forces j>=5, so P>=25/27, contradicting every cap at active budget9 (O2/O7,O3/O6,O4/O5). At L7 active budget8, all product caps <26/27, so only g1/2 remain; enumerate both. For L8/9 the caps are <8/9, so only g1. At L>=10 no two nonpure factors have product >=2/3 by the minimum parity budgets (L10 O2/O3, L11 E1/O3 and dominated smaller sizes). L2 already closed. These reductions do not assume a positive-rank bound.
+
+### Refined exact prepass and row census
+
+Use all active budget pairs i+j<=15−L with appropriate parity (even/odd for odd L, odd/odd for even L), not only maximal allocations. Tables are the recursively intersected canonical mass/value upper menus from §§36,39 through O10,E9, including the O5 high-mass correction (discard O5 mass>=9 here, since both nonpure factors must strictly exceed2/3). Actual canonical product mass of a is <=mn for masses m,n of the two nonpure factors. For each type with caps A,B, require AB>=1−3^-g; then
+```
+d<=floor((mn+L−1)/2),   (1−3^-g) 3^-g <= c <= AB 3^-g.
+```
+Generate b=3^d−a by descending ternary digit recursion with units nonzero, canonical mass<=L of parity L, and the global relaxed product interval across compatible types. Retain every matching type per complement; apply exact mass identity and type cap inequalities. This delivers7056 complement visits, with largest actual d49 (the crude raw/canonical depth cap may be larger). g2,L7 yields zero. Thus each a<3^49<3317044064679887385961981 is within the proven first-13-prime-base threshold. Checked factorization (6864 distinct numerators), allocate each complete prime power to one of the two nonpure factors; parity and coprimality enforced. Both factors exceed2/3, so each depth is its minimum strict subunit depth (excess depth would give <1/3). Check h+k=d−g and type-specific exact canonical masses/value caps, E2 and both unique bounded rows. Counts (complement, prime-power allocations, cap/depth, E2, first, second):
+```
+L4 g1     83,351,2,2,0,0
+L5 g1    988,7274,6,6,2,0
+L6 g1   1199,2656,14,14,3,1
+L7 g1   3805,17315,53,53,18,6
+L7 g2      0,0,0,0,0,0
+L8 g1    330,454,6,6,2,1
+L9 g1    651,2010,7,7,3,1
+```
+Every second row has R−6C<0 with C the first positive pair cross; §75 forces lattice support. The exact recurrence at n uses all pairs of previous positive rows multiplied by3 and remaining constant numerator, and all triples multiplied by9, as in §19. Every case has positive-cross failure (no zero-cross gaps and no truncation):
+```
+L  nonpure u,v    depths h,k  failure index, residual
+6  25,1837           3,7           3,-9012
+7  8,73              2,4           3,-252
+7  8,211             2,5           3,-159
+7  8,2035            2,7           3,-11349
+7  8,1819            2,7           4,-4002
+7  22,659            3,6           3,6084
+7  6526,7            8,2           3,-8346
+8  7,227             2,5           4,-1326
+9  74,7              4,2           3,405
+```
+All fifteen-zero pure triple cases are thereby excluded independently of positive rank. At the sole remaining rank21 allocation (15,6), only fully active triple L>=3 and binary L>=2 remain. Necessary D>=21 unchanged; no unrestricted intrinsic complexity assertion.
