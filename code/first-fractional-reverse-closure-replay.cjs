@@ -16,9 +16,11 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
  let s=wa[Array.from({length:a},(_,i)=>i).find(i=>R>>i&1)];
  let deltaA=sum(wa,U),deltaB=sum(wb,V),row=minus(deltaA,deltaB);
  if(row.some(x=>x)&&(!row.some(x=>x>0)||!row.some(x=>x<0))){stats.signReject++;return 0;}
- function project(row){let pivot=row.findIndex(x=>x!==0);if(pivot<0)return; if(row[pivot]<0)row=row.map(x=>-x);let proj=w=>w.map((x,i)=>{let a=row[pivot]*x,b=w[pivot]*row[i],v=a-b;if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||!Number.isSafeInteger(v))throw Error('unsafe projection');return v;});wa=wa.map(proj);wb=wb.map(proj);s=proj(s);deltaA=proj(deltaA);}
+ function project(row){let pivot=row.findIndex(x=>x!==0);if(pivot<0)return; if(row[pivot]<0)row=row.map(x=>-x);
+ if(caps.completeTargets){const gcd=(a,b)=>b?gcd(b,a%b):(a<0n?-a:a);let R=row.map(BigInt),g=R.reduce((a,b)=>gcd(a,b),0n);R=R.map(x=>x/g);let proj=w=>w.map((x,i)=>R[pivot]*BigInt(x)-BigInt(w[pivot])*R[i]);let W=[...wa,...wb,s,deltaA].map(proj);g=W.flat().reduce((a,b)=>gcd(a,b),0n)||1n;W=W.map(w=>w.map(x=>checked(Number(x/g))));wa=W.slice(0,a);wb=W.slice(a,a+b);s=W[a+b];deltaA=W[a+b+1];return;}
+ let proj=w=>w.map((x,i)=>{let a=row[pivot]*x,b=w[pivot]*row[i],v=a-b;if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||!Number.isSafeInteger(v))throw Error('unsafe projection');return v;});wa=wa.map(proj);wb=wb.map(proj);s=proj(s);deltaA=proj(deltaA);}
  project(row);
- for(let r of more){let W=r.side==='A'||r.side==='AB'?wa:wb,V=r.side==='AB'?wb:W,extra=minus(sum(W,r.m).map(x=>checked(x*(r.scaleM??1))),sum(V,r.n).map(x=>checked(x*(r.scaleN??1))));if(extra.some(x=>x)&&(!extra.some(x=>x>0)||!extra.some(x=>x<0))){stats.signReject++;return 0;}project(extra);}
+ for(let r of more){let W=r.side==='A'||r.side==='AB'?wa:wb,V=r.side==='AB'?wb:W,extra=r.terms?r.terms.reduce((v,t)=>plus(v,sum(t.side==='A'?wa:wb,t.mask).map(x=>checked(x*t.scale))),z):minus(sum(W,r.m).map(x=>checked(x*(r.scaleM??1))),sum(V,r.n).map(x=>checked(x*(r.scaleN??1))));if(extra.some(x=>x)&&(!extra.some(x=>x>0)||!extra.some(x=>x<0))){stats.signReject++;return 0;}project(extra);}
  let ia=ideals(A),ib=ideals(B),ta=ia.length-1,tb=ib.length-1;
  const prefA=ia.map((m,i)=>i).filter(i=>{let w=((1<<a)-1)^ia[i];return w!==U&&(w&U)===w});
  const prefB=ib.map((m,i)=>i).filter(i=>{let w=((1<<b)-1)^ib[i];return w!==V&&(w&V)===w});
@@ -56,27 +58,27 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
  const mustA=mandatory(ia,prefA),mustB=mandatory(ib,prefB);
  // Required strict edge deficits may be unrealized in the partial quotient, but
  // must each have an equality-compatible positive raw omission in any completion.
- let requiredB=[];
- if(caps.edge){for(let j of caps.edge)requiredB.push(deltaA.map(x=>checked(x*j)));}
- if(caps.sharedB!==undefined)requiredB.push(sum(wa,(1<<a)-1));
+ let requiredB=[],specs=[];
+ if(caps.edge){for(let j of caps.edge){requiredB.push(deltaA.map(x=>checked(x*j)));specs.push([0,j,1]);}}
+ if(caps.sharedB!==undefined){requiredB.push(sum(wa,(1<<a)-1));specs.push([1,0,1]);}
  let addLoss=0;
  if(caps.essentialStripe&&caps.sharedB!==undefined){
   let e=sum(wa,(1<<a)-1),f=sum(wb,(1<<b)-1),J=1;
   for(let j=2;j<=ib.length;j++){let diff=minus(e,deltaA.map(x=>checked(x*j)));if(diff.every(x=>x>=0)&&diff.some(x=>x>0))J=j;}
-  requiredB=[];for(let j=1;j<=J;j++)requiredB.push(deltaA.map(x=>checked(x*j)));
-  requiredB.push(e);let last=e;
-  for(let j=1;j<=J;j++)if((j+1)%3!==0){last=plus(e,deltaA.map(x=>checked(x*j)));requiredB.push(last);}
+  requiredB=[];specs=[];for(let j=1;j<=J;j++){requiredB.push(deltaA.map(x=>checked(x*j)));specs.push([0,j,1]);}
+  requiredB.push(e);specs.push([1,0,1]);let last=e;
+  for(let j=1;j<=J;j++)if((j+1)%3!==0){last=plus(e,deltaA.map(x=>checked(x*j)));requiredB.push(last);specs.push([1,j,1]);}
   let df=minus(f,last);addLoss=requiredB.length+(df.every(x=>x>=0)&&df.some(x=>x>0)?1:0);
   if(requiredB.length+1>ib.length)return 0;
  }
  let targetScale=1;
- if(caps.strictPattern){let e=sum(wa,(1<<a)-1);requiredB=caps.strictPattern.terms.filter(([k,j])=>k||j).map(([k,j])=>plus(e.map(x=>checked(x*k)),deltaA.map(x=>checked(x*j))));addLoss=Math.max(addLoss,requiredB.length);}
- if(caps.edgePattern){targetScale=caps.edgePattern.D;requiredB=caps.edgePattern.edge.map(j=>deltaA.map(x=>checked(x*j)));addLoss=Math.max(addLoss,requiredB.length);}
+ if(caps.strictPattern){let e=sum(wa,(1<<a)-1);specs=caps.strictPattern.terms.filter(([k,j])=>k||j).map(([k,j])=>[k,j,1]);requiredB=specs.map(([k,j])=>plus(e.map(x=>checked(x*k)),deltaA.map(x=>checked(x*j))));addLoss=Math.max(addLoss,requiredB.length);}
+ if(caps.edgePattern){targetScale=caps.edgePattern.D;specs=caps.edgePattern.edge.map(j=>[0,j,targetScale]);requiredB=caps.edgePattern.edge.map(j=>deltaA.map(x=>checked(x*j)));addLoss=Math.max(addLoss,requiredB.length);}
  if(requiredB.length+1>ib.length)return 0;
  const scaledB=I=>sum(wb,((1<<b)-1)^I).map(x=>checked(x*targetScale));
  for(let target of requiredB){if(!ib.some(I=>{let df=minus(target,scaledB(I));return df.every(x=>x===0)||(df.some(x=>x>0)&&df.some(x=>x<0));}))return 0;}
  const strictB=new Set(requiredB.map(w=>w.join(',')));
- const useHall=caps.hall&&requiredB.length>0;
+ const useHall=(caps.hall||caps.completeTargets)&&requiredB.length>0;
  let targetRows=[],pairKeys=null,scaledA=null,scaledBKeys=null;
  const maxMatch=(rows,allow)=>{let match=Array(ib.length).fill(-1),size=0;function visit(i,seen){for(let j of rows[i])if(allow(j)&&!seen[j]){seen[j]=1;if(match[j]===-1||visit(match[j],seen)){match[j]=i;return true;}}return false;}for(let i=0;i<rows.length;i++)if(visit(i,new Uint8Array(ib.length)))size++;return size;};
  if(useHall){if(strictB.size!==requiredB.length)return 0;let sb=ib.map(scaledB);targetRows=requiredB.map(t=>ib.map((_,j)=>j).filter(j=>!prefB.includes(j)&&!mustB.includes(j)&&(()=>{let df=minus(t,sb[j]);return df.every(x=>x===0)||(df.some(x=>x>0)&&df.some(x=>x<0));})()));if(maxMatch(targetRows,()=>true)<requiredB.length)return 0;
@@ -121,6 +123,7 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
  }
  if(!best){stats.unitReject++;return 0}
  let cap=N-Math.ceil((single-1-best)/2);if(cap>44&&capBest<=44)stats.prefixOnlyReject++;if(capBest<=44)stats.capReject++;
+ if(capBest>44&&caps.completeTargets&&requiredB.length){let best=null;for(let i=0;i<requiredB.length;i++){let row=targetRows[i];if(row.some(j=>minus(requiredB[i],scaledB(ib[j])).every(x=>x===0)))continue;if(!best||row.length<best.candidates.length)best={spec:specs[i],candidates:row.map(j=>((1<<b)-1)^ib[j])};}if(best)caps.onBranch(best);}
  return capBest;
 }
 let result={},atlas={};
