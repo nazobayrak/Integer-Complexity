@@ -1757,3 +1757,46 @@ For a supplied formula of size s and n variable leaves, the DP costs O(sn+n²) a
 In the representation-defect or normalized reciprocal threshold setting of §§44,46, the greatest feasible free direction dimension is the largest k with M_f(k)>=tau in the corresponding unnormalized coefficient scale. For strict threshold use M_f(k)>tau, or equality with M_f(k)<f(1), because then some positive term is deleted at any maximizing support restriction and the finite-gap contribution is strictly positive. If equality equals f(1), no finite gap setting can strictly exceed it. Algebraic thresholds of rational representation defect are compared exactly as in §46. Thus the CLIQUE hardness for general support arrays does **not** apply to this explicit read-once tree representation: its free-dimension decision and witness construction are polynomial-time. This does not solve collisions between distinct parameter tuples, overlapping-variable formulas, finding an optimal read-once representation from an expanded polynomial, or intrinsic integer complexity.
 
 **Exact controls.** 2000 supplied random positive read-once formulas (1000 low-defect,1000 ordinary disjoint-variable formulas) through ten variables. Compare DP against full polynomial expansion and independent subset zeta sums, with direct random support-weight checks:421308 exhaustive subset comparisons,13112 checked constructive maximizer witnesses,24000 weak/strict threshold decisions, no mismatch. This gives a concrete tractable structural subclass at the previously proved general-array complexity boundary.
+
+
+## 48. Bounded-overlap support-sum DP and a width-one exponential Pareto obstruction (1 January 2027)
+
+**Weighted arithmetic-tree synthesis / existing-idea and proof-overlap audit.** At `188061dee49de88cd915b0c21a536246918b683b` checked THEORY.md, both topical indexes, this packet §§44,46–47, general-weighted-formula-normal-form README and structural-divisibility-and-reconstruction. Section47 proved a polynomial scalar DP precisely for positive read-once formulas; arbitrary overlapping-variable formulas were expressly excluded. Strict extension: exact boundary-support-distribution DP for repeated-variable formulas, a finite pseudo-polynomial bound at fixed overlap width, and an exponential width-one limiting example for the componentwise Pareto method. [Exact replay](../../code/bounded-overlap-support-dp-replay.py), blob `8c4bba36a56f490e21a4577577cf3435750d6f44`. Altman's low-defect disjoint-variable grammar cited in §47 remains the width-zero special case. This is a supplied-formula support theorem, not a claimed new unrestricted complexity theorem.
+
+Let f be a supplied binary positive arithmetic formula with integer constants and formal variables allowed to repeat. For a collected monomial, its support ignores positive exponent multiplicity. Define W_f(I) as in §47, the sum of coefficients of monomials whose support contains I, and M_f(k)=max_{|I|=k} W_f(I). Write V_v for the distinct variables in the subtree rooted at v, B_v for those also occurring outside that subtree. The internal variables V_v\B_v cannot occur elsewhere. If v has children a,b, let S_v=V_a intersect V_b. Then
+```
+B_a=(B_v intersect V_a) union S_v,
+B_b=(B_v intersect V_b) union S_v,
+J_v=S_v\B_v.
+```
+Precisely the shared variables J_v become internal at this merge. Let w be the maximum of |B_v union S_v| over internal nodes and |B_v| over leaves (the supplied formula's variable-interface width). The read-once case is w=0.
+
+### Exact distribution state and merge
+
+For an internal required subset I, retain the full vector indexed by T subset B_v,
+```
+D_{v,I}(T) = sum of coefficients of monomials of subtree v
+             containing I and with support intersection B_v exactly T.
+```
+For each cardinality k retain all distinct realizable vectors for internal |I|=k, with a witness; optionally delete a vector componentwise dominated by another for the same k. In particular two different vectors having the same total weight are not necessarily interchangeable. Leaves have the evident constant or variable states.
+
+At a parent, enumerate child states of sizes k_a,k_b and a chosen newly internal required subset J subset J_v. Its selected variables are counted once, so the new cardinality is k_a+k_b+|J|. For multiplication, for every pair of child masks T_a,T_b with T_a union T_b containing J, add D_a(T_a)D_b(T_b) to the output at (T_a union T_b) intersect B_v. This follows from OR of monomial supports, even with repeated variables and after coefficient collection. For addition, terms from child a contribute only if k_b=0 and T_a contains J; project their masks onto B_v. Terms from b contribute symmetrically only if k_a=0 and T_b contains J. If both contribute to one output mask, add the weights. Missing monomials contribute zero.
+
+Every internal required subset has a unique decomposition into its two child-internal sets and J, and conversely every such choice is legal because these sets are disjoint. This proves exactness inductively. All merges are nonnegative and monotone in the input vector coordinates for fixed cardinalities, so componentwise domination is safe under every future context; backpointers preserve a maximizing subset. At the root B is empty and the vector is a single coordinate, whose maximum gives M_f(k). With extra declared nonnegative integer resources assigned to each chosen variable, one may track exact additive resource totals instead of just cardinality, charging each newly internal shared variable once. The same proof applies.
+
+Let M=f(1,...,1), n=number of distinct variables, s=formula size. Every table coordinate is an integer in [0,M]. There are at most (M+1)^(2^w) distinct vectors per cardinality. A crude exact time bound is O(s n² 8^w (M+1)^(2^(w+1))) arithmetic operations, by all pairs of child states, newly internal masks and OR-convolution masks; polynomial in M for fixed w. Each count has bit length O(log(M+1)), itself polynomial in the encoded positive formula size as in §47. Space is bounded by the stored state tables and witnesses. This is only pseudo-polynomial in M, not an FPT bound in w and input bit length. It collapses to the scalar polynomial recurrence §47 when no variables repeat. For any supplied phase/threshold model where the subset condition of §44 or §46 is independently justified for the collected supports, substitute the computed M_f(k); repeated variables do not by themselves justify that phase condition.
+
+### The Pareto state set is genuinely exponential even at width one
+
+Take distinct primes p_1,...,p_n, C_i=p_i+1, one common boundary variable x, and fresh distinct y_i,z_i. Put
+```
+f_i = y_i[p_i+(C_i-p_i)x] + z_i[1+(C_i-1)x],
+F = product_i f_i .
+```
+As a subtree give F an outside occurrence of x, such as the other child (1+x) at a parent product. The supplied formula has interface width exactly one: only x repeats, all y_i,z_i occur once. For an internal required set of size n, a nonzero vector requires choosing exactly one of y_i,z_i from each factor, since no monomial contains both. Select y_i for indices A. Before projecting x, all such choices have the same total coefficient sum C=product C_i, while the coefficient sum of terms missing x is P_A=product_{i in A} p_i. Thus their boundary vectors are
+```
+(P_A, C-P_A).
+```
+Unique factorization gives 2^n distinct first coordinates. They all have equal total weight and hence none dominates another componentwise. The sole other possible vector at size n is zero, which cannot dominate them. Consequently this exact Pareto-vector DP has at least 2^n nondominated states at width one, even though the formula uses only O(n) gates (plus encoded constants). The example explains why independently maximizing marginal support sums or using a single scalar table at a shared boundary would be unsound; it is not a proof that every possible algorithm needs exponential time, nor a general complexity-theoretic hardness claim at width one.
+
+**Exact controls.** 800 independently generated positive formulas with repeated variables and constants, through seven variables, match full collected-support expansion in 31,898 exhaustive subset checks and 4,109 constructive maximizers; 25,512 Pareto states retained, max observed width5. The width-one explicit family gives exactly2,4,8,16,32,64,128,256 nondominated boundary vectors for n=1..8, with identical totals at each n; all constructive cases checked. This supplies a concrete interface between the general support-array hardness of §44 and the genuinely polynomial read-once subclass of §47, without confusing a representation-specific support quantity with intrinsic literal-one complexity.
