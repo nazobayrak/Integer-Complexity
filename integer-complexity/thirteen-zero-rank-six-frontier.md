@@ -4271,3 +4271,50 @@ The §47 atlas has no dependency on the outer length L once the geometry key
 is fixed; n gives the first positive-cross lattice failure and bounds t/s by n/2. Exact equality of this key is an equivalence of its necessary geometry systems, even when a scalar pair occurs at two different outer budgets. Deduplicate301 entries to265 distinct keys; 31 exactly match the complete prior rank-seven §47 atlas (same total r=8, so its opponent cap is still valid). The remaining **234** new keys are all that require new checks for the one-dimensional binary branch. For active 4+4 it suffices to test a single selected four-side orientation, using the positive overlap side where available. The old §47 exact projective kernel enumerates all nine four-node forests and all necessary distinguished raw ideals; §97 resumes via matched event-prefix snapshots rather than restarting.
 
 Matched new first-row control (L7,h5,k6,u28,v701):506 initial four-side systems,2356 exact regions,1850 alternative branches, maximum opposing support12; identical rejection counts (A support1538, prefix583, empty row29, A top206) with restart and persistent engines; event steps12669→6009, zero survival or truncation. The independent extraction/cap audit and this control are complete. The other new key traversals are underway; no unfinished check constitutes an exclusion. Higher-dimensional binary and four-factor arity also remain to be checked at (15,7). D>=22 remains the global proved bound in the normalized reciprocal witness model, not unrestricted intrinsic complexity.
+
+
+## 103. Sparse congruence transitions, a depth-uniform thin-scale obstruction, and fifteen-zero planar rank-seven exclusion (1 January 2027 UTC)
+
+**Bounds synthesis / existing-idea and proof-overlap audit.** At `479c6400fc455e21b859d14734baaa1f0e8` checked THEORY.md, both topical indexes, fixed-defect rank shells, canonical digit/shell map, weighted normal-form README, general state/feasibility packet, §§44,93,100,102 here, saturated forest §§60,62–64,87 and the byte-pinned cap and thin-replay dependencies. Section44 gave the finite integer carry graph, but its replay scans every q from0 to K per transition. Strict extension: congruence-index its outgoing edges, obtain an all-depth infinite scale family obstruction, exhaust all arbitrary u for h<=10,m2..8 independently of any zero budget, and close the z<=15 thin m2/3 branch. [Exact congruence replay](../code/thin-carry-congruence-replay.py), blob `fd7c91a04542fdd59f8622d4b2a9302dca7055ad`; [fifteen-zero menu replay](../code/rank22-z15-thin-replay.cjs), blob `c2561831eaf5e14bd695b907be6c125057b26924`.
+
+### Congruence-indexed exact carry graph
+
+Use §44's definitions D=3^h, K=D/3, U=−u with gcd(u,3)=1, T=sum_(j=0)^m (j+1)U^j D^(m−j), and digit recurrence
+```
+D c' = U c + K p U^m − T q,   0<=q<=K, p in {0,1}.
+```
+At the initial transition q>0; the first m+1 p bits are all1. Let g=gcd(T,D)=gcd(m+1,D), since T≡(m+1)U^m mod D and U is a unit. Put d=D/g. For a given c,p write n=U c+KpU^m. There is no transition unless g divides n. Otherwise the exact allowed q are
+```
+q = r + j d,  r = (n/g)(T/g)^(-1) mod d,  j integer,
+```
+intersected with the required closed integer interval (use r=0 when d=1). There are at most floor(g/3)+1<=floor((m+1)/3)+1 such q. Each next carry is (n−Tq)/D. Thus at fixed m, the per-node successor count and the number of exact arithmetic operations are bounded independently of h; one inverse is computed per parameter tuple with polynomial bit complexity. This replaces the exponential-in-h per-transition scan, not the possibly large graph itself. The finite carry bound and terminal-zero criterion of §44 apply unchanged. After the forced prefix visit the entire reachable graph with p=0/1, merging exactly equal integer carries. Empty search or complete graph exhaustion without zero certifies no finite relaxed identity, independently of support degree. Any imposed guard that truncates must remain unknown.
+
+**Uniform analytic restriction.** At c=0,p=1 the necessary equality modulo D is (m+1)q≡K mod D. If m≡1 mod3, m+1 is a unit congruent2; the unique q modulo D is 2K, outside1..K. Consequently **every scale m≡1 mod3 is impossible at every ternary depth h**, with arbitrary reduced reciprocal numerator and no zero-budget assumption. Also if 3^h divides m+1 the required congruence has no solution, since D does not divide K. In general h>v3(m+1) is necessary. These are exact first-transition obstructions, not empirical bounds.
+
+Independent execution compared 79,360 arbitrary signed-carry transitions against the full q scan for h<=4,m2..9; all agree. Complete graph search for each 1<=h<=10, 2<=m<=8, 0<u<3^h prime to3 gave:
+```
+m  cases   forced-prefix empty   complete graph exhausted   transition calls
+2  59048           26                    59022                   1958796
+3  59048        57673                     1375                    149164
+4  59048        59048                        0                     59048
+5  59048        59048                        0                    118103
+6  59048        58982                       66                    146643
+7  59048        59048                        0                     59048
+8  59048        58994                       54                    768412
+```
+All 413,336 parameter tuples excluded, 3,259,214 transition calls, zero accepted and zero truncated graphs. Max visited graph/prefix length5643, so guard100000 never matters; 60,517 cases really required optional-tail graph exhaustion. Hence thin rays of these scales at reduced depth<=10 are excluded **without any zero-count or positive-rank bound**. Higher h with m not covered by the analytic obstruction are not claimed impossible by this finite sweep.
+
+### Complete z<=15 scale-2/3 thin-ray extension
+
+Reuse the exact §44 scalar depth/interval/monotone inverse algorithm with budget15, E10/O11 extended caps from state §38, and L2..14. Pure larger beta is impossible for m2/3 since its numerator exceeds1. A pure smaller alpha at L2 is impossible by the product floor; at L3 it must be h1, already independently excluded for both scales. More generally pure h<=floor((L−1)/2) by §67, hence h<9 throughout. Thus it suffices to enumerate nonpure menus at high h>=9; all low pure states with L>=4 are covered by the extended menus or the budget-independent low-depth proof above. At L>=15 the two subunit pure caps cannot have first sum>=1; L14 is even and has insufficient active budget to make that sum. This avoids omitting a pure depth family because of missing larger active cap tables.
+
+Exact low h<=8:13120 direct (h,m,u) tests,306 positive small-mass complements,44 matching menu/L visits,19 distinct profiles, all empty in the original carry scan within four digits. Exact high complement inventory by L and maximum tested depth:
+```
+2  336 / 388       3   19210 / 516
+4  109514 / 387    5  700764 / 136
+6  386042 / 100    7  222147 / 57
+8  24524 / 27      L>=9 zero
+```
+1,462,537 complement visits,1,697,930 scale-specific inverse tests, six exact prime-to-three numerator roots before individual canonical-cap checks, **zero passing roots** after those necessary checks. Exact depth lists and actual cap tests, no probabilistic factoring.
+
+Therefore both thin scales2/3 are impossible for any reciprocal component at z<=15. At (15,7), Newton dimension>=2 implies t=2,k=2 by saturated forest §60's grouping reserve d_+>=(2k−1)t; both factors have at least four positive vertices and their total is nine. The larger factor has at most five, so some common independent origin ray has at most two free positive blocks by §62 (the two preimage spans intersect only in zero). Section63 forces a smaller binomial ray and scale2 or3, which the new complete table forbids. Equal-depth homothety is separately impossible as in §14. Thus **every higher-dimensional (15,7) case is excluded**. Together with §102, that allocation has only one-dimensional binary and four-factor possibilities left. This is a general local normalized reciprocal-witness theorem, not an unrestricted intrinsic integer complexity bound.
