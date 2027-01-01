@@ -5383,3 +5383,56 @@ Otherwise c_B({s})=1; in particular B_s=1 because an additional contributing lab
 
 The 16 binary forest tuples from saturated §64 are narrowed to **11**: three 2+5 and eight 3+4, with the stated additional isolated-atom exclusion. All prior triple exclusions remain; global D>=22 remains unchanged. No numerical complexity target or unrestricted intrinsic complexity theorem. Exact replay checks the five updated raw capacity maxima; 245 admissible formal unit-set pairs for anti3/two-chains give maximum endpoint unit count15; 52 closed upper masks of fork/isolate/isolate excluding {s} give max8. An independent small rational grid pair census (727,676 ordered pair visits,76 nearly-unit products) checks the mirror equality whenever its hypothesis holds. Symbolic proofs establish arbitrary-depth completeness, not the finite samples.
 
+
+
+## 127. Canonical unit-component stripping closes three further binary forest tuples (1 January 2027 UTC)
+
+**Bounds synthesis / existing-idea and proof-overlap audit at `2543b11fed43b7290815c1c003c0fa29c64269ba`.** Checked THEORY.md, both indexes, this packet §§105,116,122–126, saturated forest §§53,62–65, canonical asymptotic §§17.138,140 (unit-factor stripping),159,165,168 (Universal44), state §§28–30,59–63. Prior §126 removes five binary shapes and isolated s in the anti2/fork3/two-isolate tuple; §123 supplies deficient endpoint capacity. Strict extension uses canonical stripping to enforce interaction with every isolated root, and a Boolean unit-set saturation obstruction; a separate first/top-unit argument removes the two extremally saturated low-count tuples. [Exact replay](../code/binary-unit-saturation-capacity-replay.cjs). No fixed target.
+
+### Complete anti2 + rooted fork3 / two isolates
+
+By §126 the only atom mode in this tuple not yet excluded has common s as the fork root of B (if an isolated root also has s the prior proof applies). A's distinct antichain weights s,t have
+```
+A=(alpha+x X^s)+X^t(y+X^s), 0<alpha,x,y<1.
+```
+For each of four choices I of the two B isolates, separate the fork into the lower binomial (root absent or root alone, a block with weights s apart) and three monomials with root and at least one child selected. This is a partition of the raw ideal expansion, retaining formal positive coefficients even if actual exponents collide. With A's two binomials the products give8 length-three blocks and24 length-two blocks, V=72. Lower endpoints are all strict; the only possible unit endpoint visits are upper endpoints involving A's shifted binomial (upper coefficient1) and a B raw unit ideal containing the fork root. Let U count these raw B units. All64 endpoints except the exponent-zero one can be designated when strict, giving K>=63−U.
+
+If the formal root-only coefficient c_B({s}) is strict, U<=8: any collection of unit ideals has unit intersection (log-supermodularity and cap1), hence the intersection of the root-containing unit ideals must contain a further vertex besides the root. Among the16 such ideals forming the Boolean cube of the two fork children and two isolates, exactly8 contain any fixed extra vertex. With U<=8 the endpoint bound gives K>=55 and N_H<=72−28=44.
+
+Otherwise c_B({s})=1 implies B_s=1. By state §28, the maximal zero-frontier clusters among the three positive roots give independent multiplicative components (unclustered roots are singleton components); every raw coefficient is the product of the corresponding component coefficients. If an isolate does not share a nonsingleton frontier with the fork root, its component is disjoint from the root component by laminarity. The root-only formal coefficient equals one, and every component coefficient is <=1 by positive monic transport. That disjoint, positive-degree component must have constant1. Canonical §17.140 forbids any nonconstant unit-constant factor in this reciprocal almost-unit product. Thus **each isolate shares a positive-strength frontier with the fork root**; this argument is restricted to the canonical reciprocal ring, not arbitrary real coefficients.
+
+Write b_I,c_I for B's lower pair coefficients with isolate choice I (root absent/present, no children). Exact log-supermodularity from state §28 with root singleton and any nonempty isolate choice has strict cross-ratio (their meet misses the shared frontier). Hence b_I<beta c_I for each of the three nonempty I. The first product atom gives alpha+x beta=1; the middle of the shifted A binomial times the B root-only branch at I empty gives y+beta<=1. For every nonempty I both block middle coefficients are strictly below one:
+```
+alpha c_I+x b_I < c_I <=1,
+y c_I+b_I < (y+beta)c_I <=1.
+```
+They supply six additional deficient positive visits distinct from endpoints.
+
+Furthermore U<=14. If at least15 of the16 fork-root-containing ideals are unit, all16 must be unit: unit ideals are closed under union and intersection, the empty and full subsets of the four additional vertices already represent unit ideals, and any single missing proper nonempty subset is a union of two other proper subsets (when size>=2) or an intersection of two larger ones (when size1). Yet mirror equality from A's tail gap (§126) requires B_(f−s) strictly positive and subunit. Omitting the fork root entirely loses its weight s plus both positive children, so any raw ideal at position f−s includes the fork root. U=16 would make it unit or give coefficient>1, impossible. Therefore if 9<=U<=14,
+```
+K >= 63−U+6 >=55,
+N_H <=44.
+```
+The prior isolated-atom mode and this rooted-atom mode exhaust the tuple. Universal44 replaces it at the supplied reciprocal-node budget.
+
+### Two saturated binary tuples
+
+We use a general first/top incompatibility for the following exact unit patterns. If both factors have first unit coefficient at common s, first row gives alpha+beta=1. Reduced prime-radix depths must then be equal (if unequal, the unique deepest numerator is a p-unit and cannot sum to an integer). Newton homothety makes their degrees equal e. For nonbinomial factors e>s; at e+s the cross terms A_s B_e and A_e B_s both equal one, contradiction. If one first coefficient is unit and the other factor's top−s coefficient is unit, the position at the latter's top already contains that unit pair plus the other factor's strict constant times top, impossible. If both top−s coefficients are unit they collide at total degree−s. Thus the pattern “each factor has a unit first coefficient OR unit top−s coefficient” is impossible in the canonical nonbinomial binary grammar.
+
+1. A rooted fork3 (M=5,U=4) and B chain2 plus two isolates (M=12,U=8). The old capacity is <=44 except both fully injective with p_A=4,p_B=8. For completeness at n_B=11 the bound p_B<=9 from root concentration improves to8: attaining9 would need at least two excluded-chain-root ideals to lie in the sole collision fiber (the distinguished root must be the chain root to have9). Those ideals are empty, the two isolated singleton choices and their pair; only the two singletons can coincide in positive weights. Adjoin the chain root and obtain a second collision, impossible. At n_B<=10 or m_A<=4 the original count bound is already <=44. At fully injective m=5,n=12 p_A=4,p_B=8 are required to exceed44, so all positive A coefficients are units and all B ideals containing its chain root are units (an isolate has only6 containing ideals). A's least atom coefficient is unit. The B first position is a unique positive root: if it is the chain root its coefficient is unit, otherwise an isolated root, and its complementary full-except-isolate ideal has coefficient1 and weight f−s. Either is the forbidden pattern above.
+
+2. A chain2 plus isolate (M=6,U=4) and B fork3 plus isolate (M=10,U=8). The old count cap exceeds44 only at both injective with p_A=4,p_B=8: any m_A<=5 or n_B<=9 gives <=44 by the same size/unit bound. The common unit root must be the chain root in A and fork root in B (the isolated-root containing counts are respectively3 and5). All ideals containing that distinguished root are units. In each factor its unique least root is either the distinguished nonleaf root (unit first) or isolate (unit complement at degree−s). This forces the forbidden first/top pattern regardless of atom weights or denominator depths.
+
+### Frontier and controls
+
+Of the11 binary shapes from §126, three more are now completely removed: anti2 + fork3/two isolates, fork3 + chain2/two isolates, chain2/isolate + fork3/isolate. Remaining eight tuples are:
+```
+2+5: anti2 + chain2/three isolates; chain2 + chain2/three isolates
+3+4: anti3 + chain2/two isolates; anti3 + fork3/isolate;
+     anti3 + rooted four-star; chain2/isolate + anti4;
+     chain2/isolate + chain2/two isolates; fork3 + anti4.
+```
+All triple branches remain excluded; D>=22 remains the global necessary bound. No unrestricted intrinsic complexity claim.
+
+Exact replay enumerates all65,536 upper Boolean masks:500 unit-closed masks containing full,355 containing root alone; strict-root maximum8,57 large unit-root masks, and exactly one mask at size>=15 (full cube). All U=0..14 endpoint bounds <=44. Exact size/unit enumeration of the two saturated tuples leaves precisely (5,12,4,8) and (6,10,4,8); 15,302 reduced ternary-depth tests through7 find2,186 complementary sums all at equal depth. These are finite controls of the inequalities, not numeric complexity tests.
+

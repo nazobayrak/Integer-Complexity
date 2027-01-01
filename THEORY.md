@@ -24,6 +24,7 @@ This lane uses positive literal-one formulas without reuse.
 Binary geometry: [local predecessor relation generators (§124)](integer-complexity/thirteen-zero-rank-six-frontier.md#124-local-predecessor-relation-generators-sharpen-primitive-geometry-bounds-1-january-2027-utc) sharpen the cofactor row-height cap to 2(n_B−1), yielding primitive small-child weights at most62 in 2+5 (46 with non-antichain opponent) and1800 in 3+4 (968 with non-antichain opponent). Necessary geometry, not an improved global rank barrier.
 [First-gap valuation and uniform nonrenewal (§125)](integer-complexity/thirteen-zero-rank-six-frontier.md#125-exact-valuation-bound-for-the-first-gap-and-uniform-nonrenewal-of-a-terminal-binomial-prefix-1-january-2027-utc) gives depth/numerator prefix ceilings and removes every terminal binomial-prefix restart in odd prime radix.
 [Mirror-atom binary shape exclusion (§126)](integer-complexity/thirteen-zero-rank-six-frontier.md#126-mirror-atom-terminal-equality-and-binary-block-capacities-remove-five-forest-tuples-1-january-2027-utc) removes five of sixteen binary shape tuples (eleven left); also removes the isolated-atom mode of anti2+fork3/two isolates. D≥22 unchanged.
+[Unit-component stripping and binary saturation (§127)](integer-complexity/thirteen-zero-rank-six-frontier.md#127-canonical-unit-component-stripping-closes-three-further-binary-forest-tuples-1-january-2027-utc) removes three more entire tuples, leaving eight (two 2+5, six 3+4). Global D≥22 unchanged.
 
 | Question | Start with |
 |---|---|

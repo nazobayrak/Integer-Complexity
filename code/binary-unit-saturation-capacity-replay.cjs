@@ -1,0 +1,10 @@
+// Exact binary unit-saturation and endpoint cap controls; proof §127.
+console.log((()=>{
+function cap(m,n,p,q){return Math.floor((m*n+p*q+1)/2)}
+let cases=[];for(let m=3;m<=5;m++)for(let n=3;n<=12;n++){let p=Math.min(m-1,4+5-m),q=Math.min(n-1,8+12-n);if(n===11)q=Math.min(q,8);if(cap(m,n,p,q)>44)cases.push([m,n,p,q,cap(m,n,p,q)])}if(JSON.stringify(cases)!=="[[5,12,4,8,46]]")throw Error("fork capacity");
+let cases2=[];for(let m=3;m<=6;m++)for(let n=3;n<=10;n++){let p=Math.min(m-1,4+6-m),q=Math.min(n-1,8+10-n);if(cap(m,n,p,q)>44)cases2.push([m,n,p,q,cap(m,n,p,q)])}if(JSON.stringify(cases2)!=="[[6,10,4,8,46]]")throw Error("chain capacity");
+let masks=0,large=0,rootUnit=0,strictRootMax=0,full15=0;for(let bit=0;bit<65536;bit++){if(!(bit>>15&1))continue;let I=Array.from({length:16},(_,i)=>i).filter(i=>bit>>i&1);let ok=true;for(let a of I)for(let b of I)if(!(bit>>(a&b)&1)||!(bit>>(a|b)&1))ok=false;if(!ok)continue;masks++;if(!(bit&1)){strictRootMax=Math.max(strictRootMax,I.length);if(I.length>8)throw Error("root strict cap")}else{rootUnit++;if(I.length>=9)large++;if(I.length>=15){full15++;if(I.length!==16)throw Error("one-hole cube")}}}
+let endpoint=[];for(let U=0;U<=14;U++){let K=63-U+(U>=9?6:0),N=72-Math.ceil(K/2);endpoint.push([U,K,N]);if(N>44)throw Error("endpoint")}
+
+let depth=0,depthMatches=0,P=[1n];for(let h=1;h<=7;h++)P.push(P.at(-1)*3n);for(let h=1;h<=7;h++)for(let k=1;k<=7;k++)for(let u=1n;u<P[h];u++){if(u%3n===0n)continue;depth++;let W=(P[h]-u)*P[k];if(W%P[h]!==0n)continue;let v=W/P[h];if(!v||v>=P[k]||v%3n===0n)continue;depthMatches++;if(h!==k)throw Error("unequal reduced depths")}
+let result={cases,cases2,masks,rootUnit,strictRootMax,large,full15,endpoint,depth,depthMatches};if(JSON.stringify(result)!=="{\"cases\":[[5,12,4,8,46]],\"cases2\":[[6,10,4,8,46]],\"masks\":500,\"rootUnit\":355,\"strictRootMax\":8,\"large\":57,\"full15\":1,\"endpoint\":[[0,63,40],[1,62,41],[2,61,41],[3,60,42],[4,59,42],[5,58,43],[6,57,43],[7,56,44],[8,55,44],[9,60,42],[10,59,42],[11,58,43],[12,57,43],[13,56,44],[14,55,44]],\"depth\":15302,\"depthMatches\":2186}")throw Error('count mismatch');return result;})());
