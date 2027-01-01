@@ -5256,3 +5256,68 @@ This is a finite geometry cap independent of denominator depths; it includes bot
 
 **Matched exact controls.** 35,000 generated small parent-before-child forest fixtures, 3,463 satisfy the necessary predecessor-support rule, 2,129 have projected rank a−1. Direct collision-image rank, local-generator rank and combined rank agree in every accepted fixture (72,846 collected collision and 36,967 deletion rows); all coordinate and cofactor cap assertions pass. These are geometry controls only. The symbolic span proof supplies completeness.
 
+
+
+## 125. Exact valuation bound for the first gap and uniform nonrenewal of a terminal binomial prefix (1 January 2027 UTC)
+
+**Swarm / cross-lane synthesis and existing-idea audit at `100b8d546e97949fd19ebef312d280d36c008d07`.** Read 762 active thread records in 16 pages, including all20 project records (19 ordinary, one Work; zero supportsSendMessage); no new chats or sends. Checked THEORY.md, both topical indexes, this packet §§8,14,67–70,97,104,109,116,123–124, saturated forest §§62–65, canonical asymptotic §§17.2,13,18,29,159,165,168, and state §§55–61. Previous binomial-removal theorem and finite renewal checks (§67 and §68) are prior; §104 concerns a different signed thin-ray carry. Strict extension gives a symbolic arbitrary-depth first-gap bound, and proves nonrenewal for **every** terminal binomial prefix in prime radix p>=3, even where a second positive term has not yet been ruled out. [Exact arithmetic replay](../code/first-gap-nonrenewal-replay.cjs). No fixed target.
+
+Work in the positive almost-unit binary model with monic A,B, strict constants alpha=u/p^h,beta=v/p^k in reduced prime radix p; p does not divide u or v. Assume the canonical uniform nonconstant coefficient grids 1/p^(h−1),1/p^(k−1). Let s be their common least positive position and A_s=w/p^(h−1)>0, B_s=z_1/p^(k−1)>0. The first row reads
+```
+v w + u z_1 = R = p^(h+k−1).
+```
+In particular gcd(u,w)=1. Suppose the second positive A position is t>s (or infinity if A is a binomial). By the predecessor theorem every positive B position less than t is an integer multiple of s: choose an A predecessor step, which must be s, and iterate. For j>=2 with js<t and previous B coefficient positive, the mandatory product row gives
+```
+u z_j = R − p w z_(j−1),  0<=z_j<=p^(k−1).
+```
+This recurrence is only asserted while the previous coefficient is positive. If a zero is attained, no B position can restart below t, by the same predecessor rule.
+
+### Two exact prefix-price obstructions
+
+Write ell=1+v_p(w) in [1,h]. The first row gives v_p(z_1)=ell−1 because v is a p-unit and R is divisible by a strictly higher power of p. Induct along every positive prefix row: v_p(z_j)=j ell−1. Indeed the preceding term pw z_(j−1) has valuation j ell−1; when this is smaller than h+k−1 it dominates R, while if it is at least h+k−1 the numerator is divisible by that power and a positive z_j cannot fit the grid, whose largest value p^(k−1) is smaller. Thus
+```
+j ell <= k;
+if j ell = k then z_j = p^(k−1) (a unit coefficient).
+```
+This is a general prefix-length valuation ceiling, valid even for a proper initial segment of A's support.
+
+For a simultaneous numerator test, put E_j=(u+p w)z_j−R. The affine recurrence gives E_j=−p w E_(j−1)/u and E_1=w(p z_1−v). Since gcd(u,p w)=1, integrality entails
+```
+u^(j−1) divides p z_1−v,   0<|p z_1−v|<p^k .
+```
+The absolute difference is nonzero because p does not divide v. This is often stronger than grid size when the first normalized constant has a large numerator; it is exact and independent of any floating logarithm.
+
+### Uniform nonrenewal in odd prime radix
+
+A zero row after a positive prefix requires (w/p^(h−1))*(z_(j−1)/p^(k−1))=1, so both coefficients are units. More generally suppose A_s=1 and B reaches a unit at Js<t. Then ell=h, and the valuation equality (or the fact that a unit must have valuation k−1) gives k=Jh. Backward from B_(Js)=1 the recurrence implies
+```
+beta = sum_(i=0)^J (-alpha)^i,
+y=B_s = sum_(i=0)^(J−1) (-alpha)^i.
+```
+No later B coefficient occurs before t: at (J+1)s the cross is already one, hence any additional B coefficient would exceed one (if this position equals t, the positive A_t already gives a contradiction). For all remaining positions below t use predecessor support. Thus if a genuine later A position t exists, t cannot equal (J+1)s, and there is **no earlier positive-positive contribution at t**. The row there is the original first row. Indeed v=sum_(i=0)^J (-u)^i p^(h(J−i)) is coprime to u and p; and at least one of alpha,beta exceeds 1/p since alpha+beta>=1 and p>=3. The bounded coefficient row is unique by reduction modulo its larger-than-grid numerator. Hence A_t=1, B_t=y.
+
+At t+s the two cross terms A_s B_t and A_t B_s already sum to 2y. If y>1/2 this contradicts the unit cap. For odd J, y=(1+alpha^J)/(1+alpha)>1/2. For even J>=2, y>=1−alpha; if alpha<=1/p<=1/3, again y>1/2.
+
+It remains even J and u>W=p^(h−1). At t+s write the possible A coefficient as a/W with a integer in [0,W]. Even ignoring other positive cross contributions, there are no others: before t, A has only s; B has only the prefix; any extra A position between t and t+s would need a B position strictly between0 and s, impossible. The exact overlap row is
+```
+v a + u b = R − 2 p W z_1.
+```
+Since v congruent p^k modulo u and p z_1 congruent p^k modulo u (from the displayed binomial sums), the first row implies a congruent −W modulo u. Thus a>=u−W and its normalized value is >=p alpha−1. A necessary condition is beta(p alpha−1)<=1−2y. But beta=1−alpha y and p>=3, so
+```
+1−2y−beta(p alpha−1)
+ <= 2−3alpha−(1−alpha)(3alpha+2)y
+ <= 2−3alpha−(1−alpha)^2(3alpha+2)
+ = −alpha(2−4alpha+3alpha^2) < 0.
+```
+The quadratic is strictly positive everywhere. Contradiction. Thus for prime p>=3, **a monic first position followed by a unit opposing prefix before the next selected-factor position forces A to be a binomial**, with the standard full progression support by saturated §64. No finite numerator/depth enumeration or assumption that a binomial coefficient profile implies a binomial shape was used. Radix two is not included in this nonrenewal assertion.
+
+### Consequence for finite geometry and rank22
+
+In any nonbinomial A split, all rows js<t reached from the first row stay positive: a zero would imply precisely the excluded terminal prefix. Every such j satisfies j ell<=k, u^(j−1)|p z_1−v, and j<=n_B−1. Therefore the second A exponent obeys the exact independent ceilings
+```
+t/s <= 1+min(floor(k/ell), n_B−1, 1+max{q>=0 : u^q divides p z_1−v})
+```
+with the last ceiling omitted for u=1. If A_s=1 and h divides k, the stricter t/s<=k/h holds, because the unit at Js=k s/h would force binomial removal if t were strictly later. These statements include off-lattice t. Use either orientation; symmetry provides the other bound. They combine with §124's primitive-ratio caps and exact degree homothety, and uniformly replace earlier individual renewal-gap proofs in §§67–70. They do not close the binary (16,6) allocation or raise D>=22; they concern the normalized reciprocal grid, not unrestricted integer complexity.
+
+**Exact controls.** 101,026 first-row trials across primes2,3,5,7, including1,026 explicit binomial profiles; 7,121 first rows, 11,596 positive prefix states, 4,103 unit landings,3,620 zero landings and3,501 grid failures. All valuation, coprimality, numerator divisibility and zero-landing identities agree. Independently161,376 binomial profiles in primes3,5,7, h<=5,J<=8 checked the exact bounded restart row; none has a solution. The symbolic nonrenewal argument covers all depths and J, not merely the controls.
+
