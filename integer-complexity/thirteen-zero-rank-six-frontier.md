@@ -5321,3 +5321,65 @@ with the last ceiling omitted for u=1. If A_s=1 and h divides k, the stricter t/
 
 **Exact controls.** 101,026 first-row trials across primes2,3,5,7, including1,026 explicit binomial profiles; 7,121 first rows, 11,596 positive prefix states, 4,103 unit landings,3,620 zero landings and3,501 grid failures. All valuation, coprimality, numerator divisibility and zero-landing identities agree. Independently161,376 binomial profiles in primes3,5,7, h<=5,J<=8 checked the exact bounded restart row; none has a solution. The symbolic nonrenewal argument covers all depths and J, not merely the controls.
 
+
+
+## 126. Mirror-atom terminal equality and binary block capacities remove five forest tuples (1 January 2027 UTC)
+
+**Swarm / cross-lane synthesis and prior-idea audit at `e972f5620b7c2f87c7a272d78a512b9ac5b8312f`.** Inspected762 active thread records across16 pages, all20 project records (19 ordinary, one Work), zero supported sends. Checked THEORY.md, both topic indexes, saturated forest §§53,61–65, this packet §§116,121–125, canonical asymptotic §§17.2,159,165,168 (Universal44), and state §§28–30,59,61–63. Prior §122's strict atom inequality applies to arity>=3, NOT general binary products; §123's endpoint capacity and state §28's exact frontier inequality are reused. Strict extension establishes a binary mirror-atom equality, uniform strictness for genuine two-root antichains, and new binary shape exclusions including a conditional isolated-atom block. [Exact replay](../code/binary-mirror-atom-capacity-replay.cjs). No fixed target.
+
+### Mirror-atom terminal equality
+
+Let H=AB be positive almost-unit with strict constants alpha,beta, monic factors, common first atom s and degrees e,f. Suppose A has a positive position e−s and NO occupied positions strictly between e−s and e. Then the coefficient at f+e−s is
+```
+A_(e−s) + B_(f−s) = 1.
+```
+Indeed only the two indicated top contributions can reach it, since all earlier A positions are too small, and B cannot exceed degree f. If B_(f−s)=0, A_(e−s)=1. But at e the mandatory product includes beta from A's top and B_s times this unit A position. The first row 1=beta A_s+alpha B_s<beta+B_s, contradiction. Thus both displayed coefficients are strictly positive and strictly below one. This requires only A's terminal gap exactly s, not a matching terminal gap in B. It applies to arbitrary positive real scalars. In particular when A is a positive antichain, its least root weight equals s and terminal gap equals s.
+
+### Two-positive antichain and two-positive chain
+
+For two incomparable A vertices, if their weights coincide at s then A support is the full three-term interval {0,s,2s}; B lies on sZ by predecessor completeness and all B gaps are <=2s. Thus union of translates of A gives progression H, directly replaceable by the argument in saturated §64 whenever z>=r. For distinct weights s<t write
+```
+A=alpha+x X^s+y X^t+X^(s+t),  xy<=alpha
+```
+by the log-supermodular ideal inequality. The mirror-atom equality gives y+B_(f−s)=1 and y<1. If x=1 then the coefficient at f contains alpha+B_(f−s), giving alpha<=y. Consequently y=alpha and A=(alpha+X^s)(1+X^t). Group the unit binomial with B (its resulting constant is beta<1 and all coefficients <=1 by monic transport). Saturated §64's binomial removal replaces the exposed component. Hence every genuinely improving two-positive antichain branch has **both proper singleton coefficients strict**, exactly one unit position, at arbitrary depths and for either number of common atoms. No arity>=3 assumption is used.
+
+Similarly if A is a two-positive chain and B a positive antichain, B has terminal gap s. Mirror equality with swapped roles forces A_(e−s)>0, which for support {0,s,e} means e=2s. The same three-term interval replacement applies. More generally any two-positive chain with an opponent having B_(f−s)>0 must have e<=2s: if e>2s the product position f+e−s has only A's top contribution, forcing B_(f−s)=1, and H_f>=alpha+A_s>1. In the single-atom case this again forces e=2s. Thus remaining chain/chain-isolate geometry at r=7 cannot have an opponent leaf of weight s (omitting such leaf gives B_(f−s)>0).
+
+### Exact shape capacity consequences
+
+For the first five 2+5 tuples of saturated §64 the selected A has m=4,p=1. With opponent raw ideals M, common-root cap U, collected count n and unit count<=min(n−1,U+M−n), the old bound becomes
+```
+N_H <= floor((4n+min(n−1,U+M−n)+1)/2).
+```
+The maximum is attained at n=M (the expression is nondecreasing). In the three indicated shapes M,U give caps42,44,42 respectively:
+```
+()() + (())(())()       18,12
+()() + (()()())()       18,16
+()() + (()()()())       17,16
+```
+Universal44 replaces all three. The anti2+fork3/two-isolates and anti2+chain/three-isolates have tightened caps48 and56. The chain2+anti5 tuple is entirely removed by the mirror interval proof above.
+
+### Removal of the three-antichain / two-chain tuple
+
+In A=three-antichain (M=8), B=two disjoint two-chains (M=9,U=6), if A has m<=6 then the unit bound gives <=floor((6*9+5*6+1)/2)=42 (the maximum over opponent sizes is at9). At m=7 or8 the least s is a unique root: a repeated minimum causes two distinct collisions by complementing subsets. Its singleton and complementary subset are singleton fibers. Their formal coefficients are both strict in a genuine witness. The complement by mirror equality. If the singleton coefficient is1, H_f>=alpha+B_(f−s) yields complement coefficient>=alpha; the log-supermodular lattice inequality for the two complementary ideals gives <=alpha. Equality forces no nonsingleton frontier containing that root and any other root (state §28 cross-ratio identity, every interaction strength>1). Thus A factors as a strict binomial times a monic constant-one complement and is directly removable. This proves strictness without assuming general binary atoms subunit.
+
+By root concentration the two nonunit complementary ideals exclude one of four common-root-containing potential units, so p_A<=3+(8−m). At m7 the upper support bound is floor((7*9+4*6+1)/2)=44. At m8 and n_B<=8 the bound is <=floor((8*8+3*7+1)/2)=43. Only fully injective factors (8,9) remain.
+
+The common s-root of B lies in one chain, uniquely by injectivity. Fix A's two other root choices (four settings) to obtain four s-binomial blocks. Fix B's other chain ideal (three settings) and divide its chosen chain into lower branch (absent or root alone, s-binomial) or full branch (monomial). Products give 12 length-three and12 length-two collected blocks, V=60. Count unit endpoint visits: let a_0,a_1 be unit counts over lower/upper A block endpoints; a_0+a_1<=3. Also a_1<=2, since the upper singleton {s} is strict and the two upper ideals formed by adjoining one other root cannot both be units (their intersection is {s}, and log-supermodularity forces intersections of unit ideals to be unit). Let b_i count unit B positions across the three other-chain states for i=0,1,2 selected-chain vertices. Then b_i<=3,b_0<=2 (constant strict), b_0+b_1+b_2<=6 by root concentration. Exactly
+```
+U_endpoint = a_0(b_0+b_2)+a_1(b_1+b_2) <=15.
+```
+If b_1+b_2<=5, both sums <=5 immediately. Otherwise b_1=b_2=3,b_0=0 and U<=3 a_0+6 a_1<=15. Of the48 endpoints at most15 are unit, and exactly one is the exponent-zero visit; K>=32 deficient endpoint visits. Section123's block lemma gives support<=60−16=44. Thus the entire three-antichain/two-chain tuple is removed.
+
+### Additional isolated-atom closure in anti2 + fork3/two isolates
+
+If B's s-root is one of the two isolated vertices, select it as the shared s-root. Fix the remaining fork ideal and other isolate choice (10 possibilities); each B block is a binomial. A has its two s-binomial blocks, with both lower endpoints strict and first upper endpoint strict. There are20 blocks of length3, hence V=60, and the only possible unit endpoint visits are upper endpoints of the shifted A block (upper coefficient1) times B's upper unit positions. Let U be the count of these B formal upper units. All raw coefficients are positive <=1 even with internal collisions.
+
+If the formal singleton {s} of B is subunit, U<=8: all the unit upper ideals have unit intersection by log-supermodularity, which must contain another root beyond the isolate; the maximum containing such a root is8 (fork root) or5 (other isolate). Then K>=40−8−1=31 and support<=44 directly.
+
+Otherwise c_B({s})=1; in particular B_s=1 because an additional contributing label would exceed one. Put b=c_B(F_B minus {s}), the lower endpoint in B's last block. By log-supermodularity b<=beta; if equality holds, no zero frontier joins s with another root (state §28 exact cross-ratio), so B factors as a strict binomial times a monic constant-one complement and the component is replaceable. In the remaining case b<beta. First row gives alpha+x beta=1. In the initial shifted-A block the middle coefficient is y+beta (B first coefficient1), hence y+beta<=1. In the two products with the last B block, the middle coefficients alpha+x b and y+b are therefore both strictly below one; these are positive-exponent visits distinct from the endpoint visits. Now U<=10, so K>=40−10−1+2=31 and again support<=44. All choices of s as an isolated B root are closed even with internal collisions or other min-weight roots. The fork-root atom mode is not proved excluded by this argument.
+
+### Frontier and matched checks
+
+The 16 binary forest tuples from saturated §64 are narrowed to **11**: three 2+5 and eight 3+4, with the stated additional isolated-atom exclusion. All prior triple exclusions remain; global D>=22 remains unchanged. No numerical complexity target or unrestricted intrinsic complexity theorem. Exact replay checks the five updated raw capacity maxima; 245 admissible formal unit-set pairs for anti3/two-chains give maximum endpoint unit count15; 52 closed upper masks of fork/isolate/isolate excluding {s} give max8. An independent small rational grid pair census (727,676 ordered pair visits,76 nearly-unit products) checks the mirror equality whenever its hypothesis holds. Symbolic proofs establish arbitrary-depth completeness, not the finite samples.
+
