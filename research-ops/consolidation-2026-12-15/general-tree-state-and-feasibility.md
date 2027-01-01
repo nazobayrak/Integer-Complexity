@@ -1727,3 +1727,33 @@ in the weak case. For strict defect inequality, replace >= by >, or allow equali
 For an accepted clipped cell h with r_h free coordinates, each free g_i=h_i+z_i, z_i>=0, and each other coordinate fixed. Put b_h=sum h_i. The number of its tuples with sum g_i<=H is exactly binom(H-b_h+r_h,r_h) for H>=b_h and zero otherwise (stars and bars). Summation over disjoint accepted cells yields an **exact polynomial in H for every H>=n(L+1)** (empty feasible set gives zero), of degree r and leading coefficient the number of accepted cells of maximal free dimension divided by r!, including r=0 finite. This is sharper than a mere order bound for parameter tuples and handles algebraic thresholds at equality. It also applies to any supplied positive multilinear template with the same declared-cost normalization, not only optimal low-defect pairs. Multiplicative collisions, alternative low-defect templates, and intrinsic representation savings can all change distinct integer counts; those must be independently controlled. In particular the Altman–Zelinsky intrinsic growth theorem is not reproduced simply by this tuple formula.
 
 **Controls.** 800 randomized positive multilinear coefficient/support templates (including full monomial), exact rational-exponent algebraic thresholds,32000 full-vs-clipped sign checks,7436 weak/strict free-direction checks and3240 exact tuple-count vs exhaustive stars-and-bars checks, maximal observed horizon21, no mismatches. Symbolic proof supplies the arbitrary-depth result. All comparisons and tests general, no fixed target.
+
+## 47. Polynomial support-sum dimension for positive read-once formulas (1 January 2027)
+
+**General arithmetic / literature synthesis audit.** At `9b5f41d362fa215bef64b72025da901fff6ede02` and replay `128e096a1d0038025d56335a79225c5dce6501cd`, checked THEORY.md, both topical indexes, state §§43–46, weighted normal-form growth and fixed-defect rank shells. Section44 shows NP-completeness of maximum free-direction dimension for arbitrary positive affine support arrays; §46 transfers its exact threshold criterion to low-defect representation parameters. [Altman's low-defect polynomial grammar](https://arxiv.org/abs/1603.06122) uses disjoint-variable products and f*x+c extensions, so the support hypergraph here is not arbitrary. Strict extension: a polynomial-time exact maximum support-weight DP for supplied positive read-once formulas, with explicit contrast to the general-array hardness. [Replay](../../code/read-once-support-sum-dp-replay.cjs), blob `57510a060d15472b6f38437d99b00eb5893626e9`. No fixed target or novel claim about published intrinsic complexity theorems.
+
+Let f be supplied as a positive read-once formula over distinct variables, positive integer constants, addition and multiplication, with variable sets disjoint between siblings (variables occur once in this formula, not just multilinearity of its collected polynomial). For any variable subset I put
+```
+W_f(I)=sum_(monomial supports S containing I) c_S,
+M_f(k)=max_(I subset Var(f), |I|=k) W_f(I).
+```
+All coefficients after collection are nonnegative; missing monomials contribute zero. Then compute the entire M-array and a maximizing subset for every attainable k without expanding the polynomial:
+
+- Constant c: M(0)=c.
+- Variable x: M(0)=M(1)=1.
+- Product of disjoint-variable formulas f,g: M_fg(k)=max_(i+j=k) M_f(i) M_g(j), with i,j in the corresponding variable-count ranges.
+- Sum f+g with disjoint variable sets: M(0)=M_f(0)+M_g(0). For k>0, M(k)=max(M_f(k),M_g(k),0), omitting out-of-range entries. When k exceeds both child variable counts, choose any k-subset meeting both and the value is zero.
+
+Proof: for a product, a support contains I exactly when its factors contain I's separate restrictions, and the weighted coefficient sum factors. A sum has only monomials from one child, so any nonempty I meeting both contributes zero; a nonempty I contained in one contributes only that child's W. The empty set counts all monomial weight including collected constants, so addition is exact even when both child constants overlap. At every product maximize using disjoint child witnesses; at sums select the winning child or any mixed zero-weight subset. This proves the recurrence and constructive maximizers by structural induction.
+
+For a low-defect extension h=f x+c (fresh x), it simplifies to
+```
+M_h(0)=M_f(0)+c; M_h(k)=M_f(k−1), 1<=k<=n+1.
+```
+Indeed W is monotone under shrinking I, so among the two options for nonempty I an optimal set can include x. This specializes directly to the published low-defect pair grammar without enumerating coefficient supports.
+
+For a supplied formula of size s and n variable leaves, the DP costs O(sn+n²) arithmetic operations and polynomial space, including backpointers. In the convolution total, the n_f n_g cross term at each product counts distinct variable pairs with that lowest common ancestor, so the sum is <=binom(n,2); the linear and constant terms sum to O(sn). All entries are <=f(1,...,1), whose bit length is bounded by the sum of input constant bit lengths plus the number of addition nodes (for positive integers a+b<=2ab). Hence this is polynomial bit complexity for exact encoded integer coefficients.
+
+In the representation-defect or normalized reciprocal threshold setting of §§44,46, the greatest feasible free direction dimension is the largest k with M_f(k)>=tau in the corresponding unnormalized coefficient scale. For strict threshold use M_f(k)>tau, or equality with M_f(k)<f(1), because then some positive term is deleted at any maximizing support restriction and the finite-gap contribution is strictly positive. If equality equals f(1), no finite gap setting can strictly exceed it. Algebraic thresholds of rational representation defect are compared exactly as in §46. Thus the CLIQUE hardness for general support arrays does **not** apply to this explicit read-once tree representation: its free-dimension decision and witness construction are polynomial-time. This does not solve collisions between distinct parameter tuples, overlapping-variable formulas, finding an optimal read-once representation from an expanded polynomial, or intrinsic integer complexity.
+
+**Exact controls.** 2000 supplied random positive read-once formulas (1000 low-defect,1000 ordinary disjoint-variable formulas) through ten variables. Compare DP against full polynomial expansion and independent subset zeta sums, with direct random support-weight checks:421308 exhaustive subset comparisons,13112 checked constructive maximizer witnesses,24000 weak/strict threshold decisions, no mismatch. This gives a concrete tractable structural subclass at the previously proved general-array complexity boundary.
