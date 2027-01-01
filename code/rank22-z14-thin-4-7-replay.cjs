@@ -1,0 +1,4 @@
+/* Extend the pinned z<=14 thin scalar table from m2/3 to m4..7. */
+const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),crypto=require("node:crypto");
+let b=fs.readFileSync(path.join(__dirname,"rank21-planar-thin-replay.cjs"));if(crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex")!=="c039af5d74cc4eb8f236e84c6f6995911eaba57c")throw Error("dependency mismatch");
+let s=b.toString("utf8").replace("for(let m=2;m<=3;m++){","for(let m=4;m<=7;m++){").replace("d/h-1>=2&&d/h-1<=3","d/h-1>=4&&d/h-1<=7");let out=[];vm.runInNewContext(s,{console:{log:x=>out.push(x)}});let r=JSON.parse(out.at(-1));if(String(r.lowCnt)!=="26240,20,14,0"||r.rows.length!==7||String(r.highCnt)!=="25781,29598,0,0"||r.modularRows.some(x=>x.counts.at(-1)!==0))throw Error("unexpected result");console.log(JSON.stringify(r,null,2));
