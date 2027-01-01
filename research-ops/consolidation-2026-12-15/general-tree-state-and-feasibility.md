@@ -2202,3 +2202,90 @@ for(let d=1;d<=13;d++)for(let mask=0;mask<1<<Math.max(d-2,0);mask++){
 }
 if(checked!==50516)throw Error("control count");
 ```
+
+
+## 57. Newton-lattice gap obstruction and a strict support-only screening extension (1 January 2027)
+
+**Literature synthesis / existing-idea audit at `db6c07360baa2a6fffd164542d0c9e5bf26e30af`.** Checked THEORY.md, both indexes, this packet §§28–30,55–56, reciprocal frontier §§97,108,116–120, saturated forest §64, canonical asymptotic §§16.3,17.8,17.13,17.27,17.159,165, fixed-defect-rank-shells, ranked-residue-window-counting, sparse-digit-chambers-and-cube-rigidity and structural-divisibility-and-reconstruction. The complementary-degree multiplier bound and shifted support compatibility (§§17.8,27), exact Newton grid (§17.159) and endpoint-prefix reserve (§56 herein) are prior. None of those states the following interior-gap Newton-lattice obstruction. **Strict extension:** a coefficient-arithmetic necessary gap condition that is strictly stronger than exact support-sum feasibility, with a one-line refinement to the intrinsic normalized lower recurrence and an infinite root-deletion family. No fixed numerical exponent or unrestricted intrinsic bound.
+
+### Primary-source comparison and scope
+
+- Luca Ghidelli, [Progress on the unfair 0–1-polynomials conjecture using linear recurrences and numerical analysis](https://arxiv.org/abs/2209.09843), 2022, studies factorizations of integral 0–1 outputs into nonnegative real monic factors; his demonstrated trinomial family has unit constant. This is not our fractional-constant output problem.
+- Emina Hasanbegović, [Structural Results on the Unfair 0–1 Polynomial Conjecture](https://arxiv.org/html/2611.14596v1), 2026 preprint, §4 Theorem 4 and Lemma 5, examines separated coefficient blocks with a sufficient separation condition for fairness when a smaller block is fair. The positive-support splitting observation behind the large-gap argument is useful here. The paper treats unit-coefficient outputs and does not give the fractional-prime valuation inequality below. We use only the stated source context, not a claim to solve its conjecture.
+- The repository's existing canonical §17.159 proves denominator-depth/degree homothety for an almost-unit product. The following result uses that theorem on a *truncated suffix and its spill*, rather than using unrestricted real fairness or transferring arbitrary declared-weight costs to integer complexity.
+
+### Exact gap rule, including near-maximal gaps
+
+Let H=A B be a monic rational polynomial product with positive constants, nonnegative coefficients throughout, all nonconstant coefficients of H integral, and a prime p with v_p(H_0)=-d<0. For the intended normalized setting every positive nonconstant coefficient of H is one. Let D=deg H, e=deg B>0, and A nonconstant. Set rho=d/D. As in canonical §17.159, for every nonzero coefficient of A or B,
+```
+v_p(A_i) >= -rho(D-e)+rho i,
+v_p(B_i) >= -rho e+rho i,
+v_p(B_0)=-rho e, v_p(A_0)=-rho(D-e).
+```
+Here rho e and rho(D-e) are positive integers. Indeed the weighted valuation v_p(c_i)−rho i of H has minimum −d at both endpoints and at no positive interior integral coefficient; weighted polynomial valuations add, so every factor must attain its minimum at both endpoints (compare the constants and the monic tops). Define the integer lattice step ell such that rho n is integral iff ell divides n; equivalently ell=e/gcd(e,rho e), and ell divides D and e.
+
+Suppose a<b are two integral exponents with **no A support strictly between them**. They may be consecutive occupied positions of A; alternatively take any consecutive occupied positions of H, since positive constants and positivity give supp A subset supp H. Let g=b−a>0 and require b<=D and b>0. Then necessarily
+```
+there exists a multiple of ell in [b,a+e],
+equivalently   g + ((-b) mod ell) <= e.                     (1)
+```
+This includes the **gap cannot exceed e** rule and, at equality g=e, requires ell|a and ell|b. It is stronger for near-maximal gaps, not just equality gaps.
+
+Proof: split A=A_lo+X^b A_hi, with deg A_lo<=a and A_hi possibly zero. Also split H=V+X^b W at degree b, with V all degrees below b and W monic integral because b>0. The suffix W has the exact identity
+```
+W=A_hi B+Q,   Q = X^(-b) (A_lo B)_{>=b},   deg Q<=e-g.       (2)
+```
+If A_hi=0, then W=Q, so D−b<=e−g; the lattice point D belongs to [b,a+e]. Otherwise choose the least t>=0 such that the coefficient A_(b+t) attains its original Newton line:
+```
+v_p(A_(b+t)) = -rho(D-e)+rho(b+t).
+```
+Such t exists because the leading monic coefficient attains the line. In particular ell|(b+t). The coefficient of A_hi B at t has a unique lowest-valuation term A_(b+t)B_0: every contribution using an earlier A_hi coefficient is strictly above its weighted Newton line, and all B coefficients are on or above theirs. The valuation of that unique lowest term is −rho(D−b−t)<0 since t<=D−b−e and rho e>0. Thus it cannot be cancelled by the integral coefficient W_t in (2). It follows that Q_t is nonzero, with precisely that negative valuation, and t<=e−g. Hence b+t belongs to the displayed interval, proving (1). No analytic root estimate, nonnegative real fairness hypothesis or heuristic counting is needed. The proof gives a mandatory coefficient certificate for the spill, not simply a support heuristic.
+
+A simpler integrality-only specialization follows without any prime valuations: if e<g, Q vanishes, so W=A_hi B; monic rational factors of a monic integer polynomial are integral. Any nonintegral monic B is therefore impossible. The Newton argument sharpens this mechanism to (1). Several factors can be grouped into A,B; every proposed nonconstant normalized child B gives the same test. For output support gaps it suffices to use the least child degree e, since the lattice step comes from the common slope and the interval only grows with e. The stronger version can also be applied separately to gaps internal to a supplied factor A. For multivariate positive products, apply to an integral positive-direction projection with unique monic top and unique origin (interior collisions are harmless since the nonconstant output coefficients remain integral); this is a directional screen and does not claim all projections suffice for factor realizability.
+
+### Gap-congruence filter for the normalized lower recurrence
+
+For a unit support S with D=max S and a potential genuinely fractional monic split of complementary degrees j,D−j, let g0=gcd(j,D−j). As in canonical §17.8 the denominator depths are k(j/g0,(D−j)/g0) with k>=1. Thus rho=k/g0, ell=g0/gcd(k,g0), and e=min(j,D−j). For *every* consecutive support gap a<b of S require
+```
+g0/gcd(k,g0) has a multiple in [b,a+e].
+```
+Equivalently no fractional split of that degree pair if max gap>e; if a gap equals e, require g0|ka (equivalently g0|kb). Over such equal gaps this enforces k divisible by lcm(g0/gcd(g0,a)), with the near-maximal intervals providing additional exact residue restrictions. Feasibility depends only on gcd(k,g0), hence may be tested over its finitely many divisors, then combined with the prior replaceable-class restrictions, actual scalar bounds and shifted support propagation. In the canonical §§17.8,27 lower recurrence replace F by its minimum over these further-filtered depth candidates; an empty set contributes infinity. The same inductive proof gives a valid stable and ordinary normalized lower bound. This theorem concerns the fractional root branch only; an integral direct product is not to be rejected by this fractional valuation screen.
+
+### Strict comparison and an unbounded exact root-deletion family
+
+For r>=5 define S_r=[0,r+1] union [2r+1,4r] (integer intervals). Degree 4r, cardinality3r+2, unique large gap from r+1 to2r+1 has length r. The complementary candidate j=r and 3r passes even **complete** support-sum compatibility with common first position1:
+```
+A_supp={0,1,2r+1,3r}, B_supp=[0,r], A_supp+B_supp=S_r.
+```
+Thus mandatory shifted support and a full exact support-only solve cannot exclude this pair. In the denominator multiplier model g0=r. By (1), the gap interval at e=r is the singleton {2r+1}; since gcd(r,2r+1)=1, k must be a multiple of r. This turns a bounded degree-ratio candidate into an unbounded depth constraint. For example r=13 yields k>=13, whereas the elementary complementary ratio alone is1:3. Passing support compatibility is not proof of a fractional coefficient realization. No claim that every older coefficient test individually passes.
+
+For the infinite progression r=5 mod140, r>=5, this yields an exact root equation in the repository's ordinary/stable normalized intercepts G,G_st. Every complementary smaller degree j is at most r+1, because S_r has no occupied positions in (r+1,2r+1). For j<r the gap eliminates fractional splitting. At j=r (1) gives k>=r, hence the prior nonreplaceable fractional-root cost lower bound 5+3 max(h_1,h_2)>=5+9r. For j=r+1 the complementary gcd is gcd(4r,r+1)=2, so the same bound gives >=5+3(3r−1)/2. Both exceed the trivial direct upper bound |S_r|−1=3r+1. Thus no improving nonreplaceable fractional product is possible.
+
+Integral direct roots are impossible as well. Suppose S_r is a direct sum of nontrivial supports A,B with smaller degree e<=r+1. Let A_lo be its positions at most r+1 and A_hi those at least 2r+1. Both products A_lo+B and A_hi+B have unique representations and are disjoint; the first can spill into the high block at no more than t=max(0,e−r+1)<=2 positions (write t for the actual count). The full low block has r+2 positions, and the high block has2r. Consequently |B|>=2 divides both r+2+t and 2r−t. Their gcd equals gcd(r+2,4) for t0, gcd(r+3,7) for t1, or gcd(r+4,10) for t2. Each is1 when r=5 mod140. Contradiction.
+
+The normalized root decomposition of canonical §§16.3,17.8,27 then gives, writing S'_r=normalize(S_r without 0)=[0,r] union [2r,4r−1],
+```
+G(P_(S_r))    = 1+G(P_(S'_r)),
+G_st(P_(S_r)) = 1+G_st(P_(S'_r)).
+```
+The upper inequalities are immediate constant addition; any possible replaceable fractional root costs at least R_direct(S_r)=1+R_direct(S'_r), because no direct product root exists. Nonreplaceable fractional roots were excluded at cost below the crude direct upper bound. The remaining alternative deletes the constant at cost at least one. This is an exact general root-deletion equality, not an assertion of a closed-form value for the suffix intercept, and not inferred solely from support geometry. It applies beyond every fixed finite support-size range.
+
+### Exact controls
+
+Enumerated 2,429,428 pairs of rational monic ternary-grid polynomials for (h_A,h_B,e_A,e_B) in {(1,1,1,1),(1,2,1,2),(1,2,2,4),(1,2,3,6),(2,2,2,2),(2,2,3,3),(2,2,4,4),(2,2,6,6),(2,3,2,3)}. Constants run over all reduced nonzero numerators below 3^h, and each positive nonleading numerator independently runs over multiples of 3^ceil(h i/e) in [0,3^h]. Keep only exact all-unit positive product coefficients. All32 actual products passed210 support/factor-gap checks, including186 equality-gap checks and128 within the nontrivial short-offset range ell−1;140 nonempty-suffix certificates matched the necessary individual spill valuation. The general proof, not these finite samples, establishes the gap law.
+
+```javascript
+let cases=[[1,1,1,1],[1,2,1,2],[1,2,2,4],[1,2,3,6],[2,2,2,2],[2,2,3,3],[2,2,4,4],[2,2,6,6],[2,3,2,3]];
+let P=[1,3,9,27,81,243,729],tested=0,valid=0,checks=0,certs=0,near=0,equality=0;
+function polys(h,e){let out=[],a=new Array(e+1);a[e]=P[h];function rec(i){if(i===e){out.push(a.slice());return}let step=i===0?1:P[Math.ceil(h*i/e)];for(let x=i===0?1:0;x<=(i===0?P[h]-1:P[h]);x+=step){if(i===0&&x%3===0)continue;a[i]=x;rec(i+1)}}rec(0);return out}
+function v3(x){if(!x)return 100;let v=0;while(x%3===0){x/=3;v++}return v}
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a}
+function gaps(S){let t=S.map((x,i)=>x?i:-1).filter(i=>i>=0);return t.slice(1).map((b,i)=>[t[i],b])}
+for(let [h,g,e,f]of cases){let as=polys(h,e),bs=polys(g,f),d=e+f,den=P[h+g],l=e/gcd(e,h);
+for(let A of as)for(let B of bs){tested++;let H=new Array(d+1).fill(0);for(let i=0;i<=e;i++)for(let j=0;j<=f;j++)H[i+j]+=A[i]*B[j];if(H.slice(1).some(x=>x!==0&&x!==den))continue;valid++;
+ for(let [AA,BB,hh,ee,ff]of [[A,B,h,e,f],[B,A,g,f,e]])for(let G of [gaps(H),gaps(AA)])for(let [a,b]of G){checks++;let delta=ff-(b-a),off=(l-b%l)%l;if(delta<off)throw Error("gap inequality");if(delta<l-1)near++;if(delta===0)equality++;
+  if(b>ee){if(d-b>delta)throw Error("absent suffix");continue}
+  let j=b;while(j<=ee&&(!AA[j]||v3(AA[j])*ee!==hh*j))j++;if(j>ee||j-b>delta)throw Error("missing Newton point");let q=0;for(let i=0;i<b;i++){let k=j-i;if(k>=0&&k<=ff)q+=AA[i]*BB[k]}if(!q||v3(q)*ee!==hh*j)throw Error("spill valuation");certs++;
+ }}}
+if([tested,valid,checks,certs,near,equality].join(",")!=="2429428,32,210,140,128,186")throw Error("count mismatch");
+```
