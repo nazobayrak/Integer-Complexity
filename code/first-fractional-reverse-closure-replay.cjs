@@ -7,7 +7,7 @@ const omit=p=>{let top=(1<<p.length)-1;return ideals(p).map(m=>top^m).filter(Boo
 const closed=U=>{let S=new Set(U);for(let a of U)for(let b of U)if(!S.has(a&b)||!S.has(a|b))return false;return true};
 const plus=(a,b)=>a.map((x,i)=>x+b[i]),minus=(a,b)=>a.map((x,i)=>x-b[i]);
 let stats={inputShapes:0,inputModes:0,inputBranches:0,fractionBranches:0,signReject:0,zeroReject:0,minimumReject:0,pairedReject:0,capReject:0,unitReject:0,prefixOnlyReject:0,prefixDeficientChecks:0,closureRows:0,closureBranches:0,closureReject:0,closurePosReject:0,closureCapReject:0,prefixUnitForbid:0,extraPrefixLabels:0,rawVisits:0,rawMasks:0,retainedBranches:0};
-function screen(A,B,R,S,leaf,U,V){
+function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[]){
  const a=A.length,b=B.length,dim=a+b+1,z=Array(dim).fill(0),basis=i=>z.map((_,j)=>i===j?1:0);
  let wa=Array.from({length:a},(_,i)=>R>>i&1?basis(0):basis(i+1)),wb=Array.from({length:b},(_,i)=>S>>i&1?basis(0):basis(a+i+1));
  const sum=(W,m)=>W.reduce((v,w,i)=>m>>i&1?plus(v,w):v,z);
@@ -17,6 +17,7 @@ function screen(A,B,R,S,leaf,U,V){
  if(row.some(x=>x)&&(!row.some(x=>x>0)||!row.some(x=>x<0))){stats.signReject++;return 0;}
  function project(row){let pivot=row.findIndex(x=>x!==0);if(pivot<0)return; if(row[pivot]<0)row=row.map(x=>-x);let proj=w=>w.map((x,i)=>row[pivot]*x-w[pivot]*row[i]);wa=wa.map(proj);wb=wb.map(proj);s=proj(s);deltaA=proj(deltaA);}
  project(row);
+ for(let r of more){let W=r.side==='A'?wa:wb,extra=minus(sum(W,r.m),sum(W,r.n));if(extra.some(x=>x)&&(!extra.some(x=>x>0)||!extra.some(x=>x<0))){stats.signReject++;return 0;}project(extra);}
  let ia=ideals(A),ib=ideals(B),ta=ia.length-1,tb=ib.length-1;
  const prefA=ia.map((m,i)=>i).filter(i=>{let w=((1<<a)-1)^ia[i];return w!==U&&(w&U)===w});
  const prefB=ib.map((m,i)=>i).filter(i=>{let w=((1<<b)-1)^ib[i];return w!==V&&(w&V)===w});
@@ -53,7 +54,7 @@ function screen(A,B,R,S,leaf,U,V){
  let N=F.size;if(N<=44){stats.capReject++;return N}
  let single=[...F.values()].filter(x=>x===1).length;
  // Fractional first tail forbids a raw unit at every known projection of its factor label.
- let eligibleA=ia.map((_,i)=>i).filter(i=>topA-LA[i]!==d),eligibleB=ib.map((_,i)=>i).filter(i=>topB-LB[i]!==d);
+ let eligibleA=ia.map((_,i)=>i).filter(i=>topA-LA[i]!==d&&(!forbidA||!forbidA.has(ia[i]))),eligibleB=ib.map((_,i)=>i).filter(i=>topB-LB[i]!==d&&(!forbidB||!forbidB.has(ib[i])));
  let ea=eligibleA.length,eb=eligibleB.length;eligibleA=eligibleA.filter(i=>prefB.every(j=>uniqA.get(LA[i]+LB[j])===i));eligibleB=eligibleB.filter(j=>prefA.every(i=>uniqB.get(LA[i]+LB[j])===j));stats.prefixUnitForbid+=ea+eb-eligibleA.length-eligibleB.length;
  if(!eligibleA.includes(ta)||!eligibleB.includes(tb)){stats.unitReject++;return 0;}
  let good=ia.map((_,i)=>ib.map((_,j)=>F.get(LA[i]+LB[j])===1)),best=0,capBest=0,seen=new Set;
@@ -98,4 +99,4 @@ for(let [shape,data] of Object.entries(prior.atlas)){
 const menu=[0,2,3,4,6],arr=[];for(let a of menu)for(let b of menu)for(let c of menu)if([a,b,c].some(x=>x>0&&x<6))arr.push([6,a,b,c]);
 let prefixControls=0,prefixAccepted=0,firstDepthChecks=0;for(let A of arr)for(let B of arr){prefixControls++;let da=A.findIndex(x=>x>0&&x<6),db=B.findIndex(x=>x>0&&x<6),d=Math.min(da,db),H=[];for(let i=0;i<=d;i++){let v=0;for(let j=0;j<=i;j++)v+=A[j]*B[i-j];H.push(v)}if(H.some(x=>x!==0&&x!==36))continue;prefixAccepted++;if(da!==db||A[d]+B[d]!==6||H[d]!==36)throw Error('first fractional mismatch');for(let j=1;j<d;j++){if(A[j]*B[d-j]!==0)throw Error('first fractional cross');firstDepthChecks++;}}
 const out={stats,result,atlas,controls:{prefixControls,prefixAccepted,firstDepthChecks}};
-if(typeof module!=='undefined')console.log(JSON.stringify(out));
+if(typeof module!=='undefined'){module.exports={result:out,screen};if(typeof require!=='function'||require.main===module)console.log(JSON.stringify(out));}

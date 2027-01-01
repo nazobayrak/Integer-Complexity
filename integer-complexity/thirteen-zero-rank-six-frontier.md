@@ -6438,3 +6438,57 @@ k = j floor(f/δ) <= j f/δ <= λf=k.
 Hence δ divides both e and f, λδ=j, and h,k are the respective integer multiples of j. Otherwise there is a second *actual shared reverse tail deficit* strictly greater than δ at another essential index, with the synchronized depth and residue condition above. This gives an exact disjunctive structural obligation to add to the current shape atlas: either a single-generator degree-lattice mode, or an additional shared upper-set equality and prime-depth record. No further equality of uncollected supports is assumed. If the geometry is already known one may reject a candidate λ when the semigroup of its shared reverse deficits lying at integer λ depth cannot reach the required endpoint degrees (relaxing true essential depths to their slope caps is safe). This is stronger information than merely sharing the first fractional tail; it does not yet close the current 55-shape,276-mode frontier.
 
 **Exact replay:** [reverse denominator envelope](../code/reverse-denominator-essential-generator-replay.cjs). 2,000 arbitrary signed prime-rational factor pairs reconstructed from integral prefixes by independent formal convolution,74,432 envelope comparisons and2,319 synchronized essential residue checks;1,727 positive canonical progression controls verify their one-generator slope case. A further1,000 arbitrary generator-price lists give1,307 indispensable-generator removal controls and23 essential positions that are not new slope maxima. All exact arithmetic. The proof covers arbitrary lengths, prime and depths; the finite tests are controls, not fixed numerical integer-complexity searches. The established D>=23 barrier is unchanged.
+
+## 149. Omitted-frontier strictness propagation and compulsory internal collision branches (1 January 2027 UTC)
+
+**Bounds / cross-lane synthesis and existing-idea audit at `408cae206006f2a18319d746aece761b76c84a79`.** Checked THEORY.md, both indexes, canonical asymptotic §§17.130,159,165,168, saturated §§42,53,64, state §§28,64,67,69, this packet §§123,132,145–148, and pinned [opposing-degree/child-unit](../code/opposing-degree-mirror-child-unit-replay.cjs), [formal coefficient state](../code/formal-coefficient-ranked-state-replay.cjs), [first fractional quotient](../code/first-fractional-reverse-closure-replay.cjs) replays (prior blobs `b3b7fd088152b16c4c7906efae4c02153c926c8c`, `b5578082dd8638b444f8cde66931151f99338769`, `169c23b63f521239ce2e14aefafbb3958390a148`). State §28 gives the exact laminar coefficient formula; §132 propagates a strict unary-child marginal for the two-chain/isolate special case, and §147 gives integral reverse prefix positions and a collected-unit closure. Strict synthesis: exact omitted-upper-set marginal factorization into boundary sibling groups, a uniform strictness propagation criterion for arbitrary forest shapes, and mandatory internal collisions at smaller strict raw omissions when their collected prefix coefficient is unit. This extends the unary marginal theorem to all upper sets and provides a finite new rank-seven branch sieve. No fixed target.
+
+### Exact omitted-marginal formula
+
+Work first in the positive arbitrary-real-primitive forest grammar of state §28. Write F for the full positive skeleton, c(I)>0 for each order ideal's formal coefficient after zero integration, with c(F)=1. The coefficient cap c(I)<=1 is an additional assumption when using strictness conclusions. Absorb singleton zero frontiers into positive marginal factors k_i; keep the nonsingleton laminar frontier clusters C within each sibling group with strengths λ_C>1. The prior formula is
+```
+c(I) = product_(i notin I) k_i * product_(C disjoint I) λ_C.
+```
+For any upper set U of the positive forest set d_U=c(F\U). Take an ideal I disjoint from U for which I∪U remains an ideal. Exact cancellation gives
+```
+c(I)/c(I∪U)
+ = d_U * product_(C intersects U, C intersects F\U, C disjoint I) λ_C,
+d_U = product_(i in U) k_i * product_(C subset U) λ_C.
+```
+In particular the ratio is >=d_U. The extra factors are precisely crossing sibling frontiers not already hit by the fixed ideal I; dropping them without a condition would be unsound. If the hierarchy is supplied, equality is equivalent to I hitting every crossing cluster.
+
+For a coefficient-independent sufficient condition, let B(U) be the minimal vertices of the upper set (its omitted boundary). Require I to contain every parent of B(U) other than the virtual forest root, and every sibling of a boundary vertex outside U. Every crossing sibling frontier contains some such external sibling, because a parent already in U has all descendants in U. Thus all crossing frontiers are hit, I∪U is an ideal, and
+```
+c(I)=d_U c(I∪U).
+```
+With the coefficient cap, if d_U<1 every such ideal I is strictly subunit. This is a raw coefficient statement valid independently of geometric label collection. When U is a descendant-subtree of a unary child it recovers the earlier scalar child-marginal argument, but it also handles partial sibling groups and arbitrary nested descendants.
+
+### Factorization by omitted boundary groups
+
+Partition B(U) by common parent, allowing the virtual root. For each boundary group let U_j be the disjoint union of the complete descendant subtrees of its vertices (including the vertices). The U_j partition U. Any sibling cluster contained in U belongs entirely to one U_j: either its parent is within a descendant subtree, or its vertices belong to the same omitted boundary group. Positive-vertex factors also partition. Consequently the exact omission coefficient factorizes:
+```
+d_U = product_j d_(U_j).
+```
+Each individual d_(U_j)<=1 by the cap and normalization. So whenever d_U<1 at least one group has d_(U_j)<1. Branching over which group is strict is complete (more than one may really be strict). For any chosen strict group, propagate its own broader raw mask using the external sibling and parent condition, in addition to that of the full U. In a reciprocal prime grid the reduced denominator depth of the raw d_U also adds over these groups, since each positive factor is <=1 with reduced prime-power denominator; no analogous equality for a later *collected* coefficient is asserted.
+
+### Transfer to first fractional reverse deficits
+
+In §147 choose a raw omitted upper set U in A whose deficit is the first fractional collected reverse position δ. Since the collected coefficient is <1 and all raw terms are positive, d_U<1. The same holds on B with omitted set V. Apply both propagation statements and branch over a strict boundary group U_i of U and V_j of V.
+
+If the chosen group U_i is a proper subset of U, its deficit is strictly smaller than δ. That *collected* reverse coefficient must be one by the first-fractional theorem, whereas its raw contribution d_(U_i) is strict. Thus there is necessarily another raw omitted upper set U' with the same deficit as U_i. The two omitted sets are incomparable (strict inclusion strictly increases a positive weight). When an isolated minimum forces δ<s, all such earlier sets are root-free as well. The same argument applies in B. This is a new internal collision disjunction associated with the selected boundary group, not only a generic count of deficient prefix visits. Add each proposed equality in the partial formal quotient before rerunning §147's exact collective unit closure, positivity and mask screens. If the selected strict group is the whole U, its deficit remains fractional and this extra collision requirement is **not** imposed.
+
+### Exact refinement of the retained univariate rank-seven atlas
+
+The new [frontier propagation replay](../code/omitted-frontier-strictness-replay.cjs) consumes the complete §147 atlas. For each selected strict omitted group it explicitly enumerates its forbidden raw units via the external sibling condition, then every incomparable alternate omitted set when required. No numerical exponent values are sampled. The prior quotient screen was factored into a callable interface accepting additional forbidden raw masks and necessary equality rows; its independent default execution is unchanged, reproducing the full earlier atlas and controls exactly. This reuses one equality/positivity implementation rather than copying or weakening it.
+
+Across §147's7,769 retained first-fractional branches there are10,043 strict-group choices, designating26,304 additional forbidden raw-mask positions (counted across choices). The selected smaller-group collision clauses produce27,806 concrete alternative branches including 11,064 exclusions. The surviving counts are conservative because the second-side unit cap still allows an available common-root-containing superset rather than asserting an actual coefficient realization.
+
+| partition | prior shapes / min modes | retained shapes / min modes | retained first-fractional branches |
+|---|---:|---:|---:|
+| 3+5 | 33 / 153 | 31 / 145 | 4,179 |
+| 4+4 | 22 / 123 | 20 / 114 | 3,030 |
+| total | 55 / 276 | 51 / 259 | 7,209 |
+
+There are8,452 surviving strict-group choices and16,742 finer internal-collision alternatives; all are printed with their source masks/equality choices for further exact propagation. The number of distinct shape obligations drops by four, and560 complete previous first-fractional branches are closed. These refinements preserve **all** feasible geometries: the strict group exists by exact product factorization, and its alternative omitted set exists by earlier integral coefficient plus strict raw contribution. No fixed exponent solving. D>=23 is unchanged; no weighted-to-intrinsic transfer without canonical extraction.
+
+**Independent exact controls.** 1,400 generated positive/zero raw forests with arbitrary rational primitives (including reciprocal-prime cases); compare direct formal coefficient expansion against34,283 omitted-boundary group products and91,845 saturated-sibling ratios. Among643 coefficient-capped forests,32,108 strict propagation checks pass;11,733 prime-grid reduced-depth addition checks match. All use exact rational arithmetic. The original §147 replay result is byte-equivalent as a structured JSON result before and after exporting its screen; the new optional constraints are exercised separately by the wrapper. The analytic ratio and partition proof is uniform beyond these finite fixtures.
