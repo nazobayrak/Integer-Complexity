@@ -87,6 +87,7 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
   addLoss=requiredB.length;
  }
  if(caps.twoEndpointProfile){let P=caps.twoEndpointProfile,e=sum(wa,(1<<a)-1);if(caps.twoFractionCase!=='endpoint')throw Error('endpoint profile');if(P.terms){specs=P.terms.filter(([k,j])=>k||j).map(([k,j])=>[k,j,1]);requiredB=specs.map(([k,j])=>plus(e.map(x=>checked(x*k)),deltaA.map(x=>checked(x*j))));}else{targetScale=P.D;specs=P.edge.map(j=>[0,j,targetScale]);requiredB=P.edge.map(j=>deltaA.map(x=>checked(x*j)));}addLoss=requiredB.length;}
+ if(caps.twoSoleProfile){if(caps.twoFractionCase!=='sole-smaller')throw Error('sole profile');let P=caps.twoSoleProfile;requiredB=P.edge.map(j=>deltaA.map(x=>checked(x*j)));specs=P.edge.map(j=>[0,j,1]);addLoss=requiredB.length;}
  if(caps.chainMixed&&requiredB.length){let epsMask=U===4?6:U===6?4:null;if(epsMask===null)throw Error('chain fractional position');let e=sum(wa,(1<<a)-1),f=sum(wb,(1<<b)-1),eps=sum(wa,epsMask),t=plus(eps,deltaA),df=minus(f,t);if(df.every(x=>x<=0)||minus(t,e).every(x=>x===0))return 0;
   let add=j=>{let w=plus(deltaA,eps.map(x=>checked(x*j)));requiredB.push(w.map(x=>checked(x*targetScale)));specs.push([0,targetScale,targetScale,epsMask,j*targetScale]);addLoss=Math.max(addLoss+1,requiredB.length);};add(1);
   let t2=plus(deltaA,eps.map(x=>checked(x*2))),p=minus(deltaA,eps.map(x=>checked(x*2))),q=minus(e,t2);if(p.every(x=>x>=0)&&p.some(x=>x>0)&&q.every(x=>x>=0)&&q.some(x=>x>0))add(2);

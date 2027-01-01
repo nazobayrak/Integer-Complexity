@@ -84,6 +84,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Larger tetranomial residual and mirror exclusion (§163)](integer-complexity/rank-seven-frontier-continuation.md#163-larger-tetranomial-residual-catalogue-and-reflected-sole-generator-exclusion-1-january-2027-utc): complete smaller-cofactor ternary catalogue forces reflection and closes six nested obligations.
 [Complete larger three-chain exclusion (§164)](integer-complexity/rank-seven-frontier-continuation.md#164-two-generator-smaller-cofactor-lift-and-complete-larger-three-chain-exclusion-1-january-2027-utc): linear primitive two-shift box, complete finite ternary geometry and common-edge obstructions exclude every larger orientation of the three-chain.
 [Dominated-middle endpoint catalogue (§165)](integer-complexity/rank-seven-frontier-continuation.md#165-dominated-middle-endpoint-stripes-and-complete-strictequal-residual-menus-1-january-2027-utc): exact mixed lower-residual stripes and two-generator edge box close all endpoint-essential profile witnesses; three alternate sole-smaller branches remain.
+[Smaller sole-generator catalogue (§166)](integer-complexity/rank-seven-frontier-continuation.md#166-smaller-sole-generator-tetranomial-catalogue-and-recursive-inverse-gap-bound-1-january-2027-utc): adjacent inverse-gap bounds and exact ternary residual menus close the alternate sole-smaller witnesses, leaving 4288 first-fractional obligations.
 
 | Question | Start with |
 |---|---|
