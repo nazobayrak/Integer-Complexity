@@ -4573,3 +4573,54 @@ positive first rows                      0
 All four slice totals and replay menu counts are asserted; the combined adapter was rerun on depths7–30 and matched the separate stage and residual runs. No pending row or guarded case. This excludes the entire E3/O2/O2/O3 group before geometry.
 
 At (15,7), active outer L5 now remains only in E1/O2/O3/O4 and E1/O3/O3/O3; active L3 with even>=3 and L4 still remain, as does (16,6). The global normalized-witness D>=22 bound is unchanged. No intrinsic C(n) or fixed dyadic claim.
+
+
+## 112. Exact high odd-three origin catalogue and complete fifteen-zero L5 E1/O3 cubed exclusion (1 January 2027 UTC)
+
+**Literal-one theory / existing-idea audit at `428ef6cbdddbe635b988be66b35a333861460fbb`.** Checked THEORY.md, both indexes, §§20,45–46,105,108–111 here, state §32's sharp raw count and parity caps, saturated-forest §§64–65,68,86 and the pinned earlier §46 adapter. Section46 uses a broad raw-five canonical digit menu for its lower oxidation allocation; §110 and §111 use high O2 selection. The strict extension supplies a much smaller actual odd-three raw-origin menu above the necessary constant floor, including a uniform high-band classification, and excludes the complete E1/O3/O3/O3 L5 allocation. [Exact replay](../code/rank22-four-factor-L5-E1-O3-replay.cjs), blob `0432a4b98ebea832fdf99cc8a466f6dc723f12b8`.
+
+For E1 and three O3 the value caps are 2/3 and three copies7/9, raw maxima2,5,5,5. Section46 gives lower bounds E1>=386/1323>2/9 and every O3>=145/399>1/3, and total reduced depth7<=d<=127. At least one O3 must exceed16/27, because if all three were at most x=16/27 then
+```
+e3 <= 2 x^2+x^3 =17920/19683<1.
+```
+
+### Exact useful odd-three origin lists
+
+By state §32 an odd child at at most three active zeros has either raw-three chain origin or raw-five origin (one primitive added to a product of two one-zero children). After factoring out the first reciprocal depth of each two-token child, every raw-five root is of form
+```
+alpha=3^(-j)+3^(-r)(1/3+3^(-u))(1/3+3^(-v)),
+j,u,v>=1, r>=0.
+```
+Allowing all such scales is a safe relaxation of any further hierarchy conditions; both child constants are strict, so the normalized factors are <=2/3.
+
+**High band alpha>16/27.** Raw-three chain necessarily has two first-thirds (otherwise <=5/9), giving 2/3+3^-h,h>=2. For a raw-five root, j>=2 gives alpha<=1/9+4/9=5/9, and r>=1 with j=1 gives <=1/3+4/27=13/27, both too small. Thus j=1,r=0 and the two-child product exceeds7/27. Each factor exceeds7/18 and so must be either2/3 or4/9 (next value <=10/27). Both4/9 are too small; at least one2/3. Raw-five high roots are therefore 7/9 and17/27. Combining, the high-band menu is exactly the conservative raw-three family 2/3+3^-h plus the one exceptional17/27. This replaces a high-depth digit search by O(d) possible values.
+
+**Residual band alpha>=145/399.** Raw-three origin must have a third, with arbitrary other two depths. For raw-five j=1 there is no last-depth cancellation: r+u+v>=2 is greater than primitive depth1, and the product numerator is coprime to3. Thus at reduced depth h enumerate u<=v, u+v<=h, r=h−u−v, with numerator 3^(h−1)+(3^(u−1)+1)(3^(v−1)+1). If j>=2 the product contribution must be at least145/399−1/9>2/9, so r=0. For j=2, dividing the required product by2/3 forces each factor above10/27 and excludes both4/9. This gives 5/9 or11/27. For j>=3 the required product exceeds8/27, forcing both normalized factors2/3, yielding 4/9+3^-j. Consequently the residual catalogue at each h consists of
+```
+3^(h−1)+3^(h−i)+1,              1<=i<=h
+3^(h−1)+(3^(u−1)+1)(3^(v−1)+1), 1<=u<=v, u+v<=h
+4*3^(h−2)+1,                    h>=2
+11,                             h=3
+```
+with exact reduced cap, parity, mass and lower-band checks. These are possible values from the relaxed raw menu; satisfying the list alone does not ensure an actual polynomial hierarchy. The finite replay independently enumerates unrestricted raw origin parameters (two independently scaled two-token children) for each h<=7, allowing unreduced depths h through h+2. At most two carries can shorten a raw-five word's trailing depth, because every ternary carry removes two raw tokens and each eliminated terminal level requires one such carry. The two origin lists match exactly in the band for every tested h. Symbolic classification is independent of this finite check.
+
+### Complete scalar exclusion
+
+Generate all outer reduced complements b of odd mass<=5 in §46's exact cap interval. For a=3^d−b select a dividing high-band O3 H, then the coprime E1 from the complete two-token menu. If several O3 are high, retain the greatest normalized one for the residual comparisons (the first stage conservatively enumerates all). For residual O3 product w use the equal-cap first-sum endpoint test §46 at U=7/9. The two remaining O3 may be oriented by smaller reduced depth h<=floor(residual depth/2), hence h<=63; generate the complete raw-origin catalogue for that selected factor. Impose O3<=H on both residual children, exact product and first-sum lower bounds, quotient cap, parity, digit mass and coprimality. The second residual factor uses only the conservative scalar cap, not a stronger origin assumption. Every actual tuple has one such maximal H, and one smaller-depth remaining O3 represented in the catalogue. The first-coefficient row is exactly §46's bounded modular solve.
+
+All six completed depth slices 7–32,33–50,51–70,71–90,91–110,111–127 reproduce the following census:
+```
+outer complements                  15851
+high O3 divisor visits               4595
+E1 divisor visits                    8451
+conditioned pair rows                3387
+distinct selected O3 words           2137
+eligible residual O3 tests         114517
+exact residual O3 divisors            765
+last cap/order passes                   2
+coprime first-sum passes                1
+positive first rows                     0
+```
+No pending rows; combined adapter independently rerun at depths7–32, with exact slice assertions and dense raw-origin controls. This closes the entire allocation before geometry.
+
+At (15,7), L5 now has only E1/O2/O3/O4; L3 even>=3, L4 and (16,6) remain. Global D>=22 unchanged. The exact constants and origin reductions are for the canonical normalized reciprocal witness, not unrestricted intrinsic integer complexity or fixed dyadic targets.
