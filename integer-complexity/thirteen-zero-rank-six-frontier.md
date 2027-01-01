@@ -4532,3 +4532,44 @@ d=23, b=66248903621:  u=(2,7,118099,16871), h=(1,2,11,9),y=(1,1,22143,4971)
 The first is exactly §46's already excluded row (reused); the second is new. Their cross sums at 2s are60314 and12179270309; the second-row scaled residuals 3^(d−1)−3 sum_(i<j)(a/(u_i u_j)) y_i y_j are −3795 and −5156751318, respectively. Both strictly negative, so no additional positive coefficients can repair either. All depth slices completed with zero pending second rows. The entire E1/O2/O2/O5 allocation is therefore excluded independent of further support geometry.
 
 Together with §108, L5 at (15,7) now has only E1/O2/O3/O4, E1/O3/O3/O3 and E3/O2/O2/O3 maximal groups. L3 even>=3 and L4 remain, as does (16,6). Global D>=22 unchanged; the scalar result is for the canonical normalized fractional improving-witness extraction, not an unrestricted intrinsic integer-complexity lower bound.
+
+
+## 111. Complete fifteen-zero L5 E3/O3 exclusion using unequal-cap conditioning (1 January 2027 UTC)
+
+**Literal-one synthesis / existing-idea audit at `c618e077acd47b4a6a46862fbdb2784714caa06c`.** Checked THEORY.md, both indexes, §§20,45–46,105,108–110 here, state §32 cap menus and saturated forest §§64–65,68,86. Section46 handles the smaller E3/O2/O2/O2 group; §110 establishes high-first selection for a different enlarged E1/O5 allocation. The strict extension closes all E3/O2/O2/O3 at outer L5,z<=15 using unequal-cap endpoint conditioning and a complete conservative even-three numerator menu. [Exact combined replay](../code/rank22-four-factor-L5-E3-O3-replay.cjs), blob `b1c4fc61d26e591abe8f8ab9d331c6ecc43a10f7`, with §46 source pin.
+
+The maximal raw caps for E3,O2,O2,O3 are 4,3,3,5, value caps 8/9,7/9,7/9,7/9. Section46 yields d<=floor((4*3*3*5+4)/2)=92 and d>=7, and lower bounds E3>=386/1323 and O2>=337/1449>5/27. If both O2 constants were <=37/81,
+```
+e3(8/9,37/81,37/81,7/9)=19277/19683<1,
+```
+so the high-first variant of §110 suffices. Enumerate the same exact outer digit complements, orient the high O2 as H, and choose a coprime dividing other O2 O<=H. Let the residual product w=C D where C is E3 and D is O3. Necessarily w<=56/81.
+
+For unequal caps U=8/9,V=7/9, hold H,O,w fixed. Since CD=w and 0<C<=U,0<D<=V, the admissible interval is w/V<=C<=U. The first-sum
+```
+e3=H O (C+D)+(H+O) w
+```
+has maximum at an endpoint of that interval, by convexity of C+w/C. Therefore reject whenever both H O(U+w/U)+(H+O)w and H O(V+w/V)+(H+O)w are <1. This unequal-cap extension of §46's equal-cap test is exact on the relaxed interval; no irrational operations enter the replay. It leaves only 2,705 pair records.
+
+### Complete residual E3 menu
+
+Any even-three normalized numerator is a reduced ternary word of even mass2 or4 (canonical mass <=raw4). Given the necessary value lower bound 386/1323>22/81, a word without any first-third token must have at least two ninths and two twenty-sevenths, hence is exactly 8/27. Indeed the next largest such word is at most 2/9+1/27+1/81=22/81, or lower if there are fewer than two ninths. In the other cases a first-third is present and a last-depth token is present by reduction. Thus enumerate first-third plus last token at depth h for mass2, or first-third plus last token and two arbitrary intermediate tokens for mass4, checking actual canonical digit mass, reduced denominator, parity and cap. Include h=1 mass2 and 8/27 explicitly. This is a complete conservative value-menu without requiring raw-origin realization. The replay builds 125,492 distinct words across h1–90 and independently checks equality with direct dense numerator enumeration at every h<=7.
+
+For each retained O2 pair, apply both
+```
+C >= (1-H O V)/(H O+H V+O V),   C >= w/V,
+```
+then exact divisor test and compute D's numerator/depth. Check its conservative odd-three mass5/cap, pairwise coprimality, and exact first-sum inequality; use the same unique bounded modular first-coefficient row §46. The E3 menu bound h<=90 exceeds every possible residual depth, so no candidate is omitted. Direct all-depth census over four disjoint completed slices:
+```
+outer complements                  129730
+high O2 divisor visits               60322
+second O2 divisor visits             37599
+conditioned pair rows                 2705
+eligible E3 divisor tests           273161
+exact E3 divisors                      974
+last O3 cap passes                       7
+coprime first-sum passes                 6
+positive first rows                      0
+```
+All four slice totals and replay menu counts are asserted; the combined adapter was rerun on depths7–30 and matched the separate stage and residual runs. No pending row or guarded case. This excludes the entire E3/O2/O2/O3 group before geometry.
+
+At (15,7), active outer L5 now remains only in E1/O2/O3/O4 and E1/O3/O3/O3; active L3 with even>=3 and L4 still remain, as does (16,6). The global normalized-witness D>=22 bound is unchanged. No intrinsic C(n) or fixed dyadic claim.
