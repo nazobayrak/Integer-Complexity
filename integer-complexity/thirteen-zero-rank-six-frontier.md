@@ -2451,3 +2451,36 @@ cap/sum28; first5; second0.
 Every high profile gone without high factorization. Thus E7/O4 completely closed.
 
 **Frontier.** Combining §36 low closure and this section, only E5/O6 and E6/O5 high-depth groups remain at L3. Their respective high complement visits are326 and756, overlapping; L2 remains. D>=20 unchanged.
+
+
+## 38. Complete L3 binary exclusion with independently verified high factor certificates (1 January 2027 UTC)
+
+**Literature synthesis / existing-idea audit at `dcaf27afa070550bd3f3b9a96470b00b3d385d97`.** Checked THEORY.md, both topical indexes, §§1–37 here, saturated forest §§71–72,80–82, state/feasibility §§32–36, and the newly committed [factor and Pocklington replay data](../code/rank20-l3-high-factor-certificates.json). Prior §36 proves low d<=52 and recursively refined high mass envelopes; §37 excludes E4/O7 and E7/O4. Only E5/O6 and E6/O5 at high d remained. The strict extension finishes both with every prime factor independently certified, rather than a bounded factorization failure being treated as a rejection. This is general symbolic witness enumeration, not a dyadic or fixed exponent verification.
+
+### High complement census and certified decomposition
+
+Apply the exact §36 product interval, raw/canonical capacity and first-sum prepass, including its recursively refined O/E mass envelopes. The union of remaining high E5/O6 and E6/O5 groups consists of **796 distinct complement numerators**, including overlaps. Each d, b, a=3^d-b, compatible canonical-mass/group types, and complete prime factorization is in the accompanying JSON. It also records the exact refined menus and small-prime threshold.
+
+Factor candidate hints for the pure two-third complement family were derived from [Cunningham Project November 29, 2026 main tables](https://homes.cerias.purdue.edu/~ssw/cun/pmain1126a.txt), 3-minus and 3-plus tables; additionally trial division, gcd against proper exponent-divisor differences for 3^(d-1)-1, and bounded Pollard rho found exact factors. Every division was checked and all factors multiply back to a. No table prime label or probable-prime test above its proved threshold was accepted as certification. [Sorenson and Webster, Strong pseudoprimes to twelve prime bases](https://arxiv.org/abs/1509.00864) establish the first-thirteen-base threshold 3317044064679887385961981. For larger factors use Pocklington with fully factored F | n-1, F^2>n. For each distinct prime q|F the JSON supplies witness a_q with
+```
+a_q^(n-1) ≡ 1 mod n,
+gcd(a_q^((n-1)/q)-1,n)=1.
+```
+Indeed for any prime p|n these imply q-adic valuation of the multiplicative order of a_q mod p is the whole valuation of n-1 at q, so F divides p-1. Since p>F>sqrt(n), n cannot be composite. The q certificates are recursively smaller, terminating with the proved small-prime threshold. An independent full replay verified every product, all certificate dependencies, F | n-1, F^2>n and both modular conditions for each q. Total **102 Pocklington certificates, 2,115 distinct verified prime values** including small factors and recursive dependencies. First bounded pass completed666 factorizations; second completed114 additional; stronger bounded factorization completed the remaining16. No uncertainty/timeout treated as a failed mathematical branch. Data contains all factors and witnesses, not merely a count.
+
+### Complete row sieve
+
+For each factored a, combine equal prime factors into full prime powers. The even numerator must receive the whole two-power, every odd prime-power independently assigned to either bin; exclude empty and unit bins. Require exact canonical masses matching a prepass group type; independently look up the refined value caps. Allocate reduced positive depths with h+k=d and u<3^h,v<3^k. If both factors had excess depth above smallest strict-subunit depth, their constants would each be <1/3, contradicting first-sum, so only the two at-most-one-excess placements are required. Check first-sum then unique first and second coefficient rows by exact modular inversion and remaining quotient. Counts:
+```
+fully certified complements796; coprime nonunit bin allocations315190;
+cap/depth79; first-sum79; positive first row18; second row2.
+```
+Exact two survivors:
+```
+h,k   u,v                           first                            second
+3,61  26,44021587439647595957151911401   5,35555897547407673657699620747   0,23508569623835476539248284047
+13,63 1103762,551085095983878507431569480213  373581,364563978892736289557794918317  301216,30521626985976880212676836064
+```
+Both have empty alternate L(R-6xy) and positive-cross lattice contradiction (the first duplicates the §37 E4 branch). No gap/truncated states. Therefore all high E5/O6 and E6/O5 modes are excluded.
+
+**Frontier.** All L3 pure and active binary modes at fourteen zeros, positive collision rank six, are now excluded by §§35–38. All triples and higher arities already excluded, and all binary L>=4 closed. **Only binary L=2 remains at actual D=20, with (z,d_+)=(14,6).** Necessary global bound D>=20 unchanged; closing that last branch would prove D>=21 in the normalized reciprocal witness model. No unrestricted intrinsic complexity lower bound is asserted.
