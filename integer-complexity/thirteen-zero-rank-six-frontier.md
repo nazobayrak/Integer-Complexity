@@ -4937,3 +4937,63 @@ The same proof gives useful exact restrictions in the remaining shorter lengths,
 **Exact small-tree controls.** 34,704 rooted normalized forests of two or three positive vertices and one/two total zero vertices, with positive shifts1 or2 and primitive depths0..2 (zero primitives strictly subunit), expanded by every ancestor-closed raw ideal. After positive-subtree, strict subunit/even numerator, coefficient cap and nonunit atom filters,4,508 exact atom-price inequalities pass (1,196 one-zero,3,312 two-zero;136 with two positive vertices). The maxima2/3 and7/9 are attained in these local fixtures. The symbolic argument handles all depths and does not infer the entire exposed product from these local examples.
 
 The remaining rank22 L7 triple groups have even child total>=3. Other active L2–6 triple groups and binary remain. Global D>=22 unchanged; no ordinary intrinsic complexity or fixed dyadic claim.
+
+
+## 119. Complete sixteen-zero active triple L7 exclusion by raw-origin interval and complement congruence census (1 January 2027 UTC)
+
+**Exact-state / existing-idea and proof-overlap audit at `3d3b3d2186647dba64113a0cf417e3b6676de8fc`.** Checked THEORY.md, both indexes, §§22–23,53–56,66,112–118 here, state §§32–36 and §55, saturated forest §§60,64–65, and the prior sparse odd-pair complement replay (verified §56 blob `20cc587569e2b7c1277f5cdb566aa14d85692a34`). Section118 already excludes E1/E2 at z<=16,L7. The strict extension closes the four remaining higher-even groups using the same grouped inequality floors from §116, complete selected origin menus, and a refined integer complement census for E5. [E3/E4 exact origin replay](../code/rank22-z16-triple-L7-E3E4-replay.cjs), blob `3058947c6f3db5d592e96a31f6d0872b660f8e82`; [E5 checked C++/GMP replay](../code/rank22-z16-triple-L7-E5-replay.cpp), blob `fcb63594e47f0801dfb7659eb0ff7022d5cfb22a`. The latter can be built with g++ -O3 -std=c++17 and linked with -lgmpxx -lgmp.
+
+For active L7,z<=16, maximal remaining allocations E3/O2/O4,E3/O3/O3,E4/O2/O3,E5/O2/O2 have raw product caps108,100,90,90 and reduced depth limits57,53,48,48. Every h_i>=2, d>=9, all subset depths distinct, and sum alpha_i>2 by §116. The strict individual scalar floors from that sum are respectively
+```
+E3/O2/O4: 8/27,5/27,1/3
+E3/O3/O3: 4/9,1/3,1/3
+E4/O2/O3: 4/9,7/27,7/27
+E5/O2/O2: 4/9,19/81,19/81.
+```
+In E3/O2/O4 the greater of E3 and O2 exceeds29/54, and in E3/O3/O3 the larger O3 exceeds5/9. Enumerate both E3/O2 orientations with that strict high band, and the high O3 then other O3 in the second group. The E4 group uses O2,O3 first and even residual. As in §117, all selected depths use exact residual feasibility intervals, modulo divisor or explicit selected value menus, proper grouped constraints and strict nonunit first row.
+
+### Complete conservative selected origin menus
+
+The O2 lower floor >5/27 forces a canonical first-third or two ninths, giving 1/3+3^-i+3^-h or2/9+3^-h. For O3 >7/27, raw-three needs a first-third; its raw-five form from §112 is 3^-j+3^-r (1/3+3^-u)(1/3+3^-v), u<=v. If j>=2,r>=1 then value<=7/27, so j>=2 requires r=0. If then u,v>=3, value<=1/9+(10/27)^2<7/27, so min(u,v)<=2. For j=1 all allowed scales and gaps are enumerated with depth bound. Reduce exactly, with at most two trailing carry steps in a raw-five origin. These restrictions also cover the higher floor >1/3, with no assumption of actual tree hierarchy beyond the origin family.
+
+For E3 above8/27 a canonical even word of mass2/4 must contain a first-third (without one its value is <=8/27), so use first-third, terminal and either zero or two arbitrary additional tokens. For E4 above4/9 use the mass<=4 sublist plus the raw-six origin of §115:
+```
+3^-j+3^-k+3^-r (1/3+3^-u)(1/3+3^-v), j<=k,u<=v.
+```
+If j=1 allow k,r,u,v subject to raw depth<=reduced limit+2. If j>=2, r>=1 would give value<=2/9+4/27<4/9, and with r=0,u,v>=2 the cap is2/9+16/81<4/9. Hence r=0,u=1 for the other family. All origins reduce to actual denominators and exact mass/value caps.
+
+For O4 above1/3, raw3 or5 canonical words need a first-third (mass<=5 without one gives <=25/81); enumerate all remaining positions. For raw7, the origin in §117 has primitive depth j and scaled product of normalized three-token and two-token factors. At j>=2, r>=1 the cap is1/9+2/9=1/3, so this branch requires r=0, while j=1 permits arbitrary scales. For raw9, the normalized three-singleton product with primitive j has r arbitrary for j=1. For j>=2, r>=1 would be too small, and at r=0 the product must exceed2/9. If any two-token child is <=4/9, product <=16/81<2/9; thus all equal2/3. With j>=3 total <=1/3, leaving only j=2, constant11/27. Raw denominators through reduced limit+3 suffice (high odd canonical mass>=3, raw9 thus at most three carries). These are complete safe origin menus, not arbitrary compact truncation.
+
+### E3/E4 direct matched interval census
+
+The E3/E4 replay compares all grouped lower bounds at each third-factor depth with the exact numerator bins, then checks coprimality, outer complement digit mass/parity and the exact first/second rows. No residual group order is excluded except the high-first orientation or identical-type order. Direct low-depth origin controls for O3,E4,O4 compare the full unpruned raw origin formula (all primitive depths and scales through the carry depth) against the selected catalogues through reduced depth5. Four completed searches:
+```
+orientation      candidate pair visits   eligible third   coprime   complement   strict sum   first   grouped   second
+E3,O2,O4                58189              18787632       15990990      72          72          3       1        0
+O2,E3,O4                55091              16161612       13596699      46          46          2       1        0
+O3,O3,E3                20430                145909         124125      17          17          0       0        0
+O2,O3,E4                31200               1167069         981288      54          54          4       0        0
+```
+The two E3/O2/O4 scans permit the correct single-small-coordinate modular solve if the O2 constant is <=1/3; sum>2 precludes two such constants. All four fast scans independently reran with exact origin-menu equality and full count assertions, and the two E3/O2/O4 orientations independently match the earlier full scans. The O3/O3/E3 direct mode (without the third-coordinate bounds) independently matches final row counts. No first-row grouped survivor has a second row.
+
+### E5/O2/O2 complement congruence census
+
+Here the larger O2 exceeds41/81 (sum of odd constants >82/81). Its high three-token list is 2/3+3^-h or5/9 since one third with one further token beyond a ninth reaches at most13/27. The other O2 is above19/81, so its three-token list has a third or two ninths as above. Both are odd nonpure and hence canonical mass3. The remaining even factor's canonical mass is m_E in {2,4,6,8,10}, with safe caps respectively 2/3,8/9,26/27,80/81,566/729 (the mass10 cap from §22: raw10 carry-free two primitive ancestors plus triple two-token product, or root over two strict size-two factors; see the exact preceding mass-conditioned menu of §56). Complete depth range9–48; for outer complement b of mass m=1,3,5,7 the identity requires9 m_E>=2d+1−m. For each d,m take the union of all feasible cap-box product intervals via §116's additive deficit minimum and the elementary product cap. Generate every reduced complement in that containing interval by exact descending canonical digits.
+
+At each d, precompute high O2/other O2 pairs with coprime numerators u,v, sorted normalized values, and all distinct subset depths. The remaining even depth l=d−h−k is fixed. The grouped constant inequalities and strict sum give exact inclusive integer bounds on its numerator w, hence on a=u v w. For each enumerated a test high numerator divisibility, then the preindexed pair range and exact second divisor. Determine the even mass and its actual refined cap; require coprimality and product identity. Arithmetic in the complement and divisor phase uses unsigned128 exactly: d<=48 implies 3^d has <77 bits; pair numerator/product depth sums never exceed d, and the small cap rational products and cross multipliers stay below2^128. No probable-prime or factorization assumption. The first/second rows are independently exact GMP integers. The one-group proof uses the known safe odd/even cap menus, not a statistical association between numerator mass and properties.
+
+Seven completed disjoint depth slices9–20,21–30,31–36,37–40,41–44,45–46,47–48:
+```
+complements                           3190739
+first high divisor visits              1349695
+conditioned pair interval visits      21785614
+exact second divides                    86362
+coprime strict residuals                 67677
+actual cap/mass passes                    126
+positive nonunit first rows                 7
+grouped atom row passes                     0
+second rows                                 0
+```
+Both selected lists (990 full odd words,44 high words) are generated directly; the 126 rows match a separate JavaScript exact modular first-row replay. All seven ranges recomputed with the integrated C++/GMP row checks and expected-count assertions. A separate dense exact low-depth enumeration through d13 gives exactly the same46 cap-compatible candidate records (not only the same rejection count). Thus even the seven positive first rows cannot meet the necessary group atom constraints. This is a complete finite scalar exclusion within the relaxed grammar.
+
+**Consequence.** Together with §118, all L7 active triple modes at z<=16 and r=7 are closed. With §117 and §116 the remaining (16,6) arity-three modes have only L2–6; their even-one/two lower-length restrictions from §118 continue to apply. The binary branch is separate. Global D>=22 unchanged. No fixed dyadic target or unrestricted intrinsic complexity assertion.
