@@ -3164,3 +3164,57 @@ O3/O3/O3 some mass3:    32680,55017,48689,2460,45,45,6,0,298492
 O3/O3/O3 all mass5:     41723,4907,4679,63,0,0,0,0,14859
 ```
 The group counts overlap (the complete unique complement census remains442367 from §50). Every compatible type is retained; the high-depth visits respectively80715,18018,0,22077 do not require a primality test. All31 positive first-row visits fail at the second coefficient equation. Thus **every L6 active triple is excluded at fifteen zeros**, independent of positive rank. Combined with §§48–53, the final rank21 allocation (15,6) now allows only all-active triple lengths3,4,5 and binary L>=2. Global D>=21 unchanged.
+
+## 55. General depth-one cap-box rejection and two fifteen-zero L5 even-one groups (1 January 2027 UTC)
+
+**Bounds synthesis / existing-idea audit at `a45a759daf491b073ae923d7c0249d397552dfb2` and replay `d71cd688cf55796fd7feda9b78270cac45691a2a`.** Checked THEORY.md, both topical indexes, §§1–54 here, state/feasibility §§32–36. Section51 proves the depth-one cross obstruction for beta<=7/9 and gamma<=4/9; the strict extension is an arbitrary rational cap-box criterion and two full fifteen-zero L5 groups. [Exact replay](../code/rank21-fifteen-zero-l5-even-one-two-groups.cjs), blob `bb42e2dc310d5f0c3a95f65a17496a502e94afc0`. No fixed target.
+
+### Arbitrary cap-box criterion
+
+Let alpha be an E1 constant, beta<=B, gamma<=G in (0,1). If
+```
+(4/9)(B+G)+BG<1,
+```
+the first-sum condition forces alpha=a=2/3, so its first coefficient is1. Assume additionally B(a+G)<1, G(a+B)<1, so neither other first coefficient can be zero. Define
+```
+F(x,y)=a+x−ax−y*((a+x)^2−ax).
+```
+If F(B,G)>0 and F(G,B)>0, the positive cross at 2s necessarily exceeds one, independent of geometry and denominator depth. Indeed, the first-row line has positive coefficients and intersecting square endpoints y1 or z1, as in §51. The cross is a concave quadratic along this line and its minimum is at an endpoint. At each endpoint, multiply the desired cross margin by a positive denominator to obtain F(beta,gamma) or F(gamma,beta). F is decreasing in its second argument and concave in its first. Thus F(beta,gamma)>=min(F(0,G),F(B,G))>0, since F(0,G)=a−Ga²>0; the other endpoint follows symmetrically. This gives a simple exact rational menu test, stronger than citing only the specific (7/9,4/9) box. For example it also covers B=7/9,G=8/15: all three preliminary inequalities hold and the tighter endpoint margin remains positive. There is no claim the criterion is necessary.
+
+Apply this certificate to each canonical-mass-conditioned E1 menu from §§36,39 before complement generation. This removes15 of32 types in E1/O2/O7 at L5 and lowers the maximum d from197 to107; removes10 of25 in E1/O3/O6, depth101 to67; removes7 of27 in E1/O4/O5, depth101 to79. No excluded cap-box is taken as an actual realizing tree. This exact analytic filter, together with the §53 depth-indexed conditioned divisor interval, is implemented in the replay.
+
+### Sparse reduced factors and complete two-group reconstruction
+
+In E1/O2/O7, E2 gives E1>=1/8>1/9 and O2>=1/5>5/27 (using generous O7 cap1), so the complete E1 sparse family has a primitive at depth1 or2, and O2 has a third or two ninths. In E1/O3/O6, use O6 cap2173/2187; E1 lower bound >1/9, and O3 lower bound2215/10893>1/5. Its mass3 family has a token at depth1 or2; a raw-five carry-free O3 must have j<=2 or r<=3 in the §54 family because j>=3,r>=4 cap7/81<1/5. Selected E1/O2 depths through104 cover d<=107 with other factors' minimum depths; O3 depths through64 cover d<=67. All reduced and nonunit candidate checks are exact. Candidate menu counts E1 207,O2 10814,O3 37817 (before state-specific filtering). Directly divide a by E1, impose the conditioned E2 cap and depth-indexed interval, then divide by selected odd numerator and check residual exact canonical type, E2 and coefficient rows. At high d use BigInt rather than probable-prime or float estimates.
+
+Executed counts (complements, first-divisor visits, conditioned cap passes, strict coprime quotients, exact type cap, E2, first, second, indexed divisibility trials):
+```
+E1/O2/O7: 101766,399388,237266,13341,700,698,258,10,1639258
+E1/O3/O6:  33311,130144, 76785, 8606,259,255, 91, 2,2769444
+```
+High d>=52 visits78131 and10570 respectively, every one treated by exact direct divisibility. All R−6C values in the second rows are negative, so lattice forced. The two second rows of the latter group duplicate the first two of the former; list of ten distinct numerator/depth tuples and nonfeasible recurrence indices/residuals:
+```
+2,5,71 ; 1,2,4 ; 4,-75
+2,19,1132789 ; 1,3,13 ; 3,25201332
+2,5,4303943 ; 1,2,14 ; 3,25109559
+2,5,348146999 ; 1,2,18 ; 3,1652951043
+2,7,245981257 ; 1,2,18 ; 3,2081961756
+2,7,242906497 ; 1,2,18 ; 4,-1206167646
+2,7,2241504205 ; 1,2,20 ; 3,13231739547
+2,7,1634056262233 ; 1,2,26 ; 4,-3969054610815
+2,7,1634028931033 ; 1,2,26 ; 3,13348180727622
+2,7,1613882723965 ; 1,2,26 ; 4,-1495530123363
+```
+No positive-cross gaps or truncation. Thus both E1/O2/O7 and E1/O3/O6 completely excluded at z<=15, independently of positive rank.
+
+The exact post-cap-box L5 prepass for the remaining seven maximal groups (depth max / complements / d>=52 visits) is:
+```
+E1/O4/O5 79 / 42760 / 11669
+E3/O2/O5 104 / 219806 / 35174
+E3/O3/O4 92 / 75059 / 41740
+E4/O2/O4 83 / 262769 / 29702
+E4/O3/O3 77 / 80740 / 53949
+E5/O2/O3 77 / 86961 / 54576
+E6/O2/O2 83 / 126433 / 81123
+```
+These are unclosed states, not rejected on size or factoring difficulty. Therefore the last rank21 lane (15,6) retains seven L5 groups, L3/L4 all-active triples, and binary. Global D>=21 unchanged; no intrinsic complexity assertion outside the normalized model.
