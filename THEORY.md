@@ -27,6 +27,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Unit-component stripping and binary saturation (§127)](integer-complexity/thirteen-zero-rank-six-frontier.md#127-canonical-unit-component-stripping-closes-three-further-binary-forest-tuples-1-january-2027-utc) removes three more entire tuples, leaving eight (two 2+5, six 3+4). Global D≥22 unchanged.
 [Reflected atom mass reserve and star capacity (§128)](integer-complexity/thirteen-zero-rank-six-frontier.md#128-reflected-atom-mass-reserve-and-complete-antichain3--rooted-four-star-exclusion-1-january-2027-utc) removes anti3/rooted four-star, leaving seven binary tuples; D≥22 unchanged.
 [Paired-top lower-unit exclusion (§129)](integer-complexity/thirteen-zero-rank-six-frontier.md#129-paired-top-lower-unit-exclusion-and-complete-antichain3--fork3-isolate-shape-1-january-2027-utc) removes anti3/fork3-isolate in every leaf/atom mode. Six binary tuples remain; global D≥22 unchanged.
+[Universal two-root antichain removal (§130)](integer-complexity/thirteen-zero-rank-six-frontier.md#130-complete-two-root-antichain-obstruction-and-fork3--antichain4-removal-1-january-2027-utc) and fork3/anti4 closure leave four binary tuples (one 2+5, three 3+4); global D≥22 unchanged.
 
 | Question | Start with |
 |---|---|
