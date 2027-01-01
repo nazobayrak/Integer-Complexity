@@ -2296,3 +2296,58 @@ complement hits43; strict coprime quotient24; residual mass/cap/sum0.
 No high numerator factorization or primality claims. All d52..62 close before coefficient rows.
 
 **Frontier.** The entire L4 binary mode at (z,d_+)=(14,6) is now excluded: pure L4 was already closed, §§30–32 exclude O2/O8,O3/O7,O4/O6, §33 handles O5/O5 outside both masses7,9,11, and this section finishes the rest. Combined with §§26–29, **only binary outer lengths L=2 and3 remain** at actual collision rank20. No global increase in D>=20 yet. The grid lemma and raw-origin shape classification transfer the exact weighted carry budget to the normalized literal-one model under explicitly stated assumptions.
+
+
+## 35. Length-three low-canonical-mass closure by anchored divisibility and finite inverse completion (1 January 2027 UTC)
+
+**Exact-state synthesis / overlap audit at `3157a78b5e71fb4a9ee88ae739ac142d3adfcb51`.** Checked THEORY.md, both topical indexes, §§1–34 here, saturated forest §§71–72,80–82, state/feasibility §§32–36, and asymptotic §§17.140–148,159,165. Prior §11 finishes thirteen zeros, whereas §34 leaves the fourteen-zero L3 binary lane with total active budget11. The strict extension here excludes pure and even canonical mass2, odd canonical mass3 at any even budget<=9, O3/E8, and even canonical mass4 at any odd budget<=8. All tests are general normalized witness structure, not a fixed numerical target.
+
+### Pure/even mass2
+
+Pure L3 is already excluded by §72 independently of budget. The even-mass2 order argument of §72 forces alpha=2/3 (depth1), opposing odd numerator (3^k-1)/2, k odd, except the already excluded small cases. At z14,L3 total raw cap2*(1+2^9)=1026 gives d<=514,k<=513. Replay exact first and second rows and nonlattice alternate, for all odd k17..513. All 249 have a unique positive first, valid second, empty alternate and positive-cross lattice failure (no gaps/truncations):
+```
+failure index 4:125; 5:31; 6:62; 7:7; 8:16; 9:2; 10:4; 11:1; 14:1.
+```
+No large factorization needed. Thus discard even mass2 regardless of supplied topology.
+
+### Odd canonical mass3, even budget at most nine
+
+Canonical odd mass3 implies alpha<=7/9, depth h>=2. Use E9 mass/value cap table §29, even mass4..130. Complement b=3^d-a has odd canonical mass1 or3, units nonzero, c=a/3^d>=1/3-3^-d. Thus alpha>c and grid spacing force alpha>=1/3 and at least one first third (without it mass3 max7/27). Also b must contain a first third: if none then c>=7/9-3^-d, but alpha*beta<=(7/9)(1-3^-k)<7/9-3^-d because (7/9)3^h>1. Mass1 b=1 is impossible here; hence b=3^(d-1)+3^i+1,0<=i<=d-1. Necessary s3(a)=2d-2<=3m, m even>=4, d<=196. Select all u=3^(h-1)+3^(h-t)+1,1<=t<=h,h<=194; filter mass3, cap7/9. For d>=h+2 compute minimum even m0=max(4,ceil((2d-2)/3) rounded up to even), require m0<=min(130,2k), first-sum with E9cap(m0), then exact anchored lookup 3^i≡2*3^(d-1)-1 mod u. Check all matching residue exponents, strict coprime even quotient, actual cap/mass, first-sum, and both coefficient rows.
+```
+selected18914; eligible depths568290; congruence hits17546; strict quotients4220;
+cap/sum599; first284; second143.
+```
+Prior depth3, symmetric small class1, empty-alternate lattice failures92;47 initially nonlattice. Refined overlap closes19. Of the remaining28,25 are the symmetric h,h+1 class (even u=3^h-1, odd v=2*3^h+1), h4..28, excluded by §17.148 and §82. The other three have odd numerator7, h2 and even depths34,58,67. General third-row residual excludes depth67. The remaining profiles have even numerators14294727171141836 and4037253028386652403702627036, A first2/3, second1/3, missing gap A_(s+t)=0; B has positive s,2s,t,s+t and distinct unit endpoint. B's LSM signs are strictly negative, respectively -1042547065816362923870352423519 and -83160833350819919898627731487880554111626688841955919. Thus B cannot be size3 and A must be size3 (both have >=3 vertices). Missing gap geometry (§28,30) forces chain plus isolate support {0,s,t,2s,3s,t+2s}, A_(3s)=1/3 (only m0 of two third-row possibilities has positive A entry). Lattice failures n5 and4 require t/s=(n′-i)/j, n′<=n, j>=2, nonintegral >1. Invert F=9A mod3^(k+1), same fixed coefficients as §30. All possible (s,t) in lowest terms and first invalid forced B coefficient / cap:
+```
+k34: (2,3) index6 32861202257859897/16677181699666569;
+     (3,4) index8 27860131527430635/16677181699666569;
+     (2,5) index8 24323660082341793/16677181699666569;
+     (3,5) index10 27860131527430635/16677181699666569;
+     (4,5) index10 27860131527430635/16677181699666569.
+k58: (2,3) index6 9280974064064676012546823497/4710128697246244834921603689;
+     (3,4) index8 7868523930234244349271354315/4710128697246244834921603689.
+```
+Every forced coefficient exceeds cap. Thus complete odd canonical mass3 closure; no guarded prices or primality tests.
+
+### O3/E8 canonical odd mass5
+
+The complementary case to O3 mass3 is carry-free raw-five star. Alpha>c forces alpha>1/3 (by grid spacing and mass5). Write alpha=3^-j+3^-r(1+3^-g)(1+3^-l), r>=2,0<=g<=l. If j>=3, maximum product8/27 plus1/27 is<=1/3; if j2,r>=3, value<=1/9+8/81<1/3. Hence j1 arbitrary r or j2,r2. Since alpha<=17/27<7/9, b must contain a first third; b=3^(d-1)+3^i+1. E8 canonical cap table §29, mass<=66, d<=166 and h<=133 from k>=m/2, m>=ceil((2d-2)/5). Generate all indicated shapes, reduce and filter canonical mass5/cap/alpha>1/3. Use the same one-token join and E8 mass/depth caps:
+```
+shapes202673; unique198121; eligible depths8261013; congruence hits4147;
+strict quotient168; cap/sum81; first10; second3.
+```
+Second survivor depths (5,136),(21,55),(37,54) all have empty alternate and positive-cross forced lattice impossibility. Thus O3/E8 closed completely.
+
+### Even canonical mass4 (all supplied even budgets)
+
+Canonical even mass4 has alpha<=8/9 (greedy), alpha>c implies alpha>=1/3 by grid spacing and hence at least a first third (without it max8/27). Companion odd mass3 already closed; use O8 caps and m>=5. Product digit capacity yields d<=259, h<=194 from k>=(m+1)/2. If b has no first third, c>=7/9-3^-d. Then alpha>=7/9 by the h-grid argument, and beta>=(7/9-3^-d)/(8/9)>597/729, giving O8 mass<=37 and d<=75. For b with a first third, use the above one-token residue lookup; for no first-third and only d<=75,alpha>=7/9, mass3 complement b=1+3^i+3^j,0<=i<=j<=d-2 and canonical units (exclude i=j=0) is the two-token residue join §31. Mass1 impossible by cap8/9.
+
+Generate u=3^(h-1)+3^(h-i)+3^(h-j)+1,1<=i<=j<=h, mass4 and alpha in[1/3,8/9]. At each h let dmin be the first d>=h+3 for which m0=max(5,least odd integer >=(2d-2)/4)<=2(d-h)-1. This permits skipping all u that fail first-sum already at dmin because O8 canonical cap decreases with m0, and stopping at later first-sum failure. Reuse residue table for each u across all eligible d. Check actual strict coprime odd quotient, mass/value cap, sum, first/second rows.
+```
+selected67396; eligible depths2766093; one-token lookups2766093;
+no-first-third two-token last exponent lookups100944; congruence hits47321;
+strict quotient8615; cap/sum471; first166; second64.
+```
+48 empty-alternate lattice failures, 16 initially nonlattice; refined overlap closes13 by forced lattice failure. Remaining even u8 at h2, odd depths43,59,79. All three fail general arbitrary-support third-row residual with every m>=0 tested. Hence every even canonical mass4 case is closed without factorization, including E3/O8.
+
+**Frontier.** At actual D20, L3 pure and all even canonical masses<=4, all odd canonical mass3, and O3/E8 entirely gone. Remaining maximal groups E4/O7,E5/O6,E6/O5,E7/O4, with even canonical mass>=6 and odd mass>=5 (plus any dominated shapes within these bounds). L2 remains. Global D>=20 unchanged. The exact first/third-row and inverse support certificates extend prior scalar screens to higher depths without guarded factorizations.
