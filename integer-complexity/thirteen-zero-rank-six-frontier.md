@@ -3243,3 +3243,31 @@ u=(5,7,2062),h=(2,2,7), x=(1,3,391),y=(0,1,125), R−6C=−29679.
 Even though the first alternate residual is positive, its unique nonnegative bounded coefficient row is empty; the second is immediately negative. Both force the lattice by §75. Third-row residuals 10320 and28191 respectively are positive but have **no bounded row**, with mandatory positive cross. No gap/truncation. The complete indexed replay verifies alternate emptiness explicitly for every exchanged duplicate.
 
 Thus both highest-even L5 groups close. The remaining L5 all-active groups are E1/O4/O5,E3/O2/O5,E3/O3/O4,E4/O2/O4,E4/O3/O3, plus L3/L4 all-active triples and binary in the last rank21 allocation. Necessary global D>=21 unchanged; no intrinsic complexity assertion outside canonical extraction.
+
+## 57. Fifteen-zero L5 E3/O2/O5 exclusion by doubly indexed sparse reconstruction (1 January 2027 UTC)
+
+**Literal-one synthesis / existing-idea audit at `cac745cba85d3cdd7e13c69350f5113f19cd6e4b` and replay `a36fff5f27ce8c4e6d1ad6d8fba8e8235b8ddb70`.** Checked THEORY.md, both indexes, §§1–56 here, state/feasibility §§32–36. Section53 indexes the second selected divisor by depth and conditioned interval; §55 gives the current L5 complement groups. The strict extension indexes the first divisor as well using the actual compatible mass/value types, then closes E3/O2/O5 at fifteen zeros. [Replay](../code/rank21-fifteen-zero-l5-e3-o2-o5-double-index.cjs), blob `40049aa38eab19775b6c447f6891410f36d10963`. No fixed target.
+
+For each scalar canonical-mass cap, intersect with the prior sharp digit-word bound from state §32, G_3(m)=1−3^(-floor(m/2))+(m mod2)3^(-floor(m/2)−1), even if an older budget-conditioned table is looser. This cannot lose a reduced ternary word. For a complement a at depth d and compatible cap triple A,B,C, write c=a/3^d. Every first selected factor alpha satisfies
+```
+max(c/(BC),(1−BC)/(B+C)) <= alpha <= A.
+```
+The first inequality comes from product, the second from E2. Take the minimum lower and maximum upper across all compatible types (a safe union envelope), then exact ceiling/floor at each candidate depth and binary search both endpoints in the sorted first divisor menu. Recompute the stronger second-divisor interval after the first exact division (§53). This is a new conditional algorithm organization, not a new first-sum theorem; it avoids materializing the many impossible first-divisor tests.
+
+For E3/O2/O5 select O2 first (odd mass3), E3 second (even mass2 or4), O5 residual. Individual E2 bounds give O2>=97/1359>7/243 and E3>=88/639>1/9. An O2 with every depth>=4 has canonical value at most7/243, hence its three-token depths (j,i,h) satisfy j1/2/3, j<=i<=h. E3 mass2/4 cannot have all depths>=3 (canonical value<=8/81<1/9); therefore at least one primitive is at depth1 or2. Enumerate exact reduced mass-two family 3^-j+3^-h and mass-four family 3^-j+3^-i+3^-l+3^-h, j1/2, sorted remaining depths. The prepass d<=104 reserves the other two minimum depths, so selected depths through101 suffice. Menus O2 15148 and E3 348352 unique reduced candidates.
+
+The complete exact mass/value type complement prepass has219806 visits (35174 high d>=52), unchanged by the greedy intersection in this group. After first and second index intervals, direct integer div/mod and exact residual depth, parity, coprimality and bounded row checks:
+```
+first indexed divisor trials4122773; actual first divisors44385;
+conditioned E2 cap passes38020; second indexed trials12191248;
+strict coprime residual12194; exact type cap200; E2 199;
+positive first44; second2.
+```
+The two ordered second rows are:
+```
+u=(5,2,71), h=(2,1,4), x=(2,1,9), y=(0,0,6), R−6C=−609;
+u=(19,8,235), h=(3,2,5), x=(1,3,29), y=(0,1,49), R−6C=4143.
+```
+The positive alternate residual4143 has no bounded nonnegative row, so both force lattice by §75. Exact recurrence fails at index4 residual−75 in the first, index3 residual6987 in the second, both with positive cross. No primality testing, gap or truncated case. The new indexing technique is reusable without any assumption that a sparse state realizes a full factor.
+
+Thus E3/O2/O5 is entirely closed at fifteen zeros. Remaining L5 groups E1/O4/O5,E3/O3/O4,E4/O2/O4,E4/O3/O3; L3/L4 active triples and binary still remain in (15,6). Necessary D>=21 unchanged; no unrestricted intrinsic complexity claim.
