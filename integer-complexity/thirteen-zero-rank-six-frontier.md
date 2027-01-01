@@ -3032,3 +3032,58 @@ L7: depth cap54, actual max54, 857940 complements (3675 with d>=52);
      high type E1/O2/O5 only.
 ```
 These high cases are intentionally not discarded or passed to the bounded prime test above its proved threshold. A subsequent sparse inverse-state sieve must reconstruct the remaining two factors or certify all integer factors. Thus at (15,6), remaining triple lengths3–7 and all binary lengths>=2. Global D>=21 unchanged. No unrestricted intrinsic complexity bound.
+
+## 51. Fifteen-zero L7 E1/O2/O5 closure and a depth-one high-cross obstruction (1 January 2027 UTC)
+
+**Exact-state synthesis / existing-idea audit at `14e521e87903c37bb585ab86e4946bb2f5b17b08` and replay `32b05ba11ce0b3776f52f1439625d57b02b24d8a`.** Checked THEORY.md, both topical indexes, §§1–50 here, state/feasibility §§32–36. Section20 provides the first-sum product interval; §§21,23 supply sparse reconstruction at fourteen zero budgets; §50 identifies the new L7 high-depth population. This strict extension closes the whole E1/O2/O5 group including every d>=52 L7 complement, and gives a short structural second-row exclusion for that group's high canonical mass. [Exact sparse replay](../code/rank21-fifteen-zero-l7-e1-o2-o5.cjs), blob `ce6206ad13bb7acf1d749c57e7959d9b4eb2d71a`. No fixed target.
+
+### A reusable second-row obstruction for high O5 mass
+
+Consider any three factors with constants alpha<=2/3 from E1, beta<=7/9 and gamma<=4/9. First-sum feasibility forces alpha=2/3 (all other E1 values <=4/9 give e2<=72/81<1). The depth-one first coefficient is then exactly1. If the other first coefficients y,z are nonnegative and <=1, their equation is
+```
+beta*gamma+alpha*gamma*y+alpha*beta*z=1 .
+```
+The already occupied cross at 2s is gamma*y+beta*z+alpha*y*z. Neither y0 nor z0 is feasible: beta*(gamma+alpha)<=70/81<1 and gamma*(beta+alpha)<=52/81<1 respectively. Along the first-row line the cross is concave quadratic in y, so its minimum in the square occurs at an endpoint y=1 or z=1. At y1 the assertion cross>1 is equivalent (multiply by alpha*beta>0) to
+```
+alpha+beta−alpha*beta − gamma*((alpha+beta)^2−alpha*beta)>0 .
+```
+For gamma<=4/9 the lower bound is the expression at4/9, concave in beta in [0,7/9], and its endpoint values are38/81,167/729, both positive. At z1 swap beta and gamma; now bound beta by7/9, and the two gamma-endpoint values at0,4/9 are26/81,62/729. Hence the fixed cross exceeds one at either endpoint and every feasible first row. No second coefficient row can exist. This does not rely on the lattice or a finite denominator.
+
+In L7 E1/O2/O5 this independently excludes canonical O5 masses13,15,17 (cap<=4/9); in particular all high d>=43 since the remaining canonical mass product <=2*3*11=66. It is a genuine second-row theorem distinct from the real first-sum product interval. It also applies to other ternary scalar models with these same caps and a depth-one unit first coefficient.
+
+### Complete sparse reconstruction, including all high states
+
+Use E1 cap2/3, O2 cap7/9 and the canonical O5 menu of §§36,39 with mass>=9 intersected with2/3. The individual E2 bounds force E1>=88/639>1/9, and O2>=85/399>5/27. E1's exact two-token word must therefore have a primitive at depth1 or2, and O2's three-token word must have a third or two ninths (with only one ninth and no third the maximum1/9+2/27=5/27 fails). Thus the complete reduced selected families are
+```
+E1: 3^-j+3^-h, 1<=j<=2, h>=j
+O2: 3^-1+3^-i+3^-h, 1<=i<=h; or 2*3^-2+3^-h, h>=3 .
+```
+Only depth h<=54 is needed, by the canonical product digit-depth bound. For each complement from the complete §50 cap interval and digit recursion, first divide by the E1 numerator u. With alpha=u/3^h and w=(a/u)/3^(d−h)=beta*gamma, the conditioned first-sum satisfies
+```
+E2=alpha*(beta+gamma)+w
+ <= alpha*max(U + w/U,V + w/V)+w,
+```
+where U,V are upper caps of beta,gamma among compatible types. This follows by convexity of x+w/x on [w/V,U]. It is intentionally relaxed when the exact endpoint is unavailable. Then divide the residual quotient by the sparse O2 numerator, compute remaining depth and quotient exactly, and test coprimality, strict subunit, exact canonical mass/value type, E2 and both coefficient rows. At d<=33 divisor tests use exact representable integers (<3^33<2^53); larger depths use BigInt, so no probable-prime or approximate factor criterion. The counts are:
+```
+complements638422 (3675 d>=52); E1 divisor visits2348932;
+conditional cap passes1066450; strict coprime quotient passes158728;
+exact type cap995; E2 879; positive first274; second14.
+```
+**All** fourteen second-row visits (including exchanged duplicate) have R−6C<0, forcing a lattice by §75. Exact positive-cross lattice failure, ordered numerator/depth tuples:
+```
+2,5,71 ; 1,2,4 ; 4,-75
+2,7,187 ; 1,2,5 ; 4,510
+2,19,55 ; 1,3,4 ; 4,-933
+2,55,19 ; 1,4,3 ; 4,-933
+2,19,229 ; 1,3,5 ; 4,3861
+2,5,1733 ; 1,2,7 ; 3,11277
+2,19,4639 ; 1,3,8 ; 4,-72864
+2,163,523 ; 1,5,6 ; 3,101241
+2,19,13237 ; 1,3,9 ; 3,356454
+2,7,109639 ; 1,2,11 ; 3,1023111
+2,7,341605 ; 1,2,12 ; 3,2750331
+2,7,341461 ; 1,2,12 ; 3,2794581
+2,7,316177 ; 1,2,12 ; 3,3348378
+2,1459,4735 ; 1,7,8 ; 4,-6203844
+```
+No zero-cross renewal or truncation. Hence this entire active allocation is impossible, and all L7 states d>=52 disappear. Remaining L7 groups E1/O3/O4,E3/O2/O3,E4/O2/O2 need separate complete checks; no partial run counted as rejection. All other triple lengths3–6 and binary remain at (15,6), so global necessary D>=21 unchanged. No intrinsic lower bound asserted outside canonical extraction.
