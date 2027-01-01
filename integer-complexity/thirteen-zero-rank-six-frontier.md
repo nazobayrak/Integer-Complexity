@@ -3103,3 +3103,41 @@ The E4 residual has canonical mass<=6, and product digit constraint gives d<=30.
 170 exact type cap;150 E2;20 positive first;1 second.
 ```
 The sole second row has d8, numerators(19,55,2), depths(3,4,1), x=(9,4,1), y=(2,1,0), R−6C=−1671. This is precisely the previously encountered exchanged L9 profile of §50; lattice fourth-row residual−933 is impossible. No gap or truncation. Thus E4/O2/O2 is entirely closed at fifteen zeros. Remaining L7 groups E1/O3/O4 and E3/O2/O3 only, plus fully active triple L3–6 and binary. Necessary D>=21 unchanged; no intrinsic complexity conclusion.
+
+## 53. Complete fifteen-zero L7 triple exclusion via depth-indexed conditioned divisor intervals (1 January 2027 UTC)
+
+**Swarm synthesis / existing-idea audit at `1dca386206665305fee40ec92dad70052ea1aa7b`, replay `0a7bbb683f354cba3150a2121e18cd528d829046`.** Checked all 20 existing project records (19 ordinary, one Work; zero supported sends), THEORY.md, both topical indexes, §§1–52 here and state/feasibility §§32–36. Sections51–52 close E1/O2/O5 and E4/O2/O2, leaving two scalar groups. Section51's conditioned fixed-product bound is prior. The new strict extension is an exact depth-indexed interval reconstruction that closes both groups without factoring; the binary search on sorted candidates avoids the expensive full list scans. [Replay](../code/rank21-fifteen-zero-l7-final-indexed.cjs), blob `e8c8f0c360aaca0788df2cb850e175929b99844c`. No fixed-target computation.
+
+### Conditioned depth interval
+
+After selecting one numerator u of depth h, write alpha=u/3^h and w=(a/u)/3^(d−h)=beta*gamma. For remaining caps beta<=U, gamma<=V first use §51's conditioned maximum alpha*max(U+w/U,V+w/V)+w; then every feasible beta satisfies
+```
+beta >= max(w/V, (1−alpha*V)/(alpha+V)),
+beta <= min(U, w/ell), ell=(1−alpha*U)/(alpha+U)>0
+```
+(omit the w/ell term if ell<=0). The linear constraints follow from E2=alpha*beta+(alpha+beta)*gamma>=1 and gamma<=V, or its symmetric version; product directly gives the other bounds. For each prospective depth e, multiply the lower/upper endpoints by3^e, take exact ceiling/floor, and binary search the sorted sparse numerator list at that depth. Test divisibility only between the two indexes. All comparisons are directed exact rational calculations; the interval is necessary and cannot discard a feasible quotient. This adds no assumption of actual realizability, and generalizes to other prescribed sparse state catalogues. At tested depths d<=33 the exact divisor operations can use representable integer binary64 arithmetic, otherwise BigInt; cap/row and interval arithmetic remains exact.
+
+### Complete sparse small-factor families
+
+For E1/O3/O4, E1>=34/207>1/9, so one primitive at depth1 or2 suffices to generate every two-token constant. O3>=31/129>2/9. Its canonical mass-three words must contain a first-third or a ninth (if neither, value<=7/81). If mass5, the only raw-five shape is a root primitive plus a scaled product of two two-token children:
+```
+3^-j+3^-r*(1+3^-g)*(1+3^-l), r>=2, 0<=g<=l, j>=1 .
+```
+All five raw tokens must survive without a carry. If j>=3 and r>=3 the value<=5/27<31/129. Thus enumerate j1/2 or r2, retain actual reduced mass5 and the lower bound. The complete cap prepass yields d<=38 (the O3 mass5 with O4 mass9 case violates first-sum; all others obey the depth ceiling), so selected depths<=36 suffice with the other positive depths reserved.
+
+For E3/O2/O3, choose O2 first with lower value5/27>1/9, again a first-third or ninth in its mass-three word. E3 selected next has canonical mass2 or4, value>=16/63>2/9. With no third, fewer than two ninths would give at most 1/9+2/27+1/81=16/81<2/9. Hence its finite depth words are either first-third plus remaining one/three tokens or two ninths plus remaining zero/two tokens. All reduced E3 candidates are included, with exact final mass/value cap checks. Prepass d<=33. The common indexed menu counts are E1=71,O2=1294,O3=5437,E3=9030; these are conservative supersets before individual cap tests. 
+
+### Executed replay results
+
+Use the same §20 exact product interval, digit complement recurrence, canonical type filtering and bounded first/second coefficient rows as §§50–52. Before probing the second candidate list impose the new conditioned interval. Counts (complement, first divisor visits, conditioned cap passes, strict coprime quotient passes, exact type cap, E2, positive first, second, indexed divisibility trials):
+```
+E1/O3/O4 : 222903,820069,379088,44667,362,324,96,3,7851382
+E3/O2/O3 : 383334,561515,492086,31870,269,242,17,0,11250181
+```
+The last three second-row visits in the first group were already encountered in §51 under canonical state overlap, not new feasible profiles. Ordered tuples:
+```
+(2,19,55),  (1,3,4): R−6C=−1671; lattice failure index4 residual−933
+(2,55,19),  (1,4,3): exchanged duplicate
+(2,163,523),(1,5,6): R−6C=−119931; lattice failure index3 residual101241
+```
+Positive-cross contradiction in all three, no gap or truncation. The second group has no second row at all. Together with §§51–52, **every fifteen-zero L7 triple is excluded**, not just the high-depth portion. With §§48–50 only all-active triple L3–6 and binary L>=2 remain in the last rank21 allocation (15,6). Necessary global D>=21 unchanged. The depth-indexed interval algorithm is reusable for the upcoming higher-budget groups; no unrestricted intrinsic complexity claim.
