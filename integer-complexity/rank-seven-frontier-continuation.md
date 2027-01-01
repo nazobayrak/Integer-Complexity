@@ -452,3 +452,54 @@ For numerical exactness, given a nonzero equality row r with positive pivot r_i,
 Three affected chain-three shapes and12 prior minimum modes,303 fine branches. The profile replay visits1412 earlier-pair alternatives,636 two-fraction screens,27,373 preliminary shared screens,6575 strict-profile and6498 equal-profile tests,32,162 sole-profile tests. Completion itself performs51,953 exact screen calls,592 unresolved-target splits and6718 equality-edge visits;51,251 calls close, maximum completion depth2. Among303 input fine branches,84 are excluded;219 retain a complete relaxation. Their first successful modes are109 two-positive-fraction,89 strict-slope,6 equal-slope and15 sole-generator. The affected minimum-mode count falls from12 to7 and first-fractional obligations from80 to65. Across both partitions **43 shapes,229 minimum modes,4298 first-fractional obligations** remain. All unaffected branches are copied unchanged. Historical §147 and §159 results are unchanged with the optional completion disabled.
 
 Independent exact general-input controls:500 symbolic requirement fixtures with dimensions2–4,56,768 small positive weight evaluations,4695 satisfying all target-support requirements. Every such actual assignment lies in a terminal branch of the exact rank search;2485 search nodes,1370 terminal branches,1985 added-row visits and maximum depth3. The controls test coverage rather than prove that every projected terminal quotient admits positive weights. This finite replay further narrows the established canonical rank-seven problem; D>=23 and d_+>=7 remain unchanged. No fixed numerical target.
+
+
+## 161. Unit-shifted fractional complement rows and chain-profile reserve (1 January 2027 UTC)
+
+**Literal-one synthesis / existing-idea and proof-overlap audit at `5347a15d443bb04f948b343c852d7ea88b04230c`.** Read THEORY.md, both indexes, canonical asymptotic §§17.152,159,165,168, fixed-defect rank shells, sparse digit chambers, ranked residue windows, saturated forest §§53,64, state §§68–74, older frontier §§132,144,146–148 and continuation §§153–160. Checked [first-fractional closure](../code/first-fractional-reverse-closure-replay.cjs) and [mandatory completion](../code/rank-seven-mandatory-completion-replay.cjs) dependencies. Prior §147 provides the complementary first fractional reverse row, §146 removes reflected supports, §§153–157 classify one-positive-fraction degree/edge profiles and §§159–160 use their mandatory labels. **Strict extension:** the remaining nonleading unit of a one-positive-fraction tetranomial forces an additional fractional reverse label of the opposing factor, with an exact complement equation and a depth incompatible with all the already-required edge or strict-slope labels at the same position. A second shifted complementary coefficient is compulsory in a certified short-unit-prefix subcase. These are real scalar/prime-grid statements, not guessed numerical exponents.
+
+### Universal mixed complement row
+
+Consider a canonical positive almost-unit product A B of nonbinomial monic factors, opposite strict constants, common Newton slope, and odd reciprocal prime p. Assume the smaller A has four collected terms and exactly one positive fractional (nonconstant) coefficient. In reverse notation write
+```
+P=A*=1+Z^ε+a Z^δ+α Z^e,
+Q=B*, 0<ε,δ<e<f=deg B, ε!=δ,
+a=u/p^q, α=v/p^h (reduced, 0<a,α<1).
+```
+Here h>q because q<=h δ/e and δ<e. All coefficients of P,Q lie in [0,1], and H*=PQ has coefficients0 or1 through every index below e+f. By §147 the shared first fractional reverse deficit is δ,
+```
+Q_δ=1−a,
+Q_ε=0.
+```
+The second equality follows from the unit contribution P_ε Q_0=1 at ε, which excludes every other positive product contribution. The first follows from the synchronized first fractional row (if the unit ε is earlier then no additional earlier integral pair can contribute at δ).
+
+Set t=ε+δ<2e<e+f. This output row is occupied because P_ε Q_δ=1−a>0. Thus its exact equation is
+```
+Q_t = a − α b,    b=Q_(t−e) if t>=e, and b=0 otherwise.
+```
+Indeed the other possible term P_δ Q_ε is zero. If t>=e then t−e<δ, so b is 0 or1 (including b=1 when t=e). If b=0 the right side is a>0 of depth q. If b=1 it cannot vanish, since the reduced depths h>q are unequal. It is nonnegative by positivity of Q and therefore strictly positive, of exact depth h. In either case Q_t<1 as well. The mirror case t=e is excluded by §146 (P has reflected support), so t!=e. Also t<f strictly: t>f would make Q_t=0, and t=f would contradict the depth of Q's strict constant f h/e>h. Thus **the opposing factor contains a new strictly fractional positive coefficient at ε+δ**, with the exact price identity Q_δ+Q_t=1−α b. This gives a complementary scalar equation usable independently of the support sieve.
+
+### New position is distinct from all existing mandatory profile labels
+
+For the one-positive-fraction case every required nonconstant fractional position in §§153–157 is of one of the following kinds.
+
+* Sole essential generator or equal-slope residual edge: depth equals the common Newton slope times the reverse deficit; the first fraction at δ has depth q and the endpoint e has the reference depth h.
+* Strict endpoint slope: required label k e+jδ, 0<=jδ<e, with nonzero leading binomial digit (including pure stripes), has depth kh+jq. In the preliminary essential-stripe screen the same statement holds for k=0,1 at its guaranteed labels.
+
+If δ<t<e, any such old required position at t would have depth strictly greater than q (pure earlier stripe j>=2 in the strict case, or larger edge position on the common slope), whereas Q_t has depth q. If e<t<2e, any such old required position has depth strictly greater than h (a mixed strict stripe with k=1 and j>=1, or an equal-slope label beyond e), whereas Q_t has depth at most h. Hence the new strict label cannot equal any of those mandatory positions, even if their symbolic weight forms have not yet been resolved. This justifies increasing the number of required distinct fractional labels and the raw/collected loss reserve by one, not merely appending an additional possibly redundant support check. The proof works for all three profile families and arbitrary opposing rank.
+
+### Second mixed row in the short-unit-prefix case
+
+If 2ε<δ and δ+2ε<e, the first mixed row has Q_(δ+ε)=a. Before δ every occupied Q coefficient is integral unit, so Q_(2ε)=b_2 in {0,1}. At the next occupied output row δ+2ε, exact positive convolution gives
+```
+Q_(δ+2ε)=1−a(1+b_2).
+```
+It cannot vanish: if b_2=0 then a<1; if b_2=1 then a=1/2 would be necessary, outside the reduced odd-prime grid. Hence it is strictly positive and less than one. Its exact depth is q because 1+b_2 is a p-unit at odd p. It is distinct from the first mixed label and, by the preceding argument at deficit in (δ,e), from all older mandatory profile labels. This forces another fractional reserve under the two strict inequalities. If b_2=1 it also gives the strict scalar restriction a<1/2. These two implications are not asserted at p=2 or when the prefix assumptions fail.
+
+### Exact chain profile implementation and replay
+
+[Unit-shift mixed-row replay](../code/rank-seven-unit-shift-mixed-replay.cjs). For a three-positive chain in the one-positive-fraction mode the omitted first fractional mask U is4 or6; the other nonleading unit mask is6 or4 respectively. Recover ε from that complementary chain mask and append required reverse deficit δ+ε to every mandatory profile list. Reject a known reflected equality t=e or any coordinatewise-certified f<=t. Increment the fractional loss reserve; require a second strict target δ+2ε only when both short-prefix inequalities are certified by the partial quotient. In edge profiles with denominator scale D multiply the mixed target by D together with all raw B omission labels. Store its equality row as a short signed combination of e,δ,ε and B's omission form in §160's rank-decreasing completion. Since the new labels are known mathematically distinct from all profile labels, the Hall reserve and symbolic unit-exclusion apply simultaneously. The two-positive-fraction mode is left untouched. Prior stored relaxation witnesses are not assumed exhaustive; all earliest-pair and scalar-profile possibilities are reconsidered, and any surviving completion rows are one witness only.
+
+The three affected chain shapes/7 prior minimum modes and219 fine branches give975 earlier-pair visits,459 two-fraction tests,18,278 preliminary shared tests,4160 strict-profile tests,4122 equal-slope tests and21,420 sole-profile tests. The completion makes32,639 calls,249 splits and2937 added-row visits, maximum depth2. Exactly38 fine branches close and181 remain. Their first relaxation witnesses are109 two-fraction,55 strict-slope,2 equal-slope and15 sole-generator. The entire shape `((()))+(())(())()` is eliminated; affected minimum modes fall7→5 and first-fractional obligations65→60. Across both partitions **42 shapes,227 modes,4293 original first-fractional branches** survive. All other shapes unchanged.
+
+Independent exact coefficient controls enumerate896 ternary prime-reciprocal tetranomial profiles with varying δ,ε,e and depths, construct every compatible integral product prefix through the required row on an exact integer grid, and visit26,442 recursion nodes. All2786 surviving prefixes satisfy the first mixed-row equality and exact depth (2122 with b=0 and664 with b=1), and74 satisfy and verify the second row. These include local reflected-prefix controls but do not claim full canonical factor existence. Historical §147/160 replay output is unchanged when the new option is off. The general D>=23 and d_+>=7 bounds remain unchanged. No fixed target.

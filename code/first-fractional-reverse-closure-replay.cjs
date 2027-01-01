@@ -74,6 +74,10 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
  let targetScale=1;
  if(caps.strictPattern){let e=sum(wa,(1<<a)-1);specs=caps.strictPattern.terms.filter(([k,j])=>k||j).map(([k,j])=>[k,j,1]);requiredB=specs.map(([k,j])=>plus(e.map(x=>checked(x*k)),deltaA.map(x=>checked(x*j))));addLoss=Math.max(addLoss,requiredB.length);}
  if(caps.edgePattern){targetScale=caps.edgePattern.D;specs=caps.edgePattern.edge.map(j=>[0,j,targetScale]);requiredB=caps.edgePattern.edge.map(j=>deltaA.map(x=>checked(x*j)));addLoss=Math.max(addLoss,requiredB.length);}
+ if(caps.chainMixed&&requiredB.length){let epsMask=U===4?6:U===6?4:null;if(epsMask===null)throw Error('chain fractional position');let e=sum(wa,(1<<a)-1),f=sum(wb,(1<<b)-1),eps=sum(wa,epsMask),t=plus(eps,deltaA),df=minus(f,t);if(df.every(x=>x<=0)||minus(t,e).every(x=>x===0))return 0;
+  let add=j=>{let w=plus(deltaA,eps.map(x=>checked(x*j)));requiredB.push(w.map(x=>checked(x*targetScale)));specs.push([0,targetScale,targetScale,epsMask,j*targetScale]);addLoss=Math.max(addLoss+1,requiredB.length);};add(1);
+  let t2=plus(deltaA,eps.map(x=>checked(x*2))),p=minus(deltaA,eps.map(x=>checked(x*2))),q=minus(e,t2);if(p.every(x=>x>=0)&&p.some(x=>x>0)&&q.every(x=>x>=0)&&q.some(x=>x>0))add(2);
+ }
  if(requiredB.length+1>ib.length)return 0;
  const scaledB=I=>sum(wb,((1<<b)-1)^I).map(x=>checked(x*targetScale));
  for(let target of requiredB){if(!ib.some(I=>{let df=minus(target,scaledB(I));return df.every(x=>x===0)||(df.some(x=>x>0)&&df.some(x=>x<0));}))return 0;}
