@@ -3519,3 +3519,76 @@ No individual residual targets need be materialized for optimization; they can b
 ### Exact independent checks
 
 [Compressed convex carry replay](../../code/convex-carry-binary-multiplicity-replay.cjs):2400 mixed and constant radix fixtures with mandatory counts, optional price batches and negative prices match an independent dense carry DP;1250 exact-fill optima exist. Returned counts are checked for carry integrality, scalar price and actual descending indivisible allocation to every target. Of these fixtures600 are deliberately constructed with a feasible selection. A further150 two-denomination cases with 20–79 digit radix ratios and quadratic-size counts match an independent convex piecewise-linear breakpoint minimum (no carry array expansion). Another75 multilevel fixtures with 20–44 initial denomination levels and enormous counts verify a known price-per-unit lower bound, exact attainment and reconstruction. Maximum tested carry marginal representation174 runs; total processed runs568,221. The finite checks validate the algorithm and compressed trace, not the theorem's input bound. No numerical exponent certificate or fixed-target optimization; established general D>=23 unchanged.
+
+
+## 79. Exact divisible-token load polymatroid, compact hinge description and integer holes (1 January 2027 UTC)
+
+**Literature / cross-lane synthesis and existing-idea audit at `f6ed6da0ac1ad4e99a4a40389565cda3a066deca`.** Checked THEORY.md (blob 36f390d10c51aa64d67433f6e75db277ef7589b7), both indexes, state §§72–78 and [multi-target divisible cuts](../../code/multi-target-divisible-token-carry-replay.cjs), [weighted Hall rounding](../../code/weighted-coefficient-hall-rounding-replay.cjs), [convex carry compression](../../code/convex-carry-binary-multiplicity-replay.cjs). The existing complete-group theorem §73 gives maximum scalar fill and exact residue cuts; §78 optimizes token-selection prices for exact filling. Neither characterizes the entire convex hull of destination-load vectors or target-specific priorities. **Strict extension:** a divisible-token packing with complete compatibility attains the maximum mass of every prefix of every target ordering simultaneously, making the projected load hull an explicit integral polymatroid with O(LT) linear extended formulation. Its integer points can still contain indivisible assignment holes, and laminar compatibility alone does not imply this hull theorem.
+
+### Primary literature and scope matrix
+
+| Source | Established input | Distinction of the present synthesis |
+|---|---|---|
+| [Edmonds, Submodular functions, matroids, and certain polyhedra (1970; reprinted)](https://doi.org/10.1007/3-540-36478-1_2) | Submodular rank functions describe polymatroids, and the sorted marginal greedy method optimizes linear objectives. | These general polyhedral principles are classical. Here we derive the specific rank function and an actual indivisible token allocation attaining its greedy load vectors. |
+| [Detti, A polynomial algorithm for the multiple knapsack problem with divisible item sizes (2009)](https://doi.org/10.1016/j.ipl.2009.02.003); [On the Sequential Multiknapsack polytope (2014), §§1–2](https://arxiv.org/pdf/1406.3131) | Divisible-size multiple knapsack optimization and fuller feasible-solution polyhedral formulations incorporating item-type assignment variables. | We study only the projection onto total filled mass by destination for a fixed supply menu, not the full item-type assignment hull or a new general multiple-knapsack algorithm. The transparent projected rank/hinge formulas and hole certificate follow from §73. |
+
+### Explicit rank and submodularity
+
+Let T be the finite target set, capacities B_t>=0 integers, w_0=1<...<w_L a divisible chain with last weight a sentinel exceeding every B_t, and n_j nonnegative available token counts at real levels j<L (optional unless stated otherwise). Tokens are indivisible and globally compatible. For S subset T set
+```
+u_(j,t)=w_j floor(B_t/w_j),   U_j(S)=Σ_(t in S) u_(j,t),
+S_j=Σ_(i<j)n_i w_i,
+r(S)=min_(0<=j<=L) [U_j(S)+S_j].
+```
+By §73, r(S) is exactly the maximum physically attainable fill restricted to targets in S. It is normalized, nonnegative, integer-valued, and monotone, since each U_j is monotone and r(empty)=S_0=0. For each individual target, u_(j,t) is nonincreasing in j by divisibility. To prove submodularity choose minimizer i for A and j for B, relabeling sets if needed so i<=j. Then
+```
+r(A∪B)+r(A∩B) <= U_j(A∪B)+S_j + U_i(A∩B)+S_i
+ = r(A)+r(B) + U_j(A∖B)−U_i(A∖B)
+ <= r(A)+r(B).
+```
+Thus r is a polymatroid rank function. This works for arbitrary binary magnitudes of capacities and counts; the decisive property is simultaneous ordering of the rounded singleton capacities, not an arbitrary minimum of modular functions.
+
+### Simultaneous attainment of every priority prefix
+
+Fix any ordering t_1,...,t_m. Process denominations from largest to smallest and, within each denomination, put as many tokens as fit into t_1 before proceeding to t_2 and so on; skip unused supply. Let A_j(P) be the total amount already placed from levels j and above into a prefix P={t_1,...,t_k}. Earlier heavier placements consume an exact multiple of w_j at each target; hence the total available w_j slots in P is (U_j(P)−A_(j+1)(P))/w_j. Because P is served before the rest of the targets at every denomination, it receives the minimum of the whole current supply and those slots. Precisely,
+```
+A_L(P)=0,   A_j(P)=min(U_j(P), A_(j+1)(P)+n_j w_j).
+```
+This is §73's maximum-fill recurrence for P alone, so after all levels the **same** priority-ordered physical packing attains x(P)=r(P) for every prefix P. Its individual loads are the rank increments x_(t_k)=r(P_k)−r(P_(k−1)). It uses at most one grouped placement per denomination/target, with O(L|T|) arithmetic operations once priorities are sorted; no token expansion.
+
+Consequently for any nonnegative sorted per-unit destination rewards γ_(t_1)>=...>=γ_(t_m)>=0, putting γ_(t_(m+1))=0, the maximum is exactly
+```
+max γ·x = Σ_(k=1..m) (γ_(t_k)−γ_(t_(k+1))) r(P_k),
+```
+and the grouped algorithm attains it with indivisible tokens. Negative-reward destinations may be ignored when tokens are optional; zero-reward ones do not affect optimality. If every selected token is mandatory and a packing exists (r(T)=total selected mass), the same algorithm uses every one of them. Arbitrary signed rewards in this mandatory case can be shifted by a common constant without changing the optimizer because total load is fixed.
+
+### Exact projected hull and compact description
+
+Let A consist of all actual integer load vectors (optional tokens). Every x in A satisfies x>=0 and x(S)<=r(S) for every S. Conversely let P_r be this subset-inequality polytope. Any nonnegative linear objective is bounded above on P_r by the prefix formula, by telescoping coefficients in sorted order, and the actual greedy packing achieves that value. For arbitrary signed objectives negative coordinates can be set to zero in the down-closed P_r and ignored by the physical algorithm, giving the same optimal support function. By separation of compact convex sets,
+```
+conv(A) = P_r.
+```
+This argument proves the hull directly, with all its supporting vertices realizable, rather than inferring physical assignment from a fractional flow. For mandatory supply with total mass W and r(T)=W, the hull of all mandatory load vectors is the base face P_r∩{x(T)=W}: a convex combination attaining maximal total W uses only constituent packings attaining W, hence all selected positive tokens.
+
+The apparently exponential subset system has a compact equivalent **hinge test**. Since r is the minimum of its scale expressions,
+```
+x in P_r  iff  x>=0 and Σ_t max(0,x_t−u_(j,t)) <= S_j for every j.
+```
+Indeed for fixed j the largest subset violation of x(S)<=U_j(S)+S_j is attained by collecting exactly the positive terms x_t−u_(j,t). A failed scale directly yields that violating subset; this is O(L|T|) separation. Equivalently introduce real z_(j,t)>=0 with z_(j,t)>=x_t−u_(j,t), Σ_t z_(j,t)<=S_j. This is an exact continuous extended formulation with O(L|T|) variables/constraints, including x<=B automatically at j=0. No assumptions about distribution of actual token contributions beyond global compatibility and indivisibility enter the hull.
+
+### Exact integer holes and the laminar limitation
+
+Integral polymatroid vertices do not mean all integer points are attainable as destination loads. For a candidate integer x in [0,B], simply apply the §73 exact fill theorem with the target demands set to x_t. This gives a full hole certificate:
+```
+x attainable iff Σ_t (x_t mod w_j)<=S_j for every j,
+maximum attainable mass below x = Σ_t x_t − max_j [Σ_t(x_t mod w_j)−S_j].
+```
+The sentinel checks total supply; the maximum in the deficit formula is nonnegative because the scale-zero gap is zero. These modular conditions are different from the linear hinge hull. Example: one token of size2, targets2 and2. The integer vector (1,1) lies on the hull base segment joining (2,0),(0,2), but its w_1 residue deficit is2, so it is impossible as an actual allocation. In general the attainable-load convex hull is exactly the polymatroid while holes can remain even at fixed total mass. Taking t targets of capacity W and t tokens of size W, the integer vector x_t=W−1 is in the hull, yet no nonzero token can fit below x; the mass deficit t(W−1) is sharp for that example.
+
+Global compatibility is essential for attainability of every priority prefix. Even with laminar sets, take two capacity2 targets A,B, a size2 token globally eligible and a unit token eligible solely for A. The subset maxima are r(A)=r(B)=2,r({A,B})=3, but the nominal greedy load (2,1) lies outside the actual hull: objective 2x_A+x_B attains at most4, whereas (2,1) would give5. Thus no automatic transfer to the laminar optional matching or actual arithmetic-tree raw-label compatibility follows from the polymatroid appearance of individual subset bounds.
+
+For fixed selected counts in complete compatibility, this gives exact target-specific linear optimization even if selection costs are supplied separately. To jointly optimize optional additive selection prices and destination rewards, a compact exact integer formulation follows: enforce the selected-count complete-group feasibility cuts for using every selected token; introduce prefix loads y_k with upper bounds y_k<=U_j(P_k)+Σ_(i<j)w_i c_i for each scale, and maximize the nonnegative successive reward differences times y_k plus the smallest original reward times the selected total mass, minus selection costs. The priority packing attains all maxima simultaneously for each feasible selection; one can therefore encode counts by price batches and fill values without listing individual placements. This is a representation statement, not a polynomial optimization theorem for arbitrary mixed selection/destination costs.
+
+### Independent controls
+
+[Load polymatroid replay](../../code/divisible-token-load-polymatroid-replay.cjs):1600 small mixed-radix allocation fixtures with independent exhaustive indivisible load generation (29,255 reachable vectors),19,964 subset rank comparisons,437,128 submodular inequalities,30,785 simultaneous prefix checks and1600 signed reward optimizations. All19,200 hinge/subset membership tests agree;1007 sampled integral hull holes are certified by the exact residue cuts, and871 feasible all-mandatory instances use every token under all tested priority orders. A further100 tests with 20–79 digit ratios and count magnitudes verify grouped simultaneous prefix attainment. The laminar restriction and integral-hole counterexamples are explicitly checked. This is for the declared divisible indivisible-token complete group; in applications to supplied arithmetic-tree labels the actual candidate sets and raw term indivisibility must be verified before transferring an optimum. No intrinsic complexity or fixed numerical exponent claim.
