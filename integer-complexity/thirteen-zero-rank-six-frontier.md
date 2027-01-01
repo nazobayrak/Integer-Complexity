@@ -4199,3 +4199,22 @@ total                                  459455         2883813       451458
 Every initial system covered once in the proof (the old logged prefix was frozen at the last completed index; any unlogged work is ignored and recomputed by the tail). Maximum generated opposing positions17, zero survivors and zero truncated regions. The matched §97 control of the first50 old vs persistent systems gives identical region and reason counts. Hence every residual asymmetric five-by-five configuration is excluded. This establishes **complete (13,9) exclusion** at D=22 in the normalized reciprocal witness model.
 
 In conjunction with §98, the next equality frontier consists of (12,10), (14,8) higher dimension only, (15,7), and (16,6); (13,9) is entirely removed. The proved global D>=22 remains, not D>=23 yet. No unrestricted intrinsic complexity assertion.
+
+## 100. Thin scales 4–7 and complete fourteen-zero rank-eight higher-dimensional exclusion (1 January 2027 UTC)
+
+**Exact-state / overlap audit.** At `2a881b2f64b288e10786df44327f83b4eaa0d7e3`, checked THEORY.md, both topical indexes, §§27–47,93,98–99 here, saturated forest §§60,62–64,87, canonical §§17.13–16,17.20,17.26,17.29,17.148, and the pinned fourteen-zero thin-ray replay §44. The latter covers scales2/3; strict extension covers4–7 and the formerly untested larger six-block child at positive rank8. [Exact extension replay](../code/rank22-z14-thin-4-7-replay.cjs), blob `37f07b8d6e24fdc3d8e43437690ef36061812cec`. Executed the identical source-pinned table extension and all modular states; no fixed target.
+
+**Extended thin-ray table.** Use precisely §44's parity/mass/value menus for z<=14, the same raw depth bounds and complement intervals, with m=4,5,6,7. Low h<=8:26240 candidate evaluations,20 positive complements of mass<=12,14 compatible menu/L visits. The only distinct profiles (h,m,u; possible L) are
+```
+1,4,1 :6,8,10       1,4,2 :7,9,11
+1,5,1 :7,9          1,5,2 :7,9
+1,6,1 :8            1,6,2 :7,9
+1,7,1 :9
+```
+At higher h>=9 the exact complete complement prefilter gives25781 visits and29598 monotone/peak inverse tests, **zero roots**. At low profiles the §44 transverse integer carry automaton empties at digit lengths1,1,1,1,7,2,1 respectively. Combined with §44, every thin scale2..7 is impossible at z<=14, independently of opponent geometry or positive rank. Equal-length homothety ratio1 remains impossible in dimension>=2 by §14.
+
+**Application at (14,8).** By §60, dimension>=2 forces binary and t=2 (higher arity already needs d_+>=10); total r=d_++t=10 and each child has >=4 vertices. If the larger Newton factor B has <=5 positive vertices, one of its two independent origin-ray preimages has <=2 free blocks by §62. Then §63 gives thin scale2/3, excluded. Otherwise B has6 and A has4. If either B ray has <=2 blocks we again finish; hence both independent B ray faces have exactly3 blocks by disjointness of their spans. At least one corresponding A ray has <=2 blocks.
+
+Use the rank-independent scalar inventory summarized in §47 on that A ray (state §30 preserves the constants/free positive blocks under ray restriction). The equal-depth removals correspond to global homothety ratio1, impossible here. The prior small-denominator replacement classes used in §§27–39 are impossible or actual binomial progressions (canonical §§17.13–16,17.26,17.29); the long-chain renewal row in §27 is explicitly binomial. The true symmetric classes either fail by canonical §§17.20,17.148 or require >=5 vertices per side by §14. Every remaining nonsymmetric scalar profile in §47 requires >=3 positive vertices per side by its mandatory positive positions, so cannot occur on the selected <=2-block A ray. The rank-independent pure/price/lattice contradictions retain their stated hypotheses on the ray. Therefore any surviving pair on this selected ray must be binomial on its smaller side, not merely cheap in one dimension. As the larger B ray has3 raw blocks, its full progression length is m+1<=2^3=8, giving m<=7. All such thin scales are now excluded by the exact table above. Thus all higher-dimensional (14,8) is impossible. Section98 already eliminated the entire dimension-one part, so **(14,8) is completely closed** at D=22.
+
+Together with §99, the only remaining D=22 candidates are (12,10),(15,7),(16,6); the known D>=22 is unchanged until all are closed. No unrestricted intrinsic complexity or fixed-exponent assertion.
