@@ -6219,3 +6219,65 @@ Section 143 leaves univariate binary 3+5 and 4+4. Reuse saturated §64's previou
 The companion [exact replay](../code/symmetric-four-term-almost-unit-replay.cjs) prints every retained shape and cap. Retain the new collected symmetric-support removal at every geometry, not just the raw-shape pruning. Under canonical D=23 there are at most85 univariate shape tuples in the last rank-seven allocation, with higher-dimensional cases separate. D>=23 is unchanged.
 
 **Exact controls.** 20,540 rational first-row profiles,357,660 prefix/terminal tests (28 terminal hits, none later than m=2);8,760 independent unpromised symmetric four-term polynomial grid fixtures with 26,389 forced cofactor steps (no actual products in that same-denominator small grid);1,140 explicit rational constructions of the classified family, all exact. The shape counts use complete parent-array enumeration, not weight sampling. The classification is analytic and uniform, independent of finite summary counts.
+
+## 145. Partial minimum-root quotient, forced first-layer deficit and exact rank-seven mode sieve (1 January 2027 UTC)
+
+**Literal-one synthesis / existing-idea and proof-overlap audit at `b7cb3c097cf0e384210011c16544413e5c35c40b`.** Checked THEORY.md, both topical indexes, canonical asymptotic §§17.130,159,165,168, sparse-digit-chambers-and-cube-rigidity, fixed-defect-rank-shells, ranked-residue-window-counting, saturated forest §§53,61–65, state §§28,64–68, and this packet §§123,126,129–132,143–144. The prior deficient-visit bound §123, closed unit lattice, §64 mixed determinant and §66 symbolic equality screens are reused; §144 supplies 85 conservative univariate rank-seven shape tuples, and §143 excludes all higher arities. Strict extension: quotient only the *mandatory* equal minimum root labels, use exact raw and collected unit exclusivity in this quotient, and add a class of forced deficient interior layers from common top-cluster interaction and the occupied first atom. This works without enumerating actual exponent geometries or coefficients. Checked [grouping](../code/rank-seven-small-child-grouping-replay.cjs), [symmetric-four](../code/symmetric-four-term-almost-unit-replay.cjs) and [multiplicative-trade](../code/shared-atom-multiplicative-trade-replay.cjs) replay blobs `5c1fae9ca9d3e20b749fdf1e37a7a4d9a8ea5e68`, `424c85a97e4e3beb5164a8f1e30f9cde8c381514`, `574d73305452916b13147bb1d132b8268063e6db`. No fixed target.
+
+### Minimum-root quotient and exact unit compatibility
+
+Let H=AB be a nonreplaceable exposed normalized ternary almost-unit product at univariate positive collision rank7. By §143 its positive sizes are 3+5 or 4+4. The common minimum s>0 is the least root weight in each forest; any nonempty ideal contains a root and a proper further choice strictly increases its weight. Choose every possible nonempty set R,S of minimum roots in A,B, allowing repetitions. Give all chosen roots the same single formal coordinate, and all other vertices distinct independent coordinates, including across factors. Thus a raw product label is its total number of chosen minimum roots together with its selected non-minimum vertices. This is only a partial quotient: later equality of distinct formal labels is allowed, but previously collected labels cannot separate.
+
+Let V be the number of distinct formal full-product labels and F the number that have exactly one raw product representation, including the constant. A raw unit ideal must belong to a family closed under intersection and union (log-supermodular coefficients <=1), containing the top and omitting the empty ideal. Hence all members contain some shared root. For each candidate raw unit family U_A and U_B, if even one pair of their raw unit ideals reaches a nonsingleton formal full-product label, that family combination is impossible: the unit contribution plus another strictly positive raw contribution exceeds1. This also detects internal collisions of unit raw labels because the opposite top is unit.
+
+For a compatible pair of raw unit families, all |U_A| |U_B| of their paired products occupy distinct singleton formal positive labels. Every other singleton formal positive label consists of a strict contribution; it must collide with a second formal label upon evaluation to an actual positive coefficient of one. By §123, if P is any safe upper bound on the compatible number of unit pairs, then
+```
+N_H <= V − ceil((F−1−P)/2).
+```
+This differs from the raw Cartesian count by collecting *forced* equalities first, without assuming their collected coefficients equal one. The bound is valid even with any later collisions, including collisions among nonsingleton formal labels.
+
+The replay maximizes P over raw unit masks with closure and top inclusion, enumerating common-root-containing A masks first, then restricting B's available masks to those compatible with every chosen A unit. B's maximal count is exact for this relaxed compatibility problem. Neither a compatible mask pair nor a retained bound is asserted to be realizable by actual coefficients.
+
+### A forced deficient first interior layer
+
+Within either original child, if it has more than one positive root, its laminar zero-frontier hierarchy (state §28) must contain the whole root group as a positive-strength cluster in the present rank-seven case. Otherwise partition roots into maximal frontier groups, including uncovered singleton roots. No zero node above positive roots joins different groups; every original node belongs to exactly one of the induced disjoint original subforests. Their actual positive primitive expansions factor the child monically over Z[1/3], retaining all raw ideals, exponents and collision differences. All group constants are <=1 by monic transport, and canonical §17.159 forces positive reduced denominator depth (hence strict constants) for every nonconstant group. This would yield a product with at least three original subfactors at the same rank and budget, excluded by §143. This argument uses actual reciprocal subforests, not an arbitrary abstract factorization with unsupported prime grids.
+
+For a fixed choice I of non-minimum ideal vertices in A, all minimum roots whose descendants are selected are compulsory. The other minimum roots can be chosen freely. Collect the resulting block into the formal powers of the common minimum variable. In particular, for each ideal I of the complementary root components (all R absent, so no descendants of R), every root in R is free. There are P_A such all-free blocks, including the empty-choice block; likewise P_B for B. Their first coefficient ratios are
+```
+u(I)=sum_(i in R) c_A(I∪{i})/c_A(I),
+v(J)=sum_(j in S) c_B(J∪{j})/c_B(J).
+```
+Any nonempty complementary I hits another positive root and the full root cluster. State §28's exact coefficient formula shows that each ratio c(I∪{i})/c(I) is the empty-choice ratio times the product of strengths of the clusters containing i that are already hit by I. All these strengths are >1, including the full root cluster. Consequently u(I)>u(empty), and likewise v(J)>v(empty), whenever the respective nonempty choice exists. For a one-root component there is no nonempty all-free complementary block, so its count below is zero.
+
+Write the block first-layer coefficient in the product as M(I,J)=a_I b_J (u(I)+v(J)), where a_I,b_J are the positive block constants. All M(I,J)<=1 by positive transport. At I=J=empty, the coefficient M(empty,empty) is exactly the occupied H_s=1: every other raw position is strictly beyond s. For nonempty I,J, the strict negative mixed determinant of the additive kernel gives
+```
+M(empty,empty) M(I,J) < M(I,empty) M(empty,J) <= 1.
+```
+Thus M(I,J)<1. This supplies exactly (P_A−1)(P_B−1) **distinct designated deficient first-layer formal labels**, disjoint from singleton formal labels (each has at least the two possible root choices, one from each factor). Distinct pair choices have distinct non-minimum masks in the formal quotient. We may therefore strengthen the count to
+```
+N_H <= V − ceil((F−1−P+(P_A−1)(P_B−1))/2).
+```
+The determinant itself is the prior state §64 tool; the new deduction is the strict ratio increase for *all* nonempty complementary blocks and the compulsory first-row anchor at one. This applies also to repeated minima and does not assume injective numerical supports or strict first raw coefficients.
+
+### Reflected-opponent exact mask constraints
+
+When either child is a positive antichain, its terminal gap equals s. Mirror equality and §132 give strict terminal-s coefficients and saturation at both degree rows; at least one collected first coefficient is unit.
+
+* If both R,S have at least two roots, the antichain contributes its degree minus 2s (omit two minima), and the opponent has position 2s (choose two minimum roots). This is an extra positive term at the antichain degree, contrary to its saturated row. Hence such repeated-minimum pairs are impossible.
+* If the antichain has a unique minimum, its first raw singleton coefficient is strict in a genuine witness by §126/§129's complement-equality and frontier splitting. The other child must have a unit collected first position. If that child has unique minimum this requires that raw unit ideal. For any remaining mirror mode branch over which collected first coefficient is unit (both-unit cases are included by either branch).
+* If either first collected formal label is required unit, then every raw unit of the other factor multiplied with it must have a unique **formal factor-label-pair** representation in the full-product label. The whole first coefficient is one even with multiple raw origins, so any other collected pair would be a strict excess. This is stronger than checking only designated raw unit pairs for repeated minima.
+* Any minimum isolated-root omitted ideal has exponent top−s, hence must be strict when mirror applies; also when both children have such a position, since the sum of their contributions there cannot exceed one. These are necessary unit-mask exclusions, not assumptions on the other leaf weights.
+
+These tests use only known identical minimum weights; no other symbolic equality is excluded simply because it was not included in the partial quotient.
+
+### Complete finite sieve over the minimum-root modes
+
+Enumerate every nonempty minimum subset in each unlabelled forest shape from §144, including symmetric duplicates as separate modes rather than risking missed geometry. The relaxed maxima above are calculated with exact integer mask arithmetic. The [executable replay](../code/rank-seven-minimum-root-quotient-replay.cjs) prints the full surviving mode atlas (parent arrays, two minimum masks, and cap) for further sorted-path/rank-obligation work.
+
+| partition | initial shape tuples | remaining shapes | surviving minimum-subset modes |
+|---|---:|---:|---:|
+| 3+5 | 53 | 51 | 460 |
+| 4+4 | 32 | 32 | 320 |
+| total | 85 | 83 | 780 |
+
+Across1,343 modes,563 are excluded by support<=44 or necessary mask contradictions, with177,517 raw pair visits. Exact unit compatibility checks9,966 A masks and1,050,983 improving B mask candidates;117 modes have no compatible unit pattern,100 fail the repeated-minimum mirror test after the initial support cap. The interior rule counts4,569 extra designated visits across the modes where it is reached, closing9 modes beyond the singleton-fiber cap after these tests.4,096 independent exact mixed determinant controls verify strictness of the normalized additive kernel. Two complete 3+5 tuples (parenthesis notation of saturated §64) now removed are `()()() + (((())()))` and `()()() + (((()))())`, with maximum relaxed cap44 in each. The full enumeration is by shapes, subsets and finite unit masks, not an empirical weight range. Both the remaining tuples and modes are necessary obligations, not realizations. Uniform D>=23 is unchanged; no fixed exponent work.

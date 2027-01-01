@@ -55,6 +55,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Symmetric four-term classification and shape census (§144)](integer-complexity/thirteen-zero-rank-six-frontier.md#144-exact-symmetric-tetranomial-classification-reflected-opponent-removal-and-rank-seven-shape-census-1-january-2027-utc): arbitrary positive scalar symmetric tetranomials force a binomial cofactor; small reflected-opponent removal and 85 conservative rank-seven shape tuples.
 
+[Minimum-root quotient and forced first-layer deficit (§145)](integer-complexity/thirteen-zero-rank-six-frontier.md#145-partial-minimum-root-quotient-forced-first-layer-deficit-and-exact-rank-seven-mode-sieve-1-january-2027-utc): exact unit mask compatibility after mandatory min identifications and strict clustered interior visits remove 563 modes, leaving 83 shapes and 780 minimum-subset modes.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
