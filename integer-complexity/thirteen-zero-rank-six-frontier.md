@@ -6053,3 +6053,55 @@ For J=5, K0=6. If rho>1/2 then floor(j/rho)<=2j−1 and output cap<=7+36=43. Thu
 At J=8,11 the price-ball bound without the l cap need not force rho<1; continue using the exact capped count and earlier ratio residue. In all four ratios it is safe to impose both the forced signed strip support of §§136–137 and this upper ball count before any geometry enumeration. No new unconditional 2+6 closure or total D>=24 assertion is made. Global D>=23 and d_+>=7 unchanged.
 
 **Exact controls.**16,380 small strict-gap weighted monoids (220,497 distinct ball positions) match independent min-price enumeration and the Apéry formula.125,250 rational rho checks through denominator500 verify the two cutoff inequalities (107,571 J2 rejects and62,750 J5 rejects in the respective strict regimes). The cutoff and counting proofs are exact at arbitrary depths; finite counts are independent controls, not target exponent tests.
+
+
+## 141. Lucas forbidden slope intervals and complete rank-seven 2+6 exclusion (1 January 2027 UTC)
+
+**Exact-state / cross-lane synthesis and existing-idea audit at e83379c6d3f21255ec8ce0dce6b0de0a8ad642bd.** Checked current THEORY.md, both topical indexes, literal §§124–140, saturated forest §§53,61–65, canonical asymptotic §§17.152–165,168, state §§63,66–67, and signed tropical, strict-gap, zero-gap, finite two-six and weighted support replays. Prior §136 introduces signed optimal-word residues, §137 extends to arbitrary strict gap and gives degree-ratio congruence, §139 proves integrality of that ratio and closes unit-first and small-primitive lanes, §140 adds the exact price-ball ceiling. Strict extension turns incompatible valuation strips into a finite rational interval atlas on the coefficient-price slope, giving a complete all-depth exclusion of the remaining rank-seven 2+6 family. [Exact replay](../code/lucas-slope-cover-final-two-six-replay.cjs). No fixed target.
+
+### Open forbidden-slope intervals
+
+In the strict Newton-gap normalized prime model of §137, let s,E be primitive exponents of a trinomial and write h,ell for the leading and first scaled coefficient prices, 0<ell<=h, d=ell E−h s>0. The degree ratio is integral J=k/h by §139. Put rho=ell/h. For any integers m>=0, 0<=l<E, the unique shortest representation of exponent y=mE+ls has m copies of the larger shift and l copies of the smaller; its scaled inverse price is W=h m+ell l and the coefficient of the cheapest ordered-word family is binom(m+l,l) times a p-unit. Every alternative longer representation costs at least d more. When the binomial is a p-unit, the leading residue cannot cancel. Consequently, if
+
+    J < m+rho*l < J+1,
+
+then k<W<h+k and the unique bounded coefficient G_y is impossible, regardless of whether that label lies within B's numeric degree. The full inverse supplies a nonzero residue in the forbidden valuation strip. This is an exact obstruction based on the shortest-word digit, not just a support-count estimate.
+
+For every l=1,...,E−1 and m=0,...,J with p-unit binom(m+l,l) (no carry in base p addition of m,l by Lucas), exclude the open rational interval
+
+    ((J−m)/l, (J+1−m)/l) intersect (0,1).
+
+The admissible slope set is a finite union of closed subintervals and individual points relative to (0,1). It can be computed by sorting rational endpoints by integer cross products and testing every internal endpoint and rational midpoint between consecutive endpoints against the original open intervals; behavior cannot change inside such a cell. This gives an exact structural sieve independent of h, numerator depth, B shape or exponent magnitude. In particular a single interval cover can exclude an entire positive coefficient-price region at every depth.
+
+For completeness when some prices are in the boundary strip, the richer test of §137 uses all binomials of valuation lambda<d, excluding k<W+lambda<h+k. Also at beyond-degree exponent JE+t*s, 1<=t<E with t*ell<h, the exact inverse gives an additional short overflow polynomial: set z=p^d (-u^(-1))^(E−s) w^E (interpreted at appropriate p-adic precision). Necessarily
+
+    sum_(r=0)^floor(J/s) binom(J+t+r(E−s), J−r s) z^r = 0 mod p^(h−t*ell).
+
+This follows by factoring out the common p-unit and p^(k+t*ell) from all word representations of that label; each replacement of s larger steps by E smaller steps raises the cost by d. In particular if s>J and q=h−ell>v_p(J+1), the t=1 constant polynomial cannot vanish. These overflow restrictions are independent usable deductions; the closure below needs only the simpler universal open intervals and the boundary valuation test.
+
+### Exact interval atlas for the residual rank-seven lane
+
+By §139 the only remaining univariate 2+6 geometry is strict subunit first coefficient, primitive E>=11, and J in {2,5,8,11}. Hence l=1..10 are available in every case. With p=3 the small exact interval atlas gives:
+
+| J | qualifying open intervals at E=11 | breakpoints including 0 and 1 | uncovered slope in (0,1) |
+|---:|---:|---:|---|
+| 2 | 17 | 19 | none |
+| 5 | 22 | 21 | none |
+| 8 | 15 | 19 | 1/3, 2/3 only |
+| 11 | 27 | 26 | none |
+
+Every breakpoint and every midpoint is checked by exact rational cross products. Thus J=2,5,11 are fully excluded, irrespective of zero count, primitive E or coefficient depths. For J=8 with E>=14, l=13 is allowed. At rho=1/3 choose m=4, giving 4+13/3=25/3; at rho=2/3 choose m=0, giving 26/3. Both binomial coefficients are 3-units by Lucas, both prices lie strictly between8 and9. Hence both remaining slopes fail at E>=14 (the full independent E=14 atlas also has no uncovered slope). Only J=8, E in {11,12,13}, rho exactly1/3 or2/3 need further consideration.
+
+### Final boundary valuations and finite inverse
+
+For these two slopes h is a positive multiple of3. The complementary congruence of §137 is (J+1)w≡3^q mod3^min(d,h), q=h−ell. With J=8 and q>2, its left-minus-right has exact valuation2, so d<=2 (h>2). But d=(h/3)(E−3s) or (h/3)(2E−3s), an integer multiple of h/3, hence h<=6. If q<=2, either allowed slope likewise implies h<=6 immediately. Thus h in{3,6}, ell=h/3 or2h/3, q=h−ell. All primitive s<E and strictly positive d satisfying these necessary conditions form exactly45 parameter rows. At each row test every 0<=l<E and 0<=m<=8 for the earlier exact boundary strip: W=h*m+ell*l, lambda=v_3 binom(m+l,l); if lambda<d and k<W+lambda<k+h (k=8h), contradiction from the uncancelable inverse digit. This rejects43 of45 rows, leaving just
+
+    (E,s,h,ell) = (11,7,3,2), (13,4,3,1).
+
+Both have d=1. Use the full finite inverse of canonical §17.165 for each p-unit numerator u<3^h and w<3^(h−ell). There are 36 and108 such profiles respectively, total144. Compute R modulo 3^(h+k) from the scaled F=u+3^ell w X^s+3^h X^E, G=v R. For all144 profiles there is a nonzero coefficient of R of valuation strictly greater than k. Since v must be a unit, this coefficient cannot vanish or fit the admissible [0,3^k] coefficient interval. All144 fail before any opposing numerator search. No depth or coefficient beyond the proved finite bound is silently discarded.
+
+### Uniform rank-seven 2+6 result
+
+The two-antichain small child is removed by §130, antichain opponent and interval cases by §126, zero Newton gap by §138, strict unit-first and small-primitive subunit branches by §139, and the whole remaining strict subunit branch by the interval atlas and finite boundary inverse above. Thus **all 2+6 binary univariate positive-rank-seven witnesses are replaceable or impossible**, at every zero budget covered by the canonical hypotheses (the earlier geometry and Universal44 reductions were zero-budget-independent). This removes one entire arity partition from the (16,7) candidate at D=23 and from every other higher-zero copy of this rank-seven lane. Other d_+=7 shapes and larger positive-rank allocations remain; D>=23 and d_+>=7 are unchanged. No unrestricted intrinsic complexity claim or fixed exponent calculation.
+
+**Matched exact controls:** four exact interval atlases at E=11 and independent E=14 cover,45 surviving-slope/depth parameter rows,43 boundary valuation exclusions; exact finite inverse on the final two parameter rows and all144 prime-unit profiles gives144 unavoidable forbidden-strip coefficients. Enumeration coverage is justified by the preceding proved inequalities, not extrapolated from arbitrary samples. All results use exact integer arithmetic.

@@ -47,6 +47,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Weighted monoid price-ball ceiling (§140)](integer-complexity/thirteen-zero-rank-six-frontier.md#140-exact-weighted-monoid-support-ceiling-and-rank-seven-ratio-dichotomy-1-january-2027-utc): exact support upper count; J=2 requires d=1 and E>7s; J=5 requires d=1 or h=2,q=1.
 
+[Complete rank-seven 2+6 exclusion (§141)](integer-complexity/thirteen-zero-rank-six-frontier.md#141-lucas-forbidden-slope-intervals-and-complete-rank-seven-26-exclusion-1-january-2027-utc): open Lucas slope intervals leave only two finite boundary parameter rows; all 144 inverse profiles fail, uniformly in zero budget.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
