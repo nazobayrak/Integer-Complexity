@@ -53,6 +53,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [All-arity rank-seven small-child removal (§143)](integer-complexity/thirteen-zero-rank-six-frontier.md#143-grouping-stability-of-the-small-child-exclusion-and-all-higher-arity-rank-seven-removal-1-january-2027-utc): grouping the complementary forest preserves raw collision rank and the prime inverse grid; only binary 3+5 and 4+4 remain in dimension one.
 
+[Symmetric four-term classification and shape census (§144)](integer-complexity/thirteen-zero-rank-six-frontier.md#144-exact-symmetric-tetranomial-classification-reflected-opponent-removal-and-rank-seven-shape-census-1-january-2027-utc): arbitrary positive scalar symmetric tetranomials force a binomial cofactor; small reflected-opponent removal and 85 conservative rank-seven shape tuples.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |

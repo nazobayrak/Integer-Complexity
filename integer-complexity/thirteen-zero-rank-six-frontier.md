@@ -6162,3 +6162,60 @@ Therefore a nonreplaceable exposed univariate rank-seven component can have **no
 The uniform d_+>=7 and D>=23 barriers are unchanged. At (16,7) all dimension-one work now reduces to the two binary partitions above; higher dimension is still t=2 with binary sizes 4+5 by saturated §60's all-arity reserve. The proof is uniform at every zero budget under the canonical hypotheses. No unrestricted intrinsic complexity lower bound is inferred.
 
 **Matched exact controls.** [Grouping replay](../code/rank-seven-small-child-grouping-replay.cjs): all 720 parent-before-child six-vertex forests, 719 with a comparable pair, maximum non-antichain ideal count 48. Over 3,600 nontrivial ordered bipartitions of root components, all 116,396 raw ideal-pair visits preserve the original ideal masks and collected fibers; 45,788 exact coefficient-grid checks preserve reduced constant, divisibility and monic scaling. Exhausted all six unordered partitions of eight with children >=2; exactly the two stated survive the grouping removal. The fixtures check algebraic identities, not existence of almost-unit factorizations; the symbolic proof supplies coverage. 
+
+## 144. Exact symmetric tetranomial classification, reflected-opponent removal and rank-seven shape census (1 January 2027 UTC)
+
+**Literature / synthesis and existing-idea audit at `0b8ccf859d26eb2822e2823c1738e7041d263263`.** Checked THEORY.md, both topical indexes, saturated forest §§53,61–65, canonical asymptotic §§17.159,165,168, this packet §§126,128,130,132,141–143, state §§28,66–68, and binary-mirror, two-root-antichain and opposing-degree/child-unit replays (blobs `6923430ad0a702eceb63e5bac11235d129565fd7`, `bbc58f7aba261131a59b8981ee2e2fb2a9e72709`, `b3b7fd088152b16c4c7906efae4c02153c926c8c`). Section 130 removes two-root antichains using their log-supermodular scalar constraints; §132 gives mirror saturation. Strict extension: classify every symmetric four-term collected factor with arbitrary positive real coefficients (not just a two-root antichain), force its opponent to be binomial, and exclude all four-term-or-smaller factors against a full antichain. Also complete a conservative new shape census for §143's two remaining univariate partitions. No fixed target.
+
+**Primary-literature comparison.** Luca Ghidelli, [Progress on the unfair 0–1-polynomials conjecture using linear recurrences and numerical analysis](https://arxiv.org/abs/2209.09843), Theorem 1.2 and §1.2.1, treats the unit-constant product and a trinomial with exponents 0,2,5 via support-forced linear recurrence and oscillation. Emina Hasanbegović, [Structural Results on the Unfair 0–1 Polynomial Conjecture](https://arxiv.org/html/2611.14596v1), Theorem 3, treats palindromic support in a fully binary product; our prior §128 derives the fractional analogue of its degree-row reserve. Neither theorem applies when both constants are strict subunits. The Baravelli preprint cited in §133 is a [Hexagon publication](https://hexagonmath.org/2611.00674v1), not arXiv (the same numerical identifier on arXiv names an unrelated optics paper); the Hexagon versions identify AI involvement. No external fairness theorem is required below, and no claim of novelty relative to all literature is made.
+
+### Classification of symmetric four-term factors
+
+Let H=AB be positive almost-unit, with nonconstant monic factors of strict positive constants alpha,beta and all positive occupied coefficients of H equal one. Here A=alpha+x X^s+y X^t+X^(s+t), 0<s<t, and x,y in (0,1]. The support is symmetric, but coefficients need not be symmetric and there is **no log-supermodularity assumption**. By monic transport both factors have coefficients <=1. A positive B position needs a predecessor by a nonzero A position (the constant-A contribution alone is strict); recursively every B position belongs to the additive monoid of A's support. The symmetric argument gives common monoid and common first position s. This proves the requisite predecessor condition directly over positive reals.
+
+By §126 mirror equality with A terminal gap s, y+B_(f−s)=1, f=deg B. Both terms are strict positive. The first and opposing-degree inequalities of §132 imply that at least one of x,c=B_s is one and give equality in both opposing-degree inequalities.
+
+**Case x=1.** Mirror saturation implies y=alpha, so A=(alpha+X^s)(1+X^t). Group the second binomial with B. Its constant remains beta<1; monic transport gives coefficient cap1. The first binomial then forces H's support to be a full progression with step s by saturated §64 (predecessor completeness plus backward coefficient recurrence). In fact this case is impossible, not just replaceable. For a strict progression polynomial K(Z)=gamma+Z+...+Z^N with 0<gamma<1, every zero z has |z|<1. Indeed (1−z)K(z)=gamma+(1−gamma)z−z^(N+1); for |z|>1 the right-hand linear part has absolute value at most |z|<|z|^(N+1), and for |z|=1 equality requires z=1, which is not a root. Apply this with Z=X^s, so H has no root of modulus >=1. The factor 1+X^t has roots on the unit circle, contradiction. More generally no nonconstant monic factor of such a progression can have constant of absolute value >=1, by taking the product of its roots.
+
+**Case x<1, c=1.** At the degree rows mirror saturation gives beta+y=1 and alpha+x beta=1. At exponent s+t both A-leading times B-constant beta and A_t B_s=y already sum to one. Hence B_t=B_(s+t)=0. If t is not a positive integral multiple of s then t is an atom of A's two-generator monoid, also present in B, contradiction. Thus t=m s with integer m>=2. Prefix recurrence for j=2,...,m−1 gives
+```
+b_1=1, b_j=(1−x b_(j−1))/alpha in (0,1],
+b_j=C+(−x/alpha)^(j−1)(1−C), C=1/(alpha+x)=1/(1+x y).
+```
+The positivity follows inductively because x<1 and each predecessor is <=1. At t the required row is x b_(m−1)+beta y=1. In particular x>=1−beta y=1−y+y². Because (1−y+y²)(1+y)=1+y³>1 and x<=1,
+```
+1−beta y > 1/(1+y) >= x/(1+xy)=x C.
+```
+Thus b_(m−1)>C; strict alternation forces m even. If m>=4 then b_3<=1 implies x<=alpha, using the fixed-point formula, and hence x(1+beta)<=1. But x>=1−beta+beta² implies x(1+beta)>=1+beta³>1. Therefore m=2.
+
+At m=2, the forbidden B_t is B_(2s)=0. The row at 2s gives x=1−beta+beta², with y=1−beta and alpha=1−beta+beta²−beta³. The row at 3s already receives beta+y=1, forcing B_(3s)=0 (also required by the earlier argument). The row at 4s receives the unit A_(3s)B_s=1, forcing B_(4s)=0. There can be no later positive B position: a first such position would need a predecessor at 0 or s with positive step in {s,2s,3s}, landing at most at 4s. Common monoid excludes off-lattice positions. Consequently B=beta+X^s.
+
+This proves the exact classification, including converse by multiplication:
+```
+A=1−beta+beta²−beta³ + (1−beta+beta²) Z
+                       + (1−beta) Z² + Z³,
+B=beta+Z,              Z=X^s,  0<beta<1,
+H=beta(1−beta+beta²−beta³)+Z+Z²+Z³+Z⁴.
+```
+For beta=v/p^k in reduced prime grid, A's constant has reduced depth3k; thus this family is compatible with the degree-depth homothety but already directly replaceable. The conclusion covers symmetric tetranomials with colliding formal ideals and chain3 skeletons as well, not just antichain2. A three-positive chain with first and last node weights equal is therefore removed at arbitrary rank and zero budget z>=r. The whole output has only five terms and thus also satisfies Universal44's established use in the canonical model.
+
+### Four-term-or-smaller factor against a positive antichain
+
+Suppose B is any antichain of at least two positive vertices. By min-weight reflection it has terminal gap s; the terminal mirror in A consequently forces A_(e−s)>0, e=deg A. If A has at most three collected terms it is either binomial or has support {0,s,2s}, already progression-replaceable. If A has four distinct collected terms {0,s,t,e}, s<t<e, then either e=s+t, just classified, or e=2s, with s<t<2s.
+
+The former would make B binomial, impossible for a positive antichain with at least two vertices. In the latter case mirror saturation cannot have A_s=1, for this would require A_(e−s)=alpha<1 while e−s=s. Hence B_s=1 and the two degree constraints are saturated. If B has repeated minimum root weight s then B_(2s)>0 by selecting two of these roots. At e=2s, beta+A_s B_s=1 already, so alpha B_(2s)>0 contradicts the cap. If B has a unique minimum, the singleton and complementary raw ideals at s and f−s are unique by reflection and positivity. Mirror saturation gives B_(f−s)=beta, while B_s=1. By the exact cross-ratio in state §28, this equality forces no nonsingleton positive-strength frontier joining this root and another. Thus it splits off a strict binomial times a nonconstant monic constant-one complement, as in §126. The strict binomial forces H to be a progression, for which the unit-constant complement is impossible by the above root argument. This closes the case even when other antichain weights collide.
+
+Hence every positive almost-unit with a <=4 collected-term factor and an antichain opponent of size>=2 is impossible or directly replaceable under the canonical budget. This is stronger than treating only two-positive factors. No full-binary fairness or unconstrained literal-ones result follows.
+
+### Exact rank-seven shape census
+
+Section 143 leaves univariate binary 3+5 and 4+4. Reuse saturated §64's previously proved count relaxation: for each shape M raw ideals, U maximum count including a fixed root, m collected positions, p<=min(m−1,U+M−m); bound the product support by min(floor((mn+pq+1)/2),mn−max(m,n)+1). Exhaust all unique rooted-parenthesis shapes and admissible integer support counts (including height lower bound), excluding the full-antichain tuple by §142 at D<=27. The newly classified reflected-opponent rule removes all three-chain/five-antichain configurations (one entire shape tuple), regardless of their weights. The remaining counts are conservative obligations, not feasible realizations.
+
+| Partition | unordered shape tuples | full antichain | old count cap <=44 | new reflected-four removal | remaining |
+|---|---:|---:|---:|---:|---:|
+| 3+5 | 80 | 1 | 25 | 1 | 53 |
+| 4+4 | 45 | 1 | 12 | 0 | 32 |
+
+The companion [exact replay](../code/symmetric-four-term-almost-unit-replay.cjs) prints every retained shape and cap. Retain the new collected symmetric-support removal at every geometry, not just the raw-shape pruning. Under canonical D=23 there are at most85 univariate shape tuples in the last rank-seven allocation, with higher-dimensional cases separate. D>=23 is unchanged.
+
+**Exact controls.** 20,540 rational first-row profiles,357,660 prefix/terminal tests (28 terminal hits, none later than m=2);8,760 independent unpromised symmetric four-term polynomial grid fixtures with 26,389 forced cofactor steps (no actual products in that same-denominator small grid);1,140 explicit rational constructions of the classified family, all exact. The shape counts use complete parent-array enumeration, not weight sampling. The classification is analytic and uniform, independent of finite summary counts.
