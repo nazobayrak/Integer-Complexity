@@ -4720,3 +4720,52 @@ C, d=8..189: 17745,20082,1435,8,8,2,0,0
 Selected O2/O3 menu counts689/27253,608/21313,563/18328. Every disjoint depth slice completed, then all three entire depth ranges were rerun independently with the full-count assertions. Each replay additionally checks exact menu equality against direct raw origins through depth7 and matches its first nonempty quadratic intervals against direct scans. No cap pass, first row, pending geometry, or guarded state.
 
 Together with §§105–107,108,110–113, **all arity-four at (15,7) is excluded except L3 with even size >=3**. The binary and higher-dimensional branches are already exhausted by §§103,109. The (16,6) allocation remains independent. The global necessary normalized collision-rank bound D>=22 is unchanged. No intrinsic complexity claim or fixed dyadic target.
+
+
+## 115. Complete fifteen-zero rank-seven exclusion via the L3 single-complement family (1 January 2027 UTC)
+
+**Bounds/cross-lane synthesis and prior-idea audit at `d1da1ad8c0b554ee9a7cee8b2b346d12a7b081a8`.** Checked THEORY.md, both indexes, §§20,45–46,93,103,105,108–114 here, the sharp parity/raw caps in state §§32–33, saturated-forest §§64–68 and the pinned interval replays. Prior §105 eliminates L3 even-one/two, §114 eliminates L4 and §§108,110–113 eliminate L5. Strict extension: close every larger-even L3 allocation by a single complement family and exact sparse odd and even-four raw-origin catalogues. [Complete exact replay](../code/rank22-four-factor-L3-replay.cjs), blob `821332cdb2f547ae7f5789897e285aa5b47acca8`.
+
+At (15,7), the only still unexcluded scalar geometry is arity four, single atom, L3, all children active and even size>=3. The maximal allocations under the remaining child zero budget12 are
+```
+E3/O2/O2/O5, E3/O2/O3/O4, E3/O3/O3/O3,
+E4/O2/O2/O4, E4/O2/O3/O3, E5/O2/O2/O3, E6/O2/O2/O2.
+```
+Use the prior E3=(4,8/9),E4=(6,26/27),E5=(10,80/81),E6=(18,728/729) (raw cap,value cap), and the O2–O5 caps of §§46,108–114. Each allocation's product cap is <=31850/59049<5/9−3^-7. Total reduced depth d>=7 and the seven upper bounds via the complement digit identity are307,271,251,244,226,226,244, respectively. The reduced outer complement b must have odd canonical digit mass<=3 and terminal depth d. With mass1 its value is3^-d; with three tokens and no first-third its value is <=7/27; with exactly one first-third and another depth>=2 its value is <=4/9+3^-d. All contradict c<=31850/59049. Hence exactly two first-thirds and a terminal token, giving the single family
+```
+b=2*3^(d−1)+1,   a=3^(d−1)−1.
+```
+This is an exact structural depth family, not a specific dyadic input.
+
+Combining c>=1/3−3^-7 with the caps of the other three factors gives universal floors over the seven groups (for the respective types): O2>=12/25>37/81; O3>=13/25>13/27; E3>=312/553>5/9; E4>=104/175>16/27. Therefore the O2 list is 2/3+3^-h (h>=2) or5/9 or13/27; the O3 list is precisely the conservative high origin list above13/27 in §113. For E3 a mass-two word above5/9 is exactly2/3. A mass-four word above5/9 has two first thirds and two later tokens, or one first third and two ninths plus one later token (otherwise <=14/27). The latter is5/9+3^-h for h>=3. This gives O(d²) even-three words, without arbitrary origin constraints.
+
+### Even-four raw-origin compression
+
+At four active zeros even parity has at most raw6; the genuine raw6 root is a unary primitive above an odd-three raw5 child (state §32 and its child-size partition argument). Indeed the other partitions of three active child zeros have raw products3*2 and2^3, both even, hence odd root numerator. Up to pure scales, every raw-six value is consequently in
+```
+alpha=3^-j+3^-k+3^-r(1/3+3^-u)(1/3+3^-v),
+j,k,u,v>=1, r>=0.
+```
+This independently relaxed shape contains every allowed hierarchy; reduced mass<=4 is already included in the E3 canonical list with the stronger E4 cap/floor. In the necessary band alpha>16/27, split as follows.
+
+- Both primitives at thirds: j=k=1. Product terminal depth h=r+u+v>=2 is not canceled by either shallower primitive, so enumerate h, u<=v, u+v<=h exactly.
+- Exactly one third: say j=1,k>=2. If r>=1 then alpha<=1/3+1/9+4/27=16/27, impossible. Thus r=0. If both u,v>=3 then alpha<=1/3+1/9+(10/27)^2<16/27, impossible. Hence min(u,v)<=2. Enumerate k,u+v up to h+2, and reduce the resulting denominator exactly. At most two carries can shorten terminal depth for a raw-six even positive numerator, since canonical mass is at least2; every eliminated depth requires one carry costing two raw tokens.
+- Neither primitive at thirds: if r>=1 the cap is2/9+4/27<16/27, and if one normalized factor is <=4/9 the cap is2/9+8/27<16/27. Both normalized factors must therefore equal2/3 with r=0. If one primitive is below a ninth, alpha<=1/9+1/27+4/9=16/27, so j=k=2 and alpha=2/3.
+
+The full even-four high catalogue has 1,248,113 reduced states at depth<=244. Its construction by raw terms ensures canonical mass <=6 automatically; the replay independently reran both with and without the redundant repeated digit-mass test and every count matched. Other selected lists use the same raw-term principle. Low-depth direct enumeration checks equality of all selected menus to their independent canonical digit/raw-origin supersets through depth7, allowing the two terminal carry steps.
+
+### Exact full scalar closure
+
+Always select two of the O2/O3 factors first, with identical type sorted by normalized constant, then either the remaining O2/O3 (if present) or the E3/E4 raw-origin value. Apply exact divisibility, pairwise coprimality, total depth and product caps; the remaining factor is determined by the quotient, so only its conservative cap, raw mass and parity are needed. For each pair apply the exact §113 lower/upper and quadratic two-interval filter on the sorted selected menu. There is no assumed factorization of the large outer numerator; exact sparse divisor candidates suffice. Every actual tuple lies in an enumerated orientation. The following exact results were independently rerun for all seven full depth ranges with assertions. Counts are complements, first divisor visits, second divisor visits, nonempty initial intervals, candidate divisor tests in the exact quadratic slices, exact divides, last cap passes, coprime first-sum passes:
+```
+E3/O2/O2/O5: 301,259,156,58,376204,205,1,1
+E3/O2/O3/O4: 265,228,296,107,378628,291,0,0
+E3/O3/O3/O3: 245,212,117,13,13,0,0,0
+E4/O2/O2/O4: 238,204,123,85,3872578,260,0,0
+E4/O2/O3/O3: 220,189,242,32,3629,13,0,0
+E5/O2/O2/O3: 220,189,112,18,1839,11,0,0
+E6/O2/O2/O2: 238,204,123,18,2262,6,0,0
+```
+The sole final-cap/first-sum row in E3/O2/O2/O5 has **no positive first coefficient solution** by the exact §46 modular grid solve. No first row, second row, truncated state or untested depth remains. Total1727 complements,1485 first-divisor visits,1169 second visits,331 nonempty intervals,4,635,153 candidate divisor tests,786 exact divides,1 cap/first-sum pass,0 positive rows. The direct interval comparisons on initial nonempty slices and independent raw origin controls also match.
+
+**Consequences.** This closes the last L3 arity-four case at (15,7). With §§103,105–109,110–114 all higher-dimensional, binary, triple, pure and active four-factor geometries there are excluded. Therefore **the entire (15,7) allocation at total actual collision rank D=22 is impossible** under the canonical normalized fractional improving-witness extraction hypotheses. Combined with §§99–101,107, the only remaining equality allocation is (16,6). The global D>=22 inequality is unchanged until this last allocation is settled; no unrestricted intrinsic integer-complexity or particular dyadic exponent claim.
