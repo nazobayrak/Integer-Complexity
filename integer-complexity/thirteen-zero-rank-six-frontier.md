@@ -5223,3 +5223,36 @@ C    11880    2042    33
 All measured block visits equal 48/56 and designated counts11/28/27 respectively, with exact multiplicity-capacity assertions. The smaller observed maxima are not asserted at arbitrary weights. Passing the endpoint test does not imply coefficients can be chosen. The symbolic 42 bound, not this sampling, proves the closure.
 
 **Global consequence.** At the sole (16,6) equality allocation for D=22, **ONLY the binary 2+5 and 3+4 geometries remain**. All other positive-rank allocations, higher dimensions and every triple have now closed. This does not yet raise the global normalized collision-rank bound D>=22, and is not an unrestricted intrinsic integer complexity theorem. The common-atom block capacity is separately reusable for any supplied positive almost-unit product with formal atom-root choices and known strict endpoint coefficients, without importing a literal-one cost conclusion unless the canonical replacement hypotheses hold.
+
+
+## 124. Local predecessor relation generators sharpen primitive geometry bounds (1 January 2027 UTC)
+
+**Literal-one synthesis / existing-idea and proof-overlap audit at `489c6ef0ea3ac40838298f88db3824f136584231`.** Checked THEORY.md, both topical indexes, saturated-forest §§61–65 (especially §62 equation (6)), canonical asymptotic §§17.130,159,165,168, state §§28–30,55–61 and this packet §§97,102,109,122–123. Saturated §62 already gives bounded predecessor forms and a primitive cofactor bound with row height 1+r_B(n_B−1). Strict extension: replace that height with 2(n_B−1) via an equivalent local relation generating system. The parity replay §122 and endpoint grouping §123 are independent necessary tests. [Exact general-input replay](../code/local-predecessor-relation-replay.cjs). No fixed target.
+
+Let A,B be monic positive almost-unit factors with strict positive subunit constants, supported by positive rooted ideal forests with a,b original positive vertices. Put n_B=|supp B|, K=n_B−1. Use the predecessor property of saturated §62: every nonzero B position y has an earlier B position y−x with x a positive A position. Choose a particular A ideal for each step and recurse. This defines one integer form F(y) in a A-coordinates for each distinct B position; F(0)=0, entries in [0,K], and evaluation at A's actual weights equals y. No compatibility with the forest is imposed on these choices.
+
+Write P_v for the B path ideal ending at vertex v, p_v for its position, and p_parent=0 at roots. Map A coordinates identically and B vertex v to T_v=F(p_v)−F(p_parent). Let R be the rational span of actual full-product collision rows (differences of raw ideal indicators at equal occupied positions). As in §62, if dim R=a+b−t then dim T(R)=a−t: every B ideal J is congruent to the embedded A-vector F(y_J) modulo R by the chosen predecessor edges (at each step use any B ideal for the predecessor, and recurse). Subtract adjacent path congruences to obtain the b independent relations e_v−T_v in R; they span ker T.
+
+The following two families generate exactly T(R).
+
+1. For every collected product equality x_I+y_J=x_I'+y_J', use 1_I+F(y_J)−1_I'−F(y_J'). Each coordinate has absolute value <=K+1. Comparing each occupied position with one representative suffices. These rows belong to T(R) by the predecessor congruences and actual collision.
+2. For every B ideal J and every maximal v in J use
+```
+F(y_J) − F(y_(J−v)) − F(p_v) + F(p_parent).
+```
+Each coordinate has absolute value <=2K. It belongs to T(R) because the four B indicator vectors satisfy J−(J−v)−P_v+P_parent=0, and each ideal is congruent to its chosen predecessor form.
+
+Conversely induct on |J|, removing a maximal vertex. Type 2 gives T(1_J)−F(y_J) in the span of deletion rows, since T(1_J)=T(1_(J−v))+F(p_v)−F(p_parent). Every original collision image is its type 1 row plus two such differences, so the families span T(R). This is an exact rational row-space equality, including internal collisions. All coordinate heights are <=2K, irrespective of b.
+
+At actual dimension t=1 choose a−1 independent local rows. The nonzero cofactor vector spans their perpendicular and is proportional to A's positive weight vector. Its primitive integer version has each coordinate bounded by Hadamard:
+```
+max primitive A weight <= (2(n_B−1) sqrt(a−1))^(a−1).
+```
+A's gcd is also the gcd of all weights because every B weight is an integer difference of A forms. For a=1 the primitive coordinate is1. For a=2 the cap is 2(n_B−1); for a=3 it is 8(n_B−1)^2. At the last rank22 binary allocation (16,6), choose A by positive vertex count, not numerical degree:
+- 2+5, n_B<=32: primitive A labels <=62 (old <=156). If B is not an antichain, n_B<=24 and the cap is46 (old116).
+- 3+4, n_B<=16: cap1800 (old7442). If B is not an antichain, n_B<=12 and cap968 (old4050).
+
+This is a finite geometry cap independent of denominator depths; it includes both single and multiple atoms. It can combine with exact homothety and coefficient-event recurrence. It does not assert coefficient realizability, close either binary branch or raise D>=22. No unrestricted intrinsic complexity claim.
+
+**Matched exact controls.** 35,000 generated small parent-before-child forest fixtures, 3,463 satisfy the necessary predecessor-support rule, 2,129 have projected rank a−1. Direct collision-image rank, local-generator rank and combined rank agree in every accepted fixture (72,846 collected collision and 36,967 deletion rows); all coordinate and cofactor cap assertions pass. These are geometry controls only. The symbolic span proof supplies completeness.
+
