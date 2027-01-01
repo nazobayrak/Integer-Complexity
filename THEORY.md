@@ -65,6 +65,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Omitted-frontier strictness and internal collision branches (§149)](integer-complexity/thirteen-zero-rank-six-frontier.md#149-omitted-frontier-strictness-propagation-and-compulsory-internal-collision-branches-1-january-2027-utc): exact sibling-group marginal factorization and compulsory earlier-prefix internal collisions leave 51 univariate shapes and 259 minimum modes.
 
+[Boundary-group raw denominator envelope (§150)](integer-complexity/thirteen-zero-rank-six-frontier.md#150-boundary-group-raw-denominator-envelope-and-exact-essential-record-cancellation-test-1-january-2027-utc): laminar max-depth/leading-residue DP tests raw-to-collected envelope equality and synchronized essential cancellation without full ideal expansion.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
