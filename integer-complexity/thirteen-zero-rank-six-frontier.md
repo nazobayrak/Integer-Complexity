@@ -3087,3 +3087,19 @@ exact type cap995; E2 879; positive first274; second14.
 2,1459,4735 ; 1,7,8 ; 4,-6203844
 ```
 No zero-cross renewal or truncation. Hence this entire active allocation is impossible, and all L7 states d>=52 disappear. Remaining L7 groups E1/O3/O4,E3/O2/O3,E4/O2/O2 need separate complete checks; no partial run counted as rejection. All other triple lengths3–6 and binary remain at (15,6), so global necessary D>=21 unchanged. No intrinsic lower bound asserted outside canonical extraction.
+
+## 52. Fifteen-zero L7 E4/O2/O2 complete sparse closure (1 January 2027 UTC)
+
+**Exact-state synthesis / existing-idea audit at `111e68d8006a7f0f21f8a51ef4159088f8e46081` and replay `e237a2d2ccce2972cecb9a2a7390be174010de9f`.** Checked THEORY.md, both topical indexes, §§1–51 here and state/feasibility §§32–36. This extends §51's conditioned sparse divisor sieve to the two-odd small-factor group, with no high factorization. [Replay](../code/rank21-fifteen-zero-l7-e4-o2-o2.cjs), blob `638e89c07d8e16fbaddc0d90d7ad0943c4d4bb87`. No fixed target.
+
+The E4 cap is26/27 and O2 cap7/9. E2>=1 forces each O2 at least (1−(26/27)(7/9))/[(26/27)+(7/9)]=61/423>1/9. A canonical odd nonpure mass-three word with neither first-third nor ninth has maximum7/81<1/9. Hence both O2 numerators have complete reduced family
+```
+u=3^(h−j)+3^(h−i)+1, j in {1,2}, j<=i<=h .
+```
+The E4 residual has canonical mass<=6, and product digit constraint gives d<=30. Reuse the exact §20 product interval / §50 complement generation, the §51 conditioned two-factor cap after selecting first sparse odd divisor, then divide by the second selected odd divisor, in increasing numerator order without loss of the equal-budget symmetry. Test strict reduced residual and coprimality, exact compatible canonical masses and value caps, first-sum and first/second coefficient rows. All complement integers <=3^30<2^53, exact representable integer divisor operations; cap/row arithmetic BigInt. Counts:
+```
+455975 complements;791044 first-divisor visits;
+690907 conditioned cap passes;15957 strict coprime quotients;
+170 exact type cap;150 E2;20 positive first;1 second.
+```
+The sole second row has d8, numerators(19,55,2), depths(3,4,1), x=(9,4,1), y=(2,1,0), R−6C=−1671. This is precisely the previously encountered exchanged L9 profile of §50; lattice fourth-row residual−933 is impossible. No gap or truncation. Thus E4/O2/O2 is entirely closed at fifteen zeros. Remaining L7 groups E1/O3/O4 and E3/O2/O3 only, plus fully active triple L3–6 and binary. Necessary D>=21 unchanged; no intrinsic complexity conclusion.
