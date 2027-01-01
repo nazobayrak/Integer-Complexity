@@ -1835,3 +1835,53 @@ For membership in NP in the full fixed-width-two input class, guess the distinct
 **Complexity boundary.** Width zero is polynomial by §47. Width one admits the exponential Pareto example §48; its general bit-complexity classification is still open in this analysis. Width two is already NP-complete, despite constant interface width and a product of explicit size-four factors. This explains why the pseudo-polynomial vector state bound of §48 cannot become a polynomial-bit algorithm on every bounded-width input unless P=NP. The result is independent of single-number exponent testing.
 
 **Exact controls.** 1,200 independently generated small exact cover instances (526 yes, 674 no), all 282,296 selector assignments verified against an independent OR-convolution of the selected linear forms and direct exhaustive cover. Seven square-product full-formula fixtures independently tested the general boundary DP against full support expansion, 3,712 subset evaluations and seven constructive maximizers. All reductions and threshold decisions agreed. The proof, not the finite control, gives the unrestricted input-size reduction.
+
+
+## 50. Sharp width-zero/width-one complexity dichotomy for positive support sums (1 January 2027)
+
+**Exact structural-algorithm synthesis / existing-idea audit.** At `654e792ca0f7c70cafbdb18ebeaa737c3db528cb`, checked THEORY.md, both indexes, this packet §§44,46–49, weighted normal-form and structural reconstruction packets, and the pinned boundary-DP and width-two hardness replays. Section49 proved NP-completeness at width two and explicitly left width one open; §48's exponential Pareto example alone was not a hardness reduction. Strict extension: a polynomial-bit Subset Sum reduction with only ONE shared variable. This closes the supplied-formula width classification (width zero P; every fixed upper width at least one NP-complete) for binary-encoded positive integer constants. [Exact replay](../../code/support-width1-hardness-replay.py), blob `4015227d60c51f1b8775c8363a38d46208ed1535`, imports the byte-pinned §48 implementation for independent small full-formula checks. Primary source for the NP-complete starting problem: R. M. Karp, [Reducibility Among Combinatorial Problems](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/Karp.pdf), 1972, equality knapsack. No priority claim and no stronger-than-NP-hard or intrinsic integer-complexity claim.
+
+**Theorem.** Given a supplied positive +/× formula of interface width at most one, with binary-encoded positive integer constants, k and integer threshold tau, deciding M_f(k)>=tau is NP-complete. The formula may be restricted to a product of simple factors sharing one variable, multiplied by one additional linear factor. Together with §47 this is a sharp width-zero/positive-width dichotomy. It is NP-completeness, not a proof of strong NP-completeness.
+
+### Separating subset sums by nearly unit rational products
+
+Let positive integer weights a_1,...,a_n and target T be a Subset Sum instance, with A=sum a_i>=1 and 0<=T<=A (out-of-range and empty cases are trivial). Put M=8A²+1 and t=1+T/M. For a selection S define Q_S=product_(i in S)(1+a_i/M). By expanding positive products, the difference from the linear term is bounded by
+```
+0 <= Q_S - (1+sum_(i in S) a_i/M)
+   <= sum_(j>=2)(A/M)^j
+   = (A/M)^2/(1-A/M)
+   < 2A²/M² < 1/(4M).
+```
+The elementary symmetric coefficient of degree j is at most A^j, justifying the geometric bound. Therefore if the chosen sum is T then |Q_S−t|<1/(4M); otherwise |Q_S−t|>3/(4M). In particular the cutoff 1/(2M) exactly separates yes/no selections. All numbers are rational expressions with polynomial-size numerators and denominators; no transcendental evaluations or approximate decision tests are used.
+
+### Positive width-one formula realizing a concave selector objective
+
+Use one common variable X and fresh once-occurring selector variables R_i,S_i. Let
+```
+F_i = R_i [ M² + M a_i X ] + S_i (M+a_i)²,
+C = product_i M(M+a_i),    D = M^(2n),
+b = MC,                    c = 2(M+T)D - b,
+F = (b+cX) product_i F_i .
+```
+Here b>0, and c>0 since C/D=product_all(1+a_i/M)<2<=2t by the preceding bound. Every actual constant and coefficient in the supplied formula is a positive integer; the S_i term deliberately has no X occurrence, rather than a negative term. Only X repeats. Every interface B_v union S_v is contained in {X}; hence width exactly one (for n>=1). Gates count O(n); M has O(log A) bits and all products have O(n log M) bits. No expanded polynomial is required.
+
+Take k=n+1. Every monomial contains exactly one selector from each factor and at most the common variable X. Hence any set of size n+1 with positive W must require X and exactly one selector from each pair. Choose S_i for indices in S, R_i otherwise. For the selected linear factors, total mass equals C Q_S and their mass missing X is D Q_S²: the S_i choice multiplies the baseline total by (M+a_i)/M and the baseline X-missing mass by its square. Including the outer factor, the support sum requiring X is exactly the total minus its missing-X part,
+```
+W_F(I) = (b+c)C Q_S - b D Q_S²
+       = bD [2t Q_S - Q_S²]
+       = bD [t² - (Q_S-t)²] .
+```
+This uses subtraction only as an identity for counting selected monomials; the actual supplied arithmetic tree has no subtraction gate.
+
+Choose the positive integer threshold
+```
+tau = ceil( bD [ t² - 1/(4M²) ])
+    = ceil( bD [4(M+T)²-1] / (4M²) ).
+```
+The exact support sum is an integer, so comparison to the rounded-up value is equivalent to comparison to the rational inside the ceiling. The gap estimate proves W_F(I)>=tau iff sum_(i in S) a_i=T. Invalid selector sets of size k have W=0 and cannot pass. This is a polynomial-size reduction from the binary Subset Sum decision problem.
+
+Membership in NP is inherited from §49's fixed-required-subset boundary DP, now vectors have length at most two. Guess I, compute the unique exact boundary vectors with its prescribed internal selection, verify k and compare the integer root sum with tau; all bit lengths and operations are polynomial in the encoded formula. Therefore the decision is NP-complete at width one. The read-once polynomial algorithm §47 gives the other side of the dichotomy. Width-two hardness §49 remains a valid, simpler multiplicative-partition reduction, but width two is not the first hard width. This identifies a mathematical reason why the componentwise vector Pareto growth in §48 can encode genuine computational hardness.
+
+**Exact controls.** 1,000 binary-weight instances (506 yes, 494 no) and 211,284 selector checks matched the exact rational gap, direct absent/present support recurrence, concave objective, rounded threshold and actual subset sum. Eight independent complete small formula cases, 2,896 exhaustive support-subset checks and eight constructive maximizers, matched the pinned §48 DP. The proof establishes arbitrary input-size reduction; the fixtures are validation, not a numerical threshold premise.
+
+**Scope.** This is a structural complexity boundary for selecting a support subset of a supplied positive arithmetic formula, whose collected polynomial may have repeated powers of X. It is not a claim that an optimal formula for an integer has this structure, that computing C(n) is NP-complete, or that P differs from NP. Under an independently justified representation-defect threshold transfer, it controls that representation-specific support decision. Arbitrary constants are binary-encoded; unary literal-one expansion is not a polynomially equivalent input model for this construction.
