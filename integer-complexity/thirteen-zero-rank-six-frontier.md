@@ -3994,3 +3994,20 @@ exact divisors 663; strict coprime quotients 551
 compatible individual cap states 7; first rows 1; second rows 0
 ```
 Thus the complete high E7/O5 allocation is excluded, with small/low parts in §§81–82. Along with §§84–86, **only E5/O7 and E6/O6 remain at fully active L3** in the final D=21 allocation; §87 already excludes1217 E6/O6 complements. No claim yet of D>=22 or an unrestricted intrinsic integer bound.
+
+## 89. Complete high L3 E5/O7 exclusion and reduction to the single E6/O6 allocation (1 January 2027 UTC)
+
+**Exact algorithm / proof overlap audit.** At `b287dd5aa666aaf895807cefff19eb635159d73c` and replay `45ebee08a1e8bdbbe3f0f9bf8cc84fc7fbf1ff39`, checked THEORY.md, both topical indexes, §§74,83–88, state §§32,35,42–44 and the prior high E5/O5 and O5 native replay sources. Section74 provides the E5 raw-origin classification for a different companion budget; strict extension closes the entire high E5/O7 group using the weaker threshold alpha>1/3, with no old companion-dependent depth cutoff. [Native replay](../code/rank21-fifteen-zero-l3-high-e5-native-replay.cjs), blob `b89712b4201273adf592670ac6451450719b4a40`; all constituent blocks executed and exact rows assessed; standalone wrapper syntax/bytes verified.
+
+Retain the §83 E5/O7 tags:2795 high complements,12230 group mass-pair visits, actual max d253, selected canonical h ceiling221. Choose even-five mass6,8,10. All canonical six-token words are enumerated by exact interval-bounded digit recursion. At mass8/10 the complete templates T8, T10 star and T10 direct from §74 apply, with at most one carry. Write primitive depths j<=l when two primitives occur. For T8, if j>=2,r>=3 the two primitives plus six carry-free product tokens total <=2/9+26/243=80/243<1/3, so j1 or r2. For value>=5/9, j1 and (l1 or r2) as in §74; equality threshold5/9 has odd mass, hence cannot give even8. In T10 star, the at-most-one-carry product has value<1/9 (state §35), so j1, and further l1 at value>=5/9. For direct T10 the r>=3 product is <=53/243 by §74, so j1 or r2, and at threshold5/9 necessarily r2. No restriction tied to H52 is used here. For each canonical depth enumerate H=h (T8), H=h or h+1 (T10); partition by primitive deepest or product deepest. When two primitives occur use the exact residual-depth bound on min(l,r), taking the first primitive <=1/3; with one primitive use r. Compatible minimum lambdas are computed from the actual depth/mass cap intervals. For the faster tail kernel additionally use the integer ceil upper profile U(e)=ceil(3^{18-e}) as in §88, breaking the j/l loops only when their optimistic profile cannot meet the compatible lower bound. All conditions follow from positive monotone depths, carry count and exact rational caps. Cross-check both kernels H20..30: every selected word, interval trial, divisibility, strict and cap count matches.
+
+Complete disjoint native depth passes h2..147 (first clipped kernel) and148..221 (integer-prefix clipped tail):
+```
+depths 220; raw origin visits 3,709,305,775;
+selected canonical word visits 59,109,239;
+indexed interval trials 1,289,071,811;
+necessary small-prime mask rejections 555,381,525;
+exact divisor hits 2079; strict coprime 484; cap states 52;
+first rows 9; second rows 5.
+```
+Of the five second rows, four fail the exact forced positive-cross lattice recurrence and one fails the arbitrary-support third row. Zero residuals, gaps or truncations. This, together with §§81–82, closes E5/O7. By §§84–88, **the sole remaining D=21 allocation is fully active binary L3 E6/O6**, at (15,6) with seven positive vertices; §87 certifies1217 of its2592 high complements, retaining1375. D>=21 unchanged until the final allocation is entirely closed. No unrestricted intrinsic complexity theorem is asserted.
