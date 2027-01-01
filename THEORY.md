@@ -33,6 +33,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Opposing-degree mirror inequality and unit child marginals (§132)](integer-complexity/thirteen-zero-rank-six-frontier.md#132-opposing-degree-mirror-inequality-and-mandatory-unit-child-marginals-1-january-2027-utc) removes both antichain residuals, reducing four binary shapes to two; both surviving shapes require unit chain-child marginals, unequal child weights, and the 3+4 tuple has unique chain-root minima. D≥22 unchanged.
 
+[Complete 2+5 path-label elimination (§133)](integer-complexity/thirteen-zero-rank-six-frontier.md#133-complete-25-geometry-closure-by-sorted-path-labels-and-exclusive-unit-shifts-1-january-2027-utc) closes the entire two-chain/three-isolate shape: 282 high-support geometries all violate exclusive unit deficits. Only one 3+4 binary shape remains; D≥22 unchanged.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
