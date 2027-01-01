@@ -5045,3 +5045,64 @@ O2/O4/O4 m7      1344949   8235     14423   37   31   4  0 0 0
 For O2/O3/O5 both possible high orientations are included; an overlapping mass-three state may therefore have two visits. Dense independent exact low-depth complement/quotient enumeration through d13 matched the retained complete records (35,52,13,40,4 respectively), not just aggregate counts. Both nontrivial high origin lists also independently reconstructed through depth6. No grouped first-row survivor has a second row; all allocations close.
 
 **Consequence.** All active L6–10 triple modes of the sole (16,6) equality allocation are now excluded (with §§117–119). Remaining arity-three outer lengths are L2–5; the binary branch is separate. The general D>=22 actual normalized collision-rank lower bound stands, not a proof of unrestricted intrinsic integer complexity or a fixed-exponent claim. The paired carry compression is separately reusable whenever high structural words force a leading positional carry before a remaining factor is multiplied.
+
+
+## 121. Top-atom parity exclusion of every low-even child and complete even-mass-two closure at L3 and L5 (1 January 2027 UTC)
+
+**Literal-one synthesis / existing-idea audit at `bd5ac35c754521a45322a57e600a1d91bd5e170d`; pre-proof HEAD `2b69b9acd2baebddd7bba32c8bc5db04580cbed3`.** Checked THEORY.md, both indexes, §§23,36,46,116–120 here, saturated forest §64–65, canonical asymptotic §§17.140–148,159,165, state §§28–30,55–57, fixed-defect rank shells, sparse digit chambers and ranked residue windows. Section118 previously proved atom price <=2/3 for one total zero or two positive vertices with two zeros, and <=7/9 for a three-positive factor with two zeros. It did not impose the complementary antichain's top-atom contribution or parity of the exact first-row grid. Strict extension: lower the latter atom bound to2/3 in the remaining 2+2+3 skeletons and use the parity of the first row to remove **every** even factor of total zero cost<=2 at every remaining outer length. Independently remove all even canonical-mass-two states at L3 by an exact order/2-adic obstruction, and at L5 by a complete small-depth complement census (including even total>=3). [Exact L5 replay](../code/rank22-z16-triple-L5-E3mass2-replay.cpp), blob `a3cdbed8cc16b135313ff092547c8338b329729c`. No numerical target.
+
+### Strict top-atom price for the formerly exceptional small rooted factor
+
+In the sole (z,d_+)=(16,6) triple equality allocation, the three remaining skeleton tuples of saturated §64 have sizes2+2+3, and at least one two-positive side is an antichain. Section116 proves a common single atom s and that all individual first atom coefficients x_i lie strictly below one. Use the even factor considered in §118 with at most two total zero vertices. The only case not already covered by x<=2/3 there is r_i=3, two total zeros, one active root and one hidden zero (two active nested zeros would give odd raw constant count). The small factor is a single rooted component as in §118.
+
+If there is just one positive root, or if two positive roots exist but only one has weight s, the atom has at most two raw reciprocal contributions and x<1 implies x<=2/3. Three roots are impossible with a hidden zero below one of them, since a hidden zero requires a positive descendant. The remaining arrangement has two roots of weight s; call them U,V, with U containing the third positive vertex and hidden zero, and V an independent positive leaf. Write a,b for the original reciprocal primitives of U,V and C for the constant of the hidden child subtree below U. Exact ideal expansion gives
+```
+x = a + b C,
+[degree−s] of this factor >= b .
+```
+The first equation selects V alone (omit U at cost a) or U alone at cost b C. The second selects all positive vertices except V, a valid term of cost b. C<=1 by the coefficient cap for every subtree (state §30). Because x<1, a<1, hence a<=1/3. The OTHER two-positive antichain factor has a positive coefficient at its own degree−s: an antichain root of weight s may be omitted while all other vertices are selected. All leading coefficients are one, so at total degree−s these two contributions add; consequently b=1 would force a coefficient greater than one. Thus b<1 and b<=1/3 by the original reciprocal primitive menu. Hence x<=a+b<=2/3. This sharpens the exceptional price, using actual root origins and an independently necessary top row rather than assuming the earlier scalar cap implies an atom bound.
+
+This proof works equally at any arity if the small rooted even factor has the indicated size/zero count and a distinct factor has a positive degree−s coefficient. Outside that shape hypothesis the older 7/9 bound remains.
+
+### Exact odd grid constraint
+
+For exactly one even reduced numerator u_E, write the normalized depth h_E=h>=2, a=prod u_i and atom coordinates x_i=y_i/3^(h_i−1). The exact first row
+```
+sum_i (a/u_i)y_i = 3^(d−1)
+```
+has odd right-hand side, all odd-factor terms even, and coefficient a/u_E odd. Therefore **y_E is odd**. Suppose x_E<=2/3 and its canonical constant mass is two. The group lower bound from §116 gives x_E>1−alpha_E because the complementary product is strictly below one. If the two canonical reciprocal tokens have no first-third, then alpha_E<=2/9 and x_E>7/9, impossible. Otherwise alpha_E=1/3+3^-h (depth h>=2), and
+```
+2*3^(h−2)−1/3 < y_E <= 2*3^(h−2).
+```
+The sole integral possibility is the even upper endpoint, contradiction. Both the atom price and grid parity are essential; neither a canonical mass-two value cap alone nor the continuous grouped simplex gives this exclusion.
+
+By the active-zero grammar, an even factor with total zeros<=2 has canonical mass2 (its even raw constant count is2). Combined with the strengthened price above, this removes **all** E1/E2 actual even-total modes at every L in the remaining triple branch (including the previously open L3 and L5 cases of §118). It is not an unrestricted statement about even numerator factors of larger positive rank or higher hidden-zero count.
+
+**Exact control.** Reuse the original §118 replay (blob `a02be831b6d7dd0e9df0acb16c6cd8b104b25691`) through all34,704 rooted origins. In the exceptional r=3,z=2 class discard any origin whose collected coefficient at its own degree−s equals one (it cannot coexist with the opposing antichain). Exactly472 of the earlier accepted origins are discarded; all4,036 remaining origins satisfy x<=2/3, with attained maximum2/3 in both classes. For each existing even constant row also check the necessary strict atom lower x>1−alpha and odd scaled numerator (parity unaffected by multiplying by a power of three): zero rows meet both. This is an independent exact finite check of the strengthened local bound, not the proof of the general-depth exclusion.
+
+### Complete even-mass-two obstruction at L3, arbitrary child zero allocation
+
+Suppose even canonical mass2 at L3 (not necessarily low total zeros). Since u_E>3 and h>=2, alpha_E<=4/9; thus c=prod alpha_i<4/9. A reduced positive complement b/3^d=1−c with canonical mass<=3 and odd parity must have exactly two first-thirds: with at most one it is <=5/9, whereas three first-thirds are not a positive strict complement. Hence
+```
+c=1/3−3^-d,  a=3^(d−1)−1, d>=9.
+```
+As alpha_E>c>2/9, its two-token canonical word must contain a first-third, with u_E=3^(h−1)+1. Set N=d−1. Because u_E divides 3^N−1 and 3^(h−1)≡−1 modulo u_E>2, the multiplicative order of3 modulo u_E is even, so N is even. Then 3^N−1 is divisible by8. But u_E is congruent2 or4 mod8, while every complementary numerator is odd. Their exact product cannot be divisible by8. Contradiction. This uses the parity-conditioned unique even numerator and the exact scalar product, not the total zero count. Thus L3 needs canonical even mass>=4.
+
+### Complete even-mass-two obstruction at L5
+
+For any even factor of total>=3 the remaining two odd budgets are dominated by O2/O6, O3/O5 or O4/O4 (total child budget11). For even canonical mass2 use cap4/9 (h>=2 and u_E>3). The strict sum >2 gives alpha_E>2/9 in the first two groups; in O4/O4 it gives alpha_E>4/27, and a two-token word without a third is either2/9 with forbidden numerator2 or <=4/27. So in every group the even numerator is u_E=3^(h−1)+1, h>=2.
+
+- O2/O6: O2>5/9 by the sum and O6 cap2173/2187, so the O2 word is2/3+3^-k. O6>7/9, hence its canonical mass<=11 by §36 (mass13 cap7/9 and higher caps smaller). The raw mass product bound gives d<=35.
+- O3/O5: O3>47/81, so the high O3 menu is the same two-thirds family plus the sole raw-five value17/27 (the general >5/9 family is5/9+2*3^-k, and k>=4 fails the strict threshold). O5>7/9, so canonical mass<=7 by §36. Thus d<=37.
+- O4/O4: select the larger O4; since their sum>14/9, it exceeds7/9. It has canonical mass5 with two first-thirds and at least one ninth (one third yields at most17/27, two thirds without a ninth at most61/81; mass3 and mass7 caps also fail). All such words have form 2/3+1/9+3^-i+3^-k, 2<=i<=k, with actual reduced mass/cap verified conservatively. The other O4>17/27, so its mass<=7 (mass9 cap323/729). Again d<=37. The other value is bounded by the selected larger one.
+
+All depth bounds use s3(a)+s3(b)=2d+1 with s3(b)<=5 and the indicated exact canonical mass ceilings. Use the exact conditioned group intervals, cap-box complement generation and positive coefficient rows of §120, with selected even numerator first and the specified high odd word second. The residual odd numerator and depth are determined by exact division; check coprimality, canonical mass/value cap and paired mass capacity. Every complement uses mass1,3 or5 and nonzero units. Exact completed counts in existing replay order:
+```
+group          complements  first divisor  conditioned pair  second divisor  strict coprime  final cap
+E2/O2/O6          7028           6448           860               21             14              0
+E2/O3/O5          8293           1644           169                5              4              0
+E2/O4/O4          3182           2219          1747                4              3              0
+```
+All three full modes reran with exact count assertions and identical retained records; independent direct dense low-depth enumeration through d13 agrees (no cap-compatible records). There is no final scalar pass, so first/second rows need not be reached. The E2 label denotes **canonical mass two**, irrespective of actual even total cost. These are all maximal odd budgets when even total>=3; even total<=2 already excluded by root parity.
+
+**Consequence.** Every active L3 and L5 triple now has even child canonical mass>=4 and actual total zero cost>=3. All L6–10 closed by §§117–120, pure and multi-atom modes removed at §116; L2 and L4 active triples and the binary branch are unchanged. Global D>=22 unchanged. The top-row/first-parity and L3 2-adic statements are symbolic independent-depth exclusions; no arbitrary intrinsic complexity bound or numerical target is claimed.
