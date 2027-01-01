@@ -59,9 +59,19 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
  let requiredB=[];
  if(caps.edge){for(let j of caps.edge)requiredB.push(deltaA.map(x=>checked(x*j)));}
  if(caps.sharedB!==undefined)requiredB.push(sum(wa,(1<<a)-1));
+ let addLoss=0;
+ if(caps.essentialStripe&&caps.sharedB!==undefined){
+  let e=sum(wa,(1<<a)-1),f=sum(wb,(1<<b)-1),J=1;
+  for(let j=2;j<=ib.length;j++){let diff=minus(e,deltaA.map(x=>checked(x*j)));if(diff.every(x=>x>=0)&&diff.some(x=>x>0))J=j;}
+  requiredB=[];for(let j=1;j<=J;j++)requiredB.push(deltaA.map(x=>checked(x*j)));
+  requiredB.push(e);let last=e;
+  for(let j=1;j<=J;j++)if((j+1)%3!==0){last=plus(e,deltaA.map(x=>checked(x*j)));requiredB.push(last);}
+  let df=minus(f,last);addLoss=requiredB.length+(df.every(x=>x>=0)&&df.some(x=>x>0)?1:0);
+  if(requiredB.length+1>ib.length)return 0;
+ }
  for(let target of requiredB){if(!ib.some(I=>{let df=minus(target,sum(wb,((1<<b)-1)^I));return df.every(x=>x===0)||(df.some(x=>x>0)&&df.some(x=>x<0));}))return 0;}
- const strictB=new Set(requiredB.map(enc));
- let lossB=caps.lossB??3;
+ const strictB=new Set(requiredB.map(w=>w.join(',')));
+ let lossB=Math.max(caps.lossB??3,addLoss);
  let defA=LA.slice(0,-1).map(x=>topA-x),defB=LB.slice(0,-1).map(x=>topB-x),setB=new Set(defB);
  if(defA.some(x=>setB.has(d-x))){stats.pairedReject++;return 0}
  let F=new Map,uniqA=new Map,uniqB=new Map;for(let i=0;i<LA.length;i++)for(let j=0;j<LB.length;j++){let k=LA[i]+LB[j];F.set(k,(F.get(k)||0)+1);if(!uniqA.has(k))uniqA.set(k,i);else if(uniqA.get(k)!==i)uniqA.set(k,-1);if(!uniqB.has(k))uniqB.set(k,j);else if(uniqB.get(k)!==j)uniqB.set(k,-1);stats.rawVisits++}
@@ -69,7 +79,7 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
  let N=F.size;if(N<=44){stats.capReject++;return N}
  let single=[...F.values()].filter(x=>x===1).length;
  // Fractional first tail forbids a raw unit at every known projection of its factor label.
- let eligibleA=ia.map((_,i)=>i).filter(i=>topA-LA[i]!==d&&(!forbidA||!forbidA.has(ia[i]))),eligibleB=ib.map((_,i)=>i).filter(i=>topB-LB[i]!==d&&!strictB.has(topB-LB[i])&&(!forbidB||!forbidB.has(ib[i])));
+ let eligibleA=ia.map((_,i)=>i).filter(i=>topA-LA[i]!==d&&(!forbidA||!forbidA.has(ia[i]))),eligibleB=ib.map((_,i)=>i).filter(i=>topB-LB[i]!==d&&!strictB.has(sum(wb,((1<<b)-1)^ib[i]).join(','))&&(!forbidB||!forbidB.has(ib[i])));
  let ea=eligibleA.length,eb=eligibleB.length;eligibleA=eligibleA.filter(i=>prefB.every(j=>uniqA.get(LA[i]+LB[j])===i));eligibleB=eligibleB.filter(j=>prefA.every(i=>uniqB.get(LA[i]+LB[j])===j));stats.prefixUnitForbid+=ea+eb-eligibleA.length-eligibleB.length;
  if(!eligibleA.includes(ta)||!eligibleB.includes(tb)){stats.unitReject++;return 0;}
  let good=ia.map((_,i)=>ib.map((_,j)=>F.get(LA[i]+LB[j])===1)),best=0,capBest=0,seen=new Set;
