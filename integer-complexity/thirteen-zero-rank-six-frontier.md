@@ -4577,7 +4577,7 @@ At (15,7), active outer L5 now remains only in E1/O2/O3/O4 and E1/O3/O3/O3; acti
 
 ## 112. Exact high odd-three origin catalogue and complete fifteen-zero L5 E1/O3 cubed exclusion (1 January 2027 UTC)
 
-**Literal-one theory / existing-idea audit at `428ef6cbdddbe635b988be66b35a333861460fbb`.** Checked THEORY.md, both indexes, §§20,45–46,105,108–111 here, state §32's sharp raw count and parity caps, saturated-forest §§64–65,68,86 and the pinned earlier §46 adapter. Section46 uses a broad raw-five canonical digit menu for its lower oxidation allocation; §110 and §111 use high O2 selection. The strict extension supplies a much smaller actual odd-three raw-origin menu above the necessary constant floor, including a uniform high-band classification, and excludes the complete E1/O3/O3/O3 L5 allocation. [Exact replay](../code/rank22-four-factor-L5-E1-O3-replay.cjs), blob `0432a4b98ebea832fdf99cc8a466f6dc723f12b8`.
+**Literal-one theory / existing-idea audit at `428ef6cbdddbe635b988be66b35a333861460fbb`.** Checked THEORY.md, both indexes, §§20,45–46,105,108–111 here, state §32's sharp raw count and parity caps, saturated-forest §§64–65,68,86 and the pinned earlier §46 adapter. Section46 uses a broad raw-five canonical digit menu for its smaller prior allocation; §110 and §111 use high O2 selection. The strict extension supplies a much smaller actual odd-three raw-origin menu above the necessary constant floor, including a uniform high-band classification, and excludes the complete E1/O3/O3/O3 L5 allocation. [Exact replay](../code/rank22-four-factor-L5-E1-O3-replay.cjs), blob `0432a4b98ebea832fdf99cc8a466f6dc723f12b8`.
 
 For E1 and three O3 the value caps are 2/3 and three copies7/9, raw maxima2,5,5,5. Section46 gives lower bounds E1>=386/1323>2/9 and every O3>=145/399>1/3, and total reduced depth7<=d<=127. At least one O3 must exceed16/27, because if all three were at most x=16/27 then
 ```
@@ -4624,3 +4624,55 @@ positive first rows                     0
 No pending rows; combined adapter independently rerun at depths7–32, with exact slice assertions and dense raw-origin controls. This closes the entire allocation before geometry.
 
 At (15,7), L5 now has only E1/O2/O3/O4; L3 even>=3, L4 and (16,6) remain. Global D>=22 unchanged. The exact constants and origin reductions are for the canonical normalized reciprocal witness, not unrestricted intrinsic integer complexity or fixed dyadic targets.
+
+
+## 113. Exact quadratic residual intervals and complete fifteen-zero L5 exclusion (1 January 2027 UTC)
+
+**Exact algorithm / literal-one synthesis and existing-idea audit at `3a9b9a238405755201cf0afc7bec26c8d10b06d7`.** Checked THEORY.md, both indexes, §§20,45–46,105,108–112 here, saturated forest §§64–65,68,86 and state §32 raw-count caps. Sections110–112 establish high-band selection and raw odd-three origins for other maximal groups. The strict extension is a different mixed-type high band, complete residual origin menu below one third, and an exact two-interval conditioned divisor search closing the remaining E1/O2/O3/O4 group. [Exact replay](../code/rank22-four-factor-L5-final-replay.cjs), blob `cf35f0761585a4562791d4ae76f5dba9d96559bf`, source-pinned to §46.
+
+For E1,O2,O3,O4 at L5,z<=15 the caps are (2/3,7/9,7/9,25/27), raw maxima (2,3,5,9). Section46 gives d<=137 (and d>=7), E1>=962/4473>4/27, both O2 and O3>=379/1353>7/27. At least one of the O2/O3 pair exceeds13/27, because
+```
+e3(2/3,13/27,13/27,25/27)=18967/19683<1.
+```
+We select the greater normalized value H, remembering whether its type is O2 or O3, and allow both orientations in the early stage. This orientation does not presume their budget labels are interchangeable.
+
+### Mixed high-band and residual origin menus
+
+A raw-three word above7/27 must have a first-third: without one its maximum is7/27 (two ninths and one twenty-seventh). Above13/27 the list narrows to 2/3+3^-h,h>=2, or5/9, since with exactly one third and fewer than two ninths the largest possible value is13/27. Thus the high O2 list is complete; the high O3 also admits raw-five roots of the form in §112.
+
+For that raw-five root, alpha>13/27 implies either j=1,r=0 or j=2,r=0. Indeed j>=3 gives at most1/27+4/9=13/27, j=1,r>=1 gives at most13/27, and j=2,r>=1 gives still less. At j=2, the product must exceed10/27, forcing both normalized two-token factors equal2/3, giving5/9 already in the high raw-three list. At j=1, the product must exceed4/27, so at least one of u,v is1 or2 (if both >=3, product <=(10/27)^2<4/27). Thus high O3 extends the raw-three high list solely by j=1,r=0, min(u,v)<=2. This is O(d) menu size, including both high-type alternatives.
+
+In the residual band alpha>=379/1353>7/27, use all raw-three words with a first-third and terminal token. Raw-five j=1 is the §112 exact reduced-denominator family (r+u+v=h). For j>=2, if r>=1 the value is at most1/9+4/27=7/27, impossible. For r=0 with both u,v>=3, the value is at most1/9+(10/27)^2=181/729<379/1353. Hence enumerate j>=2,r=0,min(u,v)<=2, using unreduced depth max(j,u+v)<=h+2 as in §112 (at most two carries can eliminate terminal levels). Normalize by removing powers of3, then use exact digit, cap, parity and reduced depth checks. With selected residual depth <=135 this gives 9,179 O2 and216,476 O3 states. The replay independently checks equality to direct low-depth raw origins through h=7, including possible denominator cancellation. This proof of coverage uses actual raw-count origins, not an arbitrary restriction of the canonical digit words.
+
+### Exact two-interval conditioned divisor search
+
+Generate the entire complement interval as in §46, select a dividing H from one of the mixed high lists, then a coprime dividing E1 with normalized value E. The remaining product w is shared by C (the other O2/O3) and D (O4). Necessarily C<=7/9, D<=25/27 and w<=175/243. Apply §111's unequal-cap endpoint test, leaving176,964 records. For a fixed pair E,H,w, orient C<=H, and require
+```
+C >= (1-E H V)/(E H+E V+H V),    C >= w/V,  V=25/27.
+```
+These give an exact rational interval for C, together with the cap C<=H. There is also a stronger exact first-sum test than just the endpoint bound:
+```
+E H (C+w/C)+(E+H)w >= 1.
+```
+Because C+w/C decreases up to sqrt(w) and increases thereafter, the acceptable part of this interval is a union of at most two outside subintervals. Sort the residual menu by exact normalized rational value once. Locate the lower/upper endpoints by binary search and split at C^2>=w (no square root computed). On each monotone part binary-search the displayed inequality after cross multiplying positive denominators; retain both outer slices. If H=A/X, E=B/Y, w=q/T, C=u/p, its integral comparison is
+```
+A B (T u^2+q p^2)+(A Y+B X) q u p >= X Y T u p.
+```
+This makes the later divisor scan lossless and avoids testing every residual word against every pair. It is a general four-constant exact state reduction for fixed two constants and remaining product, not tied to these particular cap values. All intervals are conservative until actual division; after checking reduced numerator divisibility, determine depth/numerator for D, enforce cap, mass, parity, distinct pairwise coprimality and the exact first row. The code checks the binary searches against direct predicate scans on initial nonempty intervals. No floating-point decisions.
+
+**Completed census over disjoint depth intervals7–137:**
+```
+outer complements                  428369
+high divisor visits                 418280
+even divisor visits                1144107
+conditioned pair rows               176964
+nonempty initial residual interval  126725
+eligible quadratic-slice tests     1198288
+exact residual divisors              30946
+last O4 cap passes                      20
+coprime first-sum passes                11
+positive first-row orientation records  2
+```
+Both first-row records are the same previously excluded §46 tuple after relabeling H: d=12,b=357211, u=(7,2,19,655), h=(2,1,3,6), y=(1,1,4,107). The second-row residual is −3795, exactly as in §46 and §110, irrespective of the two type orientations. Therefore no second row exists. Combined adapter reran depths7–32, including raw-origin equality and quadratic interval controls, and matched every count and both row records. All eight original slices completed, no pending rows.
+
+**Consequent closure of L5.** The five maximal L5 allocations from §108 are now excluded by §§108,110–113, with smaller allocations dominated by those caps/raw-mass menus. Together with §§105–107, at z15,d_+=7 every arity-four outer length except L3 with even size>=3 or L4 has been excluded. Binary and higher dimensions were already closed by §§103,109; (16,6) remains separate. The global D>=22 normalized improving-witness theorem is unchanged. This is not a claim about arbitrary intrinsic integer complexity or a fixed numerical target.
