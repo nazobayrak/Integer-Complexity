@@ -1831,3 +1831,106 @@ For ratio3/5, degA=(3/5)(3s+t)>s+t implies t<2s and degA<3s. The only monoid poi
 For ratio2/3, degA=2s+(2/3)t>s+t gives s<t<3s. This endpoint belongs to monoid <s,t>. Write degA/s=m+n(t/s), integers m,n>=0. Since degA/t<8/3, n=0,1,2. Let lambda=t/s. Then lambda=(2−m)/(n−2/3). For n=0 the only lambda in (1,3) is3/2 (m3); n1 has no value in that interval; n2 only lambda3/2 (m0). Thus t=3s/2 and degA=3s=2t. Then B0=673/729, B_t=54/243=2/9, A_t=1 and A_(2t)=1; the two contributions at2t sum835/729>1. Contradiction.
 
 **Frontier.** Every fourteen-zero binary L>=7 is impossible or weak-budget replaceable at local positive rank six. By §26 all triples are excluded. Thus at rank20 only binary lengths L=2,3,4,5,6 remain. Global D>=20 unchanged. All scalar/geometry arguments are generic, not fixed-target solving.
+
+
+## 28. Fourteen-zero L6 closure: pure high-mass price and missing-gap support reconstruction (31 December 2026)
+
+**Exact-state continuation / existing-idea audit at `c36ce5d68b17f179de6432a8b289a67916f9b7c2`.** Checked THEORY.md, both topical indexes, §§1–27 here, saturated forest §§63–64,71,79–83, canonical asymptotic §§17.13,18,26,29,159,165, and state/feasibility §§32–36. Section 8 closes L6 at thirteen zeros, not fourteen; §27 closes L>=7 at fourteen. Strict extension uses a new odd-eight high-value canonical-mass envelope, direct sparse divisibility for active high-depth states, a smaller exact price cap, and the missing-overlap three-node geometry of §81 combined with the exact group-algebra inversion of §17.165. No fixed-target solving.
+
+### 1. Odd-eight high-value mass cap (pure L6)
+
+For a strict subunit odd constant C at <=8 active zeros, take the root primitive (at most1/3) plus product of a forest with at most seven active zero vertices. For each unordered partition of that budget into child sizes, assign canonical mass/value cap pairs from §§23–24,26 (size1 only even two-token cap2/3). For any unit child of size>=2, permit the relaxed state (mass1,value1), collapsing it only for the scalar price; allowing this when actual unit topology does not exist is safe. Pure reciprocal child exits are dominated by this same mass1 state. If child budget7 consists of one root, it must be even, so only E7 menus are required. At every strict odd parent the product must have even numerator; canonical mass parity is numerator parity, so require at least one even child. If child mass products are M and cap products V, parent mass<=1+M and value<=min(1,1/3+V). These follow from exact submultiplicativity and remain valid with carries.
+
+Enumerate the finite child-size partitions as above. The maximum parent mass for C>=2/3 or C>=8/9 is as follows (0 infeasible):
+```
+partition of 7         C>=2/3  C>=8/9
+7                         35      35
+1+1+1+1+1+1+1              0       0
+1+1+1+1+1+2                0       0
+1+1+1+1+3                  0       0
+1+1+1+2+2                  0       0
+1+1+1+4                    0       0
+1+1+2+3                   17       0
+1+1+5                     45       0
+1+2+2+2                   19       3
+1+2+4                     43      13
+1+3+3                     41       9
+1+6                       43      39
+2+2+3                     37      13
+2+5                       31      31
+3+4                       37      31
+```
+For partitions of <=6 the respective maxima are25 and23. Thus **C>=2/3 implies canonical mass<=45; C>=8/9 implies mass<=39**. The same enumeration maximizing V+1/3 among child products with M+1>=m gives loose odd-eight value cap1 for m<=35, 717/729 for m=37,39, 597/729 for m=41,43, 519/729 for m45. All odd masses in these ranges covered. This is an exact finite relaxation of both budgets, not a sufficiency claim for O8 constants.
+
+At L6 pure alpha>c>=1/27 (greedy complement mass6), so alpha=1/3 or1/9. First sum forces other C>=2/3 or8/9 respectively. Hence d<=25 or22 by mass clipping. Enumerate every b=3^d−a with nonzero units and canonical mass2,4,6. Other numerator a odd, depth l=d−h, pure h=1 or2. Require 1−3^-h<=a/3^l<1, mass and value envelope above. Exact first/second bounded rows as §1:
+```
+pure h   cap/depth   first  second
+1           6680      6680    232
+2            138       138     16
+```
+Canonical and lattice screens as §27 remove 94 known classes and140 positive-cross lattice contradictions. Remaining14 h2 rows all have positive endpoints at3s but the general arbitrary-support third-row residual test is empty: cross C=xY+yX+mxy for m>=0 and C<=R/3 (every additional contributing pair in (s,2s) has first state). These are the exact other numerators
+```
+2105,6317,18953,56861,170585,511757,1535273,4605821,
+13817465,41452397,124357193,373071581,1119214745,3357644237
+```
+at k7..20, v=3^k−3^(k−3)−1. First x=3, second X=2; y=(3^(k+1)−3v), Y=3^(k+1)−3(3y)−2v (equivalently solve unique rows R−3xy), all exact. Test every m within residual budget, zero passing across all fourteen. This excludes pure branch modes without using any attempted minimum-price factoring beyond its certified range.
+
+### 2. Active L6 exact census, including large depth
+
+Remaining active budget8, both odd nonpure. Maximal allocations O2/O6,O3/O5,O4/O4. Use exact canonical-mass/value caps §§23–24 and §27 (O6 includes mass25..33), product interval §20 and digit identity. Dmax52. For all d<=30 enumerate complement b mass2,4,6 and valid joint menu; factor exactly, allocate whole prime powers to two nonunit coprime odd bins, sort numerators, use at-most-one excess depth, individual exact masses/value, and both rows. Counts:
+```
+d<=30  complement   bins      cap/depth   first-sum    first   second
+        272544       1019448     19784       17626       5612    2038
+```
+At d31 explicitly replay the full same exact certified factorization census (this protects the no-first-third O2 possibilities at companion mass19): 45007 complements,226942 bins,440 cap/depth,361 first-sum,74 first,19 second.
+
+For high d>=32 we have s3(a)>=2d−5>=59. The following factorization-free selected families exactly cover all compatible allocations:
+- O2/O6: O6 canonical mass>=21, whose cap<=59/81. O2 >=22/81>7/27 by first-sum, so requires at least one first-third and three canonical tokens; list u=3^(h−1)+3^(h−i)+1,1<=i<=h,2<=h<=50, mass3 cap7/9. List1274 states. At mass>=23 the first-sum lower bound is even stronger, enforced directly.
+- O3/O5: only O3 mass5 and O5 mass13 can carry enough mass (O3 mass3 times max17<59, O5 mass15/17 with O3 mass5 fails first-sum by §23; mass11*5=55). O3 >=5/9, carry-free two-token-pair star, root1/3 and product minimum depth2 (if root lower or product starts depth3 the value is too small). Both pair gaps positive would cap product16/81<2/9, so one gap zero. Hence selected numerator u=5*3^(h−2)+2 at h>=3, canonical mass5, cap17/27. List49 including harmless depth extras, h<=50.
+- O4/O4: only canonical masses7 and9 (both9 fail first-sum). The mass7 factor must have raw7, because raw9 one-carry cap323/729 paired with mass9 fails sum. Necessary value>=406/729>1/2, so carry-free shape (1/3+3^{-2}(1+3^{-g}+3^{-t})(1+3^{-k})) as §25. Reduced depth<=32, mass7, cap19/27, value>406/729 (equality has even numerator, impossible). List310 states.
+
+For every retained high complement test each selected u divides a, remaining v=a/u at exact remaining depth k=d−h, coprime and strict, compatible exact mass/value, sum>=1, first/second rows. Run included d31 high direct as a relaxed additional check; because its O2 list alone need not cover all depth31 states, **replace its second-row list by the complete factorized d31 list above**. Direct exact visit counts d31..52:
+```
+group         complements  divisor tests   strict quotient   residual cap  first-sum first second
+O2/O6          101469        38042353          37280            1110           941    182    53
+O3/O5             160            4650             13               0             0      0     0
+O4/O4            3822         1119708            274               0             0      0     0
+```
+The strict-quotient counter includes exactly divisible coprime nonunit strict subunit pairs, before residual mass/value checking. The actual second-row list has53 high occurrences. No high factoring was used. Merged second-row list size2091 after replacing d31 with full exact census, including low and high.
+
+### 3. Exact screens and two remaining active rows
+
+For merged active rows apply §27's canonical screens: 17 prior depth,11 equal depth,1681 empty-alternate lattice failures; no symmetric, gap or truncated rows. Of382 initially nonlattice rows, §8's refined first-nonmultiple overlap forces lattice failure in296. Among remaining86, the general 3s residual test above excludes63, leaving23. For each run exact projected price recurrence §71, computing the first factor's minimum price before restricting the other to the remaining active budget. All checked computations completed (rooted3891, forest3767, divisor-list3145 states), no uncertified assertion. This cap restriction prevents unnecessary large-price searches. Twenty-one reject; two remain:
+```
+h,k u,v       first     second    s+t      lattice 3s     next failure
+2,9 7,13631   2,4541    1,2596    0,651     1,2317        4,23736
+2,10 7,50497  2,10879   1,8768    0,6657    1,5915        4,82716
+```
+Both scalar prices (2,6). In each the only other possible 3s row after a positive intermediate cross is (0,372) or (0,3804) respectively, obtained with m=1; all larger m give no bounded row.
+
+### 4. Missing-gap geometry and finite group-algebra inverse
+
+For either pair lattice failure forces a first nonmultiple t>s. A (depth2) has A_s=A_t=2/3, A_(2s)=1/3, A_(s+t)=0; its monic leading coefficient is separate, so at least four positive occupied positions, hence >=3 positive vertices. B has five mandatory positive positions from first, second, t, fractional overlap and monic leading, also >=3. At r=7 only 3+4 possible.
+
+If B has three vertices it must be antichain or chain plus isolated root (§80), with degree<=3s+t. Its root weights in antichain include s,t and another s or2s because 2s is occupied. Chain-plus-isolated bound of §80 also gives <=3s+t. Then Newton ratio2/k, k9 or10, implies degA<max(2s,t): if t<2s use degB<5s and 2/k<=2/9, else t>=2s gives degB<=5t/2 and degA<=5t/9. Contradiction. Thus A is the three-vertex factor.
+
+Missing overlap geometry as §81: A cannot be antichain because s,t are two atoms and raw union would create s+t; chain-three has at most3 positive slots, fork-three has four and would force the two intermediate slots2s,t, top s+t. Therefore A is chain plus isolated root, the atom fibers s,t within the same chain component (otherwise union gives s+t), chain root s and full chain label t. Isolated weight r>s distinct from t; occupied2s forces r=2s, since r=s forbidden and neither s+r nor t+r can equal2s. Hence A support exactly
+```
+0,s,t,2s,3s,t+2s
+```
+and common monoid generated by s,t. The 3s slot exists via union of the two roots. Only m0 in the 3s row test has a nonzero A entry, so A_(3s)=1/3 and no actual additional cross at3s. At4s, known endpoint cross fails, hence a nonlattice cross is necessary. The A position t+2s cannot contribute (adding >=s exceeds4s), so B_(4s−t)>0, nonlattice and >=t. Thus t<=2s, t not multiple, and 4s−t=i*s+j*t with i>=0,j>=1. Solving 4=i+(j+1)t/s with 1<t/s<2 gives only t/s=3/2 or4/3.
+
+Normalize integer scale (s,t)=(2,3) or (3,4). Scaled A polynomial F=9A has coefficients constant7, at s,t each6, at2s,3s each3, at t+2s monic9. The B degree is (k/2)(t+2s). For (k9,s2,t3), degree31.5 is not integral in the common monoid, contradiction. For each other choice use §17.165: scaled G=3^k B satisfies F G≡7v mod 3^(k+1) since actual H occupied positive coefficients all one. F constant7 is invertible, so at each integer refined exponent i,
+```
+G_i = (-7^(-1) sum_(j>0) F_j G_(i−j)) mod 3^(k+1)
+```
+with G0=v, least nonnegative residue and G_i<=3^k required. Exact failures:
+```
+k  s,t  required deg B   first invalid index i    forced G_i   cap
+9  3,4       45                   8                 30501     19683
+10 2,3       35                   6                116304     59049
+10 3,4       50                   8                 98559     59049
+```
+The proof reconstructs from forced finite support and coefficients; no assumed larger B skeleton or truncated rejection. All active profiles thus excluded.
+
+**Frontier.** Entire fourteen-zero L6 binary mode now gone at positive rank six, including pure and nonpure. Only binary L2,3,4,5 remain. Global necessary D>=20 still unchanged. The finite canonical-mass child-partition bound for odd-eight high constants and the missing-gap inverse replay are independently reusable.
