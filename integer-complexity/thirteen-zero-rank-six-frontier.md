@@ -5168,3 +5168,58 @@ L     topology (raw counts)   all relaxed states   first-mask rejects   old abov
 All states with new bound >44 have every m_i=M_i, as independently asserted in the source. This is not a proof that remaining state maxima are realizable. The analytic 42/44 reinforcements above establish the topology and injectivity exclusions without reliance on the parity enumeration; the latter gives reusable narrower count profiles and exact bounds48/49.
 
 **Consequence.** Only two injective-factor triple shapes remain in outer L2–5 of the sole rank22 equality allocation; all L6–10 and even mass-two L3/L5 already excluded. The global normalized collision-rank theorem remains D>=22. Binary geometries and actual scalar closure are separate. No unrestricted intrinsic integer complexity claim.
+
+
+## 123. Complete sixteen-zero triple exclusion by common-atom block endpoint capacity (1 January 2027 UTC)
+
+**Literature / cross-lane synthesis and existing-idea audit at `ddc49d7ad2ddab6d2e804d56bd3ff85b7b217cc6`; pre-proof HEAD `2bfadf37d861f9e7aac87bc7a51a398a6975d3ea`.** Checked THEORY.md, both indexes, §§64,108,116–122 here, saturated forest §§53,64–65, canonical asymptotic §§11,17.159,165,168 (Universal44), and state §§28–30,55–61. The raw tensor-label count and unit-position bounds (§§53,64,122), common atom/strict first coefficient (§116), and exact injective remaining triples (§122) are prior. Primary-literature context: [Hasanbegović, Structural Results on the Unfair 0–1 Polynomial Conjecture](https://arxiv.org/html/2611.14596v1), §4, studies separated coefficient blocks of unit outputs; that argument does not bound the number of *overlapping* collected common-atom blocks in a fractional-constant product. Our use of formal ideal grouping is the already-established forest grammar; new here is the designated deficient endpoint capacity **after** combining the repeated atom choices within blocks. This closes every remaining dimension-one triple at (z,d_+)=(16,6), without further scalar numerator enumeration. [Exact finite overlap controls](../code/triple-atom-block-endpoint-capacity-replay.cjs), blob `5e8e755dec8cfb0f4a7baa99ca7e1b315440422e`. No fixed target.
+
+### General positive block endpoint capacity
+
+Suppose H is a positive polynomial sum of finitely many positive blocks Q_j (they may overlap in support), H has strict positive subunit constant and every positive occupied coefficient of H equals one. Count a *visit* for each collected position within each block. Let V=sum_j |supp Q_j|, and designate K distinct visits at positive exponents whose coefficient **within that block** is strictly less than one. If a designated visit falls at exponent x>0, it cannot be the sole block visit there, by positivity and the full unit coefficient. Writing m(x) for number of block visits and k(x) for designated visits at x, whenever k(x)>0 we have m(x)>=2, hence m(x)−1>=m(x)/2>=k(x)/2. Summing over occupied x gives
+```
+|supp H| <= V−ceil(K/2).                                 (1)
+```
+The constant is not designated (its coefficient is allowed to be fractional). The count uses the coefficients of already-collected intra-block products, not raw tensor assignments; an intermediate coefficient may be difficult to estimate but a unique block endpoint is an exact product of endpoint coefficients. This lemma applies to declared positive real coefficient interfaces as well as the rational model. It is complementary to the old raw-label counting and parity-bin bounds; grouping repeated atom choices **before** counting prevents paying the same forced overlap twice or counting a unit interior whose value is unknown.
+
+### Application to the last two injective shapes
+
+By §122, the only remaining triples are the fully injective positive-skeleton tuples
+```
+(two-antichain) + (two-antichain) + (chain of two + isolate)
+(chain of two) + (two-antichain) + (three-antichain).
+```
+Each factor has least positive position equal to the common atom s. Every original factor's first atom coefficient is strictly below one by §116. In every two-antichain side, the two singleton weights are s,t with t>s by injectivity. Both singleton coefficients are subunit by §122 (another antichain gives a positive degree−s term). Thus each such factor has two positive binomial blocks indexed by selection of the other root:
+```
+A = (alpha+x X^s) + X^t (y+X^s),
+0<alpha,x,y<1.
+```
+Both block lower endpoints are strictly subunit, and the upper endpoint is strictly subunit when the other root is absent, unit only when present. For a three-antichain, fixing the other two root selections also yields a positive two-term block separated by s, whose coefficients are both <=1. Injectivity ensures all these formal coefficients equal their collected values. For a two-positive chain its formal nonzero positions are s and s+v (v>0); the lower chain states (absent, root alone) give a two-term block, while the full chain state gives a shifted monomial. All block endpoint statements are exact because the atom root can be selected or omitted independently when the specified other vertices are fixed, except the indicated chain dependency.
+
+**Case A: two antichains + chain/isolate, with isolated-root weight s.** The chain has three ideal choices (absent, root alone, both); fixing one leaves the isolated s-root independently selectable. Fix also the other-root choice in each two-antichain. There are 2*2*3=12 blocks, each a product of three positive two-term polynomials in X^s, and therefore exactly four distinct positions 0,s,2s,3s relative to its shift. V=48.
+
+Every block's lower endpoint is subunit since it includes a two-antichain lower endpoint. Exactly one block begins at exponent0 (all fixed choices absent); the other11 lower endpoints are designated. Thus K>=11 and (1) gives support<=48−6=42. No assumptions about relative offsets, equalities between block shifts, or internal coefficients are needed.
+
+**Case B: two antichains + chain/isolate, with chain-root weight s.** Fix the other-root choices in the two antichains, and the isolated-root choice in the third factor (8 combinations). For each such combination use two blocks: the lower chain branch (absent or root alone, length4 after multiplying the two anti binomials), and the full chain branch (length3 after multiplication). Thus V=8*(4+3)=56. In the third factor, if the isolated root is absent, the upper endpoint of the lower-chain linear block is its first atom coefficient, strictly subunit; if the isolate is present we only use the cap <=1. The upper endpoint of a product block can be unit only if the two antichain upper endpoints are both unit (both other roots selected).
+
+- All16 lower endpoints are subunit because each includes an antichain lower endpoint; exactly one is at exponent0. This supplies15 designated visits.
+- Of the8 upper endpoints of the lower chain branch, at most one can be unit: both other roots must be selected and the isolate must be present, by the strict first-atom coefficient when absent. This supplies at least7 more.
+- Of the8 upper endpoints of the full chain branch, at most two can be unit: both antichain other roots selected, isolate arbitrary. At least6 more are designated.
+
+Upper and lower endpoints are distinct visits within each block (each block has at least three positions). They can coincide across blocks, which is handled by (1). Thus K>=28 and support<=56−14=42.
+
+**Case C: chain + two-antichain + three-antichain.** The chain root has weight s; each antichain has a unique root of weight s because of the injective factor projection. Fix the remaining one root of the two-antichain and the remaining two roots of the three-antichain (8 choices). Again divide the chain into the lower two-state branch and full-state branch. V=56 from 8 length-four and8 length-three blocks. All lower endpoints include a strictly subunit lower endpoint of the two-antichain, giving15 positive designated visits. Every lower-branch upper endpoint contains the chain's strict first coefficient, giving8 more. For the full-chain upper endpoints, at least four have the other root of the two-antichain absent; its upper endpoint is then the strict first-atom coefficient. Hence at least4 more, regardless of the three-antichain's upper coefficients. Total K>=27, so support<=56−14=42.
+
+This exhausts the two remaining tuples and all possible choices of the common atom root (the two roots in the chain/isolate cannot both have weight s by injectivity). In each case the 42 bound is below Universal44. The same replacement argument as saturated §64 and §122 removes the exposed unit component at its supplied reciprocal-node budget. In particular **all dimension-one arity-three cases with (16,6) are excluded**. The previous higher-dimensional exclusions and binomial replacement remain in force. No scalar type, outer length L2–5, denominator range or parity allocation is left in the triple branch. We did not need to assume any scalar menus exhausted beyond what led to the injective shape reduction.
+
+### Finite exact block controls and scope
+
+The replay directly enumerates four positive integer residual weights through12 for the three indicated structural cases, retaining injectivity of each raw factor. It enumerates all collected positions of the 12 or16 blocks, designates exactly the guaranteed endpoints above, and rejects any designated positive bin occurring in only one block. Counts (case, injective fixtures, pass overlap necessity, largest support among passes):
+```
+A    14641    2009    37
+B    13310    2258    33
+C    11880    2042    33
+```
+All measured block visits equal 48/56 and designated counts11/28/27 respectively, with exact multiplicity-capacity assertions. The smaller observed maxima are not asserted at arbitrary weights. Passing the endpoint test does not imply coefficients can be chosen. The symbolic 42 bound, not this sampling, proves the closure.
+
+**Global consequence.** At the sole (16,6) equality allocation for D=22, **ONLY the binary 2+5 and 3+4 geometries remain**. All other positive-rank allocations, higher dimensions and every triple have now closed. This does not yet raise the global normalized collision-rank bound D>=22, and is not an unrestricted intrinsic integer complexity theorem. The common-atom block capacity is separately reusable for any supplied positive almost-unit product with formal atom-root choices and known strict endpoint coefficients, without importing a literal-one cost conclusion unless the canonical replacement hypotheses hold.
