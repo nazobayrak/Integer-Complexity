@@ -5796,3 +5796,37 @@ D >= 23.
 ```
 
 This is a strict new general actual collision-rank theorem under exactly the canonical normalized reciprocal hypotheses, not a lower bound on arbitrary intrinsic integer complexity, not a proof of the dyadic conjecture, and not a numerical exponent certificate. All earlier proof records and replays remain unchanged. The next equality allocations before new reductions are (12,11),(13,10),(14,9),(15,8),(16,7),(17,6). Prior rank-independent obstructions remain applicable; their overlap should be checked before any new frontier work.
+
+
+## 135. Zero-budget-independent positive collision rank seven (1 January 2027 UTC)
+
+**Swarm / cross-lane synthesis and exact dependency audit at `5753dfd5049b74a0960c169fc78bddaef6f98c5d`.** Inspected all762 active threads across16 pages; 19 ordinary project chats and one Work, zero supported sends. Checked current THEORY.md, both topical indexes, saturated forest §§39–42,52–65, canonical asymptotic §§17.140,145–148,159,165,168, this packet §§13,92,116,122–134, state §§28–30,59,61–65 and the grouped-atom, triple-endpoint, parity-support, local-predecessor, two-chain/five-forest and final three/four replays. Prior §134 proves D>=23 at the exact total rank22 allocation; the parity and scalar enumerations in §§117–122 have bounded z and cannot automatically apply at larger zero budgets. Strict extension: audit the final geometric chain and remove that restriction from the positive-rank-six part. No new coefficient census, no fixed target.
+
+### Uniform local positive-rank theorem
+
+Use the canonical normalized reciprocal ternary unit-forest extraction of saturated §40 and §60. Recursively strip integral products, positive-unit roots and the specified unary zero chains. If the resulting exposed branching unit components are all replaceable at no greater token budget, so is the witness by reassembly. For a nonreplaceable exposed component let r be its number of positive vertices, t the actual projected Newton dimension, and d_loc=r−t its positive collision rank. Its zero count z_loc is at least11 by canonical §17.148; this is a lower bound, not a fixed budget. Saturated §54 gives d_loc>=6. We show equality impossible at *every* zero count.
+
+* **Higher dimension:** saturated §60's grouping reserve d_loc>=(2k−1)t for k>=2 exposed factors and t>=2 excludes t>=3 or k>=3 at d_loc=6. In the remaining t=2,k=2 case each child has internal rank>=2, so they have ranks (2,2). Saturated §§62–63's complete planar face and short-ray obstruction is independent of zero count and denominator depth. In particular the 74 complementary face records and L=2/3 lattice squeeze never require a bounded zero budget.
+* **Dimension one:** d_loc=6 forces r=7. Saturated §61 already gives direct replacement of the full antichain. Binomial-child replacement from §64 costs at most2r=14, within z_loc+r>=18, so no singleton factor or grouped binomial child remains. The raw shape census of §64 uses only formal ideals, unit concentration, and support count, not z_loc, leaving the arity partitions 2+5,3+4,2+2+3 and the listed nineteen tuples. Whenever support<=44, canonical Universal44 (§17.168 part5) gives a direct construction at no greater supplied budget, regardless of that budget: its equality G_st=G=R_direct is universal for <=44 terms, with no independent z restriction.
+* **Triples:** §116's strict grouped first-atom gap and subset-degree dissociation are independent of zero count. A two-positive child generates a common monoid with at most two atoms; if there are two, a chain child has its top unit at an atom, contradicting the strict unit gap. Two antichain children with two atoms have equal leading degree, contradicting dissociation. Thus only one atom. The first/top unit exclusions and old raw count argument in the first part of §122 remove the rooted-fork third tuple and force full factor injectivity in the remaining two shapes, without the later parity-profile census in that section. Specifically the (4,4,5) cap is42; noninjective (4,4,6) cap<=42; noninjective (3,4,8) cap<=44 using the strict unique singleton/complement argument when m_3=7. The three block endpoint cases of §123 then bound each remaining shape by42. Every substitution is Universal44, independent of actual z, and uses no outer length or scalar allocation count. Those bounded enumerations can therefore be omitted entirely from this positive-rank argument.
+* **Binaries:** the sixteen-count shape reduction beginning in §126, unit-factor stripping, atom and paired endpoint arguments §§127–131, and opposing-degree/unit-child caps §132 depend only on the positivity, unit cap, canonical grid/homothety (at arbitrary depth), rooted ideal coefficient law and rank-six raw count. The progression replacements require z_loc>=r, already true. The final §§133–134 enumerate path-label forms and projected collision rows under rank6, with the cofactor height bounded by raw positive counts (§124), not by zeros or scalar depths. All retained high-support geometries violate mandatory unit slots. No bounded z-specific scalar menu from §§117–121 enters these two-factor shape exclusions.
+
+The cases exhaust all possible rank-six exposed genuinely improving components. Hence
+
+```
+d_loc >= 7,
+ambient positive collision rank d_+ >= 7.
+```
+
+The second inequality uses the embedded local collision subspace as in saturated §60; the original positive coordinate differences extend by the other empty/identical choices. This is an actual positive-rank lower bound in the canonical normalized reciprocal ternary model, not a bound on arbitrary declared-weight trees or an unrestricted intrinsic integer complexity lower bound. In particular the **entire (17,6) candidate at D=23 is already impossible**, in every dimension and arity; so are all other larger-zero d_+=6 allocations. The next D=23 equality allocations left to audit are only (12,11),(13,10),(14,9),(15,8),(16,7). The proved global D>=23 remains the same; no unsupported D>=24 claim.
+
+### Exact dependency matrix
+
+| branch | prior depth/zero-independent certificate | bounded material deliberately not used |
+|---|---|---|
+| t>=2 | saturated §§60,62–63 | z-specific scalar origin menus |
+| t=1 antichain/binomial | saturated §§61,64; Universal44 | paid scale-lift assumptions |
+| t=1 triple | §116(B) and dissociation; §122 first/top shape counts; §123 block counts | §116(C) pure menus and §§117–121; §122 parity budget census |
+| t=1 binary | §§126–134; §124 primitive geometry cap | any fixed denominator or exponent census |
+
+All linked finite geometry replays were verified in the prior proof commits; this is an exact logical implication from those proofs, not an additional finite sample. The stronger d_+ bound is separately useful even if total-rank closure at the next allocation fails.
