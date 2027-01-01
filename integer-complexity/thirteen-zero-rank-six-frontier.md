@@ -3218,3 +3218,28 @@ E5/O2/O3 77 / 86961 / 54576
 E6/O2/O2 83 / 126433 / 81123
 ```
 These are unclosed states, not rejected on size or factoring difficulty. Therefore the last rank21 lane (15,6) retains seven L5 groups, L3/L4 all-active triples, and binary. Global D>=21 unchanged; no intrinsic complexity assertion outside the normalized model.
+
+## 56. Fifteen-zero L5 high-even E6/O2/O2 and E5/O2/O3 closed without integer factoring (1 January 2027 UTC)
+
+**Literature synthesis / existing-idea audit at `f81d995c2189fc471295a0701896d13a4a852656` and replay `759a0300084a13cc802abdddaf78a4e048cc2969`.** Checked THEORY.md, both topical indexes, §§1–55 here, state/feasibility §§32–36. Section22 closes the corresponding smaller even-budget groups at fourteen zeros; §§53–55 supply indexed quotient intervals and cap-box rejection. [Avendaño–Krick–Sombra, Factoring bivariate sparse (lacunary) polynomials](https://arxiv.org/abs/math/0602145), is a low-degree polynomial factorization algorithm over number fields, not a theorem about integer divisibility at an evaluated radix. Our sparse selected state lists use the actual evaluated congruences, without making that transfer. [Exact replay](../code/rank21-fifteen-zero-l5-high-even-odd-pairs.cjs), blob `20cc587569e2b7c1277f5cdb566aa14d85692a34`. The strict extension closes two new fifteen-zero L5 groups, including every high-depth complement, not fixed endpoint solving.
+
+In E6/O2/O2 use even cap728/729 and odd cap7/9; in E5/O2/O3 use even cap80/81 and odd caps7/9. The individual first-sum inequalities give both odd factors >1/9 in either group (for E5 the bound is169/1287>1/9). Thus O2 (and mass-three O3) is a reduced three-token word with at least one third or ninth, since all three depths>=3 would give canonical value<=7/81. For mass-five O3 its raw five-token carry-free shape is
+```
+3^-j+3^-r (1+3^-g)(1+3^-l), r>=2, 0<=g<=l ;
+```
+j>=3 and r>=4 cap the total by7/81<1/9, hence j1/2 or r2/3. The exact group prepass from §55 gives d<=83,77 respectively. Selected O2 depths through80 and raw O3 depths through75 therefore cover all possibilities after reserving the other nonpure odd and even depth; include conservative extra mass-three words across both lists. Menus contain6398 O2 and177063 O3 unique reduced words before state-specific screening. These are scalar menu candidates, not structural realizations.
+
+In both groups select the two odd numerators, leaving the even factor exactly determined by division and remaining depth. Use the §53 conditioned first-sum cap and lower/upper ratio interval, indexed by depth; then exact single complementary quotient cap, canonical masses, prime-to-three and pairwise coprimality, E2 and first/second coefficient equations. The new ordering has the odd factors first and even residual last, with menu types permuted accordingly. All high divisibility uses BigInt; integer binary64 is only used below its exact representable bound. Counts:
+```
+group       complements  first divisibility  conditioned cap  strict quotients  type cap  E2  first  second  indexed trials
+E6/O2/O2     126433          186902             161726            3411             135    126  29      2      1464316
+E5/O2/O3      86961          128031             110599            6245             130    123  32      4      6789036
+```
+High d>=52 visits81123 and54576 respectively, all direct and no prime tests. The six second visits yield only two distinct tuples up to exchange:
+```
+u=(7,19,230), h=(2,3,5), x=(3,4,1), y=(2,1,6), R−6C=2613;
+u=(5,7,2062),h=(2,2,7), x=(1,3,391),y=(0,1,125), R−6C=−29679.
+```
+Even though the first alternate residual is positive, its unique nonnegative bounded coefficient row is empty; the second is immediately negative. Both force the lattice by §75. Third-row residuals 10320 and28191 respectively are positive but have **no bounded row**, with mandatory positive cross. No gap/truncation. The complete indexed replay verifies alternate emptiness explicitly for every exchanged duplicate.
+
+Thus both highest-even L5 groups close. The remaining L5 all-active groups are E1/O4/O5,E3/O2/O5,E3/O3/O4,E4/O2/O4,E4/O3/O3, plus L3/L4 all-active triples and binary in the last rank21 allocation. Necessary global D>=21 unchanged; no intrinsic complexity assertion outside canonical extraction.
