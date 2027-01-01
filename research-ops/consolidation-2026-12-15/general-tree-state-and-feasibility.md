@@ -3458,3 +3458,64 @@ The dependence on t_v and w_k is sharp. Use t singleton targets of capacity w_k,
 ### Independent controls and use
 
 [One-pass laminar profile replay](../../code/laminar-single-pass-integer-relaxation-replay.cjs) checks2200 arbitrary mixed-radix laminar fixtures;1053 feasible. Both batch orders agree at every feasible node. 750 independent direct assignment controls agree on feasibility;45,214 signed real/integer coordinate comparisons verify the leaf-scaled error. A further100 binary-encoded massive batch fixtures agree with the old sequential method, and30 sharp residue-loss constructions (including a 71-digit denomination) attain the full bound and exhibit continuous false feasibility after adding root heavy tokens. The test mask encoding is for small fixtures, not a limit on the general inclusion-tree algorithm. The proof is for supplied indivisible positive coefficient tokens on a divisibility chain with laminar candidate incidence and prices linear in the selections. General arithmetic-tree theory only; no direct intrinsic complexity bound, no fixed exponent.
+
+
+## 78. Binary-multiplicity convex carry compression and global optional pricing after laminar allocation (1 January 2027 UTC)
+
+**Exact-state / primary-literature synthesis and existing-idea audit at `1f35f9a68a318a889d2d3748a970897cf9808975`.** Read THEORY.md (blob 8eeaf2912d0a1ba99b83f215969ee17035892fd6), both indexes, state §§73,75–77 and the [explicit carry DP](../../code/multi-target-divisible-token-carry-replay.cjs), [optional laminar profile DP](../../code/optional-priced-laminar-profile-replay.cjs), [one-pass laminar profile](../../code/laminar-single-pass-integer-relaxation-replay.cjs). Section 73 proves the exact individual-target-digit carry model and an explicit-token-count DP, §76 optimizes explicit optional jobs at fixed denomination count, and §77 provides a compact integer formulation but no compressed optimization algorithm. Linear-time ordinary convex min-plus convolution is established; see [Brand–Lassota, Fast Convolutions for Near-Convex Sequences, ISAAC 2023, introduction and §2](https://doi.org/10.4230/LIPIcs.ISAAC.2023.16) ([author paper](https://drops.dagstuhl.de/storage/00lipics/lipics-vol283-isaac2023/LIPIcs.ISAAC.2023.16/LIPIcs.ISAAC.2023.16.pdf)). **Strict extension:** the carry cost-to-go functions remain discrete convex after radix subsampling, and their run-length-encoded marginal sequences grow only polynomially in the number of price batches and scales via a regular-run/exceptional-singleton invariant. This gives exact binary-multiplicity optional pricing, with no fixed-chain-length assumption, for the complete-compatible class and mandatory-laminar/global-optional synthesis. Arbitrary optional laminar eligibility is **not** solved here.
+
+### Input and carry recurrence
+
+Fix divisible weights 1=w_0<...<w_L, ratios r_j=w_(j+1)/w_j>=2, sentinel above all individual target capacities. At each denomination, optional identical-price batches are given by their price and **binary-encoded count**; mandatory tokens can be specified by a count m_j and fixed total price. Prices are additive scalar rational numbers independent of destination. The cost f_j(u) for selecting count u_j=u is finite on the integer interval [m_j,n_j] and is the mandatory price plus the cheapest u−m_j optional tokens. Its successive differences are a sorted (nondecreasing) list of optional batch prices, represented as (length,price) runs. Negative prices are allowed. More generally the proof permits any separable integer-count cost function with nondecreasing, run-length-encoded marginal costs on a finite interval.
+
+Use the exact §73 individual-target digit sums b_j=Σ_t (floor(B_t/w_j) mod r_j), not the digits of aggregate Btot. With nonnegative integer carry c, the necessary and sufficient recurrence is
+```
+c_0=0,    c_L=0,
+u_j+c_j=b_j+r_j c_(j+1).
+```
+Write F_j(c) for the optimal price after covering the first j scales, with carry c. F_0 is finite exactly at 0 with value0. The transition is
+```
+H_j(s)=min_(c+u=s) [F_j(c)+f_j(u)],
+F_(j+1)(d)=H_j(b_j+r_j d),   d>=0 integer.
+```
+The input and output cost domains are integer intervals (possibly empty), as shown below. An empty domain or absence of c_L=0 means infeasibility; F_L(0) is otherwise the exact optimum.
+
+### Convexity, merged slopes, and exact subsampling
+
+A discrete convex cost on integer interval [a,b] is represented by its value at a and its list of nondecreasing successive differences, one per unit increase of the argument. For two such costs on [a,b] and [m,n], the convolution H has domain [a+m,b+n], value at a+m equal to the sum of their starting values, and marginal list equal exactly to the sorted merge of the two marginal lists. Proof: for any required increase ℓ from a+m, taking the ℓ smallest available marginal increments minimizes cost; sorting ties while preserving the order of increments from each source ensures that the chosen increments form a prefix in each source, hence are simultaneously attainable. This independently proves the ordinary convex min-plus property, without claiming it as new.
+
+Let [s_0,s_1] be H's domain. The next carry interval is
+```
+d_0=max(0,ceil((s_0−b_j)/r_j)),
+d_1=floor((s_1−b_j)/r_j).
+```
+If d_0>d_1, stop as infeasible. The starting value F_(j+1)(d_0) is H(b_j+r_j d_0), computed by summing the corresponding prefix of merged marginal runs. The differences of sampled F_(j+1) are sums of r_j consecutive H differences, starting at this sample offset. Each such block lies wholly before the next one, so these differences are again nondecreasing. Truncating to a nonnegative carry interval preserves convexity. Induction therefore proves convexity and an interval domain at every stage.
+
+The blocks can be summed *without expansion*: trim the merged runs to exactly the sampled marginal interval, then scan in order with a pending block length and total. When at a whole-block boundary inside a constant run, emit floor(remaining length/r_j) identical block slopes as a single run; only a residual tail and blocks crossing run boundaries require individual accumulation. Each output slope equals the exact sum of its input block. Starting-value costs are exact prefix sums of count times marginal price. All counts, radix steps and offsets are manipulated as integers, never expanded to list length.
+
+### Why compression stays polynomial even after repeatedly sampling
+
+An estimate that simply doubles the number of runs per scale would not prove polynomial time in L. Instead mark each incoming price run as **regular** and each block crossing run boundaries as **exceptional**, storing an exceptional block as a singleton even if adjacent slopes happen to equal it. Preserve these labels through the sorted merge: merge whole constant runs without splitting them (on tied prices preserve source order and whole runs). A regular run can contribute at most one contiguous run of homogeneous full output blocks. Thus the number of regular output runs is at most the input regular run count. A nonhomogeneous output block either:
+- contains at least one exceptional input singleton, so the number of such blocks is at most the prior exceptional count (blocks are disjoint); or
+- contains only ordinary slopes but crosses a boundary between at least two regular runs, so their number is at most the number of regular runs minus one.
+
+Trimming may discard or shorten runs but cannot increase either count. Thus if B_j price batches are introduced at scale j and R_j,E_j count regular runs and exceptions of the current carry function,
+```
+R_(j+1) <= R_j+B_j,
+E_(j+1) <= E_j+R_j+B_j.
+```
+Starting from both zero, with B=Σ_j B_j, every carry function has at most B regular runs and LB exceptions. Stable merge, trimming, block grouping and prefix costs are O(number of represented runs), with at most O(LB) runs per stage. The entire algorithm uses **O(L²B)** arithmetic operations plus input sorting/digit preprocessing (add O(L) for empty menus), and O(L²B) stored runs for backtracking, or O(LB) working runs without a witness. These bounds are independent of the numerical token count, target capacities, radix magnitudes, and do not require L fixed. Arithmetic bit lengths are polynomial in the binary encodings: lengths are sums of input counts and divisions thereof, and marginal prices grow by at most the product of supplied radix ratios multiplying the maximum absolute original price. Rational prices can be scaled by a common denominator of input-polynomial bit length.
+
+For reconstruction retain each merged run's source (earlier carry or current count increments), together with the two starting arguments. At a known optimal output carry d, take the exact prefix of merged increments corresponding to s=b_j+r_j d, count increments from each source, and add them to their starting arguments. This returns an optimal pair (c,u); iterate backward from d=c_L=0. The chosen counts satisfy the nonnegative carry conditions and total equality; descending placement by quotient capacities, or §75's compressed shortest-borrow chunks, constructs the exact target assignment with no expansion of multiplicities.
+
+### Cross-lane transfer: laminar mandatory, optional tokens global
+
+Suppose the mandatory tokens have arbitrary laminar eligibility as in §§75,77; all optional priced tokens are globally compatible with every remaining target, and costs depend only on selection. Compute the dominant residual profile U after all mandatory placements, in O(GL+J) arithmetic operations by §77. If no mandatory placement exists, the combined instance is impossible. Every feasible mandatory placement leaves the same total residual mass, and its profile is componentwise dominated by U. For any fixed optional selection that exactly filled an alternative residual instance, the selected suffix masses satisfy all capacity cuts of §73 there, hence also for U. Since total mass is unchanged, they can fill the dominant residual exactly. Thus replacing the mandatory placement by the greedy one cannot lose an optimum of any additive selection price. Obtain the exact individual-target digit sums directly from the profile:
+```
+b_j = (U_j−U_(j+1))/w_j.
+```
+No individual residual targets need be materialized for optimization; they can be reconstructed if actual token placements are requested. Apply the compressed convex carry DP to all globally eligible optional batches. This yields a binary-input polynomial algorithm even for arbitrarily many denomination levels and enormous optional counts subject to the stated eligibility. It does not extend to priced optional tokens with differing laminar eligibility sets, edge-specific prices, multiple nonseparable resource budgets, or arbitrary coefficient geometries. For a relaxation of arithmetic-tree raw labels, the exact optimum in this abstract model is a necessary price bound, not automatically a realizable formula-cost bound.
+
+### Exact independent checks
+
+[Compressed convex carry replay](../../code/convex-carry-binary-multiplicity-replay.cjs):2400 mixed and constant radix fixtures with mandatory counts, optional price batches and negative prices match an independent dense carry DP;1250 exact-fill optima exist. Returned counts are checked for carry integrality, scalar price and actual descending indivisible allocation to every target. Of these fixtures600 are deliberately constructed with a feasible selection. A further150 two-denomination cases with 20–79 digit radix ratios and quadratic-size counts match an independent convex piecewise-linear breakpoint minimum (no carry array expansion). Another75 multilevel fixtures with 20–44 initial denomination levels and enormous counts verify a known price-per-unit lower bound, exact attainment and reconstruction. Maximum tested carry marginal representation174 runs; total processed runs568,221. The finite checks validate the algorithm and compressed trace, not the theorem's input bound. No numerical exponent certificate or fixed-target optimization; established general D>=23 unchanged.
