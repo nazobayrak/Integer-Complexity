@@ -3505,3 +3505,49 @@ E4/O3/O5: 2214,112,95,27,0,0,0,0,1550299,29793
 E4/O4/O4: 3090,2993,1067,380,7,7,0,0,17863970,7795320
 ```
 High d>=52 visits3814,898,1727 all included. Candidate menus respectively O2=442/E4=436059, O3=5206/E4=154228, E4=208979/O4=677876; exact state-ordering and all caps audited. No positive first row survives in any group. Thus every E4 maximal allocation is closed, leaving **only E5/O2/O5 among all active L3 triples** at fifteen zeros. Binary L>=2 remains in the sole rank21 allocation (15,6). Necessary D>=21 unchanged; no unrestricted intrinsic assertion.
+
+## 66. Complete fifteen-zero L3 E5/O2/O5 exclusion and all triple branches closed (1 January 2027 UTC)
+
+**Swarm and bounds synthesis / existing-idea audit at `8d5b5cb1e6952d0e9a0872e258d2bcd11249edf9`, replay `dcea6d1970ed2c970e2155c261942d9e74c2ccc1`.** Checked THEORY.md, both indexes, §§1–65 here, state/feasibility §§32–36. Section65 leaves only E5/O2/O5 in L3. The strict extension closes that final group by sparse first-divisor conditioning, exact factor-certificate reuse and narrow high canonical odd-five catalogues. [Replay](../code/rank21-fifteen-zero-l3-final-e5.cjs), blob `77e97635605761c29e61d814add669942277e04b`, imports byte-pinned shared prepass `c3d9716f57c40657cd5e9c94be4736ee154f960b` and verified earlier factor certificates `68f1ecbe1d2e8740ca011b3f84c92d68860a434b`. The unfinished broad raw E5 generation and earlier broad factor run are NOT used as evidence. No fixed target.
+
+### Complete first-divisor census
+
+At L3 every nonpure factor >1/3 (§61), so O2 is a mass-three word with a first-third, u=3^(h−1)+3^(h−i)+1,1<=i<=h. Use the complete E5/O2/O5 prepass (3747 complements, depth166), exact first-factor interval §57, prime-to-three and pairwise coprimality. For each selected u, save the exact compatible canonical masses m (E5), n (O5), and conditional E5 ratio interval §53 with alpha=u/3^h, w=(a/u)/3^(d−h). Intersect product and first-sum caps, including w<=BC. Counts:857 first divisibility visits,735 coprime/cap and conditional interval survivors. Every surviving state includes its actual a,u,h and type interval.
+
+For those selected states whose a has an earlier pinned prime factorization (§38), independently reverify every factor and recursive Pocklington witness; otherwise use deterministic bounded factorization only when odd a/2 is below the proven first-13-base threshold. This handles474 of the735 selected states (150 unique certificate-overlap a,239 new small a; cache389;472 verified distinct prime/dependency values from the cited proof data). Divide out the selected O2's entire coprime prime-power bins; allocate any remaining odd prime powers to the remaining nonpure O5, even part entirely to E5. Depths determined uniquely since all constants>1/3. Counts154986 depth-matching allocations,24 exact cap,24 E2,10 positive first,1 second. Sole second row u=(7,80,949), h=(2,4,7), R−6C=−501201; lattice third-row residual334854 has mandatory positive cross and no bounded row. Neither guard nor unavailable factorization is a rejection.
+
+### Missing high states: select O5 rather than the large E5 catalogue
+
+The remaining261 selected-state visits have only canonical odd mass n=7,11,13, with compatible type visits254,8,4 respectively (overlap). Since w=E5*O5 and actual E5<=the saved upper ratio H, exact O5 lower w/H is **strictly greater** than respectively514/729,134/243,35/81 for every listed type; the pinned replay verifies these inequalities before running. Thus we do not need a global raw E5 list. For n7 use the already proved high O5 classification §25 part6:
+```
+7/9+2*3^-I+2*3^-H, 3<=I<H;
+2/3+3^-j+3^-r*(1+3^-g)*(1+3^-l), j>=2,r>=2,g<=l,j<=5 or r<=3.
+```
+All n7 words have depth<=98 after reserving the even partner's canonical mass depth.
+
+For n11 beta>134/243, raw count can be11,13,17. As in §62, no canonical depth-one product digit can be made with the available carries, so primitive=1/3. Raw17 cap43/81 fails. Raw13 has one carry and form
+```
+1/3+3^-r*(1+3^-g+3^-l)*(1+3^-p)*(1+3^-q).
+```
+r>=4 gives product<=12/81, too low; r3 requires the product of the three brackets >53/9, since beta−1/3>53/243. If fewer than two of the four gaps are zero, even the largest bracket product is at most40/9<53/9. If g=l=0 and p,q positive, max bracket product16/3<53/9; any additional zero gives leading multiplicity>=6 and hence at least two carries. If p=q=0 and g,l positive, then either g=l=1 (depth4 multiplicity8, at least two carries) or max bracket product52/9<53/9; additional zero likewise exceeds one carry. The last case g0,p0,l,q>0 has leading multiplicity4 at depth3 and multiplicity at least4 at the distinct depth3+q, forcing at least two carries. All raw13 cases therefore impossible for canonical mass11 in this value range.
+
+Raw11 is carry-free, with form from §34:
+```
+1/3 + 3^-J*(1+3^-p)
+    + 3^-R*(1+3^-p)*(1+3^-g)*(1+3^-l), J>=2,R>=3.
+```
+J>=3 gives finite product tail<1/9, too small. Thus J2; if p>0 and R>=4, value <=1/3+1/9+1/27+1/27=14/27<134/243 (tail strict), so p0 or R3. This narrow catalogue, exact canonical mass11 and beta cap2/3, through depth156 suffices. The prior §62 high subfamily at beta>4205/6561 is included, not needed as an extra assumption.
+
+For n13 beta>35/81, raw count13 (carry-free) or17 (two carries). Raw17 product min depth4 with four two-token factors; primitive must be1/3. If r>=5 product<=16/243<8/81; at r4 at least two positive gaps give product<=64/729<8/81. Zero gaps all four give16 at min depth, at least five carries; exactly one positive gap gives two distinct raw multiplicities8, at least four carries. Thus raw17 impossible. For raw13 carry-free, primitive1/3 and r3 necessary. Product>8/81 forces canonical digit2 both at depth3 and depth4: a leading digit<=1 gives product<2/27, and if depth4 digit<=1 the maximal tail gives product<8/81. Exactly one zero gap gives leading multiplicity2. To have multiplicity exactly2 also at depth4, with sorted g<=l,p<=q, the three exhaustive forms for (g,l,p,q) are
+```
+(0,l,1,q), l,q>=2;
+(1,l,0,q), l,q>=2;
+(g,l,0,1), 2<=g<=l .
+```
+Generate these through reduced depth151 and filter exact mass13 and beta cap4/9. These are new narrow high canonical state classifications (not a real-valued relaxation alone).
+
+### Exact residual execution and global triple consequence
+
+The three sparse catalogues contain unique reduced words353227 (n7),295527 (n11),31103 (n13), with raw candidate visits375906,319548,31756 respectively. For each pending selected O2 state and compatible type, derive its O5 interval by dividing w by the saved E5 ratio interval, intersect the exact O5 cap, then use depth-indexed numerator search and exact divisibility. Remaining E5 depth/numerator determined by quotient, actual canonical masses and caps checked against all compatible types. Counts:261 selected visits,2332500 unique indexed divisor probes,27 exact divisibilities,25 strict pairwise coprime residuals,**zero exact type caps**. No second row or incomplete factorization remains in these high states.
+
+Together with §§61–65 this closes all sixteen maximal active L3 allocations at fifteen zeros. §§48–60 closed L2, all pure modes, and all fully active L>=4. At (15,6) dimension>=2 is excluded by saturated forest §63 and arity>=4 by the seven-positive-vertex reserve §64. Therefore **every triple branch at fifteen zeros is excluded**, independently of positive rank for these scalar tests. The sole remaining rank21 allocation (15,6) is now exclusively binary, dimension one, with seven positive vertices. Necessary global D>=21 unchanged until the binary lanes are closed. No unrestricted intrinsic complexity assertion.
