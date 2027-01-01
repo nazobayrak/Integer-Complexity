@@ -2595,3 +2595,52 @@ The recursion is exact without any unknown scalar inversion, even when several c
 ### Exact verification
 
 Enumerated all parent-before-child forests of up to seven raw vertices with at most four positive and three zero vertices, each zero subtree containing a positive vertex. Independently expanded every raw polynomial over F2 using the original recurrence, collected by positive-ideal mask, and checked every subtree's epsilon and N from the recurrence (not using the reconstructed state). For each resulting labelled positive skeleton and formal parity table record the least actually enumerated zero count separately by parity. Compare the independent slice/partition dynamic program; only minima <=3 are compared as exact observations, all larger minima must be outside the exhaustive inventory. [Runnable replay](../../code/formal-parity-minimal-zero-replay.cjs), all11,012 raw forests,73,846 subtree recurrence checks,1,393 distinct skeleton/profile pairs and2,786 even/odd minimum comparisons matched. This supplies small exact controls for the abstract parity normal form while retaining the prior positive-rational hierarchy theorem for full feasibility. General D>=22 unchanged; no fixed-target computation.
+
+
+## 62. Exact real prefix horizon and rational-grid prime resource law (1 January 2027 UTC)
+
+**Weighted-tree / cross-lane synthesis and prior-idea audit at `9c33198d3d124f4afe6767898e4a552a3ea0b9bc`.** Checked THEORY.md, both topical indexes, this state packet §§28–30,55,57–61, canonical weighted normal-form README, structural-divisibility-and-reconstruction, saturated forest §§62–65, canonical asymptotic §§17.2,18,29,159,165, and literal-one frontier §125. The latter proves the uniform canonical prime-grid valuation bound and odd-prime nonrenewal; §59 gives geometric resource limits on supplied weighted factor gaps. Strict extension here: exact real affine-prefix feasibility, least *arbitrary rational common grid*, and prime-specific denominator resource requirements for read-once rational coefficient trees. This is not the odd-prime nonrenewal theorem for arbitrary real scalars. [Exact rational replay](../../code/weighted-prefix-grid-resource-replay.cjs). No fixed target.
+
+### Real initial-gap orbit
+
+Let A,B be monic positive polynomial factors with strict subunit constants alpha,beta, and H=AB have unit coefficients at every occupied positive position. Let s be the common least positive position, x=A_s in (0,1], and t the next positive A position (possibly infinity). Ahead of t all B exponents must be multiples of s by the predecessor property: every positive B position requires a predecessor along positive A support, which below t contains only s. Put b_0=beta. As long as the preceding B position is present and js<t the mandatory coefficient row is
+```
+b_j = (1−x b_(j−1))/alpha .
+```
+For a desired uninterrupted prefix of length n (the positions 0,s,...,ns), the exact real feasibility condition for these local rows is 0<b_j<=1 for j=0,...,n. Define q=x/alpha and c=1/(alpha+x). Then
+```
+b_j = c + (−q)^j (beta−c).
+```
+If q<=1, c lies between b_0 and b_1 and all later values lie between these two: each parity contracts or stays fixed about c. The first row alone decides every uninterrupted finite prefix in this relaxation. If q>1, both parity subsequences move monotonically away from c (or are stationary). Hence feasibility through n>=1 is equivalent to checking just b_0,b_1 and the last even and last odd positions <=n. These four checks include zero/negative or over-unit collisions exactly and require no enumeration of intermediate indices. They do not guarantee a full finite factor or the remaining complementary top equations. When b_j hits zero, the uninterrupted prefix has ended; a possible subsequent restart is NOT covered by this relaxation.
+
+### Minimum common denominator and prime costs
+
+Now let alpha,beta,x be rational, q=r/s_0 in lowest terms, r,s_0 positive integers. Write the first difference Delta=b_1−b_0=A_0/B_0 reduced (B_0>0). If Delta=0 every b_j=beta and the least common denominator is denom(beta). Otherwise
+```
+b_j − b_(j−1) = (−r/s_0)^(j−1) A_0/B_0 .
+```
+For n>=1 the least positive integer D_n with D_n b_j integral for every 0<=j<=n is **exactly**
+```
+D_n = lcm( denom(beta), B_0 s_0^(n−1) / gcd(|A_0|,s_0^(n−1)) ).
+```
+Proof: multiply the sequence by D; all coefficients are integral iff its initial value and all consecutive differences are integral (telescoping). For a prime dividing s_0, r is a unit and the denominator depth of the differences is nondecreasing, with largest at j=n. For a prime not dividing s_0 its largest denominator depth occurs at j=1; multiplying by r can only reduce it. Combining these prime maxima, using gcd(A_0,B_0)=1, gives the displayed fraction and then the initial-value lcm. Thus exact local grid feasibility is D_n|D for a supplied denominator grid D, together with the real endpoint checks. This includes reduced-numerator cancellations; replacing the gcd by1 needlessly overcharges some prefixes.
+
+For an uninterrupted prefix within (0,1] with Delta!=0, any common grid D satisfies an additional simple size lower bound:
+```
+D >= max(r,s_0)^(n−1).
+```
+Indeed D Delta is a nonzero integer divisible by s_0^(n−1), since the last difference is integral on the grid. This already yields D>=s_0^(n−1) by |Delta|<=1. Also the last grid difference is a nonzero multiple of r^(n−1) and has absolute value <=D, yielding the other bound. If q!=1 a fixed finite grid therefore cannot support arbitrarily long nonstationary prefixes, even in the real contraction case. If q=1 a nonstationary two-cycle is allowed locally; if Delta=0 a stationary prefix is allowed even with q!=1. E.g. alpha=2/3,x=5/6,beta=2/3 is stationary with q=5/4; alpha=x=beta=2/3 alternates 2/3,5/6. These are exact local coefficient fixtures, not full almost-unit polynomial factorizations.
+
+### Read-once arithmetic-tree denominator reserve
+
+For a supplied rational read-once scalar forest or rational-leaf polynomial formula using + and multiplication, each formal expanded monomial contains each primitive/leaf at most once. Every collected coefficient consequently has denominator dividing the product D_tree of all reduced primitive denominators. This needs no positivity for denominators, although the prefix proof uses positivity. It holds for the supplied monic normalized coefficient grammar (arbitrary later division/renormalization would need its own price). Therefore the prime resource R_l=v_l(D_tree) must satisfy
+```
+R_l >= v_l(D_n)
+    = max(v_l(denom(beta)), v_l(B_0) + max(0,(n−1)v_l(s_0)−v_l(|A_0|)))
+```
+when Delta!=0; for stationary prefixes only denom(beta) is necessary. The equality uses coprimality of A_0 and B_0. This is an exact grid requirement, a **necessary** declared tree-resource bound, not an assertion that every sequence achieving it is tree-realizable.
+
+For a finite primitive menu and supplied cost budget, aggregate the v_l of primitive denominators as integer resources. In particular if every admissible primitive denominator divides M and at most C primitives are used in B, then D_tree|M^C. A prime l not dividing M must have v_l(D_n)=0, otherwise this prefix is impossible; for other primes C>=max_l ceil(v_l(D_n)/v_l(M)). Also M^C>=max(r,s_0)^(n−1) for a nonstationary prefix. Independently n+1<=|supp B|<=number of raw ideals<=2^(r_B) for r_B positive vertices. This combines a declared denominator-price obstruction with the ordinary positive-skeleton support cost. One can intersect it with §59's gap automaton and §61's parity price when their hypotheses hold. It is not a lower bound on intrinsic integer complexity of arbitrary integers.
+
+**Matched exact controls.** 10,003 rational fixtures including fixed point, two-cycle and nonstationary contraction; 120,036 prefix lengths through12 compared direct rational iteration, exact common-denominator lcm by all coefficients, closed form and endpoint tests. 20,393 uninterrupted cap-feasible prefixes, including252 stationary and876 nonstationary two-cycle visits. All grid and magnitude lower-bound assertions agree; the symbolic formulas apply at arbitrary n. No fixed numerical target.
+
