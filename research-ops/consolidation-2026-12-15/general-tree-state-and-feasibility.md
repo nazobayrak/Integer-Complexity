@@ -2060,3 +2060,72 @@ There is also an unconditional **explicit catalogue cardinality obstruction** to
 No claim of intrinsic ones-cost approximation, arbitrary succinct formula expansion, or two-exact budget feasibility.
 
 **Exact controls.** 400 independently generated incidence decomposition fixtures with one exact cost, two approximate minimized costs and two approximate maximizing rewards, all charge vectors involving both variable and hyperedge records (including zero and >100-bit charges). Across 26,670 exhaustive subsets and three precision levels,80,010 directional coverage checks and70,973 exact constructive witness verifications pass. 857,134 retained states and110,414 join pairs; max85 normalized nodes. Distinct two-exact cost pairs verified across7,058 subsets. 400 two-budget exact-cardinality reductions (81,212 exhaustive cardinality subsets) and400 known-feasible switch reductions (100,360 subsets;79 yes,321 no, all400 with known feasible backup) match Subset Sum. These finite checks validate the symbolic proofs, not a complexity separation or priority claim.
+
+
+## 55. Sharp all-order grouped atom injection reserve and coefficientwise collision envelope (1 January 2027)
+
+**Weighted / cross-lane synthesis and existing-idea audit at `4f4c5d1f5f3cd581c31d3c87cf5ccb866373331a`.** Checked THEORY.md, both topical indexes, this state packet, weighted normal-form README, structural-divisibility-and-reconstruction, saturated forest §§53,61–65 (root/atom overlap and two-atom price), and the canonical reciprocal frontier §§116–117. In particular the prior pair-overlap inequalities use cross terms or component probability vectors; §116 supplies the new common lower simplex for atom contributions but no all-order collision envelope. The strict extension is a closed-form sharp injective-assignment minimum across *all* atom tuples and its generating-polynomial collision consequence. [Exact replay](../../code/atom-deficit-injection-reserve-replay.cjs), blob `3e73294301bac16800a8dc705337b2554b1100ff`.
+
+### Weighted positive product setting
+
+Use the hypotheses of reciprocal frontier §116 prior to its ternary-grid specialization: a monic positive almost-unit product H=product_(i=1)^k A_i, strict constants alpha_i in (0,1), and every nonconstant occupied coefficient one. Let M be the common finitely generated pointed support monoid (in particular the shared atoms supplied by the canonical predecessor theorem). Write P=product alpha_i, delta_i=1−alpha_i and lambda=1−sum delta_i>=0. For each distinct common atom a define the full-product first contribution m_i(a)=(P/alpha_i)[a]A_i. The atom coefficient of H is one, so its vector satisfies the exact relaxed simplex of §116,
+```
+m(a)=delta+lambda v(a),   v(a)>=0, sum_i v_i(a)=1.
+```
+The following bound needs no ternary denominator, literal-one cost rule or particular normalization scale beyond the stated positive almost-unit hypotheses; it can be used in declared-weight arithmetic trees when they expose such a product.
+
+Let j be an index of maximum delta_i, and write e_r for elementary symmetric sums, e_0=1. Define
+```
+B_r=e_r(delta)+lambda e_(r−1)(delta without j), 1<=r<=k.
+```
+In particular B_1=1. All ties for maximal delta give identical B_r.
+
+### Sharp injection minimum simultaneously for every ordered atom tuple
+
+For any ordered list a_1,...,a_r of common atoms (repetitions allowed), let
+```
+T(a_1,...,a_r)=sum_(injective f:[r]->[k]) prod_(l=1)^r m_(f(l))(a_l).
+```
+Then
+```
+T(a_1,...,a_r) >= r! B_r.                                     (1)
+```
+Moreover the bound holds with equality **simultaneously for all tuples, all atoms and all r** in the relaxed first-row simplex: set every v(a) equal to the same vertex e_j associated with maximum delta.
+
+Proof: expand the products of delta+lambda v. The term with zero slack has sum r! e_r(delta). For exactly one slack in slot l, the sum is lambda (r−1)! sum_i v_i(a_l) e_(r−1)(delta without i). The symmetric sum after deleting one coordinate is minimized by deleting a largest coordinate: subtracting the versions deleting i and j gives (delta_j−delta_i) times the degree-(r−2) sum of the other coordinates (at r=1 the two values e_0 are equal). Therefore each of the r single-slack sums is at least lambda (r−1)! e_(r−1)(delta without j). All terms with two or more slacks are nonnegative. This proves (1), and the common choice e_j annihilates every term with two or more slacks because f is injective, attaining all the displayed minima. This is an exact multilinear assignment extremum, not an independent-coordinate rounding assumption. If lambda=0 the simplex is a singleton.
+
+For a proper nonempty factor subgroup I and r<=|I|, the same injection sum restricted to I has minimum r! e_r(delta_I), obtained by moving every slack vector to any one slot outside I. This is a separately sharp relaxation for each group (different group minima need not have one simultaneous optimizer). These statements can equally be viewed as exact lower bounds on rectangular permanents of row vectors sharing the deficit floor.
+
+### Coefficientwise collision reserve and a compact generating polynomial
+
+Let Z(X)=sum_a X^a over the distinct common atoms, with formal monoid monomials (or integer-exponent variables along a line). For an unordered multiset of r atoms, with multiplicity d_a of each atom and sum exponent b, its assignments to r distinct factor slots contribute to the H-coefficient at b. That contribution is exactly
+```
+T(a_1,...,a_r)/(P^(r−1) prod_a d_a!).
+```
+Indeed each selected factor uses its atom coefficient, each unselected factor its constant; converting to the m coordinates introduces P^(1−r), and indistinguishable repeated atom assignments were counted prod d_a! times. All such multisets, including those of different cardinalities with the same atom-sum exponent, represent disjoint classes of actual product terms.
+
+Thus all contributions using only constants and atom monomials have a coefficientwise simultaneous minimum over the relaxed atom simplex, namely
+```
+H_atom,min(X) = P + sum_(r=1)^k P^(1−r) B_r Z(X)^r.            (2)
+```
+The sharpness follows also by constructing the common-slack first rows above: their atom-only products multiply to P product_i(1+[(delta_i+lambda 1_(i=j))/P] Z), whose expansion is exactly (2).
+
+The full product may have additional non-atom contributions, always nonnegative. Consequently every nonzero exponent b must satisfy the following exact collision obstruction:
+```
+sum_(r=1)^k P^(1−r) B_r [X^b] Z(X)^r <= 1.                  (3)
+```
+Every coefficient of the finite atom-sum convolution is a nonnegative integer, including collisions across different r. This is a simultaneous strongest-possible coefficientwise lower envelope using just the deficit simplex and atom-only selections; passing it does **not** suffice for a realizable almost-unit product, since later coefficients, group caps, laminar raw origins or the canonical digit grid may fail.
+
+Similarly each proper subgroup I, whose constant is alpha_I=product_(i in I) alpha_i and whose coefficients are also <=1, satisfies
+```
+alpha_I sum_(r=1)^|I| P^(−r) e_r(delta_I) [X^b] Z(X)^r <=1
+```
+for every nonzero b. Proven lower bounds on its atom-only contributions do not assume there are no other monomials in the subgroup. If all actual groupings are available, these are extra necessary comparisons. For a finite explicit atom set one may compute powers of Z by sparse support convolution, store exact counts by exponent, and reject as soon as an exact rational weighted coefficient exceeds1. No expansion of the full unknown H is required. The cost is output-sensitive in the finite r-fold atom-sum supports; no claim of polynomial size for an arbitrarily encoded monoid.
+
+### First genuinely stronger consequences
+
+For r=2, 2B_2=1−(||delta||²+2lambda max delta+lambda²). Hence one atom requires B_2/P<=1, while two distinct atoms already require 2B_2/P<=1 (their sum has at least two ordered assignments in Z²). More generally a collision class of W unordered distinct pairs plus q diagonal pairs requires (2W+q)B_2/P<=1 before higher-order collisions are counted. These are strengthened deficit-aware forms of the older pair-overlap bound, with the spare slack explicitly accounted for, not just a maximum component inequality.
+
+Example: k=3, alpha_i=4/5. The grouped first-row simplex is feasible (sum deficits3/5), yet B_2=7/25 and P=64/125. Two distinct common atoms would contribute at least 2B_2/P=35/32>1 at their sum. Thus the first-row simplex and all its grouping caps alone are insufficient, even with perfectly symmetric constants. Higher-order coefficients in (3) give a strictly structured extension beyond testing atom pairs separately: if two-atom and three-atom sums coincide, their lower contributions add, while both individual inequalities could pass. This identifies exact collision multiplicities to test in the general weighted tree/reciprocal-witness interface; it does not assert a new global intrinsic integer complexity bound.
+
+**Exact controls.** 1,000 independent rational deficit simplexes of arities3–7.4,980 injection inequalities and4,980 simultaneous minimum witnesses,3,980 proper subgroup lower/equality pairs,4,436 independent vertex-enumeration controls match.51,474 exact integer-scaled atom-only product coefficient comparisons match (2), including14,386 exponents with contributions from multiple cardinalities. All atoms in the finite collision controls lie in [10,19], hence none is a sum of two positive generators. The proof of the general bound and simultaneous relaxed attainment does not rely on sampled weights, finite depths or any unverified coefficient-grid divisibility.
