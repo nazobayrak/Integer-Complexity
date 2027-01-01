@@ -2787,3 +2787,39 @@ The complete distinct low profiles and modular carry-state counts (h,m,u; T; cou
 3,2,8 ; 489 ; 1,1,0
 ```
 All empty by the fourth digit, including the new depth3 scale2 profile and depth2 scale3 numerators1,2. This proves **every higher-dimensional allocation with z<=14,d_+=7 is excluded**; at (14,7) only dimension-one arity2/4 requires further work (arity3 already independently excluded by §§17–26; r=8 disallows arity>=5 because each child needs at least two positive vertices unless the directly replaceable binomial branch applies). The global barrier D>=21 remains; the two remaining equality allocations are (14,7) and (15,6). No scalar-screen sufficiency or unrestricted lower bound is claimed.
+
+## 45. Fourteen-zero four-factor outer lengths two and three excluded (1 January 2027 UTC)
+
+**Swarm synthesis / existing-idea audit at `59f55ae5b7b9331028047ee6f615a1687f0f9af9` and replay commit `15f473da77a79b5ecf2ee919d26face590c1b97d`.** Checked the full existing 20-chat project roster (19 ordinary, one Work; zero supported sends), THEORY.md, both topical indexes, §§1–44 here, state/feasibility §§32–36, saturated forest §§64,68,72,86. Section16's higher-arity proof handles thirteen zeros; §§17–26 cover triple arity at fourteen zeros. The strict extension here closes the two shortest outer lengths at arity four, independent of positive rank. [Direct sparse-divisibility replay](../code/rank21-fourteen-zero-four-factor-l3.cjs), blob `9575f5eacb54c89b13121a952b1ef6c8ffab3f84`. No fixed target.
+
+Let L be the number of outer primitive reciprocal addends, alpha_i=u_i/3^h_i strict subunit reduced constants, a=prod u_i, d=sum h_i, c=a/3^d. Numerators are pairwise coprime. Use the canonical parity condition and exact value envelopes through six active zeros (state §§32–33), allowing smaller dominated allocations. For L2, pure is impossible since c>=5/9. With four odd active children, budget12 gives maximal ordered size tuples
+```
+(2,2,2,6),(2,2,3,5),(2,2,4,4),(2,3,3,4),(3,3,3,3).
+```
+The largest cap is at most (7/9)^2(25/27)^2=30625/59049<5/9 (the first two give at most (7/9)^3). Therefore no L2 solution.
+
+At L3, a pure child would be exactly1/3 since d>=6 and c>=1/3-3^-d; the other three factors' product 1-3^(1-d) forces EACH >80/81, hence at least six active zeros per factor, exceeding available11. Otherwise there is exactly one even child and the maximal (even;odd,odd,odd) budgets are
+```
+(1;2,2,6),(1;2,3,5),(1;2,4,4),(1;3,3,4),
+(3;2,2,4),(3;2,3,3),(4;2,2,3),(5;2,2,2).
+```
+Every cap is less than5/9-3^-7, d>=7, so exactly two leading outer thirds, and a=3^(d-1)-1. If the even budget is one, alpha>c>2/9 requires alpha=1/3+3^-h. The order argument of saturated forest §72 (group all odd children) forces h=1, alpha=2/3, and N=d-1 odd. The remaining product is (1-3^-N)/2. In the first three allocations every O2 selected must exceed5/9, by division against the other two odd caps (the least bound is ((1-3^-6)/2)/(25/27)^2>5/9). Its numerator 2*3^(h_i-1)+1 is7 mod12; the Jacobi symbol (3/u_i)=-1 contradicts u_i | 3^N-1 with odd N, as §86. For the fourth allocation each O3 exceeds2/3. Either its three-token word has the same high numerator, or its genuine raw-five value exceeds2/3 only if it is exactly7/9: a root primitive<=1/9 gives <=5/9, a scaled product<=1/3 gives <=13/27, and a nonmaximal two-token child gives <=17/27. The numerator7 has the same Jacobi obstruction. Thus all even-one allocations are closed.
+
+For the four remaining maximal allocations, the necessary O2 value by division against the other caps exceeds4/9, and any O3 selected exceeds5/9. An O2 strict reduced value above4/9 has exactly one of the two sparse forms
+```
+2/3+3^-h, 4/9+3^-h (h>=2).
+```
+Indeed a three-token word must have a third and, unless it has two thirds, a ninth. An O3 value above5/9 is either a dominated O2 three-token word or the raw-five shape primitive plus two one-zero factors. The primitive must be1/3 and product scale one, since otherwise its cap is at most5/9. Each child must contain a third (if neither token a third, its cap2/9 is too small), and at least one child must equal2/3 (otherwise their product <=16/81<2/9). Hence the high O3 menu is the O2 menu together with
+```
+5/9+2*3^-h, h>=2.
+```
+All such numerators are nonzero modulo3. The E3 selected in the (3;2,2,4) allocation exceeds1/3, with canonical mass2 or4, so every such reduced word has at least one token at depth1 and at least one at final depth e. Enumerate the remaining zero or two token positions directly, allowing duplicate positions and retaining canonical reduced words, rather than enumerating all factorizations. For e1 the single strict possibility is2/3. Use caps E3 raw4, E4 raw6, E5 raw10, O2 raw3, O3 raw5, O4 raw9. Since s3(b)=3 at a=3^(d-1)-1, d<=floor((M+2)/2) with M the product of raw caps.
+
+For each d7..dmax test the sparse O2/O3 candidates dividing a, successively divide the quotient and require pairwise coprimality; in the first allocation cap-screen the direct E3 words against that quotient; compute the final numerator exactly and assign its remaining depth. Retain only positive reduced strict constants matching permitted parity, canonical mass and upper value. Counts from the direct BigInt replay (first, later odd-divisibility visits, direct E3 word tests, final cap passes):
+```
+(3;2,2,4), d<=163 : 154,133,26546934,0
+(3;2,3,3), d<=151 : 140,720,0,0
+(4;2,2,3), d<=136 : 124,374,0,0
+(5;2,2,2), d<=136 : 124,174,0,0
+```
+No final scalar passes; no prime tests, incomplete factors, first-row assumptions or shape assumptions needed. Thus arity-four L2/L3 at z<=14 is closed. The rank21 one-dimensional (14,7) arity-four search remains at L>=4 (and the rank-seven binary cases remain). The (15,6) scalar lane is unchanged; global necessary D>=21. The result does not claim an unrestricted integer-complexity bound.
