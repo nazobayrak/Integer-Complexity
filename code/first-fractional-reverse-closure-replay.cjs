@@ -76,6 +76,12 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
  const scaledB=I=>sum(wb,((1<<b)-1)^I).map(x=>checked(x*targetScale));
  for(let target of requiredB){if(!ib.some(I=>{let df=minus(target,scaledB(I));return df.every(x=>x===0)||(df.some(x=>x>0)&&df.some(x=>x<0));}))return 0;}
  const strictB=new Set(requiredB.map(w=>w.join(',')));
+ const useHall=caps.hall&&requiredB.length>0;
+ let targetRows=[],pairKeys=null,scaledA=null,scaledBKeys=null;
+ const maxMatch=(rows,allow)=>{let match=Array(ib.length).fill(-1),size=0;function visit(i,seen){for(let j of rows[i])if(allow(j)&&!seen[j]){seen[j]=1;if(match[j]===-1||visit(match[j],seen)){match[j]=i;return true;}}return false;}for(let i=0;i<rows.length;i++)if(visit(i,new Uint8Array(ib.length)))size++;return size;};
+ if(useHall){if(strictB.size!==requiredB.length)return 0;let sb=ib.map(scaledB);targetRows=requiredB.map(t=>ib.map((_,j)=>j).filter(j=>!prefB.includes(j)&&!mustB.includes(j)&&(()=>{let df=minus(t,sb[j]);return df.every(x=>x===0)||(df.some(x=>x>0)&&df.some(x=>x<0));})()));if(maxMatch(targetRows,()=>true)<requiredB.length)return 0;
+   scaledA=ia.map(I=>sum(wa,((1<<a)-1)^I).map(x=>checked(x*targetScale)));scaledBKeys=sb;pairKeys=new Set;for(let x of scaledA)for(let y of requiredB)pairKeys.add(plus(x,y).join(','));
+ }
  let lossB=Math.max(caps.lossB??3,addLoss);
  let defA=LA.slice(0,-1).map(x=>topA-x),defB=LB.slice(0,-1).map(x=>topB-x),setB=new Set(defB);
  if(defA.some(x=>setB.has(d-x))){stats.pairedReject++;return 0}
@@ -96,9 +102,12 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
      let is=[ta,...optional.filter((_,j)=>k>>j&1)],key=is.slice().sort((x,y)=>x-y).join(',');if(caps.A!==undefined&&is.length>caps.A||caps.minA!==undefined&&is.length<caps.minA)continue;
      if(mustA.some(i=>!is.includes(i)))continue;
      if(seen.has(key))continue;seen.add(key);if(!closed(is.map(i=>ia[i])))continue;stats.rawMasks++;
-     let allowed=eligibleB.filter(j=>is.every(i=>good[i][j]));if(!allowed.includes(tb))continue;
+     let clashes=(i,j)=>useHall&&pairKeys.has(plus(scaledA[i],scaledBKeys[j]).join(','));
+     if(useHall&&is.some(i=>prefB.some(j=>clashes(i,j))))continue;
+     let allowed=eligibleB.filter(j=>is.every(i=>good[i][j]&&!clashes(i,j)));if(!allowed.includes(tb))continue;
      let defA=preA.filter(i=>!is.includes(i)).length,ma=ca.size-Math.ceil(defA/2);stats.prefixDeficientChecks+=defA;
      for(let q=0;q<b;q++)if(B[q]<0){let Bs=allowed.filter(j=>ib[j]>>q&1),ub=Bs.length;if(!ub||mustB.some(i=>!Bs.includes(i)))continue;
+       if(useHall){let S=new Set(Bs),cost=requiredB.length-maxMatch(targetRows,j=>!S.has(j));ub-=cost;if(ub<mustB.length||ub<1)continue;}
        let defB=preB.filter(j=>!Bs.includes(j)).length,mb=cb.size-Math.ceil(defB/2);stats.prefixDeficientChecks+=defB;
        for(let side of (caps.reserve?sides:[null])){
        if(caps.reserve&&(side==='A'?(ma<4||is.length>ma-3):(mb<lossB+1||mustB.length>mb-lossB)))continue;

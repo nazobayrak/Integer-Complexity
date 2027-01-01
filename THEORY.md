@@ -77,6 +77,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Essential reverse two-letter stripes (§156)](integer-complexity/rank-seven-frontier-continuation.md#156-essential-reverse-two-letter-stripes-with-arbitrary-integral-letters-1-january-2027-utc): exact signed inverse digits force f≥e+δ at odd primes in the endpoint-essential single-fraction case; 146 nested alternatives excluded.
 [Complete essential-slope dichotomy (§157)](integer-complexity/rank-seven-frontier-continuation.md#157-complete-essential-slope-dichotomy-and-bounded-residual-primitive-geometry-1-january-2027-utc): strict slope forces an integer ratio and Lucas strips; support-only residual primitive bounds give finite menus for both cases and remove 338 nested obligations.
 [Full residual collision rank and simplex-minor bounds (§158)](integer-complexity/rank-seven-frontier-continuation.md#158-full-residual-collision-rank-and-simplex-minor-primitive-bounds-1-january-2027-utc): arbitrary sparse binomial factors have bounded primitive exponents M^(r−1), sharpened by shortest predecessor depth; all-cardinality finite residual geometry.
+[Hall fractional-support reserve and symbolic unit-product exclusion (§159)](integer-complexity/rank-seven-frontier-continuation.md#159-hall-fractional-support-reserve-and-mandatory-unit-product-exclusion-1-january-2027-utc): compulsory fractional target matchings sharpen raw-unit capacity and exclude one further shape, leaving 43 shapes and 234 modes.
 
 | Question | Start with |
 |---|---|
