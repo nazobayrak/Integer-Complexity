@@ -1,0 +1,5 @@
+function bound(B,U,x){let r=[x];for(let u of U)r.push(Math.max(0,B*r.at(-1)-u));return {C:r.reduce((a,b)=>a+b,0),r,n:U.map((u,i)=>Math.min(u,B*r[i])).concat([B*r.at(-1)])}}
+function carries(B,n){let c=0,C=0;for(let j=n.length-1;j>=0;j--){c=Math.floor((n[j]+c)/B);C+=c}return[c,C]}
+function brute(B,U,x){let best=Infinity,count=0;function walk(n,i){if(i<U.length){for(let q=0;q<=U[i];q++)walk([...n,q],i+1);return}count++;let lo=0,hi=x*B**U.length;while(lo<hi){let m=(lo+hi)>>1;if(carries(B,[...n,B*m])[0]>=x)hi=m;else lo=m+1}let [v,C]=carries(B,[...n,B*lo]);if(v===x)best=Math.min(best,C)}walk([],0);return{best,count}}
+let checks=0,profiles=0,gapCases=0,seed=337,rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n};for(let B=2;B<=5;B++)for(let L=1;L<=4;L++)for(let it=0;it<100;it++){let U=Array.from({length:L},()=>rand(2*B+1)),x=1+rand(B-1),a=bound(B,U,x),b=brute(B,U,x),z=carries(B,a.n);if(a.C!==b.best||z[0]!==x||z[1]!==a.C||a.n.reduce((x,y)=>x+y,0)!==x+(B-1)*a.C)throw Error("bound");checks++;profiles+=b.count;if(a.r.slice(1).some(t=>t>0))gapCases++}
+const out={checks,profiles,gapCases};if(typeof text==="function")text(out);else console.log(out);
