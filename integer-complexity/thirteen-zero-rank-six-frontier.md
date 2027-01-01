@@ -5649,3 +5649,51 @@ Every cap is at most44 and thus the exposed reciprocal component is replaceable 
 * The 2+5 chain2/c2i+one isolate tuple is not claimed closed. All four shapes remain, but the two antichain residuals now share an identical consecutive-chain constraint. D>=22 unchanged; all triple branches remain closed. No unrestricted intrinsic complexity inference.
 
 **Exact controls:** 15 finite unit-mask catalogues (the largest 65,536 subsets), 23 paired and 3 unpaired length-capacity configurations. The lattice masks and formula count are exhaustive for their indicated shapes, not a numerical sample of weights. The grouping proof is independent of exponent size or prime-radix depth. No numerical target solving.
+
+
+## 132. Opposing-degree mirror inequality and mandatory unit child marginals (1 January 2027 UTC)
+
+**Bounds / cross-lane synthesis and existing-idea audit at `c1c47fb4852100c1e3b6b74372625eee4ad90cd2`.** Checked current THEORY.md, both indexes, saturated forest §§53,61–65, this packet §§116,123,126–131, state §§28–30,59,61–65, canonical asymptotic §§17.140,159,165,168, and mirror, paired-top, repeated-atom and mixed-Monge replay dependencies. §126 supplies terminal mirror equality, §130 uses opposing-degree rows for the special two-root antichain, §131 eliminates repeated minimum modes, state §28 supplies the exact child marginal, state §64 paired-isolate geometry. Strict extension: a single two-sided bound proves first-unit saturation under every mirror equality (including when smaller deficits exist but do not pair). It closes both complete remaining antichain-containing shapes; a generalized chain-child unit cap forces unit child ratios in both remaining shapes and excludes every isolated minimum in the 3+4 tuple. [Exact replay](../code/opposing-degree-mirror-child-unit-replay.cjs). No fixed target.
+
+### Opposing-degree mirror inequality and exact saturation
+
+Write the positive almost-unit product H=AB, degrees e,f, strict constants alpha,beta, common minimum s, first coefficients x=A_s and y=B_s, tail coefficients a=A_(e−s), b=B_(f−s) (zero if absent). At the two occupied positions e and f, retaining just the indicated terms gives
+
+```
+beta+a*y <=1,   alpha+b*x <=1.
+1 = alpha*y+beta*x <= x+y−xy(a+b).
+```
+
+If the coefficient at total degree minus s is occupied, write R=1−a−b, the sum of all positive-positive paired tail deficits strictly between0 and s. The inequality is exactly
+
+```
+(1−x)(1−y) <= xy R.
+```
+
+Thus when there is no smaller complementary deficit pair (R=0), at least one first coefficient is unit. Both opposing-degree inequalities must be equalities because x,y>0. In particular x=1 implies alpha=a, and y=1 implies beta=b. This is independent of prime radix or grid depth. Mirror equality under §126's terminal hypothesis is just the special case R=0, and the same positivity argument shows a,b>0 whenever a+b=1: if a=1 and b=0 then beta+y<=1, contradicting the first row, symmetrically if b=1. For a unique isolated minimum with unique complementary slot, its first unit and alpha=a force the log-supermodular complement equality from §126, so that the isolate is uncoupled from all other roots by state §28; the genuine canonical witness is removed by binomial replacement or unit-factor stripping. The new saturation relation is valid even if there are smaller unpaired deficits.
+
+### Both antichain residuals vanish
+
+By §131 the only remaining modes of anti3/chain2-two-isolates and anti4/chain2-isolate have unique smallest antichain root and unique smallest chain root, with chain root and child both of weight s; all chain-side isolates>s. Orient A as the antichain. Its reflected tail gap is s and its first coefficient is strict in a genuine witness (§129/§130). Mirror saturation therefore forces B_s=1. But the sole raw first position is its chain-root-only ideal, and the sole raw terminal-s position is the full ideal minus the chain child. By the exact product formula of state §28, the ratio of child-absent to child-present coefficients, conditioned on the chain root being present, is independent of the selected isolated roots: the child has no siblings and there is no nonsingleton frontier involving it (all zero fronts containing it as sole frontier are absorbed into its marginal). With rho=B_(f−s), the child-absent coefficient in every such pair is rho times the child-present coefficient. The latter is <=1 by monic transport. Hence y<=rho<1 by §126, a contradiction. Both entire tuples are now replaceable. This uses §131 to handle all repeated or isolated-minimum modes; the consecutive-chain obstruction itself needs no finite geometry bound.
+
+### Unit child marginal is necessary in both chain/chain shapes
+
+Consider a two-chain root with j isolated roots. In the general coefficient grammar of state §28 denote by d the child-absent/present ratio with the chain root present. It is a constant across all isolate choices and equals the formal full-except-child coefficient, hence d<=1 by transport. If d<1, every chain-root-present/child-absent coefficient is strict. The only possible unit ideals are the 2^j chain-full ideals and the 2^j chain-absent isolate-only ideals. If no isolate-only ideal is unit, at most 2^j units. Otherwise intersect all unit isolate-only ideals to obtain their nonempty common unit ideal I; every unit chain-full ideal contains I, since intersecting it with I is a unit isolate-only ideal. Each of the two classes then has at most 2^(j−|I|) units. Thus in all cases the **raw formal unit count is at most 2^j**, compared to the older unrestricted cap 2^(j+1). This is a direct child-marginal strengthening of §131's endpoint capacity; it does not require the child weight to equal s.
+
+Apply the support bound of saturated §64: for raw size M, collected size m and raw unit cap U, collected units are at most min(m−1,U+M−m). For 3+4 chain2/isolate + chain2/two isolates, M_A=6,M_B=12. If either child ratio is strict, the unit cap pair is respectively (2,8) or (4,4). Maximizing floor((m n+p_A p_B+1)/2) over 3<=m<=6,3<=n<=12 gives44 in both cases (the respective unique maxima occur at 6,12 with caps attained). For 2+5 chain2 + chain2/three isolates the raw sizes are (3,24), and a strict child ratio on either side gives unit caps (1,16) or (2,8); maximizing over 3<=n<=24 again gives44. Hence **both two-chain child marginals must be exactly one in each residual tuple**. No assumption about actual exponent geometry or scalar depth is involved.
+
+Consequently for both shapes the formal full-except-child coefficients equal one. A factor term at any of these child's omitted-label positions cannot have any additional raw contribution by the coefficient cap. The two child weights are unequal, since equal weights would collide at total top minus their common weight with two unit contributions. More generally the three deficits delta_A, delta_B, delta_A+delta_B have compulsory unit contributions, so no additional product term can reach any of those positions.
+
+### Complete isolated-minimum exclusion in 3+4
+
+Use §131: each factor has a unique min root s and no additional vertex of weight s. Suppose at least one min root is an isolate. Then total top−s is occupied. In either factor the only possible deficit strictly between0 and s comes from omitting its chain child: every root weighs at least s, and omitting an entire chain loses more than s. If these two child deficits add to s, their coefficients are both1 by the unit-child theorem above, so their joint contribution at total top−s is already one; the actual s-isolate gives another positive contribution, impossible. Otherwise no smaller complementary deficit pair occurs. Opposing-degree mirror saturation now forces both terminal-s slots positive and at least one first coefficient unit, with the equality alpha=a or beta=b on that side. Each terminal-s slot can only arise from an s-isolate (child=s has already been excluded); thus both min roots are unique isolates and their first/complementary raw slots are unique, even if smaller child deficits exist. The unit first coefficient forces the complement equality, and log-supermodularity/state §28 implies an uncoupled binomial component. Canonical replacement excludes it. This excludes **all** isolated-minimum modes, including the equal-half-step case, without any sign/geometry sampling.
+
+### Updated frontier
+
+The four binary tuples shrink to **two**:
+* 2+5 chain2 + chain2/three isolates. Both chain-child ratios are now necessarily1, and the child weights differ.
+* 3+4 chain2/isolate + chain2/two isolates. Both unique minimum roots are the chain roots; all isolates and both child weights differ from s, both child ratios1 and the child weights differ from each other. All three compulsory unit deficits are exclusive.
+
+All triple branches remain excluded. Both shapes remain genuine open obligations, so global necessary barrier D>=22 unchanged. No unrestricted intrinsic complexity claim.
+
+**Exact controls.** 1,188,824 rational grid cases with common denominator 2..14, of which3,663 satisfy the first row;193 meet both mirror inequalities, all first-unit saturated (51 left only,51 right only,91 both) with equality in both degree constraints. The exact unit-cap maximizers for all four weakened cap pairs are44; the child-unit argument is purely symbolic. These finite controls supplement the symbolic proofs, not a target exponent search.

@@ -31,6 +31,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Repeated common-atom compression (§131)](integer-complexity/thirteen-zero-rank-six-frontier.md#131-repeated-common-atom-block-compression-and-consecutive-chain-residual-reduction-1-january-2027-utc) removes repeated-minimum modes in all three residual 3+4 tuples; the two antichain modes now require a consecutive equal-weight two-chain, and the chain/chain mode has unique common-atom labels. Four shapes remain, D≥22 unchanged.
 
+[Opposing-degree mirror inequality and unit child marginals (§132)](integer-complexity/thirteen-zero-rank-six-frontier.md#132-opposing-degree-mirror-inequality-and-mandatory-unit-child-marginals-1-january-2027-utc) removes both antichain residuals, reducing four binary shapes to two; both surviving shapes require unit chain-child marginals, unequal child weights, and the 3+4 tuple has unique chain-root minima. D≥22 unchanged.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
