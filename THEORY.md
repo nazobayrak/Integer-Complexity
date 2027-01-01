@@ -85,6 +85,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Complete larger three-chain exclusion (§164)](integer-complexity/rank-seven-frontier-continuation.md#164-two-generator-smaller-cofactor-lift-and-complete-larger-three-chain-exclusion-1-january-2027-utc): linear primitive two-shift box, complete finite ternary geometry and common-edge obstructions exclude every larger orientation of the three-chain.
 [Dominated-middle endpoint catalogue (§165)](integer-complexity/rank-seven-frontier-continuation.md#165-dominated-middle-endpoint-stripes-and-complete-strictequal-residual-menus-1-january-2027-utc): exact mixed lower-residual stripes and two-generator edge box close all endpoint-essential profile witnesses; three alternate sole-smaller branches remain.
 [Smaller sole-generator catalogue (§166)](integer-complexity/rank-seven-frontier-continuation.md#166-smaller-sole-generator-tetranomial-catalogue-and-recursive-inverse-gap-bound-1-january-2027-utc): adjacent inverse-gap bounds and exact ternary residual menus close the alternate sole-smaller witnesses, leaving 4288 first-fractional obligations.
+[Middle-essential slope decomposition (§167)](integer-complexity/rank-seven-frontier-continuation.md#167-middle-essential-complete-slope-disjunction-and-half-integral-edge-concentration-1-january-2027-utc): refined edge/strict menus and exact half-integral distinction concentrate 85 of 97 first two-fraction witnesses in the half-integral essential-endpoint case.
 
 | Question | Start with |
 |---|---|
