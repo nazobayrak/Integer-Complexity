@@ -3468,3 +3468,19 @@ E6/O2/O4: 4290,160,137,145,0,0,0,0,2665340,19505
 E5/O3/O4: 2001,160,139,141,0,0,0,0,1313826,112140
 ```
 All high d>=52 visits (323,230,104,2974,685) included, no type-matching scalar survives. Candidate menu counts (first,second; same equal types counted once) respectively(372,372),(215,5056),(1922,1922),(312,707768),(4635,269966). These direct state lists suffice even at depth298; no prime or graph oracle. Thus seven higher-even L3 groups remain: E3/O2/O7,E3/O3/O6,E3/O4/O5,E4/O2/O6,E4/O3/O5,E4/O4/O4,E5/O2/O5. Binary remains in (15,6). Necessary D>=21 unchanged; no unrestricted intrinsic equality statement.
+
+## 64. Complete fifteen-zero L3 E3 maximal allocations (1 January 2027 UTC)
+
+**Exact-state synthesis / existing-idea audit at `4c0dc24d39f00e23616f59e7f3e8773a4b3ae132` and replay `61a38796c9bec027d087b5e3ae569c91aa4a00ae`.** Checked THEORY.md, both topical indexes, §§1–63 here and state/feasibility §§32–36. Section26 covers corresponding fourteen-zero groups; §63 closes higher even odd-pair allocations. This strict extension closes all E3 maximal allocations at fifteen zeros using exact depth-conditioned menus and indexed intervals, without factoring high complement integers. [Standalone replay](../code/rank21-fifteen-zero-l3-e3-complete.cjs), blob `c3d9716f57c40657cd5e9c94be4736ee154f960b`. No fixed target.
+
+In E3/O2/O7 and E3/O3/O6 select O2/O3 first and E3 second, residual odd factor determined by exact quotient; original cap type reordered [odd1,even,odd2]. In E3/O4/O5 select E3 first, O4 second, residual O5, with original order unchanged. Each nonpure constant is strictly >1/3 by §61. E3 canonical mass2 or4 can be generated completely by digit recursion inside the §58 depth-conditioned cap interval (last digit nonzero and exact mass, no raw origin assumption). For O2/O3 mass3 the first-third sparse family is complete; O3 mass5 uses the raw-five shape j1 or r2 as §63. O4 canonical mass3/5 words are generated directly inside exact depth-conditioned intervals, and raw7 carry-free / raw9 one-carry or carry-free use §60's monotone raw-depth clipping. The depth-conditioned product lower bound uses c>=80/243 as §61 and actual other type caps; all candidate lists exact. Horizons208,188,152 respectively cover the largest actual depths211,191,155, reserving other nonpure minimum depths. In each indexed divisor reconstruction use the appropriate role order and reserve the residual odd depth>=2; high numerator modulo tests BigInt.
+
+Executed counts (complements, first divisor hits, conditioned cap, strict coprime quotient, exact cap match, E2, first, second, second indexed probes, first indexed probes):
+```
+E3/O2/O7: 6756,150,126,24,0,0,0,0,204188,19062
+E3/O3/O6: 2436,126,107,26,0,0,0,0,122562,33979
+E3/O4/O5: 2725,1924,681,355,16,16,1,0,12221086,468467
+```
+High d>=52 complements5440,1120,1362 respectively all treated by direct division; no prime test. Selected menu counts (O2,E3)=(300,16040), (O3,E3)=(3168,6963), (E3,O4)=(9202,403890). The one positive first row of the last group fails its second coefficient equation. No second row survives in any group.
+
+Thus all E3 maximal allocations are closed. The four remaining active L3 groups at fifteen zeros are **E4/O2/O6, E4/O3/O5, E4/O4/O4, E5/O2/O5**, plus binary L>=2, all in the sole rank21 allocation (15,6). Necessary D>=21 unchanged; no unrestricted intrinsic equality.
