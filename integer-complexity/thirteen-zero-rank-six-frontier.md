@@ -2826,7 +2826,7 @@ No final scalar passes; no prime tests, incomplete factors, first-row assumption
 
 ## 46. Complete fourteen-zero arity-four exclusion and fixed-product first-sum envelope (1 January 2027 UTC)
 
-**Bounds synthesis / overlap audit at `307e782a41555543705467958673d5fdc70ea839`, replay `a95e850b20ebadff798df1fb5c7236cf7d967dc8`.** Checked THEORY.md, both indexes, §§1–45 here, state/feasibility §§32–36, saturated forest §§64,68,86. Section45 closed L2/3 and prior §16 only budget13. The strict extension closes every remaining arity-four mode at z<=14, introducing a reusable sharp first-sum bound at fixed product. [Exact replay](../code/rank21-fourteen-zero-four-factor-l4-l7.cjs), blob `3d90e9d9771ef1947853902dd45bafee95dafc9b`. No fixed numerical endpoint.
+**Bounds synthesis / overlap audit at `307e782a41555543705467958673d5fdc70ea839`, replay `a95e850b20ebadff798df1fb5c7236cf7d967dc8`.** Checked THEORY.md, both indexes, §§1–45 here, state/feasibility §§32–36, saturated forest §§64,68,86. Section45 closed L2/3 and prior §16 only budget13. The strict extension closes every remaining arity-four mode at z<=14, applying §20's sharp first-sum bound at fixed product, giving an alternative convex-simplex proof and a conditioned two-factor formula. [Exact replay](../code/rank21-fourteen-zero-four-factor-l4-l7.cjs), blob `3d90e9d9771ef1947853902dd45bafee95dafc9b`. No fixed numerical endpoint.
 
 ### Pure children and outer length four
 
@@ -2843,7 +2843,7 @@ Every O2 selected exceeds1/3 by dividing the minimum c=2/9−3^-8 by the other v
 ```
 No scalar passes.
 
-### Reusable fixed-product first-sum envelope
+### Alternative proof of §20's fixed-product envelope and a conditioned two-factor screen
 
 Suppose four constants alpha_i in (0,U_i] with product c>0 and elementary first-sum e3>=1. Write t_i=log(U_i/alpha_i)>=0, sum t_i fixed by c. Then e3=c sum exp(t_i)/U_i, a convex function of t on the fixed-sum simplex. Its maximum is at a vertex (by writing any point as convex combination of vertices), where all but one alpha_i equal their caps. Consequently if
 ```
@@ -2945,3 +2945,27 @@ Totals L7/L6: 1068 initial,10026 regions,52751 steps. L5: 7891 initial,57291 reg
 ### Rank consequence
 
 All one-dimensional binary possibilities at (14,7) are now eliminated; dimension>=2 and all higher arities were eliminated previously. Therefore **(14,7) is completely closed**. At total actual collision rank21 the only remaining allocation is (15,6), with seven positive vertices and binary/triple dimension-one possibilities by §63–64. Necessary global D>=21 still holds; proving D>=22 requires that last allocation. No unrestricted intrinsic complexity claim.
+
+## 48. Fifteen-zero length-two triple exclusion by sparse canonical reconstruction (1 January 2027 UTC)
+
+**Literal-one synthesis / overlap audit at `dde5fc18739d489d68e1100c78990e8a663d31b9` and replay `2c3afb4bcbff08c70f5ab75695e1728280558ae2`.** Checked THEORY.md, both topical indexes, §§1–47 here, especially §17 (fourteen-zero L2 triples), canonically refined O/E menus §§36–39, state/feasibility §§32–36 and saturated forest §§64,68. Section20 already proves the sharp arbitrary-arity first-sum product interval; §46 gives an alternative simplex argument and conditioned two-factor screen, not a distinct first-sum theorem (wording corrected in place). The strict extension here closes the fifteen-zero triple L2 lane independently of positive rank. [Exact sparse replay](../code/rank21-fifteen-zero-triple-l2.cjs), blob `1cf528f05a5987716e14c9071902d929357adeb4`. No fixed target.
+
+With L2, pure constants are impossible because c>=5/9. All three nonpure numerators are odd and pairwise coprime with depths>=2, hence d>=6. The complement has exactly two tokens and c>=2/3−3^-d (the depth2 exception cannot occur). Active budget13 yields maximal odd allocations (2,2,9),(2,3,8),(2,4,7),(2,5,6),(3,3,7),(3,4,6),(3,5,5),(4,4,5). Two sizes<=3 cap the product by49/81, impossible. The product caps of all other allocations are <8/9−3^-6, forcing precisely one outer-third, a=2*3^(d−1)−1. Every strict factor exceeds c, so by the reduced grid and odd parity it exceeds2/3.
+
+An O3 in this high interval has canonical mass3, not five: its raw-five shape primitive plus product of two even-one roots either attains exactly7/9, or is <=17/27 (as §45). Thus O3 is dominated by O2's high scalar family, and the companion budgets can be enlarged safely. The remaining allocations are O2/O4/O7, O2/O5/O6, O4/O4/O5. By §§36,39, values strictly above2/3 force O4 canonical mass<=5 and O5 canonical mass<=7. All high O2 words are u=2*3^(h−1)+1. O7 mass<=21 in this interval. In O2/O4/O7, dividing c by the O2 and O7 value caps gives O4>23/27, hence canonical word 8/9+3^-h, h>=3. The canonical product mass bound yields d<=158. Direct sparse divisibility and last quotient cap suffice.
+
+In O2/O5/O6, the O6 value exceeds (2/3−3^-6)/[(7/9)(79/81)]>21/27, so its canonical mass<=11 via §36. Thus d<=116. O5 exceeds (2/3−3^-6)/[(7/9)(2173/2187)]>23/27. With mass<=7, its canonical word must have two thirds and at least one ninth: without two thirds the greedy cap is at most 1/3+2/9+2/27+2/81<2/3; without a ninth its maximum is <23/27. If there is precisely one ninth then there must be two depth3 tokens (even the greedy remaining tail with at most one depth3 token is <23/27). Therefore complete allowed finite word families are
+```
+8/9 + 3^-h                      (mass5)
+8/9 + 3^-i + 3^-j + 3^-h        (mass7, 3<=i<=j<=h)
+23/27 + 3^-i + 3^-h             (mass7, 4<=i<=h).
+```
+We check exact reduction, cap and odd canonical mass; possible carry-created extra words only enlarge the menu. For O4/O4/O5, every O4 high mass3/5 word has two thirds, so menu is 2/3+3^-h or2/3+3^-i+3^-j+3^-h, 2<=i<=j<=h. Product digit bound yields d<=88.
+
+Precompute the finite O4/O5 families through depth112, giving234136 and233915 distinct reduced admissible menu entries respectively (the bounds include harmless depth extras). For each d in its allowed range, select a divisor from the first family, divide the quotient by a distinct second selected numerator, compute remaining depth and require reduced odd strict numerator, pairwise coprimality, cap, mass and each constant>c. The exact BigInt verification counts first divisors, second trial visits, exact coprime divisibility, residual cap passes:
+```
+O2/O4/O7, d<=158 : 35,2695,1,0
+O2/O5/O6, d<=116 : 25,1458321,4,0
+O4/O4/O5, d<=88  : 35,5,4,0
+```
+No first-row geometry or prime certificate required. The total15-zero collision-rank6 lane therefore cannot have arity3,L2. Triple L>=3 and binary L>=2 remain. Necessary global D>=21 unchanged; no intrinsic complexity lower bound asserted outside canonical extraction.
