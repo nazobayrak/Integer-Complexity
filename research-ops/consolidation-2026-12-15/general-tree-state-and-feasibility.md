@@ -3195,3 +3195,65 @@ In the actual arithmetic tree the chosen raw labels might not be simultaneously 
 ### Exact controls
 
 [Replay](../../code/weighted-coefficient-hall-rounding-replay.cjs):1500 finite weighted incidence graphs,9614 subset cuts checked against an independent augmenting-path maximum flow and1500 uniform-token exact criteria checked against all indivisible assignments.73 weighted-splittable cases had no indivisible solution.400 random signed load-price and nonnegative two-resource-price evaluations of the dual support function agree against exhaustive assignments.2000 independent rational fractional assignments (sixths),4971 target bounds and2937 retained-slot assignments checked by exact bitmask minimum-cost matching; all cost and two-sided load bounds pass.19 sharp unit-item families and the weighted partition example verify the respective limits. The finite calculations test abstract assignment arithmetic only. The current intrinsic literal-one frontier D>=23 is unchanged, and no fixed target was used.
+
+
+## 73. Exact multi-target divisible-token cuts and minimum-price carry DP (1 January 2027 UTC)
+
+**Exact-state synthesis / existing-idea and proof-overlap audit at `d9854b33f7f3449f8db455027e1ab4708e04d910`.** Checked THEORY.md, both indexes, canonical weighted-normal-form and structural-reconstruction packets, state §§35,41,61,68–72, saturated forest coefficient/price sections, literal §§155–159, and [weighted Hall rounding replay](../../code/weighted-coefficient-hall-rounding-replay.cjs). Prior §35 gives the raw-depth minimum for a *single target* whose tokens may be freely refined, §41 gives a single-prefix-capacity carry budget, §159's Hall reserve concerns equal-unit target matching with arbitrary compatibility, and §72's variable-weight graph model has a genuine integrality gap. **Strict extension:** for a complete compatibility group and arbitrary divisible denomination chain, a finite system of exact multi-target residue cuts characterizes indivisible assignment, even with prescribed available token counts. It gives exact maximum fill, an optimal carry DP for arbitrary additive scalar token-selection prices, and complete reconstruction without dependence on the numerical target sizes.
+
+### Interface: divisible denominations, distinct exact targets
+
+Let 1=w_0<w_1<...<w_L be positive integers with r_j=w_(j+1)/w_j integer >=2. The last denomination is a sentinel larger than every supplied target; extend the chain by any integer radix as needed. There are n_j indivisible available raw tokens of weight w_j for j=0,...,L−1. Let targets have nonnegative integer demands B_1,...,B_t, each <w_L. Tokens may be assigned to at most one target and **every token is compatible with every target in this group**. A target must receive exactly its demand; for maximum fill it may instead receive any amount not exceeding its demand. Some or all tokens may be unused depending on the variant. This encompasses pure reciprocal common-radix coefficients after clearing the finite finest denominator, and arbitrary mixed-radix chains (divisibility matters even when the quotient changes at each level).
+
+A raw coefficient that is a positive multiple of several denominator tokens is not automatically splittable as one term: the input must genuinely permit these tokens to be selected and separately assigned. Arbitrary label compatibility, full tree realization, and arbitrary incomparable denominator prices are not covered by the sufficiency results.
+
+### Exact cut theorem, and maximum fill
+
+Write Btot=sum_t B_t, and at every scale j define
+```
+U_j = w_j sum_t floor(B_t/w_j),
+S_j = sum_(i<j) n_i w_i.
+```
+Then exact filling using any subset of the available tokens is possible **if and only if**
+```
+S_j >= Btot−U_j = sum_t (B_t mod w_j)     for all j=0,...,L.
+```
+The j=L cut checks total supply, while the other cuts check the pooled fine-denomination capacity needed to fill every target's small residues. In particular the variable-weight indivisibility failure from §72 is not a generic fractional-mass phenomenon on a divisible chain; these integer residue inequalities capture precisely the additional obstruction under complete compatibility.
+
+More strongly, the maximum total amount that can be filled without exceeding any individual demand is
+```
+A_max = min_(0<=j<=L) (U_j+S_j).
+```
+This is an exact min-cut-like formula for indivisible tokens, not a fractional flow value. The greedy construction processes denominations from largest to smallest and places as many fitting tokens as possible into residual target slots of the current size, choosing any target among those with remaining demand at least that size. To prove it, if A_(j+1) mass has already been placed using higher denominations, these are integer multiples of w_j. The number of residual w_j slots is exactly (U_j−A_(j+1))/w_j independently of which targets were chosen. Therefore the greedy cumulative mass A_j obeys
+```
+A_L=0, A_j=min(U_j, A_(j+1)+n_j w_j).
+```
+The recursion dominates the corresponding cumulative masses of every feasible partial assignment by downward induction; no other distribution can exceed the same capacity or available amount per scale. Its unrolling gives the formula for A_max, with the sentinel U_L=0. It attains Btot exactly iff every cut passes. Equivalently every group of larger coins contributes a multiple of w_j to each target, so its residue mod w_j must come from finer coins. This is the necessity side directly, and the greedy argument is sufficiency.
+
+If **every input token must be used**, an exact filling exists iff total supply equals Btot and the same cuts pass. Under equality any completion necessarily uses every positive token. The cuts can equivalently be written as large-denomination capacity inequalities
+```
+sum_(i>=j) n_i w_i <= U_j.
+```
+All are independent of the ordering of targets. For several disjoint fully compatible groups this theorem applies separately. For a general compatibility graph the cut conditions on any subtree or neighborhood remain necessary where supply is restricted, but sufficiency no longer follows; the simplest counterexample is two unit-demand targets and two unit tokens both allowed only at the first target.
+
+### Exact minimum scalar token-selection price by a bounded carry state
+
+Give each available token an additive scalar selection price (independent of which target receives it). For each denomination sort those prices, and let f_j(u) be the sum of the u cheapest prices for choosing u tokens. Define b_j as the **sum of the individual target digits** at level j,
+```
+b_j=sum_t ((floor(B_t/w_j)) mod r_j).
+```
+These are not the canonical digits of Btot; they may exceed r_j−1. If u_j tokens are selected at level j, exact placement of the selected counts is equivalent to the existence of nonnegative integer carries
+```
+c_0=0,
+u_j+c_j=b_j+r_j c_(j+1),   0<=u_j<=n_j,
+c_L=0.
+```
+Indeed c_j w_j is the cumulative surplus of selected finer mass over the sum of all individual finer digits. Nonnegativity is exactly the residue cut for the selected counts, divisibility follows from total exact equality and larger denominations being multiples of w_j, and c_L=0 is total equality. Conversely the recurrence telescopes to the cut system and total equality, hence descending greedy placement of the selected counts is valid. This avoids the fundamentally wrong simplification of using only the digits of the *sum* of targets, which allows forbidden carry transfers between already fixed target residues.
+
+The exact price DP starts at c_0=0 with cost0. At level j and state c, test u in 0..n_j; if c+u−b_j is nonnegative and divisible by r_j, update state c'=(c+u−b_j)/r_j at added price f_j(u). End at c_L=0, storing predecessor choices. A state carry is at most the total number N_raw of available tokens, since c'<= (c+u)/r_j and each carry consumes at least two units. Indeed even the sum of all used tokens so far bounds c. Thus the number of transitions is O(N_raw^2+L N_raw), plus sorting and digit extraction; memory O(N_raw) for costs or O(L N_raw) including reconstruction. The bit complexity is polynomial in the supplied integer/rational encodings, token list and chain length; no loop over the numerical Btot or finest denominator is necessary. The DP can minimize the number of raw selections by setting prices=1. A prescribed selected-token count can be incorporated as another bounded integer state, and mandatory tokens of a denomination can be enforced by adding their cost and reducing that denomination's optional selection menu. Multiple budget prices require the relevant Pareto states (not scalar optimization pretending to preserve all budgets).
+
+This exact pricing is for additive token-selection costs and complete compatibility. Edge-specific prices or simultaneous raw ideals in an actual positive tree generally break the separation; the output here is an assignment certificate in the declared reciprocal-token relaxation. For fixed target coefficients derived from §§71–72 or literal §§155–159, the residue cuts give necessary multi-target mass inequalities even before solving geometry if the available menu is a safe superset, and selected reciprocal raw tokens can be reconstructed when the abstract hypotheses actually apply. In particular the result is not an unrestricted formula for intrinsic integer complexity.
+
+### Independent replay
+
+[Exact replay](../../code/multi-target-divisible-token-carry-replay.cjs):1800 independent finite mixed or constant radix fixtures (1570 with genuinely mixed radix quotients), exact brute all-target allocations including optional and mandatory variants. Every residue-cut decision, maximum-fill comparison and scalar-price optimum matches;855 fixtures are exactly fillable,218 using every input token. A further100 examples with 200 radix levels and huge BigInt target values pass mandatory placement and cost reconstruction, verifying that the algorithm uses token/carry state rather than the numeric target range. Across the controls25,511 carry states are processed. The finite evidence checks the implementation; the cut and price proof is uniform. No fixed dyadic computation; D>=23 unchanged.
