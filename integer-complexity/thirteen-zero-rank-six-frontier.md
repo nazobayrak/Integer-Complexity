@@ -4676,3 +4676,47 @@ positive first-row orientation records  2
 Both first-row records are the same previously excluded §46 tuple after relabeling H: d=12,b=357211, u=(7,2,19,655), h=(2,1,3,6), y=(1,1,4,107). The second-row residual is −3795, exactly as in §46 and §110, irrespective of the two type orientations. Therefore no second row exists. Combined adapter reran depths7–32, including raw-origin equality and quadratic interval controls, and matched every count and both row records. All eight original slices completed, no pending rows.
 
 **Consequent closure of L5.** The five maximal L5 allocations from §108 are now excluded by §§108,110–113, with smaller allocations dominated by those caps/raw-mass menus. Together with §§105–107, at z15,d_+=7 every arity-four outer length except L3 with even size>=3 or L4 has been excluded. Binary and higher dimensions were already closed by §§103,109; (16,6) remains separate. The global D>=22 normalized improving-witness theorem is unchanged. This is not a claim about arbitrary intrinsic integer complexity or a fixed numerical target.
+
+
+## 114. Complete fifteen-zero arity-four L4 exclusion by high-band orientations (1 January 2027 UTC)
+
+**Bounds/cross-lane synthesis and existing-idea audit at `572cd6510f8eba8a466a68c5da4bc5a94d8badb7`.** Checked THEORY.md, both indexes, §§20,45–46,105,108–113 here, state §32 parity caps, saturated-forest §§64–68,86 and fixed-defect rank shells. Section46 closes L4 at z<=14; §113 supplies the exact conditional quadratic interval algorithm, but does not cover enlarged L4. Strict extension closes every maximal L4 allocation at z<=15, including the additional one-third outer complement family. [Independent exact replay](../code/rank22-four-factor-L4-replay.cjs), blob `159bb4f0052727c59f7df4766f3193ca633f2a9f`, uses the same proved interval recurrence but independently implements the cap/word enumeration.
+
+At L4 all four children active and odd, total child zero budget<=11. The maximal allocations are
+```
+A: O2,O2,O2,O5    B: O2,O2,O3,O4    C: O2,O3,O3,O3.
+```
+Every smaller allocation is covered by one of the three cap/raw-mass menus. The product caps are27097/59049,8575/19683,2401/6561, respectively. By the digit-complement identity (§46) the total reduced depth d is at least8 and at most231,204,189 respectively.
+
+Write c=a/3^d and b=3^d−a for the canonical reduced outer complement. Its digit mass is even and <=4, with nonzero terminal digit at depth d. Since c<=27097/59049, b/3^d>1/2. At d>=8 a two-token reduced complement has value <=1/3+3^-d<1/2; hence the mass is exactly4. If it has no third its value is <=2/9+2/27. If it has exactly one third and not two ninths, its value is <=1/3+1/9+2/27=14/27, also below the necessary lower bound 1−27097/59049. Thus either it has two first thirds or one third and two ninths. The precise possible numerators are
+```
+a=3^(d−1)−3^(d−j)−1, 2<=j<=d;
+a=4*3^(d−2)−1.
+```
+The second family has c>=4/9−3^-8, above the caps of B,C, so occurs only in A. No truncated depth or approximated comparison is involved.
+
+Every O2 or O3 factor is at least c divided by the other three caps, hence at least
+```
+(2/9−3^-8)/[(7/9)^2(79/81)] =1457/3871>145/399>29/81.
+```
+For raw-three this forces a first-third, and the earlier of the two other terms has depth<=3 (otherwise value<=1/3+2/81=29/81). The complete selected O2 list is therefore 1/3+3^-i+3^-h with 1<=i<=min(3,h), reduced and capped. For selected O3 use the exact residual origin menu of §112. In its j=1 raw-five family the scale r<=2 suffices, since r>=3 gives alpha<=1/3+4/243<145/399. The exact j>=2 catalogue (4/9+3^-j and11/27) is reused without relaxation. Scalar caps alone are retained on the final unselected factor.
+
+### High-band selection and exact residual search
+
+In A,B at least one of the first three children exceeds13/27, since
+```
+e3(13/27,13/27,13/27,79/81)=15548/19683<1.
+```
+Choose their largest normalized constant H (either O2 or O3) from the complete high list, then choose another O2, E. If both nonspecified O2s have the same type, orient the larger as E; otherwise leave the O3 residual in the exact origin menu. The residual of the first three has C<=H, and also C<=E if the last two have equal type and were oriented. In C the largest two exceed5/9 because e3(7/9,5/9,5/9,5/9)=650/729<1. At least three exceed13/27 because e3(7/9,7/9,13/27,13/27)=6188/6561<1. Orient all four in decreasing normalized value, trying every position of the single O2, select the first two from their respective high menus and impose the order on both residuals. Enforcing the third high bound where used is just a necessary condition; omitting it in the O2-last orientation conservatively enlarges that search.
+
+For each a first test high H divides a, choose coprime E dividing the remaining numerator within the exact depth sum, then compute product w of the two remaining normalized constants. The product cap, lower bound (1−EH V)/(EH+EV+HV), lower bound w/V, and required orientation give an exact sorted candidate interval for C, where V is the last menu cap. Apply §113's exact quadratic two-interval filter using EH(C+w/C)+(E+H)w>=1. All possible selected C values in their complete origin lists are tested in those intervals, then last numerator and depth are fixed by exact division. Only cap, mass, parity and ordering compatible last values remain; none do. All actual tuples admit one of the stipulated orientations, and all pruning is by proved necessary conditions.
+
+**Completed exact census** (complements, first dividing high visits, second dividing visits, nonempty initial intervals, eligible quadratic-slice tests, exact candidate divisors, last cap/order passes, coprime first-sum passes):
+```
+A, d=8..231: 26768,10965,3105,92,13249,3,0,0
+B, d=8..204: 20685,19243,5390,76,689,10,0,0
+C, d=8..189: 17745,20082,1435,8,8,2,0,0
+```
+Selected O2/O3 menu counts689/27253,608/21313,563/18328. Every disjoint depth slice completed, then all three entire depth ranges were rerun independently with the full-count assertions. Each replay additionally checks exact menu equality against direct raw origins through depth7 and matches its first nonempty quadratic intervals against direct scans. No cap pass, first row, pending geometry, or guarded state.
+
+Together with §§105–107,108,110–113, **all arity-four at (15,7) is excluded except L3 with even size >=3**. The binary and higher-dimensional branches are already exhausted by §§103,109. The (16,6) allocation remains independent. The global necessary normalized collision-rank bound D>=22 is unchanged. No intrinsic complexity claim or fixed dyadic target.
