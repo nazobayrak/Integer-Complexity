@@ -72,6 +72,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [All-unit tetranomial obstruction (§152)](integer-complexity/rank-seven-frontier-continuation.md#152-uniform-all-unit-tetranomial-obstruction-by-edge-stripes-and-finite-equality-atlas-1-january-2027-utc): integral ratio, exact top stripes and finite word-label equalities exclude every ternary all-unit tetranomial with opposing support ≤24.
 
 [Larger-factor fractional reserve (§153)](integer-complexity/rank-seven-frontier-continuation.md#153-larger-factor-fractional-reserve-and-sole-essential-edge-catalogue-1-january-2027-utc): the larger odd-prime nonbinomial factor has at least two positive fractional coefficients; a single-fraction sole-essential edge has a finite residual catalogue.
+[Universal singleton cuts and oriented fractional reserve (§154)](integer-complexity/rank-seven-frontier-continuation.md#154-universal-singleton-cuts-and-degree-oriented-fractional-reserve-in-the-exact-quotient-1-january-2027-utc): ordinal-sum cuts characterize weight-independent singleton fibers; compulsory raw prefix units and degree-oriented caps leave 45 shapes and 236 modes.
 
 | Question | Start with |
 |---|---|

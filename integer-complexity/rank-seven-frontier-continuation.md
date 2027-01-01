@@ -164,3 +164,43 @@ For p=3,M=24, the [exact replay](../code/larger-factor-fractional-reserve-replay
 ### Consequences for shape capacity
 
 The larger factor with n collected positions has at most n−3 unit coefficients, rather than n−1 (constant and two positive strict coefficients excluded). Apply this in both possible degree orientations to saturated §64's usual bound floor((mn+pq+1)/2), with raw-root concentration and collected-size caps. The same finite replay imports the exact §152 atlas, keeping a shape only if at least one orientation has relaxed maximum>44. This rules out the complete three-plus-five tuple `(())() + ((()()()))`, cap44 in both orientations. Five further tuples are proved to require B larger (four from3+5 and one from4+4), which are saved as orientation constraints for subsequent exact geometry. The proof lets the larger-side coefficient count be used independently of any guessed numerical degree ordering. Total remaining univariate shapes46, minimum modes237, and4,363 first-fractional branch obligations, all conservative. D>=23 unchanged. No unconditional integer complexity or fixed exponent claim.
+
+
+## 154. Universal singleton cuts and degree-oriented fractional reserve in the exact quotient (1 January 2027 UTC)
+
+**Bounds / existing-idea and proof-overlap audit at `ef6c1364890fb9795c562dc97b0e5777910f2b32`.** Read THEORY.md, both topical indexes, canonical asymptotic §§17.152,159,165,168 and §18.3, saturated forest §§53,64, previous frontier §§105,145–150, and continuation §§151–153. Read the exact dependencies [first-fractional reverse closure](../code/first-fractional-reverse-closure-replay.cjs), [strict-grid mirror and leaf deficit](../code/strict-grid-mirror-and-leaf-deficit-replay.cjs), [strict boundary subtree](../code/strict-boundary-subtree-replay.cjs), [chain-unit cap](../code/rank-seven-chain-unit-cap-replay.cjs) and [larger-factor reserve](../code/larger-factor-fractional-reserve-replay.cjs). The stem count in §18.3, raw common-root concentration, collected prefix closure (§147), full earliest-pair disjunction (§151) and shape-only degree cap (§153) are prior. **Strict extension:** characterize the labels universally immune to raw ideal collisions, extract compulsory raw units from the known collected-unit prefix, and apply the larger-side two-fraction reserve inside every exact partial quotient, rather than only at shape level.
+
+### Universal singleton cuts (arbitrary finite poset)
+
+Let P be a finite poset, J(P) its order ideals, and w all strictly positive real vertex weights. The weighted ideal sum of I is w(I). Then I is a singleton fiber **for every** positive assignment w if and only if I is comparable by inclusion with every ideal J. Equivalently, every vertex of I is below every vertex outside I (an ordinal-sum cut, with empty and full cuts included).
+
+Proof: comparable distinct ideals differ by nonempty positive weight and cannot collide. Conversely if J is incomparable with I, both X=I\\J and Y=J\\I are nonempty. Assign weight |Y| on X, |X| on Y, and 1 elsewhere; then w(I)=w(J). For the cut equivalence, if x in I and y outside I with x not <=y, the principal ideal down(y) contains y but not x, so is incomparable. Conversely if all inside vertices lie below every outside vertex, any ideal containing an outside vertex contains I, and all others are subsets of I. The positive integer counterassignment works without any magnitude bound; this is a characterization of universal singleton support, not of singleton support for a particular quotient.
+
+For a positive rooted forest the nontrivial cuts are initial segments of its common unary stem, including the first branching vertex if there is one (or the entire chain if it never branches). A forest with multiple roots has no nontrivial cuts. This refines the §18.3 unary-stem ideal count with a converse about weight-independent collision exclusion.
+
+In the canonical reciprocal almost-unit pair, every occupied reverse position strictly before the shared first fractional deficit has collected coefficient exactly one (§147). Whenever such a position is supplied by an ordinal-sum cut, its **raw** coefficient must be one, regardless of any unmodeled further weight identifications. Therefore every exact candidate raw unit mask must contain these compulsory cuts; for the complementary factor every relaxed eligible-unit superset must also contain them. A general incomparable label is not compulsory merely because its partial quotient currently has multiplicity one.
+
+### Degree-dependent exact cap
+
+As in §147, retain original positive weight coordinates after imposing all mandatory equations by fraction-free projection. Every coordinatewise nonnegative nonzero degree difference certifies its sign on the positive cone. If the projected leading difference is identically zero, the canonical nonbinomial pair is impossible by §105; otherwise retain both signs when undetermined, intersecting with §153's shape-level possible orientations. This is a necessary sign screen, not a claim that every remaining orientation has positive solutions.
+
+Write M_A,M_B for raw ideal counts and m,n for actual collected support sizes. Let a be the size of an exact candidate raw unit mask of A, b an upper bound on B's compatible raw units. Each raw unit occupies its own actual collected position by positivity. Under the orientation A larger, §153 implies a<=m−3 and the collected unit caps are
+```
+p <= min(m−3, a+M_A−m),
+q <= min(n−1, b+M_B−n).
+```
+For B larger swap roles and truncate b at n−3. Together with the singleton-product count of §145 and the two collected-support bounds of saturated §53, these are valid under further collisions. A known compulsory raw unit outside a selected mask or allowed superset excludes that branch. If the larger factor has an upper bound smaller than four collected positions it is impossible. If a (or B's compulsory unit count) exceeds the larger-side support bound minus three it is impossible.
+
+For implementation m<=m_max and n<=n_max are the §147 prefix-deficient support caps. Evaluate the collected bounds at these maxima: mn+p(m)q(n) is nondecreasing in each support size since the cap min(m−j,a+M_A−m) falls by at most one per unit increase, while q<=n; likewise mn−max(m,n)+1 is nondecreasing. For B larger the truncated raw cap min(b,n−3) is nondecreasing, so using its value at n_max is conservative. The raw-singleton bound uses only an upper bound on compatible raw unit pairs. Maximize the minimum over all retained orientations and unit masks. No unproved simultaneous attainment of relaxed caps is used.
+
+### Exact finite replay
+
+[Replay](../code/rank-seven-oriented-reserve-replay.cjs) starts from §153's full retained branch atlas, including its shape orientations, preserves the chain-three raw cap, and re-enumerates **every** earliest-pair alternative until a compatible relaxation is found. A previous stored pair witness is not assumed unique. The optional reserve parameters leave the historical §147 default output identical. Weight sums, projection products and balanced-radix label bounds are checked for safe integer arithmetic; composite label encodings use BigInt.
+
+| partition | shapes | minimum modes | first-fractional obligations | strict group branches | subtree branches |
+|---|---:|---:|---:|---:|---:|
+| 3+5 | 27 | 131 | 2552 | 3107 | 21728 |
+| 4+4 | 18 | 105 | 1793 | 2136 | 6548 |
+| total |45|236|4345|5243|28276|
+
+From29,642 prior subtree-collision branches,1366 are eliminated;111,729 alternative-pair tests (83,453 failures) suffice to cover all necessary disjunctions, with2,484 branches requiring no extra pair. The entire removed shape is `((()()))+(()())()`. Independent controls enumerate all increasing-parent forests on1–6 vertices (873), testing19,688 ideals:1,945 ordinal-sum cuts match universal singleton status and17,743 explicit positive integer collision witnesses cover every other ideal. This general poset lemma is proven directly, not inferred from the controls. Rank-seven univariate obligations decrease from46 shapes,237 modes,4363 first-fractional branches to45,236,4345 respectively. The D>=23 and d_+>=7 bounds remain unchanged; no fixed-exponent or unconditional intrinsic-complexity conclusion.

@@ -5,7 +5,8 @@ const pop=m=>{let c=0;while(m){m&=m-1;c++}return c},roots=p=>p.reduce((z,x,i)=>z
 const ideals=p=>Array.from({length:1<<p.length},(_,m)=>m).filter(m=>p.every((v,i)=>v<0||!(m>>i&1)||(m>>v&1)));
 const omit=p=>{let top=(1<<p.length)-1;return ideals(p).map(m=>top^m).filter(Boolean)};
 const closed=U=>{let S=new Set(U);for(let a of U)for(let b of U)if(!S.has(a&b)||!S.has(a|b))return false;return true};
-const plus=(a,b)=>a.map((x,i)=>x+b[i]),minus=(a,b)=>a.map((x,i)=>x-b[i]);
+const checked=x=>{if(!Number.isSafeInteger(x))throw Error('unsafe weight sum');return x};
+const plus=(a,b)=>a.map((x,i)=>checked(x+b[i])),minus=(a,b)=>a.map((x,i)=>checked(x-b[i]));
 let stats={inputShapes:0,inputModes:0,inputBranches:0,fractionBranches:0,signReject:0,zeroReject:0,minimumReject:0,pairedReject:0,capReject:0,unitReject:0,prefixOnlyReject:0,prefixDeficientChecks:0,closureRows:0,closureBranches:0,closureReject:0,closurePosReject:0,closureCapReject:0,prefixUnitForbid:0,extraPrefixLabels:0,rawVisits:0,rawMasks:0,retainedBranches:0};
 function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps={}){
  const a=A.length,b=B.length,dim=a+b+1,z=Array(dim).fill(0),basis=i=>z.map((_,j)=>i===j?1:0);
@@ -15,7 +16,7 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
  let s=wa[Array.from({length:a},(_,i)=>i).find(i=>R>>i&1)];
  let deltaA=sum(wa,U),deltaB=sum(wb,V),row=minus(deltaA,deltaB);
  if(row.some(x=>x)&&(!row.some(x=>x>0)||!row.some(x=>x<0))){stats.signReject++;return 0;}
- function project(row){let pivot=row.findIndex(x=>x!==0);if(pivot<0)return; if(row[pivot]<0)row=row.map(x=>-x);let proj=w=>w.map((x,i)=>row[pivot]*x-w[pivot]*row[i]);wa=wa.map(proj);wb=wb.map(proj);s=proj(s);deltaA=proj(deltaA);}
+ function project(row){let pivot=row.findIndex(x=>x!==0);if(pivot<0)return; if(row[pivot]<0)row=row.map(x=>-x);let proj=w=>w.map((x,i)=>{let a=row[pivot]*x,b=w[pivot]*row[i],v=a-b;if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||!Number.isSafeInteger(v))throw Error('unsafe projection');return v;});wa=wa.map(proj);wb=wb.map(proj);s=proj(s);deltaA=proj(deltaA);}
  project(row);
  for(let r of more){let W=r.side==='A'?wa:wb,extra=minus(sum(W,r.m),sum(W,r.n));if(extra.some(x=>x)&&(!extra.some(x=>x>0)||!extra.some(x=>x<0))){stats.signReject++;return 0;}project(extra);}
  let ia=ideals(A),ib=ideals(B),ta=ia.length-1,tb=ib.length-1;
@@ -28,7 +29,7 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
  for(;;){
    if([...wa,...wb].some(w=>!w.some(x=>x>0))){stats.closurePosReject++;return 0;}
    if(A.some((par,i)=>par<0&&!(R>>i&1)&&!minus(wa[i],s).some(x=>x>0))||B.some((par,i)=>par<0&&!(S>>i&1)&&!minus(wb[i],s).some(x=>x>0))){stats.closurePosReject++;return 0;}
-   let bound=Math.max(...z.map((_,i)=>[...wa,...wb].reduce((t,w)=>t+Math.abs(w[i]),0)),1),base=BigInt(2*bound+1);
+   let bound=Math.max(...z.map((_,i)=>[...wa,...wb].reduce((t,w)=>t+Math.abs(w[i]),0)),1);if(!Number.isSafeInteger(2*bound+1))throw Error('unsafe label bound');let base=BigInt(2*bound+1);
    enc=w=>w.reduce((v,x)=>v*base+BigInt(x),0n);
    d=enc(deltaA);m=enc(s);
    if(d===0n||m===0n){stats.zeroReject++;return 0}
@@ -48,6 +49,11 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
  if(closure)stats.closureBranches++;
  for(let r of ineq){let W=r.side==='A'?wa:wb,df=minus(sum(W,r.n),sum(W,r.m));if(df.every(x=>x<=0)&&(r.strict||df.some(x=>x<0))){stats.closurePosReject++;return 0;}}
  if(LA.slice(1).includes(0n)||LB.slice(1).includes(0n)){stats.zeroReject++;return 0}
+ // Optional §154 degree orientation and compulsory raw prefix units.
+ let sides=caps.sides??['A','B'];
+ if(caps.reserve){let diff=minus(sum(wa,(1<<a)-1),sum(wb,(1<<b)-1));if(diff.every(x=>x===0))return 0;if(diff.every(x=>x>=0))sides=sides.filter(s=>s==='A');if(diff.every(x=>x<=0))sides=sides.filter(s=>s==='B');if(!sides.length)return 0;}
+ const mandatory=(I,P)=>caps.reserve?P.filter(i=>I.every(v=>(v&I[i])===v||(v&I[i])===I[i])):[];
+ const mustA=mandatory(ia,prefA),mustB=mandatory(ib,prefB);
  let defA=LA.slice(0,-1).map(x=>topA-x),defB=LB.slice(0,-1).map(x=>topB-x),setB=new Set(defB);
  if(defA.some(x=>setB.has(d-x))){stats.pairedReject++;return 0}
  let F=new Map,uniqA=new Map,uniqB=new Map;for(let i=0;i<LA.length;i++)for(let j=0;j<LB.length;j++){let k=LA[i]+LB[j];F.set(k,(F.get(k)||0)+1);if(!uniqA.has(k))uniqA.set(k,i);else if(uniqA.get(k)!==i)uniqA.set(k,-1);if(!uniqB.has(k))uniqB.set(k,j);else if(uniqB.get(k)!==j)uniqB.set(k,-1);stats.rawVisits++}
@@ -65,14 +71,19 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
    let optional=eligibleA.filter(i=>i!==ta&&(ia[i]>>r&1)&&good[i][tb]);
    for(let k=0;k<1<<optional.length;k++){
      let is=[ta,...optional.filter((_,j)=>k>>j&1)],key=is.slice().sort((x,y)=>x-y).join(',');if(caps.A!==undefined&&is.length>caps.A)continue;
+     if(mustA.some(i=>!is.includes(i)))continue;
      if(seen.has(key))continue;seen.add(key);if(!closed(is.map(i=>ia[i])))continue;stats.rawMasks++;
      let allowed=eligibleB.filter(j=>is.every(i=>good[i][j]));if(!allowed.includes(tb))continue;
      let defA=preA.filter(i=>!is.includes(i)).length,ma=ca.size-Math.ceil(defA/2);stats.prefixDeficientChecks+=defA;
-     for(let q=0;q<b;q++)if(B[q]<0){let Bs=allowed.filter(j=>ib[j]>>q&1),ub=Bs.length;if(!ub)continue;
+     for(let q=0;q<b;q++)if(B[q]<0){let Bs=allowed.filter(j=>ib[j]>>q&1),ub=Bs.length;if(!ub||mustB.some(i=>!Bs.includes(i)))continue;
        let defB=preB.filter(j=>!Bs.includes(j)).length,mb=cb.size-Math.ceil(defB/2);stats.prefixDeficientChecks+=defB;
-       let pa=Math.min(ma-1,is.length+ia.length-ma),pb=Math.min(mb-1,ub+ib.length-mb);
-       let c1=N-Math.ceil((single-1-is.length*ub)/2),c2=Math.min(Math.floor((ma*mb+pa*pb+1)/2),ma*mb-Math.max(ma,mb)+1);
-       best=Math.max(best,is.length*ub);capBest=Math.max(capBest,Math.min(c1,c2));
+       for(let side of (caps.reserve?sides:[null])){
+       if(caps.reserve&&(side==='A'?(ma<4||is.length>ma-3):(mb<4||mustB.length>mb-3)))continue;
+       let uB=side==='B'?Math.min(ub,mb-3):ub;
+       let pa=Math.min(ma-(side==='A'?3:1),is.length+ia.length-ma),pb=Math.min(mb-(side==='B'?3:1),uB+ib.length-mb);
+       let c1=N-Math.ceil((single-1-is.length*uB)/2),c2=Math.min(Math.floor((ma*mb+pa*pb+1)/2),ma*mb-Math.max(ma,mb)+1);
+       best=Math.max(best,is.length*uB);capBest=Math.max(capBest,Math.min(c1,c2));
+       }
      }
    }
  }
