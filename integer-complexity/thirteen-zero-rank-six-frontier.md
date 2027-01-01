@@ -3484,3 +3484,24 @@ E3/O4/O5: 2725,1924,681,355,16,16,1,0,12221086,468467
 High d>=52 complements5440,1120,1362 respectively all treated by direct division; no prime test. Selected menu counts (O2,E3)=(300,16040), (O3,E3)=(3168,6963), (E3,O4)=(9202,403890). The one positive first row of the last group fails its second coefficient equation. No second row survives in any group.
 
 Thus all E3 maximal allocations are closed. The four remaining active L3 groups at fifteen zeros are **E4/O2/O6, E4/O3/O5, E4/O4/O4, E5/O2/O5**, plus binary L>=2, all in the sole rank21 allocation (15,6). Necessary D>=21 unchanged; no unrestricted intrinsic equality.
+
+## 65. Complete fifteen-zero L3 E4 maximal allocations via the six-token even catalogue (1 January 2027 UTC)
+
+**Swarm and bounds synthesis / existing-idea audit at `4bd5c1ae7a85d862eeb722c2d3420767f403fc77` and replay `f1f388671b0a0645c811adaea1936c527e1ca1a6`.** Checked all20 existing project records (19 ordinary, one Work, zero supported sends), THEORY.md, both indexes, §§1–64 here, state §§32–36. Section26's E4 scalar shape is prior; §§58–64 supply exact depth-conditioned and double-indexed reconstruction. The strict extension uses a monotone six-token generation cutoff and closes all three fifteen-zero E4 groups. [Replay](../code/rank21-fifteen-zero-l3-e4-complete.cjs), blob `6ac3d2fd241cb50f45b026abd19ade4207e702e5`. No fixed target.
+
+In the L3 model every selected nonpure strict constant exceeds1/3. E4 canonical mass2/4 is generated completely by descending canonical digit recursion in its exact depth-specific interval. E4 canonical mass6 requires raw6 carry-free (even budget4 raw cap6). The only such raw shape is an added root over the odd-three raw-five fork, so after aggregating reciprocal scales the necessary form is
+```
+3^-j + 3^-l + 3^-r*(1+3^-g)*(1+3^-p),
+1<=j<=l, r>=2, 0<=g<=p .
+```
+If both primitives are at depths>=2 and r>=3, the carry-free four-token product is at most2/27+2/81=8/81. Adding at most2/9 yields26/81<1/3. Hence **j1 or r2** exhausts the raw6 shape. No omitted carries, because actual canonical mass6 equals raw cap6. For fixed j,l,r the value maximum is attained at g=p=0, with smallest raw depth h0=max(l,r). Use §58 type-minimum depth interval, strengthened by product c>=80/243. If no compatible type exists at h0, or the maximum is below its lower bound, omit the entire shape branch. That lower bound is nondecreasing with h; increasing g while p>=g, or increasing p at fixed g, decreases the value and cannot decrease h. Therefore the two nested loops can stop at their first failure of the exact lower bound. This gives a safe symbolic menu generation speed-up, not a computational or guessed shape cutoff.
+
+For E4/O2/O6 and E4/O3/O5 select O2/O3 first (the §63 sparse first-third/raw-five families) and E4 second, with original type roles reordered odd1/even/odd2. For E4/O4/O4 select E4 first and O4 second, with O4's complete canonical/raw7/raw9 families and monotone depth rule from §60. Selected depth horizons169,163,145 from largest actual d172,166,148 reserve remaining minimum depths (safe extra when two odd partners require at least4). All resulting words checked exact reduced numerator, mass, value and type; subsequent first/second complement-specific divisor intervals as §§53,57. No integer factoring or guarded primality on any new high state.
+
+Exact counts (complements, first divisor hits, conditioned cap, strict quotients, exact type cap, E2, first, second, indexed second trials, indexed first trials):
+```
+E4/O2/O6: 5130,129,109,22,0,0,0,0,2511934,13620
+E4/O3/O5: 2214,112,95,27,0,0,0,0,1550299,29793
+E4/O4/O4: 3090,2993,1067,380,7,7,0,0,17863970,7795320
+```
+High d>=52 visits3814,898,1727 all included. Candidate menus respectively O2=442/E4=436059, O3=5206/E4=154228, E4=208979/O4=677876; exact state-ordering and all caps audited. No positive first row survives in any group. Thus every E4 maximal allocation is closed, leaving **only E5/O2/O5 among all active L3 triples** at fifteen zeros. Binary L>=2 remains in the sole rank21 allocation (15,6). Necessary D>=21 unchanged; no unrestricted intrinsic assertion.
