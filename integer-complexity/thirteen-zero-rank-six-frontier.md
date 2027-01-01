@@ -3605,3 +3605,44 @@ All have positive s,2s,t,s+t entries and a strictly subunit overlap in each fact
 58319:10/8 regions,51/15 events
 ```
 Total45 exact regions,162 coefficient-event steps, zero surviving or truncated regions. All residual pure binary profiles therefore closed at seven positive vertices. At the sole rank21 allocation (15,6), **only fully active binary branches L>=2 remain**. Necessary rank D>=21 unchanged, no unrestricted intrinsic complexity bound.
+
+## 68. Complete fifteen-zero active binary outer lengths eight and longer (1 January 2027 UTC)
+
+**Literature synthesis / existing-idea audit at `9de35d98d26825b078837ce89ea4cc64a544e12e`, replay `ac615917c88be931b430ac4b1ba9874dde8e5472`.** Checked THEORY.md, both indexes, §§1–67 here, state/feasibility §§32–36. Section27 closes corresponding fourteen-zero binary lengths; §67 closes pure modes at fifteen zeros. [Coven–Meyerowitz, Tiling the integers with translates of one finite set](https://arxiv.org/abs/math/9802122) concerns disjoint mask-polynomial support tilings; our rational-coefficient almost-unit products need the exact coefficient equations and cannot be treated as those integer tilings until binomial-removal conditions are separately proved. The strict extension closes all-active outer L>=8 at fifteen zeros by direct sparse selected-factor indexed division, no integer factoring. [Replay](../code/rank21-fifteen-zero-binary-l8-l11.cjs), blob `2bcf9c33680e40cfb0af965a183c9441e826064e`. No fixed-target computation.
+
+Active budget15−L gives maximal allocations:
+```
+L11 E1/O3; L10 O2/O3;
+L9 E1/O5, E3/O3, E4/O2;
+L8 O2/O5, O3/O4.
+```
+L>=12 falls below the active parity minimum. Use exact canonical cap pairs (greedy and refined tree-cap intersection) and binary first-sum alpha+beta>=1, so c∈[min(A(1−A),B(1−B)),AB]. Product digit identity gives d<=floor((mn+L−1)/2). The complete unique interval complement counts for L11,10,9,8 are2931,20905,118138,478282 respectively before exact divisor/row filtering. These are scalar cap relaxations.
+
+Select the small E1/O2/O3 factor in each group (O2 or O3 in E4/O2 or E3/O3). All selected canonical E1 mass2 and O2/O3 mass3 words can safely be generated with a token at depth1..4: the smallest lower bound from alpha>=1−B is2/81 (O5 cap79/81), exceeding the no-depth<=4 canonical two/three-token maxima2/243 and7/729. For selected O3 mass5, the raw-five carry-free shape 3^-j+3^-r(1+3^-g)(1+3^-l) has j<=3 or r<=3, since j>=4,r>=4 gives <=5/81 <2/27, the smallest lower value of selected O3 in these groups (O4 cap25/27). Depth-specific type bounds from §58 and exact complement-specific first-index interval
+```
+max(c/B,1−B)<=alpha<=A
+```
+permit direct division only at sorted candidate numerators in the interval. Recover last numerator and depth, actual canonical masses and value caps, parity, coprimality, first-sum and unique bounded first/second rows. All depths<=29, so pure divisor tests use exact representable integer binary64; products and coefficient rows BigInt. No probable primes.
+
+Executed group counts: outer/size allocation; depth cap; complement, exact divisor hits, strict coprime quotient, exact type cap, first, second, indexed divisor trials; stored sparse menu size:
+```
+11:1,3 ; 10 ; 2931,3483,1716,241,210,107,4450 ; 7
+10:2,3 ; 12 ; 20905,8860,7596,778,105,44,234175 ; 38
+9:1,5 ; 21 ; 73206,88143,44590,9148,7087,3272,136285 ; 21
+9:3,3 ; 14 ; 58859,35050,31060,1452,231,113,5013552 ; 629
+9:4,2 ; 13 ; 57817,29404,25664,3132,430,166,1326456 ; 133
+8:2,5 ; 29 ; 466338,140533,120662,15259,2311,755,8482849 ; 195
+8:3,4 ; 26 ; 176419,83964,73375,3587,461,175,11618530 ; 1173
+```
+All active size dominations covered; group complements overlap.
+
+### Remaining coefficient rows and renewal proof
+
+Use complete prior depth classes h1 with opposing depth<=15, h2 with opposing<=6, equal-depth unit condition, canonical symmetric h3/k4 with u+v81 and h4/k5 with sum243. Those are prior universal denominator classes in §27 and canonical §§17.13,16,20,26,148, including direct binomial replacement when applicable. For residual rows, if the nonlattice alternate at R−6xy is empty use unique forced lattice recurrence; if not, test arbitrary-support third row R−3(xY+yX+mxy) and sharper first-nonmultiple overlap §8, then lattice recurrence if the overlap row is impossible. Counts over all generated second visits:
+```
+L11: prior105, equal1, lattice1.
+L10: prior14, equal2, lattice28.
+L9: prior3033, equal31, symmetric10, lattice460, third-row16, gap1.
+L8: prior62, equal13, lattice837, third-row17, gap1.
+```
+No remaining nonlattice state, no truncation. The two lattice renewal gaps are (L9,h,k,u,v)=(9,3,6,2,679) and (8,3,6,7,589). Their first rows (9,225) and (9,180) respectively, second (0,243), third (0,0), fourth zero cross. In both, A's only positive position in the prefix is monic s, B endpoint monic at2s, and alternate R−6xy empty. As §67, a later first position T would force first row and impossible s+T residual, so the factor is binomial, directly replaceable since z15>=r7. Thus no renewal omitted. All L>=8 active binary modes are excluded at fifteen zeros, independent of positive rank except the weak-budget binomial replacement. With §67, remaining at sole rank21 allocation (15,6) only active binary lengths **L2–7**. Necessary D>=21 unchanged. No unrestricted intrinsic complexity bound.
