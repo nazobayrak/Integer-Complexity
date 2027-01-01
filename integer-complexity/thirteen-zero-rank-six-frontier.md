@@ -2163,3 +2163,57 @@ states       depths/lookups      congruence hits      strict quotient      cap/s
 6560            291550                 1123                1071                0
 ```
 No remaining first-row state. This closes all O3/O7 including its canonical mass3 part via §30. Only O4/O6 and O5/O5 remain in L4, and L2/L3 remain as before. Necessary D>=20 unchanged. The anchored residue join is reusable for other arities and radices; it does not resolve unrestricted integer factorization or supply an intrinsic complexity bound.
+
+
+## 32. Complete four-length odd-four/odd-six closure via raw-shape and anchored complement joins (1 January 2027 UTC)
+
+**Literal-one synthesis / existing-idea audit at `bacfdcf35c79087dab83177e2b606094e17295b4`.** Checked THEORY.md, both topical indexes, §§1–31 here, saturated forest §§71,80–81, state/feasibility §§32–36 and asymptotic §§17.140–148,159,165. The canonical O4/O6 mass caps and three-factor L4 census of §24 are prior. Section31's anchored residue joins are reused, not relabelled as new. The strict extension closes all binary O4/O6 allocations at fourteen zeros and positive rank six. No fixed numerical target solving.
+
+As in §§30–31, either factor of canonical mass3 is already excluded by §30: every canonical odd mass3 has value<=7/9, and the companion O4/O6 menus are pointwise bounded by O8. Thus both masses>=5, both depths>=3. Use O4 canonical masses 5,7,9 with caps25/27,19/27,323/729; O6 table
+```
+m<=11:2173/2187; <=19:79/81; 21:59/81; 23:11/27;
+25:31/81; 27,29:30/81; 31:29/81; 33:28/81.
+```
+These are prior §§23,27. For O4 mass M, d<=floor((33M+3)/2), with sharper restrictions below. At depth d, m0=max(5, smallest odd integer >=(2d-3)/M), require m0<=min(33,2k-1) where k=d-h. Always alpha+beta>=1 and alpha>c>=2/9-3^-d. For each selected u,h, set cap=O6cap(m0) and bmin=3^d-floor(u*3^k*cap).
+
+### Raw-nine star (canonical mass7 or9)
+
+Actual raw nine O4 has j outer primitive and three two-token factors, with normalized value 3^-j+3^-r prod(1+3^-g_i), r>=3, sorted gaps >=0. At canonical mass7 or9 this has at most one carry. State §§34–35 gives alpha<=323/729 including one carry, and the product alone <=80/729. First-sum therefore beta>=406/729, which forces O6 mass<=21. Hence d<=75 (M7) or96 (M9); k>=(m0+1)/2 forces h<=64 or85 respectively. Since d>=7 here, j>=2 would give alpha<=161/729<2/9-3^-d, impossible. Thus j=1. Also b/3^d>=1-323/729>5/9+3^-d and complement mass4 with two thirds forced. Use the exact single-token residue join b=2*3^(d-1)+3^i+1. With one carry raw deepest depth H<=h+1<=86. Enumerate r>=3,g<=l<=p, H=r+g+l+p<=86; compute exact u/H grid, reduce by 3 powers, retain mass7/9, depth and cap. Deduplicate. Exact replay:
+```
+shapes 397425; reduced unique selected states 374052 (M7 870, M9 373182);
+eligible depths 7175467; congruence hits44; strict coprime quotients42;
+residual cap4; first-sum4; positive first row1; second row0.
+```
+
+### Raw-seven, canonical mass7
+
+The only other way to realize O4 mass7 is raw-seven, carry-free root with child partition(1,2). Its form (prior §24)
+```
+alpha=3^-j+3^-r(1+3^-g+3^-l)(1+3^-p), r>=2,0<=g<=l,p>=0.
+```
+No carry means product mass6 and digits<=2. If j>=2,r>=3, greedy product cap gives alpha<=1/9+2/27+2/81+2/243=53/243<2/9-3^-d; so j=1 or r=2. For d<=75, h<=64 by mass condition. At d>=76, m0>=23, beta<=11/27, alpha>=16/27; no-carry product cap at r2 is 26/81, so j>=2 impossible, and r>=3 also impossible. Thus j1,r2, h<=100, d<=117. Generate both complete low families plus high j1,r2, filter canonical mass7/value cap and deduplicate. For any such pair b/3^d>1-19/27=8/27; it must have a first third. If mass2, b=3^(d-1)+1, otherwise mass4 with first third (31's two-token join). When bmin>3^(d-1)+2*3^(d-2)+1, two first thirds forced, so use single-token join. Each surviving quotient must be coprime, strict subunit, actual odd mass>=m0 and cap, then first sum and coefficient rows.
+```
+shapes 3639201; unique reduced states970529; eligible depths13722061;
+one-token lookups13525526; two-token last exponent lookups10212644;
+candidate complement hits1384; strict quotients792; cap/sum67; first12; second4.
+```
+Four second rows (h,k;u,v): (4,14;53,4057669), (4,15;53,13807315), (4,17;53,109637281), (5,12;155,462487). Every alternate L(R-6xy) empty; every forced lattice recurrence has a positive-cross impossible row. No gap states.
+
+### Remaining O4 mass5
+
+For d<=54, h<=43. Since alpha>2/9-3^-d>=17/81, the selected canonical word of five tokens has either a first third or two ninths: if no first third and at most one ninth, greedy maximum is 1/9+2/27+2/81=17/81. Enumerate sorted depths (1,i,j,l,h) or(2,2,j,l,h). For d>=55, m0>=23 and alpha>=16/27. This requires either two thirds, depths(1,1,i,j,h), or one third, two ninths and at least one depth3 token (1,2,2,3,h); h<=67. These necessary lists are independent of any realizability or raw price assumptions. Generate and deduplicate, checking canonical mass5 and cap25/27. For b no first-third, b/3^d<=8/27, so alpha*beta>=19/27 and beta>=(19/27)/(25/27)=19/25. O6 mass<=19, hence d<=49. Thus allow no-first-third complement only for d<=49 and bmin<=8*3^(d-3); it is b=1+3^i (mass2), or 1+3^i+3^j+3^l, 0<=i<=j<=l<=d-2 and canonical multiplicities. The latter uses §31's two-token residue buckets and one last-token lookup, with sorted split and exact radix multiplicity. Other complements use the same anchored joins as raw-seven. Exact replay:
+```
+reduced states209605; eligible depths2749310; single-token lookups2538641;
+two-token last exponent lookups9013429; no-first-third eligible depths12965;
+three-token last exponent lookups466866; candidate hits8143; strict quotient7059;
+cap/sum737; first235; second77.
+```
+Three equal-depth cases excluded by the common leading endpoint;54 empty-alternate lattice failures;20 initially nonlattice. Refined §8 overlap forces 15 more lattice failures. Arbitrary-support third-row residual test excludes3 of the remaining5, leaving exactly
+```
+h,k  u,v         first    second    s+t
+3,14 25,4400069  9,137844 7,340978  5,544112
+5,11 199,138869  72,21861 45,16974  18,12087
+```
+All four mandatory pretop s,2s,t,s+t slots are positive on both sides and overlap nonunit, hence each has >=3 positive vertices. At r=7 the partition is3+4. A-side scaled LSM u*gap-3*first^2 is respectively -118 and -11970, so A cannot be the three-vertex factor by §80. B has three vertices hence degB<=3s+t. Both ratios h/k<1/2 contradict degA>s+t and degA=(h/k)degB. All residuals close. None of the arithmetic tests requires factoring a large numerator or a guessed polynomial factorization.
+
+**Frontier.** L4 O4/O6 completely gone (including O4 mass3 via §30), leaving only O5/O5 at L4. Binary L2,L3 still open; global D>=20 unchanged. The raw-nine/one-carry common residue sieve and high-depth raw-seven shape classification are reusable.
