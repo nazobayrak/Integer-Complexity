@@ -5875,3 +5875,45 @@ For a p-unit binomial in the final j=J row, the monic term l=0 implies v(-u^(-1)
 For a rank-seven univariate 2+6 binary shape, condition on the smaller chain-root coefficient being unit and the degree ratio integral. The two-antichain case is independently excluded by §130. E=2 is the already replaceable three-term progression case. An opposing six-vertex antichain is removed by §126's mirror interval result; any non-antichain six-vertex forest has at most3*2^4=48 raw ideals. At p=3, J is divisible by3, E>=3, so 1+2J<=48 gives J<=23. Thus h<=2; for h=2, J=9 or18 and v_3(J)=2, so E<=3, necessarily E=3 and primitive (s,e)=(1,3) or (2,3). This narrows the conditional h=2 integer-ratio lane to four combinations, while h=1, noninteger ratios and subunit first coefficients remain open. D>=23 and positive rank>=7 are unchanged. No unrestricted intrinsic complexity claim.
 
 **Exact controls.** 1,000 general scaled generator fixtures (the algebraic inverse test requires only p-divisibility) give9,885 exact nonzero shortest-residue digits and1,857 cancellations.5,472 unit trinomial inverse fixtures through p=2,3,5,h<=4,k<=24 yield138,376 exact valuation/digit checks,2,056 forbidden strip events,2,850 integer-ratio cases (2,299 mandatory missing tails already nonzero),84 higher-divisibility contradictions and5,472 forced-support count checks.1,728 ternary support bound checks include the E>=3 criterion (in particular when J is divisible by3). These are tests of algebraic restrictions, not assertions that output polynomials realize almost-unit products. No fixed target.
+
+
+## 137. Strict Newton gap trinomial strip and complementary integer-scale congruence (1 January 2027 UTC)
+
+**Bounds / cross-lane synthesis and existing-idea audit at 5fc2f2a73810321d254569f69f6c66afce7cd6e9.** Checked current THEORY.md, both indexes, saturated forest §§53,61–65, canonical asymptotic §§17.152–165,168, this packet §§124–136, state §§63,66–67, and signed tropical/first-gap replay dependencies. Prior §136 treats unit first coefficient through fixed-price shortest words; §17.165 gives the inverse and shared min-plus price. Strict extension to a subunit first coefficient with strictly positive Newton gap: weighted shortest-word strip, exact top and penultimate inverse residues and an opposing congruence for the integer degree ratio. Conditions explicitly exclude the zero Newton-gap case; no fixed numerical target. [Exact replay](../code/strict-gap-trinomial-scale-replay.cjs).
+
+### Weighted strip with a strict Newton gap
+
+Let A=alpha+x X^s+X^e with 0<s<e, alpha=u/p^h reduced and x=w/p^(h−ell) in reduced form (or x=1 when ell=h,w=1), w prime to p, 1<=ell<=h. Thus F=p^h A has scaled positive entries p^ell w and p^h. Write B constant v/p^k and G=p^k B as before. Put g=gcd(s,e), E=e/g,S=s/g,Delta=E−S. The canonical Newton line gives ell E>=h S. Assume the **strict integer gap** d=ell E−h S>0.
+
+As in §136 each monoid position has a unique shortest-length pair y=je−l(e−s), 0<=l<=min(j,E−1). The other representations replace (j,l) by (j+m Delta,l+m E), m>=1 whenever valid. Their scaled inverse prices are
+
+    W=hj−(h−ell)l,
+    W_m=W+m d.
+
+Thus the shortest length also uniquely minimizes price under the strict gap. There are binom(j,l) optimal ordered words. With lambda=v_p binom(j,l), if lambda<d and W+lambda<h+k, every longer word is strictly higher valuation and the shortest contribution determines the residue exactly. Specifically the scaled G valuation is W+lambda and leading digit v(-u^(-1))^j w^l binom(j,l)/p^lambda mod p. Any such value >k is forbidden, =k must be a unit-normalized coefficient, and <k forces a positive B term.
+
+The weighted strip count in §136 therefore extends: every j<=floor(k/h) and p-unit binomial with l<E forces a position, since W<=hj<=k. It can force additional levels j>floor(k/h) when enough cheaper s-steps make W<=k. The formulas do not extend automatically to d=0: then longer canonical pairs have identical price and their signed digit sums must be combined, as in §136's general shortest-price recurrence.
+
+### Uniform integer-ratio congruence
+
+Suppose canonical homothety gives f=deg B=Je, J=k/h a positive integer. Consider the top coefficient of G at f and the coefficient at f−(e−s). Their shortest pairs are respectively (J,0),(J,1), with prices k and m=k−h+ell. In the full-precision inverse mod p^(h+k), the contributions of the first pair and the J words of the second give
+
+    G_f / p^k = v(-u^(-1))^J              mod p^min(d,h),
+    G_(f−(e−s)) / p^m = v(-u^(-1))^J J w mod p^min(d,2h−ell).
+
+These quotients are integers because all inverse contributions start at the indicated prices, and the modulus of the omitted terms is divisible by the denominators. The higher prices differ by at least d, and full precision preserves the shown precisions. The top coefficient is p^k. Moreover the actual row at f+s contains precisely A_s B_f=x and A_e B_(f−(e−s)): the A-constant contribution is beyond B's degree. It is occupied, so B_(f−(e−s))=1−x, hence the second scaled quotient is p^(h−ell)−w. Substituting the top congruence into the second, with the shared precision p^min(d,h), yields
+
+    (J+1) w ≡ p^(h−ell) mod p^min(d,h).
+
+This is a complementary ratio obstruction, independent of v and the factor support:
+
+* If x=1, ell=h,w=1, then d=h(E−S)>=h; it reduces to p^h divides J, recovering §136.
+* If x<1, ell<h and the strict gap forces J≡−1 mod p. In fact v_p(J+1)>=min(d,h−ell). If d>h−ell then the precision exceeds h−ell (since ell>=1) and equality v_p(J+1)=h−ell holds. At d<=h−ell only the lower bound is asserted, not equality.
+
+This is not a claim that congruence-compatible constants actually factor. It distinguishes the unit and strict-subunit first-coefficient arithmetic sharply; the zero-gap Newton edge remains a separate branch.
+
+### Rank-seven conditional consequences, with explicit scope
+
+For dimension-one rank-seven two-chain / six-positive forest binary geometry, E=2 is already directly replaceable by common-monoid progression as in §126. An opposing six-vertex antichain is also excluded by its terminal mirror, so the remaining non-antichain has at most48 raw ideals. With p=3, integer J and strict gap, the subunit branch has J≡2 mod3 and E>=3. Counting l=0,1,2 with 3-unit binomials for j=0..J therefore forces at least2(J+1) occupied B positions. Consequently J<=23 and v_3(J+1)<=2. Thus either h−ell<=2 or d<=2. In particular a high reduced denominator exponent h−ell>=3 is possible only within one of the two thinnest strict Newton gaps d=1,2. The unit branch remains exactly the narrower integer-ratio condition from §136. This is a conditional structure theorem for the next 2+6 frontier, not a complete rank23 or 2+6 exclusion. D>=23 and d_+>=7 remain proved unchanged.
+
+**Exact controls.** 2,200 arbitrary weighted strict-gap inverse profiles verify41,278 leading valuation/digit checks (4,087 forbidden values).6,534 integer-ratio profiles with top coefficient fixed by its exact residue (3,456 unit,3,078 subunit) verify the top and tail congruences in both directions at the stated shared precision:794 tail residue-compatible,5,740 rejected;504 satisfy the exact desired tail coefficient and all meet the required ratio residue. Independent sparse inverse and direct weighted binomial terms use exact BigInt modular arithmetic. Local residue compatibility does not imply full product realizability. No numerical target.

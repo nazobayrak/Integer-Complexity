@@ -39,6 +39,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Signed tropical leading digits / unit-trinomial scales (§136)](integer-complexity/thirteen-zero-rank-six-frontier.md#136-signed-tropical-leading-digits-and-integer-scale-obstruction-for-unit-trinomials-1-january-2027-utc): optimal-path residue, forbidden high valuation strip, p^h divides integer ratio; conditional rank-seven 2+6 integer-ratio lane narrows at h=2.
 
+[Strict-gap trinomial scale congruence (§137)](integer-complexity/thirteen-zero-rank-six-frontier.md#137-strict-newton-gap-trinomial-strip-and-complementary-integer-scale-congruence-1-january-2027-utc): weighted inverse strip; subunit integer ratio J≡−1 mod p and rank-seven 2+6 strict-gap denominator dichotomy.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
