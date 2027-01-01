@@ -41,6 +41,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Strict-gap trinomial scale congruence (§137)](integer-complexity/thirteen-zero-rank-six-frontier.md#137-strict-newton-gap-trinomial-strip-and-complementary-integer-scale-congruence-1-january-2027-utc): weighted inverse strip; subunit integer ratio J≡−1 mod p and rank-seven 2+6 strict-gap denominator dichotomy.
 
+[Projective residual order / zero-gap closure (§138)](integer-complexity/thirteen-zero-rank-six-frontier.md#138-projective-residual-order-periodic-edge-support-and-complete-zero-gap-26-closure-1-january-2027-utc): exact periodic Newton-edge support, 292 profile/geometry visits all fail mod9 or27; entire univariate rank-seven 2+6 zero-gap lane closed at all reciprocal depths.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
