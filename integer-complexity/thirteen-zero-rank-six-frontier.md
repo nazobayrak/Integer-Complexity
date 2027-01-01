@@ -5726,3 +5726,73 @@ Deduplicate evaluated tuples (s,e,u,g,t1,t2,t3). For each, check positive orderi
 The exact replay enumerates 71,439 symbolic nodes, 66,427 complete symbolic leaves and 181,330 compatible ratio visits. There are 103,932 distinct evaluated tuples, of which 11,816 pass preliminary geometry and predecessor checks, and exactly **282** have actual product support>44. All fail the mandatory unit-shift check:69 already at the monic top,213 at the unit full-except-child position after the top passes. Independent redundant allowed-unit counts give support caps35 (54 tuples) or36 (228 tuples); no remaining candidate. The primitive axes of every high-support tuple actually happen to have s=1, but the enumeration and proof did not impose this. These exact finite counts exhaust the entire formal 2+5 geometry under the stated rank assumptions, independently of the prime-radix constant depths. No scoped numerical target was tested.
 
 Therefore the 2+5 tuple is completely replaced by Universal44 (or impossible), and the entire rank22 allocation now has just **one remaining binary forest shape: 3+4 chain2/isolate + chain2/two isolates**. By §132 both unique minima are chain roots, both child marginals are unit, their child weights are unequal and differ from the minimum, and the three guaranteed unit deficits are exclusive. All triples remain closed. D>=22 remains the proved necessary bound until the last shape is closed; no unrestricted intrinsic complexity or dyadic conjecture claim.
+
+
+## 134. Complete final 3+4 closure and global actual collision rank twenty-three (1 January 2027 UTC)
+
+**Literal-one synthesis / existing-idea and proof-overlap audit at `ddf52c105d01b2fa6fd0f4bdf9229d785ab63e07`.** Checked current THEORY.md, both topical indexes, this packet §§92–123,124–133, saturated forest §§39–65, canonical asymptotic §§6,10–19 (especially §§17.140,159,165,168), sparse-digit-chambers-and-cube-rigidity, fixed-defect-rank-shells, ranked-residue-window-counting, state §§28–30,59,61–65, and the pinned local-predecessor, repeated-common-atom, opposing-degree and sorted 2+5 path-label replays. The rank22 barrier (§92), prior equality allocation eliminations, triple closure (§123), sorted two-coordinate path-label search (§133), unit-child caps (§132) and Universal44 are prior. **Strict extension:** completely close the sole residual 3+4 tuple by a three-coordinate analogue of sorted path-label enumeration and a two-independent-relation projection, with a separately rerun unfiltered search and independent raw-unit checks. This yields the global D>=23 theorem under precisely the prior canonical hypotheses. [Exact executable replay](../code/rank22-final-three-four-path-label-replay.cjs). No fixed target.
+
+### Necessary unit patterns on the smaller factor
+
+The remaining A is a two-chain plus an isolate, B a two-chain plus two isolates; their unique smallest roots have equal weight s, both chain-child marginals are one, both child weights differ from s and from each other (§132). Write g=s+delta_A for A's full chain path weight and t>s for its isolate; B's full chain path weight is v=s+delta_B with isolates u,w>s. Thus A's six formal ideal weights and coefficients, before collecting collisions, are
+
+```
+0     s   g   t   s+t   g+t
+alpha q   q   p   1     1
+```
+
+with alpha strict, q,p positive <=1; B's twelve raw weights are {0,s,v}+{0,u,w,u+w}. Both B top positions f=v+u+w and f0=s+u+w have coefficient one.
+
+By saturated §64, with m<=6,n<=12 and raw unit caps4,8, the only collected-size possibilities with count bound >44 are (m,n)=(5,11),(5,12),(6,10),(6,11),(6,12). At m=5 the only internal collisions given s<g,t are g=t or g=s+t. The latter is impossible since the formal coefficient at s+t is one and q>0. If g=t then p,q must be strictly subunit (their collected sum <=1 and both positive); there are just two raw units and at most one extra collected unit, so p_A<=3. Substitution gives <=44 at every n. Consequently m=6 is necessary (A injective), n>=10, and at least three A unit coefficients are necessary since a cap p_A=2 gives <=44. With q repeated and p solitary, at most two unit coefficients exist if both p,q are strict. Their product cannot both be units: the two disjoint raw ideals {chain root} and {isolate} would have strict empty intersection, violating the unit lattice closure. Thus precisely one of these two possible unit patterns must hold:
+
+```
+q=1: {s,g,s+t,g+t}
+p=1: {t,s+t,g+t}.
+```
+
+For each of these A unit positions j, the two locations j+f and j+f0 must have **a unique raw representation** in the full product: their indicated two raw coefficients already equal1. If either even one of these designated raw product labels shares its weight with any other raw product label, the whole almost-unit product is impossible. This condition does not presume any B injectivity and cannot be avoided by collecting scalar coefficients.
+
+### Complete symbolic rank-two geometry enumeration
+
+Use a three-dimensional integer coefficient space with basis S=(1,0,0),G=(0,1,0),T=(0,0,1) evaluating to s,g,t. A's support forms are 0,S,G,T,S+T,G+T. The root path of B is S, already the strictly first root. Sort the three other B path/isolated weights v,u,w into nondecreasing actual order (ties allowed, isolates interchangeable). At each of three steps choose a new symbolic path label as a partial B ideal support form plus a nonzero A support form. The partial B ideals are the sums of already chosen isolated labels and one of 0,S,V (the V option exists only after full chain path V is chosen). Branch whether the candidate is the full chain path, if not assigned yet, or the next isolate, until one V and two isolates are assigned. Deduplicate symbolic candidate forms at each step; the actual order is checked after evaluation.
+
+Completeness is the same predecessor proof as §133: at any positive B generator position (path or isolate) the strict A constant contribution requires some strictly smaller B support predecessor by a positive A position. A smaller B support position cannot involve any still-unassigned path or isolated label of at least the current actual weight. Hence the true choice has a representative among these partial-support extensions. No sign/order subdivision is required at this small size. All formal product labels are the 6*12 sums; at each complete leaf first discard if the number of distinct formal sums is at most44, since evaluation cannot increase that number. In the fast replay also discard if neither of the necessary A unit patterns has all its designated products with B top and full-except-child unique among the symbolic raw forms. Symbolic equality implies actual equality for every positive geometry, so both screens are necessary. The second replay omits the unit-pattern screen entirely.
+
+To recover every dimension-one actual normalized geometry, map the original seven positive-node coordinates to this three-coordinate space: A root S, child G−S, isolate T; B root S, child V−S, isolates U,W. The rational map has rank3 and kernel dimension4. The actual collision subspace has dimension6, hence its image has dimension at least2. It is annihilated by the nonzero positive row (s,g,t), so it has dimension exactly2. It follows that among all differences of the distinct formal **full-product** labels there are two independent nonzero vectors a,b giving actual equalities. Enumerate all such difference vectors with both signs, primitive gcd-reduce and choose a fixed overall sign; two equivalent scaled rows need only be used once. Enumerate all unordered pairs of distinct primitive difference rows. The cross product is nonzero exactly for independent rows and is proportional to the actual numerical vector. Retain the cross products with all entries of the same strict sign, turn positive and gcd-reduce. By §124 the primitive selected original A labels s,g−s,t are at most968 in the non-antichain 3+4 tuple; retain that cap. The gcd of (s,g,t) equals that of (s,g−s,t) and is the gcd of the whole geometry by predecessor completeness. Thus every actual rank-six primitive geometry appears among the enumerated cross products. We do not require that a retained candidate actually have collision rank6; this is a safe enlargement. No real-number rounding, depth caps or guessed rational ratios enter the enumeration.
+
+Evaluate the chosen B forms at each primitive vector, check s<g,t,v,u,w, the three-label order, delta_A,delta_B nonzero and different from each other and s; deduplicate the numerical tuples. Require A injective, B at least10 collected positions, predecessor completeness in both directions and actual product support>44. Finally require one of the two A unit patterns satisfying all mandatory product unit positions. An independent direct raw-product count uses all six A and twelve B labels (not collected events) to verify failure of both patterns for every actual high-support geometry. All arithmetic is exact small integer additions, gcds and cross products.
+
+### Exhaustive matched closure
+
+For transparency the two replays share the complete sorted symbolic candidate generation but differ in when they impose the unit constraints. Both enumerate 10,367 recursion nodes and9,947 complete formal leaves;4,069 have >44 distinct formal product forms. The fast screen retains192 leaves (at least one symbolic unit pattern possible); the second retains all4,069 and defers the unit test until after evaluation. Exact output:
+
+| stage | fast symbolic unit test | deferred unit test |
+|---|---:|---:|
+| retained symbolic templates | 192 | 4,069 |
+| distinct primitive difference rows, summed over templates | 9,481 | 179,628 |
+| difference-row pairs | 245,158 | 4,181,984 |
+| primitive positive vector visits | 11,569 | 267,929 |
+| ordered geometry visits | 6,586 | 133,489 |
+| deduplicated geometries | 6,036 | 102,904 |
+| predecessor-compatible | 540 | 13,129 |
+| actual support>44 | 0 | 131 |
+| failed both mandatory unit patterns | 0 | 131 |
+| survivors | **0** | **0** |
+
+The 131 deferred high-support geometries were all checked again by independently enumerating the raw 72 weights and reconstructing every required unit multiplicity; each fails both patterns. This is not a finite sample of selected weights: the projected collision argument proves coverage at the actual rank, and the finite arithmetic enumerator completes that coverage. Thus every actual 3+4 geometry is either impossible or has support<=44, and is replaceable at supplied budget by canonical Universal44.
+
+### Global theorem: D>=23
+
+Under the canonical extraction and actual normalized collision hypotheses of §92 and saturated forest §§39–60, let D=z+d_+ be the actual collision rank of a genuinely improving fractional normalized ternary reciprocal witness. Prior results establish z>=12, d_+>=6 and D>=22. At equality D=22 the five allocations are
+
+```
+(12,10), (13,9), (14,8), (15,7), (16,6).
+```
+
+Sections99–101 and107 close the first three (including their higher-dimensional branches); §115 closes (15,7) with §§103,105–114. At (16,6), prior higher-dimensional and binomial replacement exclusions hold; §§116–123 close every triple and leave only binary 2+5 and 3+4. Sections126–132 reduce these to the two-chain/three-isolate and chain-isolate/chain-two-isolate tuples; §133 closes the entire 2+5 tuple and the above complete finite rank-two geometry proof closes the final 3+4 tuple. Therefore no D=22 normalized genuinely improving witness exists. In particular
+
+```
+D >= 23.
+```
+
+This is a strict new general actual collision-rank theorem under exactly the canonical normalized reciprocal hypotheses, not a lower bound on arbitrary intrinsic integer complexity, not a proof of the dyadic conjecture, and not a numerical exponent certificate. All earlier proof records and replays remain unchanged. The next equality allocations before new reductions are (12,11),(13,10),(14,9),(15,8),(16,7),(17,6). Prior rank-independent obstructions remain applicable; their overlap should be checked before any new frontier work.
