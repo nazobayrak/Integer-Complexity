@@ -75,6 +75,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Universal singleton cuts and oriented fractional reserve (§154)](integer-complexity/rank-seven-frontier-continuation.md#154-universal-singleton-cuts-and-degree-oriented-fractional-reserve-in-the-exact-quotient-1-january-2027-utc): ordinal-sum cuts characterize weight-independent singleton fibers; compulsory raw prefix units and degree-oriented caps leave 45 shapes and 236 modes.
 [Newton-edge fractional reserve and chain branching (§155)](integer-complexity/rank-seven-frontier-continuation.md#155-newton-edge-fractional-reserve-and-exact-single-fraction-chain-branching-1-january-2027-utc): nonzero residual edge coefficients force strict fractional coefficients; complete one-fraction chain disjunction leaves 44 shapes and 235 modes.
 [Essential reverse two-letter stripes (§156)](integer-complexity/rank-seven-frontier-continuation.md#156-essential-reverse-two-letter-stripes-with-arbitrary-integral-letters-1-january-2027-utc): exact signed inverse digits force f≥e+δ at odd primes in the endpoint-essential single-fraction case; 146 nested alternatives excluded.
+[Complete essential-slope dichotomy (§157)](integer-complexity/rank-seven-frontier-continuation.md#157-complete-essential-slope-dichotomy-and-bounded-residual-primitive-geometry-1-january-2027-utc): strict slope forces an integer ratio and Lucas strips; support-only residual primitive bounds give finite menus for both cases and remove 338 nested obligations.
 
 | Question | Start with |
 |---|---|
