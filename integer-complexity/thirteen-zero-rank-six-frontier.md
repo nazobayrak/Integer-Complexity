@@ -3008,3 +3008,27 @@ L  nonpure u,v    depths h,k  failure index, residual
 9  74,7              4,2           3,405
 ```
 All fifteen-zero pure triple cases are thereby excluded independently of positive rank. At the sole remaining rank21 allocation (15,6), only fully active triple L>=3 and binary L>=2 remain. Necessary D>=21 unchanged; no unrestricted intrinsic complexity assertion.
+
+## 50. Fifteen-zero longest all-active triple closures and exact remaining complement counts (1 January 2027 UTC)
+
+**Swarm and weighted synthesis / existing-idea audit at `55bf7fbbf839879479666f13d45b5e3b468a143e` and replay `63ad4f1e2b98ea4214aebe3e154df29e8ea3c2b6`.** Full project roster rechecked (762 records,16 pages,19 ordinary plus one Work, zero supported sends). Checked THEORY.md, both topical indexes, §§1–49 here, state/feasibility §§32–36 and saturated forest §§68,75–78. Section20 closes long active triples at fourteen zeros and supplies the sharp first-sum product interval reused here; §§48–49 close L2 and every pure branch at fifteen zeros. Strict extension closes all L>=8, with exact remaining L6/L7 complement sizes. [Standalone replay](../code/rank21-fifteen-zero-triple-l8-l9.cjs), blob `875b733054084b5aa507b740bd81c3a570a1fba2`. No fixed target.
+
+For L>=10 the active budget<=5 is smaller than the odd-parity minimum6 for L even, or for L odd the minimum5 when L>=11 leaves<=4. Hence only L8 and L9 remain among long lengths. At L8 maximal all-odd allocation O2/O2/O3, all caps<=7/9. At L9 even/odd/odd allocation E1/O2/O3, with cap2/3 for E1 and7/9 for both others. Canonical first-sum e2>=1 gives for each O2 at L8 lower bound (1−(7/9)^2)/(2*(7/9))=16/63>2/9. A reduced nonpure odd two-zero word therefore has either a third or two ninths: complete sparse menu 1/3+3^-i+3^-h,1<=i<=h, or 2/9+3^-h,h>=3. At L9 E1 must exceed2/9 (same lower bound), so contains a third, and O2 must be >=1/3 (indeed strict by nonpure numerator); the previous menu is a safe superset. E1 menu 1/3+3^-h,h>=1.
+
+Apply exact §20 interval to every compatible canonical-mass/value cap triple from §§36,39, allowing all dominated active sizes and clipping O5 mass>=9 cap to2/3 when later used. For product M of canonical mass caps d<=floor((M+L−1)/2). Use descending ternary digit recursion with units nonzero and complement digit mass matching L parity at most L, inside the interval across compatible type menus; retain the exact compatible types. In L8,L9 depth ceilings26,19. Directly divide a=3^d−b by first selected sparse numerator and then second, enforce exact residual quotient, depth, pairwise coprimality, strict subunit reduced values, compatible mass/value menu, first-sum and unique first and second coefficient rows. Numerator and divisor modulo tests in this bounded pass are exact integer binary64 arithmetic (all integers <3^26<2^53); products, cap comparisons and rows use BigInt. No factorization needed.
+
+Counts (complements, first-divisibility visits, nonunit strict coprime quotient passes, matched exact type cap, first positive row, second row):
+```
+L8: 531320,524654,39543,94,6,0
+L9: 167950,304603,58324,233,53,2
+```
+Two L9 second rows are exchanged orientations of one profile d8, u=(2,19,55), h=(1,3,4), x=(1,9,4), y=(0,2,1), R−6C=−1671. By §75 lattice forced. Third row residual1374 yields (0,8,13); fourth residual−933 is a positive-cross contradiction. Thus every L>=8 triple is excluded at z<=15, independent of positive rank.
+
+For the next all-active outer lengths the same count-only menu prepass gives
+```
+L6: depth cap79, actual max79, 442367 complements (88824 with d>=52);
+     high types O2/O3/O4,O2/O2/O5,O3/O3/O3.
+L7: depth cap54, actual max54, 857940 complements (3675 with d>=52);
+     high type E1/O2/O5 only.
+```
+These high cases are intentionally not discarded or passed to the bounded prime test above its proved threshold. A subsequent sparse inverse-state sieve must reconstruct the remaining two factors or certify all integer factors. Thus at (15,6), remaining triple lengths3–7 and all binary lengths>=2. Global D>=21 unchanged. No unrestricted intrinsic complexity bound.
