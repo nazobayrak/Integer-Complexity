@@ -3303,3 +3303,60 @@ Every coordinate element occurs twice, but no two triples are disjoint (the bitw
 ### Independent replay and applicability
 
 [Replay](../../code/two-denomination-compatibility-boundary-replay.cjs):1325 binary global-heavy arbitrary-demand incidence fixtures checked by both direct indivisible assignment and independent perfect-matching gadget (854 feasible,1092 with odd demands);593 optional-price cases checked against independent minimum-cost matching (376 feasible).1150 finite 3DM instances checked independently against the exact binary-grouped and ternary-global allocations,588 yes;826 checked against the skipped-binary quaternary reduction. The parity gap example is explicitly included. The reductions and matching proof establish the complexity boundary; the small controls are only implementation checks. This extends §73's complete-group algorithm with a practical graph tractability interface and exact limits; it does not assert NP-hardness for a particular arithmetic tree grammar or fixed-target complexity. D>=23 unchanged.
+
+
+## 75. Laminar divisible-token profile dominance and compressed batch allocation (1 January 2027 UTC)
+
+**Exact-state synthesis / existing-idea and proof-overlap audit at `aabdf066ded695d7239241be0a8d4c9babe85325`.** Read THEORY.md, both indexes, canonical weighted-normal-form and structural-reconstruction packets, state §§35,41,69–74, saturated forest structural sections, literal §§159–162, and [multi-target divisible-token carry replay](../../code/multi-target-divisible-token-carry-replay.cjs) / [two-denomination compatibility boundary](../../code/two-denomination-compatibility-boundary-replay.cjs). Section §73 treats complete compatibility with mixed-radix denominations, §74 proves the restricted-compatibility complexity boundary. The binary nested-set greedy is **already known**: [Biró–McDermid, Matching with sizes, Section 5, Theorems 4–5](https://real.mtak.hu/13519/7/BiroM10tr.pdf) ([published version](https://doi.org/10.1016/j.dam.2011.11.003)) treats laminar (nested or disjoint) processing sets and sizes 1,2,4,... by economical residual capacities and smallest available binary digit. We use that established idea and do not claim novelty for the binary algorithm. The strict synthesis for this repository is an explicit componentwise-monotone capacity-profile transformation on arbitrary mixed divisible chains, its exact compressed-count batch law, and a shape-independent reconstruction/certificate without expanding raw token multiplicities. No claimed equivalence to arbitrary arithmetic-tree compatibility or intrinsic cost.
+
+### Model and residual profile
+
+Let 1=w_0<w_1<...<w_L with each w_(j+1)/w_j an integer >=2, and let w_L exceed every target capacity. Targets carry nonnegative integer capacities B_t. Each supplied token has weight w_j and an eligibility set of targets; all tokens are **mandatory**. The distinct eligibility sets form a laminar family: every pair is disjoint or one contains the other. Complete the laminar inclusion tree by singleton leaves and the all-target root. Every node has the tokens whose eligibility set is exactly that node. Tokens of a given denomination and node may be supplied as a binary-encoded count, not a repeated list. Exact filling is mandatory assignment without exceeding any target, together with total raw token mass equal to total capacity.
+
+For a set of targets with residual capacities R_t define the radix-scale profile
+```
+U_k = w_k sum_t floor(R_t/w_k),    0<=k<=L.
+```
+It records the amount of remaining mass that can be used in chunks of scale w_k (not the total capacity rounded after combining bins). These coordinates add across disjoint target sets. A token of denomination w_j fits some target in its eligible group iff U_j>=w_j. This alone does not specify how to preserve space for future larger tokens; the next theorem does.
+
+### One-token dominance and shortest borrow (any divisible chain)
+
+When a token of weight w_j fits, choose a target having the smallest available nonzero digit scale l>=j in its current canonical mixed-radix expansion, and subtract w_j from that target. This is the shortest borrow from the smallest fitting digit token. Then the new profile is exactly
+```
+T_j(U)_k = U_k−w_j                                (k<=j),
+T_j(U)_k = min(U_k, w_k floor((U_j−w_j)/w_k))     (k>j).
+```
+Moreover, it is coordinatewise at least the profile produced by **any** alternative feasible placement of that one token.
+
+Proof: for k<=j the subtraction is a multiple of w_k regardless of target, so all placements decrease U_k by exactly w_j. For k>j subtraction from a given target decreases its w_k-rounded capacity either by zero or by one w_k block. If there exists a nonzero residual digit at some level in [j,k−1], the greedy target has at least w_j of its remainder below scale w_k and does not borrow across that scale. This is precisely the condition U_j−U_k>=w_j, since this difference is the sum of intervening digit masses and is a multiple of w_j. If that condition fails, U_j=U_k; every fitting target has remainder below scale w_k strictly less than w_j, so all choices lose one w_k block. The min formula gives U_k in the first case and U_k−w_k in the second. Thus the same shortest-borrow choice is simultaneously optimal at every coarse scale.
+
+The displayed map is also coordinatewise **monotone**: for two feasible input profiles U>=V coordinatewise, each new coordinate depends monotonically on U_k and U_j, or just on U_k minus a constant. Therefore if U dominates the best residual profile available after some assignments, then the greedy update dominates every possible residual profile after the next identical mandatory token. This is stronger than merely comparing total remaining mass. Induction gives that for a fully compatible group, processing any fixed order of mandatory tokens by shortest borrow either correctly proves infeasibility or leaves a residual profile dominating every feasible assignment of the same token list. In particular the maximizing profile is independent of which token order or eligible tied target is chosen (different orders achieve the same coordinatewise maxima of the same feasible family). This is the mixed-radix counterpart of the economical binary matching state.
+
+### Exact compressed batch update
+
+For an entire group of C mandatory identical tokens of size w_j, the batch fits iff U_j>=C w_j. After shortest-borrow allocation of that batch the exact maximal residual profile is
+```
+T_(j,C)(U)_k = U_k−C w_j                                (k<=j),
+T_(j,C)(U)_k = min(U_k, w_k floor((U_j−C w_j)/w_k))     (k>j).
+```
+Indeed U_j decreases by exactly w_j on every prior placement. At k>j the successive second arguments in the minimum are nonincreasing, so only the final one matters. This proves the formula by iteration but evaluates it in O(L) arithmetic operations regardless of C. The result remains monotone. Consequently there is no loop over the raw coefficient magnitude or a binary-encoded raw-token count.
+
+### Laminar bottom-up feasibility and maximal profile certificate
+
+Process the inclusion tree from singleton leaves toward the root.
+
+1. At a leaf, initialize its residual profile directly from B_t. At an internal node sum the maximal profiles returned by its disjoint children (singleton leaves include any uncovered targets).
+2. For each denomination batch attached to this node, apply the compressed update above. If U_j<C w_j, report infeasibility and the violated capacity at this exact node and scale.
+3. Return the resulting profile as the state passed to the parent.
+
+**Theorem:** if any placement of all mandatory tokens into their eligible targets without exceeding capacities exists, the algorithm succeeds; at every node its returned profile dominates every assignment of all tokens confined to that node's subtree. Proof by induction on the laminar tree: every alternative solution, restricted to child subproblems, yields child profiles dominated by their respective returned profiles. Thus summing produces a dominant starting profile for that node before allocating its own tokens. Since those local tokens have complete compatibility inside the node, every batch transformation is monotone and coordinatewise optimal by the previous theorem. If a batch fails at the dominant profile, it fails in every alternative (since even the maximal U_j is too small). Otherwise its greedy assignment attains another dominant residual profile. Under equality between total mandatory supply and total initial capacity, success fills every target exactly. No collection of incompatible labels is treated as simultaneously realizable without the laminar hypothesis.
+
+For G nodes and J nonzero node/denomination batches, the decision takes O((G+J)L) arithmetic operations on integers of input-polynomial bit length once the laminar tree is constructed. Neither the number of *individual* repeated tokens nor the numerical target magnitudes is expanded. The profiles, batch order and any violated inequality constitute a compact certificate; the failure is not merely a local heuristic dead end because the input profile has the dominance proof. For explicit lists a per-token placement is enough, but a compressed reconstruction can be generated without expanding even an enormous count: find a target of smallest nonzero digit level l>=j and assign a chunk of min(C, floor((R_t mod w_(l+1))/w_j)) tokens there. As long as that chunk has not exhausted the fitting remainder it follows the ordinary shortest-borrow sequence (new lower digits in that same target are now smallest or tied). If not finished, the target's digits from levels j through l have been cleared. Therefore for each node and denomination only O(number of eligible targets × L) such chunks are needed, with BigInt count entries. This gives an actual succinct target allocation.
+
+### Scope limits and relation to §73–74
+
+All mandatory tokens and laminar eligibility are essential to the proof. If tokens are optional, using a child token just because it fits may destroy optimality even in a two-level laminar instance: target A demands2, B demands1; one optional unit token can only go to A, and the root has a size2 token and one unit token. Exact fill is possible by dropping the child token and sending the root size2 to A, root unit to B. Naively taking the child token first leaves residual1 and1, so the root size2 no longer fits. Thus the scalar-price optional DP of §73 for complete compatibility is not extended automatically to weighted optional laminar selection. Arbitrarily overlapping eligibility is also not assumed (the §74 hardness construction crosses eligibility sets). In applying this state to arithmetic-tree coefficient allocation, verify that raw reciprocal contributions are indivisible tokens on the stated chain and that their proven candidate label sets are actually laminar. If a candidate graph overrelaxes simultaneous exponents, failed laminar feasibility rejects safely but a feasible abstract assignment is not a proof of exact arithmetic geometry.
+
+### Exact replay
+
+[Laminar divisible profile allocation replay](../../code/laminar-divisible-profile-allocation-replay.cjs):1100 varied mixed-radix laminar allocation fixtures,5398 subtree brute-force evaluations and14,124 componentwise dominance comparisons.668 whole instances are feasible. All1100 reverse-batch-order/reconstruction comparisons match;1200 compressed batch checks match successive one-token updates. On100 further mixed-radix examples with at least80 scales and binary-encoded token counts of20–79 decimal digits plus automatically extended sentinels, compressed decisions and chunk reconstructions fill every target exactly. Across all controls167,832 allocation chunks suffice; their raw multiplicities are never expanded. The finite controls check implementation and reconstruction, while the monotone profile proof is uniform in arbitrary divisible chain and count size. General theory only; D>=23 unchanged.
