@@ -3657,3 +3657,66 @@ This also gives a complete integer hole certificate: for integer x with 0<=x<=B,
 ### Independent replay and coefficient-model scope
 
 [Size-refining load hull replay](../../code/size-refining-load-polymatroid-replay.cjs):1400 randomized nested-partition mixed-radix fixtures checked against independent complete physical enumeration of81,007 load vectors;18,002 subset rank comparisons,406,436 submodular inequalities,20,473 priority prefix checks,1400 signed linear objectives,16,800 hierarchical hinge separations with exact violating subsets. Of572 feasible all-mandatory fixtures every token is assigned under all tested priorities. 8591 exact-load tests agree with exhaustive enumeration, including955 hull holes. Another100 fixtures with enormous 20–79 digit radix ratios and counts verify the grouped prefix and separation algorithms without enumerating counts. The hierarchy is for genuinely indivisible tokens of a supplied coefficient model. If compatible labels in a positive arithmetic tree satisfy this size-refinement and the weights divide, linear reward/relaxation bounds can be used exactly for that abstract interface; arbitrary tree geometry or target-specific valuation extrapolations do not inherit them. No fixed exponent or general intrinsic integer-complexity claim.
+
+
+## 81. Overlapping same-scale menus on a nested eligibility hierarchy: exact load hull and recursive cut separation (1 January 2027 UTC)
+
+**Exact-state synthesis / existing-idea audit at `caec0c25d273a9189477af682ebca486244c1b8a`.** Checked THEORY.md (blob 3d9b954ba572b386e6572cdfd0279a6199738efc), both indexes, state §§72–80 and [size-refining partition replay](../../code/size-refining-load-polymatroid-replay.cjs), [global load hull](../../code/divisible-token-load-polymatroid-replay.cjs), [weighted Hall rounding replay](../../code/weighted-coefficient-hall-rounding-replay.cjs). Section 80 requires one eligible partition cell per denomination token, while §74 and §79 caution against arbitrary overlap or reverse-oriented laminar sets. **Strict extension:** permit arbitrary overlapping same-denomination eligible unions of refined cells inside a single coarser block. Each scale uses ordinary integral unit-slot bipartite flow, and composition preserves a submodular exact load rank, simultaneous priority attainability, and polynomial recursive min-cut separation. This is a qualified multiple-denomination compatibility theorem, not an assertion for arbitrary weighted coefficient graphs. The general max-flow/min-cut and polymatroid support arguments are classical; see [Edmonds, Submodular functions, matroids, and certain polyhedra](https://doi.org/10.1007/3-540-36478-1_2) and [Biró–McDermid, Matching with sizes](https://doi.org/10.1016/j.dam.2011.11.003) for the related laminar mandatory problem.
+
+### Hierarchical menu geometry and exact recursive rank
+
+Let T be finite targets of capacities B_t, with real divisible denomination levels 1=w_0<...<w_(L−1). Let P_(-1)={T},P_0,...,P_(L−1) be successive refining partitions. At level j, every type q has n_(j,q) optional indivisible tokens of mass w_j, whose eligible set is an arbitrary union of cells of P_j **contained in a single parent cell C∈P_(j−1)**. Different unions within C may overlap without being nested. This containment ensures all heavier tokens remain inside one P_j cell, while a current token sees whole cells. The special case of exactly one cell per union is §80. Counts may be binary encoded.
+
+Fix S⊆T. At scale j, for each C∈P_(j−1), let H range over its P_j child cells, and let h_H(S) be the maximum attainable mass in H∩S from levels strictly larger than j. These are zero at the top level. Put U_H(S)=w_j Σ_(t∈H∩S) floor(B_t/w_j). The available w_j slots after placing heavier optimum h_H are integers
+```
+b_H=(U_H(S)−h_H(S))/w_j.
+```
+All heavier mass is a multiple of w_j, so no information about its particular arrangement inside H is needed for the aggregate slots. Form a bipartite network from type nodes q confined to C (source arc capacity n_(j,q)), to their eligible H cells (unrestricted capacity), to sink (capacity b_H). Let Φ_C(b) be the integral maximum flow in token units. Then the exact maximum mass in C∩S from levels j and larger is
+```
+r_C(S) = Σ_H h_H(S) + w_j Φ_C(b).
+```
+At the finest scale j=0, the sole parent T gives r(S). This finite recursion evaluates r by polynomially many ordinary integer-capacity max flows, independent of the magnitudes of counts except their bit lengths.
+
+Proof of exactness: all child heavier maxima are jointly attainable because no heavier token crosses their disjoint cells. They can be followed by the local flow, whose unit allocations lift to actual indivisible same-weight target slots in each cell. Conversely, any alternative packing has actual heavier masses A_H<=h_H(S). Replacing them by h_H shrinks the current-slot capacity in H by Δ_H=(h_H−A_H)/w_j. Trim at most Δ_H local flow units entering each H from the old feasible flow to fit the smaller capacities. Hence the reduction of current allocated mass is at most Σ_H(h_H−A_H), no greater than the added heavier mass. The displayed recursion dominates every alternative and is attained. This monotone heavier-replacement proof is needed because the current compatibility graph is not globally complete; the total mass alone would be insufficient without containment per cell.
+
+### Simultaneous priority optima by residual max flows
+
+Fix a priority order of target indices. Process levels decreasing; within each parent cell, construct its current bipartite unit-slot network to individual targets (equivalently to target slots), using the actual residual capacities after prior levels. Initially give every target-to-sink arc capacity zero. Reveal target capacities in priority order, augmenting the existing maximum flow to maximum after each reveal. An augmenting path can be chosen simple and end at the sink, so reverse arcs leaving the sink are not used; loads at already revealed target-to-sink arcs do not decrease. The total load of an earlier prefix was maximum when only that prefix was available and cannot subsequently exceed that earlier maximum. Thus it stays **exactly maximal for every earlier prefix**, although item identities assigned to it may change. A polynomial max-flow implementation such as Edmonds–Karp uses arithmetic on capacities, not one augmentation per token.
+
+Induct over levels and cells. By the heavier induction, every prefix inside H attains h_H(S), so the current unit-slot capacities restricted to that prefix agree with b_H above. Unit flow to individual targets with equal eligibility within H is equivalent to aggregated flow to H and can be expanded in grouped counts. The monotone replacement argument shows the sum heavier/current prefix load is the exact rank r_C(S) of the combined levels. One consistent physical assignment thus attains r(P) for every priority prefix P at the final root, not just an expected or randomized allocation. The algorithm makes at most one grouped reveal per target per level (and polynomial residual-flow operations). All multiplicities remain binary encoded.
+
+### Joint-submodularity proof for the load rank and convex hull
+
+For the parent flow, the min-cut formula over child cells gives an equivalent rank:
+```
+r_C(S) = min_(B subset children)
+ [ Σ_(H notin B) U_H(S) + Σ_(H in B) h_H(S) + w_j Σ_(q:N(q) intersects B) n_(j,q) ].
+```
+Here B denotes cells on the sink side of the cut; each type touching such a cell must pay its source arc, while source-side cells pay the slot capacity. The last term is a coverage function on B, hence submodular. Inductively each h_H is normalized, monotone, submodular and has target increment bounded by the local heavier rounded singleton capacity, which is <=u_(j,t)=w_j floor(B_t/w_j).
+
+For a fixed H, the contribution equals additive U_H when H∉B and h_H when H∈B. This is jointly submodular in the target subset S and the membership bit of H in B. When both bits agree use modularity or submodularity; with different bits the inequality reduces to
+```
+U_H(S1)+h_H(S2) >= U_H(S1∩S2)+h_H(S1∪S2),
+```
+which follows from the increment cap h_H(S1∪S2)−h_H(S2)<=U_H(S1∖S2). Summing and adding the coverage penalty gives joint submodularity. Minimizing over B preserves submodularity in S: choose minimizers B1,B2 for S1,S2 and apply the joint inequality to their union and intersection, whose values upper-bound the respective minimized values. Each alternative is monotone in S with increment cap u_(j,t), and a pointwise minimum preserves those two properties. Nonnegativity and normalization follow from the physical maximum (zero on empty S). Hence induction gives the global integer-valued polymatroid rank r.
+
+Every actual indivisible load x is in P_r={x>=0:x(S)<=r(S) for all S}. The simultaneous prefix property attains the sorted rank-increment vector for every ordering, so it optimizes every nonnegative linear objective over P_r. Negative-reward targets can be omitted for optional tokens. Separation of compact convex sets proves **conv(actual load vectors)=P_r**, just as in §79, now with overlapping scale menus subject to hierarchical confinement. When every supplied token is mandatory, feasible exactly if r(T) equals total supply mass, this is the base face. Coordinatewise linear destination priorities are exactly optimized; token-specific assignment costs or multiple coupled budgets are not included.
+
+### Recursive minimum-cut separation without subset enumeration
+
+For x>=0 let m_C(x)=min_(S⊆C)(r_C(S)−x(S)). In the preceding min-cut formula, for a fixed child-side set B the target subset choices in distinct H are independent. Thus the source-side (capacity) alternative in H is
+```
+A_H = −Σ_(t∈H) max(0,x_t−u_(j,t)),
+```
+with a minimizing target subset comprising precisely positive deficits; the sink-side (heavier) alternative is M_H=m_H(x) from recursion. At the highest level the heavier rank is zero and M_H=−Σ_(t∈H)x_t. Therefore
+```
+m_C(x)=min_B [Σ_(H notin B)A_H+Σ_(H in B)M_H
+                       +w_j Σ_(q:N(q) intersects B)n_(j,q)].
+```
+This is one ordinary min cut on the same type/cell incidence with nonnegative capacities. Subtract Σ_H min(A_H,M_H) as a constant; for each H add source→H capacity (M_H−A_H)_+ and H→sink capacity (A_H−M_H)_+; type source capacities are w_j n_q and type→eligible cell arcs unlimited. A cut pays the correct choice cost for each cell and the coverage penalty for type nodes touching B. All data are rational if x is rational; exact integral scaling or rational max flow is valid. Recover minimizing S by following capacity-cut positive deficits or heavier child witnesses according to the cut. Descending through the hierarchy to the root gives min_S(r(S)−x(S)); membership iff this equals zero, and a negative value returns an explicit violated subset. Thus polynomial separation uses one additional max flow per parent block rather than exponential subsets. With single-cell menus it reduces to §80's scalar hierarchical hinge formula.
+
+For a requested integer load vector x<=B, apply the exact rank recursion with x_t as capacities. It is physically attainable iff r_x(T)=Σ_t x_t; the difference is an exact unfilling certificate and priority flow constructs an attaining subload. This distinguishes integral hull vertices from integer holes. A generic arbitrary weighted compatibility graph lacking containment still has the laminar counterexample in §79; neither the above rank nor the convex hull theorem transfers by mere resemblance.
+
+### Exact independent replay and scope
+
+[Hierarchical overlapping menu replay](../../code/hierarchical-bipartite-load-polymatroid-replay.cjs) tests1150 mixed-radix refining hierarchies (155 with intersecting distinct same-level menus), against exhaustive enumeration of24,809 actual load vectors. 14,566 subset rank checks,326,716 submodular inequalities,3465 simultaneous priority-prefix equalities,1150 signed reward cases,11,500 min-cut separations with exact minimizing subsets,5587 prescribed integer-load comparisons (478 hull holes) all agree. Another100 fixtures with enormous 20–79 digit counts/ratios exercise actual incremental residual max flows and cut separation without expanding individual tokens. The replay's bit masks encode small fixtures only; the general proof uses arbitrary explicitly represented incidence and partition nodes. In the arithmetic-tree application, divisibility, indivisibility and hierarchical containment must be established from the supplied raw-label model; a compatibility relaxation yields valid necessary value bounds but not unrestricted realizability or intrinsic integer-complexity conclusions. No fixed exponent.
