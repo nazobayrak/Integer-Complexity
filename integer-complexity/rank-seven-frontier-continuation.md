@@ -630,3 +630,63 @@ This proof does not need to decide whether other off-edge positions of B occur, 
 ### Full affected atlas replay
 
 [Orientation replay](../code/rank-seven-three-chain-orientation-replay.cjs) checks the new catalogue and raw opposing cap and restricts the middle-essential case to B larger, in addition to the already-proved endpoint and sole restrictions. Reconsider all earlier pair choices and one-fraction alternatives rather than treating stored first witnesses as unique. From §163, 682 earlier-pair visits and19,492 completion calls (179 splits,1032 added-row visits, maximum depth1) leave172/175 nested branches:100 two-fraction witnesses (97 middle and3 endpoint),72 one-fraction witnesses (55 strict,2 equal-slope,15 sole). Three nested branches and one first-fractional obligation eliminate after all other alternatives are reconsidered. Across both partitions **42 shapes,227 modes,4291 original first-fractional branches** survive. The established D>=23 and d_+>=7 remain unchanged. No fixed target.
+
+
+## 165. Dominated-middle endpoint stripes and complete strict/equal residual menus (1 January 2027 UTC)
+
+**Literal-one synthesis / pre-commit existing-idea audit at `c6e80ae3727a3e702615f8320886c175add82775`.** Checked THEORY.md (blob 68ec2f1e466950ddd9d45f39e63508277c67475a), both indexes, canonical asymptotic §§17.159,165, sparse-digit-chambers, fixed-defect rank shells and ranked-residue windows; reciprocal §§146,148 and continuation §§156–158,162–164. Reused [rank-seven three-chain orientation replay](../code/rank-seven-three-chain-orientation-replay.cjs), [first-fractional closure](../code/first-fractional-reverse-closure-replay.cjs) and the §157 essential slope catalogue. Section 156–157 derives strict stripes for two essential letters and other **integral** letters, §162 deliberately does not suppress a dominated but strictly fractional middle letter, and §164 eliminates the larger three-chain orientation. **Strict extension:** retain the exact contribution of that dominated letter when it attains the earlier local slope, prove a Frobenius stripe termination condition, and use a weighted two-generator lift for the extra edge letter in the equal-slope case. The resulting complete finite menus close the previous endpoint-essential first witnesses; alternate sole-smaller branches survive.
+
+### Hypotheses and smaller-side endpoint essential branch
+
+Reverse A has exactly four occupied positions
+```
+P=1+a Z^δ+b Z^η+α Z^e,  0<δ<η<e,
+d(a)=q>0, d(b)=l>0, d(α)=h>0.
+```
+Here d is reciprocal p-depth. Q is the other reversed canonical positive prime-reciprocal factor, degree f>e, and H=PQ is p-integral through all positions below e+f. The branch of §162 under study has dominated η, but essential e:
+```
+l<=q floor(η/δ),    h>q floor(e/δ).
+```
+The common endpoint slope λ=h/e=k/f gives hδ>=qe. By the envelope theorem, e is a shared opposing fractional position. Define local slope q/δ: the dominated letter reaches that slope iff η=Kδ with an integer K>=2 and l=Kq (since otherwise l/η<q/δ). This distinction is exact even when η is off the δ lattice.
+
+### Strict-slope stripe formula with a dominated fractional letter
+
+Suppose hδ>qe. The sole common essential generator on the **global** Newton line is e, so f=J e for an integer J>=2. Let L=ceil(e/δ)−1, so tδ<e for integer 0<=t<=L. Let w=p^q a mod p, u=p^h α mod p. Define the local residual polynomial
+```
+W(X)=1+wX+v X^K     if η=Kδ and l=Kq, v=p^l b mod p;
+W(X)=1+wX            otherwise.
+```
+For integers 0<=s<=J,0<=t<=L, the exact leading normalized digit of Q is
+```
+p^(s h+t q) Q_(s e+tδ) = (-u)^s [X^t] W(X)^(-(s+1)) mod p.
+```
+Proof: expand Q=H/P formally at the given index (including indices after f, where Q is zero). The index is strictly below e+f. A word can use at most s endpoint letters. With fewer than s their depth is strictly below s h+tq because even replacing the lost endpoint length by the local maximum slope q/δ cannot repay its strict depth premium. With exactly s endpoint letters, the only words attaining that depth use the full tδ remaining length, with all remaining letters at the local slope; in particular no positive index integral H coefficient helps, nor a sub-slope middle letter. Sum over all distributions of the local words into the s+1 slots between endpoint letters. Each contributes signed product of its leading digits, yielding the stated formal inverse power. This proof replaces the two-letter binomial digit by the correct mixed lower polynomial; it does not discard an equal-price dominated generator. For a sub-slope middle letter the §157 strict formula is recovered.
+
+Every nonzero digit is a mandatory collected fractional Q position except the origin. Stripes for successive s are disjoint because tδ<e. The s=J stripe beyond t=0 lies past degree f, so the first L positive coefficients of W^(-(J+1)) must vanish. If J+1=p^r c with p not dividing c, Frobenius gives W^(-(J+1))=(W(X)^{-c})^(p^r) and the first nonzero positive term is at p^r, since its unscaled degree-one coefficient is -c w !=0. Thus **p^vp(J+1)>L** holds even for the extra dominated letter. The s,0 positions imply J+1<=M for opposing support cap M, so L<M, and the on-local-slope K satisfies 2<=K<=L.
+
+For p=3,M=24, the [catalogue replay](../code/rank-seven-dominated-middle-endpoint-catalogue.cjs) builds all J,L satisfying the terminal gap, every on-local-slope K and all nonzero residue choices (or K=0 for sub-slope). It discards profiles having more than24 nonzero stripe digits. There are38 coefficient profiles and19 distinct (J,L,K,support) patterns, including the older sub-slope specialization. 25,326 truncated inverse/positive-power coefficient controls verify the convolution identities. The integer slope relation and all compulsory positions are general hypotheses/necessities, not finite numerical exponent samples.
+
+### Equal-slope extra-edge catalogue with linear primitive bounds
+
+Suppose hδ=qe. The essential endpoint condition forces e/δ noninteger. If the middle is off the local line, it is off the global edge too, so the complete trinomial edge profiles of §157 apply unchanged. If the middle is on the edge, η=Kδ for K>=2 as above. In primitive edge indices D,E (gcd(D,E)=1), with E>K D and D>=2, the full edge residual factor is
+```
+P_edge=1+wX^D+v X^(K D)+u X^E,    Q_edge(0)=1,
+P_edge Q_edge=1+c X^(E+F),    F>E,
+|supp Q_edge|<=M.
+```
+All coefficients before edge index K D follow the single-w inverse on multiples of D; at the E index the coefficient -u is nonzero, since E is not divisible by D and earlier shifts are. Consequently K+1<=M, so K<M.
+
+For each nonzero positive Q_edge position choose a predecessor by D,K D or E. Paths of at most M−1 steps give a label in two coordinates, where these three shifts are (1,0),(K,0),(0,1); each product input label has first coordinate<=K M, second<=M. In the two-variable lift, P_hat contains the origin and both independent coordinate directions. As in §158 and §164, if no distinct product input labels were identified by projection to actual scalar exponents, the lifted product would be a binomial, violating the Newton-polytope Minkowski identity. Some equality therefore gives a nonzero multiple of the primitive vector (E,−D). The rectangular label bounds imply **D<=M, E<=K M**. This is a strict improvement of the general quadratic bound for this specific collinear-middle configuration and does not require enumerating any absolute original exponent.
+
+Enumerate K=2,...,M−1, 2<=D<=M, KD<E<=KM, gcd(D,E)=1 and all nonzero field digits. A sparse pending-product recurrence for each inverse prefix records its first next nonzero index and digit. Each inverse is advanced through at most M−1 nonconstant terms; a prefix of degree F>E is a valid Q exactly when the pending map has the single top index E+F. This is complete because each nonzero Q indexed before the top is forced by the recurrence, irrespective of zero intervals. In F_3 at M=24 there are334,832 coefficient profiles and7,701,136 prefix steps, **four valid coefficient profiles in two support patterns**:
+```
+(K,D,E,F)=(2,2,5,19),   M_Q=15,
+(K,D,E,F)=(2,4,9,31),   M_Q=16.
+```
+The full positive residual labels are stored in the replay. Dense direct multiplication independently confirms all four actual products; a further626 bounded-field dense candidate checks at p=2,3,5,M=3..5 agree with the sparse catalogue. This is a complete exact finite residual bound at the specified cap, not claimed to classify general larger-support sparse factors.
+
+### Exact transfer and branch counts
+
+[Dominated-middle endpoint replay](../code/rank-seven-dominated-middle-endpoint-replay.cjs). Add an optional endpoint-profile input to the existing [first-fractional closure](../code/first-fractional-reverse-closure-replay.cjs), leaving all prior modes unchanged when the option is absent. In the endpoint-essential branch, enumerate the19 strict stripe patterns with f=J e, Lδ<e<=(L+1)δ, and if K>0 impose η=Kδ. For equal slope, enumerate §157's nine off-edge trinomial support patterns and the two extra-edge patterns with D e=Eδ, D f=Fδ, η=Kδ when on edge. Supply all required fractional labels simultaneously to the Hall raw-target reserve and rank-decreasing completion (§§159–160), scaling by D for the equal-slope patterns. Reconsider all earlier-pair and other profile alternatives; a surviving witness is not a unique actual geometry.
+
+At the two affected three-chain shapes and5 modes, 655 earlier-pair visits test57 strict endpoint profiles and33 equal endpoint profiles, with **no surviving endpoint profile**. The updated alternative replay makes30,925 completion calls,1385 splits and13,110 added-row visits, maximum depth3. All172 remaining prior fine branches still survive somewhere:97 two-fraction middle witnesses, zero endpoint witnesses, three sole-smaller witnesses (formerly endpoint), and72 one-fraction witnesses. Thus this closes a structural case among the surviving obligations but does not yet reduce the overall census: 42 shapes,227 modes,4291 first-fractional branches. The general D>=23 and d_+>=7 remain unchanged. The remaining sole-smaller two-fraction catalogue and middle-essential cases are separate open dependencies, not silently declared impossible. No fixed numerical target.
