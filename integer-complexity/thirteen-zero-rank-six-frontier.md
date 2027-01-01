@@ -3271,3 +3271,22 @@ u=(19,8,235), h=(3,2,5), x=(1,3,29), y=(0,1,49), R−6C=4143.
 The positive alternate residual4143 has no bounded nonnegative row, so both force lattice by §75. Exact recurrence fails at index4 residual−75 in the first, index3 residual6987 in the second, both with positive cross. No primality testing, gap or truncated case. The new indexing technique is reusable without any assumption that a sparse state realizes a full factor.
 
 Thus E3/O2/O5 is entirely closed at fifteen zeros. Remaining L5 groups E1/O4/O5,E3/O3/O4,E4/O2/O4,E4/O3/O3; L3/L4 active triples and binary still remain in (15,6). Necessary D>=21 unchanged; no unrestricted intrinsic complexity claim.
+
+## 58. Fifteen-zero L5 E3/O3/O4 and E4/O3/O3 exclusion by depth-conditioned menu generation (1 January 2027 UTC)
+
+**Swarm synthesis / existing-idea audit at `12018cd54e5e23894c0769df3848333ccd0d43c6` and replay `f4a181a2dffe1e44f56ff3acf49dd9abf33c35db`.** Checked every existing project record (762 total,16 pages,20 project threads,19 ordinary plus one Work, zero supported sends), THEORY.md, both indexes, §§1–57 here, state/feasibility §§32–36. Section57's double-indexed quotient intervals are prior; the strict extension conditions sparse menu generation itself on selected depth and canonical mass, then closes two more fifteen-zero L5 groups. [Replay](../code/rank21-fifteen-zero-l5-o3-indexed.cjs), blob `a684f9b7c1a6e8bd9aed93040967ff80fd71d11c`. No fixed numerical target.
+
+For a chosen factor role and canonical mass m at proposed reduced depth h, consider every globally compatible cap type with canonical masses (m,m_2,m_3) in that role. The other factors require respective depths>=ceil(m_i/2), and total d<=floor((m*m_2*m_3+L−1)/2). Consequently the type can occur at selected h only if
+```
+h + ceil(m_2/2) + ceil(m_3/2) <= floor((m*m_2*m_3+L−1)/2).
+```
+Among remaining types take the minimum first-sum lower bound (1−BC)/(B+C) and maximum selected cap A. If none remain, no sparse word at that (h,m) is necessary. Store this conservative depth/mass interval before generating any candidate numerator, checking exact mass, strict reduction and value cap afterward. This prunes the stored state menus themselves without relying on a target complement or any realizability assertion. Then use the doubly indexed complement-specific interval of §57, followed by §53's conditioned second-divisor interval.
+
+For E3/O3/O4, choose O3 first, E3 second. E3>=34/207>1/9, so its mass2/4 word must have a primitive at depth1 or2. O3>=43/441>7/81; mass3 requires a token at depth1 or2, and mass5 raw shape 3^-j+3^-r(1+3^-g)(1+3^-l) with j>=3,r>=4 has value<=7/81, impossible. Thus j1/2 or r2/3 covers the finite carry-free raw-five menu. Prepass d<=92, so selected depths through90 safely cover both (other minimum depths reserved). For E4/O3/O3, select both O3, each lower bound>=61/423>1/9, hence the same complete sparse families; order their numerators without loss since their budgets agree. Its d<=77 bound is included in the depth-conditioned generation. Cap intersection with canonical greedy words as §57 is used.
+
+The exact replay yields (complements, first divisor hits, conditioned cap, strict coprime residual, exact type cap, E2, first, second, second indexed trials, first indexed trials):
+```
+E3/O3/O4: 75059,24273,21074,8893,122,122,22,0,7885691,18672097
+E4/O3/O3: 80740,31128,26513,2536,39,37,8,0,2252964,14897857
+```
+High d>=52 visits41740 and53949 respectively; every one included, no prime test. Depth-conditioned candidate counts first group O3=57981,E3=18756; second group O3=35537. Every positive first-row visit fails the second coefficient equation. No geometry or rank assumption needed to exclude these groups. Only E1/O4/O5 and E4/O2/O4 remain at L5, together with all-active L3/L4 and binary at (15,6). Global rank necessary D>=21 remains; no intrinsic complexity claim.
