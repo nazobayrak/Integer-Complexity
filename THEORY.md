@@ -43,6 +43,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Projective residual order / zero-gap closure (§138)](integer-complexity/thirteen-zero-rank-six-frontier.md#138-projective-residual-order-periodic-edge-support-and-complete-zero-gap-26-closure-1-january-2027-utc): exact periodic Newton-edge support, 292 profile/geometry visits all fail mod9 or27; entire univariate rank-seven 2+6 zero-gap lane closed at all reciprocal depths.
 
+[Strict-gap unit-first and small-primitive closure (§139)](integer-complexity/thirteen-zero-rank-six-frontier.md#139-strict-gap-integer-ratio-necessity-complete-unit-first-exclusion-and-small-primitive-subunit-closure-1-january-2027-utc): all unit-first 2+6 cases and all subunit E≤10 excluded; remaining strict subunit E≥11, J=2,5,8,11.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
