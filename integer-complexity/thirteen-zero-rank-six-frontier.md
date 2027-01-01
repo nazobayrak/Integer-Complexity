@@ -2547,3 +2547,61 @@ The canonical extraction hypotheses of saturated forest §§39–60 give D=z+d_+
 D >= 21
 ```
 for genuinely improving fractional normalized ternary reciprocal witnesses subject to the established canonical extraction and actual collision hypotheses. The next possible allocations are (12,9),(13,8),(14,7),(15,6), since z=11 excluded; none is implicitly solved. This is a general structural bound, not an unrestricted intrinsic integer-complexity lower bound or a proof of the original dyadic conjecture. All historical certificates remain intact; no fixed-target numerical search was conducted.
+
+
+## 40. Complete thirteen-zero rank-eight exclusion and higher-dimensional reserve via exact binomial-constant inversion (1 January 2027 UTC)
+
+**Exact-state synthesis / existing-idea audit at `0d2e48e13487e125fe16b436fd45e20ae9a27161`.** Checked THEORY.md, both topical indexes, §§1–39 here, saturated forest §§59–64,72,80–89, state/feasibility §§30–36, canonical asymptotic §§17.159,165 and the pinned rank19/rank20 one-sided replays. Section16 closes z13,d_+=7 and gives side-specific exclusion of each four-positive-vertex factor against an unbounded opposite support, but treats its remaining pure case only at r<=8. Section14 gave all-scale planar binomial-constant filtering at z12. The strict extension here closes (13,8), fixes the pure r9 gap, and transfers the generalized binomial-constant filter to higher-dimensional cases with z<=13,d_+<=9. No fixed endpoint, no unsupported intrinsic complexity statement.
+
+### Exact binomial-constant inversion without integer factoring
+
+On a common origin ray with a smaller thin binomial A=alpha+X^s, the larger reciprocal factor has full consecutive support 0,s,...,ms, m>=2. Its constant is beta=sum_(i=0)^m(-alpha)^i, with alpha=u/D, D=3^h, gcd(u,3)=1, hence reduced beta numerator/depth
+```
+v=(D^(m+1)+(-1)^m u^(m+1))/(D+u),  k=mh, d=(m+1)h.
+```
+For any given complement b=3^d-uv, invert this relation in u by exact integer binary search. The normalized product f(x)=x*(1+(-1)^m x^(m+1))/(1+x), x∈(0,1), is strictly increasing for even m. For odd m its derivative numerator is
+```
+1-(m+2)x^(m+1)-(m+1)x^(m+2),
+```
+strictly decreasing from1, so the function has one peak. On discrete u∈[1,D-1], find a peak by comparing adjacent exact integer products u*v(u), then binary-search the two monotone segments; an exact plateau can only be at the adjoining peak. Every solution is returned. In particular no polynomial or integer factoring is needed to recover candidate binomial constants from a complement.
+
+### All thin-ray constants at z<=13 and d_+<=9
+
+Ternary grouping reserve §60 gives t<=3 for d_+<=9 and r_i>=2t per side; if t=2, r<=11 and either child <=7 vertices; if t=3, r<=12 and either child <=6. A binomial axis with full larger progression has m+1<=2^7, hence m<=127. Use refined O/E canonical cap tables §§36,39, allowing pure (mass1,cap1/3) and all ordered active-budget allocations i+j<=13-L, parity determined by outer L (both odd for even L, one even and one odd for odd L). L=2..11; for L>=12 the remaining active budget cannot give first-sum. Require alpha+beta>=1, canonical s3(uv)=2d+1-s3(b)<=mass(u)mass(v), b positive, units nonzero, s3(b)<=L of parity L, and exact individual canonical mass/value menus. The raw product depth bounds for L=2..11 are 386,258,99,67,28,20,11,9,6,6. Generating at h<=8 directly for every u in[1,3^h-1] prime to3 and m2..63 (and same d bound relaxed to400), yields:
+```
+candidate evaluations335278; complement digit mass<=11:126; matched menu/L visits34;
+distinct (h,m,u) profiles18.
+```
+The extra m64..127 direct evaluations7172 yield no complement mass<=11. For h>=9 the depth maximum386 implies m<=41, so the extra m range has no omitted case. To avoid large u enumeration, for each outer L,d and allowable m,h with h>=9,d=(m+1)h, prefilter b with its exact digit mass and global relaxed product interval across compatible raw/mass menus as in §20, using canonical reduced complementary words. Counts (visits, largest d):
+```
+L2:60,100; L3:1321,132; L4:1615,99; L5:2056,40; L6:371,27.
+```
+For L>=7 d<=20<h*(m+1). Total5,423 complements, 6,861 binomial inverse tests; zero exact roots u, even before individual cap tests. All arithmetic BigInt.
+
+The **complete conservative thin-profile table** (depth h, smaller numerator u, scale m, possible outer L in cap relaxation):
+```
+1,1,2 :4,6,8,10        1,2,2 :3,5,7,9
+1,1,3 :5,7,9           1,2,3 :3,5,7,9
+1,1,4 :6,8             1,2,4 :7,9
+1,1,5 :7,9             1,2,5 :7
+1,1,6 :8               1,2,6 :7
+2,1,2 :8               2,2,2 :5,7
+2,5,2 :6               2,7,2 :6
+2,8,2 :5               2,4,3 :5,7
+2,5,3 :7               2,8,3 :7
+```
+This agrees with the appropriate prior special tables, and includes all scales rather than only2/3. Every listed profile has a transverse contradiction: h1 scales2,3 by §87, h1 4,5,6 by §14; h2 scale2 every reduced u by §87; h2 scale3 u4 by §87 and u5,8 by §16. The first-transverse valuation identity (§59) applies in any pointed dimension>=2: choose a supporting functional with zero set exactly the origin ray, a first positive layer and a longitudinal coset modulo its thin endpoint. No argument there depends on the ambient dimension being precisely two. A product ratio1 is impossible in higher dimension by §14's duplicate mixed-vertex contributions. Thus all binomial-ray possibilities at the stated budgets/ranks are excluded. This extends the earlier maximum-scale check without guessing h or assuming generic exponents.
+
+### Closure of the pure asymmetric residual at r=9
+
+Prior §7's only nonbinomial pure residual (outer7, h,k=3,5; u,v=1,242) has A0=1/27, B0=242/243, scaled first(9,9), second(8,8), alternate(7,7). Forced lattice third row(7,61) fails at fourth residual159. Let s and t be least positive and first nonmultiple as usual. Necessarily s<t<2s from repair at ms<=4s. Both factors have positive s,2s,t,s+t; B all four strictly subunit and distinct from monic endpoint. A_s=A_t=1 as the first row gives.
+
+Because A is zero-free at the exact projected B price6, §7 already excludes A with <=5 vertices (fractional width under unit child roots). If r<=9 and A>=6, B has <=3 positive vertices; B one/two-block forces a binomial smaller A by the short-ray theorem §63 or direct progression, contradicting its positive second slot. Hence B exactly3, all five mandatory positive positions as above. The §80 three-vertex classification shows deg B<=3s+t; chain plus isolate or root repetition gives deg B<=2s+t (the alternative 3s bound also has ratio3/5 times degree <s+t for t>s). Because A_(s+t)=7/9<1, its leading endpoint is strictly larger than s+t (A_s,A_t are earlier); deg A=(3/5)deg B. Thus only the three-root antichain B with root weights s,t,2s could suffice. Then s<t<2s and deg A<3s. The common generated monoid is <s,t> by §17.165, so the only possible A degree strictly between s+t and3s is2t. At that exponent the occupied output coefficient receives at least B0*A_(2t)+B_t*A_t=242/243+1/9>1, contradiction. Thus the pure residual is impossible at r<=9 without any enumeration of five-vertex fractional ideals. The argument uses actual three-vertex structure and monic homothety, not a width estimate at five.
+
+### Rank consequence
+
+For z<=13, arity>=3 is excluded independently of positive rank by §§1–6,16. Complete scalar-screen inventories §§7–12, consolidated in §16, leave only symmetric and five asymmetric nonbinomial profiles, the pure residual just addressed, or binomial progressions. The symmetric profiles require both sides>=5 (§14); all five asymmetric profiles require both sides>=5 by the side-specific exact one-sided completion of §16, not an opponent-size assumption. Pure residual requires the smaller side A>=6 by §7 even before the new r9 exclusion. All lattice contradictions and exact price failures used in those scalar inventories are independent of the opposing support cardinality; where small-rank geometric arguments were used, §14 and §16 supply the stated side-specific reserves.
+
+For an exposed higher-dimensional binary product at z<=13,d_+<=9, select two independent common origin rays. Their positive-block preimage spans are disjoint by §62, and either smaller side has at most7 positive coordinates by §60, hence on one ray the smaller side has <=3 free positive blocks. The ray restriction retains constants and is represented by exactly those free blocks after normalization. A nonbinomial profile there would require >=5 on each side or >=6 on the smaller pure side, contradiction. Thus there is a thin binomial ray, which the complete transverse table above excludes. This proves the entire higher-dimensional reserve at these budgets/ranks (including dimension3,d_+=9), rather than merely dimension2 at d_+=7.
+
+Finally at (z,d_+)=(13,8) dimension one, r=9. All nonbinomial symmetric/asymmetric profiles require r>=10, the pure residual is now excluded, and every binomial progression is directly replaceable by §64 since z>=r. Therefore **(13,8) is entirely closed**. At (12,9) only dimension-one 5+5 or larger small-support geometry remains; at (14,7),(15,6) new scalar/shape work remains. The global bound D>=21 remains unchanged, and no fixed target or unrestricted intrinsic equality claimed.
