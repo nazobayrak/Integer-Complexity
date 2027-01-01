@@ -67,6 +67,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Boundary-group raw denominator envelope (§150)](integer-complexity/thirteen-zero-rank-six-frontier.md#150-boundary-group-raw-denominator-envelope-and-exact-essential-record-cancellation-test-1-january-2027-utc): laminar max-depth/leading-residue DP tests raw-to-collected envelope equality and synchronized essential cancellation without full ideal expansion.
 
+[Strict boundary-subtree and earliest cancellation pair (§151)](integer-complexity/rank-seven-frontier-continuation.md#151-strict-boundary-subtree-witness-and-earliest-raw-cancellation-pair-1-january-2027-utc): first raw fraction is a single-subtree omission; earlier cancellation forces incomparable equal-weight subtrees. Refined rank-seven atlas leaves 47 shapes and 238 minimum modes.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |

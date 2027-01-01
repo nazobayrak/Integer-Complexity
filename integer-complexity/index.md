@@ -43,6 +43,7 @@
 - [Residue envelopes, exponent concentration, and the finite-modulus barrier](residue-envelopes-and-concentration.md)
 - [Residue-fiber pivot profiles and grouped odd-unit descent](residue-fiber-and-odd-block-descent.md)
 - [Saturated forest normal form and the near-cube gap](saturated-forest-and-near-cube-gap.md)
+- [Normalized reciprocal-witness rank frontier, §§1–150](thirteen-zero-rank-six-frontier.md) · [Rank-seven continuation, §§151 onward](rank-seven-frontier-continuation.md)
 - [Scale-sensitive defect potentials and lifted-box certificates](scale-potential-and-lifted-box-certificates.md)
 - [Sign codes and the cost of a balanced quarter](sign-codes-and-the-cost-of-a-balanced-quarter.md)
 - [Structural integer complexity XI: smooth-defect rigidity and penalty saturation](smooth-defect-rigidity-and-penalty-saturation.md)

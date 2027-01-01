@@ -52,4 +52,4 @@ for(let rep=0;rep<1400;rep++){
  }
 }
 const result={stats,out,atlas,controls};
-if(typeof module!=='undefined')console.log(JSON.stringify(result));
+if(typeof module!=='undefined'){module.exports=result;if(typeof require!=='function'||require.main===module)console.log(JSON.stringify(result));}
