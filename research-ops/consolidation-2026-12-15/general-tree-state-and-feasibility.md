@@ -3008,3 +3008,70 @@ a finite union of members of M. Quotient the optional vertices U\L by mutual imp
 The statistic is the coefficient of an individual distinct **formal** support, after internal zero-node integration. A later many-to-one exponent evaluation sums different formal coefficients. Neither a maximum formal coefficient nor the number of maximizing formal ideals equals the largest numerical fiber coefficient in general. Nor does selecting a formal support minimize an arbitrary derivation-dependent operation fee: any finite resource state used here must be defined on that support, unless a separate derivation-cost representation has been justified. In particular no intrinsic literal-one complexity value follows. For §145-style unit-mask screens this yields an exact replacement for exhaustive mask search **when the scalar primitives are supplied**; unknown prime-grid coefficients still require the separate algebraic and collision constraints.
 
 **Exact replay.** [Ranked formal coefficient state replay](../../code/formal-coefficient-ranked-state-replay.cjs) matches explicit expansion on 350 arbitrary rational read-once formulas and350 arbitrary positive/zero forests:10,816 supports,3,542 support-state arrays,5,346 retained ranked coefficient levels including406 tied entries; additionally3,914 combined coefficient-prime states and4,390 ranked levels (440 tied). For the forest maxima,10,274 presence/implication queries,682 meet/join pairs,436 exact maximizers and2,465 constrained prefix counts reconstruct all maximal masks and their exact lexicographic ranks. Five dense tie controls through512 variables count all 2^r supports of the product of (1+X_i) without expansion. All arithmetic is exact rational/integer; proof is uniform and the finite fixtures are independent controls.
+
+## 70. Sharp joint-prime envelope dilation and loss of simultaneous depth (1 January 2027 UTC)
+
+**Weighted arithmetic-tree / existing-idea and proof-overlap audit at `5610c0204103a878d5d5a85802768b816247cfeb`.** Checked THEORY.md, both indexes, weighted normal-form README, structural-divisibility-and-reconstruction, this map §1c (downward-resource Pareto states), §§7,26–27,54,69, and canonical reciprocal packet §§148–150 plus indexed continuation §151. Prior §148 proves common *scalar* reverse max-plus denominator envelopes under an integral product prefix, §150 reduces a scalar raw envelope to boundary groups, and §69 computes exact joint finite prime-character states of individual formal coefficients. The new strict extension is a sharp quantitative relationship for **joint denominator-depth vectors**, including arbitrary nonnegative resource dimensions, and positive explicit families showing why independent prime maxima cannot be treated as simultaneously attainable under the same budget. No transfer to intrinsic literal-one cost or full canonical satisfiability is asserted.
+
+### Multi-prime state and exact common coordinate boxes
+
+Fix distinct primes p_1,...,p_m and write
+```
+D(c)=(max(0,−v_(p_1)(c)),...,max(0,−v_(p_m)(c)))
+```
+for a nonzero rational coefficient, with absent coefficients omitted. Use ordinary positive exponent labels in N^d (or the univariate case) and any supplied nonnegative additive resource map C:N^d→N^r. Require that each nonconstant generator considered has some positive resource cost, so a bounded budget permits only finitely many words. For a supplied finite coefficient profile F define E_F(U) to be the downward closure in N^m of its attainable depth-vector sums over words of nonconstant coefficient positions whose total resource is <=U coordinatewise. The empty word is permitted. Let
+```
+g_(F,p)(U) = max {v_p : v in E_F(U)}.
+```
+Each scalar maximum may come from a different word. The minimal coordinate box containing E_F(U) is the downward box of these maxima. Equivalently it is the smallest downward subset also closed under coordinatewise joins containing the attainable Pareto states; **it need not equal E_F(U)**.
+
+Let P,Q be rational multivariate polynomials of constant1. Assume the coefficients of H=PQ are p-integral, for every tracked prime, throughout the coordinatewise downset of the union of the two supports. In one variable this just requires integrality through both factor degrees, as in §148. Signs of factor coefficients are irrelevant to this part. Formal inversion Q=H/P contributes to Q_u only terms consisting of an integral coefficient H_l times ordered nonconstant P positions summing to u−l. Since C is nonnegative additive, each such word has budget <=C(u), and nonarchimedean valuation gives
+```
+D_p(Q_u) <= g_(P,p)(C(u)).
+```
+The coefficient at exponent u is a finite formal series coefficient; no analytic convergence is needed. Sum over the generators of any Q word and use superadditivity and monotonicity of the scalar envelope (concatenate witnesses), obtaining g_(Q,p)(U)<=g_(P,p)(U). Symmetry gives the exact common coordinate maxima
+```
+g_(P,p)(U)=g_(Q,p)(U) for every tracked prime and every capacity U.
+```
+This extends §148's one-length hypothesis to arbitrary additive resource vectors. It says precisely that the **coordinatewise boxes** agree. It does not say the joint attainable downward sets agree.
+
+### Sharp m-fold resource dilation
+
+For v in E_Q(U), let k be the number of its positive coordinates. For each such coordinate p choose a P word with resource <=U attaining depth at least v_p there, using the common scalar maxima. Concatenate the k words. All depth coordinates are nonnegative, so the combined vector dominates v and its cost is <=kU. Thus
+```
+v in E_Q(U)  =>  v in E_P(kU),    k=|support(v)|,
+E_Q(U) subset E_P(mU),  E_P(U) subset E_Q(mU).
+```
+For v=0 the empty word suffices. This proof also sharpens the factor whenever a single available word already reaches v on several primes: cover the positive-coordinate set by subsets simultaneously dominated by a word of budget U. Any k-member cover gives dilation k, not necessarily m; the cover sets must come from actual joint words, not from independently reported scalar maxima. This is a finite combinatorial description, not a claim that finding the optimal cover is always easy.
+
+The factor m is best possible even for positive rational P,Q with all coefficients <=1 and with a product identically unit at every coefficient through both factor degrees. Choose m distinct primes, distinct positive lengths d_i (e.g. 1,...,m), N a common multiple of the d_i, and an integer h>0 so sum p_i^(−h)<1. Set
+```
+P(X)=1+sum_i p_i^(−h) X^(d_i),
+Q=1+sum_(n=1)^N b_n X^n,
+b_n=1−sum_(i:d_i<=n) p_i^(−h) b_(n−d_i),   b_0=1.
+```
+Induction gives 0<b_n<=1, and the product has all coefficients through N exactly one. Since P's degree is <=N and Q has degree N, this is an admissible positive prefix pair under the theorem. For each prime p_i, in formal inversion of P the coefficient Q_N contains a word consisting of exactly N/d_i copies of its p_i^(−h) term, with sign (-1)^(N/d_i). Its p_i-valuation is uniquely minimal: every other word with as many copies would exceed degree N unless exactly the same ordered word was used with H_0=1. All other letters are p_i-units. Hence
+```
+D_(p_i)(b_N)=h*N/d_i.
+```
+The single Q position N realizes the entire common coordinatewise maximum vector at budget N. On the P side each positive generator contributes depth h to exactly its own prime, and attaining or dominating that vector requires at least N/d_i copies at each i, of total length sum_i d_i*(N/d_i)=mN. Conversely that length suffices. Thus no uniform smaller dilation factor can hold, even in dimension one and even for the positive prefix subfamily.
+
+For a concrete two-prime example P=1+X/2+X²/3 and Q=1+X/2+5X²/12, their product begins 1+X+X². Q at length2 has joint depth (2,1), while in P reaching both requires length4. The example is an integral-prefix factorization, **not** a full almost-unit product; later coefficients are fractional. Consequently sharpness here does not claim sharpness under the strictly stronger full canonical reciprocal hypotheses.
+
+### Raw versus collected weighted forest resource states
+
+For any supplied normalized positive rational forest as in §149–150, give each positive vertex an exponent/resource label, with C an additive nonnegative map fixed on the exponent (not a derivation-dependent cost). The exact sibling-group identity factors its omitted-ideal coefficient into its single-boundary-group coefficients. Taking depth vectors gives the componentwise subadditive relation D(c_U)<=sum D(c_(U_j)), valid even with positive valuations at some primes. Each group is itself an omitted upper set, and resource vectors add over the disjoint decomposition. Hence the joint raw downward envelope is exactly generated by **single-boundary-group** omitted coefficients (not merely the separate scalar envelopes of §150). Recovering this joint Pareto envelope can be done by componentwise depth-vector convolution and nondominance pruning; its size need not be polynomial.
+
+If several raw terms share an actual exponent label, the collected coefficient's p-adic depth cannot exceed the maximum raw depth in that prime's fiber. This is coordinatewise and may use different terms for different primes. For every budget the collected coordinate maxima are bounded by the raw ones. The same word concatenation argument therefore gives
+```
+E_col(U) subset E_raw(mU)
+```
+with the active-prime refinement; no converse containment follows because p-adic cancellation can lower a raw depth. In particular the group-generator reduction together with this bound applies to arbitrary weighted positive forests, without assuming a prime-reciprocal intrinsic normalization.
+
+This resource loss is sharp even in capped positive forests: take m independent positive roots each of unit weight and use their reciprocal constants p_i^(−h) with sum<1. The reversed polynomial is product_i (1+p_i^(−h) Z); every collected coefficient is <=1 (elementary symmetric sums bounded by the corresponding power of the sum). At reverse length1 the coefficient is sum_i p_i^(−h), whose depth vector is (h,...,h) by the unique maximal denominator term in each prime. Raw omitted subsets contribute h just on their selected prime coordinates, and the cost is the number of selected roots. Thus reaching that vector by raw words needs at least m total length, attained by omitting all roots. Already m=2 gives 1/2+1/3=5/6 at length1; this is genuinely simultaneous collected depth invisible in any individual length-one raw term. The reverse dilation can fail for every finite factor even at one prime: the normalized raw forest 3/4+(1/2+X)^2 has two strict positive-skeleton raw singleton coefficients but its collected polynomial is 1+X+X², all integral. Its collected depth envelope is zero at every length.
+
+A useful exact no-loss special case: if all positive depth vectors in BOTH profiles lie on one common nonnegative ray, the set of attainable word vectors is totally ordered along that ray, so each profile's downward envelope is its whole coordinate box. The common scalar maxima then imply equality of the joint envelopes at the same budget. For instance this holds if all reduced denominators in both profiles are powers of one fixed composite radix B (their positive depth vectors are multiples of the exponent vector of B). Mere localization in Z[1/B] does not imply that common-ray hypothesis: two terms with reduced denominators 2 and3 already violate it.
+
+This distinguishes precisely a preserved scalar tropical/valuation state from the joint Pareto state. It prevents interpreting the shared reverse scalar envelope as an exact multi-prime compatibility constraint on individual words, and supplies a quantified worst-case substitute. No weighted-to-literal transfer follows without the separate canonical assumptions.
+
+**Exact replay.** [Joint-prime envelope dilation](../../code/joint-prime-envelope-dilation-replay.cjs): 320 independent signed two-dimensional polynomial prefix pairs over two or three primes, including nonidentity resource maps, give7,407 exact common scalar comparisons and5,760 bidirectional dilation checks. 481 tested budget states have genuinely unequal joint downward envelopes at the same budget. All active-prime refinements pass. Explicit positive prefix and positive capped forest constructions for each m=1..10 verify all55 synchronized prime coordinates and the exact m-fold sharp costs;3,920 common-ray budget controls give a single dominating attainable vector. The analytic proof and sharp families are uniform; finite matrices merely test the implementation. The literal frontier D>=23 is unchanged.
