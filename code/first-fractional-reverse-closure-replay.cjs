@@ -74,6 +74,18 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
  let targetScale=1;
  if(caps.strictPattern){let e=sum(wa,(1<<a)-1);specs=caps.strictPattern.terms.filter(([k,j])=>k||j).map(([k,j])=>[k,j,1]);requiredB=specs.map(([k,j])=>plus(e.map(x=>checked(x*k)),deltaA.map(x=>checked(x*j))));addLoss=Math.max(addLoss,requiredB.length);}
  if(caps.edgePattern){targetScale=caps.edgePattern.D;specs=caps.edgePattern.edge.map(j=>[0,j,targetScale]);requiredB=caps.edgePattern.edge.map(j=>deltaA.map(x=>checked(x*j)));addLoss=Math.max(addLoss,requiredB.length);}
+ if(caps.twoFractionCase){if(a!==3||U!==4)throw Error('two fraction chain');let eta=sum(wa,6),e=sum(wa,(1<<a)-1),f=sum(wb,(1<<b)-1),J=1;
+  for(let j=2;j<=ib.length;j++){let x=minus(eta,deltaA.map(v=>checked(v*j)));if(x.every(v=>v>=0)&&x.some(v=>v>0))J=j;}
+  requiredB=[];specs=[];for(let j=1;j<=J;j++){requiredB.push(deltaA.map(v=>checked(v*j)));specs.push([0,j,1]);}
+  if(caps.twoFractionCase==='middle'){requiredB.push(eta);specs.push([0,0,1,6,1]);for(let j=1;j<=J;j++)if((j+1)%3!==0){let t=plus(eta,deltaA.map(v=>checked(v*j))),x=minus(e,t);if(x.every(v=>v>=0)&&x.some(v=>v>0)){requiredB.push(t);specs.push([0,j,1,6,1]);}}}
+  if(caps.twoFractionCase==='endpoint'){requiredB.push(e);specs.push([1,0,1]);}
+  if(caps.twoFractionCase.startsWith('sole')){let mmax=ib.length**2,nmax=(ib.length-1)*mmax;
+   function proportional(x,y){let j=y.findIndex(v=>v!==0);if(j<0)return false;let a=BigInt(x[j]),b=BigInt(y[j]);if(!x.every((v,i)=>BigInt(v)*b===BigInt(y[i])*a))return null;if(b<0n){a=-a;b=-b;}return a>0n&&a%b===0n?Number(a/b):false;}
+   let me=proportional(e,deltaA),nf=proportional(f,deltaA);if(me===false||nf===false||me!==null&&(me<2||me>mmax)||nf!==null&&(nf<1||nf>nmax)||me!==null&&nf!==null&&nf>(ib.length-1)*me)return 0;
+   if(caps.twoFractionCase==='sole-larger'){if(me!==null&&me<3)return 0;let k=proportional(eta,deltaA);if(k===false||k!==null&&(k<2||me!==null&&k>=me))return 0;}
+  }
+  addLoss=requiredB.length;
+ }
  if(caps.chainMixed&&requiredB.length){let epsMask=U===4?6:U===6?4:null;if(epsMask===null)throw Error('chain fractional position');let e=sum(wa,(1<<a)-1),f=sum(wb,(1<<b)-1),eps=sum(wa,epsMask),t=plus(eps,deltaA),df=minus(f,t);if(df.every(x=>x<=0)||minus(t,e).every(x=>x===0))return 0;
   let add=j=>{let w=plus(deltaA,eps.map(x=>checked(x*j)));requiredB.push(w.map(x=>checked(x*targetScale)));specs.push([0,targetScale,targetScale,epsMask,j*targetScale]);addLoss=Math.max(addLoss+1,requiredB.length);};add(1);
   let t2=plus(deltaA,eps.map(x=>checked(x*2))),p=minus(deltaA,eps.map(x=>checked(x*2))),q=minus(e,t2);if(p.every(x=>x>=0)&&p.some(x=>x>0)&&q.every(x=>x>=0)&&q.some(x=>x>0))add(2);
@@ -88,7 +100,7 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
  if(useHall){if(strictB.size!==requiredB.length)return 0;let sb=ib.map(scaledB);targetRows=requiredB.map(t=>ib.map((_,j)=>j).filter(j=>!prefB.includes(j)&&!mustB.includes(j)&&(()=>{let df=minus(t,sb[j]);return df.every(x=>x===0)||(df.some(x=>x>0)&&df.some(x=>x<0));})()));if(maxMatch(targetRows,()=>true)<requiredB.length)return 0;
    scaledA=ia.map(I=>sum(wa,((1<<a)-1)^I).map(x=>checked(x*targetScale)));scaledBKeys=sb;pairKeys=new Set;for(let x of scaledA)for(let y of requiredB)pairKeys.add(plus(x,y).join(','));
  }
- let lossB=Math.max(caps.lossB??3,addLoss);
+ let lossB=Math.max(caps.lossB??3,addLoss),knownLossB=caps.twoFractionCase?Math.max(1,addLoss):1;
  let defA=LA.slice(0,-1).map(x=>topA-x),defB=LB.slice(0,-1).map(x=>topB-x),setB=new Set(defB);
  if(defA.some(x=>setB.has(d-x))){stats.pairedReject++;return 0}
  let F=new Map,uniqA=new Map,uniqB=new Map;for(let i=0;i<LA.length;i++)for(let j=0;j<LB.length;j++){let k=LA[i]+LB[j];F.set(k,(F.get(k)||0)+1);if(!uniqA.has(k))uniqA.set(k,i);else if(uniqA.get(k)!==i)uniqA.set(k,-1);if(!uniqB.has(k))uniqB.set(k,j);else if(uniqB.get(k)!==j)uniqB.set(k,-1);stats.rawVisits++}
@@ -116,9 +128,9 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
        if(useHall){let S=new Set(Bs),cost=requiredB.length-maxMatch(targetRows,j=>!S.has(j));ub-=cost;if(ub<mustB.length||ub<1)continue;}
        let defB=preB.filter(j=>!Bs.includes(j)).length,mb=cb.size-Math.ceil(defB/2);stats.prefixDeficientChecks+=defB;
        for(let side of (caps.reserve?sides:[null])){
-       if(caps.reserve&&(side==='A'?(ma<4||is.length>ma-3):(mb<lossB+1||mustB.length>mb-lossB)))continue;
-       let uB=side==='B'?Math.min(ub,mb-lossB):ub;
-       let pa=Math.min(ma-(side==='A'?3:1),is.length+ia.length-ma),pb=Math.min(mb-(side==='B'?lossB:1),uB+ib.length-mb);
+       if(caps.reserve&&(side==='A'?(ma<4||is.length>ma-3||mb<knownLossB+1||mustB.length>mb-knownLossB):(mb<lossB+1||mustB.length>mb-lossB)))continue;
+       let uB=side==='B'?Math.min(ub,mb-lossB):caps.twoFractionCase?Math.min(ub,mb-knownLossB):ub;
+       let pa=Math.min(ma-(side==='A'?3:1),is.length+ia.length-ma),pb=Math.min(mb-(side==='B'?lossB:knownLossB),uB+ib.length-mb);
        let c1=N-Math.ceil((single-1-is.length*uB)/2),c2=Math.min(Math.floor((ma*mb+pa*pb+1)/2),ma*mb-Math.max(ma,mb)+1);
        best=Math.max(best,is.length*uB);capBest=Math.max(capBest,Math.min(c1,c2));
        }

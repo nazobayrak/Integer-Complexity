@@ -80,6 +80,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Hall fractional-support reserve and symbolic unit-product exclusion (§159)](integer-complexity/rank-seven-frontier-continuation.md#159-hall-fractional-support-reserve-and-mandatory-unit-product-exclusion-1-january-2027-utc): compulsory fractional target matchings sharpen raw-unit capacity and exclude one further shape, leaving 43 shapes and 234 modes.
 [Exact mandatory fractional-label completion (§160)](integer-complexity/rank-seven-frontier-continuation.md#160-exact-mandatory-fractional-label-completion-and-rank-decreasing-quotient-search-1-january-2027-utc): rank-decreasing target equalities, replay of complete symbolic support and normalized projection remove five minimum modes.
 [Unit-shifted fractional complement rows (§161)](integer-complexity/rank-seven-frontier-continuation.md#161-unit-shifted-fractional-complement-rows-and-chain-profile-reserve-1-january-2027-utc): a nonleading unit in a one-fraction tetranomial forces additional distinct fractional B labels and excludes another shape.
+[Two-positive-fraction essential-generator trichotomy (§162)](integer-complexity/rank-seven-frontier-continuation.md#162-two-positive-fraction-essential-generator-trichotomy-and-middle-stripe-1-january-2027-utc): mandatory middle stripes and larger sole-state edge restrictions give explicit essential cases for all 109 remaining two-fraction branches.
 
 | Question | Start with |
 |---|---|
