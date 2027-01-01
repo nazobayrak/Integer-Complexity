@@ -2243,3 +2243,56 @@ raw13    5828977          5440076            64622516                   7       
 Raw17 unique states by mass13,15,17:24761,12727,1976538 respectively. Raw13 list includes only mass13. No primality oracle, approximate floating screen, or unsupported factorization. The single-token join is exact and all matches are tested; raw-shape permutations are deduplicated only at the scalar/depth state, which does not lose necessary coefficient-row feasibility.
 
 **Frontier.** All O5/O5 cases with either canonical mass>=13 or <=5 are gone. The remaining L4 binary active lane has both masses in {7,9,11}, so d<=62; at d>=52 only the (11,11) mass pair can supply the required digit mass. This is a strict finite reduction; L4 not yet closed. L2,L3 remain; D>=20 unchanged.
+
+
+## 34. Complete fourteen-zero L4 binary closure and radix-grid carry clipping (1 January 2027 UTC)
+
+**Weighted-to-literal synthesis / existing-idea audit at `c4cd853fe37eb0d962ddafc70e54e9dadf2dc2bf`.** Checked THEORY.md, both topical indexes, §§1–33 here, saturated forest §§71,80–81, state/feasibility §§32–36, weighted formula normal form and structural-divisibility/reconstruction. State §35 supplies exact minimum-depth carry prices; §31 supplies anchored residue joins; §§30–33 close all but the last low-mass O5/O5 lane. The strict extension is the following exact weighted grid-clipping specialization and the exhaustive final L4 closure, not an intrinsic general lower bound.
+
+### Generic grid-clipping lemma for reciprocal roots
+
+In radix B>=2, let A=B^-j+P>0 be a strict subunit reduced grid value u*B^-h, where the product summand P is supplied as T raw reciprocal tokens of depths>=e and its own canonical normalization uses <=C carries. Then its first canonical product digit has depth at least
+```
+e0=max(1,e-floor(log_B(1+(B-1)C))).
+```
+Indeed any earlier digit would cost (B^(e-r)-1)/(B-1) elementary carries by state §35. Its finite digit word therefore satisfies P<B^(1-e0). Suppose another constraint forces A>t-B^-D with D>h, where t>0 lies on the B^-h grid. If B^-J+B^(1-e0)<=t, then j<J: otherwise A<t and grid spacing gives A<=t-B^-h<t-B^-D. No asymptotic limit, float comparison, or clipping of unknown gaps is being assumed. The same conclusion holds when a sharper product-prefix bound replaces B^(1-e0). This is a strict specialization of the exact carry-price and finite-value constraints, and applies to declared weighted reciprocal trees; transferring it to other arithmetic cost models requires the displayed token/depth hypotheses. For the present ternary witness, t=2/9, D=d, h<d and A>c>=2/9-3^-d. If the product canonical minimum depth is at least3, any outer primitive of depth>=2 is excluded. This is exactly the missing raw-shape restriction used below.
+
+### Last low-mass lane: d<=51
+
+Both O5 factors have canonical masses in {7,9,11}, caps79/81,25/27,23/27 respectively; d<=62. For d<=51 use §20's exact product interval and the canonical complement mass2/4 identity. Enumerate whole pairwise coprime prime-power bins of a=3^d-b, sorted u<=v, all compatible mass menus and depth placements. At most one excess depth above the minimum required by its numerator can occur, because both excesses would make alpha+beta<1. Factorization is within the proved deterministic thirteen-base threshold (all a<3^51), products checked, no guards. Results:
+```
+complement visits30932; coprime bins210947; exact cap/depth293;
+first-sum289; first80; second19.
+```
+One equal-depth and13 empty-alternate lattice cases close, five initially nonlattice. Refined overlap forces3 more lattice failures; arbitrary third-row residual test excludes (4,11;71,89821). The one remaining profile (4,7;79,1661), first(18,369),second(9,306), alternate(0,243), is impossible by §71 exact projected active price: mu(79,4)=5, mu(1661,7)>5 (rejected for every price0..5). Memo sizes rooted88, forest85, divisor lists49. Thus both price<=5 cannot hold. No unresolved guard.
+
+### Last high-depth lane: d52..62
+
+Only canonical mass11 on both sides can supply product digit mass >=101. Choose smaller reduced depth h<=31, k=d-h>=h. For O5 canonical mass11, raw token count can only be11,13,17. Indeed the positive child partitions of at most four active zeros have maxima 11 for(3,1),13 for(2,1,1),17 for(1,1,1,1); every other partition gives <=10. For an odd raw count>=11, the four singleton factors are all two-token (unit collapse lowers count below11); the other partitions must reach their stated maxima. Thus three exact raw-shape classes, each normalized by absorbing reciprocal scale into the displayed minimum depths:
+
+1. Raw17 four two-token star, at most3 carries. Product raw min depth4; a canonical token at depth2 costs4 carries, so none can occur. Grid lemma forces outer j1. Enumerate H=r+sum_(i=1)^4 g_i<=34, r>=4 and sorted nonnegative gaps; compute scaled u=P[H-1]+sum of the16 raw terms, reduce to h<=31, filter mass11.
+2. Raw13 product of one three-token factor and two two-token factors, at most1 carry. Shape 3^-j+3^-r(1+3^-g+3^-l)(1+3^-p)(1+3^-q), r>=3, 0<=g<=l,0<=p<=q, H=max(j,r+l+p+q)<=32. If r>=4 its at-most-one-carry product cannot reach depth2, so grid lemma forces j1. Enumerate j1 all r, or r3 all j.
+3. Raw11 carry-free root on a two-token factor and a mass-five odd-three fork. Its complete shape after absorbing the outer product scale is
+```
+A=3^-j+3^-J(1+3^-p)
+     +3^-R(1+3^-p)(1+3^-g)(1+3^-l),
+J>=2,R>=3,j>=1,p>=0,0<=g<=l,
+h=max(j,J+p,R+p+g+l)<=31.
+```
+The J term is the primitive of the odd-three factor multiplied by the two-token factor; R absorbs that factor's fork product minima. Allow J,R independently meeting their minima (a safe superset). All 11 raw terms must survive without carry, so if J>=3 both product parts lie entirely at depth>=3, total product <1/9, hence j1 by grid lemma. Enumerate j1 all J or J2 all j, with h bound. This classification uses raw origin, not a bound on canonical digit count alone.
+
+All three families filtered by reduced mass11 and 7/27<=alpha<=23/27 (the lower value follows from c/(23/27)>7/27 at d>=52). Deduplicate across families by (u,h), not by an assumed feasible full polynomial. Exact counts:
+```
+raw17 20565 shapes, 338 initially unique selected;
+raw13 824568 shapes, 8387 additional unique selected;
+raw11 1040512 shapes, 371629 additional unique selected.
+```
+For each state build full residue powers modulo u through62. For d52..62 with k>=h, bmin=3^d-floor(u*3^k*23/27). Generate complement mass2 and mass4 by §31's anchored joins, as in §32: if bmin>3^(d-1)+2*3^(d-2)+1, two thirds forced; otherwise first-third anchored case; also allow no-first-third joins whenever bmin<=8*3^(d-3), enumerating remaining powers with exact canonical multiplicities. The latter condition never happens on these states; kept the branch to make completeness transparent. Verify strict subunit coprime companion, canonical mass11 and cap23/27, first-sum and first/second row. Exact results:
+```
+selected380354; eligible depths2648870; one-token lookups2632259;
+two-token last exponent lookups956197; no-first-third eligible depths0;
+complement hits43; strict coprime quotient24; residual mass/cap/sum0.
+```
+No high numerator factorization or primality claims. All d52..62 close before coefficient rows.
+
+**Frontier.** The entire L4 binary mode at (z,d_+)=(14,6) is now excluded: pure L4 was already closed, §§30–32 exclude O2/O8,O3/O7,O4/O6, §33 handles O5/O5 outside both masses7,9,11, and this section finishes the rest. Combined with §§26–29, **only binary outer lengths L=2 and3 remain** at actual collision rank20. No global increase in D>=20 yet. The grid lemma and raw-origin shape classification transfer the exact weighted carry budget to the normalized literal-one model under explicitly stated assumptions.
