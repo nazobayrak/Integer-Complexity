@@ -4112,3 +4112,24 @@ In particular at z<=13 a higher-dimensional nonreplaceable reciprocal product re
 ### Same symmetric constants at thirteen zeros
 
 Section13 reduces the symmetric h5..33 family through z<=13 to h7,15,25. The five-side synchronized replay §43 uses only these constants, mandatory row identities, positive geometry and homothetic degree, and does not assume a bound on the other side or use a twelve-zero-specific price rejection. Both sides have at least five positive vertices, while (z,d_+)=(13,9) in dimension one has r=10, hence exactly five on both sides. Applying the identical verified §43 state atlas eliminates the symmetric part of this allocation without a new search. The remaining five asymmetric profiles and pure residual are not claimed eliminated here. At (12,10) in dimension one r=11; the earlier five-side theorem requires at least six on its selected side and at least five on the other, reducing the geometry to a six/five split. Global D>=22 unchanged; no implication of D>=23 yet.
+
+## 94. Sharpened conditional paid-lift overhead at collision rank twenty-two (1 January 2027 UTC)
+
+**Literal-one/weighted synthesis audit.** At `18b297c322d540132d0b532abd1accf4db7ceaae`, checked THEORY.md, both topical indexes, saturated forest §60 (fixed split-token lift), the paid normalized budget39 theorem of canonical asymptotic §17.109 and prior peak bounds used in §60, and this packet §§92–93. The exact scale recursion and conditional joint paid budget are prior; the strict extension is their intersection with the new D>=22 theorem and stronger dimension reserve, yielding a new least-overhead necessary screen. No unrestricted integer-complexity conclusion or target instance.
+
+Keep exactly the fixed split-token lift hypothesis of saturated forest §60: for each normalized primitive b_v=3^-j_v choose least actual scale exponents e_v=max(j_v,sum_children e_u). The minimal paid addend charge on the prescribed skeleton is b_lift=q+epsilon, where epsilon=sum_(e_v>j_v)(3(e_v-j_v)-1); each nonzero overhead contribution is at least2. For a genuinely improving exposed component of this lift to which canonical paid budget39 applies, b_lift>=40, and q=z+r=D+t. Hence
+```
+D+t+epsilon>=40.
+```
+The collision-rank theorem §92 gives D>=22. For t>=2, saturated forest grouping reserve gives d_+>=3t, and §93 strengthens it to d_+>=max(3t,18−t) when z<=13 (pure/nonpure combined safe bound); otherwise z>=14. For each dimension define a conservative necessary floor
+```
+G(1)=22,
+G(t)=max(22,min(12+max(3t,18−t),14+3t)) for integer t>=2.
+```
+Thus G(2)=22,G(3)=23,G(4)=26, and G(t)=12+3t for t>=5. This is a relaxation of the possible ranks, not an assertion of existence at a listed pair. For integer D, t<=tmax(D):=max{t:G(t)<=D}; combine with paid lift to get epsilon>=max(0,40−D−tmax(D)). Exact relaxed table:
+```
+D      22 23 24 25 26 27 28 29 30 31 32 33 34 35
+tmax    2  3  3  3  4  5  5  5  6  6  6  7  7  7
+epsilon16 14 13 12 10  8  7  6  4  3  2  0  0  0
+```
+In particular every improving fixed split-token lift of actual collision rank22 requires paid overhead at least16; for dimension one specifically epsilon>=17. No rank22 lift with epsilon<=15 exists under these hypotheses. For an overhead cap E the bound is D>=min_t max(G(t),40−t−E), combined with (not replacing) §60's earlier independent low-overhead and pre-term-cap peak bounds. At E=0,2,4,5,8,12,16,20,24 the combined necessary floors are now35,33,31,30,27,25,22,22,22 respectively (old floors35,33,31,30,27,24,21,18,17). These are algebraic necessary inequalities on a declared skeleton under a fixed literal-power split-token lift; if integer grouping or another skeleton changes the paid charge, do not infer them for that representation without its own exact state. This is a concrete transfer of the new reciprocal rank theorem to a conditional ordinary paid-resource bound, not a universal intrinsic-complexity formula.
