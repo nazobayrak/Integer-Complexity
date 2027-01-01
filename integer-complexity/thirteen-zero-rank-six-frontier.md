@@ -2688,3 +2688,39 @@ u,v      regions   event steps     splits   maximum B positives   truncated   su
 Reasons respectively empty row10075/30630, A-support mismatch72165/47166, mandatory T/G mismatch10557/4730, A monic top4190/834. No B-support cutoff ever used, so both selected five-vertex sides fail with arbitrary opposing count. The [standalone replay](../code/rank21-five-side-asymmetric-replay.cjs) verifies source blob SHAs and exact summary counts; its reconstructed kernel was byte-compared against the executed version.
 
 **Frontier.** All nine asymmetric twelve-zero rank-nine cases are now excluded. Only the three symmetric depth classes h=7,15,25 remain at (12,9), necessarily five positive vertices on each side; (14,7) and (15,6) remain as before. D>=21 unchanged. This is an additional side-specific reserve for the asymmetric profiles, not a claim about the unresolved symmetric classes or unrestricted integer complexity.
+
+
+## 43. Complete twelve-zero positive-rank-nine exclusion via symmetric synchronized-prefix completion (1 January 2027 UTC)
+
+**Swarm / weighted-to-literal synthesis overlap audit at `ab36f15e87844a4ca718b73f83d0115859eeb30d`.** Full roster checked:762 accessible records, 16 pages, 20 project threads (19 ordinary, one Work), zero supported sends. Checked THEORY.md, both topical indexes, §§1–42 here, saturated forest §§72,80,82,85,88–89 and the pinned rank20 and both rank21 projective replay sources, plus new [symmetric five-side replay](../code/rank21-five-side-symmetric-replay.cjs). Prior §13's Catalan congruence sieve leaves h7,15,25; §14 excludes ≤4 positive vertices per side; §§41–42 finish all asymmetric twelve-zero profiles. The strict extension combines the weighted synchronized coefficient grid with the exact five-side rank-repair/projective event solver to exclude every remaining symmetric profile having five positive vertices on the smaller-depth side, with no assumption on the opposing count. No fixed numerical target.
+
+### Synchronized mandatory positions and rank repair
+
+Let alpha=(3^h-1)/3^h and beta=(2*3^h+1)/3^(h+1), h=7,15,25. The prior profile of §§13–14 has normalized least positive exponent s=1 and first nonmultiple t, with A_s=A_t=1, A_2s=2/3, A_(s+t)=1/3 and A_3s in {5/9,2/9}; B synchronized at one third of these A values. The scaled rows x,y have therefore
+```
+first and t: (M,M); second: (2M/3,2M/3);
+overlap: (M/3,M/3); third: (5M/9,5M/9) or (2M/9,2M/9),
+M=3^(h-1).
+```
+All mandatory positions except s,t (earlier unit values on A) have A strictly subunit. Each is proper because s+t>t and the top must be unit and after s+t,3s. A first-band atom supports only a connected component raw ideal. The scaled LSM sign for A is negative because alpha*(1/3)<1, so §42's shared root argument requires some singleton S at s and connected T at t with S⊆T. Select X,G at 2s,s+t and Y at3s. Exact equations
+```
+S·w=1, (X-2S)·w=0, (G-S-T)·w=0, Y·w=3.
+```
+as §42 guarantee rank>=3: if first three had rank2, X contains S, G=T∪X and span(S,X) has no binary ideal indicator of weight3. Thus at most two free parameters again (padding lower-dimensional cases only relaxes unused positive variables). Forced lattice-only recurrence fails at indices n=9,18,27 for h7,15,25 respectively. A first repair by two nonmultiples at or below n requires t<=n/2; otherwise every lattice row remains the impossible forced recurrence. Impose first nonmultiple intervals j<t<j+1 for integer j>=1, t<=n/2, primitive weights strictly positive and all raw ideals>=1. These are necessary, including each admissible rational or irrational weight geometry. By universal synchronized extension §13, B's monic top cannot occur below (h+2)s, as positive B coefficients are then A/3<=1/3. Its homothetic degree therefore satisfies deg B>=h+2. All of these are finite linear constraints except the coefficient requirements, checked at their actual merged events.
+
+### Synchronized event queue
+
+Generate the same 20 unlabelled five-vertex forests and all shared S,T,X,G,Y choices. Use rank repair to form the affine support, projective clipping and raw-ideal collected-ID convolution of §41, and the exact one-sided row solver of §15. Additional necessary rejections: at any generated event earlier than t, if no equality with an integer multiple of s in the corresponding bounded band holds, reject that sign region (before t no noninteger positive A or B position and hence no noninteger cross can occur); before h+2 require scaled coefficients x=y (the proven diagonal window, not a numerical heuristic). At actual third-slot event check either of the two allowed scaled rows. All sign comparisons in these additional tests are exact projective region partitions; never infer all weights from one sample. At t and s+t require their exact mandatory rows, plus earlier first and second. Preserve monic endpoints and homothety as before.
+
+The [standalone replay](../code/rank21-five-side-symmetric-replay.cjs) reuses the pinned projective and arithmetic helper prefixes, checking blob SHAs, and includes only the new setup/necessary checks. Its reconstructed core was byte-compared with the executed core. Exact counts per depth:81,022 distinguished-mask visits;3,446 consistent rank3 and71,360 rank4 systems before positivity/degree/interval screening. After dedup by complete affine support, linear region and mandatory labels:
+```
+h    initial systems   explored regions   event steps  alternate branches  max B positions  truncated/surviving
+7         1731              7002             41683           5271              16                  0/0
+15        2183              5240             24362           3057              12                  0/0
+25        2855              5880             27025           3025               8                  0/0
+```
+All branch rejections are actual mandatory/support/row impossibilities. No B-support cardinality cutoff occurred. Examples of early effective pruning: prior-to-t nonmultiple contradiction2402/1779/1401 regions; prescribed A-support contradiction4560/3454/4472. The underlying synchronized arithmetic and degree inequalities are theoretical; exact replay establishes finite elimination of the five-side shapes. No inference from finite rational samples or tolerance.
+
+### Frontier
+
+Every remaining symmetric h7,15,25 profile at z12 now requires at least six positive vertices on the smaller-depth side, and at least five on the other by §14. Therefore r>=11, d_+>=10 in dimension one. The asymmetric cases already excluded at five-by-five by §§41–42, and higher-dimensional cases at this rank closed by §40. This proves **(z,d_+)=(12,9) is entirely excluded**, extending the prior twelve-zero reserve by one. At D=21, the only remaining equality allocations are **(14,7) and (15,6)**; (13,8) was closed in §40. Necessary global D>=21 remains unchanged until those close. The new side-specific proof is independent of the opposite support cardinality, and preserves literal/weighted model distinctions.
