@@ -61,6 +61,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [First fractional reverse deficit and unit closure (§147)](integer-complexity/thirteen-zero-rank-six-frontier.md#147-shared-first-fractional-reverse-deficit-and-collective-unit-fiber-closure-1-january-2027-utc): synchronized complementary reverse fractional state, collected-unit equality propagation and factor-prefix count reserve reduce the univariate frontier to 55 shapes and 276 minimum modes.
 
+[Common reverse denominator envelope (§148)](integer-complexity/thirteen-zero-rank-six-frontier.md#148-common-reverse-denominator-envelope-and-canonical-essential-deficit-generators-1-january-2027-utc): exact max-plus shared reverse depth costs and unique essential generator digits; degree endpoints lie in the common essential Newton-edge semigroup.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
