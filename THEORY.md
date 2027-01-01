@@ -82,6 +82,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Unit-shifted fractional complement rows (§161)](integer-complexity/rank-seven-frontier-continuation.md#161-unit-shifted-fractional-complement-rows-and-chain-profile-reserve-1-january-2027-utc): a nonleading unit in a one-fraction tetranomial forces additional distinct fractional B labels and excludes another shape.
 [Two-positive-fraction essential-generator trichotomy (§162)](integer-complexity/rank-seven-frontier-continuation.md#162-two-positive-fraction-essential-generator-trichotomy-and-middle-stripe-1-january-2027-utc): mandatory middle stripes and larger sole-state edge restrictions give explicit essential cases for all 109 remaining two-fraction branches.
 [Larger tetranomial residual and mirror exclusion (§163)](integer-complexity/rank-seven-frontier-continuation.md#163-larger-tetranomial-residual-catalogue-and-reflected-sole-generator-exclusion-1-january-2027-utc): complete smaller-cofactor ternary catalogue forces reflection and closes six nested obligations.
+[Complete larger three-chain exclusion (§164)](integer-complexity/rank-seven-frontier-continuation.md#164-two-generator-smaller-cofactor-lift-and-complete-larger-three-chain-exclusion-1-january-2027-utc): linear primitive two-shift box, complete finite ternary geometry and common-edge obstructions exclude every larger orientation of the three-chain.
 
 | Question | Start with |
 |---|---|

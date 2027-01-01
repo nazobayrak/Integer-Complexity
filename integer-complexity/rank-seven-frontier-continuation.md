@@ -580,3 +580,53 @@ Apply this at rank-seven dimension-one binary3+5, with larger three-chain A havi
 ### Exact replay of all remaining alternatives
 
 [Updated replay](../code/rank-seven-larger-tetranomial-mirror-replay.cjs) asserts the support cap and catalogue scope and removes only this proved sole-larger alternative. Starting from §162's atlas, re-enumerate all earlier-pair choices, optional one-fraction strict/edge-slope profiles and remaining two-fraction cases; do not interpret the earlier first witness as unique. For the two affected shapes and5 minimum modes, 715 earlier-pair visits and20,338 completion calls (185 splits and1056 added-row visits, maximum depth2) leave175/181 nested fine branches, of which103 have two-fraction witnesses (100 middle,3 endpoint) and72 one-fraction witnesses (55 strict,2 equal-slope,15 sole). All six former sole-larger first witnesses are now eliminated even after the other disjunctions are reconsidered. The affected first-fractional obligations fall60→59. Across the two partitions **42 shapes,227 minimum-root modes,4292 first-fractional branches** survive. No change to the general D>=23 or d_+>=7 bounds; no fixed target.
+
+
+## 164. Two-generator smaller-cofactor lift and complete larger three-chain exclusion (1 January 2027 UTC)
+
+**Bounds synthesis / existing-idea audit at `1240cd1fcd9647ca3ba5bf6e3a0500bb0fb4a80e`.** Checked THEORY.md (blob 6e2e53ab101740aace0090d707e6382b72b41686), both topical indexes, fixed-defect rank shells, canonical ternary-digit/growth/sparse-factor map, weighted normal form (scope distinction), canonical asymptotic §§17.159,165, prior reciprocal §§146,148, and continuation §§153,158,162–163. Reused the [collision-rank certificate](../code/residual-binomial-collision-rank-replay.cjs), [two-fraction essential cases](../code/rank-seven-two-fraction-essential-replay.cjs), and [smaller-cofactor catalogue](../code/rank-seven-larger-tetranomial-residual-catalogue.cjs). Section 158 gives a quadratic primitive exponent bound for three arbitrary positive residual shifts; §163 gives a linear bound on the second shift when the first primitive shift is one. **Strict extension:** remove the latter assumption using a two-generator label lift, derive a linear primitive box, and exhaust the full smaller-cofactor ternary residual geometry. Combined with endpoint reachability and the minimum/prime-grid obstructions this eliminates *every larger-side orientation* for the affected three-chain, including the previous middle-essential cases. The result is for the specified reciprocal positive model, not an unconditional formula-cost or integer-complexity lower bound.
+
+### Primitive linear-box theorem with no unit-shift assumption
+
+Let K be a field and
+```
+P=1+w Z^d+v Z^j+u Z^e, 0<d<j<e, w v u !=0,
+Q(0)=1, deg Q=f<e, |supp Q|<=M,
+P Q=1+c Z^(e+f), c!=0.
+```
+Since f<e, all positive Q support positions have a predecessor by d or j, with a path to zero of length at most M−1. Thus f<=(M−1)j and Q is the truncated inverse of 1+w Z^d+v Z^j. As in §163, e is the first nonzero positive position of T=(1+w Z^d+v Z^j)Q, and u=-T_e, so e<=f+j. In particular e has a count label (a,b) with a+b<=M in the same two-shift semigroup. Hence gcd(d,j,e)=gcd(d,j)=g.
+
+Give each Q support position t a nonnegative two-dimensional count label v_t of total length <=M−1 by choosing any predecessor path. Lift to K[X,Y]:
+```
+P_hat=1+w X+v Y+u X^a Y^b,
+Q_hat=Σ_t Q_t X^(v_t[1]) Y^(v_t[2]).
+```
+Evaluation (X,Y)=(Z^d,Z^j) recovers P,Q. The four P_hat labels are distinct and include 0,(1,0),(0,1), whose convex hull has dimension2. If evaluation did not identify any distinct labels among the formal product input pairs, the lifted product would already be a binomial: every coefficient at a degree other than zero and e+f would cancel at that same unique formal label. The Newton polytope Minkowski identity over a field (as used in §158) makes this impossible, since the lifted product contains a translated copy of the two-dimensional P_hat polytope.
+
+Therefore there exist distinct product input labels with equal evaluated exponent. Unshifted input labels (from multiplying by 1,X,Y) have total length at most M. Shifted labels from the term X^a Y^b have length at most2M−1. If both labels are shifted their common (a,b) cancels, leaving two labels of length<=M−1. In all cases the equality difference is a nonzero integral multiple of (j/g,−d/g) and the two absolute coordinate differences are at most2M−1; at least one is at most M (for a mixed pair the coordinate in which the unshifted label is larger is bounded by M). Since d<j,
+```
+1<=d/g<=M,    d/g<j/g<=2M−1,
+f/g<=(M−1)(j/g),    e/g<=M(j/g).
+```
+This is an all-field theorem. It improves the general determinant-box bound specifically in the larger-tetranomial orientation; it does not require any prior scalar integrality of j/d, and it does not claim these ambient ceilings are sharp for actual factors.
+
+### Complete ternary smaller-cofactor catalogue
+
+[Two-generator catalogue](../code/rank-seven-two-generator-smaller-cofactor-catalogue.cjs). In F_3 with M=24 enumerate coprime primitive pairs 1<=d<=24,d<j<=47 and w,v in {1,2}. Maintain the exact sparse nonzero positive coefficient map of (1+wZ^d+vZ^j)Q for each truncation. Starting at Q=1, its smallest pending positive index is the next nonzero inverse coefficient position; insert its negative coefficient into Q and update the three product terms. There are at most M−1 such insertions per profile. For a candidate stop, the smallest remaining pending position determines e and its negative determines u. Check e>max(f,j) and that adding u Z^e Q cancels every positive row except the top e+f. This enumerates every admissible nonzero terminal coefficient f, not merely a selection of gap lengths. All arithmetic is in the finite field.
+
+Exactly2108 primitive coefficient profiles,48,484 truncations and39,066 determined product candidates give46 valid rows. **Every row has d=1, e=j+1, f=j−1**; they are precisely the §163 catalogue, now proved complete over the whole primitive box. Independent dense inverse/product calculations over p=2,3,5 and M=2,...,5 check42,851 tuples with88 matching products. The larger arbitrary tetranomial theorem is still finite-cap and characteristic-three specific; the linear-box lemma is independent of that census.
+
+### Larger positive three-chain factor is impossible
+
+Let A be the larger of two canonical nonbinomial ternary prime-reciprocal factors; suppose A has exactly four collected positions, its only unit at the leading degree, so the reverse P has support {0,δ,η,e}, 0<δ<η<e, all three positive-depth positions. The smaller cofactor has collected support at most24. The common reverse envelope (§148) cannot have e as an essential generator, since it would then occur as a shared reverse position on the smaller factor. The potential essential deficits of A are thus δ and η; δ is always essential.
+
+If only δ is essential, §163 already excludes this configuration. Otherwise η is also essential. The common Newton endpoints e,f are sums of the essential edge generators by §148, so at least one of δ,η is on the common line.
+- If just δ lies on the edge, both endpoints are integral multiples of δ. The edge residual of A is the trinomial 1+wZ+uZ^m, with smaller cofactor degree n<m. By §153, m=2,n=1 (its proof uses only nonzero residual coefficients). But f=δ<η, contradicting the shared essential η.
+- If just η lies on the edge, the same trinomial argument gives e=2η,f=η. A's first positive forward position is e−η=η. In any genuine positive almost-unit pair the least positive forward position of both factors must agree: otherwise the earlier position has coefficient at most the opposing strict constant, less than one. Here B has a reverse position δ<η=f by common essentiality, so its corresponding positive forward position f−δ<η contradicts that equality.
+- If both lie on the edge, the full reverse residual support has four positions, and the smaller cofactor residual has at most24 terms. By the new catalogue the primitive d=1 and η is a multiple of δ, with η depth exactly q times that multiple. This contradicts η being essential, since that depth is attainable by repetitions of δ. Alternatively e=δ+η makes the full support reflected, independently excluded by §146.
+
+This proof does not need to decide whether other off-edge positions of B occur, its numerator, or the common slope. It assumes exactly four positions on A (no additional integral/off-edge letters), and genuine nonbinomial normalized factors. Together with §153's one-positive-fraction larger-side exclusion (and §152's all-unit result), it excludes the larger orientation of the three-positive chain factor in the present reciprocal rank-seven binary3+5 frontier. No equivalent theorem is asserted for weighted trees without the canonical hypotheses.
+
+### Full affected atlas replay
+
+[Orientation replay](../code/rank-seven-three-chain-orientation-replay.cjs) checks the new catalogue and raw opposing cap and restricts the middle-essential case to B larger, in addition to the already-proved endpoint and sole restrictions. Reconsider all earlier pair choices and one-fraction alternatives rather than treating stored first witnesses as unique. From §163, 682 earlier-pair visits and19,492 completion calls (179 splits,1032 added-row visits, maximum depth1) leave172/175 nested branches:100 two-fraction witnesses (97 middle and3 endpoint),72 one-fraction witnesses (55 strict,2 equal-slope,15 sole). Three nested branches and one first-fractional obligation eliminate after all other alternatives are reconsidered. Across both partitions **42 shapes,227 modes,4291 original first-fractional branches** survive. The established D>=23 and d_+>=7 remain unchanged. No fixed target.
