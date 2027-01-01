@@ -2129,3 +2129,76 @@ For r=2, 2B_2=1−(||delta||²+2lambda max delta+lambda²). Hence one atom requi
 Example: k=3, alpha_i=4/5. The grouped first-row simplex is feasible (sum deficits3/5), yet B_2=7/25 and P=64/125. Two distinct common atoms would contribute at least 2B_2/P=35/32>1 at their sum. Thus the first-row simplex and all its grouping caps alone are insufficient, even with perfectly symmetric constants. Higher-order coefficients in (3) give a strictly structured extension beyond testing atom pairs separately: if two-atom and three-atom sums coincide, their lower contributions add, while both individual inequalities could pass. This identifies exact collision multiplicities to test in the general weighted tree/reciprocal-witness interface; it does not assert a new global intrinsic integer complexity bound.
 
 **Exact controls.** 1,000 independent rational deficit simplexes of arities3–7.4,980 injection inequalities and4,980 simultaneous minimum witnesses,3,980 proper subgroup lower/equality pairs,4,436 independent vertex-enumeration controls match.51,474 exact integer-scaled atom-only product coefficient comparisons match (2), including14,386 exponents with contributions from multiple cardinalities. All atoms in the finite collision controls lie in [10,19], hence none is a sum of two positive generators. The proof of the general bound and simultaneous relaxed attainment does not rely on sampled weights, finite depths or any unverified coefficient-grid divisibility.
+
+
+## 56. Forced prefix endpoint reserve and a finite one-atom three-factor geometry atlas (1 January 2027)
+
+**Swarm / cross-lane synthesis and existing-idea audit at `b7cc60af2718208ec299d4706670074a65dffdfd`.** Entire active project roster inspected (762 account records,20 project records,19 ordinary chats,zero supported sends); no new chats or direct sends. Checked THEORY.md, both topical indexes, this packet §§28–30,55, reciprocal frontier §§46,71,97,108,116–119, saturated forest §§64–65,68, and canonical asymptotic §§17.159,165 (blob `93cff5874cc930dde76fce7d52d236ced8d2c0b4`). The prior three-slot reserve (§108) forces *some* factor's second positive term in the first three slots; it does not force one among a prescribed subset when a larger third tree can absorb the early terms. Prior persistent event continuation operates inside a supplied geometry cell. **Strict extension:** force the second term of a prescribed subset by a deficient prefix endpoint, independent of coefficient magnitudes, with a linear bound when exactly one other factor can supply new events. Synthesis with the established Newton homothety and bounded modular rows gives a finite exact support relaxation for every remaining single-atom triple of sizes 2+2+3, not merely the all-two-vertex four-factor case of §108. No change to the global D>=22 theorem.
+
+### Prescribed-subset endpoint lemma
+
+Let H=product_(i=1)^k A_i be a finite positive univariate almost-unit product: all factors have constant in (0,1), every occupied coefficient in (0,1], leading coefficient one, and every positive occupied coefficient of H equals one. Suppose all have the same least positive support position s>0. Fix a nonempty set S of factor indices such that at least one first coefficient [s]A_i in S is strictly less than one. Let T be the least second distinct positive support position among these selected factors (infinity if none). For each i not in S, write m_i=|supp A_i| including zero.
+
+Start with every prefix containing exactly positions 0,s. Keep all selected prefixes frozen and extend the others one support event at a time. Denote the current last positions by M_i and their sum by E. If every next unseen support position of every factor is greater than E (including a missing next position), the only term contributing at E is the product of the prefix endpoints. It is unique, since reaching the sum of all prefix maxima requires every coordinate to be maximal, and no unseen positive term with exponent greater than E can contribute. Its coefficient is positive and strictly less than one because one selected endpoint remains subunit. This contradicts the almost-unit condition. Consequently some next event is at most E. If T<=E we are done; otherwise an outside prefix must advance to a position no larger than E.
+
+In particular, when a single outside factor C remains, with m=|supp C|, the bound is
+```
+T <= [1+|S|(m−1)] s.                                    (1)
+```
+Initially M_C=s. Every outside advance increases M_C by at most |S|s; at most m−2 advances can occur before C is exhausted. The terminal E is therefore at most [1+|S|(m−1)]s. The bound uses exact collected support size (not raw ideal count), and applies even to nonintegral exponents. If all factors are selected, the same argument gives T<=ks, independent of more restrictive Newton-inequality refinements.
+
+For several outside factors, each advance gives E_new<=2E−s and there are at most N=sum_(i not in S)(m_i−2) advances. Therefore
+```
+T <= [1+(k−1)2^N]s.                                     (2)
+```
+This is a finite, conservative general bound; it does not assert the exponential envelope is sharp. The monotone prefix proof is valid for any strictly ordered positive real shifts on the line. In the arity>=3 almost-unit setting, §116 supplies strict subunit atom coefficients in every selected factor, so every nonempty prescribed S meets the hypothesis. The proof does not use reciprocal costs or the ternary grid.
+
+### Forced recurrence before a selected second term
+
+For k=3 select A,B, with strict first coefficients x,y and constants alpha,beta. Let C be the outside factor and suppose the common monoid has one atom s, scaled to s=1. Thus all support positions are nonnegative integers. For every 0<n<T, the product coefficient is determined by
+```
+H_n=alpha beta C_n+(alpha y+beta x) C_(n−1)+xy C_(n−2).
+```
+Here absent coefficients and negative indices are zero. In fact **H_n=1 throughout 1<=n<T**. H_1,H_2 are positive wherever in this range (the latter has xy C_0). If H_n=0 for some n>=3 below T, positivity gives C_n=C_(n−1)=C_(n−2)=0. Let j be the last occupied C position below n; it exists since C_1>0, and j<=n−3. At exponent j+2<T there is then only xy C_j, strictly between zero and one. Contradiction. Thus the entire outside prefix is uniquely forced by the exact recurrence
+```
+C_n=[1−(alpha y+beta x) C_(n−1)−xy C_(n−2)]/(alpha beta),
+        1<=n<T.                                          (3)
+```
+Any negative, >1, off-grid or shape-incompatible term rejects this selected spacing. In particular there cannot be two consecutive absent C positions before T when their second index is below T, and the successive occupied C positions needed to cover the prefix have gaps at most two until the first selected second term is reached. Equation (3) is a coefficient relaxation, not a claim that every nonnegative forced prefix extends to a full product. It provides a cheap exact check before the full geometry atlas.
+
+### Complete finite geometry relaxation for the remaining rank-six triples
+
+At the sole D=22 allocation (z,d_+)=(16,6), saturated §64 leaves the three-factor seven-positive-vertex partitions with two factors containing two positive vertices each and one containing three; §116 proves a common single atom and removes all pure factors. Select the two smaller factors in (1). The third factor has at most eight collected positions by the raw ideal bound. Thus one selected factor has second positive position T<=15s. For a two-vertex chain its degree is this second position, and for a two-vertex antichain its support is {0,s,t,s+t} with t>=s (coincident t=s gives {0,s,2s}). Hence
+```
+at least one two-positive factor has degree <=16s.         (4)
+```
+For the two-antichain + chain-and-singleton survivor the third raw ideal count is six, so the sharper bound is12s. For the two-antichain + rooted fork survivor the third raw ideal count is five, giving10s. For the chain + antichain + three-antichain survivor use16s. These are exact necessary shape bounds, not an assumption that the collected support attains its raw count.
+
+For any fixed scalar tuple of reduced depths h_i and coprime ternary numerators u_i that passes the earlier scalar/grouped atom rows, the following finite procedure now exhausts the positive support geometry before testing actual primitive origins:
+
+1. Normalize s=1. Every projected positive-skeleton node shift is a positive integer: it is the difference of the positions of its ancestor ideal including the node and the immediately preceding proper-ancestor ideal. These positions are occupied and belong to the common monoid generated by s. Newton homothety (§17.159) gives integer degrees e_i=t h_i/g, g=gcd(h_i), for one integer t>=1.
+2. Choose which of the two two-positive factors witnesses (4). Its degree is an integer in [2,16] (use12 or10 for the corresponding shapes). Equivalently enumerate t<=floor(16g/min(h_small1,h_small2)), with the shape-specific bound replacing16. Thus at most16 scale choices, independently of the largest depth. If both reduced small depths divided by g exceed the bound, reject without any support search. Require e_i>=r_i, and the subset-degree dissociation of §116.
+3. For each allowable unlabelled skeleton tuple, enumerate the positive integral weights of its r_i vertices summing to e_i. Form all ancestor-closed raw ideal sums exactly, collecting equal exponents. Keep only profiles with common smallest atom1 (the actual common monoid is {0,1,2,...}); check (3) on the known first row when the first selected spacing is available. Every actual origin yields one of these profiles; no arbitrary exponent guard or sign arrangement is needed. The composition enumeration uses binom(e_i−1,r_i−1) weight tuples per factor; for fixed shape sizes this is polynomial in the numerical degree, not its binary length.
+4. For each distinct collected support tuple compute the occupied sumset of the supports. Process it in strictly increasing order. At exponent n, subtract every term using at least two positive positions (all smaller than n); obtain R=3^(d−1)(1−cross), where d=sum h_i. Require R integral. The remaining coefficient equation with a=product u_i is sum_i (a/u_i)y_i=R, 0<=y_i<=3^(h_i−1). By §116's sum-alpha bound at most one alpha_i<=1/3; for every other i, u_i>3^(h_i−1), so reducing modulo u_i fixes its coordinate uniquely in the allowed box. The final coordinate (if any) is determined by subtraction; verify the full row, zero for absent positions, positive for present positions, and unit at every endpoint. Include the stronger Newton valuation grid at each n if desired. Pairwise coprimality of u_i is the already-proved scalar prerequisite, not inferred from this geometry. This is the same exact row method as §46; no fresh search over coefficients is needed. Check the entire product as a final independent identity.
+
+The atlas has no false rejection for any admissible rank-six triple. A surviving support profile is only a positive polynomial witness until formal reciprocal origins and zero prices are also proved feasible by §§28–29 or an equivalent exact origin proof. This reduces the previously open step after the scalar rows for L2–6 to a finite bounded-scale integer composition search, irrespective of denominator size. No claim that these scalar groups have already been exhausted. All bounds in the first two paragraphs hold in the broader declared-positive weighted model; only the last atlas imports literal-one reciprocal extraction and its grid.
+
+**Exact finite endpoint controls.** Enumerate every outside support containing {0,1,d} for d=2..13, plus {0,1}, and selected next positions T from2 through 2m+3. With integer-scaled positive coefficients (denominator30), use A and B supports {0,1,T} and {0,1,T+1} and first numerators15, C first numerator20 and other nonzero endpoints30. Freeze the selected sides, advancing C while its next position is at most current endpoint sum and below T. In every case where T remains beyond the final endpoint sum, directly enumerate all triples at that sum. All50,516 terminating cases have exactly one product contribution and its numerator strictly below30^3. This independently checks the event obstruction including gaps before the worst-case bound.
+```javascript
+let checked=0;
+for(let d=1;d<=13;d++)for(let mask=0;mask<1<<Math.max(d-2,0);mask++){
+  let C=d===1?[0,1]:[0,1,...Array.from({length:d-2},(_,i)=>i+2).filter((_,i)=>mask>>i&1),d];
+  for(let T=2;T<=2*C.length+3;T++){
+    let end=1,idx=2;
+    while(idx<C.length&&C[idx]<=end+2&&C[idx]<T)end=C[idx++];
+    if(T<=end+2)continue;
+    let A=[[0,24],[1,15],[T,30]],B=[[0,24],[1,15],[T+1,30]],CC=C.map((v,i)=>[v,i===0?24:i===1?20:30]);
+    let terms=[];
+    for(let [a,x]of A)for(let [b,y]of B)for(let [c,z]of CC)
+      if(a+b+c===end+2)terms.push(x*y*z);
+    if(terms.length!==1||terms[0]!==225*(end===1?20:30)||terms[0]>=27000)throw Error("prefix collision");
+    checked++;
+  }
+}
+if(checked!==50516)throw Error("control count");
+```
