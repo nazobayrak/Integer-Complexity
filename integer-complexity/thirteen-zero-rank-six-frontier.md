@@ -2120,3 +2120,46 @@ k=37, n=5
 4,5,deg
 ```
 Only integral degrees receive inverse tests; no primality or cost-cap assumption beyond O2/O8 was used. Thus all five residuals are impossible, and the complete L4 O2/O8 branch is closed at z14,d_+=6. The remaining L4 active allocations are O3/O7,O4/O6,O5/O5; L2 and L3 still open. Global D>=20 unchanged.
+
+
+## 31. Exact anchored-residue joins and complete four-length odd-three/odd-seven closure (1 January 2027 UTC)
+
+**Literature synthesis / existing-idea audit at `b5ad2bf5f8fcca1d104a6735e5d7da81cf7b4334`.** Checked THEORY.md, both topical indexes, §§1–30 here, saturated forest §§71,80–81, state/feasibility §§32–36 and ternary-digits-growth-shells-and-sparse-factors. [Altman, representing numbers of bounded defect](https://arxiv.org/abs/1603.06122) constructs finite low-defect polynomial coverings with exact defect truncation, for intrinsic complexity. [Lenstra, finding small degree factors of lacunary polynomials](https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1999a/art.pdf) proves polynomial-time low-degree polynomial factoring in sparse representations over number fields. Neither is an evaluated integer divisibility sieve: e.g. X+1 does not divide X^2+3 over Q (remainder4), yet at X=3 their values are4 and12, respectively. Evaluated divisibility can therefore hold without polynomial divisibility. Section21's exact direct sparse reconstruction and §30's O2/O8 search are prior. The strict extension here is an anchored complement residue join reusing the same powers across all depths, plus complete O3/O7 L4 closure. No fixed integer or exponent target.
+
+### Anchored-residue join lemma
+
+For radix q>=2, positive divisor u, exponents in [0,D-1], and known anchor sum B (allowed to vary with d<=D), require complement b=B+sum_(i=1)^r q^(e_i), and u | q^d-b. Sort the unanchored e_i. Split at floor(r/2). Enumerate sorted exponent multisets in each half, store each first-half residue in buckets and its exact exponent vector. For each second-half vector compute wanted residue q^d-B-sum q^e mod u. Join all bucket entries, enforcing the ordering across the split and total per-exponent multiplicity at most q-1 including anchors. Each canonical completion occurs exactly once (the split of its sorted exponent list), and every retained pair gives the exact integer congruence. With bit arithmetic on O(D log q + log u)-bit integers, enumeration and lookup (deterministic sorted map or hash with checked equal keys) costs O(D^ceil(r/2) times polynomial bit factors, plus J times those factors), where J counts equal-residue candidate joins before final filtering. This is output-sensitive in the candidate join count, not an unqualified polynomial bound in sparse bit length or in the final accepted count. The meet-in-middle principle is standard; its value here is the forced anchor reduction, not a new generic subset-sum theorem.
+
+In particular r=1 gives a single bucket lookup per depth, r=2 uses one lookup per last exponent. Build the power-residue table for each divisor once, reuse for every d; no integer or polynomial factorization. Canonical multiplicity, exact depth, parity, individual mass caps and coefficient rows are tested after congruence. Exact controls: 14,592 direct-versus-bucket comparisons across radices2..7, depths3..10, moduli2..70 except multiples of radix, three anchor choices and one/two unknown tokens; 11,558 matching exponent tuples, zero mismatches. For example for b=2*3^(d-1)+3^i+1 the lookup is 3^i≡3^(d-1)-1 mod u; for b=3^(d-1)+1+3^i+3^j it is 3^i≡2*3^(d-1)-1-3^j mod u.
+
+### Four-length O3/O7
+
+Active budget10. Canonical odd-three has mass3 or5; cap7/9 or17/27 respectively. O7's canonical mass/value upper caps (safe even without greedy tightening) are
+```
+m<=21:1; <=25:25/27; <=31:23/27; <=37:7/9;
+<=41:137/243; <=49:43/81; <=65:307/729.
+```
+At mass3 the entire §30 proof applies unchanged: O7 caps are bounded pointwise by the O8 table at every m<=65, and §30 uses only the mass3 and cap7/9 hypotheses for the first factor, not its exact active topology. Thus restrict to carry-free O3 mass5, necessarily the two-child star
+```
+alpha=3^-j+3^-r(1+3^-g)(1+3^-l), j>=1,r>=2,0<=g<=l;
+h=max(j,r+g+l).
+```
+This is the canonical §24 and state §34 raw-five classification; no other root partition can have five raw tokens. Its companion beta=v/3^k has mass m<=65. The complement b=3^d-uv (d=h+k) has even mass2 or4; s3(uv)=2d+1-s3(b)<=5m, giving d<=164. All factors are strict subunit, coprime, odd and nonunit; first-sum alpha+beta>=1.
+
+Since alpha<=17/27, b/3^d>10/27. At d>=4 a canonical mass2 complement has at most1/3+3^-d<10/27; a mass4 complement without a first-third has at most8/27. So b always has mass4 and first-third. The general lower bound alpha>2/9-3^-d>=17/81 implies j<=2 or r=2 (if both >=3, max1/27+4/27=5/27).
+
+**d<=94:** Let m0 be the smallest odd integer >=(2d-3)/5. Canonical m<=2k-1 implies k>=(m0+1)/2 and h<=75. Generate every star with h<=75 from the two intersecting families j=1,2, r>=2, g+l=h-r, and r=2,j>=3, g+l<=75-2. Deduplicate by (u,h); require reduced, mass5, 17/81<=alpha<=17/27. 42,332 states. For each state build complete power-residue buckets up to93. At each d from h+2 through94 with m0<=min(65,2k-1) and alpha+O7cap(m0)>=1, b=3^(d-1)+1+3^i+3^j, 0<=i<=j<d. Bucket join as above; skip i=j=0 and i=j=d-1 (threefold multiplicity at the anchor). Check strict quotient, gcd, canonical odd mass >=m0, residual cap, first-sum and two coefficient rows.
+```
+states             eligible depths      single-token lookups       congruence pairs
+42332                1040597                78007987                    70074
+strict quotient     residual cap/sum        first row              second row
+1548                       234                 31                        9
+```
+No approximate arithmetic or factorization. Of nine second rows, eight fail the empty-alternate positive-cross lattice recurrence. The last (h,k;u,v)=(3,13;17,1406755), first(8,182051),second(4,256039), alternate(0,330027), fails refinement §8: minimum cross mass5416732 exceeds R/3 by633763, so the alternate nonlattice branch cannot occur. Forced lattice third-row residual6019359 has no bounded solution. Thus all d<=94 close.
+
+**95<=d<=164:** m>=39 implies beta<=137/243 and alpha>=106/243. Then b/3^d>=1-(17/27)(137/243)>5/9+3^-95; two first-thirds forced, b=2*3^(d-1)+3^i+1, 0<=i<=d-2. For alpha the higher floor forces j=1,r=2: j>=2,r>=3 is too small; j>=2,r=2 requires both gaps zero to exceed 106/243 (one positive gap gives <=1/9+8/27=11/27), but both zero creates a carry; j=1,r>=3 likewise either both gaps zero (carry) or <=1/3+8/81=35/81<106/243. Thus h=2+g+l, enumerate h<=162,g<=l with exact canonical mass5 and floor/cap. 6,560 states. Build residues P_i mod u through162, and for all d>=max(95,h+2) through164 lookup P_i≡P_(d-1)-1 mod u. Test i<=d-2, exact division, strict coprime quotient, O7 mass and value cap and first-sum:
+```
+states       depths/lookups      congruence hits      strict quotient      cap/sum
+6560            291550                 1123                1071                0
+```
+No remaining first-row state. This closes all O3/O7 including its canonical mass3 part via §30. Only O4/O6 and O5/O5 remain in L4, and L2/L3 remain as before. Necessary D>=20 unchanged. The anchored residue join is reusable for other arities and radices; it does not resolve unrestricted integer factorization or supply an intrinsic complexity bound.
