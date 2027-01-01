@@ -2732,3 +2732,44 @@ If both selected isolates are the sole raw contributions at their respective fir
 
 **Matched exact controls.** 200 elementary-symmetric kernels with5,726 strict mixed determinants; 3,509 spanning staircase paths constructed exact rational scales,67,670 cells verified at/below one with precisely the path unit. On250 small weighted class grids, exhaustive88,512 masks match the dynamic-program maximum.16,187 random admissible binary lattice margins and33,295 cross-product inequality cases also match. These are independent checks; the symbolic determinant, lattice and path arguments give full generality.
 
+
+
+## 65. Exact multiplicative trade certificates and sharp three-factor cube unit capacity (1 January 2027 UTC)
+
+**Exact-state synthesis / existing-idea audit at `8a9be8c79b35c674a5795a0a8483cec158427566`.** Checked current THEORY.md, both topical indexes, state §§28–30,55–64, weighted normal form, structural-divisibility/reconstruction, literal frontier §§123,126–130, canonical asymptotic §§17.130,159,165,168. State §64 already proves the sharp two-factor staircase scaling relaxation and mixed determinant. Classical Farkas duality and determinant circuit bounds are reused. Strict extension: a rational-product (no numerical logs) test for arbitrary-factor unit masks including forced extra units, and sharp 2x2x2 elementary-symmetric middle capacity. [Exact replay](../../code/shared-atom-multiplicative-trade-replay.cjs). No fixed target.
+
+### Balanced trades
+
+Let d factor alphabets have n_i choices; T is their Cartesian product, and K(t)>0 a supplied rational kernel (e.g. the intermediate elementary symmetric coefficient at fixed ratios in §64). Seek positive individual scales u_(i,k) such that K(t) prod_i u_(i,t_i)<=1, equal to one on S subset T. This is the separable scaling relaxation, ignoring endpoint bounds, actual coefficient hierarchy and reciprocal prices. Let a_t be the zero-one incidence vector with one entry per factor, c_t=−log K(t). In log scales x, the system is a_t dot x<=c_t (all t), equality for S.
+
+A balanced trade is nonnegative integer counts lambda_t (all cells), mu_s (S), with sum lambda_t a_t=sum mu_s a_s. Necessarily
+```
+prod_t K(t)^lambda_t <= prod_s K(s)^mu_s.
+```
+Conversely Farkas applied to the inequalities and negated S equalities gives infeasibility iff there is a nonnegative balance vector with negative cost sum lambda_t c_t−sum mu_s c_s. The balance cone is rational and pointed, so some extreme ray has negative cost, and can be scaled to integer counts. Exponentiating gives a violated rational-product trade. This decides feasibility without numerical logarithms.
+
+Let q=sum_i n_i−d+1, the rank of the full incidence matrix (varying individual choices shows its only row dependencies are equal factor totals). A primitive extreme ray of the signed balance matrix [a_t,−a_s] has support<=q+1: if the kernel on its support had dimension>1, small positive and negative perturbations would contradict extremality. Its integer coordinates are bounded by ceil(d^(q/2)) by cofactor determinants of independent rows and Hadamard (each column's norm sqrt(d)). Enumerate signed column subsets of size<=q+1 and their one-dimensional positive kernels, comparing the products exactly. This is finite with bounded certificates, fixed-parameter in the alphabet sizes and polynomial in expanded rational input bit lengths for fixed incidence structure. No polynomial-in-d claim.
+
+For a feasible S, cell t outside S is forced unit iff some balanced equality trade uses t on the lambda side with positive count. An equality trade sums nonnegative log slacks to zero. Conversely if t is forced then −a_t dot x<=−c_t is implied by the feasible inequalities; Farkas consequence gives nonnegative multipliers realizing this inequality, so adjoining a copy of t balances the incidence vectors at cost<=0. Feasibility forces cost0. Decompose into primitive rays: all costs>=0, every used ray has cost0 and some contains t. Thus the same finite ray inventory detects every forced cell. If no outside cell is forced, average finitely many feasible log-scale vectors, one making each outside cell strict. This keeps the S units and makes every outside strict. Therefore an exact mask is feasible iff no violated trade and no equality ray exposes an outside unit. Enumerating S also gives exact maximum weighted unit visits for the scaling relaxation; actual coefficient origins remain a separate check.
+
+### Three-factor two-choice sharp capacity
+
+For e_1 on a cube of three factors with strictly different positive choices, write K(U)=c+sum_(i in U)d_i, c>0,d_i>0. Sort d_1<=d_2<=d_3. The maximum unit count is6 if all increments equal,5 if d_1<d_2=d_3,4 otherwise. This improves the pairwise staircase bound6 whenever increments have no maximum tie.
+
+Strict mixed determinant (§64) forbids opposite increasing corners of each two-face. Any set with >=5 cells avoids empty and full: empty forbids all doubletons, and if full present it also forbids each singleton; hence at most4. Reverse gives the same for full. Thus five units include all three singleton or all three doubleton cells.
+
+Write scaled product L prod_(i in U) q_i. If all singleton cells are unit, q_i=1/(L(c+d_i)). Pair unit requires L=F_ij where
+```
+F_ij=(c+d_i+d_j)/((c+d_i)(c+d_j))
+    =1/c−d_i d_j/[c(c+d_i)(c+d_j)].
+```
+All pair caps require L>=max F. This is strictly decreasing in each positive increment, so two pairs tie the maximum iff the two largest increments coincide; all three tie iff all increments equal. If all doubletons are unit instead, reverse the choices (interchanging singleton and doubleton); new kernel C−sum d_i with C=c+sum d_i. The analogous pair quantity is 1/C−d_i d_j/[C(C−d_i)(C−d_j)], again strictly decreasing in each increment, with the same maximum-tie criterion. This proves the upper bound.
+
+For sharpness impose three singleton units and take L=max F. Empty coefficient Lc<1. The triple coefficient is <1 since for any distinct i,j,k,
+```
+F_ij F_ik > (c+d_i+d_j+d_k)/((c+d_i)(c+d_j)(c+d_k)),
+```
+by clearing denominators (positive difference d_j d_k), and L is at least each F. Precisely the maximizing pairs become units, proving 4/5/6. For e_2, factor prod_i r_i from e_2(r)=(prod_i r_i) sum_i 1/r_i, absorb the product in the separable scales and reverse choices. The same rule holds for positive inverse-ratio increments. These are sharp scaling capacities for the intermediate coefficient, not whole-polynomial realizability.
+
+**Matched controls.** 66 primitive balance rays across 2x2,2x3,2x2x2 feature grids;3,360 masks of rational powers-of-two kernels checked against independent exact strict/nonstrict Fourier–Motzkin elimination:1,044 feasible prescribed masks,912 exact masks,132 forced-extra cases,2,316 violated. On128 separate rational e_1/e_2 kernels with increments1,2,3 and varying baselines, trade maxima are126 size4 and two size5. On256 additive three-cube kernels varying increments and ties, explicit classification agrees:168 size4,72 size5,16 size6. General claims follow from symbolic proofs; finite replay neither solves a numerical complexity target nor asserts full forest coefficient feasibility. Four binary D=22 tuples remain.
+
