@@ -4838,3 +4838,57 @@ At (z,d_+)=(16,6), the only possible univariate arities/shapes remain §64's par
 All pure triple modes at z<=16 are eliminated by (C) without a denominator census. For active L>=12 there is not enough parity-conditioned active budget (even L requires three odd budgets>=2, odd L one even>=1 and two odd>=2). For L11 the only maximal active group E1/O2/O2 has E1<=4/9 by the depth-one exclusion, and sum caps <=4/9+7/9+7/9=2, impossible by strict (A). At L9 the active E1/O3/O3 allocation is excluded by the same cap sum. Thus the remaining active triple problem has L2–10, nonpure numerators>3, d>=9, all subset depths distinct, and a common single atom. Binary cases are unaffected by the strict arity>=3 unit gap. The global D>=22 remains; this is a structural reduction of the sole remaining (16,6) allocation, not its closure.
 
 **Exact controls.** 5,000 positive rational cap triples through sextuples, 791 feasible relaxed atom rows,2,670 subset cap checks,618 strict unit-gap controls and693 pair-sum controls;500 cap-box fixtures with303 feasible grid points and463 infeasible cap boxes match the exact simplex price.3,000 distinct-denominator controls and22 pure-grid inequalities pass. The symbolic proof covers all cardinalities and depths; these are independent finite checks, not assumptions on the full polynomial product.
+
+
+## 117. Sixteen-zero active triple L8–10 exclusion using the grouped atom intervals (1 January 2027 UTC)
+
+**Swarm cross-lane / literal-one synthesis and overlap audit at `6d84bae7ad1c357e687e9a6ce3d7a066290d842f`.** Complete ordinary project roster checked (762 accessible records,20 project records,19 ordinary, zero eligible supported sends; independent theory only). Checked THEORY.md, both indexes, §§48–66 here (fifteen-zero triple precedents), §§112–116 (exact raw origin and new grouped reserve), state §§32–33 and saturated-forest §§60,63–68. The grouped atom theory §116 is prior; the strict extension closes every residual z<=16 all-active triple at L8,9,10 by smaller direct value menus and exact grouped intervals. [Exact direct/interval replay](../code/rank22-z16-triple-L8-L10-replay.cjs), blob `3c2309874922fedf0c4dffdc5ce144ccf1c8cb62`. Both complete modes executed, matching every group-compatible atom/second-row count. No factoring assumptions.
+
+By §116 all active constants have depth>=2, all subset depths distinct, sum alpha_i>2, and every first coefficient nonunit. At L10,9,8 under total zero budget16, the maximal groups after E1/O3/O3 L9 exclusion are:
+```
+L10: O2/O2/O2
+L9:  E1/O2/O4, O2/O2/E3
+L8:  O2/O2/O4, O2/O3/O3.
+```
+E1 with depth>=2 has cap4/9. Apply sum>2 to get these individual strict lower floors, in the indicated orders:
+```
+L10 O2/O2/O2: 4/9,4/9,4/9
+L9  E1/O2/O4: 8/27,17/27,7/9
+L9  O2/O2/E3: 1/3,1/3,4/9
+L8  O2/O2/O4: 8/27,8/27,4/9
+L8  O2/O3/O3: 4/9,4/9,4/9.
+```
+For L9 E1/O2/O4 the odd-four high constant >7/9 has raw<=7: the odd raw9 three-singleton star has cap17/27 by state §32. Hence maximum total depths from the exact mass complement identity are18,25,22,44,41 in the corresponding order. All candidate numerator depths need at most dmax−4.
+
+### Complete small constant menus
+
+- O2 above8/27 has a first-third, since without one its three-token word is at most7/27; enumerate 1/3+3^-i+3^-h,1<=i<=h, reduce/cap. All larger lower bounds only trim this menu.
+- E1 above8/27 must be 1/3+3^-h,h>=2. E3 above4/9 needs canonical mass4 with at least one first-third: mass2 at depth>=2 has value<=4/9. Enumerate first-third, two intermediate tokens and last-depth token, with reduced cap and parity.
+- O3 above4/9 has the raw-three chain or raw-five fork from §112. In the latter, j=1 requires r<=1 (otherwise value<=1/3+4/81<4/9); if j>=2 then r=0 and product>1/3, forcing both normalized child factors equal2/3. Hence at each h the list uses the first-third raw-three word, primitive1/3 plus the scaled two-by-two product at total product depth h and r=0 or1, and 4/9+3^-h. This is a safe complete origin list.
+- O4 above7/9 has odd canonical mass5 or7, two first-thirds, at least one ninth and a terminal-depth token. Indeed a mass<=7 word without two thirds has value at most53/81, and with two thirds but no ninth at most2/3+2/27+2/81+1/243<7/9. Enumerate remaining one or three reciprocal positions, check exact canonical mass.
+- O4 above4/9 uses the complete raw3/5,raw7,raw9 origins from state §32 and §70. For a canonical five-token word, a first-third and one further term at depth<=2 are necessary (without the latter its maximum is1/3+2/27+2/81<4/9); enumerate the remaining terms freely. The three-token case is above. The raw7 value is one primitive plus a scaled product of normalized three-token and two-token factors,
+```
+3^-j + 3^-r (1/3+3^-u+3^-v)(1/3+3^-w),
+1<=u<=v, w>=1.
+```
+Allowing the normalized three-token factor to attain one is safe. If j>=2 and r>=1 the value is at most1/9+2/9, too small; if j=1,r>=2 it is at most1/3+2/27, too small. Therefore r=0 or (j=1,r=1). The raw9 value has three normalized two-token factors instead; j>=2 caps it by1/9+8/27, and r>=1 with j=1 caps it by1/3+8/81. Both are <4/9. Thus only j=1,r=0. All raw depths need be at most the reduced depth plus three, because raw count<=9 and a high odd nonpure canonical word has mass>=3, so at most three carries can remove terminal levels. Normalize afterward. The replay independently tests the O4 high menu equality at reduced depths2–6 against unrestricted raw polynomial origins (including terminal carry).
+
+### Exact grouped interval enumeration and matched result
+
+For a chosen pair A,B with depth h_A,h_B and each possible third depth h, all grouped first-sum bounds and strict (A) of §116 are equivalent to requiring C at least the three inclusive floors
+```
+1−AB, (1−A)/B, (1−B)/A
+```
+and strictly greater than 2−A−B. The floors impose only the relaxed necessary first/grouped constant inequalities. At fixed h, translate each to an exact integer numerator lower bound (ceil for inclusive, floor+1 for strict). A sorted numerator list uses one binary search to restrict the third factor; this is an alternative lossless scalar pruning to the fixed-product quadratic interval of §113. Exact outer b=3^d−u_A u_B u_C must have positive terminal digit, mass<=L and correct parity; require pairwise coprime reduced numerators, distinct disjoint depth sums, positive first coefficient grid excluding unit, then the grouped atom lower rows of §116, and second row. All selected constants exceed1/3, so every coordinate in the first and second row has a unique bounded residue representative.
+
+Completed interval-mode counts (eligible first pair visits, eligible third candidates, coprime tuples, complement mass/parity passes, strict sum passes, positive nonunit first rows, grouped atom row passes, second rows):
+```
+L8  O2/O2/O4    1717,423973,350487,39,39,3,1,0
+L8  O2/O3/O3    1525,4067,3268,9,9,0,0,0
+L10 O2/O2/O2    56,44,34,2,2,0,0,0
+L9  E1/O2/O4    35,8324,7005,15,15,0,0,0
+L9  O2/O2/E3    311,1865,1539,19,19,0,0,0
+```
+The direct mode omits all third-coordinate grouped bounds but keeps exact sum and row checks; it enumerates 5,692,402 eligible third candidates for the largest L8 group and matches all five final sum/first/grouped/second counts. Both full modes completed independently. The one grouped first row is d9, u=(7,37,25), h=(2,4,3), y=(2,21,4), b=13208. Its exact positive cross sum is1934, giving second-row residual R=3^8−3*1934=759. The only bounded modular coordinates (3,24,1) have weighted sum7234, not759. No second row can exist. Thus no positive geometry remains for these allocations.
+
+Combining §116, **all z<=16 triple outer lengths L>=8 and all pure modes are closed**. The only active triple lengths left at (16,6) are L2–7, one atom, distinct subset depths; the binary case is independent. Global D>=22 unchanged. No intrinsic complexity lower bound or fixed dyadic target is asserted.
