@@ -93,17 +93,17 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
   const gt=(x,y)=>{let d=minus(x,y);return d.every(t=>t>=0)&&d.some(t=>t>0);};
   if(P.type==='edge'||P.type==='strict'){requiredB=[];specs=[];if(P.type==='edge'){targetScale=P.D;for(let j of P.edge)if(P.base==='delta')push(0,j,P.D);else push(0,0,P.D,j);if(P.base==='delta')push(0,0,P.D,P.D);else push(0,P.D,P.D);}
    else{for(let[k,j]of P.terms)if(k||j){if(P.base==='delta')push(k,j);else push(k,0,1,j);}if(P.base==='delta')push(0,0,1,1);else push(0,1);}
-  }else if(P.type==='fullEdge'){requiredB=[];specs=[];targetScale=2*P.a;for(let j of P.edge)push(0,j,targetScale);
+  }else if(P.type==='fullEdge'){requiredB=[];specs=[];targetScale=(P.D??2)*P.a;for(let j of P.edge)push(0,j,targetScale);
   }else if(P.type==='equalLow'){for(let k=1;k<=P.J;k++){push(k,0);if((k+1)%3!==0){push(k,1);push(k,0,1,1);}}}
   else if(P.type==='bothEdge'){let J=0;for(let j=1;j<=ib.length;j++)if(gt(eta,deltaA.map(x=>checked(x*j))))J=j;
-   for(let j=J+1;j<=ib.length;j++){let t=deltaA.map(x=>checked(x*j));if(gt(e,t)&&gt(eta.map(x=>checked(2*x)),t))push(0,j);}
-   if(P.denominator==='large'&&gt(e,eta.map(x=>checked(2*x))))push(0,0,1,2);
+   for(let j=J+1;j<=ib.length;j++){let t=deltaA.map(x=>checked(x*j));if(gt(e,t)&&gt(eta.map(x=>checked((P.minDen??2)*x)),t))push(0,j);}
+   if(P.denominator==='large'){let K=P.minDen??3;for(let b=2;b<K;b++)for(let j=0;j<=J;j++){let t=plus(eta.map(x=>checked(b*x)),deltaA.map(x=>checked(j*x)));if(!gt(e,t))continue;if(j>0&&!gt(eta,deltaA.map(x=>checked(j*x))))continue;let n=b+j,k=b,ok=true;while(n||k){if(k%3>n%3){ok=false;break;}n=Math.floor(n/3);k=Math.floor(k/3);}if(ok)push(0,j,1,b);}}
    if(P.endpoint==='essential')push(1,0);
    // Exact primitive geometry only where the quotient already decides the ratios.
    let z=deltaA.findIndex(x=>x!==0);if(z>=0&&[eta,e,f].every(t=>t.every((x,i)=>BigInt(x)*BigInt(deltaA[z])===BigInt(t[z])*BigInt(deltaA[i])))){
     let [D,J,E,F]=[deltaA[z],eta[z],e[z],f[z]].map(BigInt);if(D<0n){D=-D;J=-J;E=-E;F=-F;}const g=(a,b)=>b?g(b,a%b):a;let k=g(g(D,J),E);if(k<=0n||D<=0n||J<=D||E<=J||F<=E||F%k!==0n)return 0;D/=k;J/=k;E/=k;F/=k;
     if(E>BigInt(ib.length**2)||F>BigInt(ib.length-1)*E)return 0;
-    let den=D/g(D,J);if(den===1n||P.denominator==='large'&&den===2n||P.denominator==='half'&&den!==2n)return 0;
+    let den=D/g(D,J);if(den===1n||P.denominator==='large'&&den<BigInt(P.minDen??3)||P.denominator==='half'&&den!==2n)return 0;
     let attainable=false;for(let b=0n;b*J<=E;b++)if((E-b*J)%D===0n){attainable=true;break;}if(P.endpoint==='essential'?attainable:!attainable)return 0;
    }
   }else throw Error('unknown middle profile');addLoss=requiredB.length;

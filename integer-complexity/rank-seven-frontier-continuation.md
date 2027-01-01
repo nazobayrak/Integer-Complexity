@@ -797,3 +797,57 @@ Dominated case:105,800 coefficient profiles and2,433,400 inverse-prefix steps gi
 
 
 All169 previous fine branches have their alternatives reconsidered:652 earlier-pair visits;42 exact half-dominated profile tests;64,757 completion calls,3349 splits,37,035 added-row visits (maximum depth3). No half profile remains a first witness. The97 two-fraction first witnesses redistribute to 85 denominator>=3 essential, four denominator>=3 dominated, three single-η-edge dominated and five single-δ-edge dominated. All72 one-fraction witnesses remain. Thus the half-essential class closes rigorously but **the broader denominator>=3 relaxations still retain all169 prior fine branches**. Overall 42 shapes,227 modes,4288 first-fractional obligations are unchanged. The surviving larger-denominator edge geometry requires a separate exact catalogue; no fixed exponent. D>=23 and d_+>=7 unchanged.
+
+
+## 169. General lower-edge primitive box, denominators three through five and extended coprime stripe reserve (1 January 2027 UTC)
+
+**Literal-one synthesis / existing-idea audit at `fa5388869e3d21cd57c09b63ef687190c97fe196`.** Checked THEORY.md (blob d73e96f54ec3d36159a7fb6281ebd584a169679f), both indexes, sparse digit chambers, fixed-defect rank shells, ranked-residue windows, reciprocal §§146,148 and continuation §§158,164–168. Reused [half-integral catalogue](../code/rank-seven-half-edge-catalogue.cjs), [half-edge replay](../code/rank-seven-half-edge-replay.cjs) (blob 875ffb94cd18b74b7cf92b4cd00d9bcd96147725), [first-fractional closure](../code/first-fractional-reverse-closure-replay.cjs). §168 proves the special denominator-two classification. **Strict extension:** use the same two-dimensional lift for every lower-edge coprime ratio; enumerate all primitive residual possibilities for denominators3,4,5 under the ternary opposing support cap24; extend the mandatory pure/mixed stripe reserve for every larger denominator using uniqueness of rectangled count labels. This is a general structural finite catalogue, not a numerical pure-power search.
+
+### Arbitrary denominator primitive bound and essential endpoint test
+
+In the all-edge three-chain case, normalize the lower two deficits as D a,J a with 1<D<J, gcd(D,J)=1; D>1 because η/δ noninteger by essentiality of η. Write the primitive endpoint E and opposing endpoint F>E, so gcd(a,E)=1. The field residual is
+```
+P=1+wZ^(D a)+vZ^(J a)+uZ^E,   E>J a,
+P Q=1+c Z^(E+F),  |supp Q|<=M.
+```
+The pure D a stripe before J a gives ceil(J/D)<=M, hence J<D M because D,J are coprime. The §168 lift now has support {0,(D,0),(J,0),(0,1)} in two variables with evaluation (X,Y)=(Z^a,Z^E). As before, shortest predecessor labels of Q and their product labels lie in the rectangle [0,JM]×[0,M]; at least two distinct labels collide by the Newton-polytope product identity. Their difference is a nonzero integer multiple of (E,−a), so
+```
+a<=M, E<=J M.
+```
+The general three-shift primitive theorem §158 independently gives E<=M² and F<=(M−1)E. Together these form a finite explicit search box for each D without guessing actual absolute exponents. Moreover the endpoint is dominated iff a=1 and E belongs to the numerical semigroup <D,J>; if a>1 then E is not in the lower lattice, hence is essential. When a=1 the exact semigroup test (not merely congruence) is necessary; unlike D=2 there can be gaps above J. All statements are for an arbitrary coefficient field.
+
+A useful further symmetry: in a finite field the scaling Z↦tZ, t in the nonzero multiplicative group, acts on primitive coefficient triples by w↦t^(Da)w, v↦t^(Ja)v, u↦t^E u; the induced opposing residual has unchanged support. That action is free because gcd(Da,Ja,E)=1. In F_3 the two sign-related profiles therefore have identical support patterns. The present enumeration retains both coefficient rows rather than relying on an orbit quotient, so the symmetry is a consistency check and a possible later constant-factor reduction.
+
+### Complete D=3,4,5 residual catalogue at M=24 over F_3
+
+[Exact low-denominator catalogue](../code/rank-seven-low-denominator-edge-catalogue.cjs) enumerates J from D+1 through D M−1, a<=M and J a<E<=min(JM,M²), with the coprimality conditions above. For each of the eight nonzero digit triples, the sparse pending-product inverse enumerates all Q prefixes up to M nonzero terms, accepting precisely when F>E and only the final pending exponent E+F remains. The hull of these finite primitive profiles is completely checked even though the original variable weights are not bounded.
+
+| D | essential digit profiles / inverse-prefix steps / valid | dominated digit profiles / inverse-prefix steps / valid |
+|---|---:|---:|
+| 3 | 688184 / 15828232 / 10 | 165528 / 3807144 / 14 |
+| 4 | 591640 / 13607720 / 2 | 160936 / 3701528 / 2 |
+| 5 | 1044856 / 24031688 / 0 | 296192 / 6812416 / 0 |
+
+All D=5 cases are excluded under cap24. At D=3 the10 essential rows have five distinct support patterns, at D=4 the two essential rows have one. For the dominated cases, the seven D=3 patterns include six reflected A supports, and the one D=4 pattern is reflected. The reflected criterion E=(D+J)a is excluded by §146 for the actual four-position positive factor. Thus precisely **six essential and one dominated nonreflected support profiles** remain across D=3,4,5. Their (D,J,a,E,F) indices are
+```
+essential: (3,4,1,5,19), (3,4,2,9,17), (3,4,2,9,43),
+           (3,4,3,13,27), (3,4,3,13,67), (4,5,1,7,19);
+dominated: (3,5,1,6,34).
+```
+All28 valid residual coefficient products are independently checked by dense inverse/product multiplication; another5417 dense bounded-field candidate comparisons over p=2,3,5 and caps3–5 agree (none gives a valid product at those smaller caps in this denominator range). The finite catalogue is exact subject to the stated cap, not a general claim of absence for other support budgets.
+
+### Larger-denominator mandatory pure and mixed grid
+
+If the primitive lower denominator is D>=6 and all lower letters lie on the common edge, the residual Q below E is the inverse of 1+wZ^(Da)+vZ^(Ja). At any pure index jδ<min(e,6η), a representation using a positive number b of η would require D dividing b, so b>=6, impossible at this index. Thus the pure residual digit is (-w)^j. This extends the earlier pure strip ending at 2η and works at arbitrary actual rational lower ratio with denominator>=6.
+
+More generally for 0<=b<6, j>=0 and jδ<η, the count label (j,b) is uniquely represented by the lower letters: relative to any other pair, the difference is a nonzero integer multiple of (J,−D); either j would have to be at least J or b at least D to maintain nonnegativity. Here j<η/δ=J/D<J and b<D. At t=jδ+bη<e the corresponding exact edge digit is
+```
+(-1)^(j+b) binom(j+b,b) w^j v^b  mod p.
+```
+Every nonzero one is a distinct required residual Q position. For p=3 use Lucas's criterion (no carrying when adding j and b in base3). This is a uniform extension of the mixed stripe beyond the prior one-middle and two-middle cases. The replay adds only positions whose strict range inequalities are certified in the present quotient, leaving unresolved geometry relaxed. 1317 independent finite-field inverse-coefficient controls over p=2,3,5, D=6..10 confirm the pure and rectangled representations.
+
+### Transfer and exact narrowed cases
+
+[Low-denominator replay](../code/rank-seven-low-denominator-edge-replay.cjs) replaces the D=3,4,5 both-edge branches by the seven exact nonreflected menus and adds the larger-denominator grid with D>=6. For a catalogue profile impose Dη=Jδ, D a e=Eδ, D a f=Fδ and scale the opposing raw omissions by D a for the Hall/completion target equations. Half-integral cases from §168, one-edge and strict profiles remain as prior; all earlier alternatives are reconsidered. For the D>=6 branch, only certified pure/mixed labels before e are added, and when the quotient determines the ratios the primitive denominator test rejects <6. A general D>=6 residual classification remains open.
+
+All169 fine branches are rechecked. 533 exact low-denominator profile tests and42 half-dominated tests give no first witness there, after all the existing one-line and strict alternatives are also considered. Across652 earlier-pair visits,65,874 completion calls (3415 splits,37,619 added-row visits, maximum depth3), the97 two-fraction witnesses now concentrate in D>=6 both-edge cases (85 essential, four dominated) plus the same eight one-line dominated witnesses. All72 one-fraction witnesses remain. These are first surviving relaxations, not unique geometries. Overall frontier unchanged:42 shapes,227 modes,4288 first-fractional obligations, established D>=23 and d_+>=7. No fixed target.
