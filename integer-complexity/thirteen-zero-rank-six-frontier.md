@@ -3325,3 +3325,42 @@ u=(19,23,70), h=(3,3,4), x=(4,7,9), y=(1,0,14), R−6C=−4227.
 Both force lattice. First fails as earlier §51 at index4 residual−75; second has positive-cross third-row residual5874 with no bounded coefficient solution. There is no gap, untested factorization or truncation.
 
 Together with §§55–58, all nine L5 maximal active allocations are now closed, independent of positive rank. Hence at fifteen zeros **all triples except fully active L3/L4 are excluded**; binary L>=2 remains. The single rank21 allocation (15,6) is still open and global D>=21 unchanged. No unrestricted intrinsic complexity bound.
+
+## 60. Complete fifteen-zero active length-four triple exclusion with monotone raw-depth clipping (1 January 2027 UTC)
+
+**Weighted synthesis / existing-idea audit at `aa50e705d8d5ddbfa858475bd8991064e99fa8db` and replay `2284dcdd86938e229627ee7912128010feb24a0f`.** Checked THEORY.md, both indexes, §§1–59 here, state/feasibility §§32–36. Section24 covers fourteen-zero L4 triples; §§57–59 provide the depth-indexed divisor and raw-origin catalogues. The strict extension uses an L4-specific scalar floor, strong depth-conditioned product clipping and monotone generation breaks to close every fifteen-zero L4 active group. [Exact replay](../code/rank21-fifteen-zero-l4-complete.cjs), blob `4e972adfdd7e9f33c745cd7527d8d138e3c6f78b`, no fixed target.
+
+L4,active budget11 gives all-odd maximal allocations (2,2,7),(2,3,6),(2,4,5),(3,3,5),(3,4,4). Every nonpure odd depth>=2, d>=6. The reduced complement of canonical mass2 or4 with deepest token at d has b/3^d<=2/3+1/9+3^-d, so c>=2/9−3^-d>=161/729. Each strict factor is >c. Intersect every canonical mass/value cap with the sharp greedy digit cap (state §32), then use the exact first-sum product interval §20. The conservative compatible mass-product depth ceilings and the largest actual depths from the complete complement prepass:
+```
+group     depth ceiling  largest actual d  complements  high d>=52
+O2/O2/O7       294            204           16427        13842
+O2/O3/O6       219            144            6299         3714
+O2/O4/O5       180            150           33067         9708
+O3/O3/O5       139            139            4504         2694
+O3/O4/O4       124            124           13864         2702
+```
+The interval table is a necessary relaxation; no high depth is removed for lack of certified factorization.
+
+### Stronger O2/O3/O4 sparse families
+
+Choose the first two listed odd factors and leave the third as exact quotient. Every O2 and O3 mass3 word has a token at depth1/2 because the no-third/no-ninth bound7/81 is below161/729. For O3 mass5 carry-free raw-five shape 3^-j+3^-r(1+3^-g)(1+3^-l), j>=3 and r>=3 give <=5/27<161/729. Thus j1/2 or r2 suffice. For O4 canonical mass3/5 generate all reduced canonical digit words inside the depth-conditioned interval, rather than impose any raw origin. Raw-seven O4 with canonical mass7 is carry-free, primitive plus a scaled three-token times two-token product, as §59. If j>=2 and r>=3, that six-token carry-free product has greedy bound2/27+2/81+2/243=26/243, hence total<=53/243<161/729. Therefore j1 or r2. Raw-nine O4 with mass7 or9 has the triple two-token product of §59; if j>=2,r>=4 total<=17/81<161/729. Hence j1 or r3. Raw depth H<=h+1 for one-carry mass7 and H=h for carry-free mass9.
+
+During generation for every h,m compatible type, strengthen §58's first-sum lower cap to
+```
+max((161/729)/(BC),(1−BC)/(B+C)).
+```
+Take minimum and maximum across types still admitting that proposed depth and mass. At fixed m, increasing h only removes types by the canonical partner minimum-depth test; therefore the lower interval endpoint is nondecreasing and upper nonincreasing. For the raw-seven form at fixed j,r,g,l, increasing final gap p decreases the actual value and never decreases h. Thus if that word falls below the depth-conditioned lower bound, all subsequent p are impossible and the loop can stop. For the one-carry raw-nine form use the minimum lower endpoint over (h,9),(h,7),(h−1,7) before exact reduction, as allowed by the one-carry depth bound. That envelope is likewise nondecreasing with raw depth (the possible type sets are nested). This gives a rigorous monotone generation break, not a fixed-depth heuristic. The actual selected depth limits200,140,146,135,120 reserve the two other nonpure odd depths, using largest actual d above; raw-nine generation permits the extra one at H. All sparse words are reduced and checked against exact per-type cap/mass; possible carry or shape extras enlarge rather than shrink the candidates.
+
+### Executed double-indexed reconstruction
+
+Combine the depth-conditioned catalogue with the first and second indexed numerator intervals §§57–58, then exact division, pairwise coprimality, residual cap, E2 and bounded rows. Only the low d<=33 divisor probes are exact integer binary64, higher depths BigInt. Counts (complements, first divisor hits, conditioned cap, strict coprime residual, exact type cap, E2, first, second, second-index divisor trials, first-index divisor trials):
+```
+O2/O2/O7: 16427,3960,3429,186,22,22,3,0,172814,904860
+O2/O3/O6: 6299,1987,1711,410,22,22,5,0,687044,255022
+O2/O4/O5: 33067,6140,5305,1041,25,25,4,0,114013765,396574
+O3/O3/O5: 4504,1673,1455,122,3,3,0,0,320825,943029
+O3/O4/O4: 13864,3661,3204,780,18,18,2,0,59825325,1730780
+```
+All14 positive first-row visits fail the second equation. The two O4-selected group lists contain2008732 and639937 unique reduced O4 words respectively after depth clipping. All74161 group complement visits (overlap allowed), including32660 high d>=52, use direct division with no primality/factoring or geometry assumption. No truncated state is a rejection.
+
+Thus every fifteen-zero active L4 triple is closed. Combined with §§48–59, **only fully active L3 triples remain among arity-three witnesses** at the sole rank21 allocation (15,6); binary L>=2 remains. Necessary global D>=21 unchanged. No intrinsic bound outside canonical extraction.
