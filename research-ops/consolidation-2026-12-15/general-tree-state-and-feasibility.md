@@ -2448,3 +2448,103 @@ for(let e=2;e<=8;e++)for(let mask=0;mask<1<<(e-1);mask++){
 if([cases,valid,smaller,formula].join(",")!=="68859,68859,15869,336")throw Error("count mismatch");
 
 ```
+
+
+## 60. Exact Newton-window cap decoder, shared locators and degree-weighted list packing (1 January 2027)
+
+**Exact-state synthesis / existing-idea audit at `7a61aef11ca159e9ce89ae82c10453b1c8334aed`.** Checked THEORY.md, both topical indexes, this packet §§28–30,55–59, canonical asymptotic §§17.27,152–153,157,159,165, structural-divisibility-and-reconstruction, ranked-residue-window-counting, general weighted normal form and reciprocal frontier §§97,116–121. Canonical §17.152 already has an exact residue-factor multiplicity allocation and degree/constant DP; §58 already has the unique short-window remainder and thin-window gcd constraint. **Strict synthesis:** simultaneously recover all admissible edge-divisor *caps* from multiple windows, with a complete no-factorization unique decoder and a degree-weighted Johnson-region polynomial list decoder (including repeated factors), cap-packing bounds, and shared/affine locator constraints for the common divisor. Couple this with the existing residue-factor allocation in a divisor interval to impose both complementary gap sets. No fixed-target calculation or arbitrary intrinsic complexity lower bound.
+
+Primary method comparison: [Yu and Loeliger, On Polynomial Remainder Codes](https://arxiv.org/abs/1201.1812) uses CRT remainder codes, degree-weighted distance and error factor polynomial decoding even for nonirreducible moduli; [Guruswami and Sudan, Improved Decoding of Reed–Solomon and Algebraic-Geometry Codes](https://site.uottawa.ca/~zhcheng/list_dec.pdf) uses multiplicity interpolation and polynomial-root extraction. Rational reconstruction, degree counting and list interpolation are established coding-theory methods. Here their application is to the unknown *Newton-edge support-window correction* of §58 and the exact joint multiplicity/cap state; we make no claim of new general coding-theoretic results. The proof below gives the transfer explicitly rather than importing a squarefree evaluation-code assumption.
+
+### The exact residual-cap state
+
+Work over a finite field K and let F be monic of degree M with F(0)!=0. In the Newton application F=Z^M+c and one wants a monic divisor R of prescribed degree r>=1 and constant c_R!=0. Each gap of the complementary quotient provides a window (T_i,w_i), where T_i=Z^(M−N0_i) and 1<=w_i<=r by §58. The exact requirement on R is
+```
+deg rem_R(T_i) < w_i.
+```
+The following state method also allows arbitrary input polynomials T_i reduced modulo F. For each short correction q of degree <w_i (including zero), put
+```
+C_i(q)=gcd(F,T_i−q), monic.
+```
+Keep only caps of degree>=r. For any valid degree-r divisor the unique correction q_i is its remainder, so it divides C_i(q_i). Conversely every degree-r divisor of C_i(q) satisfies the i-th condition. Two distinct corrections have gcd of caps dividing their nonzero difference, hence intersection degree <w_i<=r, so no retained cap contains another from a different correction.
+
+Start with state family {F}. At each window and each existing cap G, replace it by the complete list of monic gcds gcd(G,T_i−q) of degree>=r over short corrections q (reduce T_i modulo G if convenient). Merge identical polynomials. This gives **exactly** the joint cap family C(q_1,...,q_t)=gcd(F,T_1−q_1,...,T_t−q_t) of degree>=r. Every possible exact divisor survives and no extra cap lacking the stated residual witnesses is retained. A cap is not itself required to have an exact divisor of degree r and constant c_R; that is the final allocation step. Order of window processing cannot change the final family. Any two distinct correction tuples and their degree>=r caps differ in some window i, so their gcd has degree<w_i. In particular no distinct tuples can produce an identical retained cap.
+
+### Packing bound and a finite exact-state complexity
+
+Let W=max w_i over processed windows, and N be the number of retained caps. Factorization is *not* required to use the algorithm, but for this proof write F as a product of irreducible powers. Replace an irreducible of degree h with multiplicity m by h*m artificial incidence slots; a divisor with that irreducible exponent b uses its first h*b slots. Then divisor degree is subset size, and intersection size is degree of polynomial gcd, even with repeated factors. There are M slots. Each cap has size>=r and intersections between distinct caps have size<=W−1. Hence their W-subsets are pairwise disjoint:
+```
+N <= binom(M,W)/binom(r,W).                               (1)
+```
+Also choose exactly r slots inside each cap; if a_x is the number of chosen sets containing slot x, sum a_x=Nr. Pair intersections and Cauchy–Schwarz imply
+```
+N(N−1)(W−1) >= sum_x a_x(a_x−1) >= (Nr)^2/M−Nr.
+```
+When r^2>M(W−1), this gives the sharper degree-weighted Johnson bound
+```
+N <= M(r−W+1)/(r^2−M(W−1)).                               (2)
+```
+Use the integer floor where appropriate. The same bounds apply locally with M replaced by degree n of a current parent cap. In particular if 2r>=n+w for an arriving width w, two surviving child caps of degree>=r would have gcd degree>=2r−n>=w, impossible: at most one child. This is a packing statement in polynomial divisor degrees, not a claim that raw arithmetic-tree solutions are uniquely determined.
+
+Even naive enumeration of all |K|^w_i corrections per parent has polynomial degree-complexity for fixed maximum width W and fixed field, independent of the number of gap combinations that would occur in an uncompressed cross-product. For balanced target r>=eta M, (1) is at most (2/eta)^W when r>=2W; if r<2W then M<2W/eta and a bound (2W/eta)^W suffices. Thus this part is fixed-parameter tractable in W, field cardinality, and 1/eta. No restriction on squarefreeness is needed.
+
+### Unique child by a homogeneous locator system
+
+Let G be a current cap of degree n>=r, T its reduced received polynomial and s=n−r. Assume 2r>=n+w (equivalently 2s+w−1<n). Seek a nonzero locator E of degree<=s satisfying
+```
+P=rem_G(E T),   deg P <= s+w−1.                           (3)
+```
+Solve the homogeneous linear system in the s+1 coefficients of E by forcing high coefficients of this remainder to vanish. If a valid correction q exists and C=gcd(G,T−q) has degree>=r, E=G/C is such a locator and P=E q. Conversely, if E divides P and q=P/E has degree<w, then G divides E(T−q), so G/gcd(G,E) divides T−q and its degree is >=n−s=r. Compute the exact child C by gcd.
+
+If (3) has two nonzero solutions E_1,P_1 and E_2,P_2 then E_1 P_2−E_2 P_1 is a multiple of G and has degree<=2s+w−1<n, hence it is zero. Thus every nonzero solution has the same rational quotient P/E. In the stated threshold range choose **any** nonzero kernel vector: if none exists, or its quotient is not a polynomial of degree<w, no correction exists; if it is, the exact unique cap is recovered. No factorization or invertibility of E modulo G is assumed. This is the classical rational-reconstruction/unique-decoding argument under the precise degree-weighted agreement measure. It costs polynomial field arithmetic in n and handles repeated irreducible factors.
+
+### Polynomial list decoder in the strict Johnson region
+
+For w>=2 put h=w−1. Suppose r^2>n h, with n=deg G. Let m be a positive integer large enough that
+```
+sum_(j=0)^floor((m r−1)/h) (m r−h j) > n*m*(m+1)/2.      (4)
+```
+Such m exists: the left is >=(m r)^2/(2h) by the left Riemann sum, so m=floor(n h/(r^2−n h))+1 suffices; for integer parameters this is polynomially bounded by n h+1. Enumerate bivariate monomials X^i Y^j with i+h j<mr. Solve the homogeneous system for a nonzero polynomial L(X,Y) on that support, imposing the Taylor/Hasse congruences
+```
+G^(m−a) divides [Y^a] L(X,T(X)+Y) for 0<=a<m.
+```
+These are at most n*m*(m+1)/2 scalar linear constraints, by polynomial remainders modulo G^(m−a); Hasse/binomial coefficients require no division by characteristic. Hence (4) guarantees a nonzero solution.
+
+For any valid correction q let C=gcd(G,T−q), degree>=r. Each term of the Taylor expansion of L(X,q) is divisible by C^m: for a<m, use C^(m−a)|G^(m−a) for the Taylor coefficient and C^a|(q−T)^a; for a>=m use the latter alone. But deg L(X,q)<m r<=m deg C, by weighted degree and deg q<=h. Thus L(X,q)=0 identically. This argument uses divisibility (with all multiplicities), not distinct roots or pairwise independent residue symbols.
+
+Recover polynomial roots q of degree<w and test the exact gcd degree:
+- Strip a common power of X from nonzero L so its specialization L(0,Y) is not zero.
+- For every root a of the specialization in K, substitute Y=a+X Y', strip the common power of X, and recurse for the next coefficient.
+- After w steps keep the candidate polynomial only if L(X,q)=0 and deg gcd(G,T−q)>=r.
+
+The substitution is injective in polynomial rings, so a nonzero bivariate polynomial never vanishes identically during a branch. If a root has multiplicity b in the current specialization, after substitution the new specialized polynomial has degree<=b: expand around a, the term of order b has an X^b coefficient with nonzero leading residue, and dividing by the minimal X-adic order leaves only degrees <=that order<=b. Thus the sum of positive specialization degrees across children is at most the parent's degree. There are at most deg_Y L active branches per level, and each degree-zero nonzero specialization dies. Enumerating roots by all field elements is sufficient (polynomial in field size; one may instead factor univariate specializations). Degree growth in w substitutions is polynomial. This proves a complete polynomial-operation list decoder in n and |K| at the strict Johnson threshold, including nonsquarefree G. Width one can simply enumerate constants (or apply the unique decoder if eligible). The list of gcd caps obeys (1)–(2); no factorization of G is needed to obtain it.
+
+For **all** other parameters use finite enumeration of q. An implementation chooses unique decoding first, then this list decoder when r^2>n(w−1), else complete enumeration. These three modes return the identical set of caps. The algorithm does not confuse "no root in interpolation" with nonexistence beyond its proved degree conditions.
+
+### Shared locators and exact affine degree/constant completion
+
+Several windows can instead share a single locator. In (3) retain the same E, require P_i=rem_G(E T_i) of degree<=s+w_i−1 for each window, and stack the linear constraints; call the kernel dimension nu. If no nonzero E remains, all joint caps are impossible. Otherwise any E with all polynomial quotients q_i=P_i/E of degree<w_i gives a common cap C=gcd(G,T_1−q_1,...), degree>=r: G/gcd(G,E) divides each difference. Conversely every such cap provides the kernel vector E=G/C. Therefore enumerating projective kernel vectors, at most (|K|^nu−1)/(|K|−1), is a second exact algorithm. Degree nu=1 gives a unique test of a single ratio tuple even if no one window meets its individual unique-decoding inequality. Degree bounds may shrink dramatically with several windows; choose this alternative only when its actual kernel dimension makes it cheaper. On an initial binomial modulus with monomial T_i the linear constraints are just cyclic shifts of the coefficient positions (so not a mysterious new rank source); after a proper cap intersection the modulus need not be binomial and the full shared system matters.
+
+If exact descendant degree r and constant c_R are required, the actual complementary locator E=G/R must be monic of degree s and constant G(0)/c_R. Add these two affine endpoint equations, using E=1 in the s=0 case. Solve the affine linear system; enumerate its dimension if small. For each E check E|G, then R=G/E, its constant, and every window remainder (equivalently all P_i/E short). This is **complete exact divisor** recovery under the affine constraints, not merely a cap, and can bypass factoring when the affine dimension is small. In a proved valid cap of degree exactly r the same completion is immediate by fixing R=G.
+
+Finally suppose we have separate gap cap families for B and its complementary A=F/B, giving caps U and V (both divisors of F). A simultaneous feasible B must satisfy
+```
+L=F/V divides B divides U.
+```
+Reject if L does not divide U. Otherwise B=L D' with D' dividing U/L, degree r−deg L and constant c_R/L(0). Use the old exact (degree,constant) multiplicity DP of canonical §17.152 on U/L (factorization supplied or obtained); this yields exact feasibility inside the divisor interval. Checking both cap lists independently is not sufficient. More factors use the prior simultaneous irreducible allocation with each exponent bounded above by the corresponding selected cap, exact total multiplicities, and prescribed individual degrees/constants. This is a finite residual-state decision and does not reconstruct arbitrary positive rational coefficients or a reciprocal origin.
+
+### Verification
+
+[Exact implementation and independent brute controls](../../code/newton-window-cap-decoder-replay.cjs), blob `f03588437b848bbb5692d5a8af62651e6263131e` (commit `d527fef778a00c6887572c205df08251fad8f816`). Includes non-squarefree inputs and arbitrary received polynomials in F2,F3,F5; all target degrees are generic residual examples, not numeric integer complexity instances. The implementation compares single-window unique and list modes with exhaustive short-correction gcds; multiple processed caps with complete short-word enumeration at each stage; complementary and affine divisor decisions with independent direct monic divisor enumeration. Full asserted counts:
+- 5,280 unique and 1,440 Johnson-list comparisons; 21 nonunique list cases, 6,241 empty outcomes across the two modes, 60 repeated-modulus fixtures.
+- 2,400 three-window cap batch comparisons; 699 nonempty, maximum eight retained caps, all pairwise-intersection and packing bounds checked.
+- 900 shared-locator comparisons with 730,818 projective vectors,237 nonempty cases,112 one-dimensional and337 zero-dimensional kernels.
+- 1,080 exact affine-locator comparisons,125 feasible;446 affine dimension zero and593 inconsistent systems.
+- 648 complementary exact degree/constant decisions,191 feasible, every reversed-window order agrees. In164 false cases both independent cap families were nonempty, illustrating why the joint divisor interval and allocation test matters.
+
+As a concrete shared-system illustration over F3, G=X^8−1, r=4, w=3 (below individual uniqueness threshold). The five received coefficient arrays in low-to-high order
+```
+[0,2,0,0,0,2]; [2,1,1,1,2,1,2,2]; [1,0,0,0,1,0,2];
+[2,1,1,1,2,1,0,2]; [0,1,2,1,1,1,1,2]
+```
+give a one-dimensional simultaneous locator space and sole cap X^4−1. This is a general algebraic residue fixture with nonmonomial T, not an asserted actual arithmetic-tree geometry. All coding-method claims plus the exact comparison to normalized Newton windows are scope-tagged; no unconditional integer complexity or fixed dyadic claim.
