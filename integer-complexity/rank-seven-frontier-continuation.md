@@ -851,3 +851,56 @@ Every nonzero one is a distinct required residual Q position. For p=3 use Lucas'
 [Low-denominator replay](../code/rank-seven-low-denominator-edge-replay.cjs) replaces the D=3,4,5 both-edge branches by the seven exact nonreflected menus and adds the larger-denominator grid with D>=6. For a catalogue profile impose Dη=Jδ, D a e=Eδ, D a f=Fδ and scale the opposing raw omissions by D a for the Hall/completion target equations. Half-integral cases from §168, one-edge and strict profiles remain as prior; all earlier alternatives are reconsidered. For the D>=6 branch, only certified pure/mixed labels before e are added, and when the quotient determines the ratios the primitive denominator test rejects <6. A general D>=6 residual classification remains open.
 
 All169 fine branches are rechecked. 533 exact low-denominator profile tests and42 half-dominated tests give no first witness there, after all the existing one-line and strict alternatives are also considered. Across652 earlier-pair visits,65,874 completion calls (3415 splits,37,619 added-row visits, maximum depth3), the97 two-fraction witnesses now concentrate in D>=6 both-edge cases (85 essential, four dominated) plus the same eight one-line dominated witnesses. All72 one-fraction witnesses remain. These are first surviving relaxations, not unique geometries. Overall frontier unchanged:42 shapes,227 modes,4288 first-fractional obligations, established D>=23 and d_+>=7. No fixed target.
+
+
+## 170. Residue-class pre-wrap stripes and sharp improvement of the lower-grid index bound (1 January 2027 UTC)
+
+**Swarm / cross-lane synthesis and existing-idea audit at `184fa2cdb7df97539f165e41b767366372ef0460`.** Inspected all764 active thread records across16 pages (20 project chats,19 ordinary, zero supported sends). Checked THEORY.md (blob 207a8e1dadcad16479bf7da47067bc3c190db7e3), both indexes, continuation §§158,164,167–169, general state §§77–79 and [low denominator replay](../code/rank-seven-low-denominator-edge-replay.cjs) (blob aca11c7bf6ea837012af8fefa156d5759bfce746), [primitive catalogue](../code/rank-seven-low-denominator-edge-catalogue.cjs), [first-fractional closure](../code/first-fractional-reverse-closure-replay.cjs). Section 169 gives a<=M from a two-coordinate collision box, and lower inverse digits before the endpoint; §157 gives endpoint stripes for a strict Newton slope. **Strict extension:** all-edge residue classes with a nontrivial lower-grid index behave independently through the first a endpoint stripes, even with *equal* Newton slopes. Their exact inverse digits yield a stronger all-prime coefficient support charge, degree bound and a linear-size prefilter for every decided primitive profile.
+
+### Primitive index and mandatory degree
+
+Use the all-edge residual setting of §169 over a field K, with
+```
+P=1+w Z^(D a)+v Z^(J a)+u Z^E,
+gcd(D,J)=gcd(a,E)=1,   1<D<J,   J a<E<F,
+P Q=1+c Z^(E+F),   |supp Q|<=M,
+```
+and all displayed field digits nonzero. The lower-grid index a may be 1; here assume a>=2 (automatically essential endpoint). Then
+```
+F >= (a−1)E.
+```
+Proof: if F<(a−1)E, any predecessor path for a Q support label has at most a−2 endpoint E letters, since all shifts are positive. Lift the lower shifts to X powers D,J and E to Y as in §169. Every raw product label then has second coordinate between0 and a−1. Two distinct labels cannot have the same scalar evaluation (X,Y)=(Z^a,Z^E), because any collision difference has second coordinate a nonzero multiple of a. Thus the lifted product is a binomial, impossible because its P factor has two-dimensional Newton polytope. This proof gives a degree lower bound; unlike the previous determinant upper bound it does not rely on any primitivity of the combined three count labels beyond gcd(a,E)=1.
+
+### Exact pre-wrap inverse coefficients
+
+Write W(X)=1+w X^D+v X^J. The formal inverse expansion is
+```
+1/P = Σ_(s>=0) (-u)^s Z^(s E) W(Z^a)^(-(s+1)).
+```
+At indices **0<=s<a, t>=0, a t<E**, the index sE+a t is below aE and hence below or equal to E+F−1 by the preceding degree bound. Thus the binomial product implies Q agrees there with this inverse. A distinct endpoint count s' in the sum could contribute only if s'≡s modulo a; the smaller count would be negative, the larger at least a and already at index>=aE. Therefore the exact field coefficient at the index is
+```
+Q_(sE+a t) = (-u)^s [X^t] W(X)^(-(s+1)).
+```
+This is a residue-class argument, not a dominant valuation-word argument: it holds at equal slopes and survives arbitrary collisions of the two lower letters inside W. Distinct pairs (s,t) in this strip range give distinct scalar indices because 0<=s<a. Each nonzero digit is compulsory and also forces F>=sE+at (Q vanishes beyond degree). The terminal bound is not merely an average support estimate.
+
+In particular the t=0 positions give a nonzero labels. The t=D and t=J digits are (−1)(s+1)w and (−1)(s+1)v times (-u)^s, since D does not divide J, so the J coefficient cannot come from repetitions of D. For K of characteristic p this proves
+```
+M >= a + 2(a−floor(a/p)) = 3a−2 floor(a/p).
+```
+For the ternary opposing cap24, **a<=10** (previously a<=24). At a=10 the three compulsory stripes already fill all24 available positions; for every a>=2 in odd characteristic Q necessarily contains E+D a and E+J a as exact edge coefficients, requiring F>=E+J a. These two mixed labels did not follow from the strict-slope or half-integral arguments, which cannot be transferred when other lower fields collide. All-field degree and pre-wrap identities apply without finite numerical exponent search.
+
+### Exact residue prefilter and transfer
+
+For a known primitive (D,J,a,E,F), let h=floor((E−1)/a). For each nonzero lower digit pair w,v compute the prefix arrays V_s=[X^t]W^(-(s+1)) for 0<=t<=h by the triangular recurrence
+```
+V_(-1)(t)=1 if t=0, else0,
+V_s(t)=V_(s−1)(t)−w V_s(t−D)−v V_s(t−J),
+negative indices zero.
+```
+Count nonzero entries, rejecting if more than M across all a rows or if any sE+at>F. Each possible u has the same support in this prefix, so this costs O(a h) field operations per w,v pair, and can stop at the first budget violation. At least one pair must pass for a true binomial cofactor. Equivalently the full inverse catalogue can prune all impossible lower-grid pairs before iterating the third digit or computing the tail. For the current ternary cap there are only four lower digit pairs and a<=10, h<=M² by §158 (often far smaller). This is a new necessary finite prefilter independent of the absolute original exponent values.
+
+[Pre-wrap controls](../code/rank-seven-prewrap-edge-controls.cjs) independently compute ordinary full inverse prefixes over p=2,3,5 for2688 coprime primitive profiles. 80,064 pre-wrap coefficient comparisons agree with the product of lower inverse powers; all2688 support reserves hold. Direct finite binomial controls found16 qualifying products and verify the degree/support necessities. No bounded numerical pure-power instance is involved.
+
+[Refined middle replay](../code/rank-seven-prewrap-edge-replay.cjs) splits the D>=6 both-edge essential case into trivial lower-grid index a=1 and nontrivial index a>=2. The latter requires E+D a and E+J a as opposing fractional targets (the unscaled labels e+δ,e+η), rules out a too-short opposing degree, and, when the exact linear quotient already decides primitive ratios, checks a<=10, F>=(a−1)E and the entire four-pair pre-wrap support reserve. The trivial class still requires the earlier numerical-semigroup gap test; if ratios are unresolved, retain a relaxation rather than force a specific index. The dominated case can only have a=1. All earlier one-edge, strict, half and low-denominator alternatives are unchanged and reconsidered.
+
+The exact replay of the169 prior affected branches makes652 earlier-pair visits,75,814 completion calls,4262 splits and47,476 added-row visits, max depth3. All97 two-fraction branches have a remaining first witness:79 denominator>=6 essential with a=1, six nontrivial index, four denominator>=6 dominated with a=1, and eight single-lower-line dominated. All72 one-fraction witnesses persist. This concentrates the open all-edge obligations on primitive coprime lower semigroup gaps (not on generalized nontrivial-index geometry); alternate witnesses are still nonunique. Overall 42 shapes,227 modes,4288 first-fractional obligations unchanged, D>=23 and d_+>=7 unchanged.

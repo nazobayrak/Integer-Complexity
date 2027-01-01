@@ -99,11 +99,17 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
    for(let j=J+1;j<=ib.length;j++){let t=deltaA.map(x=>checked(x*j));if(gt(e,t)&&gt(eta.map(x=>checked((P.minDen??2)*x)),t))push(0,j);}
    if(P.denominator==='large'){let K=P.minDen??3;for(let b=2;b<K;b++)for(let j=0;j<=J;j++){let t=plus(eta.map(x=>checked(b*x)),deltaA.map(x=>checked(j*x)));if(!gt(e,t))continue;if(j>0&&!gt(eta,deltaA.map(x=>checked(j*x))))continue;let n=b+j,k=b,ok=true;while(n||k){if(k%3>n%3){ok=false;break;}n=Math.floor(n/3);k=Math.floor(k/3);}if(ok)push(0,j,1,b);}}
    if(P.endpoint==='essential')push(1,0);
+   if(P.gcdCase==='nontrivial'){push(1,1);push(1,0,1,1);if(!gt(f,e)&&minus(f,e).every(x=>x===0))return 0;if(gt(plus(e,eta),f))return 0;}
    // Exact primitive geometry only where the quotient already decides the ratios.
    let z=deltaA.findIndex(x=>x!==0);if(z>=0&&[eta,e,f].every(t=>t.every((x,i)=>BigInt(x)*BigInt(deltaA[z])===BigInt(t[z])*BigInt(deltaA[i])))){
     let [D,J,E,F]=[deltaA[z],eta[z],e[z],f[z]].map(BigInt);if(D<0n){D=-D;J=-J;E=-E;F=-F;}const g=(a,b)=>b?g(b,a%b):a;let k=g(g(D,J),E);if(k<=0n||D<=0n||J<=D||E<=J||F<=E||F%k!==0n)return 0;D/=k;J/=k;E/=k;F/=k;
     if(E>BigInt(ib.length**2)||F>BigInt(ib.length-1)*E)return 0;
     let den=D/g(D,J);if(den===1n||P.denominator==='large'&&den<BigInt(P.minDen??3)||P.denominator==='half'&&den!==2n)return 0;
+    let a0=g(D,J);if(P.gcdCase==='one'&&a0!==1n||P.gcdCase==='nontrivial'&&a0===1n)return 0;
+    if(P.gcdCase&&a0>1n){let a=Number(a0),M=ib.length;if(3*a-2*Math.floor(a/3)>M||F<(a0-1n)*E)return 0;
+      let dd=Number(D/a0),jj=Number(J/a0),hh=Number((E-1n)/a0),ok=false;
+      for(let ww of [1,2])for(let vv of [1,2]){let prev=[1],count=0,good=true;for(let b=0;b<a&&good;b++){let cur=[];for(let t=0;t<=hh;t++){let q=(((prev[t]??0)-ww*(cur[t-dd]??0)-vv*(cur[t-jj]??0))%3+3)%3;cur.push(q);if(q){count++;if(count>M||BigInt(b)*E+BigInt(t)*a0>F){good=false;break;}}}prev=cur;}if(good)ok=true;}if(!ok)return 0;
+    }
     let attainable=false;for(let b=0n;b*J<=E;b++)if((E-b*J)%D===0n){attainable=true;break;}if(P.endpoint==='essential'?attainable:!attainable)return 0;
    }
   }else throw Error('unknown middle profile');addLoss=requiredB.length;
