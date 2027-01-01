@@ -1800,3 +1800,38 @@ As a subtree give F an outside occurrence of x, such as the other child (1+x) at
 Unique factorization gives 2^n distinct first coordinates. They all have equal total weight and hence none dominates another componentwise. The sole other possible vector at size n is zero, which cannot dominate them. Consequently this exact Pareto-vector DP has at least 2^n nondominated states at width one, even though the formula uses only O(n) gates (plus encoded constants). The example explains why independently maximizing marginal support sums or using a single scalar table at a shared boundary would be unsound; it is not a proof that every possible algorithm needs exponential time, nor a general complexity-theoretic hardness claim at width one.
 
 **Exact controls.** 800 independently generated positive formulas with repeated variables and constants, through seven variables, match full collected-support expansion in 31,898 exhaustive subset checks and 4,109 constructive maximizers; 25,512 Pareto states retained, max observed width5. The width-one explicit family gives exactly2,4,8,16,32,64,128,256 nondominated boundary vectors for n=1..8, with identical totals at each n; all constructive cases checked. This supplies a concrete interface between the general support-array hardness of §44 and the genuinely polynomial read-once subclass of §47, without confusing a representation-specific support quantity with intrinsic literal-one complexity.
+
+
+## 49. Sharp algorithmic obstruction at interface width two: support-sum decision is NP-complete (1 January 2027)
+
+**Weighted-tree synthesis / overlap audit at `ca1c70d188e13953d7954f803d1721af94d03d30`.** Checked THEORY.md, both indexes, this packet §§44,46–48, the weighted normal-form and structural reconstruction packet, and §48's pinned boundary DP. Section44 proves general-array NP-completeness, §47 gives a polynomial algorithm for width zero, and §48 demonstrates width-one Pareto-vector growth but deliberately makes no hardness claim. The strict extension below supplies a polynomial reduction to a particularly simple positive formula family of interface width **two**, and membership in NP via the fixed-subset version of §48. [Exact controls](../../code/support-width2-hardness-replay.py), blob `bc231039d2767e88a9595394d4fd37130d57d7ca`; its full-formula fixtures import the byte-pinned §48 replay. Primary starting point: R. M. Karp, [Reducibility Among Combinatorial Problems](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/Karp.pdf), 1972, Exact Cover. No claim of publication priority or consequences for unrestricted intrinsic integer complexity.
+
+**Theorem.** Given a positive +/× formula with binary-encoded positive integer constants and variables, interface width as in §48 at most two, integer k and threshold tau, deciding whether M_f(k)>=tau is NP-complete. This is already true for a product of four-term factors in which just two common variables repeat and all other variables occur once. Since W_f is nonincreasing under enlarging the required subset, the same decision asks whether a feasible subset can have cardinality at least k. It is a support-based optimization for a supplied representation; repeated common variables may have exponent multiplicity greater than one and no multilinear-only or intrinsic complexity transfer is implied.
+
+### Exact-cover to multiplicative bisection
+
+Given the finite universe U and nonempty sets S_i of an Exact Cover instance, choose distinct primes p_u for elements u. Set a_i=product_{u in S_i} p_u, T=product_{u in U}p_u>1 and P=product_i a_i. Empty sets can be discarded and the empty-universe case is trivial. The universe-size initial prime list is computable in polynomial time by sieving to the standard polynomial bound on the nth prime; each integer and total product has bit length polynomial in the input incidence list. Unique factorization gives a subfamily whose product is T exactly when the subfamily covers every universe element once.
+
+Append two numerically specified factors P and T² to the list of a_i, obtaining b_1,...,b_N with total product (PT)². Let K=PT. A subset has product K iff the original exact cover exists: including the appended P alone forces selected original product T; including T² alone forces selected original product P/T, whose complement has product T. Including neither yields product<=P<K and including both yields product>=PT²>K. If T does not divide P the same proof gives no subset; no factorization oracle is needed. All products and appended factors have polynomial bit lengths.
+
+### Two shared variables encode a product partition
+
+Let X,Y be two shared formal variables, and R_i,S_i fresh singleton variables, and provide the binary positive formula
+```
+F = product_(i=1)^N [ R_i (b_i X + Y) + S_i (X + b_i Y) ],
+C = product_(i=1)^N (b_i+1),
+k = N+2,    tau = C - 2K .
+```
+Only X,Y repeat, so every variable interface B_v union S_v is a subset of {X,Y}. The supplied formula has width at most two, without needing an optimized tree decomposition. It has O(N) gates and its encoded constants and tau again have polynomial bit lengths; tau>0 since C>=2^N K and N>=2.
+
+Every monomial contains exactly one selector from each pair R_i,S_i, and at least one of X,Y. Thus a required set of size N+2 with positive support sum must contain both shared variables and exactly one selector from each pair; any other set of that size has W=0. For a valid selector assignment put Q=product_{i selecting R_i} b_i. Ignoring X,Y, the total mass is C; the monomials missing Y have coefficient sum Q and those missing X have coefficient sum K²/Q. The two missing events are disjoint, since every monomial contains at least one of X,Y. Consequently
+```
+W_F(I) = C - Q - K²/Q <= C - 2K = tau,
+```
+with equality exactly when Q=K by the elementary arithmetic-geometric mean inequality. So M_F(N+2)>=tau iff the Exact Cover instance is yes. Note that this is an exact equivalence, not merely a hard-to-compress collection of DP states like §48.
+
+For membership in NP in the full fixed-width-two input class, guess the distinct variable subset I. Compute W_f(I) using §48's boundary distribution recurrence with the required set fixed, not optimized: at every node use the unique internal restrictions and new shared selection J=I intersect (S_v\B_v). There is only one vector per subtree, length at most four, and at most constant many OR-convolution pairs per merge. Exact counts have polynomial bit length because they are at most f(1,...,1). Verify input width and subset size from the supplied formula and compare the root sum with tau. The decision is therefore in NP, completing the theorem.
+
+**Complexity boundary.** Width zero is polynomial by §47. Width one admits the exponential Pareto example §48; its general bit-complexity classification is still open in this analysis. Width two is already NP-complete, despite constant interface width and a product of explicit size-four factors. This explains why the pseudo-polynomial vector state bound of §48 cannot become a polynomial-bit algorithm on every bounded-width input unless P=NP. The result is independent of single-number exponent testing.
+
+**Exact controls.** 1,200 independently generated small exact cover instances (526 yes, 674 no), all 282,296 selector assignments verified against an independent OR-convolution of the selected linear forms and direct exhaustive cover. Seven square-product full-formula fixtures independently tested the general boundary DP against full support expansion, 3,712 subset evaluations and seven constructive maximizers. All reductions and threshold decisions agreed. The proof, not the finite control, gives the unrestricted input-size reduction.
