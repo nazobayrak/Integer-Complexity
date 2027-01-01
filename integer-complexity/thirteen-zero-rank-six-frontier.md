@@ -4318,3 +4318,46 @@ Exact low h<=8:13120 direct (h,m,u) tests,306 positive small-mass complements,44
 1,462,537 complement visits,1,697,930 scale-specific inverse tests, six exact prime-to-three numerator roots before individual canonical-cap checks, **zero passing roots** after those necessary checks. Exact depth lists and actual cap tests, no probabilistic factoring.
 
 Therefore both thin scales2/3 are impossible for any reciprocal component at z<=15. At (15,7), Newton dimension>=2 implies t=2,k=2 by saturated forest §60's grouping reserve d_+>=(2k−1)t; both factors have at least four positive vertices and their total is nine. The larger factor has at most five, so some common independent origin ray has at most two free positive blocks by §62 (the two preimage spans intersect only in zero). Section63 forces a smaller binomial ray and scale2 or3, which the new complete table forbids. Equal-depth homothety is separately impossible as in §14. Thus **every higher-dimensional (15,7) case is excluded**. Together with §102, that allocation has only one-dimensional binary and four-factor possibilities left. This is a general local normalized reciprocal-witness theorem, not an unrestricted intrinsic integer complexity bound.
+
+
+## 104. Rational-base transducer synthesis: reverse carry index, signed invariant hull, and a uniform scale-three interval obstruction (1 January 2027 UTC)
+
+**Literature synthesis / existing-idea and proof-overlap audit at `44d819c12701db255d5ec8124f34e0647d733bd5`.** Checked THEORY.md, both topical indexes, §§44,100,103 here, state/feasibility packet, general weighted normal-form packet and the exact forward congruence replay from §103. The prior graph is finite by a symmetric carry bound and uses forward divisibility. Strict extensions are an exact two-sided invariant hull for the signed contraction, sparse reverse indexing of the same graph, a terminal-state obstruction independent of all budgets/depths, and a context separation observation. [Reverse replay](../code/thin-carry-reverse-replay.py), blob `07327d23b8ee7cf2efd016c1539bdcf2cff3312b`.
+
+**Literature reference matrix.** Akiyama–Frougny–Sakarovitch, [Powers of rationals modulo 1 and rational base number systems](https://perso.telecom-paristech.fr/jsaka/PUB/Files/RBNS-rev.pdf), Israel J. Math.168 (2008), 53–91: Theorem1 unique rational-base integer representation is not a regular language in general; §3.3 Proposition13 proves finite digit conversion by a bounded carry transition qz+d=pz'+a; Lemma6 identifies right-context congruences. Frougny–Klouda, [Rational base number systems for p-adic numbers](https://www.numdam.org/item/ITA_2012__46_1_87_0/), RAIRO 46 (2012), 87–106 studies p-adic finite/periodic representations and finite transducers. These provide the prior automata method, not a published claim excluding reciprocal arithmetic-tree witnesses. Our signs, paired digit restrictions, mandatory prefix, and terminal zero are different; neither the regularity of all integer-base representations nor any unrestricted integer-complexity bound follows.
+
+### Signed contraction hull and exact reverse graph
+
+Use §103's D=3^h, K=D/3, U=−u, 0<u<D with gcd(u,D)=1, T and the carry transition. Write A=K U^m, a(p,q)=pA−Tq with p in {0,1}, q in [0,K]. Set
+```
+a_- = min(0,A)+min(0,−KT), a_+ = max(0,A)+max(0,−KT),
+L = (D a_- − u a_+)/(D²−u²),
+H = (D a_+ − u a_-)/(D²−u²).
+```
+The interval [L,H] contains zero and is invariant since its least possible next carry is (−uH+a_-)/D=L and largest is (−uL+a_+)/D=H. It is sharp for the relaxed real input process with the full extreme digit choices: alternate extreme inputs to approach the two endpoints. All finite integer carries from0 belong to the smaller interval [ceil(L),floor(H)], whether or not the relaxed endpoints are integers.
+
+Given next carry c' and p the predecessor is
+```
+c = (D c' − pA + Tq)/U .
+```
+Since T≡D^m mod u, gcd(T,u)=1, so the exact integrality condition is q≡−D c' T^(-1) mod u, independent of p. List this residue class intersected with [0,K], at most floor(K/u)+1 possibilities per p, and retain only c in the signed invariant interval. For u=1 the congruence is unconstrained. In particular u>K gives at most one q per p, even when the forward transition count is larger. Reverse reachability from zero within this finite hull is exact for optional-tail completion, not a heuristic. Intersect that reverse closure with the exact forward carries after the mandatory m+1 prefix; nonempty iff there is a finite relaxed digit identity. Complete absence on either direction suffices. This permits selecting the more sparse direction or bidirectional reachability; a guard-hit is not absence. For words of length n admitting the same paired labels from two carries, the carry difference at the end is (U/D)^n times the initial difference. Hence admissibility requires D^n to divide the initial difference, analogous to the prior rational-base context lemma. If both paths end at zero their starting carries coincide; distinct coaccessible integer carries therefore have disjoint accepted-suffix languages in this deterministic labelled graph (after the prefix). This prevents merging distinct coaccessible carries just because some sampled numerical features agree.
+
+### A depth-independent scale-three terminal obstruction
+
+Let m=3, x=u/D. If x>1/3 then u>K. Any reverse edge into zero has q=0 by the congruence; p=0 gives only the zero loop and p=1 would require c=−K u². Normalize carries by K D², and put F(x)=1−2x+3x²−4x³. If F>=0 the normalized lower endpoint of the hull is −(x³+F)/(1−x²); if F<=0 it is (−x³+xF)/(1−x²). Thus the required predecessor −x² is strictly below the hull respectively when
+```
+f(x)=−1+2x−2x²+3x³−x⁴ >0    (F>=0);
+g(x)=1−x+2x²−5x³ >0           (F<=0).
+```
+Both inequalities hold throughout [601/1000,609/1000]: f is strictly increasing there (its derivative has lower bound 2−4(0.609)+9(0.601)²−4(0.609)³>0), and f(601/1000)=377240599/10^12>0. Also g' = −1+4x−15x²<0 everywhere and g(609/1000)=685871/200000000>0. The reverse zero closure is therefore just {0} with only the zero-digit loop, so a nontrivial forced prefix cannot reach terminal zero. **Every scale-three thin ray with reduced constant in [601/1000,609/1000] is impossible, at every reduced depth and arbitrary positive rank and zero budget.** The casewise polynomial inequalities provide a slightly broader exact open region than the simple rational interval. This is a new analytic restriction, not an extrapolation from the finite §103 h<=10 sweep.
+
+Exact replay:34,720 independently enumerated reverse transitions agree with scanning all q including negative carries; 4,251 eligible ternary constants through depth12 satisfy the analytic zero-only conclusion. For each scale2..8 and h<=9, use the reverse graph only when the forced prefix is nonempty and u>K (otherwise retain the existing forward test). There were 13,515 new complete reverse closures disjoint from the corresponding exact forced-prefix states:
+```
+m    reverse closures   reverse calls   max reverse graph
+2         13104             578460               158
+3           356              10686                56
+4,5,7         0                  0                 0
+6            16               8226              1423
+8            39              88660              3942
+```
+No guarded reverse run, no accepting intersection. The other h<=9 cases retain their previous §103 certificates; this matched alternate method does not double-count them as a stronger finite range theorem. It supplies a transferable bounded-state exact decision and genuinely all-depth scale-three interval obstruction under the normalized reciprocal-ray hypotheses, not an unrestricted intrinsic cost assertion.
