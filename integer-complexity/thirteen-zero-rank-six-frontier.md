@@ -4504,3 +4504,31 @@ truncated0, surviving0
 Rejections: selected support151880, prefix44299, empty row26323, selected top20382, opposing top12371, opposing beyond353. The updated adapter stores and verifies each key's full summary including reason counts; the previously matched restart/persistent first-row control from §102 and an independent final-profile replay (index221,1252 regions,2899 events,1147 splits) also agree. No arbitrary cardinality cutoff occurred. The certified 31+32+202 exact union covers every one of the265 geometry keys. All genuine binary one-dimensional witnesses at this allocation must pass one of those keys, or a prior rank-independent scalar condition/binomial replacement already excluded in §§67–92.
 
 Thus **the entire (15,7) binary branch is excluded**, both dimensions. Only the active single-atom arity-four L3 with even size>=3 and L4–5 lanes from §§105–108 remain there (L5 E4 already excluded). The (16,6) allocation remains separate. Global D>=22 unchanged; no unrestricted intrinsic integer complexity or numerical target claim.
+
+
+## 110. High-first band divisor enumeration and complete fifteen-zero L5 E1/O5 exclusion (1 January 2027 UTC)
+
+**Literal-one theory / existing-idea and proof-overlap audit at `58c16b21cb4d6af53ec9173f9c5a10960891b2ad`.** Checked THEORY.md, both indexes, §§20,45–46,105,108–109 here, saturated-forest §§64–65,68,86, general state cap menus and the asymptotic polynomial canonical packet (including §17.159), sparse-digit chambers, fixed-defect rank shells and ranked-residue windows. Section46's E1/O2/O2/O4 proof and §108's O2/O2/O2/E4 closure are earlier specializations. The strict extension is an exhaustively checked high-first scalar reduction of the larger E1/O2/O2/O5 maximal budget at z<=15. [Source-pinned exact replay](../code/rank22-four-factor-L5-E1-O5-replay.cjs), blob `27a57a116b82ade8cc84e84a247ee371af429f09`; imports §46 code blob `3d90e9d9771ef1947853902dd45bafee95dafc9b` and supports exact disjoint depth slices.
+
+For four active children, outer L5 and the allocation E1,O2,O2,O5 with total zero budget15, the relaxed caps are (2/3,7/9,7/9,79/81), with raw mass maxima (2,3,3,17). Positive first sum requires e3(alpha)>=1 as in §46. Individual lower bounds from its cap box are respectively 2690/13923,1081/4215,1081/4215,145/399. Thus the selected E1 has canonical two-token word 1/3+3^-h (h>=1) or2/9, and each O2 has a canonical three-token word 1/3+3^-i+3^-h (1<=i<=h) or2/9+3^-h (h>=3), using the same inclusion proof as §46 (individual lower bounds exceed4/27 and5/27 respectively). The last O5 uses only its conservative cap/mass/parity relaxation, while d<=floor((2*3*3*17+4)/2)=155. The minimum d is7 (one even child depth at least1 and three odd children each at least2).
+
+**High-first band.** If both O2 constants were <=37/81, monotonicity of e3 in each nonnegative variable would give
+```
+e3 <= e3(2/3,37/81,37/81,79/81) = 497761/531441 < 1,
+```
+impossible. At least one of the two O2 lies strictly above37/81. The complete sparse menu in that band has size O(d): the second token must be at a third, or at a ninth with final depth h<=3; no-third words are too small. This is an exact high-first orientation, not a heuristic choice of large divisor. In general, for caps U_A,U_B,U_C,U_D and two equal-budget children, any cutoff x with e3(U_A,x,x,U_D)<1 guarantees one of those two children lies above x.
+
+Generate every positive reduced complement b of odd canonical digit mass <=5 within the exact §46 interval, and set a=3^d−b. First select a dividing O2 with normalized value H>37/81 from the high menu, then a coprime dividing E1 with normalized value E. Write O for the other O2 and D<=U=79/81 for the last child. Orient the O2 pair so O<=H (equality at reduced positive numerators cannot pass coprimality). Necessarily
+```
+O >= (1−E H U)/(E H+E U+H U),    O >= (a/3^d)/(E H U).
+```
+The first follows by monotonicity after increasing the last child to its cap, the second is the fixed product. These rational lower bounds permit sorting the full residual O2 menu by normalized value and excluding the smaller interval. Determine last numerator and depth exactly from the residual product; retain only cap, mass, parity, coprimality and e3 compatible rows. The first-sum modular solve and second-row rejection are unchanged from §46. Every actual tuple has a high orientation passing the necessary inequalities, so this alternative enumeration is complete within the prior conservative relaxation. The two selected factors' sorting by reduced numerator is used only to match prior row keys, not to reject a feasible orientation.
+
+**Completed exact census** (all depths7–155, disjoint slice counts asserted in the adapter):620,435 complements,287,735 high first-divisor visits,786,952 subsequent even-divisor visits,16 final cap passes,11 coprime first-sum passes,2 positive first rows. The unaccelerated direct enumeration at depths7–32 independently matches all15 final-cap passes,11 first-sum passes and both first rows; its completed 33–64 range agrees on one cap pass and no first rows. The accelerated full range yields
+```
+d=12, b=357211:       u=(2,7,19,655),      h=(1,2,3,6), y=(1,1,4,107)
+d=23, b=66248903621:  u=(2,7,118099,16871), h=(1,2,11,9),y=(1,1,22143,4971)
+```
+The first is exactly §46's already excluded row (reused); the second is new. Their cross sums at 2s are60314 and12179270309; the second-row scaled residuals 3^(d−1)−3 sum_(i<j)(a/(u_i u_j)) y_i y_j are −3795 and −5156751318, respectively. Both strictly negative, so no additional positive coefficients can repair either. All depth slices completed with zero pending second rows. The entire E1/O2/O2/O5 allocation is therefore excluded independent of further support geometry.
+
+Together with §108, L5 at (15,7) now has only E1/O2/O3/O4, E1/O3/O3/O3 and E3/O2/O2/O3 maximal groups. L3 even>=3 and L4 remain, as does (16,6). Global D>=22 unchanged; the scalar result is for the canonical normalized fractional improving-witness extraction, not an unrestricted intrinsic integer-complexity lower bound.
