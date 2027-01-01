@@ -1690,3 +1690,40 @@ D11 6989,3296,623,34,3
 D12 14006,7785,1817,144,15
 ```
 All actual grid constants lie in the catalogue, including high mass18; the superset need not be sound for realization or arise from a particular polynomial. D12 checks617291 rooted six-budget raw-count states. The symbolic partition proof, not finite testing, establishes the unrestricted-depth necessary classification. This is a structural raw-origin bound for supplied normalized reciprocal constants, not intrinsic integer complexity. The final E6/O6 high binary census can now use these exact templates.
+
+## 46. Low-defect polynomial representation thresholds: exact algebraic orthants and parameter growth (1 January 2027)
+
+**Literature synthesis / existing-idea audit.** At `ba03f6845cfc4e01895a7107faa99adf74b30f6b` (checked again at ledger `b122bc674ccedcf4bb0cd34ac5d4794097b0a4a3`) and replay `d8678517034f6b0e8d9869b03929054e08db7c1d`, checked THEORY.md, both topical indexes, fixed-defect rank shells, canonical ternary-digit/growth map, weighted normal-form growth and §§43–45 here. [Altman, Integer Complexity: Representing Numbers of Bounded Defect](https://arxiv.org/abs/1603.06122) gives finite truncated low-defect polynomial covers for intrinsic bounded defect; [Altman, The Integer Defect](https://arxiv.org/abs/1804.07446), Definitions2.13–2.14 and Proposition2.15, define representation defect and its monotone convergence to the full polynomial defect; [Altman–Zelinsky](https://arxiv.org/abs/1207.4841) estimate growth of distinct integers of bounded intrinsic defect, and [Altman–Arias de Reyna](https://arxiv.org/abs/2111.00671) establish stability/substantial-polynomial results. These published theorems must not be presented as new. The independent deduction below specializes our exact threshold orthants to representation-defect **parameter tuples**, supplies an algebraic (not only rational) cutoff and an explicit support-sum degree and eventual counting polynomial. It does not assert equality of representation defect with intrinsic defect or that the published distinct-integer asymptotic follows from tuple counts alone. [Replay](../../code/representation-defect-orthants-replay.cjs), blob `864754383fc593fe7dac3441a56cfb0de7d0d01b`.
+
+### Algebraic threshold extension
+
+The argument of §43 in fact works for any fixed real 0<tau<1: choose a prefix with greedy canonical mass>T if the radix expansion does not terminate (there are infinitely many nonzero digits); otherwise use the terminating rule. For a general real this need not be algorithmically computable without a comparison oracle. For tau=3^{-u/v} with positive integers u,v, however, each greedy digit and equality is exactly computable: for numerator a and precision k,
+```
+a/3^k <= tau iff a^v 3^u <= 3^{kv}.
+```
+Thus scan digits by integer comparisons, stopping at mass witness or terminating equality, and apply §43. This yields a finite exact L and the same orthant theorem §44. No floating logarithm or root approximation; no polynomial-in-bit-length claim for this more general algebraic horizon.
+
+### Representation-defect support criterion
+
+Let (f,C) be an ordinary low-defect pair in n variables, with nonnegative integer coefficients c_S on supports S subset [n] (multilinear), full monomial coefficient positive. For a declared representation cost C+3 sum_i g_i, g_i in N, write
+```
+delta_f(g)=C+3 sum g_i - 3 log_3 f(3^{g_1},...,3^{g_n}),
+F(g)=f(3^g)/3^{sum g_i}=sum_S c_S 3^{-sum_(i notin S) g_i}.
+```
+For rational defect threshold rho, delta_f(g)<=rho iff F(g)>=3^{(C-rho)/3}, with the corresponding strict comparison reversed for delta_f<rho. Choose an integer normalization s large enough that F(0)/3^s<1. If normalized threshold >=1 the feasible set is empty. Otherwise expand each integer coefficient in ternary digits and absorb 3^{-s}: F/3^s is a positive raw reciprocal template of bounded token count T=sum_S s3(c_S), with positive base depths and nonnegative affine gap coefficients. Its threshold 3^{(C-rho)/3-s}=3^{-u/v} is of the effective algebraic form just proved. Therefore exact disjoint clipped cells and their free-coordinate sets exist for every rational representation-defect threshold.
+
+For free variable set I, taking exponents g_i to infinity precisely deletes terms whose monomial does not contain every variable in I. With all other exponents zero, surviving unnormalized weight is
+```
+W_f(I)=sum_(S containing I) c_S.
+```
+By §44, the maximum free dimension of the representation-defect sublevel is exactly
+```
+r=max {|I|: W_f(I)>=3^{(C-rho)/3}}
+```
+in the weak case. For strict defect inequality, replace >= by >, or allow equality when at least one positive term is deleted (each deleted term is still positive at all finite g). This is a finite weighted coefficient-support criterion, computable without enumerating clipped cells, and the monotone/sublevel mechanism agrees with the prior low-defect truncation theory. In particular for weak rho>=C−3log_3 c_[n], all n variables can be free, recovering the full-defect upper threshold. At lower thresholds the dimension can drop to a proper support-restricted face.
+
+### Exact parameter counting, not distinct value counting
+
+For an accepted clipped cell h with r_h free coordinates, each free g_i=h_i+z_i, z_i>=0, and each other coordinate fixed. Put b_h=sum h_i. The number of its tuples with sum g_i<=H is exactly binom(H-b_h+r_h,r_h) for H>=b_h and zero otherwise (stars and bars). Summation over disjoint accepted cells yields an **exact polynomial in H for every H>=n(L+1)** (empty feasible set gives zero), of degree r and leading coefficient the number of accepted cells of maximal free dimension divided by r!, including r=0 finite. This is sharper than a mere order bound for parameter tuples and handles algebraic thresholds at equality. It also applies to any supplied positive multilinear template with the same declared-cost normalization, not only optimal low-defect pairs. Multiplicative collisions, alternative low-defect templates, and intrinsic representation savings can all change distinct integer counts; those must be independently controlled. In particular the Altman–Zelinsky intrinsic growth theorem is not reproduced simply by this tuple formula.
+
+**Controls.** 800 randomized positive multilinear coefficient/support templates (including full monomial), exact rational-exponent algebraic thresholds,32000 full-vs-clipped sign checks,7436 weak/strict free-direction checks and3240 exact tuple-count vs exhaustive stars-and-bars checks, maximal observed horizon21, no mismatches. Symbolic proof supplies the arbitrary-depth result. All comparisons and tests general, no fixed target.
