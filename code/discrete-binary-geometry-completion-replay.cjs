@@ -1,0 +1,20 @@
+// Exact discrete binary coefficient interface and geometry catalogue; state §63.
+console.log((()=>{
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a}
+function mod(a,n){return (a%n+n)%n}
+function inv(a,n){let r=n,s=a,t=0n,u=1n;while(s){let k=r/s;[r,s]=[s,r-k*s];[t,u]=[u,t-k*u]}if(r!==1n)throw Error("inv");return mod(t,n)}
+function complete(p,h,k,u,v,AS,nB,degreeB){p=BigInt(p);let P=p**BigInt(h-1),Q=p**BigInt(k-1),R=p*P*Q;if(gcd(u,v)!==1n||u<=P&&v<=Q)return null;let A=new Map,B=new Map,queue=new Map(AS.map(x=>[x,0n])),S=new Set(AS),solveA=u>P,iv=solveA?inv(v,u):inv(u,v),events=0,pairs=0;
+function add(x,c){queue.set(x,(queue.get(x)||0n)+c);pairs++}
+while(queue.size){let t=Math.min(...queue.keys()),c=queue.get(t);queue.delete(t);events++;let rem=R-p*c;if(rem<0n)return null;let a,b;if(solveA){a=mod(rem*iv,u);if(a>P||(rem-v*a)%u!==0n)return null;b=(rem-v*a)/u}else{b=mod(rem*iv,v);if(b>Q||(rem-u*b)%v!==0n)return null;a=(rem-u*b)/v}
+if(a<0n||a>P||b<0n||b>Q||S.has(t)!==(a>0n))return null;
+if(a>0n){if(t===AS.at(-1)&&a!==P)return null;for(let [y,j]of B)add(t+y,a*j)}
+if(b>0n){if(t>degreeB||B.size+2>nB||t===degreeB&&b!==Q)return null;for(let [x,i]of A)add(t+x,b*i)}
+if(a>0n&&b>0n)add(2*t,a*b);if(a)A.set(t,a);if(b)B.set(t,b)
+}
+if(B.get(degreeB)!==Q)return null;return {A,B,events,pairs}}
+function poly(p,h){let P=Number(BigInt(p)**BigInt(h-1)),M=p*P,O=[];for(let u=1;u<M;u++)if(u%p)for(let d=1;d<=3;d++){let a=Array(d+1).fill(0);a[0]=u;a[d]=p*P;function f(i){if(i===d){let AS=[];for(let j=1;j<=d;j++)if(a[j])AS.push(j);O.push({h,u:BigInt(u),d,AS,c:a.slice(),m:AS.length+1});return}for(let j=0;j<=P;j++){a[i]=p*j;f(i+1)}}f(1)}return O}
+const p=3,A=[...poly(p,1),...poly(p,2)],B=A;let inventory=new Map(),pairs=0,valid=0;function key(a,b){return [a.h,b.h,a.u,b.u,a.AS.join(','),b.d].join('|')}
+for(let a of A)for(let b of B){let P=3**(a.h-1),Q=3**(b.h-1);if(gcd(a.u,b.u)!==1n||a.u<=BigInt(P)&&b.u<=BigInt(Q))continue;let K=key(a,b);if(!inventory.has(K))inventory.set(K,{a,b,solutions:[]});pairs++;let H=Array(a.d+b.d+1).fill(0);for(let i=0;i<=a.d;i++)for(let j=0;j<=b.d;j++)H[i+j]+=a.c[i]*b.c[j];if(H.slice(1).some(c=>c&&c!==9*P*Q))continue;valid++;inventory.get(K).solutions.push([a,b])}
+let S={pairs,valid,keys:inventory.size,checks:0,accepts:0,acceptedEvents:0,acceptedPairs:0,prefixChecks:0};
+for(let {a,b,solutions}of inventory.values())for(let n=2;n<=b.d+1;n++){let sol=solutions.filter(([A,B])=>B.m<=n),z=complete(3,a.h,b.h,a.u,b.u,a.AS,n,b.d);S.checks++;if(!!z!==!!sol.length||sol.length>1)throw Error("mismatch");if(z){S.accepts++;S.acceptedEvents+=z.events;S.acceptedPairs+=z.pairs;let [A,B]=sol[0];if(A.AS.some(x=>z.A.get(x)!==BigInt(A.c[x]/3))||B.AS.some(y=>z.B.get(y)!==BigInt(B.c[y]/3))||z.B.size!==B.AS.length)throw Error("profile");if(a.AS.length>1){let w=z.A.get(a.AS[0]),p=3n,ell=1;while(w%p===0n){ell++;w/=p}let j=Math.ceil(a.AS[1]/a.AS[0])-1;if(j*ell>b.h)throw Error("prefix cap");S.prefixChecks++}}}
+function ideals(par,w){let X=new Set;for(let m=0;m<1<<w.length;m++)if(par.every((v,i)=>v<0||!(m>>i&1)||(m>>v&1)))X.add(w.reduce((z,x,i)=>z+((m>>i&1)?x:0),0));return X}let checked=0,kept=0,compressed=0;for(let n of [2,3]){function fs(par){if(par.length<n){for(let i=-1;i<par.length;i++)fs([...par,i]);return}let full=new Set,fast=new Set;let C=12;function scan(w){if(w.length===n){checked++;let X=ideals(par,w);if(X.has(1)&&X.has(2))full.add(w.join(','));return}for(let i=1;i<=C;i++)scan([...w,i])}scan([]);for(let i=0;i<n;i++)if(par[i]<0)for(let j=0;j<n;j++)if(i!==j)for(let b of [1,2])for(let c=1;c<=C;c++){let w=Array(n).fill(c);w[i]=1;w[j]=b;compressed++;let X=ideals(par,w);if(X.has(1)&&X.has(2))fast.add(w.join(','));}if(full.size!==fast.size||[...full].some(x=>!fast.has(x)))throw Error("geometry catalogue");kept+=full.size}fs([])}Object.assign(S,{geometryChecks:checked,geometryKept:kept,compressedProposals:compressed});if(JSON.stringify(S)!=="{\"pairs\":11858,\"valid\":28,\"keys\":798,\"checks\":1596,\"accepts\":52,\"acceptedEvents\":108,\"acceptedPairs\":56,\"prefixChecks\":2,\"geometryChecks\":10656,\"geometryKept\":274,\"compressedProposals\":600}")throw Error('count mismatch');return S;})());
