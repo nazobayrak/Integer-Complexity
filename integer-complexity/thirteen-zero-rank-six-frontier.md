@@ -3551,3 +3551,57 @@ Generate these through reduced depth151 and filter exact mass13 and beta cap4/9.
 The three sparse catalogues contain unique reduced words353227 (n7),295527 (n11),31103 (n13), with raw candidate visits375906,319548,31756 respectively. For each pending selected O2 state and compatible type, derive its O5 interval by dividing w by the saved E5 ratio interval, intersect the exact O5 cap, then use depth-indexed numerator search and exact divisibility. Remaining E5 depth/numerator determined by quotient, actual canonical masses and caps checked against all compatible types. Counts:261 selected visits,2332500 unique indexed divisor probes,27 exact divisibilities,25 strict pairwise coprime residuals,**zero exact type caps**. No second row or incomplete factorization remains in these high states.
 
 Together with §§61–65 this closes all sixteen maximal active L3 allocations at fifteen zeros. §§48–60 closed L2, all pure modes, and all fully active L>=4. At (15,6) dimension>=2 is excluded by saturated forest §63 and arity>=4 by the seven-positive-vertex reserve §64. Therefore **every triple branch at fifteen zeros is excluded**, independently of positive rank for these scalar tests. The sole remaining rank21 allocation (15,6) is now exclusively binary, dimension one, with seven positive vertices. Necessary global D>=21 unchanged until the binary lanes are closed. No unrestricted intrinsic complexity assertion.
+
+## 67. Complete fifteen-zero pure binary exclusion, including renewal-gap and three-side geometry (1 January 2027 UTC)
+
+**Bounds / exact-state synthesis and existing-idea audit at `5319ed46be2858fb0fefa713dcf9851563ad9872` and replay `52eb5f085f6bc551638129adbf4020a26dab46af`.** Checked THEORY.md, both indexes, §§1–66 here, earlier pure branches §§7–8,27–29,35, canonical §17.141, SAT §§64,71–72 and §47's projective atlas. The strict extension closes all fifteen-zero pure binary possibilities including the larger E10/O9 active budgets and three remaining asymmetric support profiles. [Replay](../code/rank21-fifteen-zero-pure-binary.cjs), blob `ba03ba873eb01e8a006305ac534af5edf5b579be`, reuses the existing exact canonical mass cap tables and projective raw-ideal event method. No fixed target.
+
+At any pure binary split use alpha=3^-g, beta=v/3^k, d=g+k, c=alpha*beta, a=v. First sum beta>=1−alpha, alpha>c. For outer L the greedy complement mass bound gives g<=floor((L−1)/2). L2/3/4 pure are already rank-independent canonical exclusions (§17.141, SAT §§71–72). For g1, the depth-one first/second row cap beta<=7/9 (SAT §71) applies. L5 permits g1 or2. For g1 and d>=5 the complement is precisely two first-thirds, two depth-three tokens, and deepest token (b/3^d in [20/27,7/9]); hence v=7*3^(d−3)−1. For g2 the five-token complement must have two thirds, two ninths, deepest token, hence v=3^(d−2)−1. These are the rank-independent pure families of §29. At d<=4 generate all canonical complements directly. Even-active budget10 gives crude raw<=513, canonical even mass<=512, so d<=258, sufficient without computing an E10 value table.
+
+L5 counts511 cap/depth,511 first,258 second; exactly one nonlattice alternate at g2,k3,v26, the known canonical low-depth case. Of the rest254 have exact lattice positive-cross contradiction and three renewal gaps examined below. No high factoring, no truncated rejection.
+
+At L6..14 active budget15−L, tables §§36,39 give all O/E caps needed (up to O9/E8). Keep every parity-compatible canonical mass and cap with beta>=1−3^-g and the extra depth-one upper cap if g1. Product digit bound d<=floor((mass+L−1)/2) and interval c∈[(1−alpha)alpha,alpha*cap] give exact complement recursion by digits, with deepest nonzero and parity L. Both coefficient rows are solved uniquely because beta>1/3, and actual reduced canonical type tested. Counts for each nonempty (L,g), d ceiling; cap/depth, first, second, nonlattice alternate, raw interval complement visits:
+```
+6:1 : 38 ; 562,562,562,0,562
+6:2 : 36 ; 528,528,30,28,528
+7:1 : 36 ; 1353,1353,1353,0,1354
+7:2 : 21 ; 336,336,68,45,336
+7:3 : 17 ; 10,10,3,2,10
+8:1 : 15 ; 936,936,936,0,947
+8:2 : 13 ; 450,450,86,30,457
+8:3 : 13 ; 28,28,8,6,28
+9:1 : 13 ; 669,669,669,0,705
+9:2 : 10 ; 161,161,38,5,179
+9:3 : 10 ; 20,20,6,2,20
+9:4 : 10 ; 3,3,3,2,3
+10:1 : 10 ; 71,71,71,0,106
+10:2 : 8 ; 19,19,10,2,31
+10:3 : 8 ; 2,2,2,0,2
+11:1 : 8 ; 56,56,56,0,117
+11:2 : 8 ; 11,11,7,1,28
+11:3 : 8 ; 1,1,1,0,1
+12:1 : 7 ; 5,5,5,0,41
+13:1 : 7 ; 1,1,1,0,1
+```
+Every other (L,g) has no eligible cap type; L>=15 has no active nonpure partner. There are3915 second-row visits at these lengths. Of these3762 fail the forced lattice recurrence with positive cross,30 renewal gaps,113 fail the arbitrary-support third-row equation, and10 retain initially nonlattice. For that third-row test the mandatory cross C=xY+yX>0 and every additional cross in (s,2s) is mxy; test all integer m>=0 with R−3(C+mxy)>=0. No bounded row gives contradiction even without first nonmultiple. Refining the ten survivors with §8's exact first-nonmultiple overlap adds four forced lattice failures, leaving six visits.
+
+### All renewal cases are binomial and directly removable
+
+For the33 total gap visits (3 at L5,30 later), exact lattice prefix independently verifies A's only positive position before the gap is s, with monic coefficient1, and B's last positive position at (n−2)s has coefficient1, where n is the zero-cross gap index. No untested renewal is treated as failure. The alternate at s+t is absent, so support is lattice (canonical §17.18). If there were any positive position T>=ns after this prefix, take its first one: no prior cross can reach T, so it receives the first row (x,y) with both coordinates positive. At T+s the only cross contributions are A_s B_T and A_T B_s, since in the checked prefix A has just s and earlier B ends at (n−2)s; there is no intervening lattice position. The residual R−6xy has no bounded row, contradiction. Hence both supports end at the monic prefix, with A binomial, and §64 directly replaces it at z15>=r7. This confirms every renewal, including the familiar small symmetric ones, without reliance on an arbitrary recurrence cutoff.
+
+### Three nontrivial asymmetric pure rows
+
+Of six residual visits after §8 refinement, (g,k;v)=(3,4;80) occurs at L7 and9 and is the universal symmetric u+v=81 case; (4,5;242) at L9 is the canonical depth4/5 symmetric theorem, already excluded by §17.148. Three truly remaining L8 rows:
+```
+g,k ; v     first       second       s+t        hypothetical lattice failure
+3,9  ;19439  (9,2196)    (6,1221)     (3,246)    3,104652
+3,10 ;58805  (9,2196)    (8,1709)     (7,1222)   3,432594
+3,10 ;58319  (9,6570)    (6,4137)     (3,1704)   4,91476
+```
+All have positive s,2s,t,s+t entries and a strictly subunit overlap in each factor, forcing at least five positive collected positions per side. Thus each side has at least three positive vertices and at r7 one has exactly3. Reuse §47's exact projective event kernel, selected all four unlabelled three-vertex forests, opposite raw positive support bound2^4−1; same independent S,X equations, selected T,G, first-nonmultiple t<=n/2, strict rational polygon partitions, exact event order and ratio of monic endpoint depths. Both orientations for all three profiles have four initial feasible systems each. Region/event counts:
+```
+19439: 7/5 regions,36/11 events
+58805: 7/8 regions,34/15 events
+58319:10/8 regions,51/15 events
+```
+Total45 exact regions,162 coefficient-event steps, zero surviving or truncated regions. All residual pure binary profiles therefore closed at seven positive vertices. At the sole rank21 allocation (15,6), **only fully active binary branches L>=2 remain**. Necessary rank D>=21 unchanged, no unrestricted intrinsic complexity bound.
