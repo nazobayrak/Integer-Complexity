@@ -1885,3 +1885,42 @@ Membership in NP is inherited from §49's fixed-required-subset boundary DP, now
 **Exact controls.** 1,000 binary-weight instances (506 yes, 494 no) and 211,284 selector checks matched the exact rational gap, direct absent/present support recurrence, concave objective, rounded threshold and actual subset sum. Eight independent complete small formula cases, 2,896 exhaustive support-subset checks and eight constructive maximizers, matched the pinned §48 DP. The proof establishes arbitrary input-size reduction; the fixtures are validation, not a numerical threshold premise.
 
 **Scope.** This is a structural complexity boundary for selecting a support subset of a supplied positive arithmetic formula, whose collected polynomial may have repeated powers of X. It is not a claim that an optimal formula for an integer has this structure, that computing C(n) is NP-complete, or that P differs from NP. Under an independently justified representation-defect threshold transfer, it controls that representation-specific support decision. Arbitrary constants are binary-encoded; unary literal-one expansion is not a polynomially equivalent input model for this construction.
+
+
+## 51. Fully polynomial approximation for every fixed positive formula interface width (1 January 2027)
+
+**Bounds / literature and existing-idea audit at `7ddae419c4f8608bd26381f5efd1a746ada43c8a`.** Checked THEORY.md, both topical indexes, §§44,46–50, weighted normal-form README, fixed-defect rank shells, canonical digit/shell map and the byte-pinned §48 DP. Sections49–50 establish exact NP-completeness at width one; §48 is pseudo-polynomial in the total mass and can have an exponential exact Pareto frontier. Strict extension: an explicit FPTAS with witness and two-sided value bound for every fixed interface width, despite the hardness of exact decision. Prior methodological context: Papadimitriou–Yannakakis, [On the approximability of trade-offs and optimal access of web sources](https://www.cs.purdue.edu/homes/yexiang/courses/18fall-cs590/papers/papadimitriou2000.pdf), FOCS 2000, polynomially succinct approximate Pareto curves; Woeginger, [When does a dynamic programming formulation guarantee the existence of an FPTAS?](https://eccc.weizmann.ac.il/eccc-reports/2001/TR01-084/index.html), dynamic-programming approximation criteria. Approximate Pareto rounding is prior mathematics; the following exact bucket and error induction apply it to our support-OR distribution recurrence. [Exact replay](../../code/support-fptas-replay.py), blob `e16dc549cde5dac205f4d90a50ec630f4d37a828`, source-pinned to the original §48 implementation.
+
+### The approximation theorem
+
+For a supplied positive arithmetic *formula tree* of size s, with nonnegative integer coefficients and binary-encoded constants, fix its interface width w as in §48. For every rational 0<epsilon<1 there is an algorithm polynomial in the input length and 1/epsilon for fixed w that returns, simultaneously for each cardinality k, a valid variable subset I_k and its **exact** support sum L_k with
+```
+(1−epsilon) M_f(k) <= L_k = W_f(I_k) <= M_f(k).
+```
+Thus L_k and L_k/(1−epsilon) are certified lower and upper bounds. The approximation returns exact zero when M_f(k)=0. This is a relative-value guarantee, not an exact algorithm for the NP-complete threshold problem of §50. In particular L_k>=tau certifies yes and L_k<(1−epsilon)tau certifies no; the intervening band may remain undecided. It also handles arbitrary selected cardinalities rather than optimizing a surrogate objective.
+
+### Exact dyadic-mantissa buckets
+
+Use q=ceil(s/epsilon) and rho=1+1/q. For an integer component v>0 put e=floor(log2 v), equivalently bit-length minus1, and
+```
+j = floor(q (v−2^e)/2^e),     key(v)=(e,j),    0<=j<q.
+```
+Zero has a separate key. There is no numerical logarithm or real rounding in implementation: a bit-length and integer shift suffice. Values of the same key lie in the half-open interval with lower endpoint 2^e(1+j/q) and length 2^e/q, so their ratio is at most rho. In particular, if two entire nonnegative distributions have the same tuple of keys, either one dominates rho^(-1) times the other componentwise, including zero coordinates. If M=f(1,...,1)>=1, the number of possible keys per coordinate is at most B=1+q(1+floor(log2 M)). Store one actual vector (and its actual subset witness) per key tuple, separately for each cardinality. Do not round coordinate values themselves.
+
+Run §48's exact child-state OR-convolution and addition rules on the retained child representatives, then trim each parent cardinality table to one representative per tuple. At leaves use the exact table. The rule is compatible with any fixed requirement subset of newly internal variables: those selections and cardinalities remain exact, never approximated.
+
+### Multiplicative error induction
+
+Let s_v be the number of nodes in a subtree. Inductively for every exact attainable vector at v with fixed cardinality, some retained vector with that cardinality is componentwise >=rho^(-s_v) times it. Leaves are exact. Decompose its underlying selected set at the parent exactly as in §48. For multiplication each output coordinate is a sum of nonnegative pairwise products of the two input vectors; lower componentwise estimates with losses rho^(-s_a),rho^(-s_b) therefore incur at most rho^(-(s_a+s_b)). Addition, with its exact zero-cardinality restrictions, is a nonnegative linear sum/selection and has loss bounded by the same expression (in fact the maximum of the two node exponents suffices). The newly chosen parent representative loses at most one additional factor rho, proving the induction since s_v=s_a+s_b+1. At the root the distribution has one component, and since rho^(-1)>=1−1/q,
+```
+rho^(-s) >= (1−1/q)^s >= 1−s/q >= 1−epsilon.
+```
+Taking the maximum retained component proves the theorem. Every representative is an exact reachable subset; no overestimated or synthetic coefficient vector is accepted as a witness. Formula-tree size is important here: shared circuit gates can repeat approximation losses many times and are not automatically covered by this proof.
+
+### Bit complexity and the exact/approximate boundary
+
+There are at most B^(2^w) stored vectors per cardinality. With n distinct variables the naive pair-merge work is bounded by O(s n² 8^w B^(2^(w+1))) arithmetic operations, plus polynomial-size bucket and witness bookkeeping. Each coefficient has bit length O(log(M+1)), polynomial in the input formula length as shown in §47; q has logarithmic bit length in s/epsilon. Thus the bound is polynomial in input length and 1/epsilon for each fixed w, although the polynomial exponent grows with w (not a uniform FPT approximation claim parameterized by w alone). As with §48, arbitrary declared resource totals can also be carried exactly; if binary budgets are unbounded this may add pseudo-polynomial dependence rather than an FPTAS in those extra numbers.
+
+Consequently the supplied-formula optimization has a sharp exact dichotomy (w=0 polynomial, w>=1 NP-complete under the binary constant model), but **every fixed width has an FPTAS**. This is compatible with the weak Subset Sum hardness mechanism and exponentially small exact gaps of §50; approximating the value within a relative tolerance does not decide those exact equalities. No approximation statement is made for unrestricted intrinsic C(n) or arbitrary variable-interface width.
+
+**Exact controls.** 700 random repeated-variable formulas with integer coefficients up to80 bits, through eight variables; 47,818 exhaustive support-subset comparisons independent of the approximate DP. At epsilon=1/2,1/10,1/50 all 11,763 cardinality decisions and constructive witnesses satisfy the proved interval. 10,000 integer bucket endpoint/ratio controls through 200-bit values; 7,516 componentwise Pareto coverage checks on the explicit width-one family, all pass. Max observed interface width6;112,888 retained states across the runs, worst observed actual value ratio108847365927298276401/109743375988937197646 (strictly below one, within its guarantee). Exact source transformation and pinned dependency reproduced these counts. No benchmark is offered as proof of the asymptotic approximation guarantee.
