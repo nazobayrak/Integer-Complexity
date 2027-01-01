@@ -4073,3 +4073,42 @@ For genuinely improving fractional normalized ternary reciprocal witnesses satis
 D >= 22.
 ```
 This is a strict general actual collision-rank theorem for the normalized reciprocal forest model under those canonical hypotheses. It strengthens the D>=21 result, not an unrestricted intrinsic integer complexity lower bound and not a proof of the original dyadic conjecture. The next equality candidates before additional exclusions are (12,10),(13,9),(14,8),(15,7),(16,6); prioritize existing global structural reductions before any new finite work. All historical certificates preserved, no specific dyadic exponent solved.
+
+## 93. Rank-independent thin-ray exclusion through thirteen zeros and stronger multidimensional reserve (1 January 2027 UTC)
+
+**Literal-one / structural bounds audit.** At `d02731948294be3a5d4647696a4e5b6271c83250` checked THEORY.md, both topical indexes, saturated forest §§60,62–64,87, this packet §§13–16,40,43,92 and the pinned symmetric five-side replay. Section40's no-thin-ray computation was stated for positive collision rank<=9, with the sole rank-dependent part the upper bound m<=127 on thin binomial scale. Its remaining scalar depth and transverse tests are rank independent. Strict extension removes that scale restriction and gives a stronger necessary multidimensional reserve under the same z<=13 normalized extraction hypotheses. No fixed numerical exponent.
+
+### Remove dependence on positive rank in the thin-ray table
+
+In §40 a small binomial origin-ray constant u/3^h and larger consecutive progression of length m have d=(m+1)h and exact numerator
+```
+v=(3^d+(-1)^m u^(m+1))/(3^h+u).
+```
+The raw product canonical digit bound across all compatible L2..11 menus gives d<=386 independent of positive rank, hence m<=385. For h>=9, m<=41, fully covered by §40's inversion; its h<=8 direct census already covered m<=127. The only newly required scales m128..385 force h<=2. Exhaustively test each reduced u against the necessary complementary digit mass<=11 (before the sharper individual cap tests). Exact906 evaluations, **zero** positive reduced complements of mass<=11. Reproducible exact check:
+```javascript
+const P=[1n];for(let i=1;i<=386;i++)P.push(3n*P.at(-1));
+let visits=0,good=0;
+for(let m=128;m<=385;m++)for(let h=1;h*(m+1)<=386;h++){
+ let d=h*(m+1),D=P[h];
+ for(let u=1n;u<D;u++)if(u%3n){
+  let v=(P[d]+(m%2?-1n:1n)*u**BigInt(m+1))/(D+u),b=P[d]-u*v;
+  visits++;let x=b,s=0;while(x>0n&&s<=11){s+=Number(x%3n);x/=3n}
+  if(b>0n&&b%3n&&s<=11)good++;
+ }
+}
+if(visits!==906||good!==0)throw Error("thin-scale extension");
+```
+Together with §40's complete old table and transverse contradictions (valid in every pointed dimension>=2), this eliminates every binomial thin origin ray through thirteen zeros at **any positive rank**. Equal Newton ratio1 is excluded by §14 in dimension>=2 as before.
+
+### Two-ray reserve
+
+At z<=13 all arities>=3 are already impossible independently of positive rank (§16). Consider an exposed binary product of Newton dimension t>=2. Restrict to each of two linearly independent common origin rays. State §30 and saturated forest §62 preserve the normalized positive-block forest and constants on that ray; the two raw face spans in each child intersect only in zero. No simultaneous direct-sum assertion for three or more rays is needed. Since a thin binomial ray is now impossible, use the rank-independent side-specific reserves in §§14,16,40: every symmetric or nonsymmetric nonpure survivor requires at least five positive vertices on each ray side. Thus r_A,r_B>=10, total r>=20. In the remaining pure residual (u,v)=(1,242), A requires at least six vertices by its zero-free width test §7, and B requires at least three: a larger one/two-block ray would force A binomial by saturated forest §63, contradicting its positive second coefficient. Consequently r_A>=12,r_B>=6, r>=18. The local grouping reserve of saturated forest §60 gives d_+=r−t>=3t. Therefore
+```
+nonpure: d_+ >= max(3t,20−t) >=15;
+pure:    d_+ >= max(3t,18−t) >=14.
+```
+In particular at z<=13 a higher-dimensional nonreplaceable reciprocal product requires d_+>=14, and D>=26 since z>=12. This excludes the higher-dimensional part of the rank22 allocation (12,10), as well as all formerly covered low ranks, by a uniform reserve rather than another bounded geometry census. These bounds concern the actual normalized positive-quotient rank and do not transfer to unrestricted intrinsic ones complexity.
+
+### Same symmetric constants at thirteen zeros
+
+Section13 reduces the symmetric h5..33 family through z<=13 to h7,15,25. The five-side synchronized replay §43 uses only these constants, mandatory row identities, positive geometry and homothetic degree, and does not assume a bound on the other side or use a twelve-zero-specific price rejection. Both sides have at least five positive vertices, while (z,d_+)=(13,9) in dimension one has r=10, hence exactly five on both sides. Applying the identical verified §43 state atlas eliminates the symmetric part of this allocation without a new search. The remaining five asymmetric profiles and pure residual are not claimed eliminated here. At (12,10) in dimension one r=11; the earlier five-side theorem requires at least six on its selected side and at least five on the other, reducing the geometry to a six/five split. Global D>=22 unchanged; no implication of D>=23 yet.
