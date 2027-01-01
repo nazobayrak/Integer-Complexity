@@ -2062,3 +2062,61 @@ u,v                  support/ratio systems   integer degrees   coefficient tests
 All rejected by exact inverse bounds or degree/product checks. E.g. ratio3/2, second shape, unknown scaled entries3,3, first profile forces G6=11169489>3^14; second forces G6=5091868151508423>3^32. This is finite symbolic support completion, not a complexity check at those numeric arguments.
 
 **Frontier.** All fourteen-zero L5 modes now closed at positive rank six. Combined with §28 and complete triple exclusion §26, the only remaining rank20 equality branches are binary outer lengths **2,3,4**. Global necessary D>=20 unchanged. The canonical-mass convolution envelope and finite three-side inverse test are reusable independently of this frontier.
+
+
+## 30. Factorization-free four-length odd-two/odd-eight closure (1 January 2027 UTC)
+
+**Bounds synthesis / overlap audit at `f8e1bc0d5f28b8405bb4eee476e06bef61c04af3`.** Read THEORY.md, both topical indexes, §§1–29 here and saturated forest §§71,80–81. The pure L4 restriction and twelve/thirteen-zero L4 scalar screens are prior; §29 supplies the canonical O8 cap convolution. The strict extension here excludes the entire allocation O2/O8 at fourteen zeros, positive collision rank six, outer length four, without factoring any potentially large complement or using a guarded primality test. No fixed exponent checks.
+
+Let the two strict subunit reduced constants be alpha=u/3^h and beta=v/3^k, h+k=d, gcd(u,v)=1. O2 has canonical mass exactly3 and value at most7/9; O8 has mass m<=129 and §29's cap B(m). The complement b=3^d-uv has even canonical mass 2 or4, units nonzero, so s3(uv)=2d+1-s3(b)<=3m. Hence d<=195 and m>=ceil((2d-3)/3), rounded up to odd. Also b/3^d>=2/9 and alpha>2/9-3^-d, by maximal possible four-token complement (2/3+1/9+3^-d). Each nonunit odd factor has depth>=2.
+
+The following disjoint depth intervals give **complete sparse digit lists**, not heuristic samples:
+* d<=59: b of mass2 must be (1,d); mass4 has depths (i,j,l,d), sorted, i=1 or i=j=2. Indeed without a first-third, one ninth plus three lower tokens has value <=1/9+2/27+1/81<2/9. For alpha, mass3 and the lower bound force depths (1,t,h) or (2,2,h), since one ninth plus two lower tokens is at most5/27. Discard any carry-reduced state not of the indicated canonical mass.
+* 60<=d<=72: m>=39, B<=597/729. Thus alpha>7/27 and has first-third, while b>=1-(7/9)(597/729)>1/3, so b must have mass4 and first-third (without it the greedy cap is 8/27). Enumerate (1,i,j,d), i<=j, with canonical mass4; alpha depths(1,t,h).
+* 73<=d<=105: m>=49, B<=429/729. First-sum gives alpha>=1-B>11/27, forcing depths(1,t,h), t=1 or2 (if t>=3, maximum1/3+2/27=11/27). The complement b>=1-(7/9)B>1/2, so after first-third its second token must be first-third or ninth; canonical mass4, depths(1,i,j,d), i=1,2, j>=2. Keeping a superset with all such j is safe.
+* 106<=d<=195: m>=71, B<=11/27, hence alpha>=16/27>5/9 and necessarily has two thirds, depths(1,1,h). Also b>=1-(7/9)B>2/3, so b has mass4 and two thirds, depths(1,1,j,d), j>=2.
+
+All lists use 2<=h<=d-2 and exact integers. For each b generate a=3^d-b, each u from its allowed depth list, require u|a, v=a/u>1, v<3^k, gcd(u,v)=1 and exact odd O8 canonical mass cap. Check alpha+beta>=1, then the unique first and second coefficient rows L(R), L(R-3xy), where R=3^(d-1) and L(t)=(x,y) solves vx+uy=t with 0<=x<=3^(h-1),0<=y<=3^(k-1). First row strictly positive. At least one modulus exceeds its bound by first-sum, so modular inverse finds all rows without branching. Exact factorization-free integer replay:
+```
+depths     complement visits   divisor tests   strict quotients   residual cap   sum    first   second
+3..52            26025           20674766          5900              2523        2509    974     361
+53..59           11557           17864042          2516                80          79     24       7
+60..72           28808           60874632          6229               148         145     39      11
+73..105           5808            1010944          2245                 8           8      2       1
+106..195         13455            2045355          2604                 5           5      1       0
+```
+Some high visits include extra carried states; the lists include all canonical candidates and any extra states are tested rather than used to reject. Each range's cap/depth checks are exact BigInt div/mod, no factorization. All 19 high second rows reject directly by empty nonlattice alternate L(R-6xy) then positive-cross lattice failure. For the 361 lower rows, canonical prior denominator screens close2, equal depths close1, lattice-only fails258, leaving100 with a nonlattice alternate. Section 8 refined overlap L(R-3C-3mxy) forces lattice failure for80. General arbitrary-support third-row test C=x*y2+y*x2, m>=0, L(R-3(C+mxy)) excludes15 of the remaining20. Exact remaining five:
+```
+h,k  u,v                           first         second        s+t
+3,8  19,6215                       8,491         6,525         4,559
+2,22 7,26897975173                 2,5763889783  1,4665980708  0,3568071633
+2,27 7,6536169020075                2,1400636344973 1,1133829337864 0,867022330755
+2,33 7,4764908884860707             2,1021051989992165 1,826565839264696 0,632079688537227
+2,37 7,385957270497089201           2,82705310954116241 1,66951797350172206 0,51198283746228171
+```
+For the first pair both overlap entries positive, nonunit and LSM negative on A: 19*4-3*8^2=-116<0; by §80 B must have three vertices and degB<=3s+t. Since h/k=3/8<1/2, degA<s+t, paradox. For the four other pairs the alternate overlap has A zero, B positive nonunit. A has positive s,2s,t and separate monic endpoint (the first row A_s=A_t=2/3 and second A_(2s)=1/3), at least four occupied positive exponents, hence >=3 vertices. B has all four mandatory positive pretop slots and separate monic endpoint, hence >=3 vertices. At r=7 the split is 3+4. If B three then Newton ratio h/k<=1/11 and size-three bound degB<=3s+t contradict degA>=max(2s,t). So A must be three vertices. As missing gap §28, the only possible three-vertex support is a chain plus isolated root, weights s,t,2s and support {0,s,t,2s,3s,t+2s}. The common monoid is <s,t>. For each row the actual third lattice row must have A_(3s)>0, leaving only m=0 in the third residual test (m=1 has A=0). Hence A_(3s)=1/3 and B_(3s) as forced by m=0. The first positive-cross lattice failures occur at n=5,4,5,5 respectively (first pair n=5). The support monoid <s,t> forces the first departure from the lattice recurrence at some integer n′<=n by two nonlattice summands. Consequently t/s=(n′−i)/j>1 nonintegral, 2<=j<=n′, i>=0, so for n=4 only 3/2,4/3, and for n=5 additionally 5/2,5/3,5/4. For every such ratio in lowest terms, normalize integer s,t and impose degB=k(t+2s)/2. If noninteger then no support on the common refined lattice is possible. Otherwise take F=9A with constant7, coefficients6 at s,t,3 at2s,3s,9 at t+2s and zero elsewhere. Invert mod 3^(k+1) as in §28, with G0=v. Every integer-degree trial fails the positive-coefficient cap; exact (s,t,first invalid index,forced G_i,cap) table:
+
+```
+k=22, n=5
+2,3,6,61834118316,31381059609
+3,4,8,52423696863,31381059609
+2,5,8,45769218714,31381059609
+3,5,10,52423696863,31381059609
+4,5,10,52423696863,31381059609
+k=27, n=4
+2,3,deg
+3,4,8,12738929723613,7625597484987
+k=33, n=5
+2,3,deg
+3,4,8,9286710382639125,5559060566555523
+2,5,deg
+3,5,deg
+4,5,deg
+k=37, n=5
+2,3,deg
+3,4,8,752223284455838301,450283905890997363
+2,5,deg
+3,5,deg
+4,5,deg
+```
+Only integral degrees receive inverse tests; no primality or cost-cap assumption beyond O2/O8 was used. Thus all five residuals are impossible, and the complete L4 O2/O8 branch is closed at z14,d_+=6. The remaining L4 active allocations are O3/O7,O4/O6,O5/O5; L2 and L3 still open. Global D>=20 unchanged.
