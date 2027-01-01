@@ -3075,3 +3075,72 @@ A useful exact no-loss special case: if all positive depth vectors in BOTH profi
 This distinguishes precisely a preserved scalar tropical/valuation state from the joint Pareto state. It prevents interpreting the shared reverse scalar envelope as an exact multi-prime compatibility constraint on individual words, and supplies a quantified worst-case substitute. No weighted-to-literal transfer follows without the separate canonical assumptions.
 
 **Exact replay.** [Joint-prime envelope dilation](../../code/joint-prime-envelope-dilation-replay.cjs): 320 independent signed two-dimensional polynomial prefix pairs over two or three primes, including nonidentity resource maps, give7,407 exact common scalar comparisons and5,760 bidirectional dilation checks. 481 tested budget states have genuinely unequal joint downward envelopes at the same budget. All active-prime refinements pass. Explicit positive prefix and positive capped forest constructions for each m=1..10 verify all55 synchronized prime coordinates and the exact m-fold sharp costs;3,920 common-ray budget controls give a single dominating attainable vector. The analytic proof and sharp families are uniform; finite matrices merely test the implementation. The literal frontier D>=23 is unchanged.
+
+
+## 71. Reverse-envelope precision algebra and sharp integral-prefix uncertainty (1 January 2027 UTC)
+
+**Exact-state synthesis / existing-idea and proof-overlap audit at `466950d65d6a8a13f0e6cf038f9dfab8c1110083`.** Read THEORY.md, both topical indexes, canonical weighted normal form, this state packet §§64–70, canonical asymptotic §§17.152–165,168, literal §§136–138,148–150 and continuation §§153–156. Checked [reverse denominator generators](../../code/reverse-denominator-essential-generator-replay.cjs), [joint-prime envelope](../../code/joint-prime-envelope-dilation-replay.cjs), [forward signed tropical digits](../../code/signed-tropical-unit-trinomial-strip-replay.cjs), [essential reverse stripe](../../code/rank-seven-essential-stripe-replay.cjs), and [formal ranked states](../../code/formal-coefficient-ranked-state-replay.cjs) dependencies. State §68's forward multinomial price chamber and relative digit calculation, literal §148's reverse max-plus envelope and essential-generator congruence, §156's direct two-letter stripe and the existing Smith residue tools are prior. **Strict extension:** an exact finite-precision convolution algebra for a supplied reverse-depth envelope, cancellation-aware sharp uncertainty at every coefficient when only integral-prefix product data are known, and joint prefix feasibility/counting by a finite p-primary image. No numerical target or claimed equivalence to arbitrary operation costs.
+
+### Exact reverse filtered convolution (arbitrary finite prefix)
+
+Fix a prime p, precision r>=1, length N and a rational series P with P_0=1. Set d_i=max(0,−v_p(P_i)) for nonzero P_i. Let G(t) be the at-most-length max-plus envelope of its positive-depth generators (§148) through N, with G(0)=0, computed by
+```
+G(t)=max(G(t−1), max_(i<=t, P_i!=0){G(t−i)+d_i}).
+```
+It is superadditive by concatenation. Let R=Z/p^rZ. On R^(N+1), define a convolution
+```
+(x *G y)_t = sum_(i=0..t) p^[G(t)−G(i)−G(t−i)] x_i y_(t−i)  mod p^r.
+```
+All exponents are nonnegative; terms of gap>=r vanish. This is an associative commutative algebra with unit (1,0,...,0): a triple product at i+j+k has scaling exponent G(i+j+k)−G(i)−G(j)−G(k) regardless of bracketing. Truncation is compatible with nonnegative lengths. Its positive-length ideal is nilpotent, so every state with constant1 has a unique inverse by finite geometric expansion or a triangular recurrence.
+
+For series F whose coefficients satisfy v_p(F_i)>=−G(i), the normalization map F -> (p^G(i)F_i mod p^r) is a homomorphism into this algebra. Here p-integral rationals are reduced by inverting their unit denominators; no division by a nonunit is used. The closure follows from superadditivity of G. In particular I=P^(-1) satisfies the bound by the usual ordered-word expansion; consequently normalized inverse state a_t=p^G(t) I_t mod p^r may be computed without constructing the enormous common denominator:
+```
+a_0=1
+a_t=−sum_(i<=t) p^[G(t)−G(t−i)−d_i] (p^d_i P_i) a_(t−i) mod p^r.
+```
+Only gaps<r and nonzero coefficient residues contribute. The required input is the exact d_i with the p-integral unit-scaled residues mod p^r. Supplied P with s nonzero positive coefficients requires O(Ns) max-plus operations and modular operations (plus power lookup and rational residue reduction) and O(N) scalar states. This is pseudopolynomial in N, not a claimed polynomial bound in binary-encoded exponent magnitudes. At r=1 the algebra keeps precisely the zero-gap products; this is the reverse analogue of §136's signed minimum-price forward recurrence, including all decomposable lengths and all cancellation strata.
+
+For H_0=1 and H_1,...,H_N p-integral, the corresponding Q=H/P obeys the exact normalized formula
+```
+b_t=a_t + sum_(j=1..t) p^[G(t)−G(t−j)] H_j a_(t−j) mod p^r.
+```
+This is independent of any behavior after the prefix. The shared-envelope theorem §148 applies when both rational factor degrees fit within the integral range; this computation itself needs only integrality through N.
+
+### Sharp cancellation-aware uncertainty (not only envelope records)
+
+Let ν_r(x)=min(r,v_p(x)), with ν_r(0)=r in R, and for t>=1 set
+```
+tau_t=min(r, min_(1<=j<=t){G(t)−G(t−j)+ν_r(a_(t−j))}).
+```
+As the unknown p-integral H_j vary independently, the possible b_t values are **exactly** the coset
+```
+a_t + p^tau_t R.
+```
+Indeed every summand lies in the ideal generated by its modular multiplier; the ideal sum in R is generated by the least p-valuation. The variable attaining this minimum realizes every residue in that ideal, and all other variables may be set to zero. Thus exactly the first tau_t normalized digits are forced independently of H, and no larger digit prefix can be universally determined when tau_t<r. In terms of the exact inverse coefficients, equivalently
+```
+tau_t=min(r,G(t)−max_(0<=s<t)(−v_p(I_s))),
+```
+with −v_p(0)=−infinity and I_0=1. This equivalence is legitimate at finite relative precision: a multiplier with gap>=r vanishes, and if its gap<r then the needed valuation of a_s is at most the stored precision.
+
+A simple record-jump bound is tau_t>=min(r,G(t)−G(t−1)), but cancellation can make the sharpened bound arbitrarily better. For any q>=1 and m>=3 take the positive capped polynomial
+```
+P(Z)=sum_(i=0..m−1)(p^(−q) Z)^i,
+I(Z)=(1−p^(−q)Z)/(1−p^(−qm)Z^m).
+```
+Then G(t)=qt, I_s=0 for 2<=s<m, and the largest prior inverse depth at t=m is q. So tau_m=min(r,q(m−1)), though the record jump is only q. The multiplier of H_(m−1) attains that exact loss. This family is a positive integral-prefix control, not a claim of full canonical positive almost-unit factorization.
+
+For a canonical positive prime-reciprocal reverse factor, a known nonzero normalized residue at valuation v<min(r,G(t)) forces the actual coefficient to have positive depth G(t)−v, hence to be strictly subunit. A zero residue only gives a depth upper bound unless enough precision and the coefficient cap force absence. At r>G(t), a coefficient with denominator a power of p and 0<=Q_t<=1 is recovered uniquely as its normalized integer in [0,p^G(t)]. The canonical product generally restricts H_j to 0 or1; the coset formula is then a sound necessary relaxation (and yields forced digits), **not** a sufficiency assertion for that smaller alphabet. This makes the dependence on unobserved integral cofactor information explicit.
+
+### Joint finite-prefix image and exact modular certificate
+
+Individual coefficient cosets do not determine simultaneous compatibility. For selected indices T and unknown integral prefix positions J, form the matrix over R
+```
+M_(t,j)=0 (j>t), otherwise p^[G(t)−G(t−j)] a_(t−j).
+```
+Subtract the inverse baseline a_t and any known H_j contributions from the requested normalized output vector. The remaining vector is realizable by arbitrary integral unknowns if and only if it belongs to im M. Obtain a certificate and exact count over R by elementary p-primary diagonalization: choose a smallest nonzero valuation s anywhere in the remaining block, swap into pivot, multiply the row by its unit inverse so the pivot becomes p^s, then use row/column subtraction to clear its column and row. All entries in that block are divisible by p^s, so the clearing quotients are integral. Operations are invertible; propagate the row operations to the requested vector. Iterate until the remaining block is zero. Each diagonal pivot p^s requires its target entry divisible by p^s; all zero rows require target zero. The joint image has size product p^(r−s) over nonzero pivots. This is the usual Smith-type elimination on a finite chain ring, applied to the reverse normalized state; it takes O(min(|T|,|J|)|T||J|) modular operations, with no search through all integral prefixes. Row divisibility failures provide exact impossibility certificates.
+
+For example p=2,r=2,P=1+Z/2. Then G(t)=t, a_t=(-1)^t mod4 and the first and second output deviations from a_t are both 2 H_1 mod4. Each has individually two possible values, but the joint image has only two of the four independent choices. This explains why keeping only the sharp scalar uncertainty intervals can miss a cross-position obstruction. When the prefix alphabet is restricted, the same matrix test remains necessary and may be combined with discrete alphabet checks; the exact count above is for the unrestricted p-integral input space.
+
+### Independent exact controls
+
+[Replay](../../code/reverse-envelope-precision-algebra-replay.cjs): 1000 deterministic signed prime-rational series over four primes, independent exact rational recurrences,26,988 inverse/cofactor comparisons,13,494 product comparisons and13,494 associativity comparisons. There are214 coefficient states with strictly better uncertainty precision than the envelope jump. On120 small joint-image fixtures,8,982 unrestricted residue prefixes are enumerated independently,359 scalar image comparisons and1500 joint membership comparisons exactly match diagonalization. The correlated two-coordinate example passes; all120 positive sharp-family controls at varying p,q,m attain the predicted additional precision. These verify the stated algorithms, not actual canonical factor existence or a fixed dyadic case. The established literal bound D>=23 is unchanged.
