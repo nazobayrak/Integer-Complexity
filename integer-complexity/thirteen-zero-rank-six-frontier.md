@@ -3400,3 +3400,53 @@ E1/O3/O8: 172,222,86,4,1,1,1,0,10657,273
 E1/O4/O7: 264,331,132,30,1,1,0,0,5780038,445
 ```
 Every second-row list is empty; all high complements (163,125,170 respectively) were tested directly. This closes the first three maximal groups. Remaining fully active L3 consists of E1/O5/O6 and twelve higher-even groups in the census above; the sole rank21 allocation (15,6) still permits binary. Necessary global rank D>=21 unchanged; no unrestricted intrinsic complexity conclusion.
+
+## 62. Complete fifteen-zero L3 even-one triple exclusion with certificate reuse and a high eleven-token shape lemma (1 January 2027 UTC)
+
+**Exact-state synthesis / existing-idea audit at `2a52b91a6e960cdfb6fcf4d86e9c2b1ac5c89417` and replay `923c7b7511c51b1e256a9d90c21b276d008f5d1e`.** Checked THEORY.md, both indexes, §§1–61 here, state §§32–36, prior L3 factor certificates §38 and high O5 raw-origin proofs §§25,34,39. The first three fifteen-zero E1 groups close in §61. The strict extension closes the last E1/O5/O6 group, reusing independently verified previous integer factorizations on overlap and treating every missing high complement by new exact scalar reconstruction rather than an uncertain factor claim. [Source-pinned replay](../code/rank21-fifteen-zero-l3-final-e1.cjs), blob `38376eb6242ebb6f10e10bb1402390389333e0c1`, imports [prior L3 certificates](../code/rank20-l3-high-factor-certificates.json), blob `68f1ecbe1d2e8740ca011b3f84c92d68860a434b`. No fixed numerical target.
+
+### Exact even-one reduction and existing-factor overlap
+
+With L3 and E1, the cap alpha<=2/3 forces at least one third in the complement (otherwise c>=7/9−3^-d impossible). For one third, c>=5/9−3^-d>4/9, so E1=2/3. For two thirds, a=3^(d−1)−1 and the order argument of §25 forces the same alpha=2/3. Thus a≡2 mod4 is necessary, since the other two reduced numerators odd. This leaves144 of the288 complete prepass complements of §61.
+
+The prior factor certificate file §38 overlaps60 of the parity-feasible complements. Independently verify each prime factor and every product a. Below the Sorenson–Webster proved first-13-base threshold, deterministic threshold-guarded testing is used; above it use the complete pinned recursively verified Pocklington witnesses as §38 (all certificate dependencies checked). There are289 distinct checked prime/dependency values in this subset. Another72 parity-feasible complements have a/2 below the threshold and are factored with product verification. Neither failure nor unsupported primality is treated as exclusion. Allocate odd prime powers wholly into two nonunit bins (even numerator2 already allocated), assign their minimum strict depths (both constants>1/3), check exact sum depth, canonical mass/value types, E2 and both coefficient rows. Counts:
+```
+288 complements;144 parity feasible;60 source-pinned factor overlaps;
+72 newly factored within proved bound;3000 depth-matching odd-bin allocations;
+7 exact cap/depth;7 E2;2 positive first;0 second.
+```
+The remaining12 complements (6 one-third,6 two-thirds) are explicitly retained, not counted as rejected here.
+
+### Six high one-third complements
+
+At d68,70,72,74,76,78 the one-third case has c>=5/9−3^-d, alpha2/3 and O6 cap2173/2187, so O5 beta>2/3. Its canonical mass is at most7 by §39. Use the exact compatible type cap and alpha fixed, then §53's conditioned interval with product w=(a/2)/3^(d−1). For every selected depth h and canonical mass3/5/7, generate all canonical digit words in this closed interval (digits<=2, last nonzero). Direct 2u | a, residual odd quotient and exact depth/type/first-row tests; no external factorization.
+
+### Six high two-thirds complements: high mass11 rigidity
+
+At d134,136,138,140,142,144, the compatible canonical odd mass pairs are exclusively (11,13), except d134 also admits (7,19). In the first case O6 cap21/27=7/9 from §36, so
+```
+beta >= (1−3^(1−d))/(2*(7/9)) > 4205/6561 .
+```
+In particular beta> .64 and beta−1/3 >8/27. Consider a canonical-mass11 odd-five constant. Its raw count is11,13 or17 (§34). In all cases the primitive must be1/3: the min-product-depth / carry count prevents a depth-one product digit (raw11 no carries, raw13 one carry vs depth3 cost4, raw17 three vs depth4 cost13), so product<1/3 and a deeper primitive would give<4/9. Raw17 product max16/81 gives too small a value. Raw13 product is
+```
+3^-r*(1+3^-g+3^-l)*(1+3^-p)*(1+3^-q), r>=3 .
+```
+If r>=4 its cap12/81 is too small; at r3, either positive p or q gives at most8/27, also too small. Hence p=q=0. If g>=1, product<=20/81 impossible; otherwise at least8 raw tokens coincide at min depth r, requiring at least2 carries to reduce that place, contradicting the single carry budget. Thus raw13 impossible.
+
+The raw11 case is carry-free, with shape (as §34)
+```
+1/3 + 3^-J*(1+3^-p)
+    + 3^-R*(1+3^-p)*(1+3^-g)*(1+3^-l),
+J>=2,R>=3,0<=g<=l .
+```
+If J>=3 then all product digits at depth>=3 and product<1/9. Thus J2. If p>0 only one product token is at depth2 and the rest finite deeper tail<1/9, so product<2/9. Thus p0. If R>=4 then product<2/9+1/27 too small; hence R3. Carry-freeness forces g,l>=1 and distinct, since each raw term is doubled. If g>=2,l>=3 then beta<=5/9+2*(10/9)*(28/27)/27=4205/6561, impossible. Therefore g1,l>=2 and the entire high mass11 family collapses to
+```
+beta = 53/81 + 8*3^(-l−4),   h=l+4,  u=53*3^l+8 .
+```
+Test direct divisibility and exact residual type at each d. This new narrow high-value family is independently reusable wherever the same canonical mass11 and exact beta floor arise.
+
+At the extra (7,19) mass mode d134, O6 cap4125/6561 forces beta>514/729. The high O5 mass7 classification of §25 part6 was proved by analyzing that factor's own scalar root, independently of its companion, so it applies here: selected family 7/9+2*3^-I+2*3^-H (3<=I<H), or 2/3+3^-j+3^-r(1+3^-g)(1+3^-k), j>=2,r>=2,g<=k,j<=5 or r<=3. Reserve other odd depth>=10, selected h<=123. Enumerate reduced mass7 words in these complete families and direct division; no unverified high factoring.
+
+### Complete executed residual result
+
+For the12 missing complements the union direct sparse replay tests685584 distinct selected (numerator,depth) visits, one exact divisibility and one strict coprime quotient, **zero matching residual type caps**. Combined with the factor-overlap/small-prime pass, every prepass complement is accounted for and no second row exists. Thus with §61 **all fifteen-zero L3 E1 groups are excluded**, independently of positive rank. Only twelve higher-even L3 groups and the binary lanes remain at (15,6). Necessary global D>=21 unchanged; no unrestricted intrinsic complexity assertion.
