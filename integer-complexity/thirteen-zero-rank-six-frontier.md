@@ -5106,3 +5106,65 @@ E2/O4/O4          3182           2219          1747                4            
 All three full modes reran with exact count assertions and identical retained records; independent direct dense low-depth enumeration through d13 agrees (no cap-compatible records). There is no final scalar pass, so first/second rows need not be reached. The E2 label denotes **canonical mass two**, irrespective of actual even total cost. These are all maximal odd budgets when even total>=3; even total<=2 already excluded by root parity.
 
 **Consequence.** Every active L3 and L5 triple now has even child canonical mass>=4 and actual total zero cost>=3. All L6–10 closed by §§117–120, pure and multi-atom modes removed at §116; L2 and L4 active triples and the binary branch are unchanged. Global D>=22 unchanged. The top-row/first-parity and L3 2-adic statements are symbolic independent-depth exclusions; no arbitrary intrinsic complexity bound or numerical target is claimed.
+
+
+## 122. Top-unit and parity-refined capacity close the rooted-fork triple and force injective factors (1 January 2027 UTC)
+
+**Bounds synthesis / existing-idea audit at `a5385bacb65547b0fe2fa0f888bdaf2f03ad69b8`; pre-proof HEAD `f44cc67022eb5c6b6ed01178e23f114823b84ec3`.** Checked THEORY.md, both indexes, saturated forest §§53,64–65, reciprocal frontier §§108,116–121, canonical asymptotic §17.168 (Universal44) and state §§28–29,55–61. The earlier unit-concentration and label-count bound is saturated §§53,64; state §61 gives exact formal parity-profile generation and minimal zero count. Strict extension combines first/top unit exclusion with a parity-refined tuple-capacity bound and exact shape replay. This eliminates one of the last three triple skeleton tuples outright and forces every remaining factor to project its raw ideals injectively, a new constraint for the remaining scalar/geometry work. [Exact enumeration replay](../code/parity-support-capacity-shape-replay.cjs), blob `cbdb56208c1fbd08309748a4b2c55a628a316d3a`. No numerical target.
+
+### Uniform top and first unit exclusion in the triple shapes
+
+In the remaining common-single-atom arity-three model r=7, all individual first coefficients are strictly subunit by §116. A two-positive chain has at most three collected positions and at most one unit coefficient (the endpoint). A two-positive antichain has at most four positions; if its two weights are equal, it too has at most one unit coefficient by the first-row restriction. Otherwise its smaller singleton weight is s and the other singleton is at degree−s. If another factor is an antichain (of any size), its degree−s coefficient is positive, obtained by omitting one least-weight root in its full ideal. Hence the considered two-positive antichain's other singleton coefficient must also be strictly below one: if it were unit, the product coefficient at total degree−s would be >1, by transporting it and the opposing positive contribution along the other factors' monic tops. Thus with another antichain present a two-positive factor has **exactly one unit position**, independently of its positive scalar origins.
+
+All three residual tuples in saturated §64 have this property for both two-positive sides:
+```
+()() + ()() + (())()        (raw ideal counts 4,4,6)
+()() + ()() + (()())        (4,4,5)
+(()) + ()() + ()()()        (3,4,8)
+```
+Parentheses denote unlabelled positive rooted forests. In the last tuple the three-antichain supplies the opposing top contribution for the two-antichain. The third factor always has at most m_3−2 unit positions (strict constant and first atom).
+
+Already from the old unit bound, the rooted-fork third tuple of raw counts (4,4,5) has M<=80 and unit tuple count P<=3; hence |supp H|<=floor((80+3+1)/2)=42. Universal44 replaces it at the supplied reciprocal budget, with no further scalar census. This excludes the **entire rooted-fork third shape** at every remaining L.
+
+In the chain-and-singleton third tuple (4,4,6), if a two-antichain has m<=3 or the third factor has m<=5 then M<=80 and the same necessary unit bound gives at most42 (or at most38 with a small two-antichain). Thus all three factors must attain their raw counts (4,4,6).
+
+In the chain / antichain / three-antichain tuple (3,4,8), any loss of the two-antichain's positions or third count<=6 yields M<=72 and the support bound <=39. If the third factor has m=7, exactly one collision of its eight formal ideals would occur. Its minimum singleton weight s must be unique: a repeated minimum would give at least two distinct collision fibers at s and degree−s by complementary subsets of the antichain, which are distinct since total degree>=3s. When the minimum is unique both its singleton and complementary ideal are singleton fibers (any collision at the latter would give one at s by complementation). Neither coefficient is unit: the singleton by the strict first rule, and the complement by the opposing two-antichain top contribution. The same two exclusions hold at m=8. By saturated §53 every formal unit ideal has some common positive root. Among the two excluded complementary ideals, exactly one contains that root. It removes one of the four possible containing-root singleton unit labels. Thus p_3<=3+(8−m), giving p_3<=4 at m7. Then M<=84,P<=4 and |supp H|<=floor((84+4+1)/2)=44. It too is replaceable. At m8, p_3<=3.
+
+Consequently **the only residual triple geometries have fully injective projection inside every factor**, with exactly the (4,4,6) and (3,4,8) raw-count tuples. This does not assert injectivity between factors' product sums; those collisions are central to the almost-unit condition. The remaining scalar tuples now require the exact formal hierarchy of each factor with no inversion of internal collision fibers. In the first shape p_3<=4, in the second p_3<=3.
+
+### General parity-refined tuple capacity
+
+For any such monic positive almost-unit product over rational odd-radix reciprocal coefficients, let m_i be collected occupied count, u_i the number of collected unit coefficients, o_i the number of collected coefficients reducing to one modulo2, and epsilon_i the constant parity. Set M=prod m_i, P=prod u_i, O=prod o_i and epsilon=prod epsilon_i. Each of the P unit tuples is an isolated positive unit position, consuming one odd tuple. Every other tuple has coefficient strictly below one; the unique constant consumes one tuple of parity epsilon. So the remaining odd / even tuple capacities are
+```
+O0=O−P−epsilon,     E0=M−O−(1−epsilon).
+```
+Every nonunit positive occupied bin has sum one, hence requires at least two tuples and an odd number of odd tuples, at least one. If such a bin has no even tuple it consequently needs >=3 odd tuples. At most E0 bins can have any even tuple. Therefore their number t obeys
+```
+t<=min(O0, floor((O0+E0)/2), floor((O0+2 E0)/3)).
+|supp H| <= 1+P+t,  with |supp H|−1+epsilon ≡ O mod2.
+```
+For the third inequality use O0>=t+2 max(0,t−E0); it also follows when t<=E0. This is sharper than the old isolated-unit count when one parity is scarce. It is independent of the arithmetic valuation of the odd tuple (only its nonzero parity and coefficient cap); do not infer existence from attaining the relaxation.
+
+For a fixed positive skeleton with M_i raw ideals and a formal parity profile with N_i odd ideals, the collected odd count lies between max(epsilon_i,N_i−2(M_i−m_i)) and min(N_i,m_i−(1−epsilon_i)), with o_i congruent N_i modulo2 (every merge can reduce odd count by at most two). Let U_odd,i be the maximum, over roots, of the number of odd formal ideals containing that root. By root concentration, a singleton collected unit needs an odd ideal containing the distinguished root, and at most M_i−m_i nonsingleton fibers can supply other units. Thus
+```
+u_i <= min(m_i−1,o_i−epsilon_i,U_odd,i+M_i−m_i).
+```
+The preceding first/top exclusions further tighten u_i as specified. With an even child, the first row (§121) requires odd first coefficient in that child, so it needs at least one odd positive singleton root in its formal parity profile; with all odd constants at least one child needs such a root by the first-row parity. These are conservative necessary atom masks, allowing extra positions when weights are unknown.
+
+Enumerate formal parity profiles by §61's sibling-partition/product/toggle recurrence, retaining minimum supplied zero budget for each profile and using the count restrictions above. For actual nonpure triple child require at least two zeros for odd numerator, at least three for even by §121; minimum parity-profile budget and these lower bounds can only underestimate feasible cost, so the enumeration safely relaxes total budget 16−L. The number of allowed count states remains finite even over arbitrary depths; increasing upper unit count cannot decrease the support bound with fixed parity counts. This is a cheap structural screen rather than a scalar geometry solve.
+
+### Verified exact count reduction
+
+The replay independently generates all parity tables on each fixed positive skeleton up to five vertices (across sizes2,3,4,5 there are12,104,1296,21408 distinct tables respectively, counted per skeleton). For the three residual triple tuples, enumerate the collected (m,o,u) state intervals, respecting the child-budget and necessary first-atom masks. Before the new parity capacity the column 'old above44' uses the saturated §64 unit/position bound on the same admissible states. After the strengthened unit caps and parity bin inequality:
+```
+L     topology (raw counts)   all relaxed states   first-mask rejects   old above44   additional excluded   new max
+2,4        4,4,6                  1372                    44                130               118              48
+2,4        4,4,5                   980                    40                 51                51              41
+2,4        3,4,8                   756                    44                175               164              48
+3,5        4,4,6                  4116                  1323                270               250              49
+3,5        4,4,5                  2940                  1050                 99                99              41
+3,5        3,4,8                  2268                   902                337               323              49
+```
+All states with new bound >44 have every m_i=M_i, as independently asserted in the source. This is not a proof that remaining state maxima are realizable. The analytic 42/44 reinforcements above establish the topology and injectivity exclusions without reliance on the parity enumeration; the latter gives reusable narrower count profiles and exact bounds48/49.
+
+**Consequence.** Only two injective-factor triple shapes remain in outer L2–5 of the sole rank22 equality allocation; all L6–10 and even mass-two L3/L5 already excluded. The global normalized collision-rank theorem remains D>=22. Binary geometries and actual scalar closure are separate. No unrestricted intrinsic integer complexity claim.
