@@ -2289,3 +2289,69 @@ for(let A of as)for(let B of bs){tested++;let H=new Array(d+1).fill(0);for(let i
  }}}
 if([tested,valid,checks,certs,near,equality].join(",")!=="2429428,32,210,140,128,186")throw Error("count mismatch");
 ```
+
+
+## 58. Exact Newton-edge gap remainder and thin-window gcd obstruction (1 January 2027)
+
+**Swarm / cross-lane existing-idea audit at `8c200d4b435f973f5ad0c55a72fbae2852f0ced3`.** All ordinary project records inspected (762 account records over16 pages,20 project records,19 ordinary,zero supported sends); no new or unsupported sends. Checked THEORY.md, both topical indexes, this packet §§55–57, canonical asymptotic §§17.27,152–153,157,159,165, reciprocal frontier §§97,108,116–121 and saturated forest §64. The true Newton-edge residue polynomial, finite-field factorization and support compatibility are prior. The gap-position valuation lattice condition of §57 is prior. **Synthesis:** an exact remainder condition equivalent to the missing positions in the complementary *edge* factor, and a stronger factorization-free gcd restriction when the allowed spill contains just one lattice point. In particular it eliminates the previous unbounded-multiplier candidate at every multiplier, rather than merely increasing the necessary multiplier. The equivalence is not claimed to decide the full rational polynomial or raw-origin problem. No fixed-target solving.
+
+### Exact residue-window remainder
+
+Use §57's monic rational positive product H=A B, total degree D, B degree e>0, positive constants, all nonconstant output coefficients integral, p-depth d>0 and rho=d/D. Set ell=D/gcd(d,D); D and e are multiples of ell. In the true Newton-edge variable Z of canonical §17.152, M=D/ell, r=e/ell. For each factor reduce its aligned coefficients after multiplying by the corresponding inverse Newton-line powers of p:
+```
+R_B(Z) = sum_(j=0)^r [p^(rho e-rho ell j) B_(ell j)]_p Z^j,
+R_A R_B = Z^M+c,   c=[p^d H_0]_p !=0.
+```
+Both edge factors are monic with nonzero constants. This is exactly the earlier edge construction, not a new residue factorization claim.
+
+Let [a,b] be a gap of A or H as in §57, with no occupied A term strictly between a,b. Define
+```
+N0=ceil(b/ell),  N1=floor((a+e)/ell),  w=N1−N0+1.
+```
+If w<=0, §57 already rejects. Otherwise w<=r because b>a. The spill of A_lo B into the H suffix, as in (2) of §57, is supported in [b,a+e]. Write its Newton-edge residue Q as Z^N0 q(Z), with deg q<=w−1. (Only positions on the Newton line survive; exponents not eligible for the edge are discarded.) Projecting the exact positive polynomial suffix identity onto the Newton edge gives
+```
+R_(A,hi) R_B = Z^M−Z^N0 q,
+R_(A,lo) R_B = c+Z^N0 q.
+```
+Here the two R_A parts keep their absolute original exponents. Terms in the product at edge weight can only arise from edge terms of the factors, by the old valuation argument; this remains valid at any truncated index. The high block of H contributes only its monic top to the edge. If A_hi is empty the first identity is zero and everything below remains valid.
+
+Because R_B(0)!=0, Z^N0 is invertible modulo R_B. Necessarily the residue of q equals that of Z^(M−N0). Since deg q<r, its canonical remainder is unique. Therefore the exact new window rule is
+```
+q = rem_(R_B)(Z^(M−N0)),
+deg q <= N1−N0.                                        (1)
+```
+The same residue equals −c*Z^(−N0) modulo R_B. It can be obtained by ordinary modular powering, costing polynomial work in r and log D (field operations), with no degree-sized sparse term expansion. For any given candidate R_B this also prescribes **every** coefficient of the spill surviving on the Newton line, not just its degree. A later coefficient or raw tree reconstruction must realize those residues.
+
+**Precise equivalence.** For any monic R_B with nonzero constant dividing Z^M+c, form R_A=(Z^M+c)/R_B. If the interval contains no lattice point, a gap with b>a cannot occur in R_A for this same product by the degree argument (or by the first identity, whose nonzero monic product would otherwise be Z^M). If w>0, (1) is equivalent to R_A having no nonzero coefficients at lattice exponents strictly between a/ell and b/ell. Necessity is above. Conversely let q be the remainder satisfying the degree bound. Both Z^M−Z^N0 q and c+Z^N0 q are divisible by R_B. The former quotient is divisible by Z^N0 because R_B has nonzero constant, and the latter quotient has degree <= N1−r=floor(a/ell). Their sum is R_A. This gives exactly the gap. Thus (1) is an alternative, local remainder computation for the gap of a known edge quotient. It is a strict screen relative to degree-only residual divisibility and raw positive-support feasibility, not a claim of extra information beyond computing all the coefficients of the same edge quotient.
+
+### Thin-window gcd obstruction without factoring the edge
+
+If the spill interval contains exactly one lattice point n=ell N, so N0=N1=N, then q is a nonzero constant (Z is invertible modulo R_B). If N<M, R_B divides both Z^M+c and Z^(M−N)−q. In particular
+```
+r <= gcd(M,M−N)=gcd(M,N),
+equivalently  e <= gcd(D,n).                             (2)
+```
+Indeed in the quotient ring by R_B, Z is a unit, Z^M=−c and Z^(M−N)=q. With G=gcd(M,M−N) take integer Bezout coefficients u,v. Then Z^G=(−c)^u q^v, so R_B divides a degree-G binomial. This proof works even when the characteristic divides either exponent (including repeated irreducible factors); it never assumes separability or square-free factorization. The further necessary compatibility relation is (−c)^((M−N)/G)=q^(M/G). If N=M, the suffix may be empty and (2) is the trivial bound e<=D. For several thin gaps on the same edge projection, their binomials combine in the same unit quotient ring, giving e<=gcd(D,n_1,...,n_t) and the corresponding constant compatibility tests.
+
+In particular for **every maximal allowed gap b−a=e** the §57 congruence must align a,b, and there is no choice of n (it equals b). Then e<=gcd(D,b) is independent of p, the denominator multiplier, and ell. This is a new cheap exclusion for candidate complementary degrees prior to generating scalar menus or factoring the p-adic edge. For smaller gaps with w>1 retain (1), and for wider intervals do not impose (2). For several primes, impose the respective allowed lattice window and residue conditions separately. For grouped factors the same proof uses the group degree and common edge slope; the result remains within the rational normalized hypotheses. Arbitrary real coefficient almost-unit products do not inherit this arithmetic conclusion.
+
+### Strict upgrade of the earlier support-compatible family
+
+In §57 the support S_r=[0,r+1] union [2r+1,4r] with r>=5 has a support-compatible complementary degree pair r,3r: {0,1,2r+1,3r}+[0,r]=S_r. The gap of length r has endpoint b=2r+1. Prior (1) of §57 forced the valuation multiplier to be divisible by r. Now (2) gives r<=gcd(4r,2r+1)=1, impossible. This removes the pair at **every** denominator depth, even those satisfying the earlier alignment condition. It preserves the intrinsic ordinary/stable root-deletion theorem of §57 and strengthens the proof (the other candidate r+1 is still handled there by its denominator cost). No claim that the entire arithmetic-tree catalogue is thereby solved.
+
+### Matched exact controls
+
+Recompute the exact 2,429,428 rational ternary-grid pairs of §57. For each of the32 actual products and both choices of complementary factor, compare the unique residue remainder to the independently convolved spill coefficients on every factor or output gap. All210 windows match exactly;186 thin windows,128 with nonempty suffix, all pass the gcd condition. Separately enumerate all monic polynomials over F3 of degrees1..7 with nonzero constant and retain every divisor of Z^M+c with M up to15 and c nonzero. For each of the230 divisor/binomial pairs and each possible integral gap in the edge quotient, directly compare absence of quotient positions to (1). All14,758 comparisons agree (4,966 passing windows,1,662 thin candidates,566 passing thin windows), including every passing thin gcd check. These latter controls check exact equivalence, not realizability of arbitrary residue factorizations by rational positive coefficients.
+
+```javascript
+const p=3, mod=x=>(x%p+p)%p;
+function trim(a){while(a.length&&a.at(-1)===0)a.pop();return a}
+function divide(a,b){a=a.slice();let m=b.length-1,q=new Array(Math.max(0,a.length-m)).fill(0);for(let i=a.length-1;i>=m;i--){let c=a[i];q[i-m]=c;if(c)for(let j=0;j<=m;j++)a[i-m+j]=mod(a[i-m+j]-c*b[j]);}return [trim(q),trim(a.slice(0,m))]}
+let divisors=0,windows=0,pass=0,thin=0,thinPass=0;
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a}
+for(let r=1;r<=7;r++)for(let mask=0;mask<3**r;mask++){let z=mask,R=[];for(let j=0;j<r;j++){R.push(z%3);z=Math.floor(z/3)}if(!R[0])continue;R.push(1);
+ for(let M=r+1;M<=15;M++)for(let c=1;c<=2;c++){let F=new Array(M+1).fill(0);F[0]=c;F[M]=1;let [A,R0]=divide(F,R);if(R0.length)continue;divisors++;
+  for(let a=0;a<M;a++)for(let b=a+1;b<=M;b++){windows++;let n1=a+r,realGap=A.slice(a+1,b).every(v=>v===0),ok=false;if(b<=n1){let mon=new Array(M-b+1).fill(0);mon[M-b]=1;let q=divide(mon,R)[1];ok=q.length-1<=n1-b;if(b===n1){thin++;if(ok){thinPass++;if(r>gcd(M,b))throw Error("gcd");}}}if(ok!==realGap)throw Error("equivalence");if(ok)pass++;}
+ }}
+if([divisors,windows,pass,thin,thinPass].join(",")!=="230,14758,4966,1662,566")throw Error("count mismatch");
+```
