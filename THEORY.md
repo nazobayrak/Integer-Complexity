@@ -37,6 +37,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Complete 2+5 path-label elimination (§133)](integer-complexity/thirteen-zero-rank-six-frontier.md#133-complete-25-geometry-closure-by-sorted-path-labels-and-exclusive-unit-shifts-1-january-2027-utc) closes the entire two-chain/three-isolate shape: 282 high-support geometries all violate exclusive unit deficits. Only one 3+4 binary shape remains; D≥22 unchanged.
 
+[Signed tropical leading digits / unit-trinomial scales (§136)](integer-complexity/thirteen-zero-rank-six-frontier.md#136-signed-tropical-leading-digits-and-integer-scale-obstruction-for-unit-trinomials-1-january-2027-utc): optimal-path residue, forbidden high valuation strip, p^h divides integer ratio; conditional rank-seven 2+6 integer-ratio lane narrows at h=2.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |

@@ -5830,3 +5830,48 @@ The second inequality uses the embedded local collision subspace as in saturated
 | t=1 binary | §§126–134; §124 primitive geometry cap | any fixed denominator or exponent census |
 
 All linked finite geometry replays were verified in the prior proof commits; this is an exact logical implication from those proofs, not an additional finite sample. The stronger d_+ bound is separately useful even if total-rank closure at the next allocation fails.
+
+
+## 136. Signed tropical leading digits and integer-scale obstruction for unit trinomials (1 January 2027 UTC)
+
+**Swarm / cross-lane synthesis and existing-idea audit at 67b87d46216fc232e95c58d51b5983362ab7aa4b.** Checked all762 active thread records in16 pages (19 ordinary project chats and one Work, zero supported sends), THEORY.md, both indexes, saturated forest §§53,61–65, canonical asymptotic §§17.152–165,168, literal §§124–135, state §§63,66–67 and first-gap/path-label/rank-obligation replays. Canonical §17.165 already supplies finite reciprocal-prime inversion, the common min-plus closure and minimal-generator digits; §125 treats the initial one-generator prefix. Strict extension computes signed optimal-path digits at every position including decomposable ones, uses full precision for a forbidden valuation strip, and derives an exact shortest-word count and integer-ratio divisibility for two unit shifts. [Exact replay](../code/signed-tropical-unit-trinomial-strip-replay.cjs). No fixed target.
+
+### Signed leading digit at arbitrary positions
+
+Use the canonical prime-reciprocal hypotheses of §17.165. Write F=p^h A=u+F_+, G=p^k B=v+G_+, with p-unit u,v, positive h,k. All positive scaled coefficients are divisible by p, all coefficients of G lie in [0,p^k]. The almost-unit product gives FG=uv+p^(h+k)S. Hence G is congruent to v times the finite inverse sum of (-u^(-1) F_+)^j modulo p^(h+k), the already proved full-precision formula.
+
+For each positive F position x define f(x)=v_p(F_x)>=1, digit d(x)=F_x/p^f(x) mod p, and W the common min-plus closure from §17.165. Define sigma(0)=1, and for W(y) finite,
+
+    sigma(y) = sum_(x: f(x)+W(y−x)=W(y)) (-u^(-1)*d(x)) sigma(y−x)  mod p.
+
+The pointed exponent functional makes this well-founded. It sums the signed unit products of all **ordered** price-minimal words. Every other inverse contribution has strictly higher valuation. If W(y)<h+k and sigma(y) is nonzero, the exact leading residue has valuation W(y) and digit v*sigma(y). Thus W(y)<=k forces a positive B position (not merely a restriction on its existing support); W(y)=k forces G_y=p^k and leading digit1; k<W(y)<h+k is a forbidden strip, since no nonzero G coefficient of that valuation fits [0,p^k]. If sigma vanishes we do not infer presence: higher terms can cancel or dominate. The forced strip uses full precision, beyond the minimal k+1 reconstruction precision of §17.165. The pointed construction is valid in several dimensions under the same normalized prime grid.
+
+### Unit trinomial: exact shortest words and high-strip constraint
+
+Let A=alpha+X^s+X^e with 0<s<e. Let g=gcd(s,e), E=e/g and Delta=(e−s)/g; gcd(E,Delta)=1. Every exponent in their monoid has a unique shortest length/count pair (j,l), where y=je−l(e−s), j>=0 and 0<=l<=min(j,E−1). Indeed between two representations (j−j')E=(l−l')Delta. A shorter representation must decrease j by a positive multiple of Delta and l by the corresponding multiple of E. If l>=E, subtract (Delta,E), obtaining a shorter valid pair; otherwise no shorter one exists. Distinct shortest pairs give distinct positions. There are exactly binom(j,l) ordered shortest words at y; every longer representation has length at least j+Delta.
+
+With both positive F coefficients p^h, the shortest inverse term is v(-u^(-1))^j p^(hj) binom(j,l). Write lambda=v_p binom(j,l). If lambda<h*Delta and hj+lambda<h+k, longer words and the discarded p^(h+k) multiples cannot alter its leading digit. The precise valuation is hj+lambda and digit v(-u^(-1))^j binom(j,l)/p^lambda modulo p. Apply the forced-support and forbidden-strip tests.
+
+Set J=floor(k/h), r=k−hJ. Every pair j<=J with p-unit binomial coefficient gives a distinct forced B position. In particular
+
+    |supp B| >= sum_(j=0)^J #{0<=l<=min(j,E−1): p does not divide binom(j,l)}
+             >= 1+2J−floor(J/p).
+
+The second bound counts l=0 and l=1 when p does not divide j. For p=3,E>=3,J divisible by3, counting l=2 as well gives |supp B|>=1+2J. The exact count uses Lucas's base-p digit criterion; if E>=p^m then through J=p^m−1 its full value is (p(p+1)/2)^m by independent per-digit choices. At j=J any lambda<h*Delta with r<lambda<h+r is impossible; lambda=r gives obligatory unit with digit1.
+
+### Integer degree ratio
+
+Canonical Newton homothety gives f=deg B=(k/h)e. Suppose J=k/h is integral. B_(f−(e−s)) must vanish because H_(f+s) already receives the isolated A_s B_f=1 contribution. That forbidden position has shortest pair (J,1), binomial count J. If v_p(J)<h, its price k+v_p(J) is below h+k and below any longer-word price, forcing a nonzero residue at that position. Thus p^h divides J.
+
+For h>=2 put d=v_p(J)>=h and m=d−h+1, so 1<=m<d. If p^m<=E−1, choose l=p^m<=J. For 0<l<p^d one has v_p binom(J,l)=d−v_p(l): binom(J,l)=(J/l)binom(J−1,l−1), with the latter a p-unit by the lowest d digits of J−1 all equal p−1. Hence lambda=h−1>0, price k+h−1 is forbidden. We conclude
+
+    E−1 < p^(v_p(J)−h+1),
+    v_p(J) >= h+floor(log_p(E−1))          (h>=2).
+
+For a p-unit binomial in the final j=J row, the monic term l=0 implies v(-u^(-1))^J=1 mod p; thus binom(J,l)=1 mod p whenever it is a p-unit and l<E. This digit restriction also holds when h=1.
+
+### Conditional next-rank application
+
+For a rank-seven univariate 2+6 binary shape, condition on the smaller chain-root coefficient being unit and the degree ratio integral. The two-antichain case is independently excluded by §130. E=2 is the already replaceable three-term progression case. An opposing six-vertex antichain is removed by §126's mirror interval result; any non-antichain six-vertex forest has at most3*2^4=48 raw ideals. At p=3, J is divisible by3, E>=3, so 1+2J<=48 gives J<=23. Thus h<=2; for h=2, J=9 or18 and v_3(J)=2, so E<=3, necessarily E=3 and primitive (s,e)=(1,3) or (2,3). This narrows the conditional h=2 integer-ratio lane to four combinations, while h=1, noninteger ratios and subunit first coefficients remain open. D>=23 and positive rank>=7 are unchanged. No unrestricted intrinsic complexity claim.
+
+**Exact controls.** 1,000 general scaled generator fixtures (the algebraic inverse test requires only p-divisibility) give9,885 exact nonzero shortest-residue digits and1,857 cancellations.5,472 unit trinomial inverse fixtures through p=2,3,5,h<=4,k<=24 yield138,376 exact valuation/digit checks,2,056 forbidden strip events,2,850 integer-ratio cases (2,299 mandatory missing tails already nonzero),84 higher-divisibility contradictions and5,472 forced-support count checks.1,728 ternary support bound checks include the E>=3 criterion (in particular when J is divisible by3). These are tests of algebraic restrictions, not assertions that output polynomials realize almost-unit products. No fixed target.
