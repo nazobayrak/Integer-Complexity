@@ -4769,3 +4769,72 @@ E6/O2/O2/O2: 238,204,123,18,2262,6,0,0
 The sole final-cap/first-sum row in E3/O2/O2/O5 has **no positive first coefficient solution** by the exact §46 modular grid solve. No first row, second row, truncated state or untested depth remains. Total1727 complements,1485 first-divisor visits,1169 second visits,331 nonempty intervals,4,635,153 candidate divisor tests,786 exact divides,1 cap/first-sum pass,0 positive rows. The direct interval comparisons on initial nonempty slices and independent raw origin controls also match.
 
 **Consequences.** This closes the last L3 arity-four case at (15,7). With §§103,105–109,110–114 all higher-dimensional, binary, triple, pure and active four-factor geometries there are excluded. Therefore **the entire (15,7) allocation at total actual collision rank D=22 is impossible** under the canonical normalized fractional improving-witness extraction hypotheses. Combined with §§99–101,107, the only remaining equality allocation is (16,6). The global D>=22 inequality is unchanged until this last allocation is settled; no unrestricted intrinsic integer-complexity or particular dyadic exponent claim.
+
+
+## 116. All-arity grouped atom deficit reserve, distinct subset depths, and pure arity-three removal (1 January 2027 UTC)
+
+**Literal-one theory / existing-idea and proof-overlap audit at `29b5e12740aefc88579cb0ff47b231661f9b4c57`.** Checked THEORY.md, both indexes, this packet §§1–2,20,46,48–66,105,113–115, saturated forest §§60,63–65,68 (grouping reserve, common monoid, two-block shape screen), canonical asymptotic §§17.140–148,159,165, sparse-digit chambers, fixed-defect rank shells and ranked-residue windows, state §§32–36. The earlier first-sum condition e_(k−1)>=1 and §20's cap-box product relaxation, the binary grouping argument for a pure reciprocal, and the complementary equal-degree obstruction §105 are prior. The strict extension is a stronger all-subgroup atom-row polytope, an atom unit gap eliminating every pure factor at arity>=3 under the canonical coefficient grid, and full subset-depth dissociation even in dimension one. [Exact finite controls](../code/arity-grouped-atom-deficit-replay.cjs), blob `5f0236b4f7cb0e8d6a4b9cf3f96e82f873a4a6f0`. The first-row proof is independent of reciprocal arithmetic; the grid and depth consequences explicitly require canonical extraction.
+
+### Exact grouped atom-row polytope
+
+Let H=product_(i=1)^k A_i be a positive almost-unit polynomial product, each factor monic, nonconstant, constant alpha_i in (0,1), and every nonconstant occupied coefficient of H equal one. Use the common positive support monoid and its common atom s (or just common least positive exponent on the line), as in the canonical predecessor-support theorem. Define p=product alpha_i, x_i=[s]A_i, and
+```
+m_i = (p/alpha_i) x_i,   delta_i=1−alpha_i.
+```
+Every coefficient of every nonempty proper grouped product is <=1: transport that coefficient by choosing the complementary group's leading monomial of coefficient1, and use positivity. This applies to arbitrary groupings, not solely the full-factor first row. Since s is an atom, it cannot be the sum of two positive positions; every factor and group has only the single-term contributions at s. Therefore sum_i m_i=1 and for each nonempty proper subset S,
+```
+sum_(i in S) m_i <= product_(j notin S) alpha_j
+sum_(i in S) m_i >= 1−product_(i in S) alpha_i.
+```
+The second inequality is the first on the complementary subset. In particular m_i>=delta_i, so the uniform necessary condition is
+```
+sum_i (1−alpha_i) <= 1,    equivalently sum_i alpha_i >= k−1.       (A)
+```
+This is strictly stronger than the earlier scalar e_(k−1)>=1 alone: three constants3/5 have e2=27/25 but fail (A).
+
+In fact (A) is **exactly** the feasibility condition for the relaxed atom-row polytope with all grouped coefficient caps. Indeed if sum_i delta_i<=1, choose arbitrary nonnegative slack allocations t_i summing to1−sum delta_i and let m_i=delta_i+t_i. For any S, sum_(i in S) delta_i>=1−product_(i in S) alpha_i by multiplication of 1−delta_i (union bound). The complementary argument gives both displayed inequalities. Conversely every admissible row has this form. This is a local row characterization only; subsequent coefficients and tree origins are additional constraints. It also proves an exact coordinate interval in this relaxation:
+```
+(1−alpha_i)/(p/alpha_i) <= x_i <=
+[1−sum_(j!=i)(1−alpha_j)]/(p/alpha_i).                          (B)
+```
+
+For k>=3 the upper bound in (B) is **strictly less than one**. Indeed for at least two strictly positive deficits, product_(j!=i)(1−delta_j)>1−sum_(j!=i)delta_j. Thus no original factor has a unit coefficient at any common atom in arity>=3. In particular at k=3 the explicit gap bound is
+```
+x_i <= 1− (1−alpha_j)(1−alpha_l)/(alpha_j alpha_l).
+```
+This follows from exact grouped constraints, whereas the preceding scalar first-sum bound would allow x_i=1.
+
+### Sharp cap-box price from the grouped reserve
+
+For prescribed strict positive caps U_i<1, the relaxed grouped-row problem is empty if sum U_i<k−1. Otherwise the minimum product subject to 0<alpha_i<=U_i and (A) is exactly
+```
+min_i [(k−1−sum_(j!=i) U_j) product_(j!=i) U_j].
+```
+Proof: in deficit coordinates delta_i>=1−U_i, sum delta_i<=1; increasing a deficit decreases the product. On the boundary simplex with sum=1 the concave function sum log(1−delta_i) is minimized at a vertex (all extra deficit assigned to one slot). Since every U_j<1, each displayed residual alpha_i is positive. Vertex assignments attain each candidate in the relaxed row model. This is an additive-deficit simplex price, a complementary stronger necessary screen to the §20 e_(k−1) logarithmic box price. It does not assert the corresponding full product is realizable.
+
+### Canonical ternary grid: no pure child at any arity>=3
+
+Now require the exact coefficient grid from the canonical normalized reciprocal extraction used throughout this packet (e.g. §1 and §46): alpha_i=u_i/3^h_i reduced, positive first coefficient x_i on the grid y_i/3^(h_i−1) with 1<=y_i<=3^(h_i−1). In arity>=3 the strict unit gap above implies x_i<=1−3^(1−h_i). But (B) and p/alpha_i<1 imply x_i>1−alpha_i. Hence alpha_i>3^(1−h_i), i.e.
+```
+u_i>3,      h_i>=2.                                            (C)
+```
+In particular **every pure reciprocal u_i=1 is impossible at arity>=3, independently of zero budget or depth**; the full previous pure triple and pure four-factor case enumerations are now specializations of this uniform row obstruction. The same excludes reduced numerator2 and any depth-one factor. This is not an assertion about free arbitrary reciprocal coefficients outside the proved grid. It generalizes verbatim to radix B when the corresponding first-coefficient grid has denominator B^(h_i−1), giving u_i>B.
+
+For a direct integer precheck, use a=product u_i,d=sum h_i. The first-row contributions m_i=(3 a/u_i)y_i/3^d satisfy
+```
+3 (a/u_i) y_i >= (3^h_i−u_i) 3^(d−h_i),
+sum_i (a/u_i) y_i = 3^(d−1).
+```
+Ceiling the individual lower bounds before summation gives a divisor-free necessary rejection test; (B) provides matching integer upper bounds. These may be imposed before the existing bounded modular solve, with no excluded feasible row.
+
+### Full subset-degree dissociation in dimension one
+
+If A,B are products of disjoint nonempty groups of original factors and some original factor remains outside their union, group all remaining factors into C. By (A) for the three grouped factors, A_0+B_0>=2−C_0>1. Thus A and B cannot have a shared positive unit-coefficient position: the product AB would have coefficient at least A_0+B_0>1 there, contradicting the group cap. In particular their leading degrees cannot be equal. If the two groups exhaust all original factors, §105's complementary equal-degree argument applies unchanged: equality forces both grouped factors binomial, impossible when k>=3. Cancel a common intersection in any putative equality of two distinct subset degrees. The remaining disjoint groups either exhaust all factors or have a nonempty complement, and are therefore unequal. We conclude **all distinct subsets have distinct total leading degrees at arity>=3**, also in dimension one (the multidimensional canonical dissociation was already known). Homothety §17.159 transfers this to all subset sums of the reduced depths h_i. In particular all h_i are distinct. For reduced ternary constants with distinct h_i, their sum has reduced denominator 3^max h_i (the unique deepest numerator is a unit mod3), so cannot be the integer k−1. Thus (A) is strict in this canonical dimension-one case. Any sum of caps <=k−1 is immediately impossible. With (C), the triple total depth is at least2+3+4=9.
+
+### Consequences at the remaining D=22 equality allocation
+
+At (z,d_+)=(16,6), the only possible univariate arities/shapes remain §64's partitions 2+5,3+4,2+2+3. For arity3 with two distinct common atoms, a two-vertex chain has two positive positions s,t generating the same two-atom monoid; its monic endpoint t would be an atom with unit coefficient, violating (B). So both two-vertex sides must be antichains. Their common monoid has exactly the two singleton weights s,t, hence their leading degrees agree at s+t. Full subset-degree dissociation now contradicts that. Therefore **every residual arity-three seven-positive-vertex geometry has a single common atom**, and all exponents are integer multiples of it. The four-factor two-atom exclusion previously carried out using several shape cases at §105 also follows directly from these grouped lemmas.
+
+All pure triple modes at z<=16 are eliminated by (C) without a denominator census. For active L>=12 there is not enough parity-conditioned active budget (even L requires three odd budgets>=2, odd L one even>=1 and two odd>=2). For L11 the only maximal active group E1/O2/O2 has E1<=4/9 by the depth-one exclusion, and sum caps <=4/9+7/9+7/9=2, impossible by strict (A). At L9 the active E1/O3/O3 allocation is excluded by the same cap sum. Thus the remaining active triple problem has L2–10, nonpure numerators>3, d>=9, all subset depths distinct, and a common single atom. Binary cases are unaffected by the strict arity>=3 unit gap. The global D>=22 remains; this is a structural reduction of the sole remaining (16,6) allocation, not its closure.
+
+**Exact controls.** 5,000 positive rational cap triples through sextuples, 791 feasible relaxed atom rows,2,670 subset cap checks,618 strict unit-gap controls and693 pair-sum controls;500 cap-box fixtures with303 feasible grid points and463 infeasible cap boxes match the exact simplex price.3,000 distinct-denominator controls and22 pure-grid inequalities pass. The symbolic proof covers all cardinalities and depths; these are independent finite checks, not assumptions on the full polynomial product.
