@@ -3290,3 +3290,38 @@ E3/O3/O4: 75059,24273,21074,8893,122,122,22,0,7885691,18672097
 E4/O3/O3: 80740,31128,26513,2536,39,37,8,0,2252964,14897857
 ```
 High d>=52 visits41740 and53949 respectively; every one included, no prime test. Depth-conditioned candidate counts first group O3=57981,E3=18756; second group O3=35537. Every positive first-row visit fails the second coefficient equation. No geometry or rank assumption needed to exclude these groups. Only E1/O4/O5 and E4/O2/O4 remain at L5, together with all-active L3/L4 and binary at (15,6). Global rank necessary D>=21 remains; no intrinsic complexity claim.
+
+## 59. Complete fifteen-zero L5 triple exclusion via the four-zero raw-origin catalogue (1 January 2027 UTC)
+
+**Swarm and weighted synthesis / existing-idea audit at `7b599274e9770591847e6e89cd4cb7d04eb6f3c8` and replay `e297cf3a4d91736b0d7d2e8821b4f87c584fd0e8`.** Checked THEORY.md, both topical indexes, §§1–58 here, state/feasibility §§32–36. Sections32,34 give prior raw-seven and raw-nine four-zero shapes at fourteen zeros; §§57–58 establish doubly indexed ratio intervals and depth-conditioned menu generation. The strict extension combines these tools to close the last two fifteen-zero L5 groups. [Complete replay](../code/rank21-fifteen-zero-l5-final-o4.cjs), blob `60720ed138ce1e16b4ef6bc3bd2067ecb1b03a3a`, all exact integer arithmetic. No fixed numerical target.
+
+For E1/O4/O5 choose E1 first and O4 second; E1 first-sum lower bound106/2079>2/81 forces one of its two tokens at depth<=3. O4 lower bound85/399>1/9. For E4/O2/O4 choose O2 first, O4 second, even E4 residual; O2 lower bound79/1377>7/243 forces a token at depth<=3, O4 lower61/423>11/81. In both cases the O4 value exceeds1/9, enough to classify the raw origins, and in fact at least61/423.
+
+A strict odd four-zero factor has canonical mass3,5,7 or9. For mass3/5 generate sorted canonical words with first token at depth1 or2: without either depth the maximal five-token word is2/27+2/81+1/243=25/243<61/423. This includes any raw-shape origins and all carries. For mass7 the raw count can only be7 (carry-free) or9 (one carry); mass9 forces raw9 carry-free. The only raw-seven root is
+```
+3^-j+3^-r*(1+3^-g+3^-l)*(1+3^-p), r>=2, 0<=g<=l, p>=0 .
+```
+For j>=3,r>=4 its cap1/27+6/81=1/9 fails; thus j1/2 or r2/3. The raw-nine root has the triple two-token star form
+```
+3^-j+3^-r*(1+3^-g)*(1+3^-l)*(1+3^-p), r>=3, 0<=g<=l<=p .
+```
+If j>=3,r>=4 its cap1/27+8/81=11/81 fails; thus j1/2 or r3. If canonical mass7, at most one carry, hence raw deepest depth H<=h+1; if mass9 then H=h. Use H<=81 for both groups (d<=83, selected O4 reduced depth<=80). The catalogue includes harmless extra shapes satisfying exact reduced mass/value, not assertions that all are structurally possible.
+
+Before generation use §58's depth/mass feasibility intervals from the exact type cap, other depth minima, and total product digit depth bound. For raw-nine words check both h and h−1 potential retained depth at one carry, then reduce exactly. Final candidate menus:
+```
+E1/O4/O5: E1=78, O4=520306.
+E4/O2/O4: O2=2619, O4=1441524.
+```
+Use §57's doubly indexed exact ratio intervals and §53's conditional cap, with first selected numerator depth and last quotient depth explicitly reserved. O4 words sorted by numerator at each depth; tests only inside exact interval. Integer divisor operations above d33 use BigInt, all cap/ratio/row tests exact. Counts (complements, first divisor visits, conditioned cap, strict coprime quotient, exact type cap, E2, first, second, second indexed trials, first indexed trials):
+```
+E1/O4/O5: 42760,49719,25906,14307,253,247,82,1,226570738,87524
+E4/O2/O4: 262769,57118,48621,11967,148,144,22,1,468737403,4740333
+```
+High d>=52 visits11669 and29702 respectively, all included directly, no factorization. The two remaining rows:
+```
+u=(2,5,71), h=(1,2,4), x=(1,2,9), y=(0,0,6), R−6C=−609;
+u=(19,23,70), h=(3,3,4), x=(4,7,9), y=(1,0,14), R−6C=−4227.
+```
+Both force lattice. First fails as earlier §51 at index4 residual−75; second has positive-cross third-row residual5874 with no bounded coefficient solution. There is no gap, untested factorization or truncation.
+
+Together with §§55–58, all nine L5 maximal active allocations are now closed, independent of positive rank. Hence at fifteen zeros **all triples except fully active L3/L4 are excluded**; binary L>=2 remains. The single rank21 allocation (15,6) is still open and global D>=21 unchanged. No unrestricted intrinsic complexity bound.
