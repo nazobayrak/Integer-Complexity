@@ -2724,3 +2724,66 @@ All branch rejections are actual mandatory/support/row impossibilities. No B-sup
 ### Frontier
 
 Every remaining symmetric h7,15,25 profile at z12 now requires at least six positive vertices on the smaller-depth side, and at least five on the other by §14. Therefore r>=11, d_+>=10 in dimension one. The asymmetric cases already excluded at five-by-five by §§41–42, and higher-dimensional cases at this rank closed by §40. This proves **(z,d_+)=(12,9) is entirely excluded**, extending the prior twelve-zero reserve by one. At D=21, the only remaining equality allocations are **(14,7) and (15,6)**; (13,8) was closed in §40. Necessary global D>=21 remains unchanged until those close. The new side-specific proof is independent of the opposite support cardinality, and preserves literal/weighted model distinctions.
+
+## 44. Finite modular carry obstruction and complete fourteen-zero planar rank-seven exclusion (1 January 2027 UTC)
+
+**Exact-state synthesis / existing-idea audit at `cb448c6bed6350e0a28b304c068be7199fe7f4cb` and replay commit `29627e7ce278f4a0f569d0d4ecd090e8e0f2befd`.** Checked THEORY.md, both topical indexes, §§1–43 here, saturated forest §§59–64,84–87, and the canonical O/E tables of §§36–39. Section40 inverted binomial constants at z<=13; saturated forest §87 and §16 here had only small explicit modular identities. The strict extension is a finite carry-state criterion for arbitrary ternary thin-ray constants and the complete scale-2/3 filter at z<=14. The source-pinned [standalone exact replay](../code/rank21-planar-thin-replay.cjs) has blob `c039af5d74cc4eb8f236e84c6f6995911eaba57c`; all arithmetic is BigInt. No fixed endpoint or unrestricted intrinsic complexity bound.
+
+### A finite carry automaton for the first-transverse layer
+
+Use the exact transverse coset identity of saturated forest §59/87. Write the thin constant alpha=u/D, D=3^h, 0<u<D, gcd(u,3)=1, and integer scale m>=2. Put U=-u, K=D/3, T=sum_{j=0}^m (j+1)U^j D^(m-j). If Q has highest longitudinal degree r, let q_i=K Q_(r-i) in {0,...,K}, q_0>0, and p_i=P_(r+m-i) in {0,1}. The product of Q's highest positive term and each positive ray coefficient forces p_0=...=p_m=1. The missing terms at negative indices are zero. Multiply the exact identity in §87 by K and divide by U^r:
+```
+sum_(i>=0) [K p_i U^m - T q_i] (D/U)^i = 0.
+```
+All terms are finite, and U is a unit modulo D. Consequently the following integer carries are necessary:
+```
+c_(-1)=0;
+D c_i = U c_(i-1) + K p_i U^m - T q_i .
+```
+Indeed each scaled prefix numerator is divisible by D^(i+1), since the remaining terms of the full sum have at least that valuation. The recurrence is simply the quotient of successive scaled prefixes; no rounding or unspecified inverse. Starting at 0 enumerate each admissible p,q, keeping only divisible numerators and merging identical carries. An empty layer excludes every possible transverse coset, including arbitrary degrees and absent intermediate coefficients. In this relaxation all reachable integer carries satisfy
+```
+|c_i| <= K (|U|^m+|T|)/(D-|U|),
+```
+by induction, since |U|<D. Hence it is a finite graph even when one does not obtain a quick empty layer. After the forced first m+1 p-bits, a genuine finite identity must eventually reach zero with all later p,q zero. Reachability of zero from that layer is a complete decision for the relaxed digit identity (and necessary, not sufficient, for a geometric layer). This replaces hand-coded modulus-by-modulus exclusions by one bounded-state exact method.
+
+### Complete fourteen-zero thin profiles for m=2,3
+
+For positive-rank seven and Newton dimension>=2, grouping reserve saturated forest §60 forces dimension2 and arity2. Each child has at least four positive blocks and there are nine total. Two independent common origin rays have disjoint preimage spans by §62; the larger child thus has a two-block ray and §63 forces the smaller ray to be binomial of scale m=2 or3. Equal-length products are excluded by §14. The constants on the ray are the full constants of their original children. Use §40's v=(D^(m+1)+(-1)^m u^(m+1))/(D+u); total depth d=(m+1)h, a=uv, b=3^d-a. The exact digit constraint is s3(a)+s3(b)=2d+1. As before, outer L obeys s3(b)<=L with congruent parity, independent active costs i+j<=14-L, and both odd for even L or one even for odd L. First-sum alpha+beta>=1 is necessary. Use the certified refined canonical upper mass/value tables O0, O2..10, E1..9 of §§36–39 with these restrictions.
+
+For completeness, pure constants do not require absent large-budget table rows: when L2 the complement bound c>=5/9 forbids any pure child. At L3, c>=1/3-3^-d forces a pure child to have depth1. A larger-ray beta cannot be pure, since m=2 gives v=D²-Du+u²>1 and m=3 gives v=(D-u)(D²+u²)>1. Thus the only additional pure mode with L3 is h=1,u=1, already included in the modular exclusions. For L>=4 the menu covers all relevant sizes (even L with two nonpure odd factors limits each to <=8, pure odd to <=10; odd L>=5 gives even<=9). L13 leaves at most one active zero, so alpha,beta can meet first-sum only with the pure/even-one pair 1/3,2/3, not a scale2/3 binomial pair. L14 has two pure caps <=1/3, failing first-sum. These observations prevent the upper table limits from losing a possible high-depth mode.
+
+For L2..12, conservative product-mass depth caps are
+```
+770,514,195,131,52,36,17,13,9,8,7.
+```
+For h<=8 test all u prime to3 and m2/3 exactly: 13,120 (h,m,u) evaluations,143 with positive complement mass<=12,37 matched outer-menu visits,15 distinct profiles. For h>=9 use the interval prefilter and complement digit recursion in §40, then invert each exact product by monotone/one-peak integer binary search. Maximum depth per outer layer and complement count:
+```
+L2  196 / 133
+L3  260 / 5662
+L4  195 / 15046
+L5   72 / 50643
+L6   52 / 25122
+L7   33 / 75
+L8    0 / 0
+```
+L>=9 has insufficient depth. Total 96,681 complements,113,628 scale-specific inverse tests; **zero roots** before even applying individual cap tests. This is not a probabilistic factor screen.
+
+The complete distinct low profiles and modular carry-state counts (h,m,u; T; counts after successive digits) are
+```
+1,2,1 ; 6   ; 0
+1,2,2 ; 9   ; 0
+1,3,1 ; 14  ; 1,0
+1,3,2 ; -5  ; 1,1,0
+2,2,1 ; 66  ; 1,0
+2,2,2 ; 57  ; 1,0
+2,2,5 ; 66  ; 1,0
+2,2,7 ; 102 ; 1,0
+2,2,8 ; 129 ; 1,0
+2,3,1 ; 590 ; 1,1,1,0
+2,3,2 ; 481 ; 1,0
+2,3,4 ; 257 ; 1,0
+2,3,5 ; 94  ; 1,1,0
+2,3,8 ; -887; 1,0
+3,2,8 ; 489 ; 1,1,0
+```
+All empty by the fourth digit, including the new depth3 scale2 profile and depth2 scale3 numerators1,2. This proves **every higher-dimensional allocation with z<=14,d_+=7 is excluded**; at (14,7) only dimension-one arity2/4 requires further work (arity3 already independently excluded by §§17–26; r=8 disallows arity>=5 because each child needs at least two positive vertices unless the directly replaceable binomial branch applies). The global barrier D>=21 remains; the two remaining equality allocations are (14,7) and (15,6). No scalar-screen sufficiency or unrestricted lower bound is claimed.
