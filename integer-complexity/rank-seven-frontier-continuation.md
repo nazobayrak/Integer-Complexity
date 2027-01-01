@@ -318,3 +318,67 @@ For the canonical case p=3,M=24 enumerate all coprime 2<=D<E<=24 and nonzero w',
 [Catalogue and independent controls](../code/rank-seven-essential-slope-catalogue.cjs), [branch replay](../code/rank-seven-essential-slope-replay.cjs). The endpoint-essential branch now has two exhaustive subcases instead of an unrestricted shared deficit: strict (force f=J e and Lδ<e<=(L+1)δ, with mandatory k e+jδ deficits), or equal slope (force D e=E δ and D f=F δ with mandatory residual deficits jδ/D). In either case retain the required shared B endpoint-deficit omission e by considering every proper nonempty upper set of B that could realize it. Use exact scaled linear equalities in the existing quotient, sign-relaxed scaled inequalities, equality-compatible raw omissions for every compulsory strict label and the correct unit loss. In the rational deficit jδ/D comparisons multiply all actual B omission vectors by D; do not round any deficit or use a sampled numerical geometry. Exact vector coincidences forbid raw units; possible further identifications are conservatively retained. The separate sole-generator and two-positive-fraction modes from §155 are unchanged. Old essential-stripe screens remain preliminary necessary conditions, not selected prior witnesses.
 
 From the four chain-three shapes/13 modes and667 retained fine branches,4280 earliest-pair alternatives are examined.581 two-fraction screens,88,442 preliminary shared screens,14,623 strict-slope profile screens,14,197 equal-slope screens and106,377 sole-generator screens. Exactly338 fine branches are excluded,329 remain; first compatible witnesses are109 two-positive-fraction,183 strict-slope,16 equal-slope and21 sole-generator. The chain-three original first-fractional obligations decrease from96 to84. Across both partitions **44 shapes,235 modes,4317 original first-fractional obligations** remain. Independent controls:576 exact Lucas comparisons,234 signed prime-rational inverse profiles over p=2,3,5 with additional integral letters and integral product perturbations,1938 nonzero stripe leading-digit comparisons and600 predicted cancellations all pass. Historical §147 and §156 outputs are unchanged with the optional profiles disabled. These test the proof's arithmetic; neither menu is a sufficiency assertion for canonical coefficient realization. The general D>=23 and d_+>=7 bounds remain unchanged. No fixed-exponent work.
+
+
+## 158. Full residual collision rank and simplex-minor primitive bounds (1 January 2027 UTC)
+
+**Literature / cross-lane synthesis and existing-idea audit at `5f74d4c54f45dd716d86e7d2a199e35e4bf2a8ad`.** Read THEORY.md, both topical indexes, canonical asymptotic §§17.152,165,168, saturated forest §§53,62–64, state §§66–68,71, canonical weighted normal form, previous §§124,136–138,148 and continuation §§153–157. Checked [local predecessor relation replay](../code/local-predecessor-relation-replay.cjs) and [essential slope catalogue](../code/rank-seven-essential-slope-catalogue.cjs). Prior §124 gives full projected local relation rank for *positive forest* geometry under its raw collision hypotheses, §157 proves the field-residual trinomial bound with two generators, and §138 gives the projective-period support charge. The present strict extension is an all-cardinality residual-field collision-rank theorem, with a determinant bound from the difference body of the count simplex, and a shortest-predecessor refinement. It applies even when signed residual words cancel. No publication-priority claim.
+
+### Primary literature comparison
+
+| primary source | established input | distinction here |
+|---|---|---|
+| [Gao, Absolute Irreducibility of Polynomials via Newton Polytopes (J. Algebra 237, 2001)](https://doi.org/10.1006/jabr.2000.8586), [author PDF](https://www.math.clemson.edu/~sgao/papers/polytope_irr.pdf) | Classical product Newton-polytope Minkowski identity and irreducibility consequences. | The identity is not new; here the quotient is forced by bounded predecessor count-label relations rather than specified exponents. |
+| [Eisenbud–Sturmfels, Binomial Ideals](https://arxiv.org/abs/alg-geom/9401001), especially their Laurent lattice framework | Lattice/character descriptions of binomial ideals on a torus. | We use a saturated quotient of a count-label lattice and prove its dimension by a binomial product; no ideal primary-decomposition theorem or algebraic closure hypothesis is needed. |
+| [Grenet, Bounded-degree factors of lacunary multivariate polynomials](https://arxiv.org/abs/1412.3570) | Exponent-geometric reductions for bounded-degree factorization in characteristic zero. | Here a bounded primitive degree is itself deduced from complementary support over an arbitrary field; this is a different sparse feasibility interface, not that bit-complexity result. |
+
+The convex-geometric and lattice ingredients are standard. The new combined implication below is independently proved, including the precise comparison with §157.
+
+### Field residual theorem
+
+Let K be any field and
+```
+P(Z)=1+sum_(i=1..r)c_i Z^a_i,   0<a_1<...<a_r, c_i!=0,
+Q(0)=1, |supp Q|=m<=M,
+P Q=1+c Z^N, c!=0.
+```
+Assume both factors nonconstant when discussing reciprocal support monoids; the bound also allows Q=1. Set d=gcd(a_i). Then
+
+1. The positive Q support is generated by the positive P shifts. Conversely the positive P support is generated by the Q shifts if Q is nonconstant, so their generated monoids and gcds agree.
+2. There are r−1 independent *integer count-label collision rows*, each with sum of positive entries at most M and sum of absolute negative entries at most M; their span has kernel exactly the primitive positive exponent ray.
+3. Each primitive exponent satisfies
+```
+a_i/d <= M^(r−1).
+```
+Writing E=deg P/d and F=deg Q/d gives F<=(M−1)E and N/d<=M^r. For fixed finite field, r and M this is a finite primitive residual catalogue with no external exponent bound.
+
+**Sharper parameter:** let h be the maximum shortest predecessor distance from 0 to any Q support position in the directed graph of support steps by one P shift. The relation-row, primitive exponent and degree bounds hold with M replaced by h+1, where h<=m−1. This distance may be much smaller than the support count.
+
+Proof: for each positive Q position t<=deg Q<N, the vanishing product row gives Q_t=−sum_i c_i Q_(t−a_i). Some earlier term is nonzero, so choose one predecessor. Choose, for example, a shortest predecessor path to each t recursively (arbitrary choices give the unrefined bound), with count label v_t in N^r and sum(v_t)<=h. Its evaluation at a=(a_i) is t. The reverse argument gives the other monoid inclusion if Q is nonconstant, since deg P<N. For Q=1 the product forces r=1 directly.
+
+Consider formal polynomials
+```
+P_hat(X)=1+sum_i c_i X_i,
+Q_hat(X)=sum_t Q_t X^v_t.
+```
+Their product labels lie in (h+1)Δ_r∩Z^r, where Δ_r=conv(0,e_1,...,e_r) is the standard simplex. Group the (r+1)m input product labels by their actual exponent x; compare each with one representative in that group. Let L be the rational span of all such difference rows, clearly contained in the kernel of evaluation at a. For the integral lattice quotient use its saturation L∩Z^r. The quotient is a free abelian group of rank r−dim L (the quotient is torsion-free by saturation). Its Laurent group algebra over K is a domain. Within the finite product label set, equality in the quotient is exactly equality of actual scalar exponents, since every true equality is represented in L and L is in the evaluation kernel. Thus after mapping into this Laurent group algebra the product is a binomial.
+
+The Newton polytope of P_hat in the quotient has the origin and the images of all basis vectors among its support. They remain distinct because their numeric evaluations are distinct, and they span the quotient, so its dimension is r−dim L. The product polytope is a nondegenerate segment. The classical Newton-polytope Minkowski identity gives that each factor polytope has dimension at most one: translating P's polytope by any point of Q's polytope embeds it in the product segment. For completeness the identity follows by choosing a generic real linear functional exposing unique maximizing terms in each factor; their product is uniquely maximal and cannot cancel in a field, and continuity gives the support-function equality in every direction. Hence r−dim L<=1. Since evaluation is nonzero, r−dim L>=1, proving exact rank r−1, independent of which predecessor paths were chosen. This argument survives all cancellations at nonvertex labels and does not transfer a real-coefficient positivity premise to a residual finite field.
+
+### Improved cofactor bound via simplex difference body
+
+Every relation is the difference of two count labels of total length at most K_0=h+1. In particular the row divided by K_0 belongs to Δ_r−Δ_r=conv{e_i−e_j:0<=i,j<=r}, taking e_0=0. Choose r−1 independent rows and form the resulting (r−1) by r matrix A. Its primitive null direction is obtained by signed maximal minors, then divide by their common gcd. By multilinearity, the determinant of any selected square minor of A/K_0 is a convex weighted sum of determinants of rows chosen from the projected vectors e_i−e_j. Any square matrix built from such rows has determinant 0,+1 or−1: after restriction each row either has at most one unit entry, allowing induction by expansion, or has two opposite unit entries, in which case row sums are zero. This is precisely the elementary incidence-matrix total-unimodularity argument. The bound 1 on each normalized maximal minor therefore implies
+```
+|cofactor_i(A)| <= K_0^(r−1).
+```
+Since the actual primitive positive ray is the cofactor vector up to sign and gcd, each a_i/d obeys this bound. The top Q path has at most h steps and each at most a_r, so F<=hE; hence N/d<=K_0^r. The determinant bound is optimal for the ambient row difference body (take multiples of distinct coordinate rows), not claimed sharp for actual binomial factors. For r=2 it recovers precisely §157's E,D<=M without a separate bivariate substitution. For r>=3 it gives a complete relation-rank statement beyond the single nontrivial collision, which by itself would not bound all primitive coordinates.
+
+### Algorithmic/canonical consequences
+
+Given P,Q support, compute shortest predecessor labels in increasing Q support order by testing each of the r shifts against the known earlier positions. Collect at most (r+1)m product rows, eliminate by exact rational or fraction-free integer elimination, take r−1 independent rows and their signed maximal minors. This certifies the primitive exponent vector and the local bound even if residual coefficient signs cancel. The predecessor graph has O(rm) candidate arcs; row sizes are bounded by h+1 rather than numerical exponents.
+
+For a finite coefficient field and fixed r,M, enumerate increasing primitive a_i up to M^(r−1) and c_i in K^*. The unit Z in K[Z]/(P) has finite projective order; test scalar returns only through M^r and enumerate all their multiples, reconstructing each Q by inverse recurrence and retaining |supp Q|<=M. This is finite and complete for the residual identity (and §138's periodic support reduction remains applicable with any P). It is not a polynomial-in-log M complexity claim. In a canonical Newton-edge interface, residual support is bounded by the actual opposing collected support or the raw ideal count; consequently these menus bound the primitive edge geometry for *any* number of fractional edge letters, and each nonzero residual label beyond zero consumes a strict fractional coefficient as in §155. Off-edge positive labels and integral coefficients are not automatically constrained to the same lattice; no unproved transfer to arbitrary declared formula weights or intrinsic complexity is made.
+
+### Independent exact replay
+
+[Residual collision-rank replay](../code/residual-binomial-collision-rank-replay.cjs) enumerates1607 constant-one polynomials over F_2,F_3,F_5 of several bounded degrees, reconstructs4509 actual binomial products by independent finite recurrence, and computes13,527 exact count-label certificates (first, last, and shortest predecessor choices).702,525 bounded row checks,13,527 full-rank checks,37,233 exact cofactor/primitive-ray comparisons and37,125 reciprocal predecessor checks all pass;3945 certificates involve four or more positive P letters. In2643 product cases the shortest-depth cap is strictly smaller than raw support size. A separate 7000 difference-simplex integer determinant controls across dimensions1–7 agree. The proof covers unbounded actual exponents and arbitrary fields; the finite controls verify the certificate construction only. This is a general theory refinement; no fixed exponent computation. The literal frontier D>=23 is unchanged.
