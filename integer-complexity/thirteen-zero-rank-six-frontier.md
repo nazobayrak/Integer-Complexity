@@ -2823,3 +2823,59 @@ For each d7..dmax test the sparse O2/O3 candidates dividing a, successively divi
 (5;2,2,2), d<=136 : 124,174,0,0
 ```
 No final scalar passes; no prime tests, incomplete factors, first-row assumptions or shape assumptions needed. Thus arity-four L2/L3 at z<=14 is closed. The rank21 one-dimensional (14,7) arity-four search remains at L>=4 (and the rank-seven binary cases remain). The (15,6) scalar lane is unchanged; global necessary D>=21. The result does not claim an unrestricted integer-complexity bound.
+
+## 46. Complete fourteen-zero arity-four exclusion and fixed-product first-sum envelope (1 January 2027 UTC)
+
+**Bounds synthesis / overlap audit at `307e782a41555543705467958673d5fdc70ea839`, replay `a95e850b20ebadff798df1fb5c7236cf7d967dc8`.** Checked THEORY.md, both indexes, §§1–45 here, state/feasibility §§32–36, saturated forest §§64,68,86. Section45 closed L2/3 and prior §16 only budget13. The strict extension closes every remaining arity-four mode at z<=14, introducing a reusable sharp first-sum bound at fixed product. [Exact replay](../code/rank21-fourteen-zero-four-factor-l4-l7.cjs), blob `3d90e9d9771ef1947853902dd45bafee95dafc9b`. No fixed numerical endpoint.
+
+### Pure children and outer length four
+
+Group a pure child gamma<=1/3 against the other three; their product must be >=1-gamma>=2/3. For even L>=4 the maximal three-odd allocations with budget10 are (2,2,6),(2,3,5),(2,4,4),(3,3,4). Only (2,4,4) even reaches the threshold at upper caps. Its maximum (7/9)(25/27)^2=4375/6561 is just above2/3. Any strict O4 value below25/27 is <=73/81: the raw-five greedy word has next maximum73/81 and the alternative raw-seven/nine caps are smaller, by state §32 and §22 here. Thus both O4 would have to equal25/27, contrary to coprime numerators. For odd L>=5 the three other factors (one even and two odd) have at most9 active zeros; E1 factor already caps at2/3, and other maximal allocations (3;2,4),(3;3,3),(4;2,3),(5;2,2) all have product<2/3. This covers every pure mode.
+
+For all-active arity4,L4 the two size allocations dominating all others are (2,2,2,4),(2,2,3,3), both with product cap<4/9−3^-8. Thus exactly two outer thirds (three would force nonpositive constant), and
+```
+a=3^(d-1)-3^(d-j)-1, 2<=j<=d, d>=8.
+```
+Every O2 selected exceeds1/3 by dividing the minimum c=2/9−3^-8 by the other value caps. Every O3 selected in the second allocation exceeds4/9. An O2 canonical three-token word >1/3 has a third and takes form 1/3+3^-i+3^-h (1<=i<=h); any non-third canonical word is <=1/3. For O3 >4/9, besides these three-token words the genuine raw-five root has primitive plus a scaled product of two strict even-one factors. If primitive<=1/9, the product scale must be one and both factors must be2/3 (otherwise product<=8/27), giving 4/9+3^-h,h>=2. If primitive1/3 and product scale1/3, both factors must be2/3, giving13/27; smaller scale impossible. If primitive1/3 and scale one, either both children contain a third, giving 1/3+(1/3+3^-i)(1/3+3^-j), i,j>=1, or one child has no third. In the latter case its cap <=2/9 forces the other equal2/3, and it must itself equal2/9 (next cap4/27 would fail), giving13/27. This is the complete conservative menu. The product of the two reduced one-zero terms has exact depth i+j, unaffected by adding a third. For each d,j and three selected sparse divisors compute remaining numerator and depth with cap tests. M raw product gives d<=floor((M+3)/2). Counts (complements, first odd divisor visits, subsequent odd visits, final cap passes):
+```
+(2,2,2,4), d<=123 : 7482,4892,1505,0
+(2,2,3,3), d<=114 : 6420,4212,1688,0
+```
+No scalar passes.
+
+### Reusable fixed-product first-sum envelope
+
+Suppose four constants alpha_i in (0,U_i] with product c>0 and elementary first-sum e3>=1. Write t_i=log(U_i/alpha_i)>=0, sum t_i fixed by c. Then e3=c sum exp(t_i)/U_i, a convex function of t on the fixed-sum simplex. Its maximum is at a vertex (by writing any point as convex combination of vertices), where all but one alpha_i equal their caps. Consequently if
+```
+M_i=prod_(j!=i) U_j,   P_i=sum_(j<k,j,k!=i) U_j U_k,
+l_i=(1-M_i)/P_i,
+```
+each alpha_i>=l_i and the sharper universal c>=min_i M_i*l_i holds. The first assertion follows by increasing the other coordinates to caps; the second follows from the vertex maximum and is attained in the relaxed continuous cap box when the minimizing l_i is feasible. It is generally much stronger than multiplying the four individual lower bounds. The replay implements these inequalities in exact rational arithmetic; logs are proof-only. Conditioned on two fixed factors A,B and product w=CD of the others with common cap U, e3=AB(C+D)+(A+B)w <= AB(U+w/U)+(A+B)w, again by the two-dimensional endpoint maximum. These are necessary scalar screens independent of geometry and digit representation.
+
+### Outer lengths five through seven
+
+The remaining maximal allocations (L; four parity budgets) are
+```
+5; E1,O2,O2,O4      5; E1,O2,O3,O3     5; O2,O2,O2,E3
+6; O2,O2,O2,O2      7; E1,O2,O2,O2 .
+```
+At L>=8 fewer than the minimum active zeros remain. The first-sum individual bounds above give every E1>4/27, every O2>2/9, and each selected O3>1/3. Thus E1 is 1/3+3^-h, h>=1, or2/9; O2 is the earlier three-token family with a third or 2/9+3^-h,h>=3 (if no third and fewer than two ninths the value <=5/27). For O3 use full canonical digit words of mass3 or5 with nonzero first-third digit; with no third the canonical word is <=1/3. The selected O3 depths can be oriented e<=h/2 because their two budgets agree. This requires no enumeration of unbounded zero primitive labels.
+
+Generate all reduced complements b with canonical mass<=L and matching parity, positive terminal digit, using the interval [1-product caps,1-min_i M_i*l_i]. Total depth d<=floor((raw_product+L-1)/2) from the digit complement identity. Select sparse divisors from the E1/O2 menus, test exact quotient divisibility and coprimality, then use the last remaining numerator/depth or the final two symmetric O3 factors. Counts (complements, first divisor visits, later visits, final cap passes, pairwise-coprime first-sum pass, positive first row) for the four single-residual cases:
+```
+5; E1,O2,O2,O4 d<=83 : 95171,282414,262887,6,5,1
+5; O2,O2,O2,E3 d<=56 : 29224,26841,17109,1,1,0
+6; O2,O2,O2,O2 d<=43 : 147181,128006,54936,1,0,0
+7; E1,O2,O2,O2 d<=30 : 65260,119157,94292,5,0,0
+```
+The two-O3 case d<=77 has5751 complements,10897 first divisor visits and7491 second divisor visits. Reject even residual product and apply the conditioned endpoint e3 bound with U=7/9, leaving924 states. For each use the complete three/five-token canonical O3 menu through depth37 (89,392 unique words across depths); 27,935,788 exact divisibility tests,1080 divides,4 opposing cap passes,2 coprime first-sum passes,**zero** positive first rows. The first row solve is exact by modular inverse; at most one alpha_i<=1/3 since two such factors would force e3<=8/9. Other coordinates are uniquely determined in their strict grid interval and any remaining one follows by subtraction.
+
+The sole first-row survivor across all lengths is
+```
+L=5, d=12, b=357211,
+numerators (2,7,19,655), depths (1,2,3,6),
+a=174230, x=(1,1,4,107), R=3^(d-1)=177147.
+```
+At the next exponent 2s the positive cross contributions already exceed one: sum_(i<j) (a/(u_i u_j))*x_i*x_j=60314, so the scaled residual for the second row R-3*60314=-3795<0. This rejects it independent of lattice gaps or forest geometry.
+
+Together with §45, every arity-four mode at z<=14 is impossible, independent of positive rank. At (14,7), r=8, §64 excludes binomial children and hence arity>=5. Triple arity is independently excluded by §§17–26. **The (14,7) equality allocation is now exclusively binary and dimension one**, with eight positive vertices. The (15,6) allocation has seven positive vertices and only binary/triple can occur. Global D>=21 unchanged. No intrinsic lower bound without canonical extraction assumptions.
