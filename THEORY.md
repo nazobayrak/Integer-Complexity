@@ -57,6 +57,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Minimum-root quotient and forced first-layer deficit (§145)](integer-complexity/thirteen-zero-rank-six-frontier.md#145-partial-minimum-root-quotient-forced-first-layer-deficit-and-exact-rank-seven-mode-sieve-1-january-2027-utc): exact unit mask compatibility after mandatory min identifications and strict clustered interior visits remove 563 modes, leaving 83 shapes and 780 minimum-subset modes.
 
+[Strict prime-grid mirror obstruction (§146)](integer-complexity/thirteen-zero-rank-six-frontier.md#146-strict-prime-grid-mirror-obstruction-universal-reflected-factor-elimination-and-leaf-deficit-quotient-1-january-2027-utc): nonbinomial canonical mirror saturation is impossible, uniformly excluding reflected supports, and isolated minima force an opposing leaf-deficit relation. Only 58 shapes and 339 minimum modes remain.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |

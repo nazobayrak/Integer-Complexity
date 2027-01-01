@@ -6281,3 +6281,56 @@ Enumerate every nonempty minimum subset in each unlabelled forest shape from §1
 | total | 85 | 83 | 780 |
 
 Across1,343 modes,563 are excluded by support<=44 or necessary mask contradictions, with177,517 raw pair visits. Exact unit compatibility checks9,966 A masks and1,050,983 improving B mask candidates;117 modes have no compatible unit pattern,100 fail the repeated-minimum mirror test after the initial support cap. The interior rule counts4,569 extra designated visits across the modes where it is reached, closing9 modes beyond the singleton-fiber cap after these tests.4,096 independent exact mixed determinant controls verify strictness of the normalized additive kernel. Two complete 3+5 tuples (parenthesis notation of saturated §64) now removed are `()()() + (((())()))` and `()()() + (((()))())`, with maximum relaxed cap44 in each. The full enumeration is by shapes, subsets and finite unit masks, not an empirical weight range. Both the remaining tuples and modes are necessary obligations, not realizations. Uniform D>=23 is unchanged; no fixed exponent work.
+
+## 146. Strict prime-grid mirror obstruction, universal reflected-factor elimination and leaf-deficit quotient (1 January 2027 UTC)
+
+**Swarm / cross-lane synthesis and existing-idea audit at `fd2fe6ee0d81a76a5724899a01ae091f327c2de8`.** Inspected all763 active thread records across16 pages, including19 ordinary project chats and one Work; none supports direct sends. Read THEORY.md, both indexes, saturated forest §§53,60–65, canonical asymptotic §§17.152,159,165,168, this packet §§126,128,130–132,143–145, state §§28,66–68, and the [opposing-degree](../code/opposing-degree-mirror-child-unit-replay.cjs), [grouping](../code/rank-seven-small-child-grouping-replay.cjs) and [minimum-root quotient](../code/rank-seven-minimum-root-quotient-replay.cjs) replay dependencies (blobs `b3b7fd088152b16c4c7906efae4c02153c926c8c`, `5c1fae9ca9d3e20b749fdf1e37a7a4d9a8ea5e68`, `654f2c6792244c4f84aec9687989da51107e8ba0`). Section 132's mirror saturation is a real-scalar assertion, and canonical §17.165's strict positive-position prime grid is prior. **Strict synthesis:** their combination rules out mirror saturation entirely in nonbinomial canonical factors, yielding a uniform reflected-support obstruction, far stronger than the preceding separate antichain and four-term removals (§§130,144). A new mandatory upper-ideal deficit relation applies whenever an isolated minimum occurs. No new term-count or intrinsic complexity bound is claimed; no fixed target.
+
+### Mirror saturation contradicts the prime grid
+
+Let H=AB be a positive almost-unit product over the canonical prime reciprocal ring Z[1/p], with strict positive nonconstant monic factors. Write alpha=u/p^h, beta=v/p^k with h,k>0, u,v prime to p. All positive coefficients of A lie in p^(1−h) Z, and all positive coefficients of B in p^(1−k) Z, by canonical §17.165 (or directly the positive exponent penalty on the Newton line in §17.159). In particular **no positive coefficient of A equals alpha**, or of B equals beta; this is true also if the compared coefficient is zero.
+
+Let s be the common least positive support position, and e,f the two degrees, both >s (neither factor binomial). Denote x=A_s, y=B_s, a=A_(e−s), b=B_(f−s). As in §132:
+```
+1=beta*x+alpha*y,
+beta+a*y<=1,   alpha+b*x<=1.
+```
+Suppose the coefficient at e+f−s is occupied and no pair of positive tail deficits from the two factors sums to s. The only contributions there are a and b, so a+b=1. Consequently
+```
+1 <= x+y−xy(a+b) = 1−(1−x)(1−y) <= 1.
+```
+All inequalities must be equalities. Since 0<x,y<=1, x=1 or y=1. If x=1 the two equalities beta+alpha*y=1 and beta+a*y=1 imply a=alpha; if y=1 they imply b=beta. Both violate the strict coefficient grid because e−s,f−s>0. This elementary contradiction needs no bound on r, zero budget, numerator sizes, or number of factors before grouping. With one binomial the corresponding tail comparison may be at exponent zero; that case is **not** impossible and must retain the prior progression replacement.
+
+More generally the same proof works at any common support monoid atom t distinct from both leading degrees, using the first-row equation at t (no positive-positive decomposition of an atom). In a pointed multivariate exponent group one can use generic positive integral projection preserving all relevant product fibers and a chosen exposed leading vertex; the scalar minimum version transfers immediately. No statement about arbitrary weighted trees without the prime grid follows.
+
+For a useful residue-level refinement, set R=1−a−b when the tail row is occupied, and let δ_A=1−beta−a*y, δ_B=1−alpha−b*x. The exact identity is
+```
+x*y*R = (1−x)(1−y) + x*δ_A + y*δ_B.
+```
+Thus R must be strictly positive. If x=1, then δ_A=y(alpha−a)>0 with alpha−a a positive integer multiple of p^(-h) having p-unit numerator, hence δ_A>=y/p^h. This forces at least one *additional* positive contribution at exponent e beyond the top/constant term and the tail/first term. The scaled first row u*(p^k y)=p^h(p^k−v) also gives v_p(p^k y)=h, so k>=h; in the nonbinomial binary model equality would force y=1, alpha+beta=1 and equal depths/degrees, contrary to the first/top unit collision already proved. Hence a unit common first coefficient is on the strictly smaller-depth side. The symmetric statements hold for y=1. These are reusable scalar and degree-row obligations; earlier real-scalar arguments alone do not impose them.
+
+### Uniform reflected-support exclusion and mandatory leaf relation
+
+If any factor support is reflected about its top (only support symmetry, not coefficients), its top gap equals its first positive position s. At e+f−s the coefficient is occupied and there is no possible positive-positive tail-deficit pair summing s, because every positive deficit of the reflecting side is >=s. The above contradiction applies unless a factor is binomial. This excludes **every positive antichain child** (its subset-sum support is reflected), including arbitrary collisions and multiple minima. It also excludes all other reflected supports, including symmetric tetranomials; §144 remains valid as its broader real-scalar classification. Grouping complements preserves subunit prime depths, grid, raw support rank and budget by §143 (and saturated §60), so the same obstruction holds in exposed products of any arity. When z>=r the binomial case has the previously proved direct support comparison; in particular it is already excluded from the present rank-seven genuine case.
+
+If an original minimum root is isolated in either positive subforest, omitting it from that full ideal gives a tail position at s, so the total top−s row is occupied. The mirror contradiction requires nonempty omitted sets U,V on both sides with
+```
+sum_(i in U) w_i + sum_(j in V) w_j = s.
+```
+Both are complements of ideals (upper sets); each has weight strictly less than s and therefore cannot contain a root, as every root weighs >=s. Thus both factors must have a nonroot leaf of weight<s, and the displayed relation is a **mandatory disjunctive linear equality** across the two forests. It is not necessary to know whether other leaves have weight s or whether other omitted sets collide. The original isolated minimum provides a strictly positive additional contribution at that tail row, so any term pair from these two upper sets is strict.
+
+For each previously retained mode with an isolated minimum, enumerate every nonempty root-free upper set from both forests. In the §145 partial quotient identify the minimum coordinate s with the sum of the distinct coordinates of the selected two upper sets. This second partial quotient is an exact necessary relation; all further equalities remain possible. Recollect the formal raw products, preserve the raw unit masks and singleton exclusivity, and apply the same deficient-fiber bound to the new counts V,F. In this replay the second side uses the safe maximum root-containing eligible count (not requiring closure), and the first uses exact closed masks. Do not add §145's old interior deficit count after an extra quotient, since those visits could merge; instead take the minimum of the two independently valid caps. This prevents double-counting losses.
+
+### Exact census and matched controls
+
+The [executable replay](../code/strict-grid-mirror-and-leaf-deficit-replay.cjs) runs the exact prior §145 atlas, removes antichain-containing tuples, and branches only when an isolated minimum forces the new equality. All coefficients of labels are nonnegative and <=8 in the base16 encoding, so this encoding of the partial quotient is collision-free. It prints all remaining original modes plus each retained upper-set pair and cap.
+
+| partition | prior shapes/modes | antichain shapes/modes removed | remaining shapes/modes after leaf screen |
+|---|---:|---:|---:|
+| 3+5 | 51 / 460 | 17 / 256 | 34 / 190 |
+| 4+4 | 32 / 320 | 8 / 156 | 24 / 149 |
+| total | 83 / 780 | 25 / 412 | 58 / 339 |
+
+Of the368 modes surviving the reflected-factor theorem,280 force a leaf relation; the complete1,160 possible upper-set-pair branches lose176 to support<=44 under the relaxed quotient tests, closing29 more minimum modes. There are113,100 raw pair visits and15,204 exact first-side unit masks. Independently, exact p-grid rational controls at p=2,3,5 and small depths give847 first rows and10,150 mirror candidates, zero compatible nonconstant-tail mirrors;1,344 unit-first residual cases verify the strict p-unit slack. The proof is uniform, not inferred from those finite controls.
+
+The prior global D>=23 and d_+>=7 remain unchanged. At the (16,7) equality allocation dimension one has only58 conservative shape tuples,339 minimum-root modes (including explicit upper-set branches where required); the higher-dimensional binary4+5 case remains separate. No unrestricted intrinsic integer-complexity claim.
