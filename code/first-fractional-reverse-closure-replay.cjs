@@ -18,7 +18,7 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
  if(row.some(x=>x)&&(!row.some(x=>x>0)||!row.some(x=>x<0))){stats.signReject++;return 0;}
  function project(row){let pivot=row.findIndex(x=>x!==0);if(pivot<0)return; if(row[pivot]<0)row=row.map(x=>-x);let proj=w=>w.map((x,i)=>{let a=row[pivot]*x,b=w[pivot]*row[i],v=a-b;if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||!Number.isSafeInteger(v))throw Error('unsafe projection');return v;});wa=wa.map(proj);wb=wb.map(proj);s=proj(s);deltaA=proj(deltaA);}
  project(row);
- for(let r of more){let W=r.side==='A'?wa:wb,extra=minus(sum(W,r.m),sum(W,r.n));if(extra.some(x=>x)&&(!extra.some(x=>x>0)||!extra.some(x=>x<0))){stats.signReject++;return 0;}project(extra);}
+ for(let r of more){let W=r.side==='A'||r.side==='AB'?wa:wb,V=r.side==='AB'?wb:W,extra=minus(sum(W,r.m).map(x=>checked(x*(r.scaleM??1))),sum(V,r.n).map(x=>checked(x*(r.scaleN??1))));if(extra.some(x=>x)&&(!extra.some(x=>x>0)||!extra.some(x=>x<0))){stats.signReject++;return 0;}project(extra);}
  let ia=ideals(A),ib=ideals(B),ta=ia.length-1,tb=ib.length-1;
  const prefA=ia.map((m,i)=>i).filter(i=>{let w=((1<<a)-1)^ia[i];return w!==U&&(w&U)===w});
  const prefB=ib.map((m,i)=>i).filter(i=>{let w=((1<<b)-1)^ib[i];return w!==V&&(w&V)===w});
@@ -54,6 +54,14 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
  if(caps.reserve){let diff=minus(sum(wa,(1<<a)-1),sum(wb,(1<<b)-1));if(diff.every(x=>x===0))return 0;if(diff.every(x=>x>=0))sides=sides.filter(s=>s==='A');if(diff.every(x=>x<=0))sides=sides.filter(s=>s==='B');if(!sides.length)return 0;}
  const mandatory=(I,P)=>caps.reserve?P.filter(i=>I.every(v=>(v&I[i])===v||(v&I[i])===I[i])):[];
  const mustA=mandatory(ia,prefA),mustB=mandatory(ib,prefB);
+ // Required strict edge deficits may be unrealized in the partial quotient, but
+ // must each have an equality-compatible positive raw omission in any completion.
+ let requiredB=[];
+ if(caps.edge){for(let j of caps.edge)requiredB.push(deltaA.map(x=>checked(x*j)));}
+ if(caps.sharedB!==undefined)requiredB.push(sum(wa,(1<<a)-1));
+ for(let target of requiredB){if(!ib.some(I=>{let df=minus(target,sum(wb,((1<<b)-1)^I));return df.every(x=>x===0)||(df.some(x=>x>0)&&df.some(x=>x<0));}))return 0;}
+ const strictB=new Set(requiredB.map(enc));
+ let lossB=caps.lossB??3;
  let defA=LA.slice(0,-1).map(x=>topA-x),defB=LB.slice(0,-1).map(x=>topB-x),setB=new Set(defB);
  if(defA.some(x=>setB.has(d-x))){stats.pairedReject++;return 0}
  let F=new Map,uniqA=new Map,uniqB=new Map;for(let i=0;i<LA.length;i++)for(let j=0;j<LB.length;j++){let k=LA[i]+LB[j];F.set(k,(F.get(k)||0)+1);if(!uniqA.has(k))uniqA.set(k,i);else if(uniqA.get(k)!==i)uniqA.set(k,-1);if(!uniqB.has(k))uniqB.set(k,j);else if(uniqB.get(k)!==j)uniqB.set(k,-1);stats.rawVisits++}
@@ -61,7 +69,7 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
  let N=F.size;if(N<=44){stats.capReject++;return N}
  let single=[...F.values()].filter(x=>x===1).length;
  // Fractional first tail forbids a raw unit at every known projection of its factor label.
- let eligibleA=ia.map((_,i)=>i).filter(i=>topA-LA[i]!==d&&(!forbidA||!forbidA.has(ia[i]))),eligibleB=ib.map((_,i)=>i).filter(i=>topB-LB[i]!==d&&(!forbidB||!forbidB.has(ib[i])));
+ let eligibleA=ia.map((_,i)=>i).filter(i=>topA-LA[i]!==d&&(!forbidA||!forbidA.has(ia[i]))),eligibleB=ib.map((_,i)=>i).filter(i=>topB-LB[i]!==d&&!strictB.has(topB-LB[i])&&(!forbidB||!forbidB.has(ib[i])));
  let ea=eligibleA.length,eb=eligibleB.length;eligibleA=eligibleA.filter(i=>prefB.every(j=>uniqA.get(LA[i]+LB[j])===i));eligibleB=eligibleB.filter(j=>prefA.every(i=>uniqB.get(LA[i]+LB[j])===j));stats.prefixUnitForbid+=ea+eb-eligibleA.length-eligibleB.length;
  if(!eligibleA.includes(ta)||!eligibleB.includes(tb)){stats.unitReject++;return 0;}
  let good=ia.map((_,i)=>ib.map((_,j)=>F.get(LA[i]+LB[j])===1)),best=0,capBest=0,seen=new Set;
@@ -70,7 +78,7 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
  for(let r=0;r<a;r++)if(A[r]<0){
    let optional=eligibleA.filter(i=>i!==ta&&(ia[i]>>r&1)&&good[i][tb]);
    for(let k=0;k<1<<optional.length;k++){
-     let is=[ta,...optional.filter((_,j)=>k>>j&1)],key=is.slice().sort((x,y)=>x-y).join(',');if(caps.A!==undefined&&is.length>caps.A)continue;
+     let is=[ta,...optional.filter((_,j)=>k>>j&1)],key=is.slice().sort((x,y)=>x-y).join(',');if(caps.A!==undefined&&is.length>caps.A||caps.minA!==undefined&&is.length<caps.minA)continue;
      if(mustA.some(i=>!is.includes(i)))continue;
      if(seen.has(key))continue;seen.add(key);if(!closed(is.map(i=>ia[i])))continue;stats.rawMasks++;
      let allowed=eligibleB.filter(j=>is.every(i=>good[i][j]));if(!allowed.includes(tb))continue;
@@ -78,9 +86,9 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
      for(let q=0;q<b;q++)if(B[q]<0){let Bs=allowed.filter(j=>ib[j]>>q&1),ub=Bs.length;if(!ub||mustB.some(i=>!Bs.includes(i)))continue;
        let defB=preB.filter(j=>!Bs.includes(j)).length,mb=cb.size-Math.ceil(defB/2);stats.prefixDeficientChecks+=defB;
        for(let side of (caps.reserve?sides:[null])){
-       if(caps.reserve&&(side==='A'?(ma<4||is.length>ma-3):(mb<4||mustB.length>mb-3)))continue;
-       let uB=side==='B'?Math.min(ub,mb-3):ub;
-       let pa=Math.min(ma-(side==='A'?3:1),is.length+ia.length-ma),pb=Math.min(mb-(side==='B'?3:1),uB+ib.length-mb);
+       if(caps.reserve&&(side==='A'?(ma<4||is.length>ma-3):(mb<lossB+1||mustB.length>mb-lossB)))continue;
+       let uB=side==='B'?Math.min(ub,mb-lossB):ub;
+       let pa=Math.min(ma-(side==='A'?3:1),is.length+ia.length-ma),pb=Math.min(mb-(side==='B'?lossB:1),uB+ib.length-mb);
        let c1=N-Math.ceil((single-1-is.length*uB)/2),c2=Math.min(Math.floor((ma*mb+pa*pb+1)/2),ma*mb-Math.max(ma,mb)+1);
        best=Math.max(best,is.length*uB);capBest=Math.max(capBest,Math.min(c1,c2));
        }
