@@ -3364,3 +3364,39 @@ O3/O4/O4: 13864,3661,3204,780,18,18,2,0,59825325,1730780
 All14 positive first-row visits fail the second equation. The two O4-selected group lists contain2008732 and639937 unique reduced O4 words respectively after depth clipping. All74161 group complement visits (overlap allowed), including32660 high d>=52, use direct division with no primality/factoring or geometry assumption. No truncated state is a rejection.
 
 Thus every fifteen-zero active L4 triple is closed. Combined with §§48–59, **only fully active L3 triples remain among arity-three witnesses** at the sole rank21 allocation (15,6); binary L>=2 remains. Necessary global D>=21 unchanged. No intrinsic bound outside canonical extraction.
+
+## 61. Fifteen-zero L3 scalar census and first three even-one groups excluded (1 January 2027 UTC)
+
+**Weighted synthesis / existing-idea audit at `b3d52626f4c3aa3bb18f38ac881a8544de68e167` and replay `57208af2690a47e86b80f9baf5936f1d44d39899`.** Checked THEORY.md, both indexes, §§1–60 here, state §§32–36. Sections25–26 close fourteen-zero L3 active triples; §§55,57–60 give the cap-box and indexed sparse reconstruction method used here. The strict extension is a complete group-specific fifteen-zero L3 complement prepass and closure of three new even-one allocations. [Replay](../code/rank21-fifteen-zero-l3-e1-small-odd-groups.cjs), blob `91e043ab9a63432e515c0b8ce15e7f3c6a4632d4`. No fixed endpoint.
+
+For L3 active budget12 with one even numerator and two odd nonpure numerators, d>=5 and b has mass1/3. The largest canonical b at fixed d is 2*3^(d−1)+1, so c>=1/3−3^-d>=80/243. Every factor >c; reduced grid and smaller individual depth imply each nonpure factor strictly >1/3 (equality is pure; below is <=1/3−3^-h<c). This floor excludes scalar caps<=1/3 and type product cap<80/243. Intersect all value caps with the canonical digit-word envelope; use §55's analytic E1 cap-box rejection, then exact first-sum interval §20, product-mass bound and descending complement recursion. Sixteen maximal active group types, even budget first:
+```
+group : depth cap/largest actual depth ; complements/high d>=52
+1,2,9 : 214/214 ; 210/163
+1,3,8 : 176/176 ; 172/125
+1,4,7 : 176/176 ; 264/170
+1,5,6 : 144/144 ; 288/147
+3,2,7 : 211/211 ; 6756/5440
+3,3,6 : 191/191 ; 2436/1120
+3,4,5 : 155/155 ; 2725/1362
+4,2,6 : 190/172 ; 5130/3814
+4,3,5 : 166/166 ; 2214/898
+4,4,4 : 148/148 ; 3090/1727
+5,2,5 : 166/166 ; 3747/2431
+5,3,4 : 141/141 ; 2001/685
+6,2,4 : 190/190 ; 4290/2974
+6,3,3 : 151/151 ; 198/104
+7,2,3 : 256/241 ; 324/230
+8,2,2 : 298/298 ; 417/323
+```
+Do not count any high-depth population as excluded solely on the basis of size.
+
+For E1/O2/O9, E1 is a reduced two-token word 1/3+3^-h and O2 a three-token word with a first-third (no-third canonical max<=1/3). For E1/O3/O8 the mass-three case is the same, mass-five raw shape as §60. Since each factor>1/3, j>=2,r>=3 gives at most7/27<1/3, so j1 or r2 suffices. For E1/O4/O7 use the O4 depth-conditioned raw-origin catalogue from §60: canonical mass3/5 by direct digit recursion; raw7 j1 or r2, raw9 j1 or r3, H<=h+1 for canonical mass7. The strict >1/3 floor improves the lower bound and the type's minimum other depths and total canonical mass restrict each selected depth further. Selected depth horizons211,173,173 respectively cover all possibilities (reserve remaining nonpure depths). Use §58's generation limits strengthened by c>=80/243 product bound as §60, and monotone gap clipping. Resulting menu sizes respectively (E1,O2)=(2,167), (E1,O3)=(2,249), (E1,O4)=(3,159823). These are conservative scalar state counts, not realization claims.
+
+Apply §§53,57 doubly indexed exact quotient intervals and bounded first/second rows, no integer factoring, BigInt high depths. Counts (complements, first divisor visits, conditional cap, strict quotient, exact type cap, E2, first, second, second indexed trials, first indexed trials):
+```
+E1/O2/O9: 210,308,105,0,0,0,0,0,9736,407
+E1/O3/O8: 172,222,86,4,1,1,1,0,10657,273
+E1/O4/O7: 264,331,132,30,1,1,0,0,5780038,445
+```
+Every second-row list is empty; all high complements (163,125,170 respectively) were tested directly. This closes the first three maximal groups. Remaining fully active L3 consists of E1/O5/O6 and twelve higher-even groups in the census above; the sole rank21 allocation (15,6) still permits binary. Necessary global rank D>=21 unchanged; no unrestricted intrinsic complexity conclusion.
