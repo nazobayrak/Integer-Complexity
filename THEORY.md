@@ -69,6 +69,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Strict boundary-subtree and earliest cancellation pair (§151)](integer-complexity/rank-seven-frontier-continuation.md#151-strict-boundary-subtree-witness-and-earliest-raw-cancellation-pair-1-january-2027-utc): first raw fraction is a single-subtree omission; earlier cancellation forces incomparable equal-weight subtrees. Refined rank-seven atlas leaves 47 shapes and 238 minimum modes.
 
+[All-unit tetranomial obstruction (§152)](integer-complexity/rank-seven-frontier-continuation.md#152-uniform-all-unit-tetranomial-obstruction-by-edge-stripes-and-finite-equality-atlas-1-january-2027-utc): integral ratio, exact top stripes and finite word-label equalities exclude every ternary all-unit tetranomial with opposing support ≤24.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |

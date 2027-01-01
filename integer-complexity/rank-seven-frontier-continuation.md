@@ -45,3 +45,89 @@ Then apply the earliest cancellation pair disjunction to each retained single-su
 The single-subtree step enumerates26,486 choices with107,667 new collision alternatives;63,615 rejected, leaving44,052 finer branches. The earliest pair step has335,470 potential pair choices across those branches, of which214,828 are actually tested before first compatible relaxation or exhaustion;187,294 fail. 2,507 branches require no earlier pair. 14,011 entire single-subtree branches are rejected, leaving30,041. These are exact finite necessary tests with all shape/quotient inputs recovered from the earlier replays, not an arbitrary exponent search. The two extra wrappers expose their complete surviving atlases and the prior replay defaults retain the original results. The numerical frontier remains open; D>=23 unchanged.
 
 **Matched general controls.** [Subtree strictness controls](../code/single-subtree-strictness-controls.cjs): 3,000 generated arbitrary rational positive/zero forests,75,945 omitted-set supermultiplicative comparisons;1,356 capped forests with exact r-query all-unit criterion,26,672 strict-omission witness checks,1,326 earliest raw strict-position checks. On874 collected-capped cases three random earlier cancellation witnesses occur, all tied incomparable subtree omissions. Explicit p=2 whole-unit and p=3 prefix-unit forests also pass the first raw cancellation identities. The exact enumeration for rank seven is independent of these random controls. No unrestricted intrinsic-complexity result or fixed-target solve is asserted.
+
+## 152. Uniform all-unit tetranomial obstruction by edge stripes and finite equality atlas (1 January 2027 UTC)
+
+**Exact-state / cross-lane synthesis and existing-idea audit at `d0d4ade2e084ff7fc0876abe22cbf56b39b9df0d`.** Checked THEORY.md, both indexes, prior rank packet §§124,136–141,144,148–149, continuation §151, canonical asymptotic §§17.152,159,165,168, saturated forest §§53,60–65, state §§66–70, and pinned [first fractional closure](../code/first-fractional-reverse-closure-replay.cjs), [earliest subtree pair](../code/earliest-subtree-cancellation-replay.cjs), [reverse denominator envelope](../code/reverse-denominator-essential-generator-replay.cjs) replay dependencies (blobs `a0d3f361dd1a33f7dc3063211b3030ce05c97faa`, `c98cc97991b7e8a77fc9d58c7792a8cc6fe71df2`, `405ddc3258145add75dcb18d581e3549bc19498f`). Prior §136–141 resolves a unit-first trinomial/two-chain child, not a general four-term factor; §144 treats symmetric four-term support, and §148 gives the common reverse denominator envelope. Strict synthesis: any factor with all nonconstant coefficients unit has a positive integral degree ratio and a forced full-depth terminal congruence for its word stripes. Use these to bound depths for a general all-unit tetranomial against <=24 occupied opposing positions, then exhaust all algebraically distinct finite word-label equality patterns without bounding numerical exponents. All cases fail; apply the resulting unit-mask cap to the three-chain shapes. No fixed target or new unrestricted intrinsic lower bound.
+
+### All-unit-side integral ratio and inverse stripe theorem
+
+Let H=AB be positive almost-unit in the canonical prime-reciprocal model. Suppose
+```
+A=alpha+sum_(a in S) X^a, alpha=u/p^h in (0,1), p does not divide u,
+e=max S, |S|>=2,
+B_0=v/p^k, f=deg B.
+```
+All positive A coefficients are one, while those of B need not be. The reversed A has only one fractional coefficient at deficit e with depth h, hence its sole essential reverse generator is (e,h). By §148 and canonical Newton homothety, k=hJ and f=Je with J a positive integer. This conclusion uses no assumption on the strict-gap regime of a single chosen positive coefficient.
+
+Set F=p^h A, G=p^k B and M=p^(h+k). Canonical §17.165 gives the full inverse
+```
+G == v * R mod M,  R=sum_(j=0)^J (-p^h/u)^j (sum_(a in S) X^a)^j.
+```
+All longer words vanish at this precision. Because actual G coefficients lie in [0,p^k]⊂[0,M), R's nonzero residue support is *exactly* B's occupied support, independent of the unknown p-unit v.
+
+Define the positive-letter deficit polynomial T(Z)=sum_(a in S) Z^(e−a), with constant1. For 0<=d<e, the label je−d lies in the j-th end stripe, greater than (j−1)e, so a word reaching it needs at least j letters. Exactly j-letter words contribute count C_(j,d)=[Z^d]T^j, and all longer words have price at least h(j+1). If C_(j,d) is nonzero modulo p^h, its valuation is <h; therefore the inverse residue has exact valuation hj+v_p(C_(j,d)) below h(j+1). For j<J each such position is forced occupied in B. At j=J the entire top stripe has no longer-word contributions. Since the top at d=0 must have G_f=p^k, its congruence fixes the common p-unit multiplier; every d<e satisfies
+```
+G_(f−d) == p^k C_(J,d) mod p^(h+k),
+C_(J,d) in {0,1} mod p^h.
+```
+A coefficient residue 1 is exactly a unit B coefficient; all other nonzero residues (including p-units other than1) are impossible by the coefficient cap.
+
+In addition, for any positive difference d=a'−a between letters of A, B_(f−d)=0. At f+a the term A_a B_f=1 precludes the extra positive term A_a' B_(f−d). Thus C_(J,d)==0 mod p^h for every such d. In particular let δ=e−second-largest(S)>0. It is the smallest nonzero deficit of T, so C_(J,δ)=J. Hence
+```
+p^h divides J.
+```
+Every pure-axis B position je (0<=j<=J) is forced, and for 1<=j<=J with p^h not dividing j the position je−δ is forced. The two families are distinct, so
+```
+|supp B| >= 2J+1−J/p^h. 
+```
+These are exact stripe bounds for arbitrary all-unit positive-letter sets, not only trinomials. The forward inverse supplies their digits, and the reverse envelope supplies the integral ratio.
+
+### Complete tetranomial stripe screen
+
+Specialize to p=3, A=alpha+X^s+X^t+X^e, 0<s<t<e, and |supp B|<=24. The preceding inequality and divisibility leave exactly (h,J)=(1,3),(1,6),(1,9),(1,12),(2,9); h>=3 is impossible. A five-positive non-antichain opponent has <=3*2^3=24 raw ideals, which is the relevant canonical rank-seven 3+5 case (§146 already excludes antichain opponents).
+
+Let δ=e−t, Δ=e−s, rho=Δ/δ>1 and L=e/δ>rho. Then T has normalized deficit support 0,1,rho, and every j-word deficit is l+m*rho, l,m>=0,l+m<=j, with count binom(j,l)binom(j−l,m). The three forbidden top differences are 1,rho,rho−1. Group equal affine labels exactly modulo 3^h. A complete finite stripe atlas is obtained as follows. Sort the rational rho breakpoints >1 where any two distinct forms l+m*rho for l+m<=J, or the additional form rho−1, coincide. Test each singleton breakpoint and one rational representative of each open interval (including the unbounded interval). In such a cell all equalities and orderings are constant. For each ratio representative, sort the possible cut positions L>rho at the distinct word deficits and test their singleton/interval cells. Membership in the open stripe d<L is constant within each such joint cell. Thus the top residues and forced support count are exact throughout, not sampled at chosen integer weights.
+
+| h,J | ratio cells | top-difference rejects (ratio cells) | L cells after difference test | top residue rejects | support>24 rejects | retained |
+|---|---:|---:|---:|---:|---:|---:|
+| 1,3 | 9 | 2 | 87 | 0 | 0 | 87 |
+| 1,6 | 25 | 4 | 933 | 845 | 0 | 88 |
+| 1,9 | 57 | 2 | 5,075 | 0 | 5,019 | 56 |
+| 1,12 | 93 | 6 | 13,805 | 44 | 13,761 | 0 |
+| 2,9 | 57 | 6 | 4,809 | 4,593 | 216 | 0 |
+
+[Exact stripe replay](../code/all-unit-tetranomial-stripe-replay.cjs) uses only small exact rational cross-products and modular multinomial coefficients. It excludes J=12 and h=2 uniformly; no additional unit-pair collision estimates sampled between cuts are used. Only h=1,J=3,6,9 remain, with u in {1,2}.
+
+### Full inverse by finite word-label equality pattern (no exponent cap)
+
+For each remaining J, form W of all triples of nonnegative letter counts of total <=J+1; evaluate (a,b,c) at (s,t,e). This list covers *every* word label used in the finite inverse, plus every label needed to check the full product FG. The algebra of inverse residue collection and exact product checking depends only on equality of these finitely many labels, not on their numerical magnitudes. In particular order between distinct labels is irrelevant after enforcing positive s<t<e, because every inverse word has length <=J and exponent <=Je.
+
+Let D be all primitive signed differences of distinct forms of W, retaining only rows with a solution s<t<e, s>0. The possible true difference span generated by actual equalities in W has dimension 0,1 or2 (orthogonal to the nonzero weight vector). Enumerate:
+* rank0, a single generic injective code;
+* rank1, every primitive row in D, quotient by that row; equality of W forms in the quotient is then exactly actual equality for this rank;
+* rank2, every pair of independent rows in D. Cross products span the actual weight direction; retain positive strictly increasing primitive triples and deduplicate.
+
+This is a complete algebraic pattern atlas even if all numerical weights have arbitrarily large common scale or magnitude. A rank1 row is feasible in the ordered positive cone precisely when its transformed coordinates on (s,t−s,e−t) have opposite signs. For rank0/1, use a balanced radix linear encoding of projected integer count vectors of total <=J+1; the base exceeds twice their coordinate bound, so no unintended fiber merging enters the arithmetic. For rank2 use the exact primitive triple. The enumeration is a finite form-difference computation, not a scan of numerical exponents.
+
+For each pattern and u=1,2 collect R modulo 3^(J+1) from all count triples with j<=J, using exact signed modular multinomial coefficients. Reject residue support>24 or coefficient valuation>J. The top pure-axis residue fixes v modulo3. Lift v through all J base-three digits, retaining a prefix modulo3^m only if for every nonzero inverse residue R_y=3^b r_y (r_y a 3-unit),
+```
+v*r_y mod 3^min(m,J+1−b) <= 3^(J−b).
+```
+Every actual v must pass these prefix-cap checks. The pure-axis coefficients at je have exact valuation j: at the minimum length j the only representation is j copies of e, and longer words have higher price. At each successive lift a pure axis supplies a nonzero known lower residue and forces at most one next digit by its cap; nevertheless the implementation branches over all three digits and never assumes uniqueness. For each full surviving v compute G_y=v R_y mod 3^(J+1) and the exact integer product FG in the same quotient, requiring constant uv and each other occupied coefficient exactly 3^(J+1). By positivity the latter test also enforces the coefficient cap by monic transport.
+
+[Full inverse equality replay](../code/all-unit-tetranomial-full-inverse-replay.cjs) output:
+
+| J | primitive rows | row pairs | positive primitive triples | generic / line / triple tests (both u) | support rejects | prefix rejects | exact product rejects | survivors |
+|---|---:|---:|---:|---|---:|---:|---:|---:|
+| 3 | 45 | 990 | 165 | 2 / 90 / 330 | 0 | 299 | 123 | 0 |
+| 6 | 255 | 32,385 | 4,273 | 2 / 510 / 8,546 | 9,049 | 9 | 0 | 0 |
+| 9 | 700 | 244,650 | 29,255 | 2 / 1,400 / 58,510 | 59,911 | 1 | 0 | 0 |
+
+No top-residue/valuation reject was needed beyond the support and prefix tests in these three h=1 lanes; maximum surviving prefix width one. Independent equality-partition controls on2,499 positive triples (some far beyond the cofactor range) compare actual and symbolic label groups in both directions:1,701 rank0,180 rank1 and618 rank2 identities pass. The proof of coverage is the form-difference span, not the finite controls. Thus **no canonical ternary strict-constant almost-unit product has an all-unit positive tetranomial factor with an opposing support of at most24**, uniformly in exponent and zero budget. The assertion is for this prime-reciprocal polynomial model, not the general real-scalar fairness problem.
+
+### Rank-seven chain3 cap and exact replay
+
+For a three-positive chain its four raw ideal positions are strictly ordered and injective; all three positive raw coefficients cannot be unit by the theorem. In the surviving 3+5 non-antichain shapes the opposing raw support cap is24. Thus a three-chain factor has raw unit count at most two. This uniform scalar exclusion supplies a new necessary mask cap in the §151 branch sieve. The [chain-unit-cap replay](../code/rank-seven-chain-unit-cap-replay.cjs) reuses the callable §147 screen and *retests all possible earliest-pair alternatives*, not merely the earlier representative witness, for each of the five affected shapes. The prior default replay behavior is preserved with the optional cap unset.
+
+Across14 minimum modes and2,793 candidate subtree-collision branches before the earliest-pair sieve,1,681 are rejected and1,112 retained. There are17,616 exact pair tests with16,504 failures (including the87 branches without an extra pair requirement in the cap tests). The five shape tuples and14 modes still remain as conservative obligations, but their first-fractional branch count falls from154 to113. Other shape lanes are unchanged. The full univariate frontier therefore has47 shapes,238 modes and4,364 original first-fractional branch obligations after this stronger universal scalar theorem. D>=23 remains unchanged. No fixed exponent calculation.

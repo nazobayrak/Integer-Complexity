@@ -7,7 +7,7 @@ const omit=p=>{let top=(1<<p.length)-1;return ideals(p).map(m=>top^m).filter(Boo
 const closed=U=>{let S=new Set(U);for(let a of U)for(let b of U)if(!S.has(a&b)||!S.has(a|b))return false;return true};
 const plus=(a,b)=>a.map((x,i)=>x+b[i]),minus=(a,b)=>a.map((x,i)=>x-b[i]);
 let stats={inputShapes:0,inputModes:0,inputBranches:0,fractionBranches:0,signReject:0,zeroReject:0,minimumReject:0,pairedReject:0,capReject:0,unitReject:0,prefixOnlyReject:0,prefixDeficientChecks:0,closureRows:0,closureBranches:0,closureReject:0,closurePosReject:0,closureCapReject:0,prefixUnitForbid:0,extraPrefixLabels:0,rawVisits:0,rawMasks:0,retainedBranches:0};
-function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[]){
+function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps={}){
  const a=A.length,b=B.length,dim=a+b+1,z=Array(dim).fill(0),basis=i=>z.map((_,j)=>i===j?1:0);
  let wa=Array.from({length:a},(_,i)=>R>>i&1?basis(0):basis(i+1)),wb=Array.from({length:b},(_,i)=>S>>i&1?basis(0):basis(a+i+1));
  const sum=(W,m)=>W.reduce((v,w,i)=>m>>i&1?plus(v,w):v,z);
@@ -64,7 +64,7 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[]){
  for(let r=0;r<a;r++)if(A[r]<0){
    let optional=eligibleA.filter(i=>i!==ta&&(ia[i]>>r&1)&&good[i][tb]);
    for(let k=0;k<1<<optional.length;k++){
-     let is=[ta,...optional.filter((_,j)=>k>>j&1)],key=is.slice().sort((x,y)=>x-y).join(',');
+     let is=[ta,...optional.filter((_,j)=>k>>j&1)],key=is.slice().sort((x,y)=>x-y).join(',');if(caps.A!==undefined&&is.length>caps.A)continue;
      if(seen.has(key))continue;seen.add(key);if(!closed(is.map(i=>ia[i])))continue;stats.rawMasks++;
      let allowed=eligibleB.filter(j=>is.every(i=>good[i][j]));if(!allowed.includes(tb))continue;
      let defA=preA.filter(i=>!is.includes(i)).length,ma=ca.size-Math.ceil(defA/2);stats.prefixDeficientChecks+=defA;
