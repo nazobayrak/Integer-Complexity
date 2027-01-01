@@ -29,6 +29,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Paired-top lower-unit exclusion (§129)](integer-complexity/thirteen-zero-rank-six-frontier.md#129-paired-top-lower-unit-exclusion-and-complete-antichain3--fork3-isolate-shape-1-january-2027-utc) removes anti3/fork3-isolate in every leaf/atom mode. Six binary tuples remain; global D≥22 unchanged.
 [Universal two-root antichain removal (§130)](integer-complexity/thirteen-zero-rank-six-frontier.md#130-complete-two-root-antichain-obstruction-and-fork3--antichain4-removal-1-january-2027-utc) and fork3/anti4 closure leave four binary tuples (one 2+5, three 3+4); global D≥22 unchanged.
 
+[Repeated common-atom compression (§131)](integer-complexity/thirteen-zero-rank-six-frontier.md#131-repeated-common-atom-block-compression-and-consecutive-chain-residual-reduction-1-january-2027-utc) removes repeated-minimum modes in all three residual 3+4 tuples; the two antichain modes now require a consecutive equal-weight two-chain, and the chain/chain mode has unique common-atom labels. Four shapes remain, D≥22 unchanged.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |

@@ -5575,3 +5575,77 @@ Ten of the sixteen original binary tuples were removed in §§126–129; the two
 ```
 Global D>=22 unchanged; all triples remain eliminated. Exact replay:7,063 first-row grid fixtures across eleven denominators with xy<=alpha;103 meet the two top-row constraints, all strict determinant cases attain the derived equalities.69 further positive prefix checks cannot renew at t>=3. Independent9,216 leaf-pair fixtures classify the singleton and two-leaf modes; the two endpoint cap maxima are44. The proofs cover arbitrary depths/weights, independently of these finite controls. No numerical target solving.
 
+
+
+## 131. Repeated common-atom block compression and consecutive-chain residual reduction (1 January 2027 UTC)
+
+**Swarm / cross-lane synthesis and existing-idea audit at `6e90c034177b0b6e037c0c6074ae315174a575fa`.** Checked all762 active thread records across16 pages; 19 ordinary project chats plus one Work, zero supported sends. Checked THEORY.md, both topical indexes, saturated forest §§53,61–65, this packet §§116,123,126–130, state §§28–30,59,61–65, canonical asymptotic §§17.140,159,165,168 (Universal44), and the paired-top, two-root-antichain and shared-atom mixed-Monge replays. Prior §129 paired lower-unit exclusion treats s-binomials, §123 handles collected intra-block visits, and state §64 excludes paired unique isolates. Strict extension groups repeated common-atom labels *before* multiplying and extends the lower-endpoint rule to arbitrary contiguous s-blocks; the resulting capacity screen eliminates all repeated-minimum modes in the three remaining 3+4 tuples and both isolated-minimum modes of the antichain/chain tuples. [Exact replay](../code/repeated-common-atom-block-capacity-replay.cjs). No fixed target.
+
+### Contiguous paired-top generalization
+
+Let a block be the exact sum of the formal ideal coefficients with fixed choices outside a specified collection of vertices all of weight s. Its local support is a contiguous s-progression whenever the chosen vertices are independent or form a two-chain with all remaining choices fixed; only the feasible ideal choices are used. When two incomparable s-vertices are toggled, their middle coefficient is collected before any product. All endpoints in the partitions below are single formal ideal coefficients, including the unique monomials. Every coefficient of every positive block is <=1 by monic transport. If the opposing factor has a positive-length contiguous block whose upper endpoint is the monic top, its penultimate coefficient is positive. For any positive-length s-block with lower coefficient a and positive next coefficient x, the product coefficient at the sum of this lower position and the opposing top is at least a*1+x*b, b>0. Thus a<1. This works for lengths >=2, not just binomials. When both factors have paired top blocks every lower endpoint of a nonsingleton block is strict.
+
+For the block configurations below at least one entire factor has no monomial blocks. Therefore every product block has length >=2, and every product lower endpoint is strict. Let V=sum over block pairs of (lengthA+lengthB−1), E=2 times the number of block pairs, and U the upper bound on unit upper endpoints (product of the separate factors' upper-unit bounds, counting monomial coefficients as upper endpoints). By §123, K>=E−1−U and N_H<=V−ceil(K/2); the exception is the one exponent-zero visit. This uses actual intra-block convolution; no injectivity between blocks is assumed.
+
+### Exact partitions and finite endpoint masks
+
+Use ci for chain2/isolate, c2i for chain2/two isolates. Vertex 0 is chain root, 1 child, 2 and 3 isolates. In anti3/anti4 the vertices are independent. Suffix r toggles two minimum roots (R for chain root+isolate, RR for two isolates); s toggles one antichain min root; I toggles isolate, C child, IC isolate+child, RC root+child. All toggled vertices have weight s. An ideal is encoded by a bitmask, constrained by child=>root. Fix its bits outside the toggled choices and collect by number of chosen bits. The local lengths and max upper-unit populations are obtained from this finite lattice. The following are exact mask counts under the necessary unit-set conditions: full is unit; empty and each nontrivial block lower endpoint strict; unit set closed under union and intersection by §127; the selected antichain singleton in the s modes is strict by §129 and §130. Enumerating all subsets of the at most16 formal ideals, discard any mask violating a condition. The remaining maxima are (counts of admissible masks are controls):
+
+| mode | max upper-unit count | admissible masks |
+|---|---:|---:|
+| a3r | 2 | 12 |
+| a3s | 2 | 3 |
+| a4r | 4 | 83 |
+| a4s | 4 | 16 |
+| ciR | 2 | 6 |
+| ciIC | 2 | 5 |
+| ciRC | 2 | 7 |
+| ciI | 3 | 4 |
+| ciC | 2 | 3 |
+| c2iR | 4 | 35 |
+| c2iRC | 4 | 45 |
+| c2iIC | 4 | 26 |
+| c2iRR | 3 | 38 |
+| c2iI | 6 | 21 |
+| c2iC | 4 | 16 |
+
+For clarity, the only nontrivial upper bounds beyond the number of blocks are anti3s=2, anti4s=4 and the child-only modes ciC=2,c2iC=4. The antichain bounds follow from the prior strict singleton/intersection argument. In the child-only mode, there are 2^j child-present upper endpoints and 2^j chain-absent monomials (j isolates). If none of the latter are units, the cap is 2^j. Otherwise intersect all unit monomials: their common nonempty isolate subset I is unit (empty is strict), and intersection closure with any other unit endpoint implies that it contains I. More explicitly take I to be the intersection of all unit monomials; the intersection of I with an upper unit is another unit monomial, hence equals I by minimality. Each endpoint class then contributes at most 2^(j−|I|), for total <=2^j. This gives the stated caps without numerical coefficients. The remaining entries either equal the number of blocks or are upper bounds by direct partition counts.
+
+### Product capacities
+
+| A mode | B mode | V | E | U | support cap |
+|---|---|---:|---:|---:|---:|
+| a3r | c2iI | 48 | 24 | 12 | 42 |
+| a3r | c2iC | 56 | 32 | 8 | 44 |
+| a3s | c2iR | 56 | 32 | 8 | 44 |
+| a3s | c2iRR | 48 | 24 | 6 | 39 |
+| a4r | ciI | 48 | 24 | 12 | 42 |
+| a4r | ciC | 56 | 32 | 8 | 44 |
+| a4s | ciR | 56 | 32 | 8 | 44 |
+| ciR | c2iI | 42 | 24 | 12 | 36 |
+| ciR | c2iC | 48 | 32 | 8 | 36 |
+| ciI | c2iR | 42 | 24 | 12 | 36 |
+| ciI | c2iRR | 36 | 18 | 9 | 32 |
+| ciC | c2iR | 48 | 32 | 8 | 36 |
+| ciC | c2iRR | 42 | 24 | 6 | 33 |
+| a3s | c2iIC | 56 | 32 | 8 | 44 |
+| a4s | ciIC | 56 | 32 | 8 | 44 |
+| ciIC | c2iI | 42 | 24 | 12 | 36 |
+| ciIC | c2iC | 48 | 32 | 8 | 36 |
+| ciI | c2iIC | 42 | 24 | 12 | 36 |
+| ciC | c2iIC | 48 | 32 | 8 | 36 |
+| ciRC | c2iI | 48 | 24 | 12 | 42 |
+| ciRC | c2iC | 56 | 32 | 8 | 44 |
+| ciI | c2iRC | 48 | 24 | 12 | 42 |
+| ciIC | c2iRC | 36 | 16 | 8 | 32 |
+
+Every cap is at most44 and thus the exposed reciprocal component is replaceable at supplied budget by the established Universal44 theorem. If one top is unpaired, the following additional modes are still bounded: ciR vs c2i root-only has length (3,2) times four pairs and four monomials, V48. The ci top is paired, so all four c2i pair lowers are strict, each multiplied by both ci lower endpoints; K>=7 after exempting the constant, cap44. Conversely ci root-only (two pairs and two monomials) vs c2iR (two length-three blocks and two length-two blocks) has V48, and the c2i top paired makes both ci pair lowers strict times four opposing lower endpoints, K>=7. Against c2iRR there are just three length-three blocks and V42, already sufficient. These arguments require no tail-gap assumption.
+
+### Scope of the residual reductions
+
+* anti3 + c2i: anti3 has terminal gap s, so mirror equality forces c2i to omit a leaf or a collection of leaves of total weight s. Isolates weigh >=s and the chain child is the only other leaf; omitting whole chain loses >s. Hence some isolate or child weighs s. A repeated antichain min is excluded against either terminal choice (first two rows). Repeated c2i min means two isolates or chain root+isolate, excluded by rows3–4. If c2i has unique min isolate s, either its child likewise weighs s (IC row) or its first and last s-slots are singleton fibers, and state §64 applies to the two isolated vertices. Therefore the only remaining mode has **unique min root in each factor, c2i chain root and child both s, both isolates >s**.
+* ci + anti4: interchange roles. The repeated anti4 min and repeated ci min are excluded by the table. If ci's unique minimum is its isolate, the child=s mode is grouped and the other case is excluded by state §64's paired-isolate equality. The only remaining mode is **unique min in anti4, ci chain root and child both s, isolate >s**.
+* ci + c2i: a repeated min in ci is root+isolate. Opposing c2i either has an s-isolate, an s-child, or has only its chain root of weight s. These are the paired and unpaired cases above. A repeated min in c2i is two isolates or root+isolate, and ci has either an s-isolate, s-child, or only its chain root of weight s; all are covered. With unique minima, if ci root and child both s or its isolate and child both s, its terminal gap is exactly s and therefore c2i has a terminal s-leaf; the RC/IC rows apply. If c2i has root+child both s or isolate+child both s, its terminal gap is exactly s, forcing ci to have an s-isolate or s-child. If ci has s-child but not s-isolate then its min root is s and its own RC case was already removed; otherwise apply ciI/ciIC rows. Hence this tuple requires unique minimum roots on both sides and at most one occurrence of weight s in each factor (non-root smaller leaf weights not excluded). Neither factor is required to have a terminal gap of exactly s in this last residual mode.
+* The 2+5 chain2/c2i+one isolate tuple is not claimed closed. All four shapes remain, but the two antichain residuals now share an identical consecutive-chain constraint. D>=22 unchanged; all triple branches remain closed. No unrestricted intrinsic complexity inference.
+
+**Exact controls:** 15 finite unit-mask catalogues (the largest 65,536 subsets), 23 paired and 3 unpaired length-capacity configurations. The lattice masks and formula count are exhaustive for their indicated shapes, not a numerical sample of weights. The grouping proof is independent of exponent size or prime-radix depth. No numerical target solving.
