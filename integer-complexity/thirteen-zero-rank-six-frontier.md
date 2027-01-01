@@ -4218,3 +4218,28 @@ At higher h>=9 the exact complete complement prefilter gives25781 visits and2959
 Use the rank-independent scalar inventory summarized in §47 on that A ray (state §30 preserves the constants/free positive blocks under ray restriction). The equal-depth removals correspond to global homothety ratio1, impossible here. The prior small-denominator replacement classes used in §§27–39 are impossible or actual binomial progressions (canonical §§17.13–16,17.26,17.29); the long-chain renewal row in §27 is explicitly binomial. The true symmetric classes either fail by canonical §§17.20,17.148 or require >=5 vertices per side by §14. Every remaining nonsymmetric scalar profile in §47 requires >=3 positive vertices per side by its mandatory positive positions, so cannot occur on the selected <=2-block A ray. The rank-independent pure/price/lattice contradictions retain their stated hypotheses on the ray. Therefore any surviving pair on this selected ray must be binomial on its smaller side, not merely cheap in one dimension. As the larger B ray has3 raw blocks, its full progression length is m+1<=2^3=8, giving m<=7. All such thin scales are now excluded by the exact table above. Thus all higher-dimensional (14,8) is impossible. Section98 already eliminated the entire dimension-one part, so **(14,8) is completely closed** at D=22.
 
 Together with §99, the only remaining D=22 candidates are (12,10),(15,7),(16,6); the known D>=22 is unchanged until all are closed. No unrestricted intrinsic complexity or fixed-exponent assertion.
+
+
+## 101. Opposite five-side completion for six twelve-zero rank-ten profiles (1 January 2027 UTC)
+
+**Existing-idea/proof-overlap audit.** At `cb6de7147a196cf35b387cb9a3cfac6f05bc5d99`, checked THEORY.md, both topical indexes, §§14–15,41–43,93,97–100 and the exact original three replay sources. This is a strict side-specific extension, not a repeat of their selected smaller-side exclusions. The consolidated [opposite five-side replay](../code/rank22-z12-opposite-five-side-replay.cjs), blob `669f1c0ae275f8d03b868987b0e45f1290353779`, derives its six kernels from pinned existing sources, applies §97's persistent prefix and reverses the selected side. All six reconstructed kernel byte hashes were compared with the actually executed kernels; the replay asserts the complete counts and reasons.
+
+At z=12,d_+=10, §93 excludes higher dimension, §14 excludes higher arity and the one-dimensional nonbinomial inventory is complete. Thus r=11. Sections41–43 require at least six raw positive vertices on their previously selected side and at least five on the other, leaving only the opposite five-vertex side to exclude. The five profiles already ruled out by the rank-independent third-row test §41 remain absent.
+
+* For the symmetric depths h=7,15,25, apply §43's synchronized first, second, third and gap states to the larger side independently. Its scaled LSM comparison is negative (B_0/9<1/9 since B_0<1), hence the shared-root guarantee and rank repair hold. The necessary lower degree bound h+2 is imposed on the selected larger side's raw top, not on its smaller opponent; all diagonal-window and first-nonmultiple event tests remain unchanged.
+* For the two asymmetric diagonal profiles (19,2059),(2,2065), the mandatory half-band diagonal weight 3s/2 and the first/second weights occur on both sides by §41. The same three independent equations therefore enumerate the opposite five-side forests with no additional geometry assumption.
+* For (76,163), the opposite-side scaled LSM comparison is 163×17−3×37²=−1336. The third-row test has only m=0 and opposite scaled coefficient40, so the shared-root rank repair of §42 works in this orientation as well.
+
+Complete exact replay results (20 unlabelled forests in each row):
+```
+profile          initial   regions    event steps   alternate splits   max opposing positives
+h7                 1163      4177          12860             3014           16
+h15                1738      3754          12613             2016           12
+h25                2435      4502          15821             2067            8
+19,2059             444     26952          43929            26508            7
+2,2065              444     20551          32994            20107            8
+76,163             2110    113527         280836           111417           13
+```
+All six have zero surviving or truncated regions. There are 81,022 distinguished-mask visits per symmetric profile, 9,410 per diagonal profile and 8,244 for (76,163). No opposing-support cardinality rejection occurred (each maximum is below 31), so an opponent with six or more vertices is covered without any support-bound assumption. Each rejection is through the necessary exact coefficient, support, prefix or endpoint constraints.
+
+Consequently all six profiles are impossible at (12,10); the sole remaining binary one-dimensional nonbinomial row there is (19,224), with five vertices on the larger side and six on the smaller. Its larger-side LSM comparison is positive, so the shared-root proof cannot be transferred; a generic three-parameter exact geometry is being investigated and no partial computation is counted as exclusion. Together with §§99–100, D=22 is reduced to this single row at (12,10) plus (15,7),(16,6). The verified global bound remains D>=22 for the stated normalized reciprocal-witness model, not unrestricted intrinsic complexity.
