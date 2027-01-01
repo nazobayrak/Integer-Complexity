@@ -4402,3 +4402,19 @@ Dividing by the other two caps gives for the selected lowest-budget odd constant
 An O2 three-token strict constant >13/27 either has two thirds (numerator 2*3^(h−1)+1, h>=2, congruent7 mod12), or is5/9 (numerator5). The high O3 menu of §45 above5/9 consists of dominated O2 and 5/9+2*3^-h. Above47/81 the latter allows only h=2,3, numerators7 and17. Thus in all cases the odd reduced numerator u has Jacobi symbol (3/u)=−1. But u divides 3^N−1 with N odd, so each prime factor has odd multiplicative order of3 and symbol +1, contradiction. This improves §45's cutoff above5/9 to above13/27 for O2 and handles the newly allowed O3 numerator17. No factoring required.
 
 At (15,7) arity4 the only remaining lane is dimension-one single-atom all-active L3 with even size>=3 or active L4–7. Binary atlas remains as in §102; D>=22 unchanged. The rank-independent pure/L2/L>=8 and even-one/two statements concern general normalized reciprocal components and do not assert unrestricted intrinsic complexity.
+
+
+## 106. Complete fifteen-zero arity-four L7 scalar exclusion (1 January 2027 UTC)
+
+**Independent swarm / exact-state consolidation audit.** At `1e6fe7d922632f828b501925e0134d04ad589bab` checked THEORY.md, both indexes, §§45–46,102–105 here and the exact prior four-factor replay, blob `3d90e9d9771ef1947853902dd45bafee95dafc9b`. The prior L7 budget14 calculation covers E1/O2/O2/O2 only; at budget15 its strict extension is the maximal E1/O2/O2/O3 scalar box. [Source-pinned extension](../code/rank22-fifteen-zero-four-factor-l6-l7.cjs), blob `4009f339d62d2ceba523d87903fcc9254773b4fb`. No fixed numerical target.
+
+For all-active arity4 L7 there are eight active zeros available. Even1+odd2,2,3 dominates every allowed allocation (even2 has the same even-one cap and canonical mass). The cap tuple is (2/3,7/9,7/9,7/9), raw mass product<=2*3*3*5=90 and d<=floor((90+7−1)/2)=48. Section46's fixed-product first-sum envelope applies identically: its component lower bounds are386/1323 for the even factor and145/399 for each odd. Thus the even-one reduced numerator lies in the complete prior E1 menu (indeed its constant exceeds2/9), every selected O2 has a first-third and its complete three-token word lies in the prior menu, and the final O3 is determined by quotient and remaining depth. Canonical mass<=5, cap7/9, prime-to-three and odd parity are necessary. The minimal total depth is7. Enumerate the exact outer complements of mass<=7 and odd parity in the cap interval via §46's digit recursion; no upper-depth heuristic. Sparse E1 and two O2 divisor chains and exact gcd/depth/cap tests are copied from the pinned source; final positive first row uses its unique bounded modular reconstruction (at most one small constant <=1/3, otherwise the sum e3<1).
+
+Complete executed results:
+```
+max depth48; complements436582
+first divisor visits800801; subsequent visits633534
+final cap passes14; coprime first-sum passes8
+exact positive first rows0
+```
+No scalar pair remains, so the arity-four L7 lane at z<=15 is completely excluded independent of positive rank or monoid geometry. The wrapper also stages the L6 E/O parity-appropriate odd allocation O2/O2/O2/O3 with max depth70; its computation is separate and no incomplete run is counted as exclusion. Combined with §105, remaining arity-four modes at (15,7) are one-dimensional single-atom all-active L3 with even size>=3 and L4–6. D>=22 unchanged, no unrestricted intrinsic complexity assertion.
