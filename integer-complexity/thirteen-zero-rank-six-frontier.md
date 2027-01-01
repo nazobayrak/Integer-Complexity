@@ -1934,3 +1934,131 @@ k  s,t  required deg B   first invalid index i    forced G_i   cap
 The proof reconstructs from forced finite support and coefficients; no assumed larger B skeleton or truncated rejection. All active profiles thus excluded.
 
 **Frontier.** Entire fourteen-zero L6 binary mode now gone at positive rank six, including pure and nonpure. Only binary L2,3,4,5 remain. Global necessary D>=20 still unchanged. The finite canonical-mass child-partition bound for odd-eight high constants and the missing-gap inverse replay are independently reusable.
+
+
+## 29. Complete fourteen-zero L5 binary closure by real mass-price envelopes and finite three-side inverses (1 January 2027 UTC)
+
+**Swarm / bounds synthesis and existing-idea audit at `fd45f686274c5e874875af74a6a5c0dab7f1b51e`.** Inspected all 761 accessible records, 20 project threads, 19 ordinary, zero supported sends. Checked THEORY.md, both topical indexes, §§1–28 here, saturated forest §§63–64,71,79–83, and state/feasibility §§32–36. Section 9 closes thirteen-zero L5 only; the following strict extension derives canonical odd-eight/even-nine envelopes by finite child-partition and carry-price convolution, closes pure and even-one scalar families, and excludes higher-even residuals through finite degree/monoid and exact three-side inverse reconstruction. No fixed target solving.
+
+### 1. Canonical-mass convolution for higher active counts
+
+For each child size i<=7 take its exact canonical mass/value upper menu from §§23–24,26, and for O7 use §9's joint raw/value menu interpreted at canonical masses<=raw cap, also intersecting each with the ordinary greedy digit cap. For any unit scalar in a child size>=2 include state (mass1,value1); this collapse is purely a scalar relaxation. For a root of budget z, enumerate every unordered child partition of at most z−1, and each tuple of child mass/cap states. Let T=1+product(child masses), V=product(child value caps), and e=number of children not collapsed to a unit. Actual parent canonical mass m<=T with same parity as T, and its product terms have raw minimum depth>=e. Carries in those terms are at most C=(T−m)/2. For e>=2 use state §35's depth price: greedily choose early digits d_j<=2 for j<e under costs (3^(e−j)−1)/2, and bound the entire later tail by3^(1−e); add outer primitive<=1/3. Intersect this bound with min(1,1/3+V) and take the maximum across all child partitions and cap choices. For e<=1 the trivial cap1 suffices. Completeness is from canonical expansion plus minimum-depth carry budget; the algorithm is an upper envelope, not an assertion all maxima realized. It does not enumerate actual huge numerator values or need their factorization.
+
+Executed this for odd8, even8, even9, using the computed odd8/even8 envelopes as inputs to even9. Exact parent parity required. Here is the complete compressed table for the two used envelopes (entries are inclusive upper mass of a constant-value-cap run, odd or even as appropriate):
+```
+O8:
+35,1; 37,717/729; 41,597/729; 43,2/3; 47,147/243;
+51,429/729; 59,423/729; 63,417/729; 67,411/729;
+69,12/27; 71,11/27; 73,31/81; 77,90/243;79,89/243;
+81,88/243;85,261/729;87,259/729;91,258/729;93,257/729;
+95,256/729;99,255/729;101,254/729;103,253/729;
+109,252/729;111,251/729;113,250/729;117,249/729;
+119,248/729;121,247/729;125,246/729;127,245/729;129,244/729
+E9:
+56,1;60,1998/2187;64,1980/2187;68,1962/2187;
+70,63/81;72,60/81;74,174/243;78,513/729;80,510/729;
+82,507/729;86,1512/2187;88,1506/2187;92,1503/2187;
+94,1500/2187;96,1497/2187;100,1494/2187;102,1491/2187;
+104,1488/2187;110,1485/2187;112,1482/2187;114,1479/2187;
+118,1476/2187;120,1473/2187;122,1470/2187;
+126,1467/2187;128,1464/2187;130,1461/2187
+```
+The smaller even8 intermediate menu was (38,1),(42,654/729),(50,210/243),(66,1650/2187); it is not actually needed for E9's even-parent child parity but is available. Odd8 root cap raw129; even9 cap130. In particular E9 value>=8/9 requires canonical mass<=68.
+
+### 2. Pure L5 direct family
+
+Active budget9. Pure alpha exceeds c>=2/27, so h=1 or2. If h1, then by §71's pure first/second row beta∈[2/3,7/9], hence b/(3^d)∈[20/27,7/9]. Canonical complement mass odd<=5 forces two first-thirds. At d>=5 no mass3 state fits this range; with mass5 the remaining three tokens must be two depth3 reciprocals and one deepest3^-d (a ninth would exceed upper complement bound; fewer than two depth3 gives b<20/27). Therefore
+```
+a=7*3^(d−3)−1, h=1, l=d−1.
+```
+If h2, strict beta<1 gives b/3^d>8/9, forcing two thirds, two ninths and a deepest token; a=3^(d−2)−1, l=d−2. Beta>=8/9, so use E9 mass<=68. Hence d<=67 for h1 and d<=36 for h2 by complement mass identity. For d<=4 enumerate canonical b directly. Apply exact E9 cap, first-sum, first and second rows:
+```
+h    cap/sum  first  second
+1       38      38     35
+2       27      27      2
+```
+Sixteen prior denominator rows and21 positive-cross lattice failures close all37. No gap/truncated states.
+
+### 3. Even canonical mass2 direct census
+
+Any even numerator with canonical mass2 is priced by a two-token root; alpha=(3^(h−j)+1)/3^h, j<=2 because alpha>c>=2/27. Even if supplied actual active topology is larger, use O8 envelope for its companion, a safe superset. At canonical raw product<=258, d<=131. Enumerate complements b of odd mass1,3,5, units nonzero, with exact canonical-mass product/first-sum product cap §20. For each compatible menu, try h1..d−2 and j<=min(2,h), require alpha>=1−cap, direct u|a and v=a/u odd, strict, gcd=1; test exact residual canonical mass/value, sum and two rows. No factoring:
+```
+complements  divisor tests  strict quotient  cap/depth  first  second
+139672        5640128          94579           31203    27838   4884
+```
+Canonical screens 122 prior,2 equal,1 symmetric,4672 lattice failures,87 initially nonlattice. Refined overlap closes71 more by lattice contradiction. General arbitrary-support third row test excludes7 of remaining16. Nine final states:
+```
+h,k  u,v                first             second             s+t       lattice fail n,residual
+6,10 244,58805         243,243            240,240            237,237      4,10668159
+7,12 730,530711        729,729            726,726            723,723      5,52415397
+8,14 2188,4780781      2187,2187          2184,2184          2181,2181    6,5117501322
+5,17 82,127539359      81,1581282         75,6227436         69,10873590  4,8604548973
+6,19 244,1157498099    243,4743846        225,75959838        207,147175830 3,223852718529
+9,16 6562,43040159     6561,6561          6558,6558          6555,6555    5,255193539093
+6,21 244,10417247675   243,42928866       237,170831910       231,298734954 3,2386806942213
+10,18 19684,387400805  19683,19683        19680,19680        19677,19677   6,4649517072513
+7,23 730,94014215567   729,128786598      711,2061114804      693,3993443010 3,63848017475001
+```
+All mandatory s,2s,t,s+t positive and overlap subunit, so partition3+4. Small A has LSM negative: A_s=A_t=1, A0<1 and A_(s+t)<1, hence cannot be three-node antichain or chain+isolate by §80. Thus B is three vertices, degB<=3s+t (first nonmultiple t>s). For the four nonsymmetric pairs ratio h/k<1/2 contradicts degA>s+t. The other five have k=2h−2,h6..10,u+v=3^k, rho=h/k<=3/5. Chain plus isolated leaf or antichain with repeat s gives degB<=2s+t, too short. Remaining antichain with roots s,t,2s gives degA=rho(3s+t)>s+t, hence t<2s and degA<3s. Monoid generated by s,t, only possible endpoint above s+t and below3s is2t. Then at2t product receives beta*A_lead+B_t*A_t = (3^k−u)/3^k +3^h/3^k >1 since u=3^(h−1)+1<3^h. Contradiction. This fully closes canonical even mass2 without any price-factorization guard.
+
+### 4. Higher-even active census
+
+After removing canonical even mass2, feasible active allocations E3/O6,E4/O5,E5/O4,E6/O3,E7/O2. Use canonical mass cap menus §§23–24,26,27; exact product interval and complement mass. Low d<=52 factor a even with odd part<=3^52/2<certified 13-base threshold. Allocate even first and odd second, both nonunit; skip even mass2. Exact depth and cap/first/second rows:
+```
+complements  bins  cap/depth  sum  first  second
+198104       1994751 22016    20865 7498   2845
+```
+High d53..68 only E3/O6, E4/O5, E7/O2. E3 mass4 and O6 mass>=27 (cap<=30/81) forces even E3 at least 17/27, i.e. two thirds for its four canonical tokens. Enumerate (u=2*3^{h-1}+3^{h-i}+1), i>=2,h<=66. E4/O5 high state requires mass6 even4, mass17 odd5, hence even value >3/5. Use exact carry-free even4 shape F6 from §26 ((1/3+3^{-k}+3^{-r}(1+3^{-g})(1+3^{-l})), k<=4 or r2), depth<=51. E7/O2 requires even mass34 (cap19/27), O2>=8/27>7/27 forces first third, canonical depths(1,i,h), h<=51. Direct sparse pair reconstruction, last factor caps:
+```
+group     complements  divisor tests  strict quotient  residual cap  sum   first second
+E3/O6       2744          4641458         644             43          35    11     4
+E4/O5       1377         15664752         447             18          16     6     2
+E7/O2       1529          2025925        1172            158         141    34     7
+```
+Lists2145,11376,1325 states. All exact BigInt direct division, no high prime dependence.
+
+For combined 2858 second rows canonical screens: prior22, equal29, symmetric3, lattice2154, initially nonlattice650. Refined overlap forces502 more lattice failures, arbitrary third-row residual excludes100, leaving48. Apply §71 exact projected price with **smaller canonical mass factor tested first**, second restricted to remaining budget9−first price. All exact, no guard; memo rooted24154, forest23938, divisor-list20538. 33 reject,15 retain.
+
+### 5. Remaining geometries
+
+Normalize smaller depth first; the 15 profiles:
+```
+h,k   u,v                         first      second      overlap
+4,5   80,163                       27,27      18,18       9,9
+4,5   79,164                       27,27      18,18       9,9
+5,6   242,487                      81,81      54,54      27,27
+3,8   26,5131                       9,495      6,573      3,651
+5,6   241,488                      81,81      54,54      27,27
+4,7   55,2132                      27,27      26,26      25,25
+4,7   55,1988                      18,423      9,333      0,243
+3,8   14,5623                       9,603      6,645      3,687
+6,7   728,1459                    243,243    162,162     81,81
+4,10  80,46009                     27,4401    18,5121     9,5841
+5,9   163,19520                    81,81      80,80      79,79
+7,8   2186,4375                   729,729    486,486    243,243
+8,9   6560,13123                 2187,2187  1458,1458   729,729
+3,14  26,3740527                    5,936311   4,539998   3,143685
+3,32  26,641430065371735            1,616759678242109 2,520924712853722 3,425089747465335
+```
+All lattice recurrences have positive-cross failure (indices 3..9; no gap). The two symmetric (4,5) pairs are already impossible by §17.148. All four pairs with depths h,h+1 (h5,6,7,8, numerators as above) have LSM test u*overlap−3*first² negative on BOTH factors with all mandatory rows positive/subunit where required; thus §80 excludes either placement of the three-node factor (also covers the nonsymmetric shorter241 at depth5). For (26,5131),(14,5623),(80,46009) the A-side LSM sign is negative, so B must size3; ratio <=2/5 implies degA<s+t given degB<=3s+t. For (55,2132),(163,19520), ratio4/7 or5/9, same LSM signs; only three-root B with third weight2s can meet degA>s+t, forcing s<t<2s and degA<3s. Then degA=2t. Here A_t=1, and beta+B_t>1 (rows 2132/2187+27/729 and19520/19683+81/6561 respectively), contradiction. Every step uses exact mandatory row values.
+
+For missing-gap (55,1988), B-side LSM is negative, B has five positive slots, so A size3. As §81 it must be chain plus isolated root, chain labels s,t, isolate2s, degreeA=t+2s, monoid <s,t>. Lattice failure at4s implies some nonlattice cross at <=4s. Thus t/s=(n-i)/j>1 nonintegral with n<=4,j>=2,i>=0 integers; only3/2 or4/3. (At higher j or smaller numerator no >1 noninteger.) Normalize s,t=(2,3) or(3,4); degA=7 or10. Newton ratio k/h=7/4 gives noninteger degB in both cases, contradiction.
+
+For the last two profiles (26,3740527),(26,641430065371735), B-side LSM is negative, so A size3. First, second, t and s+t are distinct positive nonunit slots here; A antichain or chain+isolate, hence supports exactly
+```
+{0,s,t,2s,s+t,2s+t}, or
+{0,s,t,2s,3s,s+t,2s+t,3s+t}.
+```
+This follows from the same §80 three-node geometry: chain+isolate or repeated root s gives the first, antichain weights s,t,2s the second. Monoid generated by s,t. Lattice failure at n5 or3 requires a nonlattice cross at some integer <=n (otherwise the lattice recurrence up to n is forced). Both cross positions must be nonlattice, so t/s=(n'−i)/j>1 nonintegral, 2<=j<=n'<=n, i>=0. Thus at n5 possible ratios are3/2,4/3,5/2,5/3,5/4; at n3 only3/2. For each reduced integer s,t and each listed support shape test required B degree k/h times A degree, integer in refined lattice. Fix scaled F=3^h A, constant u, s,t coefficients3*firstA, 2s coefficient3*secondA, s+t coefficient3*overlapA, lead3^h. In the second shape only two entries (3s,2s+t) are unknown; enumerate all positive grid values3,6,...,3^h (here h3, so81 choices). Use exact inverse §17.165 mod3^(k+1):
+```
+G0=v, G_i=−u^(-1) sum_(j>0) F_j G_(i−j) mod3^(k+1)
+```
+least nonnegative, reject >3^k or nonmultiple3, absent monic at required degree, or nonunit exact product. Results:
+```
+u,v                  support/ratio systems   integer degrees   coefficient tests    failed
+26,3740527                     10                    2                82                82
+26,641430065371735              2                    1                81                81
+```
+All rejected by exact inverse bounds or degree/product checks. E.g. ratio3/2, second shape, unknown scaled entries3,3, first profile forces G6=11169489>3^14; second forces G6=5091868151508423>3^32. This is finite symbolic support completion, not a complexity check at those numeric arguments.
+
+**Frontier.** All fourteen-zero L5 modes now closed at positive rank six. Combined with §28 and complete triple exclusion §26, the only remaining rank20 equality branches are binary outer lengths **2,3,4**. Global necessary D>=20 unchanged. The canonical-mass convolution envelope and finite three-side inverse test are reusable independently of this frontier.
