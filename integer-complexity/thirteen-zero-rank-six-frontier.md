@@ -2492,7 +2492,7 @@ Both have empty alternate L(R-6xy) and positive-cross lattice contradiction (the
 
 ### Refined finite prepass for active budget12
 
-Pure L2 already excluded by §17.141, so both factors strict subunit, odd reduced nonunit numerators, coprime, depth h,k>=2, d=h+k>=4. As before a=3^d-3^(d-j)-1, c=a/3^d, 1<=j<=d. Both factors strictly exceed c>=2/3-3^-d. Grid spacing and odd parity imply **both strictly exceed2/3**: below2/3 the h-grid value is <=2/3-3^-h<c; equality2/3 has even reduced numerator and is impossible. Maximal active allocations are (2,10),(3,9),(4,8),(5,7),(6,6). Every smaller side cap is <=79/81, so j>=4 impossible (c>=79/81). Apply §36 recursive child-partition/carry envelopes at budgets through7, then the same recurrence at O8/E8,O9/E9,O10, intersecting known §29 prior caps for O8,E8,E9 and using all refined smaller canonical menus. All exact lists are stored in L2 certificate data. Keep only each individual cap>2/3; for exact canonical mass menu (M,A),(N,B) require 2d-1<=MN, c<=AB,c<A,c<B. The resulting raw-depth maximum from compatible caps is200. Explicit exact prepass of every d4..200, j1..3 yields:
+Pure L2 already excluded by §17.141, so both factors strict subunit, odd reduced nonunit numerators, coprime, depth h,k>=2, d=h+k>=4. As before a=3^d-3^(d-j)-1, c=a/3^d, 1<=j<=d. Both factors strictly exceed c>=2/3-3^-d. Grid spacing and odd parity imply **both strictly exceed2/3**: below2/3 the h-grid value is <=2/3-3^-h<c; equality2/3 has even reduced numerator and is impossible. Maximal active allocations are (2,10),(3,9),(4,8),(5,7),(6,6). For the first four allocations the smaller side cap is <=79/81, so j>=4 is impossible (c>=79/81 and each factor strictly exceeds c). The exceptional (6,6) allocation instead has each cap 2173/2187 by state §33. If d>=8 and j>=4, its product is <=(2173/2187)^2 < 1−3^-4−3^-8 <= c, impossible. If d<=7, at least one depth is <=3 so that strict odd factor is <=25/27<c. Thus j>=4 is impossible also in (6,6). (Explicit cap correction verified in §47.) Apply §36 recursive child-partition/carry envelopes at budgets through7, then the same recurrence at O8/E8,O9/E9,O10, intersecting known §29 prior caps for O8,E8,E9 and using all refined smaller canonical menus. All exact lists are stored in L2 certificate data. Keep only each individual cap>2/3; for exact canonical mass menu (M,A),(N,B) require 2d-1<=MN, c<=AB,c<A,c<B. The resulting raw-depth maximum from compatible caps is200. Explicit exact prepass of every d4..200, j1..3 yields:
 ```
 group        complement visits     high d>=52 visits    largest d    largest j
 O2/O10              194                    146              197           1
@@ -2879,3 +2879,69 @@ a=174230, x=(1,1,4,107), R=3^(d-1)=177147.
 At the next exponent 2s the positive cross contributions already exceed one: sum_(i<j) (a/(u_i u_j))*x_i*x_j=60314, so the scaled residual for the second row R-3*60314=-3795<0. This rejects it independent of lattice gaps or forest geometry.
 
 Together with §45, every arity-four mode at z<=14 is impossible, independent of positive rank. At (14,7), r=8, §64 excludes binomial children and hence arity>=5. Triple arity is independently excluded by §§17–26. **The (14,7) equality allocation is now exclusively binary and dimension one**, with eight positive vertices. The (15,6) allocation has seven positive vertices and only binary/triple can occur. Global D>=21 unchanged. No intrinsic lower bound without canonical extraction assumptions.
+
+## 47. Complete fourteen-zero positive-rank-seven exclusion by a three/four-side projective atlas (1 January 2027 UTC)
+
+**Literature synthesis / existing-idea audit at `6ef66fe4444243f1015b243f22f22bb2b43f2325` and replay `71ed89f7f73bedae7983439bba93fb7fcc859e55`.** Checked THEORY.md, both topical indexes, §§1–46 here, saturated forest §§59–64,71–73,80–89 and the state/feasibility packet. Sections27–39 close scalar lanes at positive rank6 but their last 33 rank-dependent profile tests require a new eight-positive-vertex atlas. Sections41–43 provide the exact projective event kernel; we reuse it rather than duplicate. For the geometric method, [Zaslavsky, Arrangements of hyperplanes: matroids and graphs](https://people.math.binghamton.edu/zaslav/Tpapers/ahmg.seconf1979.pdf) treats face stratifications of hyperplane arrangements. Here the event comparisons are generated adaptively by the exact coefficient recurrence, not assumed to be a fixed finite arrangement in advance; exact event ordering and the opposing support bound give the needed finite termination. The [byte-pinned replay](../code/rank21-fourteen-zero-binary-replay.cjs), blob `9c72e160f1b1e0b6fcb2f37938cc0c3b915dea2a`, imports the same projective kernel and integer helpers as §§41–43. No fixed numerical endpoint.
+
+### Explicit L2 cap correction and retained validity
+
+The earlier text of §39 said every smaller-side cap is <=79/81; this is true for (2,10),(3,9),(4,8),(5,7), not (6,6). Correct the canonical statement in place as follows. The sharp O6 cap is2173/2187 (state §33). For j>=4 in a=3^d-3^(d-j)-1, c>=79/81. If d<=7 one denominator depth is<=3, hence its odd strict constant <=25/27<c. If d>=8,
+```
+(2173/2187)^2 = 4721929/4782969 < 6479/6561 = 1−3^-4−3^-8 <= c .
+```
+The difference after cross multiplication is8279982. Thus no additional j>=4 state exists, without new factoring or shape assumptions. The L2 prepass and certificates are unaffected. This repairs a real cap misstatement, not an extra assumption about the rank.
+
+### Exact three/four-side completion with a prefix constraint
+
+At (z,d_+)=(14,7), dimension>=2 is excluded by §44 and higher arity by §§17–26,45–46. Thus the remaining exposed component has r=8 positive vertices and two factors. A binomial factor is directly replaceable by §64 since z>=r. Retained scalar profiles have positive first and second entries on both sides, a positive first-nonmultiple t and a specified overlap s+t. Each factor needs at least three positive vertices because s,2s,t and separate monic endpoint (or positive s+t and monic endpoint) are mandatory. It suffices to test either factor having three or four vertices, with opposing bound 8−n. Include all four unlabelled three-vertex forests and all nine four-vertex forests. For every selected side enumerate its raw nonempty ideals S,X,T of weights s,2s,t, where S is a singleton root, and if its overlap coefficient is positive enumerate G of weight s+t. Normalize s=1. The two equations for S,X are independent (a nonzero binary indicator cannot be twice another). There are at most two free parameters on four vertices. If gap is zero, do not choose G; the weight s+t is still an obligatory event because both factors contain s,t and thus the positive cross at s+t exists. In both cases enforce both sides' exact given coefficients at t and s+t. Distinct positive exponent weights on raw ideals are generated by positive vertex weights, via the same exact linear system method as §41.
+
+If the forced lattice recurrence first fails at a positive-cross index j*, necessarily 1<t<=j*/2: the only way to repair a lattice row by a nonlattice cross requires two nonlattice summands, each >=t. Enumerate every open integer band (i,i+1) meeting that interval, including the upper endpoint if nonintegral. Before t enforce that every occupied or cross event is at an integer position 1..i. This is a necessary first-nonmultiple condition, not a common-monoid restriction after t. For every region use the exact homogeneous polygon method of §41, allowing all equality branches and strict inequalities. The lazy raw-ideal event queue generates all collected A positions, the homothetic monic B endpoint and all A+B positive cross positions recovered via unique coefficient rows. Group equality events before summing distinct collected A/B pairs. Exact cap on B positive positions is 2^(8−n)−1, the raw-ideal maximum; exceeding it is a valid rejection, not a computational cutoff. The region-count guard is separate and no guard fired. Unlike earlier rank6-only arguments, the opposing side may have five positive vertices when n=3.
+
+### Complete residual inventories and exact replay
+
+For L>=7 reuse the rank-independent parts of §27. Its six h4,k5 symmetric rows are excluded by canonical §17.148; its renewal row is binomial, and L>=8 all close independently. Replay the three L7 nonsymmetric profiles. L6 pure and all scalar exclusions of §28 are rank-independent; replay its two missing-gap residuals. L5 pure is closed independently in §29, and nine even-mass2 residuals plus fifteen higher-even profiles form the full remaining list. Two h4,k5 symmetric rows are excluded by §17.148; the three true symmetric h>=5 rows (242,487),(728,1459),(2186,4375) and true symmetric (6560,13123) require >=5 nodes on both sides by §14, impossible at r8. (241,488) is not that exact symmetric family and is replayed. The 18 remaining L5 entries are all included, including those already proved side-specifically in §16.
+
+For L4 pure §71 is rank-independent; §30 leaves five small-mass profiles, §32 two mass5 profiles, all replayed, and the rest §§31–34 are purely scalar/price contradictions. L3 pure and even mass2 §35 rank-independent, plus odd mass3 symmetric rows h4..28 excluded by §17.148/§14 (the exact true-symmetric profile requires >=5 per side); two remaining missing-gap profiles and the sole low-depth (80,7017153607) from §36 are replayed. Other §§35–38 cases are rank-independent coefficient-row/price/certified factor exclusions. L2 §39 (with corrected cap above) is rank-independent. Hence no residual omitted on the basis of a rank6-only geometric argument.
+
+The table reports initial distinct feasible systems, exact explored regions and event steps, in the two orientations; all 33 profiles have zero survivors and zero truncations:
+```
+2,241 : 109/109 ; 1262/1392 ; 7654/6781
+28,673 : 109/109 ; 835/793 ; 4775/3944
+121,650 : 109/109 ; 774/1113 ; 4289/6037
+7,13631 : 98/109 ; 1268/708 ; 7203/2523
+7,50497 : 98/109 ; 1268/613 ; 7203/2342
+244,58805 : 109/109 ; 1314/1460 ; 8326/7468
+730,530711 : 284/284 ; 1817/2505 ; 10575/12006
+2188,4780781 : 284/284 ; 1861/2483 ; 11040/11646
+82,127539359 : 109/109 ; 1262/858 ; 7654/2997
+244,1157498099 : 109/109 ; 829/646 ; 4765/2079
+6562,43040159 : 284/284 ; 1817/2498 ; 10680/12069
+244,10417247675 : 109/109 ; 829/609 ; 4745/1986
+19684,387400805 : 284/284 ; 1851/2643 ; 11032/12612
+730,94014215567 : 109/109 ; 829/622 ; 4765/1999
+26,5131 : 284/284 ; 1739/1792 ; 9839/6137
+241,488 : 523/523 ; 2379/3150 ; 12768/17117
+55,2132 : 109/109 ; 1324/1690 ; 8334/8504
+55,1988 : 98/109 ; 1242/1560 ; 6985/7378
+14,5623 : 284/284 ; 1761/1889 ; 9993/6373
+80,46009 : 284/284 ; 1763/1586 ; 9967/5690
+163,19520 : 284/284 ; 1817/2518 ; 10627/12071
+26,3740527 : 284/284 ; 1743/1320 ; 9958/4046
+26,641430065371735 : 109/109 ; 834/451 ; 4766/1451
+19,6215 : 284/284 ; 1723/1708 ; 9616/5641
+7,26897975173 : 243/284 ; 1865/1090 ; 9466/3528
+7,6536169020075 : 98/109 ; 1268/593 ; 7203/2294
+7,4764908884860707 : 243/284 ; 1962/1090 ; 10405/3528
+7,385957270497089201 : 243/284 ; 1962/1100 ; 10405/3588
+25,4400069 : 109/109 ; 835/519 ; 4775/1693
+199,138869 : 109/109 ; 1250/1270 ; 7662/5464
+7,14294727171141836 : 243/284 ; 1865/1100 ; 9466/3588
+7,4037253028386652403702627036 : 98/109 ; 1268/593 ; 7203/2294
+80,7017153607 : 109/109 ; 1260/635 ; 7722/2364
+```
+Totals L7/L6: 1068 initial,10026 regions,52751 steps. L5: 7891 initial,57291 regions,290448 steps. L4/L3: 3744 initial,24956 regions,117905 steps. Grand total12703 initial systems, **92273 exact regions and461104 coefficient-event steps**. These are exact structural searches over arbitrary admissible positive weights within the declared model, not an exponent sample or a presumed opponent geometry. Every rejection is a necessary equation, support, prefix or endpoint contradiction. Replay checks the entire expected result including every reason count.
+
+### Rank consequence
+
+All one-dimensional binary possibilities at (14,7) are now eliminated; dimension>=2 and all higher arities were eliminated previously. Therefore **(14,7) is completely closed**. At total actual collision rank21 the only remaining allocation is (15,6), with seven positive vertices and binary/triple dimension-one possibilities by §63–64. Necessary global D>=21 still holds; proving D>=22 requires that last allocation. No unrestricted intrinsic complexity claim.
