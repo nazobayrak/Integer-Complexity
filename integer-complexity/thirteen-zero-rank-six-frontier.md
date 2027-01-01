@@ -4243,3 +4243,31 @@ h25                2435      4502          15821             2067            8
 All six have zero surviving or truncated regions. There are 81,022 distinguished-mask visits per symmetric profile, 9,410 per diagonal profile and 8,244 for (76,163). No opposing-support cardinality rejection occurred (each maximum is below 31), so an opponent with six or more vertices is covered without any support-bound assumption. Each rejection is through the necessary exact coefficient, support, prefix or endpoint constraints.
 
 Consequently all six profiles are impossible at (12,10); the sole remaining binary one-dimensional nonbinomial row there is (19,224), with five vertices on the larger side and six on the smaller. Its larger-side LSM comparison is positive, so the shared-root proof cannot be transferred; a generic three-parameter exact geometry is being investigated and no partial computation is counted as exclusion. Together with §§99–100, D=22 is reduced to this single row at (12,10) plus (15,7),(16,6). The verified global bound remains D>=22 for the stated normalized reciprocal-witness model, not unrestricted intrinsic complexity.
+
+
+## 102. Exact equivalence reduction of fifteen-zero binary rank-seven geometry (1 January 2027 UTC)
+
+**Swarm / existing-idea and proof-overlap audit.** Full roster checked:762 accessible records in16 pages,20 project threads (19 ordinary and one Work), zero supported sends. Independently checked THEORY.md, both topical indexes, §§47,67–92,97,101 here, saturated forest §§60–64 and all eight scalar residual/replay sources pinned in [the new atlas adapter](../code/rank22-z15-binary-atlas.cjs), blob `55ac4a67cfe223c5430e6f11bb1eb5738a0ea168`, commit `760517cc90e16495620e920a51d0d0bd666c0996`. This is a strict consolidation and extension of prior exact scalar inventories, not a new scalar enumeration and not a claim that the new atlas is complete.
+
+For the **one-dimensional binary** branch at (z,d_+)=(15,7), total positive vertices r=8. The complete scalar exclusions at z<=15 in §§67–92 retain exactly the prior geometrically resolved rows, binomial replacements (still valid since z>=r) and rank-independent failures. No new scalar role-budget is allowed merely by increasing positive rank. Extract the actual potentially nonlattice rows from their checked expected outputs:
+```
+pure §67                              3
+active L7 §69                        43
+L6 §70                               24
+L5 four groups §71                  116
+L5 two groups §72                    19
+L5 final group §74                   18
+L4 §78                               33
+L3 small mass §81                    38
+L3 low residual §82                   7
+total                               301
+```
+For all active rows, both factors have mandatory positive s,2s,t with t/s nonintegral, so each has at least three raw positive vertices. The original complete three-side checks have maximum opposing support at most7 throughout the eight exact expected replays (at most6 in all but §§69,71). In particular no case ever reached the 15-slot opposing support cutoff, which would record a maximum of16. Thus all those old three-side eliminations were already independent of the opponent count and apply also to 3+5. This deduction uses the recorded actual maximum, not just an assumed absence of cap rejections. Only 4+4 needs new traversal for active rows; for the three pure profiles the new adapter conservatively traverses both three/four-side orientations.
+
+The §47 atlas has no dependency on the outer length L once the geometry key
+```
+(n; h,k; u,v; first row; second row; overlap row)
+```
+is fixed; n gives the first positive-cross lattice failure and bounds t/s by n/2. Exact equality of this key is an equivalence of its necessary geometry systems, even when a scalar pair occurs at two different outer budgets. Deduplicate301 entries to265 distinct keys; 31 exactly match the complete prior rank-seven §47 atlas (same total r=8, so its opponent cap is still valid). The remaining **234** new keys are all that require new checks for the one-dimensional binary branch. For active 4+4 it suffices to test a single selected four-side orientation, using the positive overlap side where available. The old §47 exact projective kernel enumerates all nine four-node forests and all necessary distinguished raw ideals; §97 resumes via matched event-prefix snapshots rather than restarting.
+
+Matched new first-row control (L7,h5,k6,u28,v701):506 initial four-side systems,2356 exact regions,1850 alternative branches, maximum opposing support12; identical rejection counts (A support1538, prefix583, empty row29, A top206) with restart and persistent engines; event steps12669→6009, zero survival or truncation. The independent extraction/cap audit and this control are complete. The other new key traversals are underway; no unfinished check constitutes an exclusion. Higher-dimensional binary and four-factor arity also remain to be checked at (15,7). D>=22 remains the global proved bound in the normalized reciprocal witness model, not unrestricted intrinsic complexity.
