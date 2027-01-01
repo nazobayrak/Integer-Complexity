@@ -45,6 +45,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Strict-gap unit-first and small-primitive closure (§139)](integer-complexity/thirteen-zero-rank-six-frontier.md#139-strict-gap-integer-ratio-necessity-complete-unit-first-exclusion-and-small-primitive-subunit-closure-1-january-2027-utc): all unit-first 2+6 cases and all subunit E≤10 excluded; remaining strict subunit E≥11, J=2,5,8,11.
 
+[Weighted monoid price-ball ceiling (§140)](integer-complexity/thirteen-zero-rank-six-frontier.md#140-exact-weighted-monoid-support-ceiling-and-rank-seven-ratio-dichotomy-1-january-2027-utc): exact support upper count; J=2 requires d=1 and E>7s; J=5 requires d=1 or h=2,q=1.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |

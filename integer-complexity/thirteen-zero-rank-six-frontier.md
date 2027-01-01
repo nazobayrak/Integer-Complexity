@@ -6019,3 +6019,37 @@ Out-of-range terms are zero. The exponent of 3 in the middle term is nonnegative
 Combining §§138–139, the dimension-one rank-seven binary 2+6 shape can remain only with a **strict positive Newton gap, subunit first coefficient, primitive E>=11, integer degree ratio J in {2,5,8,11}**. Indeed J≡2 mod3 and J<=23, and the forced-binomial count is monotone in E,J; already E=11,J=14 gives64 positions>48, so all J>=14 with E>=11 are excluded. Other rank-seven shapes and higher positive-rank allocations remain. The new numerator-uniqueness and staggered-recurrence theorems are general within the prescribed normalized prime model. Global D>=23 and d_+>=7 unchanged. No numerical fixed-exponent or unrestricted intrinsic complexity assertion.
 
 **Replay:** all four exact count blocks are asserted, including full unit inverse census, small-primitive predecessor geometry, thin-gap depth-sentinel lifting and rational-root-bounded small-q lifting. No guarded branch is treated as closed.
+
+
+## 140. Exact weighted monoid support ceiling and rank-seven ratio dichotomy (1 January 2027 UTC)
+
+**Swarm / cross-lane synthesis and audit at b9418710aa1f1bda670775c5ecce0caa54653c06.** Inspected all762 active threads across16 pages (19 ordinary project chats, one Work, zero supported sends). Checked THEORY.md, both indexes, saturated forest §§53,61–65, canonical asymptotic §§17.152–165,168, literal §§124–139, state §§63,66–67 and the strict-gap two-six replay. Prior §17.165 establishes the shared weighted support semigroup; §§136–137 derive the forced lower count from signed shortest words; §139 closes unit-first and E<=10 cases. Strict extension: exact *upper* cardinality of a weighted monoid ball under strict Newton gap, plus depth/ratio restrictions which complement the earlier forced lower counts. [Exact replay](../code/weighted-trinomial-monoid-ceiling-replay.cjs). No fixed target.
+
+### Exact weighted monoid ball
+
+Under the strict-gap trinomial hypotheses of §137, normalize gcd(s,e) to1 and use E=e, s, delta=E−s, scaled generator prices ell=v_p(F_s),h=v_p(F_E), with d=ell E−h s>0. By the same unique shortest-pair argument, every monoid element has unique minimal-price representation l*s+j*E with j>=0 and 0<=l<E. Other representations add E copies of s and subtract s copies of E, increasing price by d. Consequently for any nonnegative integer price budget K,
+
+    C(K)=#{y: W(y)<=K}
+        = sum_(l=0)^min(E−1,floor(K/ell)) (1+floor((K−ell*l)/h)).
+
+This counts distinct values exactly, not raw decompositions; it is a floor sum of primitive Apéry presentations. Equivalently sum over j=0..floor(K/h) of 1+min(E−1,floor((K−hj)/ell)). For the B factor, all occupied positive y have W(y)<=v_p(G_y)<=k by the prior common weighted closure. Thus |supp B|<=C(k). Every occupied almost-unit H output label is a sum of one A and one B label; W is subadditive, so W(y)<=h+k independently of scalar choices. Therefore |supp H|<=C(h+k). This is a necessary support bound even if all positive residues at some allowed positions cancel; no fullness of the ball is assumed. This is the missing upper counterpart to the earlier signed forced-support lower bound.
+
+With integer degree ratio J=k/h (necessary in strict gap by §139) and rho=ell/h, dropping the cap l<E gives a particularly simple upper relaxation:
+
+    C(h*K0)<=K0+1+sum_(j=1)^K0 floor(j/rho)    (integer K0>=0).
+
+For B use K0=J, for H use K0=J+1. If H cap is <=44, canonical Universal44 replaces the component at any supplied budget. This bound is geometric/prime-valuation, not an intrinsic integer complexity estimate without that replacement.
+
+### Consequence for the four remaining rank-seven 2+6 ratios
+
+By §139 the univariate strict subunit lane has primitive E>=11 and J=2,5,8,11. Write q=h−ell>=1, and x=w/3^q with 3-unit w. The congruence from §137 says
+
+    (J+1)w = 3^q mod 3^min(d,h).
+
+For J=2, K0=3. If rho>1/7, then floor(j/rho)<=7j−1 for j=1,2,3, giving the output cap <=4+39=43. Thus a genuine residual requires ell/h<=1/7, so h>=7, q>=6 and s/E<ell/h<=1/7. Now (3w−3^q) has exact valuation1 for q>=2. Since h>1, the degree-ratio congruence forces **d=1**. This entire J=2 branch has strict gap1, h>=7 and E>7s. No small-q or large-gap regime is left.
+
+For J=5, K0=6. If rho>1/2 then floor(j/rho)<=2j−1 and output cap<=7+36=43. Thus ell/h<=1/2; q>=h/2, so any q<=2 gives h<=4. For q>=2 the integer difference 6w−3^q has valuation1, because 2w−3^(q−1) is a 3-unit. Since h>q, this forces d=1. The q=1 possibilities are h=2 by the support bound; these have only the two x choices1/3,2/3 and finite alpha numerators. Therefore the J=5 branch is either thin gap1 or h=2, q=1; in the q=2 cases already d=1. This is stronger than the earlier q<=2 or d<=2 dichotomy.
+
+At J=8,11 the price-ball bound without the l cap need not force rho<1; continue using the exact capped count and earlier ratio residue. In all four ratios it is safe to impose both the forced signed strip support of §§136–137 and this upper ball count before any geometry enumeration. No new unconditional 2+6 closure or total D>=24 assertion is made. Global D>=23 and d_+>=7 unchanged.
+
+**Exact controls.**16,380 small strict-gap weighted monoids (220,497 distinct ball positions) match independent min-price enumeration and the Apéry formula.125,250 rational rho checks through denominator500 verify the two cutoff inequalities (107,571 J2 rejects and62,750 J5 rejects in the respective strict regimes). The cutoff and counting proofs are exact at arbitrary depths; finite counts are independent controls, not target exponent tests.
