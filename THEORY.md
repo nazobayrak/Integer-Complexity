@@ -25,6 +25,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [First-gap valuation and uniform nonrenewal (§125)](integer-complexity/thirteen-zero-rank-six-frontier.md#125-exact-valuation-bound-for-the-first-gap-and-uniform-nonrenewal-of-a-terminal-binomial-prefix-1-january-2027-utc) gives depth/numerator prefix ceilings and removes every terminal binomial-prefix restart in odd prime radix.
 [Mirror-atom binary shape exclusion (§126)](integer-complexity/thirteen-zero-rank-six-frontier.md#126-mirror-atom-terminal-equality-and-binary-block-capacities-remove-five-forest-tuples-1-january-2027-utc) removes five of sixteen binary shape tuples (eleven left); also removes the isolated-atom mode of anti2+fork3/two isolates. D≥22 unchanged.
 [Unit-component stripping and binary saturation (§127)](integer-complexity/thirteen-zero-rank-six-frontier.md#127-canonical-unit-component-stripping-closes-three-further-binary-forest-tuples-1-january-2027-utc) removes three more entire tuples, leaving eight (two 2+5, six 3+4). Global D≥22 unchanged.
+[Reflected atom mass reserve and star capacity (§128)](integer-complexity/thirteen-zero-rank-six-frontier.md#128-reflected-atom-mass-reserve-and-complete-antichain3--rooted-four-star-exclusion-1-january-2027-utc) removes anti3/rooted four-star, leaving seven binary tuples; D≥22 unchanged.
 
 | Question | Start with |
 |---|---|
