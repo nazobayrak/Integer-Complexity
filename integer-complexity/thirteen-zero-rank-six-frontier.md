@@ -2484,3 +2484,66 @@ h,k   u,v                           first                            second
 Both have empty alternate L(R-6xy) and positive-cross lattice contradiction (the first duplicates the §37 E4 branch). No gap/truncated states. Therefore all high E5/O6 and E6/O5 modes are excluded.
 
 **Frontier.** All L3 pure and active binary modes at fourteen zeros, positive collision rank six, are now excluded by §§35–38. All triples and higher arities already excluded, and all binary L>=4 closed. **Only binary L=2 remains at actual D=20, with (z,d_+)=(14,6).** Necessary global bound D>=20 unchanged; closing that last branch would prove D>=21 in the normalized reciprocal witness model. No unrestricted intrinsic complexity lower bound is asserted.
+
+
+## 39. Complete fourteen-zero L2 exclusion and global collision-rank twenty-one (1 January 2027 UTC)
+
+**Literal-one synthesis / existing-idea audit at `9cc46be34dfd02a7c054b0dd124945c40913a69d`.** Checked THEORY.md, both topical indexes, §§1–38 here, saturated forest §§63–64,71–73,80–83,85–89, state/feasibility §§32–36, canonical prior §17.141 and the independently checked [L2 certificate data](../code/rank20-l2-factor-certificates.json), with upstream [L3 factor certificates](../code/rank20-l3-high-factor-certificates.json). Section12 closes thirteen zeros at L2, §38 closes all L3 at fourteen zeros. The strict extension finishes the last actual-rank20 branch. The new normalized O5 high-mass scalar theorem below also removes the single residual whose factorization was incomplete. No fixed numerical target or unrestricted integer-complexity equality.
+
+### Refined finite prepass for active budget12
+
+Pure L2 already excluded by §17.141, so both factors strict subunit, odd reduced nonunit numerators, coprime, depth h,k>=2, d=h+k>=4. As before a=3^d-3^(d-j)-1, c=a/3^d, 1<=j<=d. Both factors strictly exceed c>=2/3-3^-d. Grid spacing and odd parity imply **both strictly exceed2/3**: below2/3 the h-grid value is <=2/3-3^-h<c; equality2/3 has even reduced numerator and is impossible. Maximal active allocations are (2,10),(3,9),(4,8),(5,7),(6,6). Every smaller side cap is <=79/81, so j>=4 impossible (c>=79/81). Apply §36 recursive child-partition/carry envelopes at budgets through7, then the same recurrence at O8/E8,O9/E9,O10, intersecting known §29 prior caps for O8,E8,E9 and using all refined smaller canonical menus. All exact lists are stored in L2 certificate data. Keep only each individual cap>2/3; for exact canonical mass menu (M,A),(N,B) require 2d-1<=MN, c<=AB,c<A,c<B. The resulting raw-depth maximum from compatible caps is200. Explicit exact prepass of every d4..200, j1..3 yields:
+```
+group        complement visits     high d>=52 visits    largest d    largest j
+O2/O10              194                    146              197           1
+O3/O9                98                     50              101           1
+O4/O8               175                     79               93           2
+O5/O7               211                     67               86           3
+O6/O6               185                     41               72           3
+```
+Unique union343 (144 low,199 high). Conservative upper caps need not be realized.
+
+### Complete canonical mass3 and mass5 families
+
+If either factor has canonical mass3 and alpha>2/3, its depth word is (1,1,h), u=2*3^(h-1)+1, h>=2; cap7/9, so j1. Opposing odd budget<=10; the full O10 table is a safe upper envelope even for dominated smaller budgets. All d<=197 by exact prepass. Test all h2..d-2,d4..197, checked divisibility and exact cap, canonical product mass, both constants>c, first-sum and coefficient rows.
+```
+inputs18915; divisible45; strict coprime quotient39; cap/sum27; first14; second5.
+```
+Odd canonical mass5 at alpha>2/3 requires at least size4 (O3 mass5 cap17/27), so companion budget<=8. Greedy mass5 cap25/27; two first thirds required, hence depths(1,1,i,l,h),2<=i<=l<=h. j1 or2 only. Compatible mass product and cap prepass (O4/O8, using canonical mass5) gives d<=93 and h<=74, since k>=(m+1)/2, m>=ceil((2d-1)/5). Enumerate and deduplicate valid five-token u,h. Anchored congruence
+```
+u | 3^(d-j)(3^j-1)-1
+iff gcd(u,3^j-1)=1 and 3^(d-j) ≡ (3^j-1)^(-1) mod u.
+```
+This extends §37's order-indexed test to arbitrary two-token complement positions, using a complete power-residue orbit table at each u. Exact results:
+```
+selected67452; inverse-residue lookups134904; depth/divisor matches55;
+strict coprime quotient31; cap/sum16; first8; second4.
+```
+Both groups combined have nine second rows (including exchanged duplicate (7,23));2 prior small cases,4 empty-alternate lattice failures,3 initially nonlattice. All three forced to lattice by §8 refined overlap and all fail at positive-cross residual. No gaps or truncations. Thus every canonical mass3 or5 factor excluded, regardless of its supplied active topology.
+
+### Remaining factor census and a new O5 scalar carry obstruction
+
+After excluding mass<=5, all remaining prepass types belong to O5/O7 or O6/O6, with 211 distinct complements (67 high). Complete exact factorization achieved for210. Verified split products and prime factors using the same independently replayed Sorenson–Webster threshold and Pocklington certificates as §38: 17 additional large prime certificates, upstream 102 available, full independent replay verified477 distinct primes/dependencies actually used. All complete factors, source pins and certificates in the L2 JSON. Enumerate coprime indivisible prime-power bins, both type orientations, exact mass/value/depth, both constants>c and first-sum. At most one excess depth as before (in fact no excess under >2/3).
+```
+certified complements210; nonunit sorted allocations1402; cap/depth4;
+first-sum4; first1; second0.
+```
+One complement a=32846406536521316292462935601418510577 at d79,j1 remained incompletely factored after bounded attempts. It satisfies only canonical masses (O5=9,O7=19) in the residual prepass. It is **not** rejected on that factorization outcome. The following independent structural lemma excludes it.
+
+**Lemma (odd five-budget high mass).** Every strict subunit normalized ternary reciprocal constant with at most five active zeros, canonical odd mass M>=9, has value strictly below2/3.
+
+Proof: the parity-conditioned child partitions through five active zeros (state §§32–33, this packet §23) give possible actual odd raw masses T>=9 as9,11,13,17. Unit subtrees may be collapsed first; if retained as raw expansions their carries still count. An unused pure reciprocal exit is a scale, unable to increase value. For T9, M>=9 forces carry-free. A unary active child could have raw8 only if an even size<=4 child had raw8, impossible by its raw cap6. Thus the root product has at least two nonunit child factors (or supplied raw factors of minimum fractional depth1), so every product token starts at depth>=2. Without carries the finite canonical product is strictly below1/3. Its primitive is at most1/3, giving total<2/3.
+
+For T11, only child partition(3,1) can reach raw11: a raw-five odd3 fork times a two-token singleton (other partitions with larger raw counts cannot have exactly11 except a three-token child reduction giving the already listed partition; raw counts from partition(2,1,1) are 1+3*2*2=13 or smaller after collapse, and four singletons 17 or smaller than11). With M>=9 the entire representation has at most one carry. The raw product has min depth>=2; its raw leading multiplicity at depth2 is at most2, since the odd-three fork has at most its single outer primitive at depth1 (its two-singleton product has min depth2), and the singleton has at most two at depth1. A product token at canonical depth1 would need a carry at depth2, which requires either raw multiplicity>=3 or an incoming carry in addition to that carry. Neither is possible with at most one carry. Thus again no product digit at depth1; finite value<1/3 and total<2/3. This does not assume the high-mass canonical word was carry-free.
+
+For T13, the root product is (2,1,1), raw min depth3; M>=9 allows at most2 carries, whereas one depth1 token costs (3^(3-1)-1)/2=4 (state §35). For T17, raw min depth4, M>=9 allows at most4 carries, whereas a depth1 token costs13. Both cases yield no canonical product digit at depth1 and product<1/3. Adding outer primitive gives<2/3. This completes all raw shapes and proves the lemma. The structural use of actual raw leading multiplicity in the T11 case is stronger than the previous O5 canonical mass9 upper cap183/243, and also strengthens mass11. This is a normalized reciprocal scalar statement at declared active price, with transfer only under the stated grammar.
+
+At the lone d79 complement the O5 factor would have M9, contradicting the strict >2/3 grid requirement by the lemma. Thus all211 residual complements are closed; no uncertified composite or guard is counted as a negative division result.
+
+### Global actual collision-rank theorem
+
+The canonical extraction hypotheses of saturated forest §§39–60 give D=z+d_+ with z>=11,d_+>=6. Prior §12 proves D>=20. At D=20, allocations (11,9),(12,8),(13,7),(14,6) exhaust possibilities. The eleven-zero lane is excluded for every positive rank by §13; (12,8) by §15 exact one-sided support completion; (13,7) by §16. At (14,6), §63 removes Newton dimension>=2 and §64 restricts remaining exposed tuples to binary/triple. Sections17–26 close all triple branches; §§27–29 all binary L>=5; §§30–34 all binary L4; §§35–38 all binary L3; and the present section closes binary L2 completely. Consequently
+```
+D >= 21
+```
+for genuinely improving fractional normalized ternary reciprocal witnesses subject to the established canonical extraction and actual collision hypotheses. The next possible allocations are (12,9),(13,8),(14,7),(15,6), since z=11 excluded; none is implicitly solved. This is a general structural bound, not an unrestricted intrinsic integer-complexity lower bound or a proof of the original dyadic conjecture. All historical certificates remain intact; no fixed-target numerical search was conducted.
