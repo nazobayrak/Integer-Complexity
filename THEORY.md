@@ -132,6 +132,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Essential off-edge terminal and mixed transfer (§211)](integer-complexity/rank-seven-frontier-continuation.md#211-terminal-obstruction-for-a-fraction-essential-off-the-sole-generator-edge-2-january-2027-utc): square-digit exclusion of 14/27 dominated one-line patterns; both prior families replaced or closed; 4,244 obligations, checkpoint211 active.
 [J8 primitive terminal and finite ray reduction (§212)](integer-complexity/rank-seven-frontier-continuation.md#212-ternary-j8l1-strict-corridor-reduction-to-three-scalar-rays-2-january-2027-utc): all high q≥17 and other small-depth corridors excluded; only three finite rays and prefix disjunction remain.
 
+[Primitive essential off-edge terminal windows (§213)](integer-complexity/rank-seven-frontier-continuation.md#213-primitive-essential-off-edge-terminal-windows-2-january-2027-utc): all shifted terminals vanish; E3,D2,F5 base δ excluded by an earlier digit even though the final digits vanish; geometry transfer pending.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |

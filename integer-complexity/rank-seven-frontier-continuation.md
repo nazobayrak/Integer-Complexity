@@ -2289,3 +2289,28 @@ The three remaining exact rays have the following necessary prefix conditions; l
 Additional465,585,225 exact unit terminal rows verify the three respective residual constraints. The small-depth masks are necessary relaxations of the unknown binary prefix; none asserts actual existence of a surviving scalar factor. All three rays have either the explicit zero-prefix boundary or one fresh strict target (third ray always positive). This is a finite geometry disjunction for the three J8,L1 first witnesses, to be transferred in a later pass.
 
 **Checkpoint211 is unchanged:41 shapes,226 modes,4,244 obligations; D≥23,d₊≥7 unchanged.**
+
+
+## 213. Primitive essential off-edge terminal windows (2 January 2027 UTC)
+
+**Swarm synthesis / same-idea audit at `c9014189c120fa0818d0d49f466d5d3d23bcda38`.** All764 account records inspected; 19 ordinary project chats, one Work, no supported sends. Checked THEORY.md, both topical indexes, consolidation README, canonical §§146,148,157,167,210–212, checkpoint211, full scalar catalogue and exact inverse recurrence. §211 uses only the final shifted terminal with an actual primitive generator; §210 is an integral-unit argument. **Strict extension:** every terminal in a shifted window must vanish, including when neither edge letter has primitive step one. This closes a scalar profile missed by the last-terminal test.
+
+Let (p) be prime, (1\le D<E<F) positive integers, (g,a>0) with integral exponent labels and depths, and let
+
+```
+P = 1 + w/p^(aD) Z^(Dg) + u/p^(aE) Z^(Eg) + v/p^b Z^η,
+R(X) = (1+w X^D+u X^E)^(-1),
+0 < η < Eg,   a floor(η/g) < b < aη/g.
+```
+
+Numerators are p-units and depths a,b are positive integers. Suppose (H=PQ) has constant coefficient 1 and is p-integral below degree ((E+F)g), with (Q) capped at degree (Fg). Then for **every** integer (F-\lfloor η/g\rfloor\le j\le F),
+
+```
+p^(aj+b) Q_(jg+η) ≡ −v [X^j] R(X)^2 = 0 mod p.
+```
+
+Proof: (T=jg+η) lies strictly between (Fg) and ((E+F)g). Group the inverse series by off-edge multiplicity l, whose grid-index ℓ has depth (aℓ+lb). For l=0, ℓ≤j+floor(η/g), hence strictly lower depth than aj+b. For l≥2, ℓ≤j−ceil((l−1)η/g), so strict off-edge slope again yields lower depth. For l=1 only ℓ=j can attain the bound, and its residual H index is zero. The inverse derivative coefficient is −v times the convolution of the two identical grid inverse series; all other terms vanish under scaling mod p. The argument does not require grid degree j to be representable by D,E: the digit is simply zero if it is not. The capped Q coefficient is zero at every such terminal. This proves the window simultaneously, not merely a sample of terminal indices. The primitive-grid condition is essential: if the strict floor inequality fails, zero-off-edge words may dominate, and nothing here excludes that case.
+
+**Ternary transfer.** In §167 middle-essential, base δ, essential endpoint E3,D2,F5, the edge is δ=2g, e=3g at depths 2a,3a; the off-edge η satisfies 2g<η<3g and b>2a by the original middle-essential condition. Thus the stronger primitive floor condition holds automatically. For all four pairs w,u∈F₃×, the final two square digits at j=4,5 are zero, but j=3 is 2(−u)≠0. Therefore **all two recorded first scalar witnesses of this type are impossible**. This does not assert their corresponding forest obligations close, since other pairs or scalar profiles may replace them. No automatic transfer to other primitive denominators: check the floor inequality first. For the three m2,n7 dominated-endpoint first witnesses the terminal window is j=6,7 and both square digits vanish for both compatible residue pairs; this test is genuinely inconclusive there.
+
+[Independent exact recurrence controls](../code/rank-seven-shifted-essential-terminal-replay.cjs) check 3,067 shifted terminal digits across 1,021 fixtures (2,046 strictly earlier terminals, 1,365 nonzero digits), including112 canonical primitive fixtures and the retained m2,n7 zero digits. General prime-rational inputs and arbitrary integral H prefixes are used, not fixed-target search. The proof applies at all depths; the tests check signs, scaling and nonrepresentable grid positions. Geometry replay of these two former first witnesses and §212 is pending. **Checkpoint211 remains 41 shapes,226 modes,4,244 first-fractional obligations; D≥23,d₊≥7 unchanged.**
