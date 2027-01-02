@@ -97,6 +97,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Certificate-conditioned inherited quotient closure (§176)](integer-complexity/rank-seven-frontier-continuation.md#176-certificate-targeted-planes-and-inherited-field-only-quotient-closure-2-january-2027-utc): 4,272 of 4,318 digit-specific child systems excluded, 479 empty root disjunctions; 4,288 obligations unchanged.
 [Conditional positive pair neighborhood (§177)](integer-complexity/rank-seven-frontier-continuation.md#177-conditional-positive-pair-compatibility-and-higher-rank-neighborhood-coarsening-2-january-2027-utc): exact two-line positivity and conditional maximal-row coarsening exclude 3,369 higher-rank candidate instances before child replay; 4,288 obligations remain.
 [Second dual common-neighborhood closure (§178)](integer-complexity/rank-seven-frontier-continuation.md#178-second-certificate-disjunction-and-common-neighborhood-closure-without-projected-children-2-january-2027-utc): a child-free second certificate eliminates 291 further higher-rank line instances; 4,288 obligations remain.
+[Simultaneous triple-positive neighborhood (§179)](integer-complexity/rank-seven-frontier-continuation.md#179-exact-simultaneous-three-line-positive-closure-and-projected-form-neighborhood-pruning-2-january-2027-utc): 145,322 joint geometric failures and 3,944 parent line exclusions by strengthened second disjunction; 4,288 obligations remain.
 
 | Question | Start with |
 |---|---|
