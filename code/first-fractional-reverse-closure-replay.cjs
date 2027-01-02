@@ -167,7 +167,24 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
  }
  if(!best){stats.unitReject++;return 0}
  let cap=N-Math.ceil((single-1-best)/2);if(cap>44&&capBest<=44)stats.prefixOnlyReject++;if(capBest<=44)stats.capReject++;
- if(capBest>44&&caps.completeTargets&&requiredB.length){let best=null;for(let i=0;i<requiredB.length;i++){let row=targetRows[i];if(row.some(j=>minus(requiredB[i],scaledB(ib[j])).every(x=>x===0)))continue;if(!best||row.length<best.candidates.length)best={spec:specs[i],candidates:row.map(j=>((1<<b)-1)^ib[j])};}if(best)caps.onBranch(best);}
+ let targetSplit=false;
+ if(capBest>44&&caps.completeTargets&&requiredB.length){let best=null;for(let i=0;i<requiredB.length;i++){let row=targetRows[i];if(row.some(j=>minus(requiredB[i],scaledB(ib[j])).every(x=>x===0)))continue;if(!best||row.length<best.candidates.length)best={spec:specs[i],candidates:row.map(j=>((1<<b)-1)^ib[j])};}if(best){targetSplit=true;caps.onBranch(best);}}
+ if(capBest>44&&!targetSplit&&caps.dual&&caps.middleProfile?.type==='bothEdge'){
+   const Ams=[0,U,6,(1<<a)-1],Bms=ib.slice().reverse().map(I=>((1<<b)-1)^I),P=Ams.map(m=>sum(wa,m)),Q=Bms.map(m=>sum(wb,m)),fixed=[];let zero=new Set;
+   for(let j of prefB){let m=((1<<b)-1)^ib[j];if(m)zero.add(Bms.indexOf(m));}
+   const fix=(t,powers,factor)=>{let same=Q.map((q,j)=>minus(q,t).every(x=>x===0)?j:-1).filter(j=>j>=0&&!zero.has(j));if(!same.length)return false;fixed.push({q:same[0],powers,factor});for(let j of same.slice(1))zero.add(j);return true;};
+   const bi=(n,k)=>{let c=1;while(n||k){let a=n%3,b=k%3;if(b>a)return 0;if(a===2&&b===1)c=c*2%3;n=Math.floor(n/3);k=Math.floor(k/3);}return c;};
+   for(let i=0;i<requiredB.length;i++){let [ke,jd,D,mask,em]=specs[i],b0=em??0;if(D!==1)throw Error('both-edge scale');let factor=0;
+    if(ke===0){factor=bi(jd+b0,b0);if((jd+b0)%2)factor=-factor;}
+    else if(ke===1&&jd+b0===0)factor=-1;
+    else if(ke===1&&jd+b0===1&&caps.middleProfile.gcdCase==='nontrivial')factor=2;
+    if(!factor)throw Error('unexpected mandatory field digit');if(!fix(requiredB[i],[jd,b0,ke],factor))return 0;
+   }
+   for(let q of zero)fixed.push({q,digit:0});
+   const D=typeof require==='function'?require('./residual-top-free-dual-screen.cjs'):dualInput,r=D.obligation(P,Q,3,fixed);
+   caps.dualStats(r);
+   if(!r.consistent){if(!r.candidates.length)return 0;caps.onDualBranch(r.candidates.map(x=>({terms:[{side:'A',mask:Ams[x.left[0]],scale:1},{side:'B',mask:Bms[x.left[1]],scale:1},{side:'A',mask:Ams[x.right[0]],scale:-1},{side:'B',mask:Bms[x.right[1]],scale:-1}].filter(x=>x.mask)})));}
+ }
  return capBest;
 }
 let result={},atlas={};

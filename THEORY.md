@@ -90,6 +90,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [General low-denominator all-edge catalogue (§169)](integer-complexity/rank-seven-frontier-continuation.md#169-general-lower-edge-primitive-box-denominators-three-through-five-and-extended-coprime-stripe-reserve-1-january-2027-utc): primitive box, complete D=3–5 residual menus and extended unique coprime stripes narrow first both-edge witnesses to denominator≥6.
 [Residue-class pre-wrap stripe bound (§170)](integer-complexity/rank-seven-frontier-continuation.md#170-residue-class-pre-wrap-stripes-and-sharp-improvement-of-the-lower-grid-index-bound-1-january-2027-utc): exact equal-slope residue stripes give F≥(a−1)E and a≤10 at ternary cap24; 79 first witnesses concentrate in the coprime gap case.
 [Coprime gap rectangles and residual dual branching (§171)](integer-complexity/rank-seven-frontier-continuation.md#171-coprime-gap-rectangles-and-dual-linear-certificate-quotient-branching-2-january-2027-utc): exact shifted gap digits and dual inconsistency certificates force necessary collision rows; standalone quotient solver verified, full atlas integration next.
+[Variable-top fixed-digit dual completion (§172)](integer-complexity/rank-seven-frontier-continuation.md#172-fixed-mandatory-edge-residues-and-variable-top-dual-completion-2-january-2027-utc): all 1000 tested field triples inconsistent in their partial quotients; conservative dual branch budget leaves 89 cutoffs. Source-pinned affected atlas checkpoint enables fast continuation.
 
 | Question | Start with |
 |---|---|
