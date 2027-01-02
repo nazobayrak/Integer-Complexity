@@ -12,7 +12,7 @@ function run(snapshot,wrapperPath){
  for(let k of ['shapes','modes','fractionBranches'])assert(snap.globalTotals[k]===snap.affectedTotals[k]+snap.nonaffectedTotals[k],'global tally');
  const source=fs.readFileSync(path.join(__dirname,'first-fractional-reverse-closure-replay.cjs'),'utf8'),marker=source.indexOf('\nlet result={},atlas={};');
  assert(marker>=0,'screen-only marker');
- const moduleScreen={};new Function('require','module','replayInput','dualInput',source.slice(0,marker)+'\nmodule.exports={screen};')(undefined,moduleScreen,{atlas:{}},require('./residual-top-free-dual-screen.cjs'));
+ const moduleScreen={};new Function('require','module','replayInput','dualInput','jointDualInput',source.slice(0,marker)+'\nmodule.exports={screen};')(undefined,moduleScreen,{atlas:{}},require('./residual-top-free-dual-screen.cjs'),require('./residual-joint-positive-dual-screen.cjs'));
  const wrapper=fs.readFileSync(wrapperPath,'utf8'),priorName=wrapper.match(/const prior=typeof require==='function'\?require\('\.\/[^']+'\):([A-Za-z0-9_]+);/)?.[1];
  assert(priorName,'prior source binding');
  const module={};let vars={[priorName]:{atlas:snap.atlas,totals:snap.affectedTotals},replayModule:moduleScreen.exports,...snap.menus};

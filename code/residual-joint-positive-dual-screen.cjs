@@ -1,0 +1,64 @@
+'use strict';
+const assert=(x,m)=>{if(!x)throw Error(m)},mod=(a,p)=>(a%p+p)%p,gcd=(a,b)=>b?gcd(b,a%b):a<0n?-a:a,key=x=>x.join(','),safe=x=>{if(!Number.isSafeInteger(x))throw Error('unsafe projected coordinate');return x;},plus=(a,b)=>a.map((x,i)=>safe(x+b[i])),minus=(a,b)=>a.map((x,i)=>safe(x-b[i]));
+function normal(r){let g=r.map(BigInt).reduce(gcd,0n);if(!g)return null;let z=r.map(x=>BigInt(x)/g);if(z.find(Boolean)<0n)z=z.map(x=>-x);return z;}
+function grouped(P,Q){let map=new Map;for(let i=0;i<P.length;i++)for(let j=0;j<Q.length;j++){let v=plus(P[i],Q[j]),k=key(v),g=map.get(k);if(!g){g={v,pair:[i,j],terms:[]};map.set(k,g);}g.terms.push([i,j]);}return[...map.values()];}
+function matrix(rows,P,Q,coeff,p,constraints){let n=Q.length,zero=key(P[0]),top=key(plus(P.at(-1),Q.at(-1))),A=rows.map(row=>{let r=new Int8Array(n+1);for(let[i,j]of row.terms)r[j]=mod(r[j]+coeff[i],p);let k=key(row.v);if(k===zero)r[n]=1;if(k===top)r[n-1]=mod(r[n-1]-coeff.at(-1),p);return r;});
+ const fixed=new Map([[0,1]]);for(let c of constraints){let v=c.digit===undefined?mod(c.factor,p):c.digit;if(c.digit===undefined){if(c.powers){for(let j=0;j<c.powers.length;j++)for(let k=0;k<c.powers[j];k++)v=mod(v*coeff[j+1],p);}else v=mod(v*coeff[c.p],p);}if(fixed.has(c.q)&&fixed.get(c.q)!==v)return null;fixed.set(c.q,v);}for(let [j,v]of fixed){let r=new Int8Array(n+1);r[j]=1;r[n]=v;A.push(r);}return A;}
+// All pair filters are necessary in the positive-coordinate quotient.
+function geometry(rows,positive=[],weak=[]){
+ let pairs=[],lines=new Map,forms=[...positive.map(v=>({v,strict:true})),...weak.map(v=>({v,strict:false}))],par=rows.map((_,i)=>i),root=i=>par[i]===i?i:par[i]=root(par[i]),tested=0,rejected=0;
+ function possible(r){let p=r.findIndex(Boolean),u=r[p];for(let {v,strict} of forms){let a=BigInt(v[p]),hasPos=false,hasNeg=false;for(let k=0;k<r.length;k++){let x=u*BigInt(v[k])-a*r[k];if(x>0n){hasPos=true;break;}if(x<0n)hasNeg=true;}if(!hasPos&&(strict||hasNeg))return false;}return true;}
+ for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){let r=normal(minus(rows[i].v,rows[j].v));if(!r||!r.some(x=>x<0n)||!r.some(x=>x>0n))continue;let k=key(r),g=lines.get(k);if(g===undefined){tested++;g=possible(r)?[]:null;lines.set(k,g);if(!g)rejected++;}if(!g)continue;let e={i,j,k,v:{left:rows[i].pair,right:rows[j].pair}};g.push(e);pairs.push(e);par[root(i)]=root(j);}
+ let components=rows.map((_,i)=>root(i));return{pairs,lines,components,tested,rejected};
+}
+function candidates(G,y,valid=null){let map=new Map;for(let e of G.pairs)if(y[e.i]!==y[e.j]&&(!valid||valid.has(e.k)))map.set(e.k,e.v);return map;}
+function rankAtMost2(vectors){let V=vectors.map(x=>x.map(BigInt)),a=V.find(x=>x.some(Boolean));if(!a)return true;let i=a.findIndex(Boolean),b=V.find(x=>x.some((v,j)=>a[i]*v!==x[i]*a[j]));if(!b)return true;let j=b.findIndex((v,j)=>a[i]*v!==b[i]*a[j]),D=a[i]*b[j]-a[j]*b[i];return V.every(x=>{let A=x[i]*b[j]-x[j]*b[i],B=a[i]*x[j]-a[j]*x[i];return x.every((v,h)=>D*v===A*a[h]+B*b[h]);});}
+function consistentOnly(M,p,n){let A=M.map(x=>x.slice()),m=A.length,k=0;for(let col=0;col<n;col++){let r=k;while(r<m&&!A[r][col])r++;if(r===m)continue;[A[k],A[r]]=[A[r],A[k]];let inv=1;while(mod(inv*A[k][col],p)!==1)inv++;for(let j=col;j<=n;j++)A[k][j]=mod(A[k][j]*inv,p);for(let i=k+1;i<m;i++)if(A[i][col]){let c=A[i][col];for(let j=col;j<=n;j++)A[i][j]=mod(A[i][j]-c*A[k][j],p);}k++;}return A.slice(k).every(x=>!x[n]);}
+function coarsen(M,n,p,components){let m=components.length,G=new Map;for(let i=0;i<m;i++){let k=components[i],r=G.get(k);if(!r){r=new Int8Array(n+1);G.set(k,r);}for(let j=0;j<=n;j++)r[j]=mod(r[j]+M[i][j],p);}return[...G.values(),...M.slice(m)];}
+function lineComponents(m,edges){let p=Array.from({length:m},(_,i)=>i),root=i=>p[i]===i?i:p[i]=root(p[i]);for(let e of edges)p[root(e.i)]=root(e.j);return p.map((_,i)=>root(i));}
+function eliminate(M,p,n,rows,G=geometry(rows),lowRank=false,stats={}){let A=M.map(x=>x.slice()),m=A.length,Y=Array.from({length:m},(_,i)=>{let v=new Int8Array(m);v[i]=1;return v;}),k=0;
+ for(let col=0;col<n;col++){let r=k;while(r<m&&!A[r][col])r++;if(r===m)continue;[A[k],A[r]]=[A[r],A[k]];[Y[k],Y[r]]=[Y[r],Y[k]];let inv=1;while(mod(inv*A[k][col],p)!==1)inv++;if(inv!==1){for(let j=col;j<=n;j++)A[k][j]=mod(A[k][j]*inv,p);for(let j=0;j<m;j++)Y[k][j]=mod(Y[k][j]*inv,p);}
+  for(let i=k+1;i<m;i++)if(A[i][col]){let c=A[i][col];for(let j=col;j<=n;j++)A[i][j]=mod(A[i][j]-c*A[k][j],p);for(let j=0;j<m;j++)Y[i][j]=mod(Y[i][j]-c*Y[k][j],p);}k++;
+ }
+ if(A.slice(k).every(x=>!x[n]))return{consistent:true};
+ if(!consistentOnly(coarsen(M,n,p,G.components),p,n)){stats.componentDead=(stats.componentDead??0)+1;return{consistent:false,candidates:new Map};}
+ let valid=null;if(lowRank){valid=new Set;for(let [key,edges]of G.lines)if(edges){stats.lineTests=(stats.lineTests??0)+1;if(consistentOnly(coarsen(M,n,p,lineComponents(rows.length,edges)),p,n))valid.add(key);else stats.lineDead=(stats.lineDead??0)+1;}if(!valid.size){stats.rankDead=(stats.rankDead??0)+1;return{consistent:false,candidates:new Map};}}
+ let best=null,dual=null,incons=0;for(let i=k;i<m;i++)if(A[i][n]){incons++;let cand=candidates(G,Y[i],valid);if(best===null||cand.size<best.size){best=cand;dual=Y[i];if(!cand.size)break;}}
+ if(best===null)return{consistent:true};
+ for(let j=0;j<=n;j++){let z=0;for(let i=0;i<m;i++)z=mod(z+dual[i]*M[i][j],p);assert(j<n?z===0:z!==0,'dual witness');}
+ return{consistent:false,candidates:best,incons};
+}
+function obligation(P,Q,p=3,constraints=[],positive=[],weak=[]){let rows=grouped(P,Q),all=new Map,tests=0,dead=0,G=geometry(rows,positive,weak),lowRank=rankAtMost2([...P,...Q]),stats={geometryTested:G.tested,geometryDead:G.rejected,componentDead:0,lineTests:0,lineDead:0,rankDead:0};let coeff=[1];function rec(i){if(i===P.length){tests++;let M=matrix(rows,P,Q,coeff,p,constraints);if(!M){dead++;return false;}let r=eliminate(M,p,Q.length,rows,G,lowRank,stats);if(r.consistent)return true;for(let[k,v]of r.candidates)all.set(k,v);if(!r.candidates.size)dead++;return false;}
+ for(let w=1;w<p;w++){coeff.push(w);let ok=rec(i+1);coeff.pop();if(ok)return true;}return false;}
+ let ok=rec(1);return{consistent:ok,candidates:ok?[]:[...all.values()],tests,dead,...stats};
+}
+function fixed(P,Q,coeff,p,z){let rows=grouped(P,Q),M=matrix(rows,P,Q,coeff,p,[]);let r=new Int8Array(Q.length+1);r[Q.length-1]=1;r[Q.length]=z;M.push(r);return eliminate(M,p,Q.length,rows).consistent;}
+let seed=172027;const rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n;};
+let controls=0,consistent=0,dual=0,edges=0,zero=0,known=0;
+for(let z=0;z<1000;z++){let e=2+rand(5),f=e+1+rand(5),P=[[0,0]],Q=[[0,0]];for(let i=0;i<2;i++){let v=[rand(e),rand(e)];if(v.some(Boolean)&&!P.some(x=>key(x)===key(v)))P.push(v);}P.push([e,e]);for(let i=0;i<5;i++){let v=[rand(f),rand(f)];if(v.some(Boolean))Q.push(v);}Q.push([f,f]);let R=obligation(P,Q),exists=false,c=[1];function rec(i){if(i===P.length){for(let z of [1,2])if(fixed(P,Q,c,3,z))exists=true;return;}for(let v of [1,2]){c.push(v);rec(i+1);c.pop();}}rec(1);assert(exists===R.consistent,'top coefficient elimination');controls++;consistent+=Number(exists);if(!exists){dual++;edges+=R.candidates.length;if(!R.candidates.length)zero++;}}
+for(let z=0;z<100;z++){let d=1+rand(4),n=2+rand(5),P=[[0],[d]],Q=Array.from({length:n+1},(_,i)=>[i*d]);let R=obligation(P,Q,3,[{q:1,p:1,factor:-1}]);assert(R.consistent,'known essential residue');known++;}
+
+let knownFour=0;
+for(let [d,j,e,f] of [[3,4,5,19],[6,8,9,17],[9,12,13,27],[4,5,7,19],[3,5,6,34]])for(let w of [1,2])for(let v of [1,2])for(let u of [1,2]){
+ let Q=[1];for(let t=1;t<=f;t++)Q[t]=mod(-w*(Q[t-d]??0)-v*(Q[t-j]??0)-u*(Q[t-e]??0),3);let H=Array(e+f+1).fill(0);for(let[a,b]of[[0,1],[d,w],[j,v],[e,u]])for(let t=0;t<=f;t++)H[t+a]=mod(H[t+a]+b*Q[t],3);if(!H.at(-1)||H.slice(1,-1).some(Boolean))continue;
+ let supp=Q.map((v,i)=>v?[i]:null).filter(Boolean),constraints=[{q:supp.findIndex(x=>x[0]===d),powers:[1,0,0],factor:-1},{q:supp.findIndex(x=>x[0]===j),powers:[0,1,0],factor:-1}];
+ if(e!==6||d!==3)constraints.push({q:supp.findIndex(x=>x[0]===e),powers:[0,0,1],factor:-1});
+ assert(constraints.every(x=>x.q>=1)&&obligation([[0],[d],[j],[e]],supp,3,constraints).consistent,'known four-letter residual');knownFour++;
+}
+
+let ratioFixtures=0,ratioChecks=0,ratioPositive=0,ratioRejected=0,ratioKnown=0;
+function ratioCheck(P,Q,constraints=[],positive=[],weak=[]){
+ let rows=grouped(P,Q),G=geometry(rows,positive,weak),R=obligation(P,Q,3,constraints,positive,weak),ratios=new Map;
+ for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){let [a,b]=minus(rows[i].v,rows[j].v);if(a*b>=0)continue;let g=Number(gcd(BigInt(Math.abs(a)),BigInt(Math.abs(b)))),x=Math.abs(b)/g,y=Math.abs(a)/g;ratios.set(x+'/'+y,[x,y]);}
+ let x=1,y=1;while(ratios.has(x+'/'+y))x++;ratios.set(x+'/'+y,[x,y]);let saw=false;
+ const dot=(v,w)=>v[0]*w[0]+v[1]*w[1];
+ for(let w of ratios.values()){if(positive.some(v=>dot(v,w)<=0)||weak.some(v=>dot(v,w)<0))continue;ratioChecks++;let PP=P.map(v=>[dot(v,w)]),QQ=Q.map(v=>[dot(v,w)]),rr=grouped(PP,QQ),yes=false,C=[1];
+ function rec(i){if(i===P.length){let M=matrix(rr,PP,QQ,C,3,constraints);return !!M&&consistentOnly(M,3,Q.length);}for(let x of [1,2]){C.push(x);let k=rec(i+1);C.pop();if(k)return true;}return false;}
+ yes=rec(1);if(!yes)continue;saw=true;ratioPositive++;assert(R.consistent||R.candidates.some(e=>dot(plus(P[e.left[0]],Q[e.left[1]]),w)===dot(plus(P[e.right[0]],Q[e.right[1]]),w)),'actual ratio lost');}
+ ratioFixtures++;if(!saw)ratioRejected++;assert(saw===true||!R.consistent,'current solution has no generic positive ratio');return saw;
+}
+for(let z=0;z<360;z++){let e=3+rand(6),f=e+1+rand(5),P=[[0,0],[1+rand(e-1),1+rand(e-1)],[e,e]],Q=[[0,0]];for(let j=0;j<4;j++)Q.push([rand(f),rand(f)]);Q.push([f,f]);let pos=[P[1],minus(P[2],P[1])];if(z%2)pos.push([1,-1]);let weak=z%3===0?[[2,-1]]:[];ratioCheck(P,Q,[],pos,weak);}
+for(let n=2;n<8;n++)for(let z=0;z<15;z++){let P=[[0,0],[1,1]],Q=[[0,0]];for(let j=1;j<=n;j++){let k=rand(2*j+1);Q.push([k,2*j-k]);}assert(ratioCheck(P,Q,[{q:1,p:1,factor:-1}],[[1,1]],[]),'known positive ratio');ratioKnown++;}
+
+const out={controls,consistent,dual,edges,zero,known,knownFour,ratioFixtures,ratioChecks,ratioPositive,ratioRejected,ratioKnown};
+if(typeof module!=='undefined'){module.exports={obligation,groups:grouped,controls:out};if(typeof require!=='function'||require.main===module)console.log(JSON.stringify(out));}
