@@ -1,0 +1,23 @@
+'use strict';
+// Full-period modular image of a signed incidence graph, independent of prices.
+const assert=(b,m)=>{if(!b)throw Error(m)},mod=(a,m)=>(a%m+m)%m,gcd=(a,b)=>b?gcd(b,a%b):a,prod=A=>A.reduce((a,b)=>a*b,1n),power=(p,a)=>p**BigInt(a);
+function vp(n,p){let a=0;while(n%p===0n){n/=p;a++;}return a;}
+function forest(n,E){let par=Array.from({length:n},(_,i)=>i),find=i=>par[i]===i?i:par[i]=find(par[i]),chosen=[],rest=[];for(let e of E.slice().sort((a,b)=>b.a-a.a||a.i-b.i)){let u=find(e.u),v=find(e.v);if(u===v)rest.push(e);else{par[u]=v;chosen.push(e);}}return{chosen,rest};}
+function plan(n,E,J,p,A){let M=power(p,A),F=forest(n,E.map((e,i)=>({...e,i,a:vp(e.L,p)}))),adj=Array.from({length:n},()=>[]),eps=Array(n);for(let e of F.chosen){adj[e.u].push([e.v,e]);adj[e.v].push([e.u,e]);}
+ for(let r=0;r<n;r++)if(eps[r]===undefined){eps[r]=1;let q=[r];for(let v of q)for(let [u,e] of adj[v])if(eps[u]===undefined){eps[u]=-eps[v]*e.su*e.sv;q.push(u);}}
+ let aug=F.chosen.map(e=>({...e,kind:'tree'})),i=E.length,unbalanced=0;
+ for(let e of F.rest)if(eps[e.u]*e.su===eps[e.v]*e.sv){let a=Math.max(0,e.a-(p===2n?1:0));aug.push({u:e.v,v:n,a,i:i++,kind:'oddChord',source:e.i});unbalanced++;}
+ for(let [j,x] of J.entries())aug.push({u:x.v,v:n,a:vp(x.L,p),i:i++,kind:'local',source:j});
+ for(let v=0;v<n;v++)aug.push({u:v,v:n,a:0,i:i++,kind:'zero'});
+ let K=forest(n+1,aug).chosen,tree=Array.from({length:n+1},()=>[]),parent=Array(n+1),q=[n];parent[n]=[-1,-1];for(let e of K){tree[e.u].push([e.v,e]);tree[e.v].push([e.u,e]);}for(let v of q)for(let [u,e] of tree[v])if(parent[u]===undefined){parent[u]=[v,e.a];q.push(u);}assert(q.length===n+1,'augmented tree');let rank=K.reduce((s,e)=>s+e.a,0);
+ return{M,eps,parent,q,rank,image:power(p,rank),unbalanced};}
+function member(H,P,p){let h=H.map((x,i)=>mod(BigInt(P.eps[i])*x,P.M));h.push(0n);for(let j=P.q.length-1;j>0;j--){let v=P.q[j],[u,a]=P.parent[v],d=P.M/power(p,a);if(h[v]%d)return false;h[u]=mod(h[u]+h[v],P.M);}return true;}
+function build(n,E,J,Q,primes){let R=primes.map(p=>({p,P:plan(n,E,J,p,vp(Q,p))}));let image=prod(R.map(r=>r.P.image)),domain=prod([...E,...J].map(e=>e.L));assert(domain%image===0n,'image divides domain');return{image,fiber:domain/image,test:H=>R.every(({p,P})=>member(H,P,p)),plans:R};}
+// Exhaustive direct image, with multiplicities in Z/Q; independent of either forest.
+function direct(n,E,J,Q){let q=Number(Q),X=new Map([[0,1n]]);for(let z of [...E.map(e=>({L:e.L,ends:[[e.u,e.su],[e.v,e.sv]]})),...J.map(e=>({L:e.L,ends:[[e.v,e.s]]}))]){let Y=new Map(),l=Number(z.L),w=q/l;for(let [a,c] of X){let t=a,H=[];for(let v=0;v<n;v++){H.push(t%q);t=Math.floor(t/q);}for(let j=0;j<l;j++){let B=H.slice();for(let [v,s] of z.ends)B[v]=((B[v]+s*w*j)%q+q)%q;let k=0;for(let v=n-1;v>=0;v--)k=k*q+B[v];Y.set(k,(Y.get(k)??0n)+c);}}X=Y;}return X;}
+let seed=1082027,rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n;};
+let tests=0,targets=0,fullMembers=0,unbalanced=0,composite=0,large=0,strictTwo=0;
+for(let it=0;it<550;it++){let Q=[4n,8n,9n,6n,12n,10n][rand(6)],primes=[2n,3n,5n].filter(p=>Q%p===0n),n=2+rand(Q>=10n?2:3),E=[],J=[],ds=[];for(let l=1n;l<=Q;l++)if(Q%l===0n)ds.push(l);let m=rand(7);for(let i=0;i<m;i++){let u=rand(n),v=(u+1+rand(n-1))%n;E.push({u,v,su:rand(2)?1:-1,sv:rand(2)?1:-1,L:ds[rand(ds.length)]});}for(let v=0;v<n;v++)if(rand(2))J.push({v,s:rand(2)?1:-1,L:ds[rand(ds.length)]});
+ let R=build(n,E,J,Q,primes),D=direct(n,E,J,Q);assert(R.image===BigInt(D.size),'exact direct image size');for(let a of D.values())assert(a===R.fiber,'constant fiber cardinality');let total=Number(Q)**n;for(let i=0;i<total;i++){let j=i,H=[];for(let v=0;v<n;v++){H.push(BigInt(j%Number(Q)));j=Math.floor(j/Number(Q));}assert(R.test(H)===D.has(i),'cut test matches all residues');targets++;fullMembers+=+D.has(i);}unbalanced+=R.plans.reduce((s,x)=>s+x.P.unbalanced,0);composite+=+(primes.length>1);tests++;}
+for(let z=0;z<120;z++){let p=z%2===0?2n:3n,a=100+rand(700),Q=power(p,a),n=3+rand(8),E=[];for(let v=1;v<n;v++)E.push({u:v-1,v,su:1,sv:-1,L:Q});E.push({u:n-1,v:0,su:1,sv:1,L:Q});let R=build(n,E,[],Q,[p]),expected=p===2n?Q**BigInt(n)/2n:Q**BigInt(n);assert(R.image===expected&&R.fiber===(p===2n?2n:1n),'large signed cycle formula');let H=Array(n).fill(0n);H[0]=1n;assert(R.test(H)===(p!==2n),'odd prime vs two obstruction');if(p===2n){strictTwo++;H[0]=2n;assert(R.test(H),'even residue');let S=build(n,E,[{v:0,s:1,L:Q}],Q,[p]);assert(S.image===Q**BigInt(n)&&S.test(H),'full local anchor removes parity');}large++;}
+let out={tests,targets,fullMembers,unbalanced,composite,large,strictTwo};if(typeof module!=='undefined'){module.exports={plan,member,build,controls:out};if(typeof require!=='function'||require.main===module)console.log(JSON.stringify(out));}
