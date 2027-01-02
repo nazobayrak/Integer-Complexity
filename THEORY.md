@@ -170,6 +170,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Three-middle second-terminal exclusion (§231)](integer-complexity/rank-seven-frontier-continuation.md#231-second-terminal-excludes-the-strict-smallest-winner-three-middle-first-line-2-january-2027-utc): excludes the strict base δ J2,L1 (0,3) disjunct at every depth; two recorded first witnesses await geometry transfer.
 
+[Three-middle terminal transfer (§232)](integer-complexity/rank-seven-frontier-continuation.md#232-three-middle-line-exclusion-and-canonical-first-witness-transfer-2-january-2027-utc): remaining two strict base-δ J2,L1 first witnesses (4,0) and (1,3); checkpoint232, global unchanged.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
