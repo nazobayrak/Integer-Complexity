@@ -94,7 +94,7 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
  if(caps.middleProfile){if(caps.twoFractionCase!=='middle')throw Error('middle profile');let P=caps.middleProfile,e=sum(wa,(1<<a)-1),eta=sum(wa,6),f=sum(wb,(1<<b)-1);
   const push=(ke,jd,D=1,em=0)=>{requiredB.push(plus(plus(e.map(x=>checked(x*ke)),deltaA.map(x=>checked(x*jd))),eta.map(x=>checked(x*em))));specs.push([ke,jd,D,6,em]);};
   const gt=(x,y)=>{let d=minus(x,y);return d.every(t=>t>=0)&&d.some(t=>t>0);};
-  if(P.type==='edge'||P.type==='strict'){requiredB=[];specs=[];if(P.type==='edge'){targetScale=P.D;for(let j of P.edge)if(P.base==='delta')push(0,j,P.D);else push(0,0,P.D,j);if(P.base==='delta')push(0,0,P.D,P.D);else push(0,P.D,P.D);}
+  if(P.type==='edge'||P.type==='strict'){requiredB=[];specs=[];if(P.type==='edge'){targetScale=P.D;for(let j of P.edge)if(P.base==='delta')push(0,j,P.D);else push(0,0,P.D,j);if(P.base==='delta')push(0,0,P.D,P.D);else push(0,P.D,P.D);if(caps.middleTripleReturnStripe){if(P.base!=='delta'||P.endpoint!=='dominated'||P.D!==1||P.E!==2||P.F!==7)throw Error('triple return stripe scope');for(let j=1;j<=5;j++)push(0,j,1,1);}}
    else{for(let[k,j]of P.terms)if(k||j){if(P.base==='delta')push(k,j);else push(k,0,1,j);}if(P.base==='delta')push(0,0,1,1);else push(0,1);}
   }else if(P.type==='fullEdge'){requiredB=[];specs=[];targetScale=(P.D??2)*P.a;for(let j of P.edge)push(0,j,targetScale);
   }else if(P.type==='equalLow'){for(let k=1;k<=P.J;k++){push(k,0);if((k+1)%3!==0){push(k,1);push(k,0,1,1);}}}
