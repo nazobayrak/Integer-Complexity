@@ -152,6 +152,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Larger-winner pure prefix and line atlas (§222)](integer-complexity/rank-seven-frontier-continuation.md#222-larger-winner-pure-and-mixed-support-line-atlas-2-january-2027-utc): 415 finite relations, exact prefix cells and mixed support; checkpoint222 records concrete first larger-winner cell.
 
+[Pure-fourteen short unit prefix (§223)](integer-complexity/rank-seven-frontier-continuation.md#223-pure-fourteen-larger-winner-line-forces-a-short-unit-prefix-2-january-2027-utc): exact affine depths and short prefix force two additional fractional positions on this first larger-winner line.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
