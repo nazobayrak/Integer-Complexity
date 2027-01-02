@@ -24,6 +24,7 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
  let ia=ideals(A),ib=ideals(B),ta=ia.length-1,tb=ib.length-1;
  const prefA=ia.map((m,i)=>i).filter(i=>{let w=((1<<a)-1)^ia[i];return w!==U&&(w&U)===w});
  const prefB=ib.map((m,i)=>i).filter(i=>{let w=((1<<b)-1)^ib[i];return w!==V&&(w&V)===w});
+ for(let O of caps.prefixOmissionsB??[]){let j=ib.indexOf(((1<<b)-1)^O);if(j<0||O===0)throw Error('certified positive prefix omission');if(!prefB.includes(j))prefB.push(j);}
  let enc,d,m,LA,LB,topA,topB,closure=0;
  // Exact unit-prefix closure: every product of known integral pre-fractional
  // tail coefficients is one. Any other representation of its sum must be
@@ -88,6 +89,7 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
  }
  if(caps.twoEndpointProfile){let P=caps.twoEndpointProfile,e=sum(wa,(1<<a)-1);if(caps.twoFractionCase!=='endpoint')throw Error('endpoint profile');if(P.terms){specs=P.terms.filter(([k,j])=>k||j).map(([k,j])=>[k,j,1]);requiredB=specs.map(([k,j])=>plus(e.map(x=>checked(x*k)),deltaA.map(x=>checked(x*j))));}else{targetScale=P.D;specs=P.edge.map(j=>[0,j,targetScale]);requiredB=P.edge.map(j=>deltaA.map(x=>checked(x*j)));}addLoss=requiredB.length;}
  if(caps.twoSoleProfile){if(caps.twoFractionCase!=='sole-smaller')throw Error('sole profile');let P=caps.twoSoleProfile;requiredB=P.edge.map(j=>deltaA.map(x=>checked(x*j)));specs=P.edge.map(j=>[0,j,1]);addLoss=requiredB.length;}
+ if(caps.twoGridExtra){let [jd,D,em]=caps.twoGridExtra;if(caps.twoFractionCase!=='sole-smaller'||caps.twoSoleProfile?.m!==2||caps.twoSoleProfile?.n!==4||caps.twoSoleProfile?.j!==0)throw Error('grid extension scope');targetScale=D;requiredB=requiredB.map(w=>w.map(x=>checked(x*D)));specs=specs.map(([ke,j])=>[ke*D,j*D,D]);let eta=sum(wa,6);requiredB.push(plus(deltaA.map(x=>checked(x*jd)),eta.map(x=>checked(x*em))));specs.push([0,jd,D,6,em]);addLoss=requiredB.length;}
  if(caps.middleProfile){if(caps.twoFractionCase!=='middle')throw Error('middle profile');let P=caps.middleProfile,e=sum(wa,(1<<a)-1),eta=sum(wa,6),f=sum(wb,(1<<b)-1);
   const push=(ke,jd,D=1,em=0)=>{requiredB.push(plus(plus(e.map(x=>checked(x*ke)),deltaA.map(x=>checked(x*jd))),eta.map(x=>checked(x*em))));specs.push([ke,jd,D,6,em]);};
   const gt=(x,y)=>{let d=minus(x,y);return d.every(t=>t>=0)&&d.some(t=>t>0);};
