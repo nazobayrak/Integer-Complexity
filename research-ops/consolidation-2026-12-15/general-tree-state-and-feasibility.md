@@ -4695,3 +4695,57 @@ Replacing each original tree vertex by this quota sum tree and reconnecting orig
 ### Exact controls and implementation
 
 [Signed variable-total tree replay](../../code/rooted-signed-variable-total-ratio-tree-replay.cjs) adapts the §104 recurrence to endpoint-local reflections, converts variable totals to exact slack, and validates both endpoint counts in reconstruction. Independent full signed edge-coordinate and local-count enumeration matches all950 random small variable-total tree prices, including765 feasible and250 constructed feasible cases; there are2,858 negative endpoint slopes and1,500 orientation-flipped edges. One hundred huge binary-count complementary pairs recover their analytic optimum. Another600 explicit laminar-quota sum-node expansions match independently enumerated original grouped-port prices (575 feasible). These tests include all equality, complement and price-domain effects, not just unsigned feasibility. Persistent regular/exception tags are unchanged through reflection and unit-menu merges; §104's polynomial global run bound therefore still applies. The original positive-only replay is preserved; this module separately verifies signed joins. No fixed numerical exponent, Drive work or intrinsic literal-one bound is claimed.
+
+
+## 107. Uniformizable signed ratio graphs: optimal spanning-tree residue elimination (2 January 2027 UTC)
+
+**Exact-algorithm synthesis / overlap audit at `8c51e2ef2115a0e1cc165d392157507f5afe95a8`.** Checked THEORY.md, arithmetic-trees/index.md, integer-complexity/index.md, structural-divisibility-and-reconstruction.md, general-weighted-formula-normal-form-2026-12-15/README.md, state §§98–106 and the rooted divisible-tree, uniform-scale phase and signed variable-total replay dependencies. §105 provides unique internal phase recovery on positive trees; §106 allows signed endpoints but requires directional divisibility; §98 gives exact signed unit-incidence convex pricing even on unbalanced cyclic graphs. **Strict extension:** when the unsigned edge-scale ratios have trivial multiplicative holonomy, close all three results into an exact arbitrary signed graph phase decomposition. Only truly local coordinates and non-tree edge residues require enumeration; choose a maximum-weight spanning tree to minimize the a priori phase product. No directional divisibility is necessary, but the phase product can be exponential, and graphs with inconsistent magnitude cycles are not covered.
+
+### Minimal common-scale criterion (distinct-endpoint multigraph)
+
+At each factor v let the prescribed equality be
+
+```
+Σ_(e incident v) [a_(v,e)+σ_(v,e) w_(v,e)u_e]
+ + Σ_j [a_(v,j)+σ_(v,j) w_(v,j)t_(v,j)] = T_v .
+```
+
+Here every w is a positive integer, every σ is ±1, and all shared u_e and local t have integral bounded intervals; endpoints of u_e may impose different domain restrictions, which are intersected. Physical counts are nonnegative on their domains whenever a physical allocation interpretation is intended. Arbitrary convex separable prices (including distinct prices at the two endpoints of an edge) are represented by binary-encoded marginal runs. Each edge joins two distinct vertices; parallel edges are allowed, but a variable is not shared by three factors. A convex variable total is incorporated as one negatively signed local coordinate with its own price (or by the reflected slack in §106). Apply everything componentwise.
+
+A connected magnitude graph has uniform positive integer scales S_v and integer periods L_e,L_(v,j) satisfying
+
+```
+w_(v,e)L_e=S_v,  w_(h,e)L_e=S_h,  w_(v,j)L_(v,j)=S_v
+```
+
+**iff the product of the directed magnitude ratios w_(h,e)/w_(v,e) around every cycle is 1.** Propagate positive rational q from q_root=1 along a spanning tree. Each non-tree edge must satisfy q_h/q_v=w_(h,e)/w_(v,e); these checks are equivalent to all closed-walk products, since each edge's ratio is then the quotient of vertex labels. Thus any inconsistent cycle yields a short exact nonuniformizability certificate (not an infeasibility certificate for the original count problem). If consistent, every real scale is S_v=M q_v. With the root scale integer, minimal M is the lcm of reduced denominators of all q_v, q_v/w_(v,e) and q_v/w_(v,j). The two denominators for an edge agree by the ratio identity. This directly generalizes §105 and includes local menus of arbitrary step. Binary bit length is polynomial: each q is a product of at most |V|−1 input rational ratios and M divides the product of the finitely many denominators. Endpoint signs play no role in magnitude consistency.
+
+### Exact phase theorem and optimal phase-product forest
+
+Write u_e=r_e+L_e z_e with 0≤r_e<L_e; similarly t_(v,j)=ρ_(v,j)+L_(v,j)y_(v,j). If I=[l,h] is the original parameter interval, exactly min(L,h−l+1) residues occur: enumerate the first that many consecutive values starting at l, modulo L. Within an assigned residue the quotient interval is exactly
+
+```
+ceil((l−r)/L) ≤ z ≤ floor((h−r)/L).
+```
+
+Subtract offsets, fix all local residues and all chord residues outside a chosen spanning tree F. Subtract their **residue contributions only**, not their quotient contributions, from the node right-hand sides. Process the tree bottom-up. At a nonroot node v let H_v be its residual after all incident assigned residues have been subtracted except its parent edge e. Necessary and sufficient for filling that remaining congruence is w_(v,e) | H_v (equivalently w_(v,e) | (H_v mod S_v)). If so,
+
+```
+r_e = σ_(v,e) (H_v/w_(v,e)) mod L_e .
+```
+
+This is the unique residue modulo L_e because w_(v,e)L_e=S_v and σ is a unit. Reject if its quotient interval is empty. Subtract its signed residue at both endpoints, divide the now-complete v row by S_v, and advance to the parent. At the root require S_root|H_root. These operations are exact in both directions and enumerate every feasible residue tuple once. Congruence failure or an empty sampled interval is an independently checkable phase rejection. One never enumerates tree-edge residues, even when their periods have thousands of bits.
+
+After this pass every remaining coefficient is ±1 and every column belongs to one or two distinct rows. All quotient price curves are convex: consecutive sampled differences sum L old consecutive nondecreasing marginals, so they are again nondecreasing. The §104 sample/stride-group proof bounds the compressed representation polynomially in the original number of marginal runs and operand bit lengths (a full sampled group inside one run is regular; each exceptional group crosses a run boundary). Combine the endpoint prices by addition or retain them jointly on the same edge. Now invoke §98's exact capacitated b-matching reduction, including its signed endpoints, dummy degree vertices, and binary-capacity marginal-run edges. In the balanced sign case ordinary min-cost flow suffices; unbalanced signs do not obstruct the phase theorem, only the simpler flow implementation. §99's component lattice filter may be used independently before an exact quotient solve. Reconstruct physical counts by r+Lz. Minimizing the phase optima is the original exact minimum, including price constants. A zero-survivor phase list certifies infeasibility; surviving congruences by themselves do not certify count or price feasibility.
+
+Put B_e=min(L_e,|I_e|) for each nonempty edge domain, and C_(v,j)=min(L_(v,j),|I_(v,j)|). With a spanning tree F the number of enumerated phase tuples is exactly
+
+```
+Π_(v,j) C_(v,j) · Π_(e outside F) B_e.
+```
+
+The graph has at most |E|−|V|+1 enumerated edge residues per connected component. To minimize this product over all F, maximize Π_(e in F) B_e. The graphic matroid's greedy algorithm applied to weights log B_e maximizes this sum; **the implementation sorts exact integers B_e decreasingly**, avoiding logarithmic approximation. Equivalently the usual spanning-tree exchange argument replaces a smaller tree weight by a larger eligible one. This minimizes the explicit enumeration upper bound, not necessarily the number of congruence-admitted tuples or wall-clock time. The interval-width correction is essential when a large period has only a few represented residues. Each enumerated phase costs polynomial bit-time for congruence propagation, sampling, and the standard §98 priced solve; hence polynomial time when this entire product is polynomial (in particular when every local/chord domain has one residue). Unrestricted binary ratios, including §101's star subset-sum barrier, need not have a small local phase product, and §100's general ratio hardness is not contradicted.
+
+### Independent controls; exact scope of replay
+
+[Signed uniform-ratio graph replay](../../code/uniform-signed-ratio-graph-phase-replay.cjs) implements minimal scales and their cycle-consistency check, integer-weight Kruskal selection, signed leaf congruences, exact sampled prices, and reconstruction. It uses an independent exhaustive quotient feasibility/price oracle on small fixtures, not a new b-matching implementation; the polynomial priced oracle in the theorem is the established §98 construction. Across 650 independently enumerated original and quotient instances (431 cyclic, 529 feasible, 2289 negative endpoint slopes), all optima and reconstructed witnesses match. Enumerated 6773 phase tuples, of which 611 pass the congruence/domain screen. All 1808 candidate spanning trees in these small cases independently confirm the minimum phase product; 187 fixtures strictly improve upon the first enumerated spanning tree. All 431 perturbed non-tree magnitude ratios are correctly rejected as inconsistent. A further 100 arbitrary signed trees with singleton local activity domains and huge binary magnitudes use one phase and an independent exact fixed-local leaf quotient oracle (the minimal scale can have 1328 decimal digits). These verify the arithmetic decomposition and price preservation, not runtime of a general weighted matching implementation. No fixed-exponent computation or intrinsic literal-one cost claim is made.
