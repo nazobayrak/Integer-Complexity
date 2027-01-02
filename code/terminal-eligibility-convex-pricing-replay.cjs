@@ -1,0 +1,29 @@
+'use strict';
+// Global smaller denominations and arbitrary eligibility only at the largest.
+const {profile,at,takePrefix}=typeof require==='function'?require('./convex-carry-binary-multiplicity-replay.cjs'):carryInput;
+const assert=(x,m)=>{if(!x)throw Error(m)},sum=a=>a.reduce((s,x)=>s+x,0n),min=(a,b)=>a<b?a:b,max=(a,b)=>a>b?a:b;
+class Flow{
+ constructor(n){this.G=Array.from({length:n},()=>[]);}
+ edge(u,v,c){let a={v,c,r:this.G[v].length},b={v:u,c:0n,r:this.G[u].length};this.G[u].push(a);this.G[v].push(b);return a;}
+ run(s,t){let total=0n;for(;;){let p=Array(this.G.length).fill(null),q=[s];p[s]=[-1,-1];for(let k=0;k<q.length&&p[t]===null;k++){let u=q[k];for(let i=0;i<this.G[u].length;i++){let e=this.G[u][i];if(e.c>0n&&p[e.v]===null){p[e.v]=[u,i];q.push(e.v);}}}if(p[t]===null)break;let d=null;for(let v=t;v!==s;){let[u,i]=p[v],e=this.G[u][i];d=d===null?e.c:min(d,e.c);v=u;}for(let v=t;v!==s;){let[u,i]=p[v],e=this.G[u][i];e.c-=d;this.G[v][e.r].c+=d;v=u;}total+=d;}return total;}
+}
+function network(cap,types){let s=0,t=1+types.length+cap.length,G=new Flow(t+1),inf=sum(cap)+1n,arcs=[],loads=[];for(let i=0;i<types.length;i++){arcs.push(G.edge(s,1+i,0n));for(let j of types[i].T)G.edge(1+i,1+types.length+j,inf);}for(let j=0;j<cap.length;j++)loads.push(G.edge(1+types.length+j,t,cap[j]));return{G,s,t,arcs,loads};}
+function topCurve(cap,types){let J=types.map((x,i)=>({...x,i})).sort((a,b)=>Number(!!b.m)-Number(!!a.m)||(a.v<b.v?-1:a.v>b.v?1:a.i-b.i)),{G,s,t,arcs}=network(cap,J),runs=[],M=J.filter(x=>x.m).length,lo=sum(J.slice(0,M).map(x=>x.n)),base=sum(J.slice(0,M).map(x=>x.n*x.v));for(let i=0;i<M;i++)arcs[i].c=J[i].n;if(G.run(s,t)!==lo)return{ok:false};for(let i=M;i<J.length;i++){arcs[i].c+=J[i].n;let n=G.run(s,t);if(n)runs.push({n,v:J[i].v,i:J[i].i});}return{ok:true,runs,lo,base,hi:lo+sum(runs.map(x=>x.n))};}
+function topWitness(cap,types,runs,k){let counts=types.map(x=>x.m?x.n:0n);k-=sum(counts);for(let a of runs){let n=min(a.n,k);counts[a.i]+=n;k-=n;}assert(k===0n,'top choice');let {G,s,t,arcs,loads}=network(cap,types);for(let i=0;i<types.length;i++)arcs[i].c=counts[i];assert(G.run(s,t)===sum(counts),'top assignment');return{counts,load:loads.map(x=>G.G[t][x.r].c)};}
+function solve(w,B,menus,types){let L=w.length-1,r=w.slice(1).map((x,i)=>x/w[i]),b=w.slice(0,L).map((x,i)=>sum(B.map(y=>y/x%r[i]))),cap=B.map(x=>x/w[L]),bt=sum(cap),P=profile(b,r,menus);if(!P.ok)return{ok:false};let H=topCurve(cap,types);if(!H.ok)return{ok:false};let lo=max(H.lo,bt-P.F.hi),hi=min(H.hi,bt-P.F.lo);if(lo>hi)return{ok:false};
+ const price=k=>H.base+takePrefix(H.runs,k-H.lo)+P.F.val+takePrefix(P.F.runs,bt-k-P.F.lo);
+ let a=lo,z=hi;while(a<z){let m=(a+z)/2n;if(price(m+1n)>=price(m))z=m;else a=m+1n;}let k=a,W=topWitness(cap,types,H.runs,k),A=at(P,b,r,bt-k);assert(A.ok,'lower reconstruction');let R=B.map((x,i)=>x-W.load[i]*w[L]),lowerLoads=Array.from({length:L},()=>B.map(()=>0n));
+ for(let j=L-1;j>=0;j--){let n=A.u[j];for(let i=0;i<B.length;i++){let q=min(n,R[i]/w[j]);R[i]-=q*w[j];n-=q;lowerLoads[j][i]=q;}assert(n===0n,'global load');}assert(R.every(x=>x===0n),'exact load');let cost=price(k);assert(cost===A.cost+sum(types.map((x,i)=>x.v*W.counts[i])),'witness price');return{ok:true,cost,k,counts:W.counts,load:W.load,u:A.u,lowerLoads,topRuns:H.runs.length,lowerRuns:P.F.runs.length};
+}
+function brute(w,B,menus,types){let L=w.length-1,top=[];for(let x of types)for(let i=0;i<Number(x.n);i++)top.push(x);let best=null;
+ function lower(R,k,c){if(k<0){if(R.every(x=>!x)&&(best===null||c<best))best=c;return;}let m=menus[k],V=[];for(let x of m.runs)for(let i=0;i<Number(x.n);i++)V.push(x.v);V.sort((a,b)=>a<b?-1:a>b?1:0);let v=m.base;for(let i=0;i<=V.length;i++){let n=m.m+BigInt(i),S=R.slice();for(let j=0;j<S.length;j++){let a=min(n,S[j]/w[k]);S[j]-=a*w[k];n-=a;}if(!n)lower(S,k-1,c+v);if(i<V.length)v+=V[i];}}
+ function rec(i,R,c){if(i===top.length){lower(R,L-1,c);return;}let x=top[i];if(!x.m)rec(i+1,R,c);for(let t of x.T)if(R[t]>=w[L]){R[t]-=w[L];rec(i+1,R,c+x.v);R[t]+=w[L];}}rec(0,B.slice(),0n);return best;
+}
+let seed=832027,rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n;},cases=0,feasible=0,overlap=0,forced=0,huge=0,mandatoryTop=0;
+for(let q=0;q<1400;q++){let L=1+rand(3),w=[1n],t=1+rand(4);for(let j=0;j<L;j++)w.push(w.at(-1)*BigInt(2+rand(3)));let B=Array.from({length:t},()=>BigInt(rand(12*L))),menus=Array.from({length:L},()=>({m:BigInt(rand(2)),base:BigInt(rand(9)-4),runs:Array.from({length:1+rand(2)},()=>({n:BigInt(rand(4)),v:BigInt(rand(17)-8)}))})),types=Array.from({length:1+rand(3)},()=>({T:Array.from({length:t},(_,i)=>i).filter(()=>rand(3)),n:BigInt(rand(3)),v:BigInt(rand(17)-8),m:rand(4)===0}));
+ if(q%3===0){B=B.map(()=>0n);for(let j=0;j<L;j++){let m=menus[j],n=m.m+BigInt(rand(Number(sum(m.runs.map(x=>x.n)))+1));B[rand(t)]+=n*w[j];}for(let x of types)if(x.T.length)B[x.T[rand(x.T.length)]]+=(x.m?x.n:BigInt(rand(Number(x.n)+1)))*w[L];forced++;}
+ if(types.some((a,i)=>types.some((b,j)=>i<j&&a.T.some(x=>b.T.includes(x))&&a.T.some(x=>!b.T.includes(x))&&b.T.some(x=>!a.T.includes(x)))))overlap++;
+ if(types.some(x=>x.m&&x.n))mandatoryTop++;let A=solve(w,B,menus,types),D=brute(w,B,menus,types);assert((A.ok?A.cost:null)===D,'independent physical optimum');cases++;feasible+=+A.ok;
+}
+for(let q=0;q<100;q++){let a=10n**BigInt(20+rand(60))+3n,L=2+rand(15),w=[1n];for(let j=0;j<L;j++)w.push(w.at(-1)*BigInt(2+rand(8)));let B=[a*w[L]+1n,a*w[L]+2n,a*w[L]+3n],menus=w.slice(0,L).map((x,j)=>({m:0n,base:0n,runs:[{n:sum(B)/x+10n,v:3n*x}]})),types=[{T:[0,1],n:2n*a,v:3n*w[L]-1n},{T:[1,2],n:2n*a,v:3n*w[L]-1n},{T:[0,2],n:a,v:3n*w[L]+1n}];let A=solve(w,B,menus,types);assert(A.ok&&A.k===3n*a&&A.cost===3n*sum(B)-3n*a,'huge cheapest full top');huge++;}
+const out={cases,feasible,forced,overlap,huge,mandatoryTop};if(typeof module!=='undefined'){module.exports={solve,topCurve,controls:out};if(typeof require!=='function'||require.main===module)console.log(JSON.stringify(out));}
