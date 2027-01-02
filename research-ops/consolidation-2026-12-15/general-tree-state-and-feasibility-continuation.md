@@ -787,3 +787,47 @@ Suppose each of the r selected coordinates has at most s_i distinct values. Comp
 [Joint radix resource replay](../../code/two-sparse-joint-resource-spectrum-replay.cjs) combines the actual local moments, covariance Gram basis and §127 root/witness modules. 50 finite modular fixtures with several dependent signed resources;48 nonempty cases all compress to rank≤2, including35 constant vectors. 18 independent-coordinate marginal cap reconstructions give an aggregate Cartesian bound97 versus67 actual joint vectors. All67 joint vector states and multiplicities match complete physical tuple enumeration. All48 arbitrary nonlinear vector-payoff minima (sum of squared full-vector coordinates in the fixture) lift to the exact chosen attainable vector, with five joint-cap exceedances correctly detected. Further12 wide abstract positive spectra, with up to33-coordinate integer vectors and very large binary radix codes, round-trip every vector and multiplicity through the scalar Hankel inverse.
 
 Large radix testing exposed stack-depth limits in the prior illustrative scalar root code. The [scalar replay](../../code/two-sparse-price-spectrum-hankel-replay.cjs) now uses iterative gcd and an explicit Sturm interval stack, preserving the exact signed-remainder rule and root order; exposes its existing moment function for reuse. Independently reran all §127 controls with identical counts (92 optimizer witnesses,80 huge reconstructions,141,806 root steps). General declared phase resource interfaces only; no fixed exponent or intrinsic integer-complexity inference.
+
+
+## 129. Flat multivariate resource moments and exact inertia spectrum recovery (2 January 2027 UTC)
+
+**Swarm synthesis / same-idea audit at `ac7e72ebc7b93b9b88a7830b8bb8c0f4e303f359`.** All764 account chats inspected; 19 ordinary project chats, one Work, zero supported sends. Checked THEORY.md, both topical indexes, consolidation README, canonical §§125–128, local marginal, covariance and scalar/radix spectrum replay sources. Compare Curto and Fialkow, [Truncated K-moment problems in several variables](https://arxiv.org/abs/math/0507067), whose flat-extension theorem characterizes finite atomic representing measures, and Kunis et al., [A multivariate generalization of Prony's method](https://arxiv.org/abs/1506.00450). Flat moment rank and finite interpolation are established ideas. **Strict repository extension:** the physically supplied finite modular phase model provides exact bounded-degree moments and conditional counts, and an integral radix code plus symmetric pencil inertia recovers a potentially growing joint resource spectrum and witnesses in polynomial binary-input time at fixed flatness degree. This is not a new general flat-extension theorem, nor an unrestricted polynomial solution of the price problem in §121.
+
+### Exact flatness test for the realized support
+
+Keep §125's explicit full-period modular fiber with bounded-locality fixed-degree piecewise polynomial resources C=(C₁,…,C_m), scaled to integers as in §128. The full fiber induces a positive discrete measure on its distinct realized resource vectors S: multiplicity n_z is the number of physical tuples realizing z. If it is empty, the zeroth moment detects this. For nonempty S, let V_d be the space of restrictions to S of polynomials of total degree≤d in C. Its Gram matrix G_d on all monomials up to degree d has entries
+
+```
+(G_d)_(α,β)=Σ_(z∈S) n_z z^(α+β).
+```
+
+Positivity gives rank G_d=dim V_d. If rank G_(d+1)=rank G_d, equality of the nested spaces follows, and each coordinate times any v∈V_d belongs to V_(d+1)=V_d. The space contains 1; inducting on products shows every polynomial restricted to S belongs to V_d. Since distinct points can be separated by coordinate polynomials, for each z multiply one linear separator for each other point and normalize to obtain its point indicator. Consequently V_d=R^S and the common rank is exactly s=|S|. Conversely if V_d already fills R^S then rank stabilizes. Thus the flatness test is both necessary and sufficient for **degree-d interpolation on the actual physical support**, not a relaxed moment feasibility test. If ranks differ, s>rank G_d; no approximation or claim of impossibility is made.
+
+For fixed d, the two monomial lists contain O(m^(d+1)) entries. Each Gram entry is a product of at most 2d+2 resource factors, and §125's exact bounded-locality moment oracle applies by expanding products into input-listed local terms. This is polynomial in binary input size for fixed d, physical locality and local degree. It need not be polynomial when d varies. Greedily select a positive definite principal basis G of G_d, checking rank against G_(d+1); let b₁,…,b_s denote its monomials. These form an evaluation basis on S. The case d=0 includes a constant resource vector.
+
+### Recover every integer resource vector using only a symmetric moment pencil
+
+Use §128's conservative integral bounds and injective radix code J on vectors, with interval 0≤J<B^m. Define the symmetric matrix H with H_ij=Σ_z n_z J(z)b_i(z)b_j(z). This requires moments of degree at most 2d+1, already available from the flatness test. Let E be the square matrix E_(z,i)=b_i(z), which is invertible. Then
+
+```
+G=Eᵀ diag(n_z) E,
+H−tG=Eᵀ diag(n_z(J(z)−t)) E.
+```
+
+By Sylvester's inertia law, the negative index of H−tG counts **distinct** codes J(z)<t, regardless of their multiplicities. For a half-integer t the matrix is nonsingular (codes are integers). Thus recursively split the integer code interval at mid+1/2, discard empty intervals using exact negative-index differences, and isolate each distinct integer code. There are O(s log B^m) interval nodes that require splitting, so s may grow polynomially with m. Use exact rational symmetric elimination, with nonsingular 1×1 or 2×2 pivots, to compute the inertia; Schur complement entries are ratios of minors of polynomial-bit input matrices, so rational elimination has polynomial bit complexity. The illustrative integer replay below takes positively scaled Schur complements and primitive reductions. The theorem does not require high-order global moments, explicit polynomial root factorization, floating-point eigenvalues, or a priori bounded spectral cardinality. Decode each isolated code by ordinary radix division. This uses the same moment interface as §128 but a different algorithmic parameter: **fixed interpolation degree, not fixed atom count**.
+
+### Exact multiplicities and physical witness without high-degree interpolation
+
+For recovered z let v_z=(b_i(z)) and set D=det G>0, t_z=adj(G)v_z, h_z=v_zᵀ t_z. Positivity and the evaluation-basis factorization give b(x)ᵀ G⁻¹ v_z=δ_(x,z)/n_z for x∈S, hence h_z=D/n_z>0. Consequently n_z=D/h_z and
+
+```
+I_z(C)=b(C)ᵀ t_z/h_z
+```
+
+is the exact degree≤d indicator of the selected resource vector on every feasible tuple. On conditioned subfibers (fixed prefix, clipped next port), the same indicator remains valid; its sum is an exact integer count obtainable from §125's degree≤d conditional moments. Bisect each physical interval using positive counts and fix the selected singleton, as in §127. This lifts any selected resource vector to a physical tuple satisfying all original modular constraints, in polynomial time including the number of ports and the logarithms of their widths. It gives exact multiplicities, extrema for arbitrary evaluable downstream functions of the resource vector, Pareto frontiers, or witnesses for chosen vector predicates. It cannot distinguish hidden tuples sharing the same vector unless their distinguishing observable is included in C.
+
+### Why flatness degree gives a genuinely different tractable class
+
+For one free full-period port x∈{0,…,q−1} with a second port providing modular compensation, take m=q−1 coordinates C_i=1{x=i}. Their vectors are 0 and the m distinct standard unit vectors. Degree1 polynomials interpolate every indicator: C_i and 1−Σ C_i. The spectrum has m+1 atoms and even covariance rank m, so neither fixed total cardinality (§127–128) nor fixed covariance rank plus fixed marginal cardinality certifies this growing family. Rank flatness degree1 succeeds. Conversely m independent free binary resources have 2^m vectors and cannot have bounded flatness degree: the dimension of degree-d monomials grows only polynomially in m for fixed d. This gives an exact sparse-spectrum structural parameter rather than an unsupported algorithm for arbitrary resources.
+
+[Exact flat-resource replay](../../code/two-sparse-flat-resource-spectrum-replay.cjs) uses the actual §125 local marginal kernel, Bareiss determinant systems, integer symmetric Schur complements, radix interval inertia and conditional indicator bisection. 58 modular fixtures,51 flat recoveries and7 nonflat recognitions;220 realized atoms and exact multiplicities match exhaustive physical enumeration, all51 selected full-vector nonlinear payoff witnesses lift, and15 successful cases have more than four atoms. 5,934 local queries,11,776 exact inertia threshold evaluations,315 conditional queries. The one-hot family grows to14 atoms with wide integer coordinates. The brute oracle is only the small-fixture control, not part of the spectral method. General declared resource theory; no intrinsic literal-one claim.
