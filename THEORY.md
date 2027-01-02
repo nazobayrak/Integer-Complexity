@@ -113,6 +113,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Complete nontrivial-index large-denominator exclusion (§192)](integer-complexity/rank-seven-frontier-continuation.md#192-complete-large-denominator-nontrivial-index-residual-exclusion-2-january-2027-utc): 16,659,112 coefficient profiles, zero cofactors; §§189/191/192 exhaust all D≥6 both-edge classes at cap24, integration pending.
 [Complete large-denominator integration (§193)](integer-complexity/rank-seven-frontier-continuation.md#193-complete-large-denominator-integration-and-six-first-fractional-closures-2-january-2027-utc): removes 66 fine alternatives and six distinct first-fractional obligations; global 42/227/4,282, checkpoint193 active; D≥23 unchanged.
 [Higher-precision strict terminal corridors (§194)](integer-complexity/rank-seven-frontier-continuation.md#194-higher-precision-terminal-stripes-and-thin-strict-slope-corridors-2-january-2027-utc): necessary min-gap valuation bound and exact integral-letter correction; conditional 1/3 coefficient for remaining strict J=2 profiles.
+[Off-grid precision and forced fractional grid row (§195)](integer-complexity/rank-seven-frontier-continuation.md#195-off-grid-depth-reserve-and-new-forced-fraction-in-the-two-four-edge-profile-2-january-2027-utc): sole (2,4) one-fraction unit-late profile forces opposing 2δ depth q and unique constant numerator; exact geometric transfer pending.
 
 | Question | Start with |
 |---|---|

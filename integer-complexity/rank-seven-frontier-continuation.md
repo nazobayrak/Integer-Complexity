@@ -1656,3 +1656,51 @@ Indeed both sides must have the same valuation q<gamma_J and one may divide thei
 ### Exact controls
 
 [Strict terminal depth-corridor replay](../code/rank-seven-strict-terminal-depth-corridor-replay.cjs) tests 2,400 exact integer-scaled inverse recurrences over p=2,3,5,7, including 1,200 signed integral perturbations. 3,577 terminal coefficient congruences, 3,294 higher-precision exact surviving digits, 846 Lucas valuation comparisons and 2,400 refined first-terminal congruences agree. 1,149 independent Frobenius integral-letter coefficient controls verify the unit correction; nine compatible full-precision first-row cases verify the additional digit requirement. These controls are arbitrary generic polynomials, not purported actual positive canonical products. No fixed target. Integrating valuation-corridor constraints with exact support geometry or a full reciprocal lift remains open; checkpoint193 and **42 shapes,227 modes,4,282 obligations; D≥23, d_+≥7** remain unchanged.
+
+
+## 195. Off-grid depth reserve and new forced fraction in the (2,4) edge profile (2 January 2027 UTC)
+
+**Swarm synthesis / same-idea audit at `604ec592370317fb975e0c84d36d61c6b37a7f96`.** Inspected 764 active account records over16 pages (19 ordinary project chats, one Work, no supported sends). Checked THEORY.md, both topical indexes, canonical asymptotic §§17.152,165,168, reciprocal §§138,147–148, continuation §§153,155–157,161,166,193–194, [sole generator residual replay](../code/larger-factor-fractional-reserve-replay.cjs), [two-fraction smaller menu](../code/rank-seven-sole-smaller-tetranomial-catalogue.cjs), common target screen and checkpoint193. The original Newton-edge reduction is only mod p at scaled coefficients; the higher terminal strict-slope result §194 concerns the opposite, endpoint-essential case. **Strict edge-lattice precision refinement:** on the sole δ grid use full p^q congruences despite dominated off-grid letters, and p^(2q) for the integral off-grid letter above δ. In the surviving one-fraction (m,n)=(2,4) profile with that unit letter, this forces a new strict opposing coefficient at deficit 2δ which the mod-p edge support misses.
+
+### Grid precision uniform in the scalar depth
+
+Let P have constant1, edge positions positive integer multiples of δ with coefficients p^(-j q) u_j, u_j p-integral, and any other positive positions i not in δZ with depths d_i≤q floor(i/δ). Let H have integral p-adic coefficients and constant1 through jδ in question, and Q=H/P. Put z=p^q and define R(X)=1/(1+Σ u_j X^j), the exact grid inverse. Then
+```
+z^j Q_(jδ) ≡ R_j mod z.
+```
+To see this, in the ordered-word expansion any word with off-grid letters consumes total off-grid length T>0. Sum the integer parts floor(i/δ) over those letters. The sum of their strictly positive fractional parts is positive, so ceil(T/δ)≥1+Σ floor(i/δ). At the total integer grid index jδ the other grid letters can therefore use at most j−ceil(T/δ) grid units; integral H length only reduces this. The total depth ≤q(j−1). A word with only grid letters and a positive H index requires that H index also be on the grid, and again loses at least q. The remaining terms are exactly the full signed grid inverse with H_0=1, whose scaled coefficients are R_j. This proves the mod-z congruence even when many off-grid letters collide with each other. It does not apply if an omitted on-grid letter has an arbitrary subedge depth; that letter must be included in the grid polynomial.
+
+Now suppose the only other P letter is an integral unit at ε with δ<ε<2δ (in particular it is off-grid). Any word containing it consumes more than one grid unit, hence loses at least2q. For pure grid words the only H index contributing above that precision is δ. Thus the sharper identity
+```
+z^j Q_(jδ) ≡ R_j + z H_δ R_(j−1) mod z²
+```
+holds for j≥1. This uses the full integral coefficient H_δ, not a guessed leading residue; it holds for every q, even when q is arbitrarily large.
+
+### Terminal obstruction and exact extra fractional coefficient
+
+In the sole-generator smaller three-chain one-positive-fraction profile with e=2δ, f=4δ, first fractional omission U=4 and ε the other nonleading unit at mask6, positivity puts δ<ε<2δ. Write
+```
+P=1+(w/z) Z^δ+ Z^ε+(u/z²) Z^(2δ),
+1≤w<z, 1≤u<z², gcd(wu,3)=1, z=3^q.
+```
+The canonical product prefix has H_δ=1 (§147), and Q_5δ=0 because f=4δ while 5δ<e+f. In the grid inverse (1+wX+uX²)^(-1), direct recurrence gives
+```
+R_1=−w,  R_2=w²−u,
+R_4=w⁴−3w²u+u²,
+R_5=−w(w²−u)(w²−3u).
+```
+First reduce the terminal row modulo z: as w and w²−3u are ternary units, it forces u≡w² mod z. Write u=w²+z v with v integral. The second precision terminal equation is R_5+z R_4≡0 mod z². Substituting and dividing by z yields −2w³v−w⁴≡0 mod z, hence v≡−w/2 mod z (2 invertible). The strict bound 0<u<z² determines the constant numerator uniquely for each w,q:
+```
+u ≡ w²−z w/2 mod z².
+```
+At deficit 2δ, the higher-precision grid coefficient is z² Q_(2δ)≡−z(v+w)≡−z w/2 mod z². Since w is a unit, the actual coefficient has **exact depth q**, rather than the maximal edge depth 2q. In the positive canonical almost-unit model it must lie strictly between 0 and1, so its numerator is exactly the least positive residue of −w/2 modulo z.
+
+This is a new mandatory opposing fractional position at 2δ, absent from the original edge menu [δ,3δ,4δ], and distinct from the unit-shifted mandatory deficit ε+δ of §161 (strictly between2δ and3δ). It gives one additional strict fractional reserve in that specific one-fraction profile and can be appended as a mandatory geometric equality, without asserting it is a mod-p edge letter. For q=1, w=1 or2, the unique u values are4 and1 respectively, and Q_(2δ)=w/3. The derivation holds for all q and does not reduce q to a finite tested range.
+
+In the two-positive-fraction sole-smaller off-edge profile with δ<η<2δ and extra depth l≤q, the first mod-z terminal argument still forces u≡w² mod z, so Q_(2δ) has depth at most q, but the second precision can receive extra fractional-word contributions. **Do not impose** the one-fraction strict target or the stronger numerator congruence in that case without a separate derivation. This distinguishes subunit from unit extra letters explicitly.
+
+### Exact controls and next transfer
+
+[Higher grid precision replay](../code/rank-seven-edge-grid-high-precision-replay.cjs) checks15,070 generic scaled-grid congruences over 2,000 random odd-prime profiles with arbitrary dominated off-grid coefficients, then2,845 second-precision grid rows among569 one-fraction terminal numerator candidates. All84 residue-compatible cases exhibit the exact new depth-q coefficient; the80 possible w,q pairs at q≤4 each force its unique positive numerator u. Further4,500 first-precision rows on900 two-fraction profiles verify the weaker reserve. The proof itself has no bound on q. These exact local recurrences and congruence-compatible examples do not certify entire positive almost-unit products.
+
+Checkpoint193 contains17 first sole-edge witnesses at (m,n)=(2,4), U=4. They must be replayed with the **additional strict 2δ target** and loss reserve, while all other sole/strict/two-fraction alternatives remain available. The new theorem is not yet integrated; the global frontier remains **42 shapes,227 modes,4,282 obligations; D≥23, d_+≥7**. General normalized reciprocal theory only.
