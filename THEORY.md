@@ -95,6 +95,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Positive-coordinate joint residual completion (§174)](integer-complexity/rank-seven-frontier-continuation.md#174-positive-coordinate-joint-coarsening-and-rank-two-residual-completion-2-january-2027-utc): 702 component closures, 2,248 failed rank-two equality lines, two finer branches closed; 4,288 first-fractional obligations unchanged.
 [Rank-three positive collision planes (§175)](integer-complexity/rank-seven-frontier-continuation.md#175-positive-rank-three-collision-planes-and-exact-coordinate-cone-rays-2-january-2027-utc): exact coordinate-cone ray test and 296,711 admitted plane/field contradictions; 477 empty disjunctions, overall rank bounds unchanged.
 [Certificate-conditioned inherited quotient closure (§176)](integer-complexity/rank-seven-frontier-continuation.md#176-certificate-targeted-planes-and-inherited-field-only-quotient-closure-2-january-2027-utc): 4,272 of 4,318 digit-specific child systems excluded, 479 empty root disjunctions; 4,288 obligations unchanged.
+[Conditional positive pair neighborhood (§177)](integer-complexity/rank-seven-frontier-continuation.md#177-conditional-positive-pair-compatibility-and-higher-rank-neighborhood-coarsening-2-january-2027-utc): exact two-line positivity and conditional maximal-row coarsening exclude 3,369 higher-rank candidate instances before child replay; 4,288 obligations remain.
 
 | Question | Start with |
 |---|---|
