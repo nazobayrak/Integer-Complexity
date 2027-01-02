@@ -3720,3 +3720,55 @@ For a requested integer load vector x<=B, apply the exact rank recursion with x_
 ### Exact independent replay and scope
 
 [Hierarchical overlapping menu replay](../../code/hierarchical-bipartite-load-polymatroid-replay.cjs) tests1150 mixed-radix refining hierarchies (155 with intersecting distinct same-level menus), against exhaustive enumeration of24,809 actual load vectors. 14,566 subset rank checks,326,716 submodular inequalities,3465 simultaneous priority-prefix equalities,1150 signed reward cases,11,500 min-cut separations with exact minimizing subsets,5587 prescribed integer-load comparisons (478 hull holes) all agree. Another100 fixtures with enormous 20–79 digit counts/ratios exercise actual incremental residual max flows and cut separation without expanding individual tokens. The replay's bit masks encode small fixtures only; the general proof uses arbitrary explicitly represented incidence and partition nodes. In the arithmetic-tree application, divisibility, indivisibility and hierarchical containment must be established from the supplied raw-label model; a compatibility relaxation yields valid necessary value bounds but not unrestricted realizability or intrinsic integer-complexity conclusions. No fixed exponent.
+
+
+## 82. Flattened closure network and exact compact extended formulation for hierarchical load hulls (2 January 2027 UTC)
+
+**Literature / cross-lane synthesis and existing-idea audit at `69f868d8a476c7a0a59b4d641061cd6470960d20`.** Checked THEORY.md (blob 3fc1569f79737a63d131c213dd500fccffdc0705), both indexes, state §§77,79–81, [hierarchical overlapping-menu replay](../../code/hierarchical-bipartite-load-polymatroid-replay.cjs), [size-refining replay](../../code/size-refining-load-polymatroid-replay.cjs), [global hull replay](../../code/divisible-token-load-polymatroid-replay.cjs). Section 81 computes separation by a sequence of recursive min cuts; §80 has a compact linear hinge formulation for the disjoint-menu specialization; neither gives one global graph and a compact linear extension for the overlapping case. **Strict synthesis:** telescope the hierarchical stop-versus-expand costs into one closure network, and use a monotone hinge majorant to encode all source capacities linearly while preserving exact hull membership.
+
+### Primary context
+
+[Kolmogorov–Zabih, What energy functions can be minimized via graph cuts? (IEEE TPAMI 2004)](https://doi.org/10.1109/TPAMI.2004.1262177) ([author manuscript](https://pub.ista.ac.at/~vnk/papers/KZ-PAMI-graph_cuts.pdf)) develops classical graph representations of binary energy functions with unary terms and implication constraints. [Edmonds' polymatroid framework](https://doi.org/10.1007/3-540-36478-1_2) gives the general polyhedral setting. We use standard min-cut machinery, not a new general minimization principle. The specific telescoping representation and linearized **pessimistic hinge** lift below are derived from the arithmetic hierarchy of §81. Its continuous hull was proved independently there.
+
+### One global graph for the recursive separator
+
+Use exactly the §81 hierarchy: partitions P_(-1)={T},P_0,...,P_(L−1) refine with denomination, each level-j type q has supply n_q units of weight w_j and eligible union of P_j cells inside one parent cell. Fix x>=0, and write u_(j,t)=w_j floor(B_t/w_j), with u_(L,t)=0. Define exact hinges
+```
+h_(j,t)=(x_t−u_(j,t))_+    (0<=j<L),
+h_(L,t)=x_t.
+```
+They are nondecreasing in j. Let H be a cell of P_j. Its capacity-stop choice in §81's minimization has contribution A_H=−Σ_(t∈H) h_(j,t). If it expands, its child stop terms sum to −Σ_(t∈H) h_(j+1,t), including virtual terminal singleton stop terms at j=L−1. Thus relative to stopping at H the unary expansion cost is
+```
+Δ_H=−Σ_(t∈H)(h_(j+1,t)−h_(j,t))<=0.
+```
+Image of the recursion: choose a set of **expanded** real cells closed under taking ancestors (virtual root treated as expanded). If H is not expanded, none of its descendants expands, and the target paths stop at H. For every local type q, pay w_j n_q iff any eligible cell at that level expands; this is exactly §81's coverage penalty. The telescoping separator equals the base sum of the P_0 stop costs, plus the Δ_H of the expanded cells, plus these coverage costs. No target subset is lost: a stopped cell's minimizing subset consists of its positive hinge targets, and a fully expanded target contributes −x_t.
+
+Construct one graph with source s, sink t, a node for every real cell H and every type q:
+- s→H capacity c_H=−Δ_H=Σ_(t∈H)(h_(j+1,t)−h_(j,t));
+- H→parent(H) infinite capacity when its parent is a real cell;
+- H→q infinite capacity for every incidence that H is in q's allowed union;
+- q→sink capacity w_j n_q.
+
+The source-side cells encode expanded cells and the source-side types pay precisely coverage (extra types need not be selected). A finite cut enforces the required implications. For a fixed valid expansion the source-cut contributions pay c_H exactly on the unexpanded cells. The base stop costs minus Σ_H c_H telescope to **−Σ_t x_t**, since the real partition cells cover each target at each level and the terminal hinge is x_t. Thus
+```
+min_(S⊆T) [r(S)−x(S)] = mincut(global graph) − Σ_t x_t.
+```
+This replaces the sequence of nested min cuts by a **single ordinary max flow**, with graph size polynomial in the explicit hierarchy and incidence. It is also consistent when several roots at level0 would have been processed separately: their disjoint groups simply attach to the same source/sink. An infinite arc may safely be bounded above by total finite capacities plus1 for integer data (or any strictly larger rational bound). Recover a violated subset from a minimum cut by, for each target, following its path until the first unexpanded cell H and choosing t iff x_t>u_(j,t); if fully expanded choose t when x_t>0. Since the cut attains the global minimum over all expansions and target choices, the returned subset attains the exact negative violation, not merely a separating heuristic.
+
+### Exact linear extended formulation: hinges need not be forced equal
+
+To avoid nonlinear hinge equalities, make h_(j,t) auxiliary real variables and impose only
+```
+x_t>=0,
+h_(j,t)>=0,   h_(j,t)>=x_t−u_(j,t),   h_(j,t)<=h_(j+1,t),
+h_(L,t)=x_t.
+```
+The source arc capacities c_H are linear differences of these variables and remain nonnegative. Require conventional nonnegative flow variables with conservation in the global graph, source arc capacities c_H, type-to-sink capacities w_j n_q, and unrestricted implication arcs. Require flow value **exactly Σ x_t**. All constraints are linear in x, hinges and flows; capacities on implication arcs can be omitted rather than using data-dependent big M.
+
+Why majorants suffice: for each valid expansion, the unexpanded cells on any one target's path form a suffix starting at its stop level k. The total source arc contribution for that target is then h_L−h_k=x_t−h_k; if fully expanded it is zero. Replacing exact hinges by any allowed majorants can only **decrease** the cut value for every such expansion, because h_L is fixed and h_k can only increase. Coverage costs are unchanged. Thus the resulting mincut is at most the true exact-hinge mincut. A flow of value Σx under majorant capacities certifies that the true mincut is at least Σx, i.e. the exact separator is nonnegative and x belongs to the hull. Conversely, if x is in the hull, choose exact hinges: the separator is zero (empty S always available), so max flow has exactly the required value. This proves the projection is exact. The majorant direction matters: treating arbitrary positive-part differences as independent optimistic capacities would not prove membership.
+
+With G real cells, K supply types, I explicit incidences and T targets across L levels there are O(LT+G+K+I) variables and linear constraints, counting flow conservation and capacities; numbers have input-polynomial bit length. The same construction gives a direct primal certificate consisting of hinges and one feasible flow, and a violated subset from an exact-hinge minimum cut. This is a continuous projected hull formulation, not an integer assignment formulation. The integer-hole and physical witness criteria of §81 still apply to actual indivisible token placements. It extends §80's linear hinge system to overlapping same-scale menus under the precise hierarchy, not arbitrary compatibility.
+
+### Independent controls
+
+[Flattened closure flow replay](../../code/hierarchical-single-cut-extended-formulation-replay.cjs) compares a newly constructed global graph against both §81's recursive separator and direct subset minima on1400 random hierarchies (225 with overlapping menus). 14,000 exact tests use integer and rational-grid destination loads by common denominator scaling;4097 are hull members. All 14,000 tests with deliberately increased monotone hinges confirm the pessimistic direction. The flow certificates are checked arc-by-arc and through exact conservation (210,650 arc checks); returned minimizing subsets match the independent minimum. A further100 large-ratio/count fixtures verify a full-value flow for known physical priority loads. No user data or numerical pure-power target involved. As an arithmetic-tree certificate, this applies to the stated declared hierarchical eligibility model; arbitrary simultaneous exponent constraints or raw-token indivisibility holes require their own checks.
