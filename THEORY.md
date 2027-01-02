@@ -136,6 +136,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Three-ray and shifted-window transfer (§214)](integer-complexity/rank-seven-frontier-continuation.md#214-three-ray-and-shifted-window-support-transfer-2-january-2027-utc): five first witnesses retested, three distinct obligations removed; 4,241 remain, checkpoint214 active.
 
+[Projective return window law (§215)](integer-complexity/rank-seven-frontier-continuation.md#215-projective-return-block-law-for-terminal-windows-2-january-2027-utc): full square-digit window scales by the return multiplicity; seven of nine adjacent primitive patterns excluded, only triple returns survive.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |

@@ -2327,3 +2327,29 @@ For shared strict U=6,J8,L1, retain every one of §212's rays. Write k e=n δ wi
 **Global frontier: 41 shapes,226 modes,4,241 first-fractional obligations; D≥23,d₊≥7 unchanged.** Eight affected obligations remain (one shape, four modes); 40 shapes,222 modes,4,233 obligations are untouched. Active [checkpoint214](../tables/rank-seven-three-chain-checkpoint-214.json).
 
 Replay: `node code/rank-seven-checkpoint-replay.cjs tables/rank-seven-three-chain-checkpoint-211.json code/rank-seven-j8-primitive-window-replay.cjs`.
+
+
+## 215. Projective-return block law for terminal windows (2 January 2027 UTC)
+
+**Literature synthesis / same-idea audit at `7190fbe6351dbdd8336f18fa320847f41f7246d4`.** Read THEORY.md, both indexes, consolidation README, §§153,157,167,210–214, checkpoint214 and the primitive equal-slope catalogue/shifted-window code. [McKenzie and Overbay, *Purely Periodic Second Order Linear Recurrences*, Fibonacci Quarterly 46/47(2), Theorems 1.1 and 1.3](https://www.fq.math.ca/Papers1/46_47-2/McKenzie_Overbay.pdf) relate recurrence periods and finite polynomial quotients, a standard generating-function mechanism even over finite rings. The projective scalar return mechanism is already in §§153,157,210. **Strict repository extension:** combine the projective block factorization with the whole terminal window of §213, not only its last coefficient. The following independent deduction explains exactly when all the window tests are target-blind under repetitions. No claim that the underlying finite-field recurrence theory is new.
+
+Let W∈F_p[X], W(0)=1, degree E≥1. X is a unit modulo W; in the finite quotient unit group, modulo the scalar subgroup, let N be its order. Write W B=1−cX^N with c∈F_p× and deg B=N−E. Every scalar binomial return has degree kN for some positive integer k, and its scalar is c^k. Indeed the return exponents form the kernel of the map from Z into the finite group modulo scalar units. For the quotient of that return and its inverse prefix, put F=kN−E and R=1/W:
+
+```
+Q_k=B(X)(1+cX^N+...+c^(k−1)X^((k−1)N)),
+R²=B²(X)/(1−cX^N)².
+```
+
+Since deg B<N, the k blocks of Q_k have disjoint supports, hence |supp Q_k|=k |supp B|. The shifted terminal window has a simple exact formula for 0≤s<E with F−s≥0:
+
+```
+[X^(F−s)] R² = k c^(k−1) [X^(N−E−s)] B²,
+```
+
+where negative indices mean zero. To see this, numerator exponents congruent to N−E−s mod N other than that index cannot contribute: the next one, 2N−E−s, exceeds deg B²=2N−2E; the preceding one is negative. The denominator coefficient at block k−1 is exactly k c^(k−1). This also handles N−E−s<0 because the next representative is still above the numerator degree. Thus every shifted square digit in the last E indices vanishes **automatically** for p|k. Otherwise all such zero/nonzero statuses equal the one-block statuses. This is stronger than the §210 terminal-only calculation, and applies to arbitrary W, not just primitive trinomials. In particular, if even one required base-block terminal digit is nonzero, the §213 essential off-edge assumptions imply p|k and the opposing edge-support cap M must satisfy M≥p|supp B| (plus any distinct obligatory off-edge labels). The converse is only a leading-digit compatibility test, not existence of a factor pair.
+
+### Adjacent primitive endpoint application
+
+In §167 middle-essential base δ, essential endpoint, E=D+1, the strict middle location implies Dg<η<(D+1)g and b>Da, so §213's strict floor condition is automatic for the primitive grid. The terminal window comprises s=0,…,D, exactly the last E digits. Exhaust the existing **unduplicated** ternary primitive profile menu with support cap24, restricting E=D+1. There are18 scalar profiles grouped into nine support patterns. Seven patterns have a nonzero required digit for every residue variant: (E,D,F)=(3,2,5),(3,2,13),(3,2,29),(3,2,10),(3,2,23),(4,3,9),(4,3,22). The two remaining patterns are (3,2,21) and (4,3,35), both k=3. In particular the F13 first witness from checkpoint214 is now excluded. The two surviving patterns are the exact obstruction to proving impossibility from the leading window alone. The m2,n7 case of §213 likewise has N=3,k=3, explaining both observed zero digits; no closure is claimed for it. For nonadjacent E,D, original middle-essentiality need not imply the stronger floor inequality, so the adjacent catalogue rule cannot be carried over without a separate check.
+
+[Exact replay](../code/rank-seven-projective-return-window-replay.cjs) checks 8,279 window coefficients across 494 independent finite-field polynomial fixtures and 3,659 returns, plus all18 adjacent canonical scalar profiles. The code independently obtains the minimal scalar return from the recurrence, checks projective block size/support and compares every terminal coefficient with direct convolution. Finite controls do not replace the all-k identity. Geometry transfer of the seven excluded support keys is pending. Checkpoint214 remains 41 shapes,226 modes,4,241 first-fractional obligations; D≥23,d₊≥7 unchanged.
