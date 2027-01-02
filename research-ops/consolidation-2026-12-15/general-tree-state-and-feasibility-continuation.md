@@ -935,3 +935,43 @@ The resulting polynomial bᵀa is the exact degree≤d indicator of the entire B
 For the bit bounds, every atomic moment matrix has polynomial-bit entries, computed from moments of degree≤2d+r for maximum fixed atomic degree r. The number of scalar thresholds is O(s times log of the integer bound width), with exact rational symmetric inertia. At each Boolean gate one can use a canonical reduced basis (rational RREF of the transpose, then transpose back). Its bit length is uniformly polynomial: every support subspace also has a basis formed by the corresponding columns of the inverse evaluation matrix, whose entries are ratios of polynomial-size minors of the original integer evaluation matrix. The latter has polynomial-bit entries since d is fixed and resource magnitude has polynomial logarithm. This supplies a bound independent of Boolean circuit depth, rather than assuming arbitrary repeated basis products do not grow. Rational kernel/span/projection at each gate consequently has polynomial bit complexity. The illustrative integer replay uses primitive kernel rows and independent Gram columns; the theorem's canonical normalization provides the uniform bit guarantee. Nonflat failure remains a refusal to certify this method, not evidence of infeasibility.
 
 [Exact Boolean supported-function replay](../../code/two-sparse-flat-boolean-resource-replay.cjs) reuses the actual flat basis, inertia, kernel and conditional-moment code:56 finite modular fixtures,23 successful Boolean-feasible witnesses,27 exact empty predicates and6 nonflat recognitions; all342 Boolean gate ranks agree with direct state-set enumeration. Final accepted states total50 distinct resource vectors and314 physical tuples; projected indicators agree at every feasible tuple. 2,470 scalar threshold checks,236 scalar leaves (113 accepted),154 conditional witness counts. Includes growing one-hot families, large integer polynomial values and shared complement/disjunction constructions. This result is general declared phase-resource theory, not an intrinsic literal-one complexity statement.
+
+
+## 133. Conditional covariance-rank compression and product marginal interpolation (2 January 2027 UTC)
+
+**Weighted synthesis / same-idea audit at `9e31a97d52a8236642a73e9ca28db82cacd19590`.** Checked THEORY.md, both indexes, consolidation README, structural-divisibility, weighted normal-form packet, canonical §§125–132, covariance, flat basis, conditional spectrum and Hankel sources. §128 reduces global vector cardinality via affine covariance rank; §130 allows a flat selector and bounded residual joint cardinality. **Strict extension:** compute nonlinear conditional-function reconstruction and exact rank of the residual resource coordinates from one Schur complement; apply per-selector marginal caps to the selected residual basis, then use products of conditional marginal indicators rather than the potentially much higher degree joint radix indicator. This is ordinary Gram projection and positive covariance algebra applied to the exact physical moment oracle, not a new general covariance theorem.
+
+### Conditional residual rank and pointwise reconstruction
+
+Retain §130's selector A with degree-d flatness and positive Gram G on a monomial evaluation basis b(A) of dimension s_A. Write Y for the remaining m resources. On the finite physical fiber let U=Σ_x b(A(x))Y(x)ᵀ and T=Σ_x Y(x)Y(x)ᵀ, with unnormalized multiplicities. Use §125's moments up to degree max(d+1,2d,2) to obtain these matrices. Set
+
+```
+μ(z)=UᵀG⁻¹ b(z),
+R=T−UᵀG⁻¹U.
+```
+
+For every selector value z, the conditional expectation of Y is μ(z): all functions of A are in the selector interpolation basis and the normal equations give zero residual inner product against every indicator of z. Consequently R is the positive semidefinite sum of outer products r(x)r(x)ᵀ, where r(x)=Y(x)−μ(A(x)). It is the total within-selector covariance numerator (not the unconditional covariance). Zero R is equivalent to every Y being an exact function of A, and its kernel comprises exactly those linear combinations of Y determined by A. This is a deterministic nonlinear dependence test; no distributional independence or Gaussian hypothesis is made.
+
+Let I index an independent principal Gram block of R of rank r. Positivity implies every r(x) lies in im R, so
+
+```
+Y(x) = μ(A(x)) + R[:,I]R[I,I]⁻¹ (Y_I(x)−μ_I(A(x))).
+```
+
+If r=0 this says Y=μ(A) exactly. Thus (A,Y_I) injectively labels the full joint resource vectors even when the discarded coordinates have arbitrarily many marginal values, or depend nonlinearly on A. It preserves all physical multiplicities and every future predicate of the full listed vector. The proof is the same rank/nullspace argument as §128 but in the orthogonal complement of **all** selector functions, rather than only constants. Compute the Gram and cross matrices exactly with determinant scalings if desired (D=det G and R numerator D T−Uᵀadj(G)U).
+
+### Product marginal caps without high-degree joint Hankel powers
+
+For each selector z and selected residual coordinate i∈I, use §130's mixed moment construction with the single Y_i and exact selector indicator I_z to test/recover its conditional marginal support S_(z,i). Suppose each cardinality k_(z,i)≤K_i, where r and K_i are fixed. Then at most Π_i k_(z,i) joint residual combinations exist per selector, and every full vector is uniquely reconstructed by the displayed formula. The bounds concern conditional marginal spectra, not global marginal spectra or unconditional rank.
+
+To recover the joint distribution, one could radix-encode Y_I and apply §130 with joint cap Π K_i. Instead form each conditional one-coordinate Lagrange polynomial l_(z,i,y_i)(Y_i) of degree k_(z,i)−1. For a candidate Cartesian tuple y, the product
+
+```
+I_(z,y)=I_z(A) ∏_(i∈I) l_(z,i,y_i)(Y_i)
+```
+
+is exactly its indicator on the original physical support; if the candidate is unrealized its indicator is identically zero. Conditional marginal atoms are not implicitly assumed independent. Evaluate the sum using bounded-locality moment expansion, keeping exactly the positive counts, and reconstruct all remaining coordinates from (A,y). Degree ≤d+Σ_i(K_i−1) suffices both for joint counts and witness bisection, rather than d+Π K_i−1 from a joint radix Lagrange indicator. Marginal extraction needs degree ≤d+2 max_i K_i. This gives a sharper global interpolation degree bound than the general conditional joint cap of §130, especially as the number of selected coordinates grows within a fixed-parameter class. It is sharp for Cartesian products of independent finite axes: the indicator of a point on such a grid must have total degree at least Σ(k_i−1), as is seen from the unique reduced multivariate polynomial modulo the univariate vanishing polynomials, whose coefficient at the top-degree monomial is nonzero. The selector part adds d as an upper bound; no universal lower bound on that extra d is claimed.
+
+The resulting exact algorithm is polynomial binary-input at fixed d,r,K_i, local degree and locality. Residual rank alone cannot bound spectra (one free conditional integer coordinate may have many values). For example, if a selector has q one-hot states and Y contains five different nonlinear functions of that selector plus two binary hidden values, conditional rank≤2 irrespective of q or magnitude of selector offsets. Fixed conditional caps can succeed when total joint cardinality and unconditional covariance rank grow. If rank is large or any selected conditional cap fails, this sufficient tractability test is inconclusive, not a proof of infeasibility. One may choose a different selector or use another exact method. The relation coefficients and indicators have rational polynomial-bit representations by the same determinant/Gram arguments as earlier sections.
+
+[Conditional rank replay](../../code/two-sparse-conditional-rank-resource-replay.cjs) combines the actual flat basis, joint conditional spectrum, marginal oracle and exact rational reconstruction. Fifteen modular fixtures, five each of residual ranks0,1,2, with five remaining resource coordinates and selector-dependent wide integer offsets; compression succeeds in all15. All570 feasible physical assignments match the pointwise relation. All210 joint resource atoms and their multiplicities match complete enumeration, and independently computed210 products of conditional marginal indicators yield identical counts. All90 selected state witnesses decode to the correct full vector. The replay deliberately uses both the previous joint radix route and the new product-count identity as cross-checks. General declared resource pricing only, with no intrinsic integer-complexity implication.
