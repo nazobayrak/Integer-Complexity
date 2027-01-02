@@ -2607,3 +2607,53 @@ In the pure-fifteen line 2e+η=15δ, k=3 high cell, write s=η−3δ. Keep the n
 The [common screen](../code/first-fractional-reverse-closure-replay.cjs) appends those three exact fractional positions only on the guarded strict base-η J2,L1 k3 high branch, scaling all prior target vectors/specifications uniformly by the positive denominator D=2 in the normal case (D=1 otherwise). Every target is distinct from the earlier pure stripe and from the larger winner η since 0<p<s. The [wrapper](../code/rank-seven-pure-fifteen-prefix-support-replay.cjs) first checks additional targets and geometric restrictions, then loops certified unit omissions if still needed, and finally retains both wall equalities with no positive-prefix claim. All original previous scalar restrictions, geometric line cells and earlier-pair choices are available. This is a necessary support transfer, not scalar depth evaluation on guessed geometry.
 
 Exact retest of the three former pure-fifteen first witnesses (five other recorded branches unchanged):25,429 completion calls,2,281 splits and22,000 edges;3,288 larger-winner line/cell visits including2,679 high-cell visits. All nine prefix preliminary tests and six wall tests fail; no explicit prefix enumeration is needed. So all three old pure-fifteen first relaxations are displaced. The new first compatible relation for each is **e=η+2δ, k=1 high**, which together with δ<η≤2δ and e≤2η forces the exact integer grid η=2δ,e=4δ. This is the recorded first relaxation, not a uniqueness claim; the full alternative menu is retained. All five strict base-δ first witnesses remain unchanged. **Global frontier again41 shapes,226 modes,4,241 first-fractional obligations; D≥23,d₊≥7.** Active [checkpoint226](../tables/rank-seven-three-chain-checkpoint-226.json) one affected shape/four modes/eight obligations; other40 shapes/222 modes/4,233 unaffected. Replay: `node code/rank-seven-checkpoint-replay.cjs tables/rank-seven-three-chain-checkpoint-224.json code/rank-seven-pure-fifteen-prefix-support-replay.cjs`.
+
+
+## 227. Complete strict larger-winner 1,2,4 grid exclusion (2 January 2027 UTC)
+
+**Bounds synthesis / same-idea audit at `62881ee58321e6076b42a12768d890af31f5a16a`.** Checked THEORY.md, both indexes, consolidation README, canonical §146 positive almost-unit numerator caps, §§162,167,193–209,221–226, independent integer-scaled recurrence and checkpoint226. §221 only required a terminal/earlier-tie line; after §§223–226 the three larger-winner first witnesses lie on the exact 1,2,4 grid. Prior strict J2,L2 or equal-slope exclusions concern different local slopes or an integral fourth coefficient. **Strict extension:** fully exclude the all-fractional strict larger-winner grid at every possible depth, by three terminal digits followed by positive numerator caps and a finite exact affine numerator table. Other grids and other line alternatives are untouched.
+
+### Three depth terminal reductions
+
+Set the primitive length g=δ, η=2g, e=4g, f=8g. In the canonical model write X=Z^g and
+
+```
+P=1+w/3^q X + v/3^l X² + u/3^h X⁴,
+q≥1, l>2q, h>2l.
+``
+
+Numerators w,v,u are units at3, and by positivity and monic transport each coefficient is strictly between0 and1. Let H be the product, binary below degree12g and H0=1 in reciprocal notation. Inverse expansions at integer-grid labels use H_j=H_(jg); off-grid H terms cannot enter them. With Q capped at 8g, the three grid indices9,10,11 are all absent. The following leading digits are uniformly valid, independently of other integral H coefficients.
+
+At 9g, use depth 2h+q−1. The two-endpoint plus one δ word has nominal depth one more and multinomial3, giving −u²w; the endpoint pair with residual H1 can tie only if q=1. With one endpoint the highest possible lower words have at most two η and residual δ; their maximum nominal depth h+2l+q loses one valuation in multinomial12 (counts1,2,1), and all smaller count words have lower nominal depth than the target (use h>2l and l>2q). Zero-endpoint words have depth≤4l+q<2h+q−1. Thus the digit is −u²w+1{q=1}u²H1. Absence implies **q=1,w≡1,H1=1** by binarity.
+
+At 10g, use depth 2h+l−1. The two-endpoint plus η word gives −u²v, its monopole and δ alternatives lower (the two-δ multinomial6 loses one valuation and 2q<l). The one-endpoint plus three η word, multinomial4, ties only if h=2l+1; all other lower words have smaller depth since 2q<l. Zero-endpoint depth≤5l<2h+l−1. The leading digit is −u²v+1{h=2l+1}4u v³. Hence **h=2l+1,u≡1**.
+
+At 11g with these depth relations, depth 2h+l=5l+2 is possible from two endpoints plus η and δ (multinomial12, divided by3) giving 4u²vw, and one endpoint plus three η and δ (multinomial20) giving −20u v³w. Two endpoints plus three δ tie precisely at l=3 (multinomial10), giving −10u²w³. All other two-endpoint contributions using integral H slack are below target; one-endpoint alternatives use at most two η and at most three δ, with depth≤h+2l+3<5l+2; zero-endpoint depth≤5l+1. Mod3 the sum under w=u=1 residues is 2v−1{l=3}. For l>3 it is nonzero; for l=3 cancellation forces v≡2. Since l>2q=2, this proves **q=1,l=3,h=7**, with residues w≡u≡1,v≡2. All statements are independent of the grid spacing and make no assumption on larger off-grid H support.
+
+### Positive canonical numerator reduction and contradiction at 9g
+
+The first numerator is exactly w=1 by 0<w<3 and its residue. The only possible integer numerator v is one of 2,5,…,26, and 1≤u<2187 with u≡1 mod3. From §167, Q has nonzero strict targets δ,η,e,e+η,2e; also δ+η=3g<e is mandatory by §222's mixed stripe proof. Consequently H_j=1 for all j=0,…,9 (indeed through10): transport Q0 with Pδ,Pη,Pe at 1,2,4; Qδ with Pη,Pe at3,5; Qη with Pe at6; Q_(3g) with Pe at7; Qe with Pe at8; Q2e with Pδ,Pη at9,10. All positive terms force these occupied product positions, and binary H caps them at1. Thus the exact grid constituent equals the first nine terms of the geometric series; no missing grid coefficient is guessed.
+
+Expand the reciprocal through index9 with the integral grid H prefix. Put R=(1+X/3+vX²/27)^−1. The X⁹ coefficient of H/(1+X/3+vX²/27+uX⁴/2187) is
+
+``
+[X^9] H R − u/2187 [X^5] H R² + (u/2187)² [X^1] H R³.
+``
+
+The last coefficient is exactly H1−3/3=0, so 3^15 Q_9=A(v)+B(v)u is affine, not genuinely quadratic. The simple exact inverse recurrence gives the entire nine-row numerator table:
+
+| v | A(v) | B(v) |
+|---:|---:|---:|
+|2|10195290|−3321|
+|5|9449253|−2700|
+|8|8784378|−1917|
+|11|8120475|−972|
+|14|7342362|135|
+|17|6299865|1404|
+|20|4807818|2835|
+|23|2646063|4428|
+|26|−440550|6183|
+
+Every B is nonzero and in no row does B divide A. Thus no integer u, in particular no positive canonical u, can make Q_9=0. The exact grid 1,2,4 strict larger-winner profile is **impossible at all depths**. The proof uses positive canonical caps and the forced occupied grid prefix; it does not claim the same for arbitrary signed reciprocal factors or arbitrary integral H.
+
+[Exact grid replay](../code/rank-seven-strict-grid-124-terminal-replay.cjs) verifies5,144 independent depth fixtures at each of the two initial terminal digits and232 refined third digits, then exhausts all 6,561 canonical w,v,u numerator combinations using the exact all-one prefix. Not one Q9 is zero, with3,556 cases nonnegative subunit through the opposing degree. A separate affine table calculation independently confirms nondivisibility and the cancellation of the quadratic term. This is a finite exhaustive scalar check after the uniform depth proof, not a finite-depth heuristic. Geometry transfer pending for the three recorded strict larger-winner grid first witnesses. Checkpoint226 remains41 shapes,226 modes,4,241 first-fractional obligations; D≥23,d₊≥7 unchanged.

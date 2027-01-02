@@ -160,6 +160,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Pure-fifteen prefix and wall transfer (§226)](integer-complexity/rank-seven-frontier-continuation.md#226-pure-fifteen-prefix-and-exceptional-wall-support-transfer-2-january-2027-utc): three former first witnesses fail all prefix/wall alternatives; new first larger-winner geometry η=2δ,e=4δ.
 
+[Strict 1,2,4 grid exclusion (§227)](integer-complexity/rank-seven-frontier-continuation.md#227-complete-strict-larger-winner-124-grid-exclusion-2-january-2027-utc): uniform three-digit depth reduction to (1,3,7), positive numerator caps and exact affine contradiction.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
