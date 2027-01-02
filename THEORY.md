@@ -125,6 +125,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Binomial-weighted terminal corridors (§204)](integer-complexity/rank-seven-frontier-continuation.md#204-binomial-weighted-strict-terminal-corridors-and-j5-prefix-disjunction-2-january-2027-utc): exact competing count valuations and J=5 prefix reserve; 3,435 exact terminal rows, geometry pending.
 [Pure-grid terminal obstruction (§205)](integer-complexity/rank-seven-frontier-continuation.md#205-pure-grid-terminal-obstruction-and-removal-of-the-open-strict-half-band-2-january-2027-utc): eliminates all open J=2,L=1 strict half-band; four obligations and one shape close. Current 41 shapes,226 modes,4,252 obligations, checkpoint205 active; D≥23,d₊≥7 unchanged.
 [High-depth rational-wall rigidity (§206)](integer-complexity/rank-seven-frontier-continuation.md#206-pure-grid-rational-wall-rigidity-and-complete-high-depth-j5-exclusion-2-january-2027-utc): all q≥5 shared-strict J=5,L=1/2 excluded; only finite depth q≤4 remains, geometry transfer pending.
+[Complete J=5 terminal classification (§207)](integer-complexity/rank-seven-frontier-continuation.md#207-complete-small-depth-j5-terminal-classification-and-support-transfer-2-january-2027-utc): sole q3,h5 half-ray has two prefix units and extra fraction; all six recorded J5 witnesses replaced or closed; 4,249 obligations, checkpoint207 active.
 
 | Question | Start with |
 |---|---|
