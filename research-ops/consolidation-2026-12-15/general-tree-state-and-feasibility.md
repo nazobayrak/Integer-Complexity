@@ -4862,3 +4862,8 @@ This gives exact increasing increments (r_k is nonincreasing as k increases), a 
 ### Independent controls
 
 [Compressed event sweep replay](../../code/signed-ratio-prime-filtration-replay.cjs) independently enumerates entire finite p-primary images for 500 random signed graphs: 320,429 target decisions (53,931 admitted) match the new event checks and the prior two-forest cut oracle. 1,048 independently constructed threshold-component ranks and 1,248 direct power-image cardinalities recover the elementary divisor profile; 36 delayed binary chord anchors occur in the small cases. 100 additional graphs with large prime-power orders and sparse event levels supply 2,500 matched target decisions against §108, skipping 88,804 unneeded precision-level iterations. These controls test the arithmetic resource specialization; classical geometric rank results are cited rather than claimed as new. No fixed-target solving or Drive changes.
+
+
+---
+
+**Continuation:** [General-tree state and feasibility, §§110 onward](general-tree-state-and-feasibility-continuation.md). All previous proof anchors remain here.

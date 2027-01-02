@@ -1,0 +1,31 @@
+'use strict';
+const assert=(x,m)=>{if(!x)throw Error(m)},pow=(p,a)=>p**BigInt(a),mod=(a,m)=>(a%m+m)%m;
+function inv(v,M){let a=mod(v,M),b=M,x=1n,y=0n;while(b){let q=a/b;[a,b]=[b,a-q*b];[x,y]=[y,x-q*y];}assert(a===1n,'unit');return mod(x,M);}
+function depth(x,p,A){let a=0;while(a<A&&x%p===0n){x/=p;a++;}return a;}
+function unionFind(n,M){let par=Array.from({length:n},(_,i)=>i),s=Array(n).fill(1n),size=Array(n).fill(1);function find(v){if(par[v]===v)return[v,1n];let[r,k]=find(par[v]);s[v]=mod(s[v]*k,M);par[v]=r;return[r,s[v]];}function join(e){let[r,u]=find(e.u),[t,v]=find(e.v);if(r===t)return{same:true,discrepancy:mod(u*e.cu+v*e.cv,M)};let k=mod(-u*e.cu*inv(v*e.cv,M),M);if(size[r]<size[t]){[r,t]=[t,r];k=inv(k,M);}par[t]=r;s[t]=k;size[r]+=size[t];return{same:false,r,t,k};}return{find,join,par};}
+function plan(n,E,J,p,A){let M=pow(p,A),F=unionFind(n,M),tree=[],anchors=J.map(j=>({v:j.v,b:j.b})),cycleDepths=[];
+ for(let e of E.slice().sort((a,b)=>b.a-a.a)){assert(mod(e.cu,p)!==0n&&mod(e.cv,p)!==0n,'unit endpoint');if(!e.a)continue;let R=F.join(e);if(!R.same){tree.push(e);continue;}let d=depth(R.discrepancy,p,A),b=Math.max(0,e.a-d);cycleDepths.push({a:e.a,d,b});if(b)anchors.push({v:e.v,b});}
+ // All unit gains along the retained forest have been made trivial by its
+ // potentials; anchor delays may occur at levels not present in the input.
+ let events=new Map;const level=a=>{if(!events.has(a))events.set(a,{E:[],J:[]});return events.get(a);};for(let e of tree)level(e.a).E.push(e);for(let j of anchors)if(j.b)level(j.b).J.push(j.v);
+ let U=unionFind(n,M),anch=Array(n).fill(false),un=n,prev=A,weight=0,profile=[],ops=[];
+ function check(v,a){if(!anch[v]&&a<A)ops.push({kind:'check',v,ex:A-a});}
+ for(let a of [...events.keys()].sort((a,b)=>b-a)){weight+=(prev-a)*(n-un);let before=n-un,{E,J}=events.get(a);
+  for(let e of E){let o=U.join(e);assert(!o.same,'forest');let{r,t,k}=o;check(r,a);check(t,a);un-=+(!anch[r])+ +(!anch[t]);anch[r]=anch[r]||anch[t];un+=+(!anch[r]);ops.push({kind:'merge',r,t,k});}
+  for(let v of J){let[r]=U.find(v);if(!anch[r]){check(r,a);anch[r]=true;un--;}}
+  let jump=n-un-before;if(jump)profile.push({a,count:jump});prev=a;
+ }weight+=prev*(n-un);for(let v=0;v<n;v++)if(U.par[v]===v)check(v,0);assert(weight===profile.reduce((s,x)=>s+x.a*x.count,0),'profile area');return{p,A,M,weight,image:pow(p,weight),profile,ops,cycleDepths,eventCount:events.size};}
+function member(H,F){let h=H.map(x=>mod(x,F.M));for(let o of F.ops){if(o.kind==='merge')h[o.r]=mod(h[o.r]+o.k*h[o.t],F.M);else if(h[o.v]%pow(F.p,o.ex))return false;}return true;}
+function direct(n,E,J,p,A){let Q=Number(pow(p,A)),X=new Set([0]);for(let z of [...E.map(e=>({a:e.a,ends:[[e.u,Number(e.cu)],[e.v,Number(e.cv)]]})),...J.map(j=>({a:j.b,ends:[[j.v,1]]}))]){let L=Number(pow(p,z.a)),w=Q/L,Y=new Set;for(let x of X){let H=[],v=x;for(let i=0;i<n;i++){H.push(v%Q);v=Math.floor(v/Q);}for(let j=0;j<L;j++){let y=H.slice();for(let[v,s]of z.ends)y[v]=((y[v]+s*w*j)%Q+Q)%Q;let k=0;for(let i=n-1;i>=0;i--)k=k*Q+y[i];Y.add(k);}}X=Y;}return X;}
+// Independent threshold test: at each possible cycle bottleneck a>=k,
+// run gain propagation modulo p^(a-k+1), not the maximum forest oracle.
+function threshold(n,E,J,p,k){let adj=Array.from({length:n},()=>[]),bad=Array(n).fill(false);for(let e of E)if(e.a>=k){adj[e.u].push(e.v);adj[e.v].push(e.u);}for(let j of J)if(j.b>=k)bad[j.v]=true;
+ for(let a of new Set(E.filter(e=>e.a>=k).map(e=>e.a))){let Q=pow(p,a-k+1),V=Array.from({length:n},()=>[]),pot=Array(n).fill(null);for(let e of E)if(e.a>=a){let g=mod(-e.cu*inv(e.cv,Q),Q);V[e.u].push([e.v,g]);V[e.v].push([e.u,inv(g,Q)]);}for(let v=0;v<n;v++)if(pot[v]===null){pot[v]=1n;let q=[v],odd=false;for(let u of q)for(let [w,g]of V[u]){let r=mod(pot[u]*g,Q);if(pot[w]===null){pot[w]=r;q.push(w);}else if(pot[w]!==r)odd=true;}if(odd)for(let u of q)bad[u]=true;}}
+ let seen=new Set,un=0;for(let v=0;v<n;v++)if(!seen.has(v)){let q=[v];seen.add(v);for(let u of q)for(let w of adj[u])if(!seen.has(w)){q.push(w);seen.add(w);}if(!q.some(u=>bad[u]))un++;}return n-un;}
+let seed=1102027,rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n;};
+let fixtures=0,targets=0,accepted=0,thresholds=0,profileChecks=0,nontrivialDelay=0,large=0,largeQueries=0,largeDelays=0;
+for(let z=0;z<550;z++){let p=[2n,3n,5n][rand(3)],A=p===2n?1+rand(3):p===3n?1+rand(2):1,Q=Number(pow(p,A)),n=2+rand(3),E=[],J=[],unit=()=>{let x;do{x=BigInt(1+rand(Q-1));}while(x%p===0n);return x;};for(let i=0,m=rand(8);i<m;i++){let u=rand(n),v=(u+1+rand(n-1))%n;E.push({u,v,cu:unit(),cv:unit(),a:rand(A+1)});}for(let v=0;v<n;v++)if(rand(2))J.push({v,b:rand(A+1)});
+ let F=plan(n,E,J,p,A),D=direct(n,E,J,p,A);assert(F.image===BigInt(D.size),'exact unit gain image');for(let x=0;x<Q**n;x++){let y=x,H=[];for(let v=0;v<n;v++){H.push(BigInt(y%Q));y=Math.floor(y/Q);}let yes=member(H,F);assert(yes===D.has(x),'exact unit gain membership');targets++;accepted+=+yes;}for(let k=1;k<=A;k++){assert(F.profile.filter(x=>x.a>=k).reduce((s,x)=>s+x.count,0)===threshold(n,E,J,p,k),'holonomy threshold rank');thresholds++;}
+ for(let k=0;k<=A;k++){let S=new Set,scale=Number(pow(p,k));for(let x of D){let y=x,b=0,w=1;for(let i=0;i<n;i++){b+=(y%Q)*scale%Q*w;y=Math.floor(y/Q);w*=Q;}S.add(b);}assert(BigInt(S.size)===pow(p,F.profile.reduce((s,x)=>s+Math.max(0,x.a-k)*x.count,0)),'exact elementary divisor sizes');profileChecks++;}nontrivialDelay+=F.cycleDepths.filter(x=>x.d>0&&x.b>0).length;fixtures++;}
+for(let z=0;z<120;z++){let p=z%2?2n:3n,A=100+rand(900),M=pow(p,A),n=3+rand(7),d=1+rand(A-1),gain=1n+pow(p,d),E=[],J=[];for(let v=1;v<n;v++)E.push({u:v-1,v,cu:1n,cv:M-1n,a:A});E.push({u:n-1,v:0,cu:1n,cv:mod(-gain,M),a:A});let F=plan(n,E,J,p,A);assert(F.image===pow(p,A*n-d),'analytic cycle holonomy delay');for(let j=0;j<20;j++){let H=Array(n).fill(0n),i=rand(n),k=rand(A+1);H[i]=pow(p,k);assert(member(H,F)===(k>=d),'analytic unit cycle target');largeQueries++;}assert(F.cycleDepths.length===1&&F.cycleDepths[0].d===d,'exact gain delay');largeDelays++;large++;}
+let out={fixtures,targets,accepted,thresholds,profileChecks,nontrivialDelay,large,largeQueries,largeDelays};if(typeof module!=='undefined'){module.exports={plan,member,threshold,controls:out};if(typeof require!=='function'||require.main===module)console.log(JSON.stringify(out));}
