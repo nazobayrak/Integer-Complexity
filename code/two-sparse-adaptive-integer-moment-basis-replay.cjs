@@ -1,0 +1,31 @@
+'use strict';
+const F=typeof require==='function'?require('./two-sparse-flat-resource-spectrum-replay.cjs'):flatPrior;
+const L=typeof require==='function'?require('./two-sparse-local-variance-witness-replay.cjs'):localPrior;
+const {det,adjTimes,inertia}=F,assert=(x,m)=>{if(!x)throw Error(m)},sum=a=>a.reduce((s,x)=>s+x,0n),dot=(a,b)=>sum(a.map((x,i)=>x*b[i])),degree=a=>a.reduce((s,x)=>s+x,0),width=a=>a.filter(Boolean).length,add=(a,b)=>a.map((x,i)=>x+b[i]),inc=(a,i)=>a.map((x,j)=>x+(i===j?1:0)),key=a=>a.join(','),value=(a,X)=>a.reduce((s,x,i)=>x?s*X[i]**BigInt(x):s,1n);
+function build(m,oracle){let cache=new Map(),maxScope=0,maxDegree=0;function Q(a){let k=key(a);if(!cache.has(k)){cache.set(k,oracle(a));maxScope=Math.max(maxScope,width(a));maxDegree=Math.max(maxDegree,degree(a));}return cache.get(k);}
+ let O=Array(m).fill(0),N=Q(O);if(!N)return{empty:true};
+ let G=[],B=[],pending=[{a:O,d:0}],seen=new Set([key(O)]),trials=0;
+ function cmp(x,y){if(x.d!==y.d)return x.d-y.d;for(let i=m-1;i>=0;i--)if(x.a[i]!==y.a[i])return x.a[i]-y.a[i];return 0;}
+ while(pending.length){let j=0;for(let i=1;i<pending.length;i++)if(cmp(pending[i],pending[j])<0)j=i;let {a,d}=pending[j];pending[j]=pending.at(-1);pending.pop();let v=B.map(b=>Q(add(a,b))),GG=[...G.map((r,i)=>[...r,v[i]]),[...v,Q(add(a,a))]];trials++;if(!det(GG))continue;G=GG;B.push(a);for(let i=0;i<m;i++){let b=inc(a,i),k=key(b);if(!seen.has(k)){seen.add(k);pending.push({a:b,d:d+1});}}}
+ let s=B.length,bset=new Set(B.map(key)),r=Math.max(...B.map(width)),d=Math.max(...B.map(degree));for(let a of B){assert(a.reduce((s,x)=>s*BigInt(x+1),1n)<=BigInt(s),'divisor box');for(let i=0;i<m;i++)if(a[i])assert(bset.has(key(a.map((x,j)=>x-(i===j?1:0)))),'divisor closure');}
+ assert(trials<=1+m*s&&r<=Math.floor(Math.log2(s))&&d<=s-1,'basis caps');return{B,G,Q,s,r,d,trials,stats:()=>({queries:cache.size,maxScope,maxDegree})};
+}
+function spectrum(R,bounds){let {B,G,Q,s}=R,m=bounds.length,base=bounds.reduce((z,[l,h])=>h-l+1n>z?h-l+1n:z,2n),weights=bounds.map((_,i)=>base**BigInt(i)),shift=dot(weights,bounds.map(x=>x[0])),H=B.map((a,i)=>B.map((b,j)=>sum(weights.map((w,k)=>w*Q(inc(add(a,b),k))))-shift*G[i][j])),D=det(G),out=[],pending=[[0n,base**BigInt(m)-1n,0,s]],isolations=0;
+ while(pending.length){let[l,h,a,b]=pending.pop();if(a===b)continue;if(l===h){assert(b-a===1,'injective radix');let z=l,X=bounds.map(([lo,hi])=>{let x=lo+z%base;z/=base;assert(x<=hi,'valid coordinate');return x;});let E=B.map(p=>value(p,X)),t=adjTimes(G,E),den=dot(E,t);assert(den>0n&&D%den===0n,'integer atom mass');out.push({X,n:D/den,E});continue;}let mid=(l+h)/2n,M=H.map((r,i)=>r.map((v,j)=>2n*v-(2n*mid+1n)*G[i][j])),I=inertia(M);assert(!I.zero,'integer spectrum half threshold');isolations++;pending.push([mid+1n,h,I.neg,b],[l,mid,a,I.neg]);}
+ assert(out.length===s&&sum(out.map(r=>r.n))===G[0][0],'all atoms');let stats=R.stats();assert(stats.maxScope<=2*R.r+1&&stats.maxDegree<=2*R.d+2,'oracle width');return{out,D,isolations,stats};
+}
+function coefficients(R,S,accept){let v=R.B.map((_,i)=>sum(S.out.filter(x=>accept(x.X)).map(x=>x.n*x.E[i])));return adjTimes(R.G,v);}
+function count(R,S,c,oracle){let z=dot(c,R.B.map(oracle));assert(z>=0n&&z%S.D===0n,'exact conditional count');return z/S.D;}
+function oracle(M,prefix,clip){return a=>{let scope=a.flatMap((p,i)=>p?M.Y[i].ids:[]);return L.marginal(M,prefix,clip,scope,X=>a.reduce((z,e,i)=>e?z*M.Y[i].f(X)**BigInt(e):z,1n))[1];};}
+function witness(M,R,S,c){let X=[];if(!count(R,S,c,oracle(M,[],M.I[0])))return null;for(let i=0;i<M.c.length;i++){let[a,b]=M.I[i];while(a<b){let k=Math.floor((a+b)/2);if(count(R,S,c,oracle(M,X,[a,k]))>0n)b=k;else a=k+1;}X.push(a);}return X;}
+let seed=1422027,rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n;},fixtures=0,patterns=0,trials=0,queries=0,isolations=0,conditional=0,lifts=0,dense=0,wide=0,maxWidth=0,maxDegree=0;
+function check(R,S,A){assert(S.out.length===A.size,'support');for(let {X,n} of S.out)assert(A.get(key(X))?.n===n,'atom count');patterns+=S.out.length;trials+=R.trials;queries+=S.stats.queries;isolations+=S.isolations;maxWidth=Math.max(maxWidth,R.r);maxDegree=Math.max(maxDegree,R.d);}
+for(let z=0;z<27;z++){let q=2+rand(3),c=[1,1,1],I=c.map(()=>[0,q-1]),Y=[];for(let j=0;j<3;j++){let a=rand(3),b=rand(3),e=rand(5)-2;Y.push({ids:[a,b],f:X=>BigInt(X[a]-e*X[b])});}let M={q,c,I,Y,target:rand(q)},m=Y.length,A=new Map(),obs=X=>Y.map(y=>y.f(X));for(let i=0;i<q;i++)for(let j=0;j<q;j++)for(let k=0;k<q;k++)if((i+j+k)%q===M.target){let X=obs([i,j,k]),s=key(X),old=A.get(s);A.set(s,{X,n:(old?.n||0n)+1n});}
+ let R=build(m,oracle(M,[],I[0])),bounds=Array.from({length:m},()=>[-10n,10n]),S=spectrum(R,bounds);check(R,S,A);let accept=X=>X[0]<X[1],coef=coefficients(R,S,accept);
+ for(let k=0;k<q;k++){let want=0n;for(let i=0;i<=k;i++)for(let j=0;j<q;j++)for(let l=0;l<q;l++)if((i+j+l)%q===M.target&&accept(obs([i,j,l])))want++;assert(count(R,S,coef,oracle(M,[],[0,k]))===want,'conditional mixed');conditional++;}
+ let X=witness(M,R,S,coef);if(X){assert(accept(obs(X))&&X.reduce((s,v)=>s+v,0)%q===M.target,'physical lift');lifts++;}fixtures++;}
+function synthetic(m,rows,bounds){let A=new Map(rows.map(r=>[key(r.X),r])),Q=a=>sum(rows.map(r=>r.n*value(a,r.X))),R=build(m,Q),S=spectrum(R,bounds);check(R,S,A);return R;}
+for(let s=2;s<=8;s++){let rows=Array.from({length:s},(_,i)=>({X:[BigInt(i-2)],n:BigInt(i+1)})),R=synthetic(1,rows,[[-2n,BigInt(s-3)]]);assert(R.d===s-1&&R.r===1,'degree sharp');dense++;}
+for(let k=1;k<=3;k++){let m=12,rows=Array.from({length:2**k},(_,i)=>({X:Array.from({length:m},(_,j)=>BigInt(2*(i>>(j%k)&1)-1)),n:BigInt(i+1)})),R=synthetic(m,rows,Array.from({length:m},()=>[-1n,1n]));assert(R.r===k,'log scope sharp');dense++;}
+for(let t=0;t<3;t++){let h=2n**BigInt(60+t*20),m=3,rows=Array.from({length:4},(_,i)=>({X:[BigInt(i-2)*h,BigInt(i*i)*h,BigInt(i%2)],n:BigInt(i+1)}));synthetic(m,rows,[[-2n*h,h],[0n,9n*h],[0n,1n]]);wide++;}
+assert(build(12,()=>0n).empty,'empty case');let out={fixtures,dense,wide,patterns,trials,queries,isolations,conditional,lifts,maxWidth,maxDegree};if(typeof module!=='undefined')module.exports={build,spectrum,coefficients,count,controls:out};console.log(JSON.stringify(out));
