@@ -89,6 +89,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Complete half-integral all-edge catalogue (§168)](integer-complexity/rank-seven-frontier-continuation.md#168-complete-half-integral-all-edge-residual-catalogue-and-essential-endpoint-exclusion-1-january-2027-utc): primitive two-generator box and exact ternary catalogue exclude every essential half-integral endpoint under cap24; denominator≥3 cases remain.
 [General low-denominator all-edge catalogue (§169)](integer-complexity/rank-seven-frontier-continuation.md#169-general-lower-edge-primitive-box-denominators-three-through-five-and-extended-coprime-stripe-reserve-1-january-2027-utc): primitive box, complete D=3–5 residual menus and extended unique coprime stripes narrow first both-edge witnesses to denominator≥6.
 [Residue-class pre-wrap stripe bound (§170)](integer-complexity/rank-seven-frontier-continuation.md#170-residue-class-pre-wrap-stripes-and-sharp-improvement-of-the-lower-grid-index-bound-1-january-2027-utc): exact equal-slope residue stripes give F≥(a−1)E and a≤10 at ternary cap24; 79 first witnesses concentrate in the coprime gap case.
+[Coprime gap rectangles and residual dual branching (§171)](integer-complexity/rank-seven-frontier-continuation.md#171-coprime-gap-rectangles-and-dual-linear-certificate-quotient-branching-2-january-2027-utc): exact shifted gap digits and dual inconsistency certificates force necessary collision rows; standalone quotient solver verified, full atlas integration next.
 
 | Question | Start with |
 |---|---|
