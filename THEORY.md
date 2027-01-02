@@ -130,6 +130,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Complete J=2,L=2 and shared half-ray closure (§209)](integer-complexity/rank-seven-frontier-continuation.md#209-complete-j2l2-exclusion-and-shared-strict-half-ray-consolidation-2-january-2027-utc): J2L2 excluded, half-ray geometry unified, all recorded J11/J2 strict first witnesses disappear; 4,246 obligations, checkpoint209 active.
 [Equal-slope unit-terminal obstruction (§210)](integer-complexity/rank-seven-frontier-continuation.md#210-off-grid-unit-terminal-obstruction-for-every-primitive-ed32-equal-slope-profile-2-january-2027-utc): all canonical U6 primitive E3,D2 equal-slope profiles excluded, five first-witness transfers pending.
 [Essential off-edge terminal and mixed transfer (§211)](integer-complexity/rank-seven-frontier-continuation.md#211-terminal-obstruction-for-a-fraction-essential-off-the-sole-generator-edge-2-january-2027-utc): square-digit exclusion of 14/27 dominated one-line patterns; both prior families replaced or closed; 4,244 obligations, checkpoint211 active.
+[J8 primitive terminal and finite ray reduction (§212)](integer-complexity/rank-seven-frontier-continuation.md#212-ternary-j8l1-strict-corridor-reduction-to-three-scalar-rays-2-january-2027-utc): all high q≥17 and other small-depth corridors excluded; only three finite rays and prefix disjunction remain.
 
 | Question | Start with |
 |---|---|
