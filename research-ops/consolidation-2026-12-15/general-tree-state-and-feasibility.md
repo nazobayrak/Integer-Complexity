@@ -4192,3 +4192,57 @@ has an integral assignment at cost≤C. The two uncertain fringe widths are at m
 ### Independent controls
 
 [Cross-polytope fiber replay](../../code/shared-interface-fiber-covering-certificate-replay.cjs) tests the explicit rational interpolation and rounding certificates on 3,000 synthetic fiber configurations (varying dimension, rational center, endpoint, radius and projection). Across 27,114 candidate integer projections, nearest-integer distance agrees with independent lattice enumeration in every interpolated ball; 9,612 lie inside the certified core and all recover exact witnesses. The convex-combination reconstruction of rounded points is checked with integer numerators, including zero-radius cases. The interpolated price ceiling is checked arithmetically. Twenty half-integer centers attest the sharpness of the radius threshold. 120 huge binary-coordinate configurations verify the analytic central endpoints and360 rounded witnesses. This is a geometric certificate replay, not a benchmark of the extended LP vertex-copy construction or a claim of universal no-hole projection. The actual arithmetic reconstruction follows independently verified §92. Theory-only; no numerical exponent solving or Drive work.
+
+
+## 95. Robust affine cube lifts strictly strengthen the observable fiber covering certificate (2 January 2027 UTC)
+
+**Swarm synthesis / overlap audit at `1d1ac91dc982845a61098a760317b1fb28864b2d`.** Checked THEORY.md, both topical indexes, structural-divisibility-and-reconstruction.md, state §§90–94, and the cross-polytope, affine-lattice and fixed-interface replay sources. §94 certifies a whole observable interval when each fiber contains an ℓ1 ball of radius m/2, represented by 2m independent vertex lifts. **Strict extension:** a single affine extended-formulation lift of the lattice rounding cube gives a polynomial robust LP certificate that includes every §94 certificate in the same lattice basis and also strictly more fibers. It can be built with arbitrary extended linear descriptions, without enumerating the cube's exponentially many vertices.
+
+### Affine cube certificate in the original extended formulation
+
+Use §93–94's exact primitive observable/lattice coordinates (s,y)∈Z×Z^m, where fixing an integral complete vector determines an integral arithmetic interface and §92 recovers a physical assignment at no greater price. Write the combined continuous extended formulation with any chosen linear price budget as
+
+```
+A x ≤ b,   E x = f,   π_s x = s,   π_y x = y,
+```
+
+where x contains the full flow and epigraph variables, and π includes the chosen affine lattice coordinate transform (constant terms can be absorbed into right-hand sides). For fixed real s seek a center lift x_0 and direction lifts Z_i (i=1,…,m) such that for every u∈[-1,1]^m
+
+```
+x(u) = x_0 + Σ_i Z_i u_i,
+π_s x(u)=s,   π_y x(u)=y_0 + ρ u.
+```
+
+For affine projections the slope constraints use their linear parts: π_s Z_i=0 and π_y Z_i=ρ e_i. Fix ρ=1/2 for the rounding certificate, or let ρ≥0 vary to maximize the certified radius. The robust feasibility conditions are **exactly**
+
+```
+E x_0=f, E Z_i=0,
+A_j x_0 + Σ_i |A_j Z_i| ≤ b_j   for every inequality row j.
+```
+
+Necessity and sufficiency follow independently for each row because the maximum of its linear function over the independent box [-1,1]^m equals the sum of absolute coefficients. Insert continuous nonnegative variables w_ji≥±A_j Z_i and replace the sum of absolutes by Σ_i w_ji. All constraints, including ρ e_i, are linear; unlike multiplying an independently variable slope by an independently variable radius, this normalization has no bilinear term. The resulting LP has O(m) copies of the original vector dimension and O(m·number of inequality rows) absolute-value constraints. It avoids explicit projection facet computation and examines no cube vertices. Equality rows are handled exactly by the zero slope constraints; price inequalities remain in A and are robustly enforced like every other inequality.
+
+For an integer certified s and ρ≥1/2, round the coordinates of y_0 independently and choose u_i=(round(y_{0i})−y_{0i})/ρ. Then |u_i|≤1, x(u) is a feasible continuous lifted witness at the integral rounded lattice coordinate, and §92 gives an integral physical assignment at the declared price budget. The set of s admitting the affine cube certificate is an interval or empty by convex projection of this LP. Minimize/maximize s at fixed ρ=1/2 to obtain its exact endpoints; each integer s therein receives the constructive witness. Failure of this certificate alone never implies infeasibility; an arbitrary extended formulation may have lifts of all cube points but no common affine lifting map. The interval is maximal only for this chosen affine-lift certificate and coordinate basis.
+
+### Strict dominance of the cross-polytope certificate
+
+Suppose §94 supplies lifts x_i^+,x_i^- for the projected vertices y_0±(m/2)e_i, all with the same s and obeying the same inequalities, including the price budget. Set
+
+```
+x_0 = (1/(2m)) Σ_i(x_i^++x_i^-),
+Z_i = (x_i^+−x_i^-)/(2m).
+```
+
+For u∈[-1,1]^m, x_0+Σ Z_i u_i is exactly a convex combination of those lifts with coefficients (1±u_i)/(2m). Its y projection is y_0+(1/2)u, and s is unchanged. Thus the affine cube LP necessarily succeeds whenever §94's certificate succeeds, even if the individual vertex lifts had very different unobserved flow variables. More generally a radius-R cross-polytope gives an affine cube lift of radius R/m. The inclusion is strict: the identity extended formulation of the unit-width cube centered at (1/2,…,1/2) in dimension m≥2 has the trivial affine rounding lift, whereas it contains no axis-aligned ℓ1 ball of radius m/2 since that would require coordinate width m>1. This is a genuine geometric improvement of the certificate class, not a universal claim that every feasible arithmetic fiber will be certified. It also does not invalidate §91's price gaps or §93's residue holes.
+
+If a center fiber at s_0 admits an affine cube lift of radius ρ_0≥1/2, and the endpoint scalar values L,U have any feasible extended lifts, convexly interpolate the entire affine cube with the appropriate endpoint. Its radius at an intermediate s on the left is ρ_0(s−L)/(s_0−L), and on the right ρ_0(U−s)/(U−s_0). Hence integer observable values in the core
+
+```
+[L+(s_0−L)/(2ρ_0), U−(U−s_0)/(2ρ_0)]
+``
+
+are certified. The same affine lift interpolation preserves the linear price budget (or an explicitly interpolated upper price bound) and supplies the exact rounded witness. Compared with §94 the central shrink factor is 1/(2ρ_0), and dominance follows again from ρ_0≥R/m whenever its earlier radius R certificate is available. All operations use rational LPs and binary-encoded capacities; the proof imposes no new restrictions on intrinsic arithmetic except the original §92 model's conditional integrality assumptions. No universal integer-complexity bound claimed.
+
+### Independent controls
+
+[Affine cube lift replay](../../code/shared-interface-affine-cube-lift-replay.cjs) checks exact robust row values against exhaustive cube-corner evaluation for 2,200 random rational affine lifts (14,291 rows, 1,100 passing lifts). On every passing lift the rounded projected coordinates are integral and the reconstructed rational lift satisfies every original inequality. In 1,050 random cross-polytope lift configurations, all38,100 cube vertex reconstructions agree exactly with their convex-combination representation. Nineteen unit-width cubes in dimensions2–20 are strict certificate improvements. 150 binary-count/large-coordinate robust margin cases pass exact arithmetic checks. The finite replay verifies the robust linearization and lift reconstruction, not an implementation of a general LP optimizer or a numerical pure-power computation. The exact physical reconstruction at integral interface is supplied by the independently verified §92 network decomposition. Theory-only; no Drive changes.
