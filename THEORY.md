@@ -128,6 +128,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Complete J=5 terminal classification (§207)](integer-complexity/rank-seven-frontier-continuation.md#207-complete-small-depth-j5-terminal-classification-and-support-transfer-2-january-2027-utc): sole q3,h5 half-ray has two prefix units and extra fraction; all six recorded J5 witnesses replaced or closed; 4,249 obligations, checkpoint207 active.
 [Complete J=11,L=1 terminal classification (§208)](integer-complexity/rank-seven-frontier-continuation.md#208-complete-j11l1-strict-slope-depth-and-half-ray-classification-2-january-2027-utc): all q≥12 excluded; sole small-depth half ray forces two collected units and one strict target, geometry transfer pending.
 [Complete J=2,L=2 and shared half-ray closure (§209)](integer-complexity/rank-seven-frontier-continuation.md#209-complete-j2l2-exclusion-and-shared-strict-half-ray-consolidation-2-january-2027-utc): J2L2 excluded, half-ray geometry unified, all recorded J11/J2 strict first witnesses disappear; 4,246 obligations, checkpoint209 active.
+[Equal-slope unit-terminal obstruction (§210)](integer-complexity/rank-seven-frontier-continuation.md#210-off-grid-unit-terminal-obstruction-for-every-primitive-ed32-equal-slope-profile-2-january-2027-utc): all canonical U6 primitive E3,D2 equal-slope profiles excluded, five first-witness transfers pending.
 
 | Question | Start with |
 |---|---|
