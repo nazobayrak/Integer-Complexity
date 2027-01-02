@@ -158,6 +158,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Pure-fifteen short-prefix disjunction (§225)](integer-complexity/rank-seven-frontier-continuation.md#225-pure-fifteen-larger-winner-line-short-prefix-disjunction-and-two-exceptional-walls-2-january-2027-utc): three mandatory additional fractional shifts except on two exact exceptional walls.
 
+[Pure-fifteen prefix and wall transfer (§226)](integer-complexity/rank-seven-frontier-continuation.md#226-pure-fifteen-prefix-and-exceptional-wall-support-transfer-2-january-2027-utc): three former first witnesses fail all prefix/wall alternatives; new first larger-winner geometry η=2δ,e=4δ.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
