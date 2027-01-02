@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "sourceSection": 189,
+  "sourceParentCommit": "589c897a7ad32d2d3e5122d70453ed3c0903fc77",
+  "p": 3,
+  "M": 24,
+  "Dmin": 6,
+  "Dmax": 575,
+  "scope": "primitive-coprime-essential-gap-a=1",
+  "control": {
+    "fixtures": 3000,
+    "known": 187
+  },
+  "batches": [
+    {
+      "Dlo": 6,
+      "Dhi": 40,
+      "raw": 2273254,
+      "passed": 154430,
+      "profiles": 617720,
+      "events": 25896295,
+      "returns": []
+    },
+    {
+      "Dlo": 41,
+      "Dhi": 70,
+      "raw": 2336143,
+      "passed": 363900,
+      "profiles": 1455600,
+      "events": 62909250,
+      "returns": []
+    },
+    {
+      "Dlo": 71,
+      "Dhi": 100,
+      "raw": 2128631,
+      "passed": 520030,
+      "profiles": 2080120,
+      "events": 93917370,
+      "returns": []
+    },
+    {
+      "Dlo": 101,
+      "Dhi": 130,
+      "raw": 1907824,
+      "passed": 691961,
+      "profiles": 2767844,
+      "events": 127971372,
+      "returns": []
+    },
+    {
+      "Dlo": 131,
+      "Dhi": 160,
+      "raw": 1670292,
+      "passed": 901458,
+      "profiles": 3605832,
+      "events": 167984662,
+      "returns": []
+    },
+    {
+      "Dlo": 161,
+      "Dhi": 190,
+      "raw": 1437609,
+      "passed": 1144748,
+      "profiles": 4578992,
+      "events": 213671908,
+      "returns": []
+    },
+    {
+      "Dlo": 191,
+      "Dhi": 220,
+      "raw": 1250312,
+      "passed": 1249317,
+      "profiles": 4997268,
+      "events": 231971078,
+      "returns": []
+    },
+    {
+      "Dlo": 221,
+      "Dhi": 250,
+      "raw": 1054977,
+      "passed": 1054977,
+      "profiles": 4219908,
+      "events": 193608606,
+      "returns": []
+    },
+    {
+      "Dlo": 251,
+      "Dhi": 280,
+      "raw": 875451,
+      "passed": 875451,
+      "profiles": 3501804,
+      "events": 158295588,
+      "returns": []
+    },
+    {
+      "Dlo": 281,
+      "Dhi": 310,
+      "raw": 717042,
+      "passed": 717042,
+      "profiles": 2868168,
+      "events": 127948524,
+      "returns": []
+    },
+    {
+      "Dlo": 311,
+      "Dhi": 340,
+      "raw": 577038,
+      "passed": 577038,
+      "profiles": 2308152,
+      "events": 102351270,
+      "returns": []
+    },
+    {
+      "Dlo": 341,
+      "Dhi": 370,
+      "raw": 445438,
+      "passed": 445438,
+      "profiles": 1781752,
+      "events": 78649522,
+      "returns": []
+    },
+    {
+      "Dlo": 371,
+      "Dhi": 400,
+      "raw": 331653,
+      "passed": 331653,
+      "profiles": 1326612,
+      "events": 58218048,
+      "returns": []
+    },
+    {
+      "Dlo": 401,
+      "Dhi": 430,
+      "raw": 235482,
+      "passed": 235482,
+      "profiles": 941928,
+      "events": 41176606,
+      "returns": []
+    },
+    {
+      "Dlo": 431,
+      "Dhi": 460,
+      "raw": 157447,
+      "passed": 157447,
+      "profiles": 629788,
+      "events": 27480638,
+      "returns": []
+    },
+    {
+      "Dlo": 461,
+      "Dhi": 490,
+      "raw": 93525,
+      "passed": 93525,
+      "profiles": 374100,
+      "events": 16328370,
+      "returns": []
+    },
+    {
+      "Dlo": 491,
+      "Dhi": 520,
+      "raw": 46322,
+      "passed": 46322,
+      "profiles": 185288,
+      "events": 8098474,
+      "returns": []
+    },
+    {
+      "Dlo": 521,
+      "Dhi": 550,
+      "raw": 15963,
+      "passed": 15963,
+      "profiles": 63852,
+      "events": 2799994,
+      "returns": []
+    },
+    {
+      "Dlo": 551,
+      "Dhi": 575,
+      "raw": 1735,
+      "passed": 1735,
+      "profiles": 6940,
+      "events": 308014,
+      "returns": []
+    }
+  ],
+  "total": {
+    "raw": 17556138,
+    "passed": 9577917,
+    "profiles": 38311668,
+    "events": 1739585589,
+    "returns": []
+  }
+}

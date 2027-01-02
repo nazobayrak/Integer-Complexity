@@ -107,6 +107,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Minimum affine dual group code (§186)](integer-complexity/rank-seven-frontier-continuation.md#186-exact-minimum-group-weight-affine-dual-code-for-collision-disjunctions-2-january-2027-utc): exact minimum disjunction within original certificate; 10,712 complete code searches show persistent width; §184 remains active.
 [Nonzero opposing top digit (§187)](integer-complexity/rank-seven-frontier-continuation.md#187-nonzero-opposing-top-digit-affine-certificates-under-coarsening-2-january-2027-utc): 4,845 forced-zero coarsening rejections, fewer outer attempts, checkpoint187 active; 4,288 obligations unchanged.
 [Degree-certified multi-endpoint gap stripes (§188)](integer-complexity/rank-seven-frontier-continuation.md#188-degree-certified-multi-endpoint-gap-stripes-and-large-denominator-screen-2-january-2027-utc): 5,627,233 additional primitive residual profiles rejected; unresolved atlas unchanged.
+[Complete primitive coprime essential-gap exclusion (§189)](integer-complexity/rank-seven-frontier-continuation.md#189-complete-large-denominator-coprime-essential-gap-residual-exclusion-2-january-2027-utc): 38,311,668 coefficient profiles exhaust D≥6, a=1, essential gap under cap24, no residual cofactors; atlas integration pending.
 
 | Question | Start with |
 |---|---|
