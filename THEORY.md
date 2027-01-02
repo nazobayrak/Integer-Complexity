@@ -103,6 +103,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Third-certificate exact two-line quotient (§182)](integer-complexity/rank-seven-frontier-continuation.md#182-exact-two-line-quotient-and-third-certificate-closure-of-higher-rank-neighborhoods-2-january-2027-utc): 5,307 conditioned double-line exclusions, 5,243 second-disjunction parent closures; global 4,288 obligations remain.
 [Canonical third-quotient partition equivalence (§183)](integer-complexity/rank-seven-frontier-continuation.md#183-canonical-equality-partitions-collapse-rank-four-third-certificate-geometries-2-january-2027-utc): 44,301 field-cache hits, zero consistent tested third quotients, 7,054 parent-line exclusions; 4,288 obligations remain.
 [Canonical two-space neighborhoods (§184)](integer-complexity/rank-seven-frontier-continuation.md#184-canonical-two-space-neighborhoods-and-all-generator-compatibility-closure-2-january-2027-utc): 3,282 equivalent double histories, 29,366 field-cache hits, 9,165 parent-line exclusions; global 4,288 obligations remain.
+[Incremental full-dual span compression (§185)](integer-complexity/rank-seven-frontier-continuation.md#185-full-annihilator-incremental-span-compression-of-collision-disjunctions-2-january-2027-utc): exact multi-prime rank updates and minimal relaxed disjunctions; mixed integrated result, §184 checkpoint stays active.
 
 | Question | Start with |
 |---|---|
