@@ -99,6 +99,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Second dual common-neighborhood closure (§178)](integer-complexity/rank-seven-frontier-continuation.md#178-second-certificate-disjunction-and-common-neighborhood-closure-without-projected-children-2-january-2027-utc): a child-free second certificate eliminates 291 further higher-rank line instances; 4,288 obligations remain.
 [Simultaneous triple-positive neighborhood (§179)](integer-complexity/rank-seven-frontier-continuation.md#179-exact-simultaneous-three-line-positive-closure-and-projected-form-neighborhood-pruning-2-january-2027-utc): 145,322 joint geometric failures and 3,944 parent line exclusions by strengthened second disjunction; 4,288 obligations remain.
 [Kernel-ray form diagnostics (§180)](integer-complexity/rank-seven-frontier-continuation.md#180-exact-single-form-and-paired-strict-kernel-ray-tests-with-a-negative-frontier-result-2-january-2027-utc): exact individual and strict-pair form tests; zero additional pruning on 37,539 surviving triple contexts, so §179 remains the active replay.
+[Compact quotient dual disjunction (§181)](integer-complexity/rank-seven-frontier-continuation.md#181-inconsistency-preserving-quotient-compression-of-wide-dual-disjunctions-2-january-2027-utc): 4,726 previously wide disjunctions become eligible, yielding 248 further line exclusions; global 4,288 obligations remain.
 
 | Question | Start with |
 |---|---|
