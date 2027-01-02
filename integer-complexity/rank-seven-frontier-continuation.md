@@ -1561,3 +1561,34 @@ Section169 bounds 1<D<J<DM, Ja<E≤min(JM,M²), and §170 gives 3a−2 floor(a/3
 Independent controls compare 42,237 unique pre-wrap digits against full dense inverse recurrence on1,466 coprime instances in characteristics2,3,5 and compare all their sparse-return locations (none qualify at the tested cap). The small-denominator companion enumeration D=2,…,5 independently reproduces exactly the four nontrivial-index sign-orbit returns already in §169: (D,J,a,E,F)=(3,4,2,9,17),(3,4,2,9,43),(3,4,3,13,27),(3,4,3,13,67). Their listed support counts9,18,11,22 and dense inverses verify the known qualifying cases (eight original field digit rows).
 
 **Consequence:** §§189,191,192 together exclude the **entire D≥6 both-edge residual class at ternary cap24**, covering a=1 essential gap, a=1 dominated endpoint, and every a≥2 primitive lower-grid index. Small-denominator catalogues, one-lower-line and strict slope alternatives are separate and must be replayed. The atlas has not yet incorporated §§191–192: checkpoint190 remains active; the prior global **4,288 obligations and D≥23, d_+≥7** are unchanged until a complete replay. This finite proof concerns generic normalized arithmetic-tree residual factorizations, not a numerical fixed power or an intrinsic integer-complexity result.
+
+
+## 193. Complete large-denominator integration and six first-fractional closures (2 January 2027 UTC)
+
+**Literature synthesis and pre-commit overlap audit at `f23734d97ad99baaff89fec356b94da6cfd33052`.** Checked THEORY.md, both topical indexes, reciprocal §§138,148 and continuation §§158,169–172,187–192, all three new residual catalogue sources/manifests, prior checkpoint190, source wrapper, common screen and nonzero-top dual dependencies. Primary comparison: Gao, [*Absolute Irreducibility of Polynomials via Newton Polytopes* (2001)](https://doi.org/10.1006/jabr.2000.8586), Lemma2.1 (product Newton polytope equals the Minkowski sum); Gao and Rodrigues, [*Irreducibility of Polynomials Modulo p via Newton Polytopes* (2003)](https://www.math.clemson.edu/~sgao/papers/GM01.pdf), §2 uses the classical Ostrowski identity in a finite-field coefficient-support argument. These are established geometric factorization tools, not a claim that their irreducibility criteria decide our binomial cofactor screen. The bounded predecessor lift, directional width reserve and exact support-capped field catalogues of §§158,189,191,192 are the repository's specific deduction. **Strict integration and measured global progress:** combine those three disjoint large-denominator cases into one complete exclusion and replay every surviving finer alternative. No duplicate catalogue is added.
+
+### Exhaustive three-way partition and exact scope
+
+For the middle-essential all-edge residual in the three-chain orientation with opposing raw ideal cap≤24 over F₃, any primitive lower ratio η/δ has denominator D. When D≥6, normalizing the deficits as Da,Ja,E with gcd(D,J)=gcd(a,E)=1 gives exactly three disjoint cases:
+
+| class | complete source | coefficient representatives | qualifying cofactors |
+|---|---|---:|---:|
+| a=1, E a numerical-semigroup gap | [§189 manifest](../tables/rank-seven-primitive-gap-queue-catalogue-189.json) | 38,311,668 | 0 |
+| a=1, E in the lower semigroup | [§191 manifest](../tables/rank-seven-dominated-endpoint-catalogue-191.json) | 1,013,468 | 0 |
+| a≥2, hence essential E off the lower lattice | [§192 manifest](../tables/rank-seven-nontrivial-index-catalogue-192.json) | 16,659,112 | 0 |
+
+The proved finite bounds and sign-orbit symmetry guarantee completeness, including all unresolved continuous weight scales. The sum 55,984,248 counts field-sign representatives (not unique exponent profiles or actual arithmetic formulas); every field identity in these classes is impossible at the support cap. Thus the entire denominator≥6 both-edge branch is empty. Small denominators, one-lower-line, strict/equal-low slope, endpoint and sole-generator branches still require their existing checks. Do not apply this exclusion outside the stated four-letter residual class or to a larger opposing support cap.
+
+### Integrated replay, actual branch reduction
+
+[Complete large-denominator wrapper](../code/rank-seven-complete-large-denominator-replay.cjs) validates the three manifests (scope, field, cap, denominator and index range, exact zero-return census), then omits each of the three cases only under the supported cap. Replay starts at [checkpoint190](../tables/rank-seven-three-chain-checkpoint-190.json), preserving every unaffected shape and revisiting all167 fine alternatives of the two affected chain shapes. It skips87 instances of each eliminated class, and needs **zero** variable-top dual calls in the now-empty large-denominator lane (previously518). Other modes use the unchanged support/geometry/target completion tests; they are not presumed impossible because the formerly reported first witness is gone.
+
+The recheck tests888 eligible pair configurations, 113,839 completion calls, 5,942 target splits and66,521 equality-edge visits. It eliminates66 of167 fine alternatives;101 remain. The earlier93 two-fraction middle witnesses reduce to the eight one-line dominated witnesses (three eta, five delta);19 sole-smaller off-edge witnesses take their place among surviving alternatives. The existing57 shared-slope and17 sole-edge witnesses persist. Across the full affected projection this eliminates **six distinct first-fractional obligations**, leaving49 of55 in the two affected shapes, with their five modes intact. The unaffected contribution is still40 shapes,222 modes,4,233 obligations. Hence the verified global frontier is now
+
+**42 shapes, 227 modes, 4,282 first-fractional obligations (previously4,288); D≥23, d_+≥7 unchanged.**
+
+This is an actual strict atlas reduction, not merely a smaller coefficient catalogue, a smaller dual search budget or a changed first-witness distribution. No new collision-rank bound is asserted, since the remaining mode set is not empty.
+
+**Decision:** use [checkpoint193](../tables/rank-seven-three-chain-checkpoint-193.json) as active source. Preserve all earlier checkpoints and independent replays. The surviving three-chain alternatives concentrate in the one-lower-line dominated, sole-smaller off-edge, and shared/sole-edge single-fraction cases; next examine whether the possible positive rational lifts of these small explicit residual diagrams can be excluded using the common reciprocal depth/valuation recurrence. This is general normalized reciprocal theory, not a fixed k computation.
+
+Replay: `node code/rank-seven-checkpoint-replay.cjs tables/rank-seven-three-chain-checkpoint-190.json code/rank-seven-complete-large-denominator-replay.cjs`.

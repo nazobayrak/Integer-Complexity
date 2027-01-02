@@ -111,6 +111,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Integrated essential-gap exclusion (§190)](integer-complexity/rank-seven-frontier-continuation.md#190-integrated-essential-gap-exclusion-and-dominated-endpoint-concentration-2-january-2027-utc): remaining two-fraction middle first witnesses entirely dominated (85 large denominator, eight one-line); active checkpoint190; 4,288 obligations unchanged.
 [Directional dominated-endpoint bound (§191)](integer-complexity/rank-seven-frontier-continuation.md#191-directional-predecessor-bound-and-complete-large-denominator-dominated-endpoint-exclusion-2-january-2027-utc): D≤M by transverse lift; complete 1,013,468 field-sign profiles exclude dominated D≥6 under cap24; entire large-denominator a=1 residual case empty, integration pending.
 [Complete nontrivial-index large-denominator exclusion (§192)](integer-complexity/rank-seven-frontier-continuation.md#192-complete-large-denominator-nontrivial-index-residual-exclusion-2-january-2027-utc): 16,659,112 coefficient profiles, zero cofactors; §§189/191/192 exhaust all D≥6 both-edge classes at cap24, integration pending.
+[Complete large-denominator integration (§193)](integer-complexity/rank-seven-frontier-continuation.md#193-complete-large-denominator-integration-and-six-first-fractional-closures-2-january-2027-utc): removes 66 fine alternatives and six distinct first-fractional obligations; global 42/227/4,282, checkpoint193 active; D≥23 unchanged.
 
 | Question | Start with |
 |---|---|
