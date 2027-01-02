@@ -172,6 +172,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Three-middle terminal transfer (§232)](integer-complexity/rank-seven-frontier-continuation.md#232-three-middle-line-exclusion-and-canonical-first-witness-transfer-2-january-2027-utc): remaining two strict base-δ J2,L1 first witnesses (4,0) and (1,3); checkpoint232, global unchanged.
 
+[Half-line strict depth collapse and prefix (§233)](integer-complexity/rank-seven-frontier-continuation.md#233-half-line-strict-smallest-winner-depth-collapse-and-forced-half-prefix-2-january-2027-utc): excludes q≥5, forces q,l,h=3,4,5 and unit δ/2 plus fractional η+δ/2.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
