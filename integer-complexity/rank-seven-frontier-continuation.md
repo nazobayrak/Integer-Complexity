@@ -1798,3 +1798,36 @@ The single remaining sole-smaller first witness is the chain shape `((()))+(()()
 Six distinct affected first-fractional obligations close (43→37). The other40 shapes,222 modes and4,233 obligations are unchanged. Therefore **42 shapes,227 modes,4,270 first-fractional obligations; D≥23,d_+≥7 unchanged.** From checkpoint193, 35 fine alternatives and12 distinct obligations have been removed. [Checkpoint198](../tables/rank-seven-three-chain-checkpoint-198.json) is now active. No fixed target or unrestricted intrinsic complexity claim.
 
 Replay: `node code/rank-seven-checkpoint-replay.cjs tables/rank-seven-three-chain-checkpoint-196.json code/rank-seven-two-fraction-grid-support-replay.cjs`.
+
+
+## 199. Two-letter prefix transition and shifted fractional run reserve (2 January 2027 UTC)
+
+**Swarm / same-idea and proof-overlap audit at `1417618fa1efee957bce6b776a971788bfe27cdb`.** Checked all764 active records over16 pages:19 ordinary project chats and one Work, zero supported sends. Read THEORY.md, both topical indexes, §147 unit-prefix closure, continuation §§161,195–198, exact grid correction and the active support-state checkpoint. §161's one integral letter shift is different; §197 gives the first shifted fraction in the two-fraction case, §198 geometrically transfers it. **Strict extension:** the entire same-depth two-letter prefix transition below twice the first fraction is a binary boundary operator; if a second shifted fraction is not present it forces a run of collected prefix units. This is an exact direct coefficient identity, not a new Newton polygon factorization claim.
+
+### General prefix transition theorem
+
+Let p be any odd prime, z=p^q, 0<δ<η<2δ, w,v p-units, and P=1+(w/z)Z^δ+(v/z)Z^η+terms of exponent at least 2δ. Assume H integral with binary coefficients through all indices under discussion and Q=H/P. Put g=η−δ and b(x)=H_x=Q_x for 0≤x<δ, b(x)=0 for x<0. For every δ≤t<2δ, the only nonconstant P letters contributing are δ,η and the residual Q indices are below δ. Thus
+```
+z Q_t = z H_t − w b(t−δ) − v b(t−η).
+```
+If the right side is nonzero modulo p, Q_t has exact depth q. This criterion is an XOR of the two binary prefix entries when w+v=0 in F_p; otherwise it is their OR. Consequently an occupied prefix x with x+g<δ and no exact depth-q coefficient at t=δ+x+g can only propagate to a second occupied prefix x+g with v≡−w modulo p. This is independent of p-adic depth and of any coefficients at exponents≥2δ.
+
+On each arithmetic progression of prefix positions spaced g, the leading fractional support below 2δ is therefore the discrete boundary of runs of occupied positions in the opposite-sign case, and the union with its one-step translate in the other case, clipped to δ≤t<2δ. At equal-depth opposite digits no assertion of full rational cancellation is made: vanishing of the first digit may still leave a smaller positive depth. The formula works for supplied sparse normalized reciprocal arrays, without needing literal-one optimality. Interpreted in arithmetic support geometry, every nonzero boundary position consumes a distinct strict coefficient and every propagated unit requires a collected position; no raw-unit conclusion follows from the latter.
+
+### Additional reserve in the surviving shifted sole-smaller case
+
+Apply §197 when the 2δ row loses its depth-q digit and η<4δ/3. Then q=l, g∈(0,δ/3), Q_(δ−3g)=1, and t0=2δ−3g=5δ−3η has depth q. Put
+```
+t1=2δ−2g=4δ−2η,    t2=2δ−g=3δ−η.
+```
+Both lie strictly between t0 and 2δ, so are distinct from the retained strict targets δ,t0,3δ,4δ. The general transition theorem at t1 forces either an extra strict fraction at t1 or the unit Q_(δ−2g)=1 with complementary digits. In the latter case t2 forces either an extra strict fraction at t2 or the unit Q_(δ−g)=1. Therefore the surviving shifted case admits the stronger necessary disjunction:
+
+* additional depth-q fraction at t1;
+* additionally a collected prefix unit at δ−2g and depth-q fraction at t2;
+* three distinct collected unit prefixes δ−3g, δ−2g, δ−g (no further strict fraction claimed in this branch).
+
+The first two consume an additional opposing strict loss, the third consumes two additional collected prefix positions. If the §197 coefficient b4 is one, its sign condition gives v≡w mod3, so the first alternative is compulsory. These hypotheses and alternative targets do not transfer to any distinct middle-essential or strict-endpoint case. Every relation is homogeneous linear in δ,η and actual B omissions. The next exact replay may focus on the single remaining shifted first witness of §198, preserving every alternative and all other existing witnesses.
+
+### Exact controls and frontier
+
+[Prefix run replay](../code/rank-seven-prefix-unit-run-replay.cjs) checks 28,981 direct rows over1,800 generic odd-prime exact recurrences, including8,749 XOR and20,232 OR rows and1,215 explicit unit propagation tests. In7,200 ternary local terminal-congruence-compatible shifted examples (δ=4..48, q=1..5), every first shifted fraction has exact depth q; 5,107 force t1,1,049 force t2 after propagation,1,044 force all three prefix units. All2,882 positive b4 cases force t1. These are local congruence controls, not a certification of complete positive products. Atlas integration is not yet performed: checkpoint198 active, **42 shapes,227 modes,4,270 obligations; D≥23,d_+≥7 unchanged**. General theory only.
