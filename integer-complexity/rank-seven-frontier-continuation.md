@@ -2715,3 +2715,34 @@ If neither persists, T has its unique designated nonzero digit. If a competitor 
 [Wrapper](../code/rank-seven-strict-smallest-second-line-support-replay.cjs) retests the four recorded affected first witnesses (one boundary, three (3,1)) from checkpoint228; the other four branches are preserved verbatim. In base δ,J2,L1 use now only the four remaining interior candidate pairs (0,3),(4,0),(1,3),(0,4). The earlier §220 mixed δ+η and half-line 2δ support requirements still apply to the appropriate disjuncts. Removing the (3,1) candidate retains other lines even if they intersect its geometric equality, because their actual depth provenance need not be the same. The removed boundary was excluded for all depths under this strict J2,L1 scope. L2 and larger-winner profiles are unchanged, including the §228 lower primitive line menu and exact grid exclusions.
 
 8,368 completion calls,630 splits and8,312 edges. Four boundary exclusion visits and13 remaining interior line tests; one first witness in that group. None of the distinct obligations closes because other scalar profiles remain: among the four retested, one now first admits the (0,3) strict base δ J2,L1 interior, and three now first admit strict base δ J2,L2. Accounting for the unchanged branches gives the current first-witness menu: three base η J2,L1 on e+η=9δ, two base δ J2,L1 on (0,3), and three base δ J2,L2. No assertion that these are the only geometries is made. **Global frontier unchanged:41 shapes,226 modes,4,241 first-fractional obligations; D≥23,d₊≥7.** Active [checkpoint230](../tables/rank-seven-three-chain-checkpoint-230.json); one affected shape/four modes/eight obligations, other40 shapes/222 modes/4,233 obligations untouched. Replay: `node code/rank-seven-checkpoint-replay.cjs tables/rank-seven-three-chain-checkpoint-228.json code/rank-seven-strict-smallest-second-line-support-replay.cjs`.
+
+
+## 231. Second terminal excludes the strict smallest-winner three-middle first line (2 January 2027 UTC)
+
+**Bounds synthesis / same-idea audit at `32767a649cbb5e9db44421ae1a183daa240cab7d`.** Checked THEORY.md, both topical indexes, consolidation README, fixed-defect rank shells, historical rank-six and current rank-seven packets, §§219–220,229–230, checkpoint230 and the exact terminal-depth corridor and second-terminal replays. §229 excludes the boundary and (3,1) interior first lines, not the (0,3) alternative. **Strict extension:** the same second-terminal method rules out the entire (0,3) scalar profile, before geometry transfer.
+
+Retain the assumptions and notation of §219 with e<2δ and first terminal type (b,c)=(0,3). Thus 2e+δ=3η, 2h+q−1=3l, and v=−w modulo3. Normalize r=η/δ and s=e/δ=(3r−1)/2; then 1<r<5/3 and 1<s<2. Let γ=qr−l>0 and Δ=h−qs>0. The first-line depth reserve is 2Δ+3γ=1, so γ<1/3. Also l>q≥2, h>l. At T=2e+η=(4r−1)δ>2e use depth D=2h+l−1=4l−q. The designated two-endpoint plus η word has effective depth D and digit −u²v. All other two-endpoint words at or before T have lower effective depth: at most one δ fits, with actual depth 2h+q−1<D, and the word with no lower letter has depth 2h<D. Three endpoint letters cannot fit because η<e.
+
+### Exhaustion of the higher or equal-depth competitors
+
+For one endpoint, the remaining length is e+η<4δ. Three lower letters can fit only if all are δ, since 2δ+η>e+η; at most two lower letters have smaller effective depth (two lose one ternary digit, and h>l). Thus the only possible equal-or-higher effective word is one endpoint and three δ at t₁=e+3δ with depth h+3q, retained if t₁≤T and depth≥D.
+
+For purely lower words with counts (b,c), c≤3 since T<4η. At t=bδ+cη≤T their nominal depth satisfies
+```
+bq+cl = qt/δ−cγ ≤ D+(4−c)γ.
+```
+For c≥1 the last bound is strictly less than D+1, so a competing word must have nominal depth exactly D and unit binomial coefficient. The equality is (b+1)q=(4−c)l. With 1<l/q<5/3:
+- c=3 admits no integer b+1.
+- c=2 forces b=2, but binomial(4,2)=6 loses one ternary digit.
+- c=1 forces b=3, with binomial(4,1)=4 a unit; tₘ=(3+r)δ and nominal depth D. In particular tₘ<T by γ>0, since at t=T and c=1 its depth would be D+3γ>D.
+- c=0 has possible depth D or D+1. Since D>3q and T<17δ/3, only b=4 or 5 can compete, at their pure-grid exponents.
+
+Every listed high competitor is strictly beyond f=2e, since its nominal depth≥D>2h and all slopes are bounded by h/e. Their possible positions are distinct: 4δ, tₘ=(3+r)δ, t₁=(3r+5)δ/2, 5δ in that strict increasing order (discard absent competitors). Any earliest high word strictly before T therefore supplies its unique nonzero effective leading digit at its own exponent. Integral H slack cannot bring a later word earlier, and at its starting exponent H has constant1. The cap is contradicted.
+
+If a high word first occurs exactly at T, it cannot be tₘ, as already shown. A pure-grid word at T has nominal depth qT/δ=D+4γ>D. An endpoint competitor at T forces r=7/5 and
+```
+2(D−h−3q)=5l−7q−1=−5γ−1<0,
+```
+so it too has strictly higher depth than the designated word. The possible competitors are distinct and the earlier alternatives absent; hence this digit cannot cancel either. If no high competitor occurs, the designated digit −u²v is nonzero. This excludes (0,3) at every depth and admissible scalar ratio, independently of the residue condition inherited from the first terminal. No conclusion for J2,L2 or the other surviving J2,L1 first lines is claimed.
+
+[Exact three-middle replay](../code/rank-seven-strict-smallest-three-middle-terminal-replay.cjs) checks14,980 admissible rational ratio/depth fixtures with arbitrary integral H prefixes, where v=−w modulo3. It compares 281,110 integer multinomial word/slack terms and the independent exact scaled inverse recurrence against every predicted unique leading digit:13,367 designated terminals,412 earlier pure-grid,274 earlier mixed,486 earlier one-endpoint,441 strictly higher terminal competitors. All agree. The all-depth proof above is independent of the tested cutoffs. Two recorded first witnesses in checkpoint230 have this excluded line; retesting their other scalar alternatives is required before changing any obligations. **Global frontier unchanged:41 shapes,226 modes,4,241 first-fractional obligations; D≥23,d₊≥7.**
