@@ -831,3 +831,35 @@ is the exact degree≤d indicator of the selected resource vector on every feasi
 For one free full-period port x∈{0,…,q−1} with a second port providing modular compensation, take m=q−1 coordinates C_i=1{x=i}. Their vectors are 0 and the m distinct standard unit vectors. Degree1 polynomials interpolate every indicator: C_i and 1−Σ C_i. The spectrum has m+1 atoms and even covariance rank m, so neither fixed total cardinality (§127–128) nor fixed covariance rank plus fixed marginal cardinality certifies this growing family. Rank flatness degree1 succeeds. Conversely m independent free binary resources have 2^m vectors and cannot have bounded flatness degree: the dimension of degree-d monomials grows only polynomially in m for fixed d. This gives an exact sparse-spectrum structural parameter rather than an unsupported algorithm for arbitrary resources.
 
 [Exact flat-resource replay](../../code/two-sparse-flat-resource-spectrum-replay.cjs) uses the actual §125 local marginal kernel, Bareiss determinant systems, integer symmetric Schur complements, radix interval inertia and conditional indicator bisection. 58 modular fixtures,51 flat recoveries and7 nonflat recognitions;220 realized atoms and exact multiplicities match exhaustive physical enumeration, all51 selected full-vector nonlinear payoff witnesses lift, and15 successful cases have more than four atoms. 5,934 local queries,11,776 exact inertia threshold evaluations,315 conditional queries. The one-hot family grows to14 atoms with wide integer coordinates. The brute oracle is only the small-fixture control, not part of the spectral method. General declared resource theory; no intrinsic literal-one claim.
+
+
+## 130. Conditional resource spectra with low-degree selectors and bounded residual multiplicity (2 January 2027 UTC)
+
+**Weighted synthesis / same-idea audit at `775234b33612e2b3a7770e311df56f231823ef16`.** Checked THEORY.md, both topical indexes, consolidation README, weighted normal-form packet, structural-divisibility and reconstruction, canonical state §§125–129, flat-resource, scalar Hankel, radix and local marginal replays. §129 recovers all listed coordinates jointly if the degree-d moment matrix is flat; §§127–128 use fixed total spectrum cap. **Strict algorithmic synthesis:** certify flatness only on a chosen selector subvector and use its low-degree indicators to recover conditional spectra of the other resources with fixed residual atom cap, without requiring fixed total joint count or forming full joint moment matrices. An explicit interpolation bound explains the relation to §129 (a structural sufficient condition, not a new unrestricted complexity result).
+
+### Conditional spectrum theorem
+
+Partition the listed integer resource vector into selectors A and remaining resources B, both sums of §125's input-described bounded-locality pieces. Assume A has degree-d interpolation on its realized support S_A certified by the exact flatness test on A alone. Let I_z(A) denote §129's polynomial indicator for selector state z∈S_A, of degree≤d. Encode B by a lossless §128 radix J_B using conservative integer bounds. For each z form conditional positive moments
+
+```
+M_(z,j)=Σ_(physical x) I_z(A(x)) J_B(B(x))^j,
+0≤j≤2K.
+```
+
+These are ordinary moments of a positive integer measure, since I_z is exactly 0 or1 at every attainable selector state. In particular M_(z,0) is the positive selector multiplicity, not an assumed probability or arbitrary signed moment. Expand I_z into the degree≤d basis and the power into j listed local pieces. The §125 oracle computes these mixed moments in polynomial binary-input time at fixed d,K, locality and local degree, including exact rational indicator coefficients. Now independently apply §127's Hankel cap test and histogram recovery to each z. If any conditional fiber exceeds K, report that actual selector vector and the certified bound violation; do not claim the joint histogram is small. Otherwise decode each fiber's ≤K codes, giving all joint vectors (z,b) and their exact positive physical multiplicities. Selector cardinality can grow polynomially as in §129, so the total output s_A K may grow, and runtime is polynomial in original input size and that output. It is not required that the selector cardinality, covariance rank, or total joint spectrum count be bounded by a constant.
+
+### Product indicators and interpolation bound
+
+For each selected joint state, let L_(z,y)(J_B) be the ordinary degree≤K−1 Lagrange selector for code y within that particular conditional spectrum. It may not be an indicator or even nonnegative on other selector states. However the polynomial
+
+```
+I_(z,y)(A,B)=I_z(A) L_(z,y)(J_B(B))
+```
+
+is exactly the joint-state indicator on the full physical support: on other selectors the first factor is zero, and within z the second factor is exactly the required scalar indicator. Its degree is ≤d+K−1, since J_B is affine in B. This proves that conditional cardinality≤K and selector flatness degree d imply **global degree-(d+K−1) interpolation**, so the tractable subclass is also covered abstractly by §129 with a larger degree bound. The difference is that this conditional algorithm avoids its full monomial matrix in all resources, replacing it with one selector matrix and per-fiber scalar moments. This provides a genuine dimension/locality saving rather than a different claim of tractability.
+
+The product indicator stays valid under the fixed-prefix/one-clipped-port conditioning of §125. Exact positive-count interval bisection lifts any chosen joint vector to a physical tuple, even when arbitrary downstream evaluable objectives are applied to the decoded joint vector. Recovering a joint vector needs at most d+K−1 moment degree after the initial histogram. The recipe composes hierarchically: at any selector node use an indicator of that node, with further bounded residual labels multiplying it by conditional Lagrange factors. For a fixed depth and fixed per-node degree budget the product degree is bounded by their sum, and the same oracle counts and lifts each leaf. Output grows with the actual realized leaves rather than an assumed full Cartesian product. Without a fixed cap or degree budget, this argument gives no polynomial guarantee.
+
+### Exact controls
+
+[Conditional resource spectrum replay](../../code/two-sparse-conditional-resource-spectrum-replay.cjs) uses §129's actual selector Gram/inertia recovery, §127's positive scalar Hankel routine and §125's local marginal oracle. 22 modular fixtures:11 complete conditional histograms,11 correctly identified conditional cap exceedances. All134 joint atoms and multiplicities match direct physical enumeration;57 selector-specific nonlinear payoff minima are lifted to exact joint states. Largest successful joint spectrum20, with fixed residual cap≤2 in the growing one-hot-selector family. 23,164 local product queries and573 exact mixed-moment calls. These are finite checks of positive conditioning, indicator products and lifting; the algebraic argument supplies the general theorem. No claim about intrinsic integer complexity.
