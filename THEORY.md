@@ -118,6 +118,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Two-fraction off-grid support disjunction (§197)](integer-complexity/rank-seven-frontier-continuation.md#197-two-fraction-off-grid-correction-and-mandatory-shifted-support-disjunction-2-january-2027-utc): exact extra depth-q fraction or two mandatory prefix units, uniform in reciprocal depth; 93,455 exact grid controls; geometric integration pending.
 [Integrated two-fraction grid support (§198)](integer-complexity/rank-seven-frontier-continuation.md#198-integrated-two-fraction-support-disjunction-and-six-additional-first-fractional-closures-2-january-2027-utc): removes 18 fine alternatives and six distinct obligations; one shifted sole-smaller witness remains, global 4,270, checkpoint198 active.
 [Two-letter prefix transition (§199)](integer-complexity/rank-seven-frontier-continuation.md#199-two-letter-prefix-transition-and-shifted-fractional-run-reserve-2-january-2027-utc): binary XOR/OR boundary support, further strict fraction or three prefix units in the last shifted profile; 28,981 exact direct rows; integration pending.
+[Integrated shifted prefix run (§200)](integer-complexity/rank-seven-frontier-continuation.md#200-integrated-shifted-prefix-run-reserve-and-next-sole-generator-relaxation-2-january-2027-utc): all (2,4) shifted alternatives close; one different (2,10) sole-smaller relaxation survives, checkpoint200 active, 4,270 obligations unchanged.
 
 | Question | Start with |
 |---|---|
