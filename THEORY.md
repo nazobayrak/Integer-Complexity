@@ -166,6 +166,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Strict smallest-winner second terminal (§229)](integer-complexity/rank-seven-frontier-continuation.md#229-strict-smallest-winner-second-terminal-excludes-boundary-and-31-interior-lines-2-january-2027-utc): all-depth exclusion of boundary e=2δ and interior 2e=2δ+η.
 
+[Smallest-winner second terminal transfer (§230)](integer-complexity/rank-seven-frontier-continuation.md#230-transfer-of-the-two-strict-smallest-winner-second-terminal-exclusions-2-january-2027-utc): four first witnesses replaced, three now base-δ J2,L2; checkpoint230.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
