@@ -144,6 +144,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Triple-return interior support (§218)](integer-complexity/rank-seven-frontier-continuation.md#218-triple-return-interior-fractional-stripe-and-exact-geometry-transfer-2-january-2027-utc): six mandatory distinct off-edge fractions and η≥5δ/4 displace all recorded m2,n7 first witnesses; checkpoint218 retains only strict J2 first classes.
 
+[Strict smallest-winner J2 terminal classification (§219)](integer-complexity/rank-seven-frontier-continuation.md#219-strict-middle-essential-smallest-winner-terminal-classification-at-j2l1-2-january-2027-utc): five exact cancelling interior lines and one boundary line, uniform depth reserve and residue constraints.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |

@@ -2412,3 +2412,47 @@ Let δ=g, e=2g, f=7g, and η∈(g,2g), with a<b<aη/g. As in §217, compatible W
 [Wrapper](../code/rank-seven-triple-return-interior-stripe-replay.cjs) retests all three recorded m2,n7 first witnesses; the five existing strict first witnesses are preserved verbatim. 4,919 completion calls,375 splits and4,886 edges. The added triple-return stripe is visited three times; no old recorded m2,n7 witness survives it. However all three branches have alternative strict J2,L1 base δ relaxation witnesses, so none of the distinct geometric obligations closes in this pass. The finite first-witness menu has narrowed to **only** two classes: three strict middle-essential J2,L1 base η and five strict middle-essential J2,L1 base δ. This is a list of first compatible relaxations, not an exclusivity assertion for actual geometries.
 
 **Global frontier unchanged:41 shapes,226 modes,4,241 first-fractional obligations; D≥23,d₊≥7.** Active [checkpoint218](../tables/rank-seven-three-chain-checkpoint-218.json); one affected shape/four modes/eight obligations, others40 shapes/222 modes/4,233 untouched. Replay: `node code/rank-seven-checkpoint-replay.cjs tables/rank-seven-three-chain-checkpoint-216.json code/rank-seven-triple-return-interior-stripe-replay.cjs`.
+
+
+## 219. Strict middle-essential smallest-winner terminal classification at J2,L1 (2 January 2027 UTC)
+
+**Literature synthesis / same-idea audit at `fc24b3dfaf3d63482387c5dcb69fbdd2f4ccea29`.** Read THEORY.md, both indexes, consolidation README, canonical §§162,167,194,202–209,217–218, existing strict terminal code and checkpoint218. Granville's [Binomial coefficients modulo prime powers](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/granville.pdf), introduction and §1, develops the classical Kummer/Lucas valuation and residue rules. The small multinomial digits here follow directly from factorials, not an asserted novel congruence. §167 gives the strict lower-winner stripe, but the later J2 terminal closures apply only to an **integral** fourth coefficient, not this all-fractional chain. **Strict extension:** exact first-terminal classification for the strict largest local slope at the smallest fraction, using the earliest competing lower word, rather than assuming the terminal competitors already occur at equality.
+
+Let P have exactly the nonconstant letters δ,η,e with ternary depths q,l,h and 3-unit numerators w,v,u respectively. Suppose
+
+```
+0<δ<η<e≤2δ,   f=2e,
+l>q floor(η/δ)=q,
+q/δ>l/η,  h/e>q/δ.
+```
+
+These are §167 strict middle-essential base δ with J2,L1, and Q has degree f while H=PQ has constant1 and integral coefficients below3e. In particular q≥2: l≥q+1 but l<qη/δ<2q. Also h>l. Write T=2e+δ and U=2h+q−1. The two-endpoint plus one-δ word has nominal depth U+1 and multinomial coefficient3, hence its actual leading digit at depth U is −u²w. Every other two-endpoint word below or at T has depth at most2h<U, since η>δ. All words with fewer than two endpoints have nominal depth **strictly** less than 2h+q by the strict upper slope at e; indeed at one endpoint their depth is bounded by h+(e+δ)q/δ, and at zero endpoints by (2e+δ)q/δ. Since depths are integers, they have nominal depth ≤U. These are uniform estimates, not only for words with zero integral slack.
+
+### Interior e<2δ: five exact cancelling cells
+
+With one endpoint, the remaining length is <3δ, so at most two lower letters occur. If there are exactly two, the relevant multinomial is3 or6, and any nominal depth≤U loses at least one ternary valuation; if there are fewer, their nominal depth≤h+l<U. Thus no one-endpoint word contributes at depth U. A pure lower word (b copies of δ,c copies of η) uses at most four letters. With ≤2 letters its depth is below U. Among three letters only the all-identical counts have unit binomial coefficients, and 3q<U; among four letters only c=2 has a factor3. Therefore the only potentially competing pairs are
+
+```
+(b,c)∈{(0,3),(4,0),(3,1),(1,3),(0,4)},
+bq+cl=U,   bδ+cη≤T.
+```
+
+If there are none, T has the unique nonzero digit −u²w, hence cannot be absent from Q. Otherwise choose the earliest exponent among those pairs. Equal nominal depth of two distinct pairs implies that their exponents differ, since l/q<η/δ: explicitly bδ+cη=(U/q)δ+c(η−lδ/q), strictly increasing in c. Thus the earliest pair is unique. Its exponent is >2e since its depth U>2h cannot fit within 2e on the smaller slope. If its exponent is <T, it has a unique nonzero leading digit at that earlier terminal (all higher-depth words and the two-endpoint δ word are unavailable). The integral H slack cannot provide another leading contribution; any other pair with depth U starts later. This contradicts the cap. Hence the earliest competing pair must satisfy the **exact equality**
+
+``
+bδ+cη=2e+δ,   bq+cl=2h+q−1.
+```
+
+There are only two tying effective-depth words at T, both with zero slack, and their sum must vanish modulo3. For (0,3) this requires v=−w; for (4,0) and (0,4), w=1; for (3,1) and (1,3), v=1. The endpoint residue u² is1 here. Combining the two equalities gives the depth reserve
+
+```
+2(h−qe/δ) + c(qη/δ−l) = 1.
+```
+
+In particular the endpoint's strict excess is ≤1/2, and for c>0 the lower slope gap is <1/c. The geometry disjunction is therefore exactly five necessary rational lines (not assertions of actual existence). The c=0 line gives 2e=3δ. The earlier terminal argument is crucial: merely allowing a lower word with exponent≤T would miss all these exact equalities.
+
+### Boundary e=2δ
+
+Here h≥2q+1. For one endpoint and three lower letters only three copies of δ can fit; their multinomial is4, a unit. This word reaches depth U exactly only if h=2q+1; if h is greater, all one-endpoint words are strictly below U. All zero-endpoint words have depth≤5q<U. Hence the unique possible tie has h=2q+1 and leading digit −u²w+4u w³, requiring u=1 modulo3. It contributes the sixth necessary geometric line  e=2δ. No fractional depth case with q=1, or strict larger-winner η, receives these conclusions.
+
+[Exact earliest-terminal replay](../code/rank-seven-strict-middle-smallest-terminal-replay.cjs) compares the predicted scaled digit at the earliest terminal with an independent exact prime-rational inverse recurrence for14,942 random admissible integer parameter fixtures and arbitrary integral H prefixes:136 early-terminal contradictions,11,057 interior unique terminals,662 interior ties and3,087 exact-boundary cases including2,467 possible boundary ties. The five possible pure-lower count types all occur in the local controls;1,611 tie residues cancel (necessary local compatibility only, not actual full factor pairs). The algebraic proof holds uniformly at all depths and positive exponent ratios. Geometry transfer of the six lines into the five recorded base-δ strict first witnesses is pending. Checkpoint218 remains41 shapes,226 modes,4,241 first-fractional obligations; D≥23,d₊≥7 unchanged.
