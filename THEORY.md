@@ -180,6 +180,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [One-three prefix transfer (§236)](integer-complexity/rank-seven-frontier-continuation.md#236-exact-one-three-prefix-and-wall-transfer-2-january-2027-utc): first (0,4) replacement and one (1,3) greater-side cell with depths 6,7,11; checkpoint236.
 
+[Four-middle prefix corridor (§237)](integer-complexity/rank-seven-frontier-continuation.md#237-four-middle-strict-smallest-winner-corridor-and-shared-earliest-terminal-prefix-principle-2-january-2027-utc): shared prefix mechanism, q≡3 mod4, h=2q−1 and two mixed targets except exact wall.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
