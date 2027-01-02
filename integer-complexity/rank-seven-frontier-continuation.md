@@ -2366,3 +2366,36 @@ For the middle-essential primitive endpoint, base δ, use exactly the seven (E,D
 [New wrapper](../code/rank-seven-projective-window-support-replay.cjs) retests the one former E3,D2,F13 first witness, preserving seven previous fine branches verbatim. 1,902 completion calls,154 splits,1,891 edges. There are seven adjacent primitive and18 one-line excluded profile visits (repetitions counted). The affected branch survives but now first admits the strict middle-essential J2,L1, base δ relaxation. All eight affected obligations now have only three recorded first-witness classes: three strict base η J2,L1, two strict base δ J2,L1, and three one-line dominated base δ m2,n7. Alternative witnesses may appear if these classes are closed later.
 
 **Global frontier unchanged:41 shapes,226 modes,4,241 first-fractional obligations; D≥23,d₊≥7.** Active [checkpoint216](../tables/rank-seven-three-chain-checkpoint-216.json) has one affected shape, four modes and eight obligations. Other 40 shapes,222 modes,4,233 obligations preserved. Replay: `node code/rank-seven-checkpoint-replay.cjs tables/rank-seven-three-chain-checkpoint-214.json code/rank-seven-projective-window-support-replay.cjs`.
+
+
+## 217. Higher off-edge multiplicity terminal obstruction and the triple-return corridor (2 January 2027 UTC)
+
+**Swarm synthesis / same-idea audit at `4e4c3e4291e970513edf19b9e8a4590f566ea526`.** Inspected all764 active account records (19 ordinary project chats, one Work, no supported sends). Checked THEORY.md, both topical indexes, consolidation README, reciprocal canonical §§146,148,157,167,210–216, earlier rank-six proof packet, strict-depth recurrence and active checkpoint216. §213 treats a single essential off-edge letter and §215 explains its window's automatic vanishing at triple returns. **Strict extension:** compare several copies of that letter against all lower and higher multiplicities, obtaining an explicit finite rational depth corridor even when every single-copy terminal digit is zero.
+
+### Multiplicity-separated leading digit
+
+Let P's on-edge part have primitive grid g, depth slope a per grid unit, residual polynomial W(X) of degree E; its constant term is1 and all nonconstant grid coefficients have the corresponding exact depth. Let the only off-edge letter be (v/p^b)Z^η, where 0<η<Eg and b<aη/g. Put R=1/W over F_p, and suppose H=PQ is p-integral through the product prefix and H(0)=1. Fix a positive integer l. Assume the **strict lower-multiplicity gap conditions**
+
+```
+h b > a floor(hη/g)   for all 1≤h≤l.
+```
+
+For any j≥0 with T=jg+lη below the product degree,
+
+```
+p^(aj+lb) Q_T ≡ (−v)^l [X^j] R^(l+1) mod p.
+``
+
+Proof: expand the inverse in powers of the off-edge letter, leaving l'+1 on-edge inverse factors and a coefficient of H. With l'<l, any grid index ℓ satisfies ℓ≤j+floor((l−l')η/g); the gap condition with h=l−l' forces aℓ+l'b<aj+lb. If l'>l, then ℓ≤j−ceil((l'−l)η/g), and strict off-edge slope likewise forces aℓ+l'b<aj+lb. At l'=l, only ℓ=j can attain aj+lb, requiring H index0. All other residual terms are p-integral after scaling and vanish modulo p. The surviving coefficient comes from the l-th inverse expansion term with sign (−v)^l, proving the identity. It permits zero leading digits when the grid index is not represented, and is valid for arbitrary p-integral H, not merely binary. A nonzero digit below the Q cap forces a fractional support position; above its cap but below product degree it is impossible. The gap conditions for all h≤l are essential; knowing the one-copy gap alone is insufficient.
+
+### Ternary m2,n7 triple-return restriction
+
+In the remaining middle-essential base δ dominated endpoint profile m2,n7, write g=δ, e=2g, f=7g, 1<r=η/g<2 and a<b<ar. The sole compatible residual signs have u=1,w∈{1,2}, so W=1+wX+X²=(1−ρX)² for ρ=w over F₃ (−2ρ=ρ). The single-copy terminal digits vanish because this is k=3 in §215. Choose l=4. Then R^5=(1−ρX)^−10, whose coefficients at j=0,1,2,3,4 equal ρ^j modulo3: by Lucas, binom(9+j,9)≡1 for these j (indeed for 0≤j≤8). For every r∈(1,2) choose the integer j=max(0,floor(7−4r)+1). It lies between0 and3, and 7<j+4r≤8<9. The four-copy terminal is absent but its digit is nonzero whenever the four lower-multiplicity gaps hold. Therefore a necessary restriction is
+
+```
+b/a ≤ max { floor(r), floor(2r)/2, floor(3r)/3, floor(4r)/4 }.
+```
+
+For 1<r<5/4 the right side is exactly1, contradicting essentiality b>a. Hence **η≥5δ/4**. On the successive half-open intervals starting at 5/4,4/3,3/2,5/3,7/4 and ending at2, the right side is respectively 5/4,4/3,3/2,5/3,7/4. The bound includes the exact rational walls (there it may not improve the strict original slope). It is only necessary: neither the residual intervals nor matching scalar profiles are claimed attainable. This establishes a restriction independent of the depth scale for the three currently recorded m2,n7 first witnesses. The strict two-fraction J2 branches are not covered by the common-edge hypothesis.
+
+[Exact multiple-off-edge replay](../code/rank-seven-multiple-off-edge-terminal-replay.cjs) verifies 6,512 terminal coefficients across 820 prime-rational fixtures, with 2,626 nonzero digits, including238 canonical m2,n7 profiles and476 nonzero fourth-copy terminal tests. The finite controls use arbitrary integral H prefixes, multiple primes and different geometric positions; the proof above covers every depth. Geometry transfer pending; checkpoint216 remains41 shapes,226 modes,4,241 first-fractional obligations; D≥23,d₊≥7 unchanged.

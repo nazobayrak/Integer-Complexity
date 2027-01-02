@@ -140,6 +140,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Adjacent and one-line earlier terminal transfer (§216)](integer-complexity/rank-seven-frontier-continuation.md#216-adjacent-return-catalogue-and-one-line-earlier-terminal-transfer-2-january-2027-utc): adds five base-δ one-line exclusions; final recorded adjacent first witness replaced by strict J2; checkpoint216 remains 4,241.
 
+[Higher off-edge multiplicity (§217)](integer-complexity/rank-seven-frontier-continuation.md#217-higher-off-edge-multiplicity-terminal-obstruction-and-the-triple-return-corridor-2-january-2027-utc): multi-copy leading digits restrict m2,n7 triple returns to η≥5δ/4 and finite depth corridors.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
