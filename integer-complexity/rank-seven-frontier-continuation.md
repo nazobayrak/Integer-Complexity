@@ -2050,3 +2050,43 @@ Sections202–203 already exclude q=1 and the low/integral slope corridors. In t
 [New wrapper](../code/rank-seven-pure-grid-terminal-support-replay.cjs) reconsiders the five recorded open-band J=2,L=1 first witnesses from checkpoint203. The strict profile's open alternative is removed, exact-half alternative and all other profile/earlier pair choices are still tested. Eighteen untouched fine alternatives are retained byte-identically. 1,328 completion calls,63 splits and838 edges; all five candidates reconsidered, four fine and four distinct first-fractional obligations close. A new exact-half J=2,L=1 first witness replaces one eliminated open profile; it is not the old open witness. The affected sector now has one shape, four modes and19 fine/first-fractional obligations; one shape and one mode disappear. The unchanged other sector contributes40 shapes,222 modes and4,233 obligations. **Current global frontier: 41 shapes,226 modes,4,252 first-fractional obligations; D≥23,d₊≥7 unchanged.** [Checkpoint205](../tables/rank-seven-three-chain-checkpoint-205.json) is active. This narrows a structural rank-equality atlas, not a fixed exponent computation.
 
 Replay: `node code/rank-seven-checkpoint-replay.cjs tables/rank-seven-three-chain-checkpoint-203.json code/rank-seven-pure-grid-terminal-support-replay.cjs`.
+
+
+## 206. Pure-grid rational-wall rigidity and complete high-depth J=5 exclusion (2 January 2027 UTC)
+
+**Literature synthesis / same-idea audit at `68e7ee212b82cc5d2dce55da66d6cc65a7ab23e1`.** Checked THEORY.md, both topical indexes, consolidation README, §§194,202–205, checkpoint205, the binomial-weighted terminal and pure-grid recurrence dependencies. §204 gives necessary half-open rational corridors, while §205 proves the next pure-grid obstruction. **Strict extension:** combine them to turn narrow high-depth corridors into exact rational rays and exclude every q≥5 ternary J=5,L=1,2 case by a finite table independent of q. For comparison, H. W. Lenstra Jr., [Finding small degree factors of lacunary polynomials](https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1999a/art.pdf), theorem in §1 and Proposition3.2, bounds and algorithmically finds low-degree irreducible factors of a supplied sparse polynomial by its binary input and degree cap. This does not give a uniform constraint on unknown real/symbolic endpoint degree ratios or on the p-adic terminal of an inverse cofactor; the following is a separate necessary geometry theorem. The rational-wall reduction could enable ordinary sparse-factor methods after a discrete degree parametrization, but does not claim a factorization in the original unrestricted arithmetic model.
+
+### Uniform rational-wall theorem
+
+Use P=P0+(w/p^q) Z^δ+(u/p^h) Z^e with positive exponents δ<e, positive integer depths q,h, normalized p-integral H,P0 of constant1 and deg(H/P)=Je. Suppose a previous terminal restriction gives integers k,n with 1≤k≤J, kh−qn=1, and n/k≤r=e/δ<h/q=n/k+1/(kq). In particular gcd(k,n)=1. If q>J and r>n/k, for every a=1,…,J:
+- if k divides a, ceil(ar)≥an/k+1>ah/q;
+- otherwise ceil(ar)−an/k≥1/k>a/(kq), so again ceil(ar)>ah/q.
+
+The sufficient pure-grid criterion of §205 now excludes the entire open corridor. Hence **q>J forces r=n/k exactly**, independently of the integral letters or H's other coefficients.
+
+At such an exact ray, consider any grid terminal T=mδ>Je, with A=floor(mk/n) the maximum endpoint count (possibly >J). When q≥A, a nonmultiple a of k has ceil(ar)−an/k≥1/k≥a/(kq), so its nominal depth cannot exceed mq. For a=i k the highest feasible lower count is b=m−i n, with exact slack zero. Its effective depth is
+```
+mq + i − v_p(binom(ik+m−in,ik)).
+```
+Every smaller b in that endpoint class loses at least q of nominal depth, hence cannot exceed mq (since i≤A≤q). Pure lower counts also have maximum mq. Therefore if the highest **positive** excess among multiples i is attained by exactly one i, that count contributes the unique leading valuation and Q_T cannot vanish. This second test is valid even when T permits more than J endpoint letters, since the proof uses A rather than J. It avoids extrapolating the maximum endpoint count beyond the first terminal.
+
+### Ternary J=5, L=1,2: all q≥6 excluded
+
+For q>5, §204's list of (k,n) is complete; every open interior is excluded by the rational-wall theorem. The k=1,n=2 exact boundary is integral r=2, excluded by §202's unit-shift crossing (the canonical one-unit letter is essential there). The other exact rays have the following pure-grid terminal m; the unique effective positive excess is 1 in every row:
+
+| L | k | n | m | leading endpoint count a | b |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 2 | 3 | 8 | 4 | 2 |
+| 1 | 3 | 5 | 9 | 3 | 4 |
+| 1 | 4 | 5 | 8 | 4 | 3 |
+| 1 | 5 | 6,7,8,9 | n+3 | 5 | 3 |
+| 2 | 4 | 11 | 14 | 4 | 3 |
+| 2 | 5 | 11,12,13,14 | n+3 | 5 | 3 |
+
+For k=2,n=3, a=2 has b=5 and binomial21 of valuation1, whereas a=4,b=2 has binomial15 of valuation1, hence excess2−1=1. For k=3 the leading binomial35 is a unit; for k=4 the leading binomial35 is a unit; for k=5 it is56, also a unit. All these m satisfy m>5n/k. The count cap A≤q holds automatically for q≥8 (A≤7); for q=6,7 check the congruence kh−qn=1: the k=5 row can only have n≡4 mod5 at q6 (n9,14; A≤6) or n≡2 mod5 at q7 (n7,12; A≤7). The k=4,n5 row has A=6, and every other non-k5 row A≤5. This proves a uniform contradiction for every remaining q≥6, not just the q values sampled in a replay.
+
+### Borderline q=5 also excluded
+
+At q=5, integrality of h=(5n+1)/k leaves only (k,n,h)=(1,2,11),(2,3,8),(4,11,14). The exact k=1 ray is integral and excluded by §202; the exact k=2 and k=4 rays use the same table above with A≤5. For the open ratio n/k<r<h/5, the rational-wall inequality for a=1,…,4 still holds, since a<q; their nominal depth is below 5m at every pure grid terminal. Choose m=h+1, so T>5e. For the three allowed parameters, (h+1)≤6n/k and r>n/k ensure T<6e, hence at most five endpoint counts. For a=5 the largest allowed b is exactly1: 5r lies strictly between h−1/k and h, so 1<m−5r<1+1/k≤2. At this count nominal depth is 5h+5=5m and the binomial6 has valuation1, decreasing its actual depth. All lower b lose at least5. The pure lower-grid term of depth5m has unit residue, no competitor can cancel it. This excludes all open q=5 corridors, completing **q≤4** for the canonical ternary shared-strict J=5, L=1 or2, one-unit profile. The small depths q=1,2,3,4 require their own scalar and support analysis; no transfer of high-depth rows to them.
+
+[High-depth rational-wall replay](../code/rank-seven-rational-wall-terminal-replay.cjs): 140 admissible congruence corridors for q=5,…,40; 137 interior rows for q>5 and three q=5 interior rows all give a pure-grid nonzero digit. 104 exact nonintegral boundary rows give the predicted unique extra depth;36 integral boundary rays are separately excluded by §202. These 244 exact coefficient comparisons validate the table, not a bound on q in the uniform proof. The six recorded J=5 profiles must now be reconsidered using only the q=1 prefix disjunction and the finite q=2,3,4 bands from §204. No geometry transfer performed in this section; checkpoint205 remains active, **41 shapes,226 modes,4,252 obligations; D≥23,d₊≥7 unchanged.**

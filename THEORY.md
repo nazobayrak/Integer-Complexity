@@ -124,6 +124,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Unconditional strict-branch reserve (§203)](integer-complexity/rank-seven-frontier-continuation.md#203-small-depth-unit-terminal-exclusion-and-unconditional-strict-branch-support-reserve-2-january-2027-utc): q=1 L=1 impossible, all remaining J=2 L=1 require extra fraction; 42 fine alternatives and13 obligations closed; 4,256 obligations, checkpoint203 active.
 [Binomial-weighted terminal corridors (§204)](integer-complexity/rank-seven-frontier-continuation.md#204-binomial-weighted-strict-terminal-corridors-and-j5-prefix-disjunction-2-january-2027-utc): exact competing count valuations and J=5 prefix reserve; 3,435 exact terminal rows, geometry pending.
 [Pure-grid terminal obstruction (§205)](integer-complexity/rank-seven-frontier-continuation.md#205-pure-grid-terminal-obstruction-and-removal-of-the-open-strict-half-band-2-january-2027-utc): eliminates all open J=2,L=1 strict half-band; four obligations and one shape close. Current 41 shapes,226 modes,4,252 obligations, checkpoint205 active; D≥23,d₊≥7 unchanged.
+[High-depth rational-wall rigidity (§206)](integer-complexity/rank-seven-frontier-continuation.md#206-pure-grid-rational-wall-rigidity-and-complete-high-depth-j5-exclusion-2-january-2027-utc): all q≥5 shared-strict J=5,L=1/2 excluded; only finite depth q≤4 remains, geometry transfer pending.
 
 | Question | Start with |
 |---|---|
