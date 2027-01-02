@@ -134,6 +134,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Primitive essential off-edge terminal windows (§213)](integer-complexity/rank-seven-frontier-continuation.md#213-primitive-essential-off-edge-terminal-windows-2-january-2027-utc): all shifted terminals vanish; E3,D2,F5 base δ excluded by an earlier digit even though the final digits vanish; geometry transfer pending.
 
+[Three-ray and shifted-window transfer (§214)](integer-complexity/rank-seven-frontier-continuation.md#214-three-ray-and-shifted-window-support-transfer-2-january-2027-utc): five first witnesses retested, three distinct obligations removed; 4,241 remain, checkpoint214 active.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
