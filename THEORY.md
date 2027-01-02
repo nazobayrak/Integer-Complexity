@@ -164,6 +164,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Primitive terminal depth lattice (§228)](integer-complexity/rank-seven-frontier-continuation.md#228-primitive-terminal-depth-lattice-obstruction-and-exact-124-geometry-transfer-2-january-2027-utc): rejects nonprimitive terminal rows before normalization and exact 1,2,4 cells; reduced line menu387, checkpoint228.
 
+[Strict smallest-winner second terminal (§229)](integer-complexity/rank-seven-frontier-continuation.md#229-strict-smallest-winner-second-terminal-excludes-boundary-and-31-interior-lines-2-january-2027-utc): all-depth exclusion of boundary e=2δ and interior 2e=2δ+η.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |

@@ -1,0 +1,11 @@
+'use strict';
+// §229 second terminal in two strict smallest-winner lines.
+const {exact}=typeof require==='function'?require('./rank-seven-strict-terminal-depth-corridor-replay.cjs'):prior;
+const assert=(x,m)=>{if(!x)throw Error(m)},mod=x=>(x%3n+3n)%3n;
+let seed=2292027,rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n;},boundary=0,interior=0,pure=0,earlyEndpoint=0,earlyGrid=0,atTerminal=0;
+function check(d,z,e,q,l,h,w,v,u,kind){let N=2*e+z,D=2*h+l-1,H=Array.from({length:N+1},()=>rand(7)-3);H[0]=1;let X=exact([[d,q,w],[z,l,v],[e,h,u]],H,N,3n),t=N,depth=D,digit=-u*u*v;
+ if(kind==='boundary')boundary++;else{interior++;let rows=[];if(e+3*d<=N&&h+3*q>=D)rows.push({t:e+3*d,depth:h+3*q,digit:4n*u*w**3n,type:'endpoint'});if(5*d<=N&&5*q>=D)rows.push({t:5*d,depth:5*q,digit:-(w**5n),type:'grid'});rows.sort((a,b)=>a.t-b.t);if(rows.length){let a=rows[0];assert(rows.length===1||a.t<rows[1].t,'different competitor positions');assert(a.t>2*e,'early terminal past cap');if(a.t===N){assert(a.depth>D,'exact terminal tie impossible');atTerminal++;}else if(a.type==='endpoint')earlyEndpoint++;else earlyGrid++;t=a.t;depth=a.depth;digit=a.digit;}else pure++;}
+ let loss=X.G[t]-depth;assert(loss<=0||X.A[t]%3n**BigInt(loss)===0n,'effective depth cap');let scaled=loss>0?X.A[t]/3n**BigInt(loss):X.A[t]*3n**BigInt(-loss);assert(mod(scaled-digit)===0n&&mod(digit)!==0n,'second terminal contradiction');}
+for(let t=0;t<5000;t++){let d=2+rand(20),z=d+1+rand(d-1),q=2+rand(40),lo=q+1,hi=Math.ceil(q*z/d)-1;if(lo>hi)continue;let l=lo+rand(hi-lo+1);check(d,z,2*d,q,l,2*q+1,BigInt(1+rand(2)),BigInt(1+rand(2)),BigInt(1+rand(2)),'boundary');}
+for(let t=0;t<15000;t++){let d=3+rand(40),z=d+1+rand(d-1),e=(2*d+z)/2,q=2+rand(50),l=Math.ceil(q*z/d)-1,h=(2*q+l+1)/2;if(!Number.isInteger(e)||!Number.isInteger(h)||l<=q||l*d>=q*z||h*d<=q*e)continue;check(d,z,e,q,l,h,BigInt(1+rand(2)),BigInt(1+rand(2)),BigInt(1+rand(2)),'interior');}
+let out={boundary,interior,pure,earlyEndpoint,earlyGrid,atTerminal};if(typeof module!=='undefined')module.exports=out;console.log(JSON.stringify(out));
