@@ -150,6 +150,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Larger-winner earliest J2 disjunction (§221)](integer-complexity/rank-seven-frontier-continuation.md#221-strict-middle-essential-larger-winner-earliest-terminal-disjunction-2-january-2027-utc): exact terminal competitors and finite earlier-tie line menu, with depth and residue checks.
 
+[Larger-winner pure prefix and line atlas (§222)](integer-complexity/rank-seven-frontier-continuation.md#222-larger-winner-pure-and-mixed-support-line-atlas-2-january-2027-utc): 415 finite relations, exact prefix cells and mixed support; checkpoint222 records concrete first larger-winner cell.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |

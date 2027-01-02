@@ -1,0 +1,10 @@
+'use strict';
+// §222 static geometry catalogue controls. Load just the pure helpers from the wrapper.
+const source=typeof require==='function'?require('fs').readFileSync(require('path').join(__dirname,'rank-seven-strict-larger-line-support-replay.cjs'),'utf8'):wrapperSource;
+const {largerLines,ratioCell}=new Function(source.slice(source.indexOf('function largerLines('),source.indexOf('let stats={unitStrictProfiles:'))+';return{largerLines,ratioCell};')();
+const {candidates}=typeof require==='function'?require('./rank-seven-strict-middle-larger-terminal-replay.cjs'):scalarInput;
+const assert=(x,m)=>{if(!x)throw Error(m)};
+const M=20,lines=largerLines(M);let seed=2222027,rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n;},fixtures=0,terminal=0,earlier=0,cells=0;
+for(let f=0;f<16000;f++){let d=1+rand(14),z=d+1+rand((M-1)*d),e=z+1+rand(z),q=1+rand(30),l=Math.floor(q*z/d)+1+rand(4),h=Math.floor(l*e/z)+1;let rows=candidates(d,z,e,q,l,h);if(!rows.length)continue;let first=rows.filter(x=>x.t===rows[0].t);if(rows[0].t===2*e+z)terminal++;else if(first.length>1)earlier++;else continue;let k=Math.ceil(z/d)-1,high=e>d+z,found=lines.filter(([a,b,c])=>a*e+b*d+c*z===0);assert(found.length,'necessary line covered');assert(found.some(line=>ratioCell(line,k,high)),'exact interval prefilter');fixtures++;}
+for(let d=1;d<=10;d++)for(let z=d+1;z<=M*d;z++)for(let line of lines){let [a,b,c]=line,k=Math.ceil(z/d)-1;if(!a){if(b*d+c*z!==0)continue;for(let high of [false,true]){assert(ratioCell(line,k,high),'vertical line cell');cells++;}}else{let e=(-b*d-c*z)/a;if(!Number.isInteger(e)||e<=z||e>2*z)continue;assert(ratioCell(line,k,e>d+z),'rational line cell');cells++;}}
+let out={lines:lines.length,fixtures,terminal,earlier,cells};if(typeof module!=='undefined')module.exports=out;console.log(JSON.stringify(out));
