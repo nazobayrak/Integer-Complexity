@@ -2021,3 +2021,32 @@ The binomial coefficients for k=1,…,5 are respectively (0,2,2,0,2) and (2,0,1,
 ### Exact controls and status
 
 [Weighted competitor replay](../code/rank-seven-binomial-weighted-terminal-replay.cjs) verifies3,435 terminal congruences on1,700 generic exact integer-scaled inverse recurrences, including631 precision improvements over the unweighted gap and3,078 forced valuations. It checks2,598 J=5 small-depth terminal rows,352 compatible leading cancellations,294 positive-prefix fractional shifts and111 zero-prefix alternatives (several may occur in one trial). Direct enumeration of the finite binomial table gives23 nonzero candidate rows before gcd and simultaneous-coverage restrictions. These are local arithmetic tests, not existence of a full canonical factorization. At checkpoint203, six current J=5 first witnesses remain (three per L); no geometry transfer performed yet. Global **42 shapes,227 modes,4,256 obligations; D≥23,d_+≥7 unchanged.**
+
+
+## 205. Pure-grid terminal obstruction and removal of the open strict half-band (2 January 2027 UTC)
+
+**Bounds synthesis / same-idea and proof-overlap audit at `5f7f4d303441bb98a369bf2504d8fa8b02908d13`.** Checked THEORY.md, both topical indexes, consolidation README, continuation §§146–148,156–157,194,202–204 and checkpoint203; exact depth-corridor, unit-terminal, binomial-weighted and common support replay dependencies. §194/204 address positions (Je+j\delta); §202/203 address (Je+\epsilon). **Strict extension:** use the first pure lower-grid multiple beyond the cofactor degree, where the unit-coefficient pure-grid word itself is dominant. No depth or integral-unit prefix extrapolation is needed.
+
+### General arbitrary-prime terminal grid digit
+
+In the strict two-fraction endpoint setting of §202, let (m=\lfloor Je/\delta\rfloor+1), (T=m\delta>Je). The numerator H is p-integral with constant1; permit even additional p-integral letters of positive degree in P0, provided P0 has constant1. Since (T\le Je+\delta<(J+1)e), at most J upper-endpoint letters occur. The pure count a=0,b=m contributes ((-w)^m/p^{mq}) exactly. Other pure-lower counts lose at least q powers of p. For each count a≥1 and b≥0 with ae+bδ≤T, the grouped contribution is
+
+`(-1)^(a+b) binom(a+b,a) (u/p^h)^a (w/p^q)^b [Z^(T−ae−bδ)] H P0^(−a−b−1)`.
+
+Its valuation is at least (-ah-bq+v_p\binom{a+b}{a}). Hence define the exact integer lower gap
+
+`G=min(q, min_{1≤a≤J, 0≤b≤m−ceil(ae/δ)} [q(m−b)−ah+v_p binom(a+b,a)])`.
+
+If G>0 then (p^{mq}Q_T\equiv(-w)^m\pmod {p^G}), in particular (Q_T\ne0). A degree-Je quotient necessarily has G≤0. A simpler sufficient obstruction is (ah<q\lceil ae/\delta\rceil) for every 1≤a≤J, which makes every competing count lose depth even before binomial weighting. The binomial-weighted test is strictly sharper. Both conditions are uniform in depths and do not rely on a finite coefficient enumeration.
+
+### Complete open half-band exclusion for ternary J=2,L=1
+
+Sections202–203 already exclude q=1 and the low/integral slope corridors. In their remaining open half band (3\delta<2e<(3+1/q)\delta), (2h=3q+1), odd q≥3, the first pure-grid terminal is T=4δ. The a=1 competitor can have at most two δ letters, so its nominal depth is at most h+2q=(7q+1)/2<4q. The a=2 competitor can have **no** δ letters, because 2e+δ>4δ; its nominal depth is 2h=3q+1<4q. Thus the sole depth-4q term is the pure-grid fourth power with constant correction H0=1. Its residue is (w^4=1\bmod3), so Q_(4δ) cannot vanish. **Every open half-band profile is impossible.** Only the exact boundary 2e=3δ survives this argument, where two endpoints and one δ letter reach the terminal and the extra binomial factor 3 makes cancellation possible. There §202's q=3,h=5, prefix at ε−δ/2, strict target ε+δ/2 remain mandatory, as does ε>δ/2 by §146. Do not exclude that boundary based on the open inequality.
+
+[Pure-grid terminal replay](../code/rank-seven-pure-grid-terminal-replay.cjs) checks 2,200 arbitrary-prime local recurrences;84 forced nonzero terminal digits, including two cases where nominal depth exceeds mq but a binomial coefficient restores the congruence. 2,463 open ternary half-band rows all have nonzero grid-terminal digit;640 exact-boundary controls are distinguished and not eliminated. This is a uniform proof with finite local recurrence controls, not a numerical witness search.
+
+### Support geometry transfer
+
+[New wrapper](../code/rank-seven-pure-grid-terminal-support-replay.cjs) reconsiders the five recorded open-band J=2,L=1 first witnesses from checkpoint203. The strict profile's open alternative is removed, exact-half alternative and all other profile/earlier pair choices are still tested. Eighteen untouched fine alternatives are retained byte-identically. 1,328 completion calls,63 splits and838 edges; all five candidates reconsidered, four fine and four distinct first-fractional obligations close. A new exact-half J=2,L=1 first witness replaces one eliminated open profile; it is not the old open witness. The affected sector now has one shape, four modes and19 fine/first-fractional obligations; one shape and one mode disappear. The unchanged other sector contributes40 shapes,222 modes and4,233 obligations. **Current global frontier: 41 shapes,226 modes,4,252 first-fractional obligations; D≥23,d₊≥7 unchanged.** [Checkpoint205](../tables/rank-seven-three-chain-checkpoint-205.json) is active. This narrows a structural rank-equality atlas, not a fixed exponent computation.
+
+Replay: `node code/rank-seven-checkpoint-replay.cjs tables/rank-seven-three-chain-checkpoint-203.json code/rank-seven-pure-grid-terminal-support-replay.cjs`.
