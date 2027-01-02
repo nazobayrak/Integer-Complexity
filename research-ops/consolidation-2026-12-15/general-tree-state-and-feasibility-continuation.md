@@ -461,3 +461,49 @@ Variance is E[C²]−E[C]². Multiplying raw moments by K yields exact integer s
 ### Matched controls
 
 [Full-period price-moment replay](../../code/two-sparse-full-period-price-moments-replay.cjs) compares 6,000 signed weighted floor-sum triples against direct summation; on240 small composite-modulus boxes, with one or two dense joint observations and arbitrary signed affine costs, 228,202 target counts/first/second sums agree against direct physical tuple enumeration, including34,997 admitted targets and13,204 targets with an explicitly nonzero coordinate covariance. Further100 huge-period/huge-width coupled sum examples compare1,000 exact difference-cost moments against an independent residue-cycle partition. This preserves distributional moments when previous state interfaces retained only counts, not optimum or complete cost histogram. General phase resource theory only; no fixed-target or unrestricted intrinsic integer-complexity claim.
+
+
+## 119. Exact piecewise-affine price covariances by cubic weighted polygon sums (2 January 2027 UTC)
+
+**Weighted synthesis / same-idea and proof-overlap audit at `baed4d3982bb3f3e2b0aa389ea675ea08ccc8c6c`.** Checked THEORY.md, both topical indexes, consolidation README, weighted normal-form and structural-divisibility-and-reconstruction maps, state §§113–118 and the sparse primary/composite, ordered observation, cyclic quotient, clipped polygon and full-period moment replay dependencies. §117 counts piecewise-affine sublevels on two ports with other costs fixed; §118 treats varying costs on every full-period port but only affine prices. Neither gives all-port piecewise-affine price covariance. **Strict extension:** exact first and second price sums on the whole joint-target fiber for arbitrary finite separable piecewise-affine costs, with a direct weighted polygon oracle for two clipped coordinates. Compare De Loera, Hemmecke, Köppe and Weismantel, [Integer Polynomial Optimization in Fixed Dimension](https://arxiv.org/abs/math/0410111), Lemma 3.1 and Lemma 3.3(i): weighted sums of polynomial functions on fixed-dimensional lattice polyhedra are already polynomial-time via short rational generating functions. The direct signed floor recurrence here is a two-dimensional specialized implementation; the all-port conditional moment assembly is the use of this weighted calculation in the joint phase resource interface, not a claim of new general lattice-counting complexity.
+
+### Uniform fixed-degree Euclidean floor moments
+
+For fixed nonnegative total degree d, define F_(a,b)=Σ_(i=0..n−1) i^a floor((A i+B)/m)^b, a+b≤d, m>0, with zeroth powers interpreted as one. Let S_a(n)=Σ_(i=0..n−1)i^a (the fixed-degree Faulhaber polynomial). Normalize A=mα+r, B=mβ+s using signed floor quotients, 0≤r,s<m. Expand (αi+β+floor((ri+s)/m))^b by the multinomial theorem; every normalized moment needed has total degree ≤a+b. When n=0, r=0 or Y=floor((r(n−1)+s)/m)=0 the nonzero-floor powers vanish (zeroth powers remain S_a).
+
+Otherwise for z=1,…,Y, set u_z=ceil((mz−s)/r), the first index whose normalized floor reaches z. A finite summation by levels gives for b≥1
+```
+G_(a,b) =
+ S_a(n) Y^b − Σ_(z=1..Y) (z^b−(z−1)^b) S_a(u_z).
+```
+The second sum is a polynomial in z−1 and u_z of total degree ≤(b−1)+(a+1)=a+b. But u_z=floor((m(z−1)+m−s+r−1)/r), so it is obtained by the same recursion with length Y and smaller modulus r. All moments through fixed degree d can therefore be computed together with one Euclidean chain and a fixed-size polynomial expansion at each step. Rational Faulhaber coefficients have constant denominators at fixed d; the final sums are integral. Bit lengths stay polynomial in the binary inputs (fixed degree and O(log m) arithmetic recursion). This proves the fixed-degree version independently of black-box generating functions.
+
+At d=3 the new normalized moments not in §118 are, with U_(i,j) the corresponding moments of (z−1,u_z),
+```
+G_(2,1)=S_2(n)Y−(2U_(0,3)−3U_(0,2)+U_(0,1))/6,
+G_(1,2)=S_1(n)Y²−(2U_(1,2)−2U_(1,1)+U_(0,2)−U_(0,1))/2,
+G_(0,3)=nY³−3U_(2,1)−3U_(1,1)−U_(0,1).
+```
+The remaining entries are the §118 recurrences and S_a(n). These explicit integer formulas are implemented in the replay.
+
+### Polynomial moments on a clipped quotient polygon
+
+Use the §116 ordered quotient lattice x_k=x_k^0+h t, x_j=x_j^0−r t+g l, with all other ports full-period. Section117 splits the integer t range into disjoint intervals with active affine lower and upper bounds for l. Let U(t)=floor(upper(t)), V(t)=ceil(lower(t))−1. In the nonempty real slices U−V≥0. The first three vertical lattice sums are
+```
+Σ_l 1=U−V,
+Σ_l l=(U²+U−V²−V)/2,
+Σ_l l²=(2U³+3U²+U−2V³−3V²−V)/6.
+```
+The signed integer formulas hold even for negative bounds. With t=a+i, accumulate count, Σt, Σl, Σt², Σtl, Σl² over that active interval using degree-three floor moments of U and V. The latter is a floor of (integer numerator−1)/positive denominator. In particular no iteration over a numerically large slice count is necessary. Apply the affine quotient transform to compute the same six moments of the physical pair (x_j,x_k), and multiply them by the uniform full-period completion multiplicity of the free ports from §116. This extends the exact two-clipped polyhedral sublevel oracle to weighted first/second moments. Any fixed polynomial weight in the two physical coordinates can similarly use one higher degree in the floor recursion.
+
+### All-port piecewise-affine exact conditional moments
+
+Let every original interval I_j have positive width a multiple of its column period P_j, with a supplied disjoint finite partition into integer intervals on each of which price c_j(x)=a_j x+b_j is affine (coefficients may be signed). For an admitted joint target and fixed scalar offset c0 there are K=ΠW_j/|H| physical tuples. A marginal piece restricts the coset progression of §118, so compute its contribution to Σc_j and Σc_j² using the clipped progression length and raw power sums times constant multiplicity. For shared pair j,k, take the product of their two price partitions, temporarily clipping those two coordinates while all remaining ports retain their complete cycles. Each cell has exact count N, first moments X,Y and cross moment Z=Σx_j x_k by the weighted polygon oracle. Its price cross term is
+```
+Σ (a x_j+b)(c x_k+d) = ac Z + ad X + bc Y + bd N.
+```
+Sum over disjoint cells to obtain the exact full conditional cross sum. Each cell retains the same full completion factor; never multiply the clipped marginal counts independently. Combining first, second and cross sums gives exact ΣC, ΣC², hence mean and variance, for C=c0+Σc_j on the original entire joint-target fiber. The number of pair-cell evaluations is at most quadratic in total partition count, plus the O(m²) image plans of §118. This remains polynomial binary-input complexity even if periods and intervals are exponentially large. Rational prices clear a common denominator. The same proof gives exact first and second moments of fixed-degree separable piecewise-polynomial prices using the corresponding higher fixed-degree weighted polygon moments. It does not give the entire price distribution or general many-port minimum.
+
+### Controls
+
+[Piecewise-price moment replay](../../code/two-sparse-piecewise-price-moments-replay.cjs) checks5,000 signed degree-three floor moment arrays and2,400 weighted polygon cases against direct enumeration. On180 composite-modulus full-period fixtures with arbitrary signed piecewise-affine prices, all173,997 target counts and first/second sums agree with complete physical-tuple enumeration, including28,764 admitted targets and13,625 with nonzero piecewise-price covariance. Further100 huge-modulus mirror-triangular price examples agree with independent exact triangular power sums. Generic modular phase resource theory; no fixed exponent or unrestricted intrinsic complexity assertion.
