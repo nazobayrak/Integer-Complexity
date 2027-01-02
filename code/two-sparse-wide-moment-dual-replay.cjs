@@ -1,0 +1,26 @@
+'use strict';
+// §136: exact integer-polynomial separation for wide-range moment duals.
+const assert=(x,m)=>{if(!x)throw Error(m)},abs=x=>x<0n?-x:x,sign=x=>x<0n?-1:x>0n?1:0,cmp=(a,b)=>a[0]*b[1]-b[0]*a[1];
+const trim=a=>{a=a.slice();while(a.length>1&&!a.at(-1))a.pop();return a;};
+function choose(n,k){let x=1n;for(let i=1;i<=k;i++)x=x*BigInt(n-k+i)/BigInt(i);return x;}
+let evals=0,searches=0;
+function evalP(P,x){evals++;let a=0n;for(let i=P.length-1;i>=0;i--)a=a*x+P[i];return a;}
+function delta(P){return trim(Array.from({length:Math.max(1,P.length-1)},(_,j)=>P.slice(j+1).reduce((s,v,i)=>s+v*choose(i+j+1,j),0n)));}
+function first(lo,hi,yes){let a=lo,b=hi+1n;while(a<b){let m=a+(b-a)/2n;searches++;if(yes(m))b=m;else a=m+1n;}return a;}
+function signRuns(P,L,U){if(L>U)return[];P=trim(P);if(P.length===1||L===U)return[[L,U,sign(evalP(P,L))]];let lower=signRuns(delta(P),L,U-1n),out=[];function put(a,b,s){if(a>b)return;if(out.length&&out.at(-1)[1]+1n===a&&out.at(-1)[2]===s)out.at(-1)[1]=b;else out.push([a,b,s]);}
+ for(let i=0;i<lower.length;i++){let[a,b,s]=lower[i];if(i===lower.length-1)b++;if(!s){put(a,b,sign(evalP(P,a)));continue;}let flip=BigInt(s),x=first(a,b,j=>flip*evalP(P,j)>=0n),y=first(x,b,j=>flip*evalP(P,j)>0n);put(a,x-1n,-s);put(x,y-1n,0);put(y,b,s);}return out;}
+function minInteger(P,L,U){assert(L<=U,'nonempty interval');let points=[L,U];for(let [a,b] of signRuns(delta(trim(P)),L,U-1n))points.push(a,b+1n);let x=points[0],v=evalP(P,x);for(let y of points){let w=evalP(P,y);if(w<v){x=y;v=w;}}return{x,v};}
+function multiply(A,B){let C=Array(A.length+B.length-1).fill(0n);for(let i=0;i<A.length;i++)for(let j=0;j<B.length;j++)C[i+j]+=A[i]*B[j];return C;}
+function difference(A,B){return Array.from({length:Math.max(A.length,B.length)},(_,j)=>(A[j]||0n)-(B[j]||0n));}
+function separate(P,den,pieces,upper=true){let best=null;for(let {L,U,g}of pieces){let q=difference(P,g.map(v=>den*v));if(!upper)q=q.map(x=>-x);let r=minInteger(q,L,U);if(!best||r.v<best.v)best=r;}return{...best,feasible:best.v>=0n};}
+function det(A){A=A.map(r=>r.slice());let n=A.length,s=1n,prev=1n;for(let k=0;k<n-1;k++){let i=k;while(i<n&&!A[i][k])i++;if(i===n)return 0n;if(i!==k){[A[i],A[k]]=[A[k],A[i]];s=-s;}let p=A[k][k];for(let i=k+1;i<n;i++)for(let j=k+1;j<n;j++){let v=A[i][j]*p-A[i][k]*A[k][j];assert(v%prev===0n,'Bareiss');A[i][j]=v/prev;}for(let i=k+1;i<n;i++)A[i][k]=0n;prev=p;}return n?s*A[n-1][n-1]:1n;}
+function solve(A,b){let D=det(A);assert(D,'invertible');let p=b.map((_,j)=>det(A.map((r,i)=>r.map((v,k)=>k===j?b[i]:v))));if(D<0n){D=-D;p=p.map(x=>-x);}return{p,D};}
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0n),transpose=A=>A[0].map((_,j)=>A.map(r=>r[j]));
+let dualVertices=0,primalVertices=0;
+function finiteControls(L,U,M,pieces){let K=M.length-1,n=Number(U-L+1n),g=x=>evalP(pieces.find(p=>x>=p.L&&x<=p.U).g,x),low=null,hi=null,dlow=null,dhi=null;
+ function go(a,i){if(a.length===K+1){let z=a.map(x=>L+BigInt(x)),A=Array.from({length:K+1},(_,k)=>z.map(v=>v**BigInt(k))),prices=z.map(g),pr=solve(A,M);if(pr.p.every(x=>x>=0n)){let v=[dot(pr.p,prices),pr.D];if(!low||cmp(v,low)<0n)low=v;if(!hi||cmp(v,hi)>0n)hi=v;primalVertices++;}let d=solve(transpose(A),prices),v=[dot(d.p,M),d.D];if(separate(d.p,d.D,pieces,true).feasible){if(!dhi||cmp(v,dhi)<0n)dhi=v;dualVertices++;}if(separate(d.p,d.D,pieces,false).feasible){if(!dlow||cmp(v,dlow)>0n)dlow=v;dualVertices++;}return;}for(let j=i;j<=n-(K+1-a.length);j++)go([...a,j],j+1);}go([],0);assert(low&&hi&&dlow&&dhi&&cmp(low,dlow)===0n&&cmp(hi,dhi)===0n,'finite strong duality');}
+let seed=1362027,rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n;},small=0,wide=0,duality=0,signChecks=0;
+for(let t=0;t<500;t++){let L=BigInt(rand(20)-20),U=L+BigInt(rand(25)),P=Array.from({length:1+rand(6)},()=>BigInt(rand(25)-12)),r=minInteger(P,L,U),best=null;for(let x=L;x<=U;x++){let v=evalP(P,x);if(best===null||v<best)best=v;}assert(best===r.v,'discrete min');for(let[a,b,s]of signRuns(P,L,U))for(let x=a;x<=b;x++){assert(sign(evalP(P,x))===s,'sign run');signChecks++;}small++;}
+for(let t=0;t<80;t++){let W=2n**BigInt(100+rand(180)),a=(BigInt(rand(9)-4))*W+BigInt(rand(50)),b=a+W+7n,P=multiply(multiply([-a,1n],[-a,1n]),multiply([-b,1n],[-b,1n])),shift=BigInt(rand(21)-10);P[0]+=shift;let r=minInteger(P,a-W,b+W);assert(r.v===shift&&(r.x===a||r.x===b),'wide quartic exact roots');let sep=separate(P,1n,[{L:a-W,U:b+W,g:[shift+1n]}]);assert(!sep.feasible&&sep.v===-1n,'wide violated inequality');wide++;}
+for(let t=0;t<36;t++){let L=BigInt(rand(9)-5),U=L+BigInt(4+rand(5)),K=1+rand(3),mid=L+(U-L)/2n,pieces=[{L,U:mid,g:[BigInt(rand(5)-2),BigInt(rand(3)-1)]},{L:mid+1n,U,g:[BigInt(rand(5)-2)]}],weights=Array.from({length:Number(U-L+1n)},()=>BigInt(rand(4))),M=Array.from({length:K+1},(_,j)=>weights.reduce((s,w,i)=>s+w*(L+BigInt(i))**BigInt(j),0n));finiteControls(L,U,M,pieces);duality++;}
+let out={small,wide,duality,signChecks,evals,searches,dualVertices,primalVertices};if(typeof module!=='undefined')module.exports={signRuns,minInteger,separate,controls:out};console.log(JSON.stringify(out));
