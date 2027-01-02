@@ -1981,3 +1981,43 @@ All competing profiles and earlier-pair choices are reconsidered where required;
 Thirteen distinct affected first-fractional obligations close (36→23). The affected fine count falls65→23. With40 unaffected shapes,222 modes and4,233 obligations unchanged, the exact current global frontier is **42 shapes,227 modes,4,256 first-fractional obligations; D≥23,d_+≥7 unchanged.** [Checkpoint203](../tables/rank-seven-three-chain-checkpoint-203.json) is now active. In particular the next separate terminal work must address J=5 as well as the small remaining J=2 bands; the J=2 small-depth cancellation proof cannot be applied to J=5 without recalculating the binomial contributions.
 
 Replay: `node code/rank-seven-checkpoint-replay.cjs tables/rank-seven-three-chain-checkpoint-201.json code/rank-seven-unit-terminal-crossing-support-replay.cjs`.
+
+
+## 204. Binomial-weighted strict terminal corridors and J=5 prefix disjunction (2 January 2027 UTC)
+
+**Swarm / pre-commit same-idea audit at `24c77761c4a80cb3089f0a8833cb599b85689aa4`.** Checked all764 active records over16 pages:19 ordinary project chats and one Work, no supported sends. Read THEORY.md, both topical indexes, §§194,202–203, current checkpoint203 and their exact recurrence dependencies. The unweighted gap of §194 and the single low-lane binomial refinement of §202 are prior. **Strict extension:** incorporate the valuation of every competing multinomial count and apply the resulting uniform corridor theorem to J=5, plus the exact small-depth unit terminal prefix reserve. This is general structural arithmetic support theory, not a fixed exponent calculation.
+
+### Binomial-weighted competitor gap
+
+For the strict reciprocal model P=P0+(w/p^q)Z^δ+(u/p^h)Z^e, hδ>qe, deg Q=Je and integral P0,H, the terminal coefficient at Je+jδ, 1≤j<e/δ, has top normalized term B_j=(−1)^(J+j) binom(J+j,J)u^J w^j. The same grouped inverse expansion as §202 yields a sharper guaranteed congruence modulo p^g where
+```
+g=min(q, min_{1≤k≤J, 0≤b≤j+floor(ke/δ)}
+  [kh+q(j−b)+v_p(binom(J−k+b,J−k))]).
+```
+Indeed a contribution with J−k endpoint letters and b δ letters includes that binomial factor independently of the integral correction H P0^(-(J−k+b+1)). Its depth loss is at least kh+q(j−b) plus the valuation of the binomial. Terms with J endpoints and fewer δ letters lose ≥q. The formula includes all feasible counts and no cancellation assumption; a zero terminal coefficient therefore requires g≤v_p(binom(J+j,J)). It strengthens §194's gap by a nonnegative valuation, and when q exceeds the maximum allowed valuation only the largest b can satisfy the condition in a competing count class.
+
+For p=3,J=5,L=1,2 both terminal valuations (at j=1 and j=2 when present) are one. If q>1, for each j there must be some k with n=floor(ke/δ), kh−qn=1, and binom(5−k+n+j,5−k) nonzero modulo3. This places e/δ in [n/k,h/q), with gcd(k,n)=1. For q≥5 at most one k∈[1,5] solves kh≡1 mod q, so that same k must work for all j. Excluding integral e/δ by §202, the complete eligible corridor pairs (k,n) for q≥5 are:
+```
+L=1: (2,3),(3,5),(4,5),(5,6),(5,7),(5,8),(5,9)
+L=2: (1,2),(4,11),(5,11),(5,12),(5,13),(5,14).
+```
+These are necessary, not sufficient. For q=2,3,4, h is in [qL+1,q(L+1)] by the unit-crossing inequality of §202. Enumerating possible k for each j gives the finite small-depth bands e/δ∈[lower,h/q), also strictly greater than L:
+```
+L=1: (q,h,lower)=(2,3,7/5),(3,4,5/4),(3,5,3/2),
+                 (4,5,6/5),(4,7,5/3).
+L=2: (2,5,2),(3,7,2),(3,8,13/5),(4,9,2).
+```
+For each j take the minimum lower ratio among compatible k; the maximum of these minima is necessary for simultaneous terminal cancellation. Since all compatible n/k=h/q−1/(kq), the listed thresholds follow by finite modular arithmetic. The geometric unit-crossing condition at Je+ε from §202 remains independently necessary.
+
+### Small-depth J=5 unit terminal
+
+For q=1, h=L+1 using §202. Put d0=hδ−e>0, and b_k=H_(ε−k d0), zero on negative indices, H_0=1. At t=Je+ε, scaled by 3^(Jh) and divided by (−u)^J, the only top-depth competitors have J−k endpoints and kh δ letters. Their coefficients are the signed binomials (−1)^(k(h−1))binom(J+k(h−1),J−k)(w^h/u)^k b_k modulo3. The leading k=0 contribution is −J≡1. With θ=w^h/u mod3:
+```
+L=1,h=2: 0=1−b2−θ b3−θ b5.
+L=2,h=3: 0=1−θ b1+θ b3+b4+θ b5.
+```
+The binomial coefficients for k=1,…,5 are respectively (0,2,2,0,2) and (2,0,1,1,1). Thus any true terminal cancellation requires at least one occupied nonnegative prefix s_k=ε−k(hδ−e), with k in {2,3,5} for L=1 or in {1,3,4,5} for L=2. If s_k=0, this gives the exact linear equality ε=k(hδ−e). Otherwise 0<s_k<ε and Q_s_k=1. In L=1, k≥2 implies s_k<2e−3δ<e−δ; in L=2, s_k<ε<δ<e−δ. Therefore the direct coefficient at δ+s_k<e has exact depth1: the δ-letter contributes w/3 times a unit and the ε-letter's remaining index is below δ and integral. This adds a strict opposing target distinct from δ and the usual stripe and δ+ε targets. The q=1 J=5 support can therefore be transferred by a finite disjunction of prefix equalities (with extra strict fraction when positive) or zero-prefix equality; no such extra loss is assigned to the high-depth corridor without a separate proof.
+
+### Exact controls and status
+
+[Weighted competitor replay](../code/rank-seven-binomial-weighted-terminal-replay.cjs) verifies3,435 terminal congruences on1,700 generic exact integer-scaled inverse recurrences, including631 precision improvements over the unweighted gap and3,078 forced valuations. It checks2,598 J=5 small-depth terminal rows,352 compatible leading cancellations,294 positive-prefix fractional shifts and111 zero-prefix alternatives (several may occur in one trial). Direct enumeration of the finite binomial table gives23 nonzero candidate rows before gcd and simultaneous-coverage restrictions. These are local arithmetic tests, not existence of a full canonical factorization. At checkpoint203, six current J=5 first witnesses remain (three per L); no geometry transfer performed yet. Global **42 shapes,227 modes,4,256 obligations; D≥23,d_+≥7 unchanged.**
