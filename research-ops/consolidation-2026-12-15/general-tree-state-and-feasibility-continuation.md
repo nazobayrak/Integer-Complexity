@@ -863,3 +863,38 @@ The product indicator stays valid under the fixed-prefix/one-clipped-port condit
 ### Exact controls
 
 [Conditional resource spectrum replay](../../code/two-sparse-conditional-resource-spectrum-replay.cjs) uses §129's actual selector Gram/inertia recovery, §127's positive scalar Hankel routine and §125's local marginal oracle. 22 modular fixtures:11 complete conditional histograms,11 correctly identified conditional cap exceedances. All134 joint atoms and multiplicities match direct physical enumeration;57 selector-specific nonlinear payoff minima are lifted to exact joint states. Largest successful joint spectrum20, with fixed residual cap≤2 in the growing one-hot-selector family. 23,164 local product queries and573 exact mixed-moment calls. These are finite checks of positive conditioning, indicator products and lifting; the algebraic argument supplies the general theorem. No claim about intrinsic integer complexity.
+
+
+## 131. Equality-constrained lexicographic resource optimization without spectrum enumeration (2 January 2027 UTC)
+
+**Exact-state synthesis / same-idea audit at `002beb80ed0475b0532a5fdac570b597c59f5344`.** Checked THEORY.md, both topical indexes, consolidation README, §§125–130, actual flat-basis/inertia and conditional spectrum replays. §§127–130 recover spectra and choose a vector; §129 proves exact multiplication-pencils on an interpolation basis. **Strict algorithmic extension:** optimize a supplied list of bounded-degree integer polynomial resource functions under polynomial equalities directly by kernel and inertia, without enumerating resource vectors or decoding their radix labels. Keep all tied optimizers, recover exact physical multiplicity and a low-degree indicator of their entire union. The finite-dimensional diagonal representation is the same established finite-moment algebra as §129, not a new general moment theorem.
+
+### Supported-function subspaces and polynomial equalities
+
+Retain §129's hypotheses and nonempty actual support S with degree-d interpolation; d is fixed. Select its monomial evaluation basis b and Gram G>0. For any integer polynomial P in resource coordinates with fixed total degree r and input-listed coefficients, form
+
+```
+H_P=Σ_(z∈S) n_z P(z)b(z)b(z)ᵀ.
+```
+
+All entries are computable using §125's local mixed moments through degree 2d+r. Conservative binary-bit bounds on P over the supplied resource boxes are obtained by the triangle inequality over its monomials. For each constraint P(z)=a, vectors in ker(H_P−aG) are precisely coefficients of functions supported on those states: use H_P−aG=Eᵀ diag(n_z(P(z)−a))E and invertibility of evaluation E. The intersection of these kernels for all supplied equalities is the space of functions supported on their joint satisfying states. Its dimension is the number of distinct satisfying resource vectors; zero dimension certifies infeasibility. No numerical sign cancellation can enlarge the kernel because E is invertible and each n_z>0. This is an exact equality predicate, not a relaxation of inequality or general Boolean constraints.
+
+Let C be any matrix with independent columns spanning that intersection. Restricted to its active support, E C is square and nonsingular after deleting zero rows. Thus G_C=CᵀGC>0 and H_(P,C)=CᵀH_PC have the same positive diagonal representation on the active states. For any half-integer t, the negative index of H_(P,C)−tG_C is exactly the number of active resource states with P(z)<t. Integer binary search on a conservative interval around P therefore finds its minimum without isolating the other distinct values. Restrict C further by the kernel at the optimal value (or equivalently append that equality to the original full-space stack). Repeat for a user-specified lexicographic list of fixed-degree polynomial payoffs. Maximization is minimization of the negative. The final support subspace includes every tying optimal state, not just a selected representative; the dimension certifies how many distinct joint resource vectors attain the entire optimal tuple.
+
+### Recover the whole optimizer indicator and physical multiplicity
+
+Let e₀ be the basis coefficient vector of the constant1 (the greedy basis includes it). Orthogonally project the constant onto the final supported-function subspace in the Gram inner product:
+
+```
+a = C (Cᵀ G C)^(-1) Cᵀ G e₀.
+```
+
+In evaluation coordinates this is weighted orthogonal projection onto the coordinate subspace supported on the final optimizers, hence the polynomial b(z)ᵀa is 1 at any of them and0 elsewhere. This yields degree≤d even when optimizer multiplicity and cardinality grow, and even when the optimization includes arbitrarily many fixed-degree constraints and lexicographic payoffs. It also gives the total **physical** optimizer count as e₀ᵀGa (not the dimension, which counts only distinct resource states). On a fixed-prefix/one-clipped-port subfiber, exact §125 moments of degree≤d sum the same indicator. Positive count bisection produces an actual physical optimizer. No arbitrary representative or extra tie-breaking rule is imposed.
+
+### Bit complexity and limitations
+
+Use only polynomial-sized matrices for fixed d and fixed r, local degree and locality. For each equality or realized optimal value, coefficients are rational of polynomial bit length after domain bounds and clearing denominators; exact kernels can be obtained from the stacked original full matrices, recomputing a reduced rational basis to avoid growth from repeatedly multiplying arbitrary basis representations. Fraction-free rational elimination and exact symmetric inertia on the restricted rational matrices have polynomial bit complexity; all thresholds are half-integers, requiring only logarithmic bound-width many binary tests per payoff. The number of equality constraints and lexicographic stages can grow with the input. The projection is an exact rational solve, and witness lifting uses a polynomial number of fixed-degree conditioned moment queries. This method avoids the radix spectrum listing and does not require a polynomial to have few distinct objective values. It does require fixed degree-d flatness on the **original** joint resource support; the weaker selector condition of §130 uses a different computational interface unless its conditional interpolation bound has been certified. Nonflat failure is not infeasibility. The theorem makes no claim for arbitrary external predicates that depend on hidden physical coordinates, or for degree growing without a fixed bound.
+
+### Exact tests and interface consolidation
+
+[Kernel-inertia lexicographic replay](../../code/two-sparse-flat-lexicographic-optimization-replay.cjs) checks 68 modular fixtures,50 successful constrained optimizations,11 infeasibilities,7 nonflat recognitions. Of the successful cases,21 have multiple optimal resource vectors, totaling93 optimal distinct states with634 physical solutions. Exact degree-d indicators were checked at **all** feasible tuples, matching0 outside and1 inside the optimizer set. All50 lifted witnesses match direct physical enumeration. 516 exact inertia threshold checks,107 kernel restrictions and307 conditional counts. Includes growing one-hot selectors with large binary polynomial prices, and equality restrictions excluding part of the support. The [flat-resource replay](../../code/two-sparse-flat-resource-spectrum-replay.cjs) exposes its existing basis constructor and moment oracle separately from spectrum isolation: this new routine never invokes full radix enumeration. Re-ran the original §129 suite unchanged (220 atoms and51 witnesses, identical counts); the refactor does not change its previously proved results. General declared arithmetic phase resources only.
