@@ -93,6 +93,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Variable-top fixed-digit dual completion (§172)](integer-complexity/rank-seven-frontier-continuation.md#172-fixed-mandatory-edge-residues-and-variable-top-dual-completion-2-january-2027-utc): all 1000 tested field triples inconsistent in their partial quotients; conservative dual branch budget leaves 89 cutoffs. Source-pinned affected atlas checkpoint enables fast continuation.
 [Simultaneous dual-coordinate coarsening (§173)](integer-complexity/rank-seven-frontier-continuation.md#173-simultaneous-dual-coordinate-criterion-for-collision-coarsening-2-january-2027-utc): exact full-dual span criterion and one-geometric-row rank test; 14,400 finite controls.
 [Positive-coordinate joint residual completion (§174)](integer-complexity/rank-seven-frontier-continuation.md#174-positive-coordinate-joint-coarsening-and-rank-two-residual-completion-2-january-2027-utc): 702 component closures, 2,248 failed rank-two equality lines, two finer branches closed; 4,288 first-fractional obligations unchanged.
+[Rank-three positive collision planes (§175)](integer-complexity/rank-seven-frontier-continuation.md#175-positive-rank-three-collision-planes-and-exact-coordinate-cone-rays-2-january-2027-utc): exact coordinate-cone ray test and 296,711 admitted plane/field contradictions; 477 empty disjunctions, overall rank bounds unchanged.
 
 | Question | Start with |
 |---|---|
