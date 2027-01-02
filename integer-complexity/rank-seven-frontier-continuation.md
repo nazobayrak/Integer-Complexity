@@ -1507,3 +1507,34 @@ Compared with §187, the outer equality-edge attempts decrease from1,595 to1,283
 **Decision:** [checkpoint190](../tables/rank-seven-three-chain-checkpoint-190.json) is the new active affected-atlas source. The prior checkpoints and compaction diagnostics remain preserved. The next structural task is to complete the large-denominator **dominated endpoint** a=1 residual catalogue (where E∈<D,J>, not a gap), then separately check a≥2. The §189 inverse-position merge can be reused, but its gap-specific prefilter cannot be transferred to dominated endpoints. This is a sharply narrower residual obstruction, not a new intrinsic bound or a fixed numerical target calculation.
 
 Replay: `node code/rank-seven-checkpoint-replay.cjs tables/rank-seven-three-chain-checkpoint-187.json code/rank-seven-complete-essential-gap-replay.cjs`.
+
+
+## 191. Directional predecessor bound and complete large-denominator dominated-endpoint exclusion (2 January 2027 UTC)
+
+**Swarm synthesis and same-idea/proof-overlap audit at `34ec34784c9056e097a926e60f2cf91fb2d499cb`.** Inspected all764 active thread rows across16 pages (19 ordinary project chats plus one Work, zero supported sends). Checked THEORY.md, both topical indexes, canonical reciprocal §§138,148 and continuation §§158,165,168–171,188–190, [queue catalogue](../code/rank-seven-primitive-gap-queue-catalogue.cjs), its manifest, prior affected checkpoint190 and current wrapper. §158 gives the general three-shift bound E≤M² by full count-label collision rank; §169 separates a=1 dominated endpoints from gaps and gives E≤JM. §189 closes all large-denominator coprime gaps. **Strict new directional projection bound:** a dominated endpoint admits a two-variable lift with a short transverse integer linear form: necessarily D≤M, independently of the exponent magnitude. This permits a complete remaining large-denominator dominated residual catalogue without copying the gap prefilter into an invalid scope.
+
+### Two-variable directional bound over any field
+
+Suppose P=1+wZ^D+vZ^J+uZ^E, 0<D<J<E, gcd(D,J)=1, E=aD+bJ for some integers a,b≥0, all coefficients nonzero, and P Q=1+cZ^(E+F), Q(0)=1, |supp Q|≤M, c≠0. As in §158, every occupied positive Q position has a shorter occupied predecessor obtained by subtracting one positive P shift. Choose a shortest predecessor path, of maximum depth h≤M−1. Lift P into a two-variable polynomial
+```
+P_hat=1+w X+v Y+u X^a Y^b,
+```
+and lift Q by the count vectors along its chosen predecessor paths: replace each D-step by (1,0), J-step by (0,1), E-step by (a,b). The evaluation (X,Y)=(Z^D,Z^J) gives the actual coefficients and positions. Since P_hat has the distinct terms 0,(1,0),(0,1), its Newton polytope has dimension2. If no two **distinct raw lifted product labels** collide under evaluation, the evaluated binomial product forces the lifted product to be a binomial, contradicting the Newton-polytope Minkowski identity. Thus there exists a nonzero difference of lifted product labels in ker(D,J), i.e. a nonzero integer multiple of (J,−D). Every product label is a sum of at most h+1 of the allowed vectors.
+
+For any linear form L on the lift, the difference of two such labels is bounded by (h+1) times the width of L on the four P labels (include the zero vector to pad lengths). In the coordinate directions this gives
+```
+J ≤ (h+1) max(1,a),   D ≤ (h+1) max(1,b).
+```
+Choose instead L(x,y)=b x−a y. Its values on the four labels are 0,b,−a,0, of width a+b. On the primitive collision direction its value is bJ+aD=E. Hence
+```
+E ≤ (h+1)(a+b) ≤ M(a+b).
+```
+Because E=aD+bJ≥D(a+b), with a+b>0, it follows immediately that **D≤h+1≤M** (and if a=0 then J≤M). Equivalently E/(a+b)≤M: the average shift in *every* nonnegative representation of the dominated endpoint is bounded by the inverse-support budget. The representation was arbitrary, so every such representation must meet all three bounds; the one of shortest length gives the strongest transverse bound. This proof works in every characteristic, notwithstanding cancellations, and strengthens the earlier uniform M² bound in the dominated case. It is not applicable to a primitive essential gap or nontrivial lower-grid index.
+
+### Complete dominated catalogue for D≥6 at ternary cap24
+
+At M=24, the new theorem restricts D to 6,…,24; the old complete primitive bounds remain J<DM, J<E≤min(JM,M²), gcd(D,J)=1. For every E representable in <D,J>, check the three inequalities above using every representation, then apply the exact inverse-gap three-stream recurrence of §189. Z↦−Z again gives four representatives for the field coefficients because gcd(D,J)=1. No profile with insufficient support can be admitted by the sign normalization or finite cap.
+
+[Complete dominated endpoint replay](../code/rank-seven-dominated-endpoint-directional-catalogue.cjs) and [per-denominator manifest](../tables/rank-seven-dominated-endpoint-catalogue-191.json) exhaust 407,562 representable triples within D=6,…,24; 253,367 pass the directional necessities, giving **1,013,468 exact coefficient profiles and 35,099,244 shifted entries; zero constant-plus-top cofactors with F>E and support≤24**. All D>24 are excluded by proof, not omitted from enumeration. As a separate check, the same bound and recurrence on D=2,3,4,5 reproduce respectively24,7,1,0 field-sign orbit returns (48,14,2,0 original digit profiles) from §§168–169. All 2,928 independent random dominated-input controls over F₂,F₃,F₅,F₇ agree with direct dense inverse recurrence, including22 qualifying binomial returns and53 representation-specific direction tests.
+
+**Consequence:** the entire large-denominator D≥6 primitive **a=1** both-edge residual case is now empty, whether the endpoint is a semigroup gap (§189) or dominated (this section). No other case has been discarded, and the small-denominator catalogues remain in force. Section190's85 first large-denominator dominated witnesses now require an alternate subcase. The atlas has not yet been re-run with this new exclusion: checkpoint190 remains active, with **4,288 recorded obligations and D≥23, d_+≥7**. Next integrate both complete a=1 exclusions; the only large-denominator both-edge class left is the nontrivial lower-grid index a≥2. No fixed exponent calculation or unrestricted integer-complexity claim.

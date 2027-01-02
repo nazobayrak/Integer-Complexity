@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "sourceSection": 191,
+  "sourceParentCommit": "34ec34784c9056e097a926e60f2cf91fb2d499cb",
+  "p": 3,
+  "M": 24,
+  "Dmin": 6,
+  "Dmax": 24,
+  "scope": "primitive-coprime-dominated-endpoint-a=1",
+  "total": {
+    "Dlo": 6,
+    "Dhi": 24,
+    "raw": 407562,
+    "passed": 253367,
+    "profiles": 1013468,
+    "events": 35099244,
+    "returns": [],
+    "by": [
+      {
+        "D": 6,
+        "raw": 16203,
+        "passed": 13627,
+        "profiles": 54508,
+        "returns": 0
+      },
+      {
+        "D": 7,
+        "raw": 41759,
+        "passed": 34255,
+        "profiles": 137020,
+        "returns": 0
+      },
+      {
+        "D": 8,
+        "raw": 23871,
+        "passed": 18999,
+        "profiles": 75996,
+        "returns": 0
+      },
+      {
+        "D": 9,
+        "raw": 30841,
+        "passed": 23763,
+        "profiles": 95052,
+        "returns": 0
+      },
+      {
+        "D": 10,
+        "raw": 17785,
+        "passed": 13230,
+        "profiles": 52920,
+        "returns": 0
+      },
+      {
+        "D": 11,
+        "raw": 38873,
+        "passed": 27861,
+        "profiles": 111444,
+        "returns": 0
+      },
+      {
+        "D": 12,
+        "raw": 13649,
+        "passed": 9362,
+        "profiles": 37448,
+        "returns": 0
+      },
+      {
+        "D": 13,
+        "raw": 36063,
+        "passed": 23543,
+        "profiles": 94172,
+        "returns": 0
+      },
+      {
+        "D": 14,
+        "raw": 15983,
+        "passed": 9885,
+        "profiles": 39540,
+        "returns": 0
+      },
+      {
+        "D": 15,
+        "raw": 18921,
+        "passed": 11062,
+        "profiles": 44248,
+        "returns": 0
+      },
+      {
+        "D": 16,
+        "raw": 17005,
+        "passed": 9460,
+        "profiles": 37840,
+        "returns": 0
+      },
+      {
+        "D": 17,
+        "raw": 30320,
+        "passed": 15835,
+        "profiles": 63340,
+        "returns": 0
+      },
+      {
+        "D": 18,
+        "raw": 10306,
+        "passed": 5102,
+        "profiles": 20408,
+        "returns": 0
+      },
+      {
+        "D": 19,
+        "raw": 27815,
+        "passed": 12852,
+        "profiles": 51408,
+        "returns": 0
+      },
+      {
+        "D": 20,
+        "raw": 11049,
+        "passed": 4671,
+        "profiles": 18684,
+        "returns": 0
+      },
+      {
+        "D": 21,
+        "raw": 15115,
+        "passed": 5996,
+        "profiles": 23984,
+        "returns": 0
+      },
+      {
+        "D": 22,
+        "raw": 11478,
+        "passed": 4181,
+        "profiles": 16724,
+        "returns": 0
+      },
+      {
+        "D": 23,
+        "raw": 22939,
+        "passed": 7475,
+        "profiles": 29900,
+        "returns": 0
+      },
+      {
+        "D": 24,
+        "raw": 7587,
+        "passed": 2208,
+        "profiles": 8832,
+        "returns": 0
+      }
+    ]
+  },
+  "controls": {
+    "fixtures": 2928,
+    "returns": 22,
+    "representationChecks": 53
+  },
+  "low": [
+    {
+      "D": 2,
+      "raw": 9769,
+      "passed": 8932,
+      "profiles": 35728,
+      "returns": 24
+    },
+    {
+      "D": 3,
+      "raw": 20691,
+      "passed": 18333,
+      "profiles": 73332,
+      "returns": 7
+    },
+    {
+      "D": 4,
+      "raw": 20117,
+      "passed": 17541,
+      "profiles": 70164,
+      "returns": 1
+    },
+    {
+      "D": 5,
+      "raw": 37024,
+      "passed": 31845,
+      "profiles": 127380,
+      "returns": 0
+    }
+  ]
+}
