@@ -101,6 +101,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Kernel-ray form diagnostics (§180)](integer-complexity/rank-seven-frontier-continuation.md#180-exact-single-form-and-paired-strict-kernel-ray-tests-with-a-negative-frontier-result-2-january-2027-utc): exact individual and strict-pair form tests; zero additional pruning on 37,539 surviving triple contexts, so §179 remains the active replay.
 [Compact quotient dual disjunction (§181)](integer-complexity/rank-seven-frontier-continuation.md#181-inconsistency-preserving-quotient-compression-of-wide-dual-disjunctions-2-january-2027-utc): 4,726 previously wide disjunctions become eligible, yielding 248 further line exclusions; global 4,288 obligations remain.
 [Third-certificate exact two-line quotient (§182)](integer-complexity/rank-seven-frontier-continuation.md#182-exact-two-line-quotient-and-third-certificate-closure-of-higher-rank-neighborhoods-2-january-2027-utc): 5,307 conditioned double-line exclusions, 5,243 second-disjunction parent closures; global 4,288 obligations remain.
+[Canonical third-quotient partition equivalence (§183)](integer-complexity/rank-seven-frontier-continuation.md#183-canonical-equality-partitions-collapse-rank-four-third-certificate-geometries-2-january-2027-utc): 44,301 field-cache hits, zero consistent tested third quotients, 7,054 parent-line exclusions; 4,288 obligations remain.
 
 | Question | Start with |
 |---|---|
