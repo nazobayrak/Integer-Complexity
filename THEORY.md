@@ -138,6 +138,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Projective return window law (§215)](integer-complexity/rank-seven-frontier-continuation.md#215-projective-return-block-law-for-terminal-windows-2-january-2027-utc): full square-digit window scales by the return multiplicity; seven of nine adjacent primitive patterns excluded, only triple returns survive.
 
+[Adjacent and one-line earlier terminal transfer (§216)](integer-complexity/rank-seven-frontier-continuation.md#216-adjacent-return-catalogue-and-one-line-earlier-terminal-transfer-2-january-2027-utc): adds five base-δ one-line exclusions; final recorded adjacent first witness replaced by strict J2; checkpoint216 remains 4,241.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
