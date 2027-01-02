@@ -1,0 +1,27 @@
+'use strict';
+const F=typeof require==='function'?require('./two-sparse-flat-resource-spectrum-replay.cjs'):flatInput;
+const K=typeof require==='function'?require('./two-sparse-flat-lexicographic-optimization-replay.cjs'):kernelInput;
+const assert=(x,m)=>{if(!x)throw Error(m)},sum=x=>x.reduce((a,b)=>a+b,0n),dot=(a,b)=>sum(a.map((x,i)=>x*b[i])),mod=(x,q)=>(x%q+q)%q;
+const transpose=A=>A[0].map((_,j)=>A.map(r=>r[j])),mv=(A,v)=>A.map(r=>dot(r,v));
+function independent(G,rows){let C=[],H=[];for(let r of rows){let Gr=mv(G,r),b=C.map(c=>dot(c,Gr)),q=dot(r,Gr),J=[...H.map((h,i)=>[...h,b[i]]),[...b,q]];if(F.det(J)){C.push(r);H=J;}}return C;}
+function complement(G,A){let n=G.length;if(!A.length)return Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?1n:0n));return K.kernel(A.map(r=>mv(G,r)));}
+function payoff(S,P){return S.B.map(a=>S.B.map(b=>sum(P.map(t=>t.c*S.M0([...a,...b,...t.a])))));}
+let thresholds=0,scalarLeaves=0,selectedLeaves=0,gateChecks=0,queries=0;
+function atom(S,P,lo,hi,test){let H=payoff(S,P),G=S.G,n=G.length,rows=[],pending=[[lo,hi,0,n]];
+ function below(mid){let I=F.inertia(H.map((r,i)=>r.map((x,j)=>2n*x-(2n*mid+1n)*G[i][j])));assert(!I.zero,'integer predicate');thresholds++;return I.neg;}
+ while(pending.length){let [a,b,l,h]=pending.pop();if(l===h)continue;if(a===b){scalarLeaves++;if(test(a)){let C=K.kernel(H.map((r,i)=>r.map((x,j)=>x-a*G[i][j])));assert(C.length===h-l,'eigenspace dimension');rows.push(...C);selectedLeaves++;}continue;}let mid=a+(b-a)/2n,k=below(mid);pending.push([mid+1n,b,k,h],[a,mid,l,k]);}
+ let C=independent(G,rows);assert(C.length===rows.length,'distinct scalar eigenspaces independent');return C;
+}
+function evaluate(M,d,gates){let S=F.basis(M,d);if(S.empty||S.overflow)return S;let G=S.G,cache=[];
+ for(let g of gates){let C;if(g.type==='atom')C=atom(S,g.P,g.lo,g.hi,g.test);else if(g.type==='not')C=complement(G,cache[g.a]);else if(g.type==='or')C=independent(G,[...cache[g.a],...cache[g.b]]);else if(g.type==='and')C=complement(G,independent(G,[...complement(G,cache[g.a]),...complement(G,cache[g.b])]));else throw Error('gate');cache.push(C);gateChecks++;}
+ let A=cache.at(-1);if(!A.length)return{infeasible:true,ranks:cache.map(x=>x.length)};let H=A.map(a=>A.map(b=>dot(a,mv(G,b)))),D=F.det(H),w=G[0],u=F.adjTimes(H,mv(A,w)),t=mv(transpose(A),u),count=dot(w,t);assert(D>0n&&count%D===0n&&count>0n,'projected count');return{S,t,D,count:count/D,rank:A.length,ranks:cache.map(x=>x.length)};
+}
+function witness(M,R){let X=[];for(let i=0;i<M.c.length;i++){let[a,b]=M.I[i];while(a<b){let k=Math.floor((a+b)/2),mo=F.momentOracle(M,X,[a,k]),u=dot(R.t,R.S.B.map(x=>mo(x)));assert(u%R.D===0n&&u>=0n,'selector count');queries++;if(u>0n)b=k;else a=k+1;}X.push(a);}return X;}
+function vals(M,X){return M.costs.map(cs=>sum(cs.map(t=>t.f(X))));}
+function pred(gates,v){let cache=[];for(let g of gates){let z;if(g.type==='atom')z=g.test(sum(g.P.map(t=>t.a.reduce((s,i)=>s*v[i],t.c))));else if(g.type==='not')z=!cache[g.a];else if(g.type==='and')z=cache[g.a]&&cache[g.b];else z=cache[g.a]||cache[g.b];cache.push(z);}return cache;}
+function brute(M,gates){let X=[],all=[],sets=gates.map(()=>new Set),hits=[];function go(i){if(i===M.c.length){if(mod(X.reduce((s,x,k)=>s+x*M.c[k],0),M.q)!==M.target)return;let v=vals(M,X),P=pred(gates,v),r={X:X.slice(),v,P};all.push(r);P.forEach((p,j)=>{if(p)sets[j].add(v.join(','));});if(P.at(-1))hits.push(r);return;}for(let x=M.I[i][0];x<=M.I[i][1];x++){X.push(x);go(i+1);X.pop();}}go(0);return{all,hits,ranks:sets.map(s=>s.size)};}
+let fixtures=0,success=0,empty=0,nonflat=0,states=0,physical=0,seed=1322027,rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n;};
+function run(M,d,gates){let R=evaluate(M,d,gates),B=brute(M,gates);fixtures++;if(R.overflow){nonflat++;return;}assert(R.ranks.join(',')===B.ranks.join(','),'every gate rank');if(R.infeasible){assert(!B.hits.length,'empty predicate');empty++;return;}assert(R.count===BigInt(B.hits.length)&&R.rank===B.ranks.at(-1),'support and physical count');for(let x of B.all){let t=dot(R.t,R.S.B.map(a=>a.reduce((s,i)=>s*x.v[i],1n)));assert(t===(x.P.at(-1)?R.D:0n),'exact Boolean indicator');}let X=witness(M,R);assert(B.hits.some(r=>r.X.join(',')===X.join(',')),'lifted Boolean witness');states+=R.rank;physical+=B.hits.length;success++;}
+for(let t=0;t<48;t++){let q=2+rand(4),c=[1,1,1],I=c.map(()=>[0,q-1]),costs=[];for(let j=0;j<3;j++){let i=rand(3),k=rand(3),cut=rand(2*q),w=BigInt(1+rand(4));costs.push([{ids:[i,k],f:X=>X[i]+X[k]>cut?w:0n}]);}let gates=[{type:'atom',P:[{a:[0,1],c:1n},{a:[2],c:-1n}],lo:-4n,hi:16n,test:x=>x<=0n},{type:'atom',P:[{a:[1],c:1n}],lo:0n,hi:4n,test:x=>x===BigInt(t%4)},{type:'not',a:0},{type:'or',a:1,b:2},{type:'and',a:0,b:3},{type:'not',a:4},{type:'and',a:3,b:5}];run({q,c,I,costs,target:rand(q)},1+t%2,gates);}
+for(let q=5;q<=12;q++){let costs=Array.from({length:q-1},(_,i)=>[{ids:[0],f:X=>X[0]===i?1n:0n}]),c=[1,1,1],I=c.map(()=>[0,q-1]),scale=2n**BigInt(20+q),gates=[{type:'atom',P:costs.map((_,i)=>({a:[i],c:BigInt(i+1)*scale})),lo:0n,hi:BigInt(q)*scale,test:x=>x>=2n*scale&&x<=4n*scale},{type:'atom',P:costs.map((_,i)=>({a:[i],c:1n})),lo:0n,hi:1n,test:x=>x===0n},{type:'not',a:0},{type:'not',a:1},{type:'and',a:2,b:3},{type:'not',a:4}];run({q,c,I,costs,target:0},1,gates);}
+let out={fixtures,success,empty,nonflat,states,physical,thresholds,scalarLeaves,selectedLeaves,gateChecks,queries};if(typeof module!=='undefined')module.exports={evaluate,witness,controls:out};console.log(JSON.stringify(out));
