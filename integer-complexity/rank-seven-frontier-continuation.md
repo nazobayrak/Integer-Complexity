@@ -1592,3 +1592,67 @@ This is an actual strict atlas reduction, not merely a smaller coefficient catal
 **Decision:** use [checkpoint193](../tables/rank-seven-three-chain-checkpoint-193.json) as active source. Preserve all earlier checkpoints and independent replays. The surviving three-chain alternatives concentrate in the one-lower-line dominated, sole-smaller off-edge, and shared/sole-edge single-fraction cases; next examine whether the possible positive rational lifts of these small explicit residual diagrams can be excluded using the common reciprocal depth/valuation recurrence. This is general normalized reciprocal theory, not a fixed k computation.
 
 Replay: `node code/rank-seven-checkpoint-replay.cjs tables/rank-seven-three-chain-checkpoint-190.json code/rank-seven-complete-large-denominator-replay.cjs`.
+
+
+## 194. Higher-precision terminal stripes and thin strict-slope corridors (2 January 2027 UTC)
+
+**Literal-one synthesis / same-idea and proof-overlap audit at `2d1aa427ed9a035cbb0c9751ddaefc9377c00972`.** Checked THEORY.md, both topical indexes, fixed-defect rank shells, sparse digit chambers, ranked residue windows, canonical asymptotic synthesis §§17.152,165,168 and reciprocal §§137–141,147–148, continuation §§153,156–157,161 and193 with the common rank-seven screen and checkpoint193. The earlier forward strict-gap trinomial scale congruence (§137) already constrains min(d,h−ell), and §157 proves the reverse leading-digit stripe even with arbitrary integral letters. **Strict reverse higher-precision extension:** the actual finite depth gap to every competing count word gives an explicit valuation corridor at all terminal stripes, including integral extra letters and integral H-prefix perturbations; at the first terminal stripe the full integral-letter correction gives a sharper scalar constraint. These are necessary conditions on a normalized reciprocal factorization, not an unrestricted complexity bound.
+
+### All terminal stripe prices, not just leading digits
+
+Let P= P_0+(w/p^q) Z^δ+(u/p^h) Z^e, where P_0(0)=1, the other coefficients of P_0 are p-integral, 0<δ<e, q,h positive integers, and w,u p-units. Let H have p-integral coefficients and H_0=1 through the relevant prefix, and Q=H/P. In the smaller one-positive-fraction strict endpoint slope setting of §157 assume hδ>q e and f=J e with J≥2. Define
+```
+L=ceil(e/δ)−1,
+gamma_J=min_(1≤k≤J) {k h−q floor(k e/δ)} >0,
+g_J=min(q,gamma_J).
+```
+The strict slope hypothesis proves every term in the minimum positive; no assumption that floor(k e/δ)=k floor(e/δ) is made. For 1≤j≤L the terminal position t=J e+jδ is strictly between f and f+e. The largest possible depth in the signed inverse word expansion is D_t=Jh+jq. The unique deepest count uses exactly J endpoint letters and j δ letters with no room for other letters or a positive H index, with normalized coefficient
+```
+B_j=(-1)^(J+j) binom(J+j,j) u^J w^j.
+```
+A word with the same number of endpoints and fewer than j δ letters loses at least q in depth. A word with J−k endpoints has at most j+floor(k e/δ) δ letters, so loses at least k h−q floor(k e/δ). These estimates also cover every term containing other integral letters or a positive H index. Consequently
+```
+p^(D_t) Q_t ≡ B_j    mod p^g_J.
+```
+In particular if v_p(binomial)<g_J the coefficient has exact depth D_t−v_p(binomial) and leading digit equal to B_j/p^v mod p. Unlike §157's mod-p stripe, this can certify nonzero coefficients even when the leading binomial vanishes modulo p.
+
+For the actual polynomial Q of degree f, every terminal Q_t must be zero. It follows that
+```
+g_J ≤ min_(1≤j≤L) v_p binom(J+j,j).
+```
+Write s=v_p(J+1). The known §157 condition L<p^s follows also here. For 1≤j<p^s, the product expression for the binomial gives v_p binom(J+j,j)=s−v_p(j): for l=2,…,j the valuation of J+l equals that of l−1, because l−1<p^s. Thus the necessary higher-precision condition is
+```
+min(q,gamma_J) ≤ c := s−floor(log_p L).
+```
+The logarithm denotes the exact integer digit length (largest r with p^r≤L). In the ternary cap24 strict-profile menu of §157, c=1 except J=8 with L=1 or2, where c=2. If q>c, some k∈[1,J] has 0<kh−q n≤c, n=floor(k e/δ), and therefore
+```
+n/k ≤ e/δ < h/q ≤ n/k + c/(k q).
+```
+This puts the geometric ratio in one of finitely many narrow rational corridors rather than assuming denominator depth bounded. For J=2,p=3 with L=1 or2 (all55 surviving shared-strict first witnesses in checkpoint193, respectively52 and3), either q=1 or:
+- h=qL+1 and L<e/δ<L+1/q;
+- 2h=q(2L+1)+1, q odd, and L+1/2≤e/δ<L+1/2+1/(2q);
+- h=q(L+1)+1 and e/δ=L+1.
+
+These follow from the integer possibilities for k=1,2 and L<e/δ≤L+1; in the second case parity forces the odd value floor(2e/δ)=2L+1. The cases are necessary and may overlap other domain restrictions. In particular treating high q as entirely free in the strict branch is not justified. The same gap computation for a nonterminal stripe k e+jδ (k<J) gives exact additional occupied fractional labels whenever its binomial valuation is below min(q,gamma_k), even for p-divisible binomials. Known valuation corridors can therefore strengthen the already-certified profile losses, without claiming that every freely varying weight has one of the same finite scalar numerators.
+
+### Exact first-terminal integral correction
+
+At t=J e+δ, retain the entire contribution with exactly J endpoint letters, treating P_0 exactly rather than only its leading unit. Put C_δ=[Z^δ] H P_0^(-(J+1)), a p-integral coefficient. Expanding in powers of the endpoint term and then of the fractional δ letter gives the identity of the J-endpoint contribution
+```
+(-u/p^h)^J (C_δ − (J+1)w/p^q).
+```
+Every contribution with fewer endpoint letters is divisible by p^gamma_J after normalization by p^(Jh+q), so the actual absent terminal coefficient gives
+```
+p^q C_δ ≡ (J+1) w mod p^gamma_J.
+```
+This retains more precision than the first min-gap congruence when gamma_J>q. It also states exactly which integral state matters, rather than ignoring unit letters.
+
+For the one-fraction three-chain P_0=1+Z^ε and H_δ=1 by the first fractional reverse row. If δ<p^s ε, Frobenius gives P_0^(-(J+1)) ≡ (1+Z^(p^s ε))^(-(J+1)/p^s) mod p, so C_δ≡1 mod p. If additionally gamma_J>q, the terminal congruence forces q=s and
+```
+w ≡ ((J+1)/p^s)^(-1) mod p.
+```
+Indeed both sides must have the same valuation q<gamma_J and one may divide their congruence by p^q. In particular at p=3,J=2, δ<3ε and gamma_J>q the exact strictly fractional reverse coefficient is **w/p^q=1/3** (because q=1 and 0<w<3). No such conclusion is drawn when competing endpoint-count words reach the same low precision or when δ≥p^s ε. This is a conditional scalar restriction for the remaining three-chain witnesses, not a proof that their symbolic geometry forces the condition.
+
+### Exact controls
+
+[Strict terminal depth-corridor replay](../code/rank-seven-strict-terminal-depth-corridor-replay.cjs) tests 2,400 exact integer-scaled inverse recurrences over p=2,3,5,7, including 1,200 signed integral perturbations. 3,577 terminal coefficient congruences, 3,294 higher-precision exact surviving digits, 846 Lucas valuation comparisons and 2,400 refined first-terminal congruences agree. 1,149 independent Frobenius integral-letter coefficient controls verify the unit correction; nine compatible full-precision first-row cases verify the additional digit requirement. These controls are arbitrary generic polynomials, not purported actual positive canonical products. No fixed target. Integrating valuation-corridor constraints with exact support geometry or a full reciprocal lift remains open; checkpoint193 and **42 shapes,227 modes,4,282 obligations; D≥23, d_+≥7** remain unchanged.
