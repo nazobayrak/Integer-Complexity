@@ -156,6 +156,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Pure-fourteen support transfer (§224)](integer-complexity/rank-seven-frontier-continuation.md#224-pure-fourteen-prefix-and-interior-support-transfer-2-january-2027-utc): three old first witnesses fail the new targets; checkpoint224 switches them to pure-fifteen first lines.
 
+[Pure-fifteen short-prefix disjunction (§225)](integer-complexity/rank-seven-frontier-continuation.md#225-pure-fifteen-larger-winner-line-short-prefix-disjunction-and-two-exceptional-walls-2-january-2027-utc): three mandatory additional fractional shifts except on two exact exceptional walls.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
