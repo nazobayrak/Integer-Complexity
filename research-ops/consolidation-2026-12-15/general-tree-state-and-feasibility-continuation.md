@@ -345,3 +345,52 @@ Combining with §115, leave any **two** arbitrarily wide clipped coordinates une
 ### Exact controls
 
 [Two-clipped quotient replay](../../code/two-sparse-two-clipped-quotient-count-replay.cjs) tests 6,000 independent signed Euclidean floor sums against direct summation. On300 composite-modulus phase fixtures with one or two dense observations, 385,278 full two-interval target counts agree with physical tuple enumeration; 33,504 original bounded witnesses are reconstructed and checked. In94 fixtures the nonzero coupling r makes the two coordinate classes interdependent. A further100 huge-period/huge-width instances check1,000 targets against an independent complete-cycle plus two small endpoint-fringe formula for the coupled sum constraint. Full-period other coordinates and independent selected interval bounds are essential. No numerical target computation or unrestricted complexity bound.
+
+
+## 117. Exact polyhedral and price sublevels on two clipped modular ports (2 January 2027 UTC)
+
+**Weighted-tree synthesis and same-idea audit at `b2c31d75806368a222d66e5342b97bc1e0b79148`.** Checked current THEORY.md, both topical indexes, structural-divisibility-and-reconstruction.md, consolidation README, weighted normal-form scope, state §§93–103,108–116 and the two-clipped quotient, joint-observation and composite-sparse replays. Prior §93 handles fixed-dimensional affine lattice price optimization in a different conditionally integral network model; §116 counts two arbitrarily large independent clipped intervals in a modular phase interface. Counting integer points in rational polygons by vertical slices and Euclidean floor sums is classical. **Strict repository extension:** on the two-clipped quotient lattice, exact binary-input count, original bounded witness and minimum price under an arbitrary supplied family of linear inequalities on those two coordinates, with the other ports ranging over complete periods. This makes the previous rectangle interface usable for genuine two-port affine price/constraint sublevels without incorrectly treating correlated residues as independent.
+
+### Pull linear inequalities back to the exact quotient lattice
+
+Use §116's two-coordinate affine lattice for an admitted modular target:
+```
+x_2=x_2^0+h k,  x_1=x_1^0−r k+g l,   k,l∈Z.
+```
+Keep finite inclusive interval bounds on both x_i; the second interval gives finite integer bounds on k. Each supplied inequality a x_1+b x_2≤c becomes
+```
+(a g) l + (b h−a r) k ≤ c−a x_1^0−b x_2^0.
+```
+Positive coefficient of l gives a rational affine upper line U_i(k), negative gives a rational affine lower line L_i(k), zero gives an exact one-dimensional bound on k (or an immediate contradiction, or redundant row). Include the two original first-coordinate interval bounds, so both sets of vertical lines are nonempty. Integer parameters within the surviving finite k range satisfy precisely
+```
+ceil(max_i L_i(k)) ≤ l ≤ floor(min_i U_i(k)).
+```
+All bounds and coefficient arithmetic are exact integers/rationals; no relaxation or approximate line intersection is used.
+
+### Breakpoint decomposition and exact count by floor sums
+
+Write each line as (a_i k+b_i)/d_i, d_i>0. For every intersection of two nonparallel lines (including an upper and a lower), compute its rational coordinate z exactly. Split the integer k interval at floor(z)+1; **also split at z itself when z is an integer**, if inside the range. The latter is essential: an equality slice may be feasible even though the interval just to its left has lower above upper. With both cuts in the integral-crossing case, the equality coordinate forms a singleton if necessary. The remaining subintervals are disjoint integer intervals and line ordering cannot change in their interiors. Parallel or identical lines need no cuts. On each subinterval choose the active maximum lower and minimum upper at its first integer; their identities remain valid through the last integer. If lower>upper anywhere discard the entire subinterval (the ordering cannot change inside it). Ties at isolated integer crossing slices use either tied line.
+
+For an active lower A(k)=(a_L k+b_L)/d_L and upper B(k)=(a_U k+b_U)/d_U, B≥A throughout the integer subinterval [s,t], the number of integer l at k is
+```
+floor(B(k)) − ceil(A(k)) + 1 = floor(B(k)) + floor(−A(k)) + 1.
+```
+This is never negative when the real interval is nonempty, even if it contains no integer. Apply the signed Euclidean floor sum F from §116 twice (with the offset k=s+i):
+```
+F(t−s+1,d_U,a_U,a_U s+b_U)
++ F(t−s+1,d_L,−a_L,−a_L s−b_L)
++ t−s+1.
+```
+Summing the disjoint intervals gives the exact number of feasible clipped pairs. With z input lines there are O(z²) intersection cuts, each found by cross multiplication on polynomial-bit operands; sorting and scanning all line comparisons and applying O(log d) Euclidean steps per active interval gives polynomial binary-input complexity even for intervals of exponentially many integer values. Multiplying by the fixed full-cycle completion fiber count and complete-period multiplicities of the other coordinates yields the exact full physical tuple count. Empty intervals or incompatible modular targets give zero. No count is computed by multiplying one-dimensional marginal interval counts.
+
+### Constructive witness and exact price optimization
+
+Choose a nonempty subinterval; within it binary search the monotone cumulative slice count to find one integer k with positive count, and take l=ceil(A(k)). This gives a feasible clipped pair. Subtract their contributions from the modular target and reconstruct every full-period free coordinate by the saved joint image solver as in §116, lifting modulo the actual independent periods into its interval.
+
+For any affine integer price a x_1+b x_2+c (with arbitrary signed a,b), count the sublevel by appending one more inequality. Binary search on the integer price range between the four rectangle-corner extrema finds its exact minimum if feasible, and the witness routine constructs an attaining assignment. The count at that final price is precisely the number of optimal assignments under this price model. Rational prices can first be multiplied by a common positive denominator. If the declared cost is separable piecewise-affine in the two clipped coordinates, partition each coordinate's integer domain into disjoint affine-price intervals and apply the same result on their product cells; a rational breakpoint at an integer is assigned to one specified side. Finite piecewise-affine costs, including convex marginal-price diagrams, therefore support exact counts under a budget and exact minimizing witnesses through polynomially many affine cell pairs. For continuous convex piecewise-affine costs one may alternatively intersect all pairwise sums of its two sets of supporting affine pieces.
+
+The cost claim requires any other coordinates to contribute a fixed aggregate cost, or their price to be irrelevant. Full-period modular fiber counts alone do **not** preserve a general varying price distribution on those other coordinates. Multiple general coupled inequality rows involving many clipped coordinates remain outside this two-dimensional polynomial proof. Signed fringe expansion for additional independent near-period coordinates may still use this polygon count in each residual term if their chosen assignments fix the pertinent inequality contributions; no general price-integrality inference is made from the resulting signed sum.
+
+### Independent exact controls
+
+[Two-clipped polygon-price replay](../../code/two-sparse-two-clipped-polygon-price-replay.cjs) compares 2,200 standalone small integer polygons against complete enumeration, including degenerate crossing slices and signed lines. On220 composite-modulus phase fixtures, 249,142 full polyhedral target counts match direct enumeration, 3,169 original bounded witnesses satisfy all modular, interval and linear rows, and 8,710 affine optimum comparisons agree including infeasible cases. Further100 huge-modulus/huge-bound triangle instances check1,000 target counts against an independent arithmetic progression sum under a coupled sum congruence. The result applies to generic modular phase resource interfaces and declared two-port costs only. No fixed-exponent computation or intrinsic integer complexity claim.
