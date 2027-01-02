@@ -4110,3 +4110,52 @@ This covers arbitrary overlapping shared **block** eligibility, negative or posi
 ### Independent controls and precise implementation boundary
 
 [Fixed-interface price replay](../../code/shared-terminal-fixed-interface-pricing-replay.cjs) explicitly solves each small integer t slice by the two networks, with arbitrary overlapping shared block edges, mandatory/optional type quotas, convex shared edge costs, crossing local quotas and heterogeneous lower carries. Independent enumeration of physical shared and local terminal assignments and exact lower fills yields 9,771 matching slice optima over1,100 fixtures; 312 feasible slices, all 200 constructed feasible fixtures included. The minimum across small integer interfaces also matches the independent global optimum. 100 binary-count examples with 21–80 digit counts recover their analytic priced fixed-interface optima, including a shared type with unequal block edge prices. 7,837 two-tree residual-potential checks are recorded. The replay verifies the conditional decomposition and witness recovery; it **does not implement or benchmark Lenstra's mixed-integer algorithm**, whose existence is the cited complexity theorem. No fixed numerical exponent or Drive work.
+
+
+## 93. Affine lattice dimension of the shared terminal interface and rank-one progression law (2 January 2027 UTC)
+
+**Swarm synthesis / overlap audit at `417f4554c95f1643c19a5b21dbe143944f6f5626`.** Checked THEORY.md, both topical indexes, structural-divisibility-and-reconstruction.md, state §§78–92 and the fixed-interface, shared count and matching-obstruction replay sources. §92 proves exact conditional integrality of two network fibers given the complete shared block-count vector; it bounds mixed-integer complexity by the number of participating blocks. §90's contiguous shared *scalar* count theorem requires global eligibility, while §91 shows that prices as a function of the scalar count need not be convex. **Strict extension:** the parameter may be reduced to the affine lattice dimension of the full interface, even when many blocks participate; rank one gives an explicit arithmetic progression and exact convex price search by binary bit length. This concerns the full shared vector, not an illicit convexity inference for the projected scalar.
+
+### Full-interface lattice saturation and value convexity
+
+Take the compact continuous relaxation of §92: both network formulations, all price domains and marginal runs, but treat every shared usage t_C as continuous. Let P be its projection onto the shared vector t. This is a bounded rational polytope (all physical count capacities are finite); price epigraph slack does not change the feasibility projection. For any rational t∈P, denote its minimum continuous price by J(t). Linear interpolation of two feasible solutions with the same network constraints gives
+
+```
+J(θt+(1−θ)t') ≤ θJ(t)+(1−θ)J(t')  (0≤θ≤1).
+``
+
+At every integer t∈P, §92 gives a genuine integral minimizing physical witness by independently solving the two networks at that t. Conversely every physical witness projects to integer t∈P. Hence the exact feasible interface is **P∩Z^b**, and its exact price is the restriction of a convex polyhedral function J. The integer interface is lattice-saturated in this precise sense: every integral convex combination of actual feasible interface vectors is also feasible at a price no larger than the corresponding averaged optimum. We do not claim that P itself is integral, that its integer-point hull equals P, or that any coordinate projection has no holes. The conditional network theorem, not ordinary LP integrality of the combined matrix, proves this property.
+
+### Affine-dimension reduction by Smith normal form
+
+Find the affine hull H=aff(P) without explicitly enumerating projected facets. Obtain one rational feasible shared vector via the original LP. Maintain the span of its differences with other obtained points. For a basis of the rational orthogonal complement of that span, optimize and minimize each corresponding linear function of t over the original extended LP. If any differs from the reference value, its optimizer augments the span; otherwise all these linear functionals are constant and the computed affine hull is exact. At most b independent augmentations and polynomially many rational LPs suffice. Clear denominators of a defining affine equation system At=b_0. Let U A V = D be Smith normal form, with U,V unimodular, obtainable in polynomial bit complexity with the multiplier matrices by [Kannan and Bachem, *Polynomial Algorithms for Computing the Smith and Hermite Normal Forms of an Integer Matrix*, SIAM J. Comput. 8 (1979), 499–507](https://doi.org/10.1137/0208040).
+
+For integer t, write t=Vy. The equations require each nonzero diagonal d_i to divide (U b_0)_i and all remaining zero rows of U b_0 to vanish. If they fail there is no integral vector even in H and hence the original instance is infeasible. Otherwise fix the forced first rank(A) coordinates of y and leave the remaining d=b−rank(A)=dim H coordinates integral. This yields the complete affine lattice t=t_0+Bz, z∈Z^d, with integral t_0 and B having independent columns. Substitute this formula into the original mixed-integer program; all other variables remain continuous. The same §92 conditional-integrality proof applies since integer z gives integer t and every feasible integer t has exactly one lattice coordinate vector. The classical fixed-dimensional mixed-integer theorem of Lenstra therefore gives polynomial bit complexity for fixed affine dimension d, regardless of the original number of shared blocks. Fixed totals and hidden linear quota consequences can all contribute to this dimension reduction. It does not assert small d for a general input.
+
+### Rank-one arithmetic progression and direct price search
+
+When P is a nondegenerate segment, use its rational endpoints a/q,b/q with common positive denominator q, let v=b−a and g=gcd of its coordinates, and set primitive integer direction d=v/g, with g>0. By extended Euclid choose integer row c with c·d=1. Put
+
+```
+t_0 = (a − (c·a)d)/q,
+z_min = ceil((c·a)/q),   z_max = floor((c·b)/q).
+```
+
+Every integer point on the affine line must have integer z=c·t, and rearranging t=a/q+λd gives t=t_0+zd. Thus if t_0 is not integral there are no lattice points; otherwise this formula gives exactly every integer point in the segment for z_min≤z≤z_max. Empty integer intervals are rejected, and a singleton rational P is feasible exactly when its unique point is integral. The scalar total shared usage is then exactly
+
+```
+Σ_C t_C = Σ_C (t_0)_C + z Σ_C d_C,
+ z integer in [z_min,z_max].
+```
+
+It is a finite arithmetic progression with step |Σ_C d_C|, or a singleton when that sum is zero. In higher affine rank, the image of the full affine lattice under any integer linear observable l is contained in one residue class modulo gcd_j(l·B_j), with the zero-gcd interpretation of a fixed observable. That congruence alone need not describe the bounded feasible projection; exactness of the progression is specific to rank one.
+
+Along this primitive lattice coordinate the exact price is the convex one-variable sequence J(t_0+zd). Compute it at queried integers using the two ordinary min-cost flows of §92. Binary search for the first nonnegative successive difference yields a minimizer in O(log(1+z_max−z_min)) slice calls, including negative starting coordinates by exact floor arithmetic. This proves a direct polynomial bit-size algorithm for rank one, without needing to implement fixed-dimensional MILP. For a prescribed scalar shared count, first solve its progression congruence and range; if the step is nonzero, at most one z remains, and if it is zero, the one-variable price search is unchanged. Fractional hull points between integer z values are never rounded independently by coordinate.
+
+### Explicit hole example for restricted shared eligibility
+
+Take §91's red-diagonal and blue-shift even cycle on n+n quota vertices with n≥2, but set each pool to terminal capacity H, and every vertex incidence quota to H (two-token lower fills now scale to capacity 2H). Shared supply is eligible **only on the red singleton blocks**, up to nH; blue blocks each have H local optional terminals and red ones none. No mandatory terminal supply. At every vertex, the red count x_i and the adjacent blue count H−x_i sum to H; the opposite-family quota forces x_i=x_{i−1}, so all red counts are one common x∈[0,H]. The continuous shared interface has one primitive direction with entries1 on red blocks,0 on blue blocks. Every integer x in [0,H] gives a physical fill, and the shared total is exactly nx. Thus the feasible shared scalar totals are {0,n,2n,…,nH}, with arbitrarily large gaps as n increases, even though the full vector is lattice-saturated and rank one. This is outside §90's global shared eligibility assumption and explains why that assumption cannot simply be dropped. It also differs from §91's globally eligible example, where scalar feasibility has no holes but the price has a nonconvex jump.
+
+### Exact controls
+
+[Affine-lattice line replay](../../code/shared-terminal-affine-lattice-interface-replay.cjs) compares primitive-direction and Bezout reconstruction against independent bounding-box lattice enumeration on 2,400 rational segments, including nonintegral affine cosets, singleton segments, negative coordinates and constructed rational endpoints. All 2,704 lattice points match; 1,146 nonempty price searches match exact point enumeration. 120 huge binary-length line instances recover their analytic convex optimum using 38,492 logarithmic oracle calls. 42 restricted-eligibility cycle parameters give777 scalar-count checks, with direct independent red-count enumeration for the 16 small cycle fixtures and the exact recurrence for larger ones. This replay checks the rank-one lattice and scalar-search algorithms; it does not implement the projected LP affine-hull routine or general Smith/Lenstra computation, which are supplied by the stated polynomial constructions. The price oracles in these line controls are explicit convex functions; real arithmetic-resource slices use the independently verified §92 network oracle. No fixed-exponent computation or intrinsic complexity claim.
