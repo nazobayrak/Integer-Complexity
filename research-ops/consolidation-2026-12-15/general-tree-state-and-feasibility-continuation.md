@@ -193,3 +193,55 @@ Mixed row precisions dividing N are handled by the usual injective row scaling i
 ### Exact controls
 
 [Conditional-observable replay](../../code/two-sparse-conditional-observable-replay.cjs) applies the saved composite contraction plans, compares against direct full joint residue counting (without the sparse elimination), and reconstructs original witnesses. 500 small instances give 752,511 exact joint membership comparisons, 183,605 admitted witnesses and 76,457 base-target checks. Of these fixtures, 167 use potentially shortened full coordinate periods, 48 require composite splitting, 256 have proper observation cosets (including 142 singleton cosets). All joint-image counts, period-fiber counts, coset membership and reduced witnesses agree. 100 further large composite fixtures yield 1,500 large witness queries; all constructed feasible targets and returned witnesses verify. Full-period linear phase theory only; no fixed-target or intrinsic complexity claim.
+
+
+## 114. Ordered joint observation filtration without dense base elimination (2 January 2027 UTC)
+
+**Literature synthesis and same-idea audit at `8d5aa9463a2c89f6aec1dc254a5b2fa41066761c`.** Read current THEORY.md, both topical indexes, consolidation README, vector-cycle lattice quotient, state §§1a,71,93,108–113, and primary, composite and scalar-observation replay sources. Howell, [*Spans in the module (Z_m)^s* (1986)](https://doi.org/10.1080/03081088608817705), establishes canonical modular row-span generators. Storjohann and Mulders, [*Fast Algorithms for Linear Algebra Modulo N*, ESA 1998](https://cs.uwaterloo.ca/~astorjoh/esa.pdf), §2 and Theorem 1 give the modular extended gcd, annihilator, and repeated-squaring coprime Split operations; §3's Howell property describes successive coordinate kernels and §5 solves modular linear systems. In particular §112's gcd saturation is an instance of the known split operation, not a novel factorization primitive. **Strict specialization and extension of the repository interface:** retain the sparse base diagonalization of §112, transfer any fixed collection of dense observations to its kernel, and compute a reusable ordered prefix-fiber plan using familiar elementary modular operations on the *thin* transferred matrix only. This extends §113 from one observation to joint, prefix-conditional observation states with explicit witnesses. No literature-priority claim, no replacement for fast general Howell algorithms.
+
+### Thin joint kernel image
+
+Use the notation of §113 with observation matrix L of d rows. On each completed base block Q, propagate every row of L through the same saved sparse column operations; write A=L V. With the diagonal kernel multipliers D_i=Q/g_i at pivots and D_i=1 at free coordinates, let
+
+```
+K = A diag(D_i) in (Z/Q)^(d×m).
+```
+
+For every admitted base target b, solve its diagonal equations with any representative z^0. The complete joint observation set is A z^0+im K. This follows directly from the complete diagonal kernel parametrization. The thin K depends on neither b nor any prescribed observation value. Distinct observations generally cannot be tested by coordinate gcds, as the vector-cycle packet already warns; analyzing K rather than its individual rows preserves their correlations.
+
+### Ordered conditional subgroup algorithm
+
+Take a thin generator matrix H initially K, and process observation rows in the specified order. Inductively its image is the set of possible shifts still vanishing in the already fixed prefix. Work with integer representatives modulo Q. If the current row i is identically zero, the next coordinate is forced, and its conditional order is one.
+
+Otherwise choose a nonzero column p. For any other nonzero current entry b at j, let a be the current pivot entry and h=gcd(a,b)>0; choose u,v with ua+vb=h. Replace the two columns by
+
+```
+C_p' = u C_p + v C_j,
+C_j' = -(b/h) C_p + (a/h) C_j.
+```
+
+The pair transformation has determinant one even over the integers and sends the current row pair to (h,0). It is invertible modulo Q, including composite Q. After clearing the row, one pivot entry a remains. Set g=gcd(a,Q), E=Q/g. The next-coordinate image is precisely g Z/Q. To attain a specified shift t_i, require g|t_i and choose
+
+```
+z_p^0=(t_i/g)(a/g)^(-1) mod E.
+```
+
+Subtract the entire attained pivot column multiplied by this value from the remaining target. To preserve the full kernel of that row, replace the pivot **generator** by E C_p and leave every other column. This may be nonzero below row i; deleting it would be false. The transformed generators span exactly the current parameter kernel because z_p varies by multiples of E, with other parameters independent. All old prefix rows remain zero throughout. Continue to the next observation row. These are the standard Bezout/annihilator operations underlying the classical Howell property, here kept in observation order and with the generator count unchanged.
+
+For example over Z/6, one kernel generator with vector (2,1) gives first-coordinate order3. The first kernel leaves vector (0,3) and second conditional order2. Dropping the used column erroneously gives order1 for the second coordinate. In general the per-step conditional orders E_i are not Smith invariant factors. By induction each feasible prefix extends to exactly E_i distinct next-coordinate values; the joint image size for the first r observations is Π_(i≤r) E_i. Over all base CRT blocks multiply their respective prefix sizes. Every feasible base-plus-prefix target has exactly
+
+```
+N^m / (|im M| · Π_(blocks j) Π_(i≤r) E_(i,j))
+```
+
+full-ring preimages; with smaller independent full periods annihilating *all* the rows, replace N^m by their product. If a prefix target is incompatible, the failed divisibility identifies a valid rejection. This includes arbitrary mixed modular precisions under injective row scaling into their common modulus.
+
+### Reusable witness plan and arithmetic cost
+
+Save the two-column transformations, pivot generator tails, and kernel scales E. For a supplied prefix, solve its row equations in order. Start the reverse phase with all remaining parameters zero; for each processed row in reverse order, map the current pivot parameter to E times that parameter plus its chosen representative, then undo the recorded coordinate change by applying the corresponding two-column unimodular matrix to the parameter pair (the primal map is x=V z). This reconstructs a preimage under K. Add diag(D_i) times it to the earlier base representative; reverse the sparse base transforms and use the original base CRT factors. No new modulus splitting is necessary in the thin layer: the arbitrary composite ring operations use integer gcds and modular inverses of coprime representatives only.
+
+With d observations and m ports, the thin precomputation uses O(d²m) basic ring/GCD operations (at most m−1 pair updates per processed row, each touching ≤d coordinates). It stores O(dm+d²) values for matrix, pair changes and pivot tails, not a dense m×m transformation or dense (n+d)×m base elimination. A target query needs O(dm+d²) extra operations in addition to the already saved base solve and original reconstruction. The base contraction still has its own §112 complexity; this is a thin-layer bound per completed CRT block, not a general asymptotically fastest modular algorithm. The prefix orders are query independent and give exact conditional cardinalities with no factorization, including when coordinate marginals severely overcount.
+
+### Exact matched controls
+
+[Ordered joint-observation replay](../../code/two-sparse-ordered-joint-observation-replay.cjs) compares the complete prefix image and fiber sizes against direct modular generator enumeration. 480 small matrices/observation collections, 1,542 exact prefix size and fiber checks, 193,641 membership queries and 71,867 reconstructed witnesses agree. In 170 fixtures the product of individual conditional marginal sizes is strictly larger than the joint size; 160 use possibly reduced full coordinate periods. The thin layer uses 731 unimodular pair operations in these small cases. Further 100 large composite instances with four observations check 1,500 original witness queries. No bounded price or clipped-domain feasibility theorem, no fixed-exponent work and no unrestricted integer-complexity claim.
