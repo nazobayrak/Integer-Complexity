@@ -4026,3 +4026,53 @@ If the objective depends only on shared selection count, for example the minimum
 ### Exact controls
 
 [Shared count interval replay](../../code/global-shared-terminal-count-interval-replay.cjs) independently enumerates actual local mandatory/optional and exactly t globally eligible tokens, and lower fills, on 1,200 heterogeneous small fixtures with crossing quota families. Across 5,936 candidate t counts, all 624 feasible counts match the oracle, including explicit reconstruction; 353 nonempty intervals have no holes. 218 successive convexity inequalities on H pass. A further 100 huge binary-count cases recover analytically known interval endpoints and construct both assignments. Across the controls 52,397 flow calls and 1,145,103 residual-potential checks are recorded (the huge controls repeatedly exercise logarithmic endpoint search). The finite replay is only a regression control; the network convexity/cardinality argument proves the interval and polynomial bit-size theorem. No pure-power target or Drive changes.
+
+
+## 91. Priced shared terminal supply contains exact bipartite matching and has an unbounded relaxation gap (2 January 2027 UTC)
+
+**Weighted-tree synthesis / overlap audit at `3cf2f22d213d62ec1bf57bd528c29fc2f152bae7`.** Checked THEORY.md, arithmetic-trees/index.md, integer-complexity/index.md, [weighted normal forms](../../arithmetic-trees/general-weighted-formula-normal-form-2026-12-15/README.md), structural-divisibility-and-reconstruction.md, state §§73–90, and the two-tree, separated-block and shared-count interval replay sources. §77 gives an LP gap for mixed-size laminar packing; §87 gives strong NP-completeness with three independent quota partitions (or unrestricted third eligibility); §90 proves the exact no-hole shared terminal usage interval for globally shared supply and independent variable local blocks, but excludes simultaneous general price optimization. **Independent limiting counterexample and reduction at the latter precise boundary:** even unit-capacity terminal counts and two crossing partitions have potentially nonconvex optimal price as shared usage varies. The resulting priced subclass contains exact bipartite matching; this is not claimed NP-hardness or a complexity-class separation.
+
+### Exact reduction from red–blue perfect matching
+
+The classical Exact Matching problem asks for a perfect matching with a prescribed number of red edges in an edge-colored graph; see [*Exact Matching: Algorithms and Related Problems* (STACS 2023)](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.STACS.2023.29) and [*An Approximation Algorithm for the Exact Matching Problem in Bipartite Graphs* (APPROX/RANDOM 2023)](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.APPROX/RANDOM.2023.18). We use the decision problem definition only; no assertion about the current best algorithms or unresolved complexity status is required.
+
+Given a bipartite graph with n vertices on each side and red/blue edges, create one lower pool and singleton variable block per edge e. Every pool has a single capacity-2 target, common terminal weight W=2, and two available local unit tokens of price0. Thus its selected terminal count k_e is a bit: if 0, the two local units fill the target; if1, one terminal token fills it. No local mandatory terminals are supplied. A blue block has one local optional terminal token, while a red block has none. A common shared terminal supply is eligible for every block, at price0, with exact shared count t (or availability at most t; both versions give the reduction). Local optional prices also vanish. Impose the two partition families given by edge incidence at left and right vertices, with exact count quota1 on each incidence block. Each singleton variable block is compatible with both quota trees. Charge an extra nonnegative pool count price k_e on blue blocks, 0 on red (a one-run convex quota price permitted by §87). Isolated vertices are immediate no-instances.
+
+A terminal-count selection k is exactly a perfect matching M. Write r(M) for its red-edge count. All red selected pools must use shared terminal tokens, and blue selected pools may use either local or shared tokens; therefore at exact t≤n the matching is realizable iff r(M)≤t. Its price is n−r(M), regardless of which blue pools receive shared tokens. Hence the optimum, when feasible, is
+
+```
+V(t) = n − max{ r(M) : M perfect, r(M) ≤ t }.
+```
+
+An exact-red-count t matching exists iff V(t)=n−t (or equivalently V(t)≤n−t, treating infeasibility as +∞). The mapping is polynomial with all token and quota quantities bounded by the explicit graph size. A general optimizer for the simultaneous priced shared supply subclass would therefore solve bipartite Exact Matching. The reduction remains valid if global shared supply is optional with cap t, because any matching with r≤t can be realized with exactly t shared tokens by substituting blue terminal tokens. The feasibility result in §90 is consistent: if the graph has a perfect matching, the shared count domain is [minimum possible red count,n], with no holes; the optimum is sensitive to the holes in **red count**, not to holes in feasible shared count.
+
+### Sharp alternating cycle gap
+
+For every n≥2 take the even cycle on n+n vertices, with red diagonal edges and blue cyclic-shift edges. There are exactly two perfect matchings: the all-red one and the all-blue one (once any edge is chosen, alternation around the cycle forces the rest). Thus every t∈[0,n] is a feasible shared count using the blue matching, but the optimum price is
+
+```
+V(t)=n for 0≤t<n, and V(n)=0.
+```
+
+This is nonincreasing but not discrete convex: the last difference is −n, preceded by zeros. The fractional mixing/LP relaxation of the two count-tree polytopes with the overflow budget gives optimum n−t: take red matching fraction t/n and blue fraction 1−t/n, assign all fractional red counts to the shared supply, and all fractional blue counts to local terminals. Each vertex quota and pool fill balances; the total red count cannot exceed shared capacity t, so the fractional solution is optimal. For 0<t<n the additive gap is exactly t. At t=n−1, the integer-to-fractional ratio is n, unbounded despite every original cost and token weight being nonnegative, all count variables binary in the integral solutions, and the shared cardinality domain being a full interval. The scalar Lagrangian relaxation of red overflow r≤t has value
+
+```
+max_{λ≥0} min(n, λ n) − λ t = n−t,
+```
+
+with maximum at λ=1 for 0<t<n. Thus no scalar penalty search repairs the integer optimum in general; specifically the convexity of §90's overflow function cannot simply be extended to the price at a fixed shared usage. The example mirrors the classical alternating-cycle obstruction for exact colored matching (also discussed in [*A deterministic quasipolynomial algorithm for bipartite Exact Matching*](https://hexagonmath.org/pdf/2612.10078v1#page=1)); its consequence here is an exact arithmetic-resource price gap, not novelty of the graph itself.
+
+### Exact positive special case: independent alternating components
+
+If the quota-incidence graph is a disjoint union of even cycles and isolated forced matching edges, each cycle has exactly two choices. For component i enumerate its two red counts r_i^0,r_i^1 and corresponding component prices c_i^0,c_i^1, allowing more general separable edge prices. Forced edges contribute a constant base count and price. With dynamic table D_i(s) for minimum price after i components at exact red count s,
+
+```
+D_i(s)=min(D_{i−1}(s−r_i^0)+c_i^0,
+           D_{i−1}(s−r_i^1)+c_i^1).
+```
+
+Use +∞ for unreachable entries. A prefix minimum over s≤t gives the exact shared-cap optimum; backtracking returns a matching and physical terminal assignment. The DP uses O(n·number of components) arithmetic operations with binary-price arithmetic, because total matching cardinality is n in the explicit graph. For all-red/all-blue components the attainable exact red counts are exactly subset sums of their internal matching sizes, which explains the structural origin of holes while the shared-supply feasibility interval remains intact. This is a tractable special case, not a claim about arbitrary graph decompositions or hidden binary repetition.
+
+### Independent controls
+
+[Exact matching obstruction replay](../../code/shared-terminal-exact-matching-obstruction-replay.cjs) compares independent bipartite matching recursion to enumeration of actual terminal pool selection and local/shared assignments in 700 small graphs. All 2,782 candidate t prices and reduction decisions match (565 graphs have a perfect matching; 968 exact-red-count yes cases). 18 alternating cycles give207 shared-count cases and171 strict relaxation gaps; the small cycles also receive complete physical allocation enumeration. The rational fractional witnesses check both quota sides exactly. For 600 independent-component catalogues, 17,101 exact-red-count price entries match exhaustive combination enumeration. This supplies a sharp limiting example for weighted arithmetic resource pricing, while keeping the §90 feasibility theorem intact. No pure-power target or intrinsic literal-one complexity bound is asserted.

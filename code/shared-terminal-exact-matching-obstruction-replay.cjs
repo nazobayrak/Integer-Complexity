@@ -1,0 +1,17 @@
+'use strict';
+const assert=(x,m)=>{if(!x)throw Error(m)};
+function matchCounts(n,E){let counts=new Set;function rec(i,used,r){if(i===n){counts.add(r);return;}for(let e of E)if(e.u===i&&!(used>>e.v&1))rec(i+1,used|1<<e.v,r+e.red);}rec(0,0,0);return counts;}
+function physical(n,E){let best=Array(n+1).fill(null),yes=new Set;
+ // Enumerate actual selected terminal slots independently of matching recursion.
+ for(let mask=0;mask<2**E.length;mask++){let L=Array(n).fill(0),R=L.slice(),sel=[];for(let j=0;j<E.length;j++)if(mask>>j&1){let e=E[j];L[e.u]++;R[e.v]++;sel.push(e);}if(!L.every(x=>x===1)||!R.every(x=>x===1))continue;
+ // Unselected pools have two local unit tokens and fill capacity two.
+ // Selected terminal slots receive either a local optional token (blue only)
+ // or a shared token (any color). Explicitly enumerate those assignments.
+ function allocate(i,t,c){if(i===sel.length){yes.add(t);if(best[t]===null||best[t]>c)best[t]=c;return;}let e=sel[i],v=1-e.red;allocate(i+1,t+1,c+v);if(!e.red)allocate(i+1,t,c+v);}allocate(0,0,0);
+ }return{best,yes};}
+let seed=912027,rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n;},fixtures=0,counts=0,matching=0,yes=0,strictGap=0,cycles=0,cycleCounts=0,dpChecks=0;
+for(let z=0;z<700;z++){let n=2+rand(3),E=[];for(let u=0;u<n;u++)for(let v=0;v<n;v++)if(rand(3)!==0&&E.length<13)E.push({u,v,red:rand(2)});let P=physical(n,E),S=matchCounts(n,E);fixtures++;matching+=+(S.size>0);for(let t=0;t<=n;t++){let allowed=[...S].filter(x=>x<=t),opt=allowed.length?n-Math.max(...allowed):null;assert(P.best[t]===opt,'projected optimum');assert((P.best[t]!==null&&P.best[t]===n-t)===S.has(t),'exact-matching reduction');counts++;yes+=+S.has(t);}}
+for(let n=2;n<=19;n++){let E=[];for(let i=0;i<n;i++){E.push({u:i,v:i,red:1},{u:i,v:(i+1)%n,red:0});}let S=matchCounts(n,E);assert(S.size===2&&S.has(0)&&S.has(n),'cycle matchings');for(let t=0;t<=n;t++){let opt=n-Math.max(...[...S].filter(x=>x<=t)),L=Array(n).fill(0),R=L.slice(),red=0,blue=0;for(let e of E){let a=e.red?t:n-t;L[e.u]+=a;R[e.v]+=a;if(e.red)red+=a;else blue+=a;}assert(L.every(x=>x===n)&&R.every(x=>x===n)&&red===n*t,'rational terminal witness');let frac=blue/n,dual=Math.min(...[...S].map(r=>n-r+r-t));assert(opt===(t===n?0:n)&&frac===n-t&&frac===dual,'cycle analytic values');if(t>0&&t<n){assert(opt>frac,'strict integrality gap');strictGap++;}if(n<=8){let P=physical(n,E);assert(P.best[t]===opt,'explicit alternating cycle fill');}cycleCounts++;}cycles++;}
+function dp(components){let n=components.reduce((s,x)=>s+x.n,0),D=Array(n+1).fill(null);D[0]=0;for(let C of components){let F=Array(n+1).fill(null);for(let i=0;i<=n;i++)if(D[i]!==null)for(let j=0;j<2;j++){let k=i+C.red[j],c=D[i]+C.cost[j];if(F[k]===null||c<F[k])F[k]=c;}D=F;}return D;}
+for(let z=0;z<600;z++){let C=Array.from({length:1+rand(9)},()=>{let n=2+rand(8);return{n,red:[rand(n+1),rand(n+1)],cost:[rand(50),rand(50)]};}),D=dp(C),B=Array(D.length).fill(null);for(let m=0;m<1<<C.length;m++){let r=0,c=0;for(let i=0;i<C.length;i++){let j=m>>i&1;r+=C[i].red[j];c+=C[i].cost[j];}if(B[r]===null||c<B[r])B[r]=c;}assert(D.every((x,i)=>x===B[i]),'independent-cycle cost convolution');dpChecks+=D.length;}
+let out={fixtures,counts,matching,yes,cycles,cycleCounts,strictGap,dpChecks};if(typeof module!=='undefined'){module.exports={physical,matchCounts,dp,controls:out};if(typeof require!=='function'||require.main===module)console.log(JSON.stringify(out));}
