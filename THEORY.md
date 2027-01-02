@@ -184,6 +184,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Four-middle prefix transfer (§238)](integer-complexity/rank-seven-frontier-continuation.md#238-four-middle-prefix-transfer-and-all-smallest-strict-profile-retest-2-january-2027-utc): recorded first (0,4) replaced by off-edge base η E3,D2,F5; checkpoint238.
 
+[Larger-base five-return corridor (§239)](integer-complexity/rank-seven-frontier-continuation.md#239-larger-base-primitive-five-return-off-edge-corridor-and-mixed-support-dichotomy-2-january-2027-utc): δ≥g, q≤a; off-grid mixed support or actual unit prefix.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
