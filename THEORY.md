@@ -162,6 +162,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Strict 1,2,4 grid exclusion (§227)](integer-complexity/rank-seven-frontier-continuation.md#227-complete-strict-larger-winner-124-grid-exclusion-2-january-2027-utc): uniform three-digit depth reduction to (1,3,7), positive numerator caps and exact affine contradiction.
 
+[Primitive terminal depth lattice (§228)](integer-complexity/rank-seven-frontier-continuation.md#228-primitive-terminal-depth-lattice-obstruction-and-exact-124-geometry-transfer-2-january-2027-utc): rejects nonprimitive terminal rows before normalization and exact 1,2,4 cells; reduced line menu387, checkpoint228.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
