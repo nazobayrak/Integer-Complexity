@@ -154,6 +154,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Pure-fourteen short unit prefix (§223)](integer-complexity/rank-seven-frontier-continuation.md#223-pure-fourteen-larger-winner-line-forces-a-short-unit-prefix-2-january-2027-utc): exact affine depths and short prefix force two additional fractional positions on this first larger-winner line.
 
+[Pure-fourteen support transfer (§224)](integer-complexity/rank-seven-frontier-continuation.md#224-pure-fourteen-prefix-and-interior-support-transfer-2-january-2027-utc): three old first witnesses fail the new targets; checkpoint224 switches them to pure-fifteen first lines.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
