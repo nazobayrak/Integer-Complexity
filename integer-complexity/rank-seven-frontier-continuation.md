@@ -2471,3 +2471,41 @@ On the interior c=0 line 2e=3δ and 2h=3q+1 with q≥2, so h<2q. At 2δ the pure
 [New wrapper](../code/rank-seven-strict-smallest-line-support-replay.cjs) retests the five recorded strict middle-essential base δ J2,L1 first witnesses. Use the e=2δ boundary without an extra target, and separately all five §219 interior equalities (b−1)δ+cη=2e with e<2δ. The [guarded screen](../code/first-fractional-reverse-closure-replay.cjs) appends δ+η on each interior hypothesis, and 2δ on c=0 only. No residue or depth constraint is incorrectly encoded as a geometric inequality. In each retained relaxation record its first terminalLine for future case analysis. All earlier-pair choices, alternative profiles, prior closed filters and other orientations remain in the search.
 
 Exact replay:9,702 completion calls,732 splits,9,637 edges. Five boundary tests,10 interior line tests and four interior first witnesses. No additional fine or first-fractional obligations close yet. Among the five affected base-δ first witnesses their necessary first line now is e=2δ (one), (b,c)=(0,3) (one), or (3,1) (three). Three pre-existing strict base η J2,L1 first witnesses remain unchanged. This is only a first relaxation menu; other lines may replace these upon stronger restrictions. **Global frontier unchanged:41 shapes,226 modes,4,241 first-fractional obligations; D≥23,d₊≥7.** Active [checkpoint220](../tables/rank-seven-three-chain-checkpoint-220.json); one affected shape/four modes/eight obligations, other 40 shapes/222 modes/4,233 obligations untouched. Replay: `node code/rank-seven-checkpoint-replay.cjs tables/rank-seven-three-chain-checkpoint-218.json code/rank-seven-strict-smallest-line-support-replay.cjs`.
+
+
+## 221. Strict middle-essential larger-winner earliest terminal disjunction (2 January 2027 UTC)
+
+**Swarm synthesis / same-idea audit at `0a1c1907337109b702626506e35a6c62a663247e`.** Inspected all764 account records,19 ordinary project chats, one Work, zero supported sends. Checked THEORY.md, both topical indexes, consolidation README, canonical §§162,167,194,202–209,219–220, both exact J2 terminal dependencies and checkpoint220. §219 handles the smallest fraction as the strictly winning lower slope; it does not cover the other orientation, and §167 only proves its strict stripes. **Strict extension:** classify every possible earliest competitor to the J2 terminal in the larger-winning orientation by exact effective depth, derive a finite geometric line disjunction even when an earlier terminal can have multiple ties, and explicitly retain those ties rather than incorrectly applying the smallest-winner proof.
+
+Let P have exactly letters δ,η,e, depths q,l,h and unit numerators w,v,u in F₃, with 0<δ<η<e≤2η, f=2e, l/η>q/δ and h/e>l/η. Then l≥2 (q≥1 and l>qη/δ>q). Write T=2e+η, U=2h+l−1; H=PQ is integral below3e with H(0)=1. The two-endpoint one-η term has nominal depth U+1 but multinomial3, giving the effective digit −u²v at T. All words with fewer than two endpoints have nominal depth strictly less than 2h+l by the upper bound l/η on lower slopes, hence ≤U. Other two-endpoint words can use only δ letters, since one η consumes the full leftover length at T. Their nominal lower depth is ≤floor(η/δ)q<l; hence total nominal depth≤U. The two-endpoint term without any lower letters has depth2h<U. Consequently every effective-depth-U competitor except the specified terminal word must have nominal depth U and a multinomial not divisible by3.
+
+### Finite candidate list and earliest exponent
+
+Enumerate all triples (a,b,c) with a∈{0,1,2}, b,c nonnegative integers satisfying
+
+``
+a h+b q+c l=U,
+a e+b δ+c η≤T,
+3 ∤ multinomial(a+b+c; a,b,c).
+```
+
+Here a counts endpoints, b the small lower letter and c the winning lower letter. Use b=(U−ah−cl)/q and c≤5, since T≤5η. Every such exponent t exceeds2e, by the strict largest endpoint slope and U>2h, while T<3e. If the list is empty, T has unique nonzero scaled digit −u²v, a contradiction. Otherwise take its earliest exponent t₀≤T. At t₀ the depth-U digit is exactly the sum over triples at t₀ of their signed unit multinomial products (−1)^(a+b+c) u^a w^b v^c; include the additional −u²v precisely if t₀=T. All these leading words have zero slack at the earliest index; any other word loses positive depth or is unavailable. Integral H coefficients cannot add another depth-U contribution from an earlier position. The scaled digit must be zero. This is a complete necessary first-terminal test, not a sufficient factorization condition.
+
+Within fixed a, fixed nominal U makes the exponent an affine strictly increasing function of b:
+
+``
+t = Uη/l − a(hη/l−e) + b(δ−qη/l).
+```
+
+Thus there is at most one earliest triple per endpoint count. At t₀<T a single earliest triple is impossible; an earlier tie between distinct counts is genuinely possible at the local relaxation level. If two endpoint counts a₁>a₀ tie, then b₁>b₀ by the displayed relation, and c₀−c₁≥a₁−a₀+1 because h>l and q>0. An early tie between a=1 and a=2 alone cannot occur: the a=2 competitor has c₂=0, so the a=1 competitor needs c₁≥2. For c₁=2 the multinomial is divisible by3 (the a=1 and c=2 base-three units already carry); c₁≥3 cannot fit strictly below T since e+3η≥T. Therefore every earlier tie includes an a=0 word. Its c₀≤4 because t₀<T≤5η. These statements include the possibility that several candidates tie at exactly T, without assuming the residue sum nonzero there.
+
+### Finite geometric disjunction independent of depth
+
+Suppose the opposing support cap is M. The pure δ words jδ<η have exact depth jq and nonzero digit, since no other positive P letter fits and all other words have lower depth. All lie below the Q cap and, with its constant, imply ceil(η/δ)≤M, hence η≤Mδ. In particular any candidate has b≤5M. The necessary geometric relation is one of the following types:
+
+* A terminal equality (2−a)e=(c−1)η+bδ with a∈{0,1,2}, 0≤c≤5, 0≤b≤5M and a unit multinomial; exclude the tautological terminal special word (a,b,c)=(2,0,1), which has the wrong nominal depth. At a=2 only c=0,b>0 is possible. At a=1,c=2 loses the digit; c=3 forces e=2η and b=0. For a=0,c=5 likewise forces e=2η and b=0.
+* An earlier equal-depth tie of a=0 with a∈{1,2}: a e+Bδ=Cη, with B=b_a−b_0>0, a+1≤C≤4 and B<(C−a)M (since e>η). At a=2 only C=3,4 are possible.
+
+These are finite necessary linear relations at every depth, with at most M=24 in the affected atlas. They are deliberately conservative: geometry transfer can impose the whole finite menu, but the nominal depth equations and signed residue tests must still be checked if any scalar claim is made. The earliest exponent being strictly before T is not enough to exclude a tied competitor family. This correct distinction is the reason the larger-winning orientation needs a different disjunction from §219.
+
+[Exact larger-winner replay](../code/rank-seven-strict-middle-larger-terminal-replay.cjs) verifies the first-terminal digit using independent integer-scaled recurrence for14,000 random admissible integer fixtures with arbitrary integral H. 12,245 unique designated terminals without competitors,152 unique earlier contradictions,13 earliest ties (six a0/a1, seven a0/a2),1,590 earliest-at-terminal cases;768 local residue sums cancel. No fixture is labeled a full factorization. The theorem is uniform and its finite candidate menu does not rely on random samples. Transfer pending for the three recorded base-η witnesses; checkpoint220 remains41 shapes,226 modes,4,241 first-fractional obligations; D≥23,d₊≥7 unchanged.

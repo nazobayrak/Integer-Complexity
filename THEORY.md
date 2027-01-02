@@ -148,6 +148,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Smallest-winner line and interior support transfer (§220)](integer-complexity/rank-seven-frontier-continuation.md#220-smallest-winner-interior-support-and-six-line-transfer-2-january-2027-utc): mandatory δ+η on all interior lines and 2δ on half line; checkpoint220 distinguishes three base-δ first lines.
 
+[Larger-winner earliest J2 disjunction (§221)](integer-complexity/rank-seven-frontier-continuation.md#221-strict-middle-essential-larger-winner-earliest-terminal-disjunction-2-january-2027-utc): exact terminal competitors and finite earlier-tie line menu, with depth and residue checks.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
