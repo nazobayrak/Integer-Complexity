@@ -33,6 +33,7 @@ This extends the literal-one residue-face envelope to fixed weighted positive al
 ## Additional theorem families
 
 - [General-tree state and feasibility, §§1–109](general-tree-state-and-feasibility.md) · [Continuation, §§110 onward](general-tree-state-and-feasibility-continuation.md), [structural divisibility and reconstruction](structural-divisibility-and-reconstruction.md).
+  - [Conditional scalar observation on sparse modular fibers (§113)](general-tree-state-and-feasibility-continuation.md#113-exact-conditional-observable-cosets-without-filling-the-sparse-matrix-2-january-2027-utc): exact conditional coset, joint count, witness.
 - [Correction, activation and extraction](correction-activation-and-extraction.md), [contextual descent](contextual-descent-canonical-map.md).
 - [Ternary digits, growth shells and sparse factors](ternary-digits-growth-shells-and-sparse-factors.md).
 - [Orbit, derivative and relative Smith theory](../../dyadic-theory/spectral/orbit-derivative-relative-canonical-synthesis.md), [activation projection](../../dyadic-theory/spectral/46-exact-weighted-activation-compression-for-binary-block-sums.md), [Smith deformation](../../dyadic-theory/spectral/47-complete-precision-and-rigidity-for-sums-of-equal-binary-blocks.md).
