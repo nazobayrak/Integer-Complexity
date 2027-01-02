@@ -115,6 +115,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Higher-precision strict terminal corridors (§194)](integer-complexity/rank-seven-frontier-continuation.md#194-higher-precision-terminal-stripes-and-thin-strict-slope-corridors-2-january-2027-utc): necessary min-gap valuation bound and exact integral-letter correction; conditional 1/3 coefficient for remaining strict J=2 profiles.
 [Off-grid precision and forced fractional grid row (§195)](integer-complexity/rank-seven-frontier-continuation.md#195-off-grid-depth-reserve-and-new-forced-fraction-in-the-two-four-edge-profile-2-january-2027-utc): sole (2,4) one-fraction unit-late profile forces opposing 2δ depth q and unique constant numerator; exact geometric transfer pending.
 [Integrated extra grid fraction (§196)](integer-complexity/rank-seven-frontier-continuation.md#196-integrated-extra-grid-fraction-and-six-further-first-fractional-closures-2-january-2027-utc): all 17 sole-edge one-fraction fine alternatives and six further obligations removed; 4,276 obligations, checkpoint196 active, D≥23 unchanged.
+[Two-fraction off-grid support disjunction (§197)](integer-complexity/rank-seven-frontier-continuation.md#197-two-fraction-off-grid-correction-and-mandatory-shifted-support-disjunction-2-january-2027-utc): exact extra depth-q fraction or two mandatory prefix units, uniform in reciprocal depth; 93,455 exact grid controls; geometric integration pending.
 
 | Question | Start with |
 |---|---|

@@ -1727,3 +1727,53 @@ This removes **six additional distinct first-fractional obligations**, leaving43
 Across §§193 and196, 83 of the original167 affected fine alternatives and12 distinct first-fractional obligations have been eliminated. [Checkpoint196](../tables/rank-seven-three-chain-checkpoint-196.json) is now the active continuation source; historical checkpoints and proofs remain intact. Next use the distinct two-fraction off-edge scalar state (do not assume its second precision equals the unit case) and the strict terminal corridors §194 to attack the remaining 84 alternatives. This is a strict actual frontier reduction within the normalized reciprocal support model; no fixed exponent calculation or unrestricted intrinsic complexity claim.
 
 Replay: `node code/rank-seven-checkpoint-replay.cjs tables/rank-seven-three-chain-checkpoint-193.json code/rank-seven-extra-grid-fraction-replay.cjs`.
+
+
+## 197. Two-fraction off-grid correction and mandatory shifted support disjunction (2 January 2027 UTC)
+
+**Literature synthesis / existing-idea and proof-overlap audit at `03b3372308f9fd079f3538305236cc29ec5e1640`.** Read THEORY.md, integer-complexity/index.md, arithmetic-trees/index.md, consolidation README, reciprocal §147 and continuation §§155–157,161,166,193–196; inspected the sole-smaller catalogue, common first-fractional screen, extra-grid wrapper and §195 exact recurrence. The prior §195 unit-late argument explicitly stops at depth at most q for the second fractional letter. **Strict extension:** retain every competing off-grid word through the first surviving ternary digit, yielding an unconditional disjunction of additional fractional support or two short prefix units in the two-fraction (2,4) profile. Compare Gao, [Absolute Irreducibility of Polynomials via Newton Polytopes](https://www.math.clemson.edu/~sgao/papers/polytope_irr.pdf), J. Algebra 237 (2001), Lemma 2.1 (Ostrowski): the Newton polytope of a product is the Minkowski sum, which is the geometric baseline already used in §155; this finer digit correction is independently derived below, not a published Gao theorem.
+
+### Scalar correction at arbitrary depth
+
+Use ternary reciprocal normalization, with P=1+(w/z)Z^δ+(v/3^l)Z^η+(u/z²)Z^(2δ), z=3^q, q≥l≥1, δ<η<2δ, w,v,u ternary units, and Q=H/P. Assume H_0=H_δ=1 and H coefficients zero or one through 5δ. In the canonical sole-smaller off-edge profile of degrees 2δ and 4δ these hypotheses follow from §§147,166 and domination of the η-letter by floor(η/δ)=1 copy of δ; Q_5δ=0. More generally the following proof only requires that terminal coefficient vanish at the stated congruence precision. No assumption about realizability of the full product is used.
+
+Let R(X)=(1+wX+uX²)^(-1). Splitting the inverse expansion by s copies of the off-grid term gives, modulo z²,
+```
+z^j Q_(jδ) = R_j + z R_(j−1)
+ + Σ_{s≥1,k≥ceil(sη/δ),k≤j}
+      (−v)^s 3^(qk−ls) H_(kδ−sη) [X^(j−k)]R^(s+1).
+```
+Only loss qk−ls<2q can contribute to the displayed precision. Indeed the other letters lie on the δ grid, and multiplication by H must occupy the remaining length kδ−sη. Since η>δ, k≥s+1 and loss≥q. Set H_t=0 for negative indices. Consequently the mod-z terminal equation is exactly the same as §195 and forces u=w²+z a for integral a. Modulo z, R_1=−w, R_2=0, R_3=w³, R_4=−w⁴. For j=5 the only possible remaining pairs (s,k) are (1,2),(2,3),(3,4),(4,5): all others lose at least2q (and s≥5 cannot fit). Their inverse-power coefficients modulo z are respectively 2w³, 3w², −4w, 1. Define b_s=H_((s+1)δ−sη) for 1≤s≤4; each is zero or one (including H_0=1).
+
+With C the sum of the s=2,3,4 terms at j=5, the terminal equation is
+```
+0 ≡ −2z w³(a + v 3^(q−l)b_1 + w/2) + C mod z².
+z² Q_(2δ) ≡ −z(a+w+v 3^(q−l)b_1) mod z²
+          ≡ −z w/2 − C/(2w³) mod z².
+```
+Here division by 2w³ is modular division by a ternary unit. The s=2 term is divisible by 3z because of its factor 3w². The s=3 and4 terms are divisible by 3z whenever l<q. If l=q they reduce after division by z to 4w v³ b_3 and v⁴ b_4 respectively. Thus
+```
+z Q_(2δ) ≡ w                       mod 3  if l<q,
+z Q_(2δ) ≡ w+v b_3+w b_4            mod 3  if l=q.
+```
+The quantity on the left is 3-integral. If l<q or 3η>4δ, the residue is nonzero (in the latter case b_3=b_4=0), and Q_(2δ) has exact depth q. In particular the second fraction's equal-depth cancellation cannot be assumed for all off-edge positions. Generally a zero residue requires l=q, b_3=1, η≤4δ/3, and v≡−w mod3 if b_4=0 or v≡w mod3 if b_4=1.
+
+### Mandatory extra fractional position, even after the grid cancellation
+
+For every index x<δ, Q_x=H_x because P has no positive exponent below δ. In the zero-residue case with η<4δ/3 put h=4δ−3η∈(0,δ). Then Q_h=b_3=1. At t=δ+h=5δ−3η∈(δ,2δ), the direct coefficient identity is
+```
+z Q_t = z H_t − w − v b_4.
+```
+The last two numerators have nonzero sum modulo3: if b_4=0 this is w; if b_4=1 then v≡w and 2w is nonzero. Therefore t is an additional **exact depth-q** fractional position distinct from all mandatory residual edge positions δ,3δ,4δ. It is not permissible to drop the extra support merely because Q_(2δ) loses its depth-q digit.
+
+The only remaining equality case is η=4δ/3. Put h=δ/3, so v≡−w mod3. If Q_h=H_h=0, Q_η has depth q by the direct row at η. Otherwise Q_h=1. The row at 5δ/3 gives z Q_(5δ/3)≡−w H_(2h)−v mod3, so if Q_(2h)=0 it too has depth q. If both rows can cancel at that depth, Q_h=Q_(2h)=1. Hence every profile admits at least one of the following necessary alternatives:
+- exact depth-q extra fraction at 2δ;
+- δ<η<4δ/3, prefix unit at 4δ−3η and exact depth-q extra fraction at 5δ−3η;
+- η=4δ/3 and additional exact depth-q fraction at η or 5δ/3;
+- η=4δ/3 and two distinct collected unit prefix positions δ/3 and 2δ/3.
+
+In the last alternative there is no extra strict-fraction loss implied by this argument, only two required collected (not necessarily raw) units. The alternatives need not be mutually exclusive. All are linear exact equality/positive inequalities over supplied exponent geometry; multiply by3 before testing rational positions. Future replay must consider every alternative and not transfer the one-fraction loss to the two-unit case. No claim for the separate middle-essential depth l>q branch.
+
+### Exact controls and integration boundary
+
+[Two-fraction precision replay](../code/rank-seven-two-fraction-grid-correction-replay.cjs) compares the sparse expansion against the independent integer-scaled inverse recurrence of §195 on 18,691 generic exact inputs (q=1..5, δ=2..30, all intermediate integer η, mixed random binary H). All 93,455 grid rows agree through z². For all 7,160 terminal-congruence compatible trials the first surviving digit agrees; 6,867 force the grid fraction and 293 enter the exceptional case. All 257 positive-prefix exceptions force the shifted fraction; among36 boundary exceptions,18 force the η fraction,8 the 5δ/3 fraction, and10 the two-prefix-unit requirement. These are congruence-compatible local controls, not complete positive factorizations. The proof is uniform in q. Exact atlas integration pending: checkpoint196 remains active, **42 shapes,227 modes,4,276 first-fractional obligations; D≥23,d_+≥7 unchanged**. Theory building only, no fixed exponent.
