@@ -1422,3 +1422,38 @@ If an actual row grouping merges only product rows with identical y weights, thi
 **Decision:** adopt [checkpoint187](../tables/rank-seven-three-chain-checkpoint-187.json) as the active stronger-field-predicate continuation, preserving checkpoint184 and both diagnostic variants. Neither the global count nor the collision-rank lower bound has changed. The next research should impose genuine simultaneous geometry or additional support-derived identities, not make all optional raw opposing variables nonzero. No numerical target computation or intrinsic complexity claim.
 
 Replay: `node code/rank-seven-checkpoint-replay.cjs tables/rank-seven-three-chain-checkpoint-184.json code/rank-seven-nonzero-top-dual-replay.cjs`.
+
+
+## 188. Degree-certified multi-endpoint gap stripes and large-denominator screen (2 January 2027 UTC)
+
+**Literal-one synthesis / same-idea and proof-overlap audit at `a7fd7d4e37b223a809c920db0b388bbf3074f253`.** Checked THEORY.md, both topical indexes, the canonical asymptotic synthesis, sparse-digit chambers, fixed-defect rank shells, ranked residue windows, reciprocal §§136–138,148 and continuation §§158,169–172,187; [one-endpoint gap prefilter](../code/rank-seven-gap-rectangle-prefilter.cjs), common quotient screen and checkpoint187. §170 treats a nontrivial lattice index a≥2; §171 treats one endpoint letter in the primitive coprime gap case a=1. **Strict extension:** exact pre-wrap digits with an arbitrary number of endpoint letters while all intermediate lower-only alternatives are excluded by the numerical-semigroup residue test; a degree-certified induction decides when it is legitimate to charge the next stripe. This is not a completed factorization catalogue or a new intrinsic integer-complexity bound.
+
+### Arbitrary endpoint count with no competing lower representation
+
+Let D<J be positive coprime lower indices with E>J an essential gap of S=<D,J>. As in §171, E<DJ, and every t=aD+bJ<E has a unique nonnegative representation (a,b), with b<D. Write b_E in [0,D−1] for E J^(-1) mod D. For k≥1, the least nonnegative J-coordinate of kE+t is (k b_E+b) mod D. Consequently
+```
+kE+t notin S  iff  kE+t < J ((k b_E+b) mod D).
+```
+This is an exact integer residue test, using the same elementary two-generator semigroup description as §171, not a new general semigroup theorem. For k=1 it gives precisely the older gap rectangle.
+
+For nonzero w,v,u over a field of characteristic p let P=1+w Z^D+v Z^J+u Z^E and P Q=1+c Z^(E+F), F>E. If s≥1 and t=aD+bJ<E, require
+```
+kE+t notin S for all 1<=k<=s.
+```
+Any path to sE+t uses at most s endpoint letters. A smaller endpoint count s−k would require kE+t in S, forbidden by hypothesis. The only remaining count vector is (a,b,s): hence the formal inverse coefficient is exactly
+```
+(-1)^(a+b+s) multinomial(a+b+s; a,b,s) w^a v^b u^s.
+```
+This is nonzero iff both binom(a+b,a) and binom(a+b+s,s) are nonzero modulo p, or equivalently the respective digit additions have no carries. Its nonvanishing does not depend on the nonzero field choices. The formula is for the formal inverse at every such label, but a mandatory Q label requires sE+t<E+F.
+
+### The degree guard: do not silently pass a binomial return
+
+The pure t=0 condition requires kE gaps for 1≤k≤s. Suppose F>(s−1)E, so that sE<E+F. The pure inverse coefficient (-u)^s is then compulsory, proving F≥sE. This makes every sE+t with 0≤t<E lie **strictly below** E+F; all nonzero unique coefficients in that stripe are mandatory actual Q support. The lower bound F≥sE+t holds for every such coefficient. If even one mixed t>0 is mandatory it follows that F>sE, which permits the next stripe. At s=1 the stronger inequality F>E is already assumed, so testing s=2 is always legitimate if 2E is a gap. In all subsequent stripes, stop if no certified positive t is present, even when the next multiple of E remains a gap. Without this guard the possible equality F=sE would make (s+1)E the binomial return rather than an inverse coefficient in Q; extrapolating to that stripe would be unsound. Also stop when any pure multiple ceases to be a gap. Thus this induction makes no claim that every stripe before semigroup wrap must occur.
+
+Maintain the lower labels t<E whose ordinary binomial coefficient is nonzero. At each successive certified stripe intersect this list with the newly required gap test, count the labels with binom(a+b+s,s) nonzero, and retain the full filtered list for the next s (do not remove labels just because a particular stripe digit vanishes). The intervals [sE,(s+1)E) are disjoint. Add their exact support charges to the ordinary lower patch, stopping at a violation of M. The earlier n+2 reserve is unchanged (E and F are distinct compulsory labels). Every rejected primitive profile fails a necessary support bound irrespective of the third coefficient, and every retained profile is merely unresolved. The procedure costs O(M·L·log_p M) digit work plus integer arithmetic for a lower patch of L entries, since each certified stripe charges at least its pure endpoint and a cap M cannot permit more than M such stripes. Numeric exponents may remain symbolic outside the decided primitive box; a residue test on guesses must not be treated as a proof for an unresolved quotient.
+
+### Complete primitive-box prefilter and independent controls
+
+[Multi-endpoint gap prefilter](../code/rank-seven-multi-endpoint-gap-prefilter.cjs) streams exactly the §171 coprime a=1,D≥6 primitive box at cap24 in F₃. It first reproduces all earlier counts (96,281 lower pairs, 17,556,138 raw gap triples, 16,292,168 ordinary-prefix survivors, 15,205,150 one-endpoint survivors). The degree-certified extension leaves **9,577,917** triples, removing **5,627,233** further profiles (37.01% of the previous survivors), respectively 536,012 / 1,555,574 / 1,448,668 / 762,987 / 1,278,554 / 37,124 / 8,314 at stripes 2 through 8. The remaining profiles include 926,664 pure-wrap stops and 8,651,253 degree-guard stops; these are unresolved, not factorizations. Aggregate new mandatory digit instances including rejected profiles: 89,869,594 (not distinct geometric obligations).
+
+Independent small-coprime controls cover940 gap fixtures, 28,793 residue/gap comparisons, 224,676 exact inverse-digit comparisons across 11,280 field coefficient choices in characteristics2,3,5, and34 qualifying binomial cofactor instances. Ordinary direct inverse recurrence and all detected degree/support requirements agree. This is a strictly stronger general support prefilter for the concentrated essential-gap case, with explicit controls for a terminal stripe. It is not yet integrated into the partial-form atlas; retain checkpoint187, global **42 shapes,227 modes,4,288 first-fractional obligations; D≥23, d_+≥7** unchanged. No fixed exponent computation.
