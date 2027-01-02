@@ -174,6 +174,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Half-line strict depth collapse and prefix (§233)](integer-complexity/rank-seven-frontier-continuation.md#233-half-line-strict-smallest-winner-depth-collapse-and-forced-half-prefix-2-january-2027-utc): excludes q≥5, forces q,l,h=3,4,5 and unit δ/2 plus fractional η+δ/2.
 
+[Half-line support transfer (§234)](integer-complexity/rank-seven-frontier-continuation.md#234-strict-half-line-prefix-support-transfer-2-january-2027-utc): half-line replaced by (1,3) in recorded first witness; checkpoint234, unchanged global count.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
