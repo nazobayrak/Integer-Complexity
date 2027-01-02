@@ -126,6 +126,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Pure-grid terminal obstruction (§205)](integer-complexity/rank-seven-frontier-continuation.md#205-pure-grid-terminal-obstruction-and-removal-of-the-open-strict-half-band-2-january-2027-utc): eliminates all open J=2,L=1 strict half-band; four obligations and one shape close. Current 41 shapes,226 modes,4,252 obligations, checkpoint205 active; D≥23,d₊≥7 unchanged.
 [High-depth rational-wall rigidity (§206)](integer-complexity/rank-seven-frontier-continuation.md#206-pure-grid-rational-wall-rigidity-and-complete-high-depth-j5-exclusion-2-january-2027-utc): all q≥5 shared-strict J=5,L=1/2 excluded; only finite depth q≤4 remains, geometry transfer pending.
 [Complete J=5 terminal classification (§207)](integer-complexity/rank-seven-frontier-continuation.md#207-complete-small-depth-j5-terminal-classification-and-support-transfer-2-january-2027-utc): sole q3,h5 half-ray has two prefix units and extra fraction; all six recorded J5 witnesses replaced or closed; 4,249 obligations, checkpoint207 active.
+[Complete J=11,L=1 terminal classification (§208)](integer-complexity/rank-seven-frontier-continuation.md#208-complete-j11l1-strict-slope-depth-and-half-ray-classification-2-january-2027-utc): all q≥12 excluded; sole small-depth half ray forces two collected units and one strict target, geometry transfer pending.
 
 | Question | Start with |
 |---|---|
