@@ -178,6 +178,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [One-small three-middle prefix corridor (§235)](integer-complexity/rank-seven-frontier-continuation.md#235-strict-smallest-winner-one-small-three-middle-depth-corridor-and-two-prefix-targets-2-january-2027-utc): h=2q−1, q divisible by3, actual ε prefix, two mixed targets except exact wall.
 
+[One-three prefix transfer (§236)](integer-complexity/rank-seven-frontier-continuation.md#236-exact-one-three-prefix-and-wall-transfer-2-january-2027-utc): first (0,4) replacement and one (1,3) greater-side cell with depths 6,7,11; checkpoint236.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
