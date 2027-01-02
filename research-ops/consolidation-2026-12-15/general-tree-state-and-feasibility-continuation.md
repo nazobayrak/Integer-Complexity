@@ -1002,3 +1002,46 @@ This is a physical full-period modular phase example: one port x on [0,2n] freel
 The entire support has degree-one interpolation: indicators of p_i^+ are D_i; those of p_i^− are A_i−D_i; and that of O is 1−Σ_i A_i. Thus its first Gram rank is 2n+1 and flat at degree1. Nevertheless **every** key must include all n labels A_i, as O and p_i^− differ only in A_i. Once those are included, the only unseparated pairs are p_i^−,p_i^+, and selecting test coordinates B_j or D_i separates them precisely when the selected sets or singleton cover i. Adding singleton sets does not reduce optimal cover cardinality: replace any singleton by any given original set containing i; this never increases the number of sets. Conversely every original cover yields a valid key. Hence the minimum original-coordinate key cardinality is exactly n+OPT_SetCover, and the minimum number of *additional* coordinates above the mandatory labels equals OPT_SetCover. This is polynomial in the given Set Cover encoding. The decision version is NP-complete on these explicit physical tables (a selected column list is checked against polynomially many row pairs); consequently minimum key on the full flatness-one class is NP-hard. No claim of general NP membership for arbitrary compactly specified implicit state families is needed. A residual covariance basis can be a useful exact compression but is not in general a solution of this minimum nonlinear key problem.
 
 [Exact coordinate-key replay](../../code/two-sparse-flat-coordinate-key-replay.cjs) exhausts60 finite set-cover reductions,31,328 optional coordinate selections,60 greedy harmonic checks and426 reduced pair edges. All exact minimum full keys and optional minima agree with the independently computed set-cover optimum. On15 explicitly constructed modular instances the actual local moment basis verifies flat rank2n+1 at degree1, and30 full-pencil projection tests accept the exact key and reject dropping a mandatory coordinate. This is a general declared-resource structural hardness and verification result, not a statement about P vs NP or intrinsic integer complexity itself.
+
+
+## 135. Bounded multiplicity of local violations and exact moment-relaxation certificates (2 January 2027 UTC)
+
+**Weighted synthesis / same-idea audit at `f496bb465be52eaea2f0229256dd14b3dc0dfbec`.** Checked THEORY.md, both indexes, consolidation README, original and continuation state packets, weighted normal form, structural divisibility, §§125,127–132 and local marginal/Hankel/Boolean replay dependencies. §132 assumes flatness of the full resource support; §127 assumes bounded attained scalar cardinality. Compare the established binomial-moment and Chebyshev/Bonferroni methods in [Bonferroni-type inequalities; Chebyshev-type inequalities for the distributions on [0,n]](https://www.ism.ac.jp/editsec/aism/pdf/043_2_0261.pdf), and [Bonferroni-type inequalities, 1987](https://doi.org/10.2307/1427431). **Strict application to the exact physical-state oracle:** recover all local-violation counts with a certified bounded simultaneous-violation promise, and give tight finite real-moment relaxation bounds even if that promise fails, without any global resource flatness or independence. Binomial inversion and Bonferroni inequalities themselves are classical.
+
+### Exact factorial moments and a self-certifying cap
+
+Keep the §125 full-period modular phase fiber (and its conditional fixed-prefix/one-clipped-port variant). Let m input-described local rejection predicates A_i(x)∈{0,1} depend on at most fixed r physical coordinates each and have input-listed piecewise polyhedral acceptance cells. A_i=1 denotes a violation. Their intersection products involve at most jr variables for j fixed and can be summed exactly by the same local projection and fixed-dimensional polytope counting oracle, retaining omitted-variable multiplicities. Define V(x)=Σ_i A_i(x), the number of simultaneous violations. For j≥0 its unnormalized binomial moment is
+
+``
+M_j = Σ_x binom(V(x),j) = Σ_(I⊆[m], |I|=j) Σ_x ∏_(i∈I) A_i(x).
+``
+
+The equality holds pointwise, since a tuple with V violated indices belongs to exactly binom(V,j) of these intersections. With j bounded, at most m^j local summations are needed, each polynomial binary-input at fixed locality; j=0 is the physical tuple count. No predicates are assumed independent or disjoint. For fixed K≤m, compute M_(K+1). All terms are nonnegative integers, so M_(K+1)=0 exactly iff no physical tuple has >K violations. This certifies the promise from the actual compact physical model, rather than assuming it. In that case the complete histogram is
+
+``
+N_r = Σ_(j=r)^K (−1)^(j−r) binom(j,r) M_j,   0≤r≤K.
+``
+
+This is binomial inversion, since Σ_(j=r)^v (−1)^(j−r)binom(j,r)binom(v,j)=1{v=r}. The least r with N_r>0 is the exact minimum number of local violations; r=0 answers simultaneous satisfiability. For a selected r use the same polynomial in V as an indicator, still valid on every conditional subfiber since the global cap continues to hold. Conditional moments through order K and positive-count bisection lift an actual physical tuple with that violation count. If the fiber is empty the zeroth moment detects it separately. This needs neither full joint resource enumeration nor a flatness assumption; V may arise from an exponentially large physical fiber. If K is not fixed, the stated polynomial guarantee does not follow.
+
+### Rigorous truncated bounds and optimal finite moment relaxation
+
+If the cap fails, partial binomial inversions still give rigorous **one-sided physical counts**: with terminal j=L≥r, their pointwise value at V=v is
+
+``
+binom(v,r) Σ_(i=0)^(L−r)(−1)^i binom(v−r,i).
+``
+
+For v=r it equals1; for v<r it is0, for r<v≤L it is0, and for v>L the partial alternating sum is (−1)^(L−r)binom(v−r−1,L−r). Hence even L−r gives upper, odd gives lower physical count bounds. Adjacent bound difference is binom(L+1,r) M_(L+1), before clipping to [0,M₀]. This is an exact finite error certificate, not a statistical estimate.
+
+A stronger inexpensive (fixed order K) relaxation uses the physical fact 0≤V≤m. Given M₀,…,M_K, optimize over real nonnegative histogram weights x₀,…,x_m subject to
+
+``
+Σ_v binom(v,j)x_v = M_j,   0≤j≤K.
+``
+
+For any specified accepted violation counts B⊆{0,…,m}, minimize/maximize Σ_(v∈B)x_v. The actual integer histogram is feasible, so these are valid sharp bounds given the moments among **real** nonnegative histograms. This is a bounded polytope since the row j=0 fixes total mass. Every extreme point has support at most K+1: if more columns are positive, their dependence supplies a nonzero signed perturbation preserving all equalities and small enough to keep nonnegative, contradicting extremality. For distinct K+1 integer labels the matrix of binomial evaluations (degrees0,…,K) is nonsingular by the usual Vandermonde argument; smaller supports can be padded to K+1 with zero weights. Thus enumerating the O(m^(K+1)) possible supports, solving small exact rational linear systems and retaining nonnegative solutions gives both optimum bounds in polynomial binary-input time at fixed K. This uses m (the input number of predicates), not the potentially huge physical box width, as numerical support width. Equivalently one may use ordinary exact linear programming. If integer-rounded lower and upper coincide, the physical count is certified **exactly** even with no maximum-violation cap. If the count remains ambiguous, report the interval instead of an invented feasibility result; no integer-relaxation tightness is asserted.
+
+Conditional moment bounds can also certify an actual witness with no cap when at a bisection at least one child has a positive integer lower count; absence of such certification is an unresolved subproblem, not infeasibility. With a certified positive parent and a zero upper bound for one child, the other is certainly positive. These conditional steps never need a full histogram and can stop when the chosen fixed-order moments are insufficient. Full exact extraction is guaranteed in the capped regime above. For arbitrary accepted sets B the same moment-relaxation procedure applies, not just counts at r=0.
+
+[Exact violation-moment replay](../../code/two-sparse-violation-binomial-moment-replay.cjs) checks60 overlapping local-predicate modular fixtures,23 certified caps and37 cap failures. Every binomial moment agrees with physical enumeration;690 Bonferroni inequalities,210 tight real moment-relaxation interval checks over2,497 feasible basis vertices, including three exact histogram counts without a cap. All23 capped physical minimum-violation witnesses lift exactly, with12,900 local queries and131 conditional bisection queries. This is a finite control of the structural method; no claim about intrinsic integer complexity or arbitrary Boolean feasibility in general.
