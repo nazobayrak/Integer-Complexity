@@ -121,6 +121,7 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 [Integrated shifted prefix run (§200)](integer-complexity/rank-seven-frontier-continuation.md#200-integrated-shifted-prefix-run-reserve-and-next-sole-generator-relaxation-2-january-2027-utc): all (2,4) shifted alternatives close; one different (2,10) sole-smaller relaxation survives, checkpoint200 active, 4,270 obligations unchanged.
 [Repeated-root longer terminal reserve (§201)](integer-complexity/rank-seven-frontier-continuation.md#201-repeated-root-two-ten-terminal-digit-reserve-and-last-recorded-sole-smaller-closure-2-january-2027-utc): exact grid or two off-grid fractions close the last recorded sole-smaller first witness; 4,269 obligations, checkpoint201 active.
 [Unit terminal crossing (§202)](integer-complexity/rank-seven-frontier-continuation.md#202-unit-shift-terminal-crossing-and-sharpened-ternary-strict-slope-corridors-2-january-2027-utc): necessary linear crossing cells, q=1 endpoint depth, and high-depth L=1 extra fraction; 2,200 generic controls; atlas transfer pending.
+[Unconditional strict-branch reserve (§203)](integer-complexity/rank-seven-frontier-continuation.md#203-small-depth-unit-terminal-exclusion-and-unconditional-strict-branch-support-reserve-2-january-2027-utc): q=1 L=1 impossible, all remaining J=2 L=1 require extra fraction; 42 fine alternatives and13 obligations closed; 4,256 obligations, checkpoint203 active.
 
 | Question | Start with |
 |---|---|

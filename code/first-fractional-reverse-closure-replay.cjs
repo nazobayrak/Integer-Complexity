@@ -50,7 +50,7 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
    project(force);closure++;stats.closureRows++;if(closure>8)throw Error('rank closure');
  }
  if(closure)stats.closureBranches++;
- for(let r of ineq){let W=r.side==='A'?wa:wb,df=minus(sum(W,r.n).map(x=>checked(x*(r.scaleN??1))),sum(W,r.m).map(x=>checked(x*(r.scaleM??1))));if(df.every(x=>x<=0)&&(r.strict||df.some(x=>x<0))){stats.closurePosReject++;return 0;}}
+ for(let r of ineq){let W=r.side==='A'?wa:wb,df=r.terms?r.terms.reduce((v,t)=>plus(v,sum(t.side==='A'?wa:wb,t.mask).map(x=>checked(x*t.scale))),z):minus(sum(W,r.n).map(x=>checked(x*(r.scaleN??1))),sum(W,r.m).map(x=>checked(x*(r.scaleM??1))));if(df.every(x=>x<=0)&&(r.strict||df.some(x=>x<0))){stats.closurePosReject++;return 0;}}
  if(LA.slice(1).includes(0n)||LB.slice(1).includes(0n)){stats.zeroReject++;return 0}
  // Optional §154 degree orientation and compulsory raw prefix units.
  let sides=caps.sides??['A','B'];
@@ -74,6 +74,7 @@ function screen(A,B,R,S,leaf,U,V,forbidA=null,forbidB=null,more=[],ineq=[],caps=
  }
  let targetScale=1;
  if(caps.strictPattern){let e=sum(wa,(1<<a)-1);specs=caps.strictPattern.terms.filter(([k,j])=>k||j).map(([k,j])=>[k,j,1]);requiredB=specs.map(([k,j])=>plus(e.map(x=>checked(x*k)),deltaA.map(x=>checked(x*j))));addLoss=Math.max(addLoss,requiredB.length);}
+ if(caps.strictUnitExtra){let [ke,jd,D,mask,em]=caps.strictUnitExtra;if(!caps.strictPattern||caps.strictPattern.J!==2||caps.strictPattern.L!==1||U!==6)throw Error('strict unit extension scope');targetScale=D;requiredB=requiredB.map(w=>w.map(x=>checked(x*D)));specs=specs.map(([k,j])=>[k*D,j*D,D]);let e=sum(wa,(1<<a)-1),eps=sum(wa,mask??0);requiredB.push(plus(plus(e.map(x=>checked(x*ke)),deltaA.map(x=>checked(x*jd))),eps.map(x=>checked(x*(em??0)))));specs.push([ke,jd,D,mask,em]);addLoss=requiredB.length;}
  if(caps.edgePattern){targetScale=caps.edgePattern.D;specs=caps.edgePattern.edge.map(j=>[0,j,targetScale]);requiredB=caps.edgePattern.edge.map(j=>deltaA.map(x=>checked(x*j)));addLoss=Math.max(addLoss,requiredB.length);}
  if(caps.twoFractionCase){if(a!==3||U!==4)throw Error('two fraction chain');let eta=sum(wa,6),e=sum(wa,(1<<a)-1),f=sum(wb,(1<<b)-1),J=1;
   for(let j=2;j<=ib.length;j++){let x=minus(eta,deltaA.map(v=>checked(v*j)));if(x.every(v=>v>=0)&&x.some(v=>v>0))J=j;}

@@ -1945,3 +1945,39 @@ In summary every high-depth q>1 ternary strict J=2,L=1 canonical one-unit case h
 [Unit terminal crossing replay](../code/rank-seven-unit-terminal-crossing-replay.cjs) tests2,200 generic exact recurrences over p=3,5,7; 1,741 positive-gap terminal leading congruences agree, with1,362 forced nonzero unit terminals when p∤J. It checks502 low-corridor noncancellations,190 half-band terminal congruences,79 compatible cases,49 positive-slack strict shifts. Among45 exact half-boundary cases30 exclude q≥5; all15 q=3 tie congruences agree, five residue-compatible cases, four positive-slack strict shifts. The proof is uniform in q, not a search over bounded denominator depth. Controls are local integral-product recurrences, not asserted full positive factorizations.
 
 The next support replay can impose the two linear crossing cells on all U=6 shared-strict J=2 profiles, without excluding q=1. A further scalar q=1 case analysis would distinguish when the additional high-depth reserve becomes compulsory. No updated atlas yet: checkpoint201 remains active, **42 shapes,227 modes,4,269 first-fractional obligations; D≥23,d_+≥7 unchanged.**
+
+
+## 203. Small-depth unit-terminal exclusion and unconditional strict-branch support reserve (2 January 2027 UTC)
+
+**Literal-one synthesis / same-idea and proof-overlap audit at `f9ff2fea3861fde2ecdaa680c57a390fbe1be358`.** Checked THEORY.md, both indexes, §§146–148,156–157,161,194,202 and active checkpoint201, unit-terminal and common support replay dependencies. §202 leaves q=1 uncategorized and proves the extra fraction when q>1,L=1. **Strict extension:** the terminal unit row also excludes q=1,L=1 entirely, so the extra support disjunction is unconditional in that canonical strict profile. The separate L=2 q=1 and high-depth low-corridor cases yield partial scalar conditions. These are general reciprocal structure results only.
+
+### Exact small-depth digit in the unit terminal
+
+In the setting of §202, p=3,J=2, q=1, h=L+1. At the unit terminal t=2e+ε the largest possible depth is 2h. With a=2 endpoint letters, the scaled digit is −2u². With a=1 endpoint letter, depth 2h is reached only by h δ letters, with binomial factor h+1, sign (−1)^(h+1), and slack s1=e+ε−hδ. With a=0 it is reached only by 2h δ letters, with slack s2=2e+ε−2hδ. Both slacks are <ε, because e<hδ. Thus, taking H_s=0 for s<0 and H_0=1,
+```
+3^(2h) Q_(2e+ε) ≡ −2u² + (−1)^(h+1)(h+1)u w^h H_s1
+                         +w^(2h) H_s2 mod3.
+```
+When L=1,h=2 the middle coefficient is divisible by3, and the other two are 1+H_s2 in F_3, nonzero for every binary H_s2. This proves **q=1 is impossible in the entire J=2,L=1 canonical unit-shift strict branch**. Combining §202, every genuine such profile must be in the half band with its extra strict deficit in one of two alternatives:
+- 3δ<2e and 6e<10δ, e+ε≥2δ; prefix unit at 2e−3δ and an extra depth-q fraction at 2e−2δ;
+- 2e=3δ, 2ε>δ; prefix unit at ε−δ/2 and an extra depth-q fraction at ε+δ/2.
+
+The upper bound 6e<10δ follows from q≥3 in §202. The second branch necessarily has q=3,h=5, but the linear support transfer needs only the proven geometry. Both additional strict fractions are distinct from all old obligatory stripes and δ+ε. Neither alternative leaves q=1 untested.
+
+For L=2,h=3 the same terminal equation reduces to 1+uw³ H_s1+H_s2=0 mod3. Thus H_s1=1, e+ε≥3δ, and uw≡−1 if H_s2=0 or uw≡1 if H_s2=1. If s1>0 then Q_s1 is a collected prefix unit, and the direct row δ+s1 forces a strictly fractional coefficient of depth1, by §202's short-slack argument. If s1=0, the prefix is just the reverse constant, no new positive support asserted. This is a q=1 condition only.
+
+### Further L=2 low-corridor restriction
+
+For q>1,L=2, the low corridor of §194 has e=2δ+s, 0<s<δ/q, h=2q+1. The unit crossing forces 2e+ε≥5δ, equivalently s2=2s+ε−δ≥0, and define s1=s+ε−δ. Both are <ε. At t=2e+ε the two-endpoint contribution has exact depth4q+2 and leading residue −2u²≡1. A one-endpoint count with three δ letters (when s1≥0) has depth5q+1, binomial factor4, residual H_s1, hence that exact depth if nonzero; otherwise the entire count class vanishes. A zero-endpoint class with five δ letters has depth5q and residual H_s2, hence exact depth5q if nonzero. Lower count classes have depth below4q+2. If q≥3 these three possible depths are distinct; whichever greatest nonzero contribution occurs cannot cancel. This excludes the entire L=2 low corridor for q≥3. For q=2 the latter two lower depths tie (5q=4q+2), so the first class must be absent and the tie equation gives H_s2=1,w≡1 mod3. No high-q conclusion is transferred to the separate L=2 half-integral corridor.
+
+[Exact small-depth replay](../code/rank-seven-unit-terminal-small-depth-replay.cjs) checks1,570 L=1,q=1 terminal rows (all nonzero);1,570 L=2,q=1 rows,224 residue-compatible and167 positive-prefix strict shifts. It also checks719 L=2 low-corridor q≥3 noncancellations and823 q=2 rows (226 compatible leading cancellations). These local exact controls do not claim full positive canonical factorizations.
+
+### Exact support transfer
+
+[Exact crossing and strict-unit support wrapper](../code/rank-seven-unit-terminal-crossing-support-replay.cjs) starts from [checkpoint201](../tables/rank-seven-three-chain-checkpoint-201.json), reconsiders all55 recorded shared-strict J=2,U=6 fine alternatives, and preserves the ten other prior witnesses verbatim. For every eligible shared strict J=2,L=1 profile, branch over the two unconditional alternatives above. For the open half band impose its linear constraints, append the strict target 2e−2δ, enumerate every proper nonempty opposing omission realizing the positive prefix 2e−3δ, and designate that collected position as unit. At the exact half ratio impose 2e=3δ, 2ε>δ, multiply all target comparisons by2, append ε+δ/2 and enumerate every omission realizing ε−δ/2. The previous stripe and mixed-unit support targets are retained; the strict loss reserve increases by one in both cases, with no raw-unit assumption. The common screen accepts general signed multi-term inequality rows and scales the prior stripe system before appending the new one. L=2,J=2 receives just §202's two necessary crossing cells and the strict exclusion of integral ratio (no high-depth loss forced by this replay).
+
+All competing profiles and earlier-pair choices are reconsidered where required; no J>2 or equal-slope profile receives this new restriction. Across364 earlier-pair visits,25,890 completion calls,775 splits and10,301 edges, there are307 open-band and302 exact-half L=1 preliminary tests,193 prefix completions and only five open-band witnesses. No exact-half alternative survives its precheck. There are302 lower-cell and301 upper-cell L=2 tests with just one lower-cell witness. Thus 42 of55 retested fine alternatives close; the remaining13 have first witnesses five J=2,L=1, one J=2,L=2, three J=5,L=1, three J=5,L=2 and one equal-slope (E,D,F)=(3,2,13). The ten preserved alternatives consist of two equal-slope (3,2,5) and eight one-line dominated middle. As always these are first relaxation witnesses, not exhaustive unique scalar types.
+
+Thirteen distinct affected first-fractional obligations close (36→23). The affected fine count falls65→23. With40 unaffected shapes,222 modes and4,233 obligations unchanged, the exact current global frontier is **42 shapes,227 modes,4,256 first-fractional obligations; D≥23,d_+≥7 unchanged.** [Checkpoint203](../tables/rank-seven-three-chain-checkpoint-203.json) is now active. In particular the next separate terminal work must address J=5 as well as the small remaining J=2 bands; the J=2 small-depth cancellation proof cannot be applied to J=5 without recalculating the binomial contributions.
+
+Replay: `node code/rank-seven-checkpoint-replay.cjs tables/rank-seven-three-chain-checkpoint-201.json code/rank-seven-unit-terminal-crossing-support-replay.cjs`.
