@@ -1888,3 +1888,60 @@ Since b7 or b10 is one, g≤δ/7 and hence the following positions all lie stric
 [Long-grid support wrapper](../code/rank-seven-long-grid-support-replay.cjs) reconsiders the single remaining sole-smaller first witness of checkpoint200 (65 other fine witnesses unchanged). Only the repeated-root (2,10) profile is strengthened; the separate order-four residual is tested under its original conditions. For the repeated-root profile all three single additional strict-grid target possibilities and both two-extra-off-grid possibilities fail the existing exact equality, Hall and loss screen. No additional prefix completion was needed. The full replay then reconsiders every other allowed scalar profile, including the independently rechecked (2,4) alternatives, all endpoint/middle and one-fraction possibilities. None survives. The single affected fine alternative is therefore eliminated (66→65), and its entire first-fractional obligation closes (37→36). Across3,880 completion calls,285 splits and2,618 edges there is no field dual invocation. The other65 records remain unchanged, with first witnesses55 shared strict,2 shared equal and8 one-line dominated middle. These still are only relaxation witnesses, not uniquely realized scalar types.
 
 [Checkpoint201](../tables/rank-seven-three-chain-checkpoint-201.json) is now active. **42 shapes,227 modes,4,269 first-fractional obligations; D≥23,d_+≥7 unchanged.** All recorded sole-smaller first witnesses in the affected atlas have been eliminated, not a claim that no other branch could use that type. Future replay can first investigate the distinct middle-essential and shared-strict profiles. Replay: `node code/rank-seven-checkpoint-replay.cjs tables/rank-seven-three-chain-checkpoint-200.json code/rank-seven-long-grid-support-replay.cjs`.
+
+
+## 202. Unit-shift terminal crossing and sharpened ternary strict-slope corridors (2 January 2027 UTC)
+
+**Literature synthesis / same-idea and proof-overlap audit at `f0b754c62fed09ccb0fc12080e5572afddbd1035`.** Checked THEORY.md, both topical indexes, canonical continuation §§146–148 (earlier packet), §§156–157,161,194,195,197,199–201, common target screen and checkpoint201. All55 current shared-strict first witnesses use U=6 (unit shift ε<δ), J=2, L=1 in52 cases and L=2 in3. The §194 depth corridor only examines terminal shifts jδ; §161 examines a nonterminal mixed-unit coefficient. **Strict extension:** the terminal at the smaller unit shift forces a finite geometric crossing disjunction, and the J=2,L=1 high-depth corridor is reduced to one half-integral band with mandatory extra fractional support. Compare G. Dumas, [Sur quelques cas d'irréductibilité des polynômes à coefficients rationnels](https://www.numdam.org/item/JMPA_1906_6_2__191_0/), J. Math. Pures Appl. 2 (1906), §5 and the subsequent Newton polygon factorization arguments: their slope structure is background for the already-used reciprocal Newton identity, not the following refined terminal-unit digit statement. The derivation here is a separate coefficient argument.
+
+### General terminal unit-crossing theorem
+
+Let P=1+Z^ε+(w/p^q)Z^δ+(u/p^h)Z^e with 0<ε<δ<e, p prime, w,u p-units, q,h positive and hδ>qe. Let H be p-integral, H_0=H_ε=1, and Q=H/P have degree Je, J≥2. Assume p does not divide J. At t=Je+ε, the contribution with exactly J endpoint letters has no δ letter and is
+```
+(-u/p^h)^J [Z^ε] H(1+Z^ε)^(-(J+1))
+= (-u/p^h)^J (-J).
+```
+Every term using J−k endpoint letters has depth at most (J−k)h+q floor((ke+ε)/δ), k=1,…,J, regardless of the integral word letters or positive H index. Thus if each of these depths is <Jh, the coefficient Q_t has exact depth Jh, impossible beyond its degree. Necessarily
+```
+there exists k∈[1,J] with kh ≤ q floor((ke+ε)/δ).
+```
+In particular floor((ke+ε)/δ)>floor(ke/δ) for some k, using strict slope. If e/δ is integral the strict inequalities cannot cross a grid boundary since ε<δ, so **an integral degree ratio e/δ is impossible** in this setting. This gives a geometric restriction independent of the unknown scalar depths, not merely a bound on them.
+
+For J=2 and L=ceil(e/δ)−1, this is the following necessary two-cell linear disjunction, with e<(L+1)δ strict in both:
+```
+2e < (2L+1)δ  and  2e+ε ≥ (2L+1)δ,
+or
+2e ≥ (2L+1)δ  and  e+ε ≥ (L+1)δ.
+```
+Indeed below the half-integer ratio the k=1 crossing implies the k=2 crossing, and above it the k=2 crossing implies the k=1 crossing (with the exact half-integer assigned to the upper cell). At q=1, the very same necessary depth condition gives h≤L+1 since floor((ke+ε)/δ)≤k(L+1); strict slope forces h=L+1. Both the strict exclusion of the integral endpoint and the two crossing cells are valid for every q. They can be imposed in the support-state replay without assigning a sampled numerical slope.
+
+### Ternary J=2,L=1 refinement for q>1
+
+The §194 necessary corridors give either h=q+1 with δ<e<(1+1/q)δ, or 2h=3q+1 with odd q≥3 and 3δ/2≤e<3δ/2+δ/(2q), or e=2δ,h=2q+1. The last is excluded by the unit-crossing theorem.
+
+For the low corridor h=q+1, at t=2e+δ the dominant contribution after scaling by 3^(2h+q) is −3u²w. The same endpoint-count terms with fewer δ letters lose ≥q≥2. With one endpoint, the only potentially competing count is two δ letters; its depth loss is1 but its coefficient carries the factor binom(3,1)=3. This factor survives multiplication by the entire integral correction [Z^(e−δ)]H(1+Z^ε)^(-4), by the exact grouped inverse expansion
+```
+Σ_{a,b≥0} (−1)^(a+b) binom(a+b,a) (u/p^h)^a(w/p^q)^b
+ Z^(a e+bδ) H(1+Z^ε)^(-(a+b+1)).
+```
+All remaining terms lose at least2 in depth (in particular floor(2e/δ)=2, so the no-endpoint contribution loses2h−2q=2). Hence the normalized coefficient is −3u²w mod9, nonzero, excluding the entire low corridor. This uses the binomial valuation in a *competing* count class rather than forgetting it in a maximal-depth estimate.
+
+Only the half-integral band remains. Let s=2e−3δ, so 0≤s<δ/q. The unit crossing gives ε≥2δ−e, hence s<ε for odd q≥3. At t=2e+δ, the two-endpoint leading term is −3u²w as before. One fewer endpoint loses h−q=(q+1)/2≥2. The no-endpoint class of four δ letters loses exactly1 and has residual integral index s<ε, so its correction is H_s. The exact mod9 equation is
+```
+3^(2h+q) Q_(2e+δ) ≡ 3(−u²w+w^4 H_s) mod9.
+```
+Thus for a genuine terminal zero in the binary model, H_s=1 and w≡1 modulo3. If s>0 this is a collected unit Q_s=1 (there is no P letter before ε). At t=δ+s<e, only Pδ Q_s and the integral correction Pε Q_(δ+s−ε) can contribute beyond H_t, since the latter Q index is <δ. Consequently Q_(δ+s) has exact depth q. The new strict fraction at δ+s=2e−2δ is distinct from δ, e, e+δ,2e and the prior δ+ε target, as 0<s<ε and s<e−δ.
+
+For s=0, e=3δ/2, ε≥δ/2. Examine t=2e+ε and r=ε−δ/2∈[0,ε). The class with one endpoint and two δ letters has coefficient −3u w² H_r and nominal depth h+2q. Its actual depth, if H_r=1, is h+2q−1. The two-endpoint contribution has exact depth2h with leading residue −2u² (since H_ε=1); all other classes have smaller depth than2h. If q≥5, the first class when present has strictly greater depth than2h, and when absent the second is nonzero. Therefore q≥5 is impossible at the boundary. For q=3,h=5 the two actual depths tie; the terminal congruence at scale 3^(2h+1) modulo9 is
+```
+3(−2u²−u w² H_r) ≡0 mod9.
+```
+It forces H_r=1, u≡1 mod3. If r=0 the support {0,ε,δ,e} is reflected (ε+δ=e), excluded in the canonical nonbinomial regime by §146. Thus r>0, Q_r=1, and Q_(δ+r)=Q_(ε+δ/2) has exact depth q by the same direct row, since r<ε and δ+r<e. This is again a strict target distinct from all existing stripe and mixed-unit targets.
+
+In summary every high-depth q>1 ternary strict J=2,L=1 canonical one-unit case has an extra strict opposing position, either the nonzero half-band slack 2e−2δ, or the boundary q=3 position ε+δ/2. The q=1 branch is separate, with h=2; it must not be assigned the high-depth loss. For L=2 the unit crossing theorem and q=1 depth h=3 still apply; the refined low-band exclusion above depends on L=1 and is not claimed for L=2.
+
+### Exact controls and next transfer
+
+[Unit terminal crossing replay](../code/rank-seven-unit-terminal-crossing-replay.cjs) tests2,200 generic exact recurrences over p=3,5,7; 1,741 positive-gap terminal leading congruences agree, with1,362 forced nonzero unit terminals when p∤J. It checks502 low-corridor noncancellations,190 half-band terminal congruences,79 compatible cases,49 positive-slack strict shifts. Among45 exact half-boundary cases30 exclude q≥5; all15 q=3 tie congruences agree, five residue-compatible cases, four positive-slack strict shifts. The proof is uniform in q, not a search over bounded denominator depth. Controls are local integral-product recurrences, not asserted full positive factorizations.
+
+The next support replay can impose the two linear crossing cells on all U=6 shared-strict J=2 profiles, without excluding q=1. A further scalar q=1 case analysis would distinguish when the additional high-depth reserve becomes compulsory. No updated atlas yet: checkpoint201 remains active, **42 shapes,227 modes,4,269 first-fractional obligations; D≥23,d_+≥7 unchanged.**
