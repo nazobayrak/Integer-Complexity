@@ -182,6 +182,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Four-middle prefix corridor (§237)](integer-complexity/rank-seven-frontier-continuation.md#237-four-middle-strict-smallest-winner-corridor-and-shared-earliest-terminal-prefix-principle-2-january-2027-utc): shared prefix mechanism, q≡3 mod4, h=2q−1 and two mixed targets except exact wall.
 
+[Four-middle prefix transfer (§238)](integer-complexity/rank-seven-frontier-continuation.md#238-four-middle-prefix-transfer-and-all-smallest-strict-profile-retest-2-january-2027-utc): recorded first (0,4) replaced by off-edge base η E3,D2,F5; checkpoint238.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
