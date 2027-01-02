@@ -1,0 +1,22 @@
+'use strict';
+const P=typeof require==='function'?require('./two-sparse-local-variance-witness-replay.cjs'):prior;
+const assert=(x,m)=>{if(!x)throw Error(m)},mod=(x,q)=>(x%q+q)%q,gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),sum=x=>x.reduce((a,b)=>a+b,0n);
+function det(A){if(!A.length)return 1n;if(A.length===1)return A[0][0];return sum(A[0].map((v,j)=>(j%2?-1n:1n)*v*det(A.slice(1).map(r=>r.filter((_,k)=>k!==j)))));}
+function adj(A){return A.map((r,i)=>r.map((_,j)=>((i+j)%2?-1n:1n)*det(A.filter((_,k)=>k!==j).map(t=>t.filter((_,k)=>k!==i)))));}
+function sub(A,I){return I.map(i=>I.map(j=>A[i][j]));}
+function basis(B){let I=[];for(let i=0;i<B.length;i++)if(det(sub(B,[...I,i]))>0n)I.push(i);let C=sub(B,I),D=det(C);return{I,D,A:adj(C)};}
+function stats(M,prefix,clip){let [N]=P.marginal(M,prefix,clip,[],()=>0n),S=M.costs.map(()=>0n),T=M.costs.map(()=>M.costs.map(()=>0n));for(let i=0;i<S.length;i++)for(let a of M.costs[i]){let[n,v]=P.marginal(M,prefix,clip,a.ids,a.f);assert(n===N,'vector projection');S[i]+=v;}for(let i=0;i<S.length;i++)for(let j=0;j<=i;j++){for(let a of M.costs[i])for(let b of M.costs[j]){let[n,v]=P.marginal(M,prefix,clip,[...a.ids,...b.ids],x=>a.f(x)*b.f(x));assert(n===N,'cross projection');T[i][j]+=v;}T[j][i]=T[i][j];}return{N,S,T};}
+function brute(M,prefix,clip){let X=prefix.slice(),N=0n,S=M.costs.map(()=>0n),T=M.costs.map(()=>M.costs.map(()=>0n)),j=prefix.length;function go(i){if(i===M.c.length){if(mod(X.reduce((s,x,k)=>s+x*M.c[k],0),M.q)!==M.target)return;let Y=M.costs.map(t=>sum(t.map(a=>a.f(X))));N++;for(let k=0;k<Y.length;k++){S[k]+=Y[k];for(let l=0;l<Y.length;l++)T[k][l]+=Y[k]*Y[l];}return;}let[a,b]=i===j?clip:M.I[i];for(let x=a;x<=b;x++){X.push(x);go(i+1);X.pop();}}go(j);return{N,S,T};}
+let matched=0,splits=0,rankzero=0,singular=0,directionChecks=0;
+function checked(M,prefix,clip){let s=stats(M,prefix,clip),b=brute(M,prefix,clip);assert(s.N===b.N&&s.S.join(',')===b.S.join(',')&&s.T.map(x=>x.join(',')).join(';')===b.T.map(x=>x.join(',')).join(';'),'all cross moments');matched++;return s;}
+function witness(M){let R=checked(M,[],M.I[0]);if(!R.N)return null;let B=R.T.map((r,i)=>r.map((v,j)=>R.N*v-R.S[i]*R.S[j])),{I,D,A}=basis(B),rank=I.length;if(rank===0)rankzero++;if(rank<B.length)singular++;
+ function merit(X){let s=0n;for(let i=0;i<rank;i++)for(let j=0;j<rank;j++){let a=I[i],b=I[j];s+=A[i][j]*(R.N**2n*X.T[a][b]-R.N*(R.S[a]*X.S[b]+R.S[b]*X.S[a])+R.S[a]*R.S[b]*X.N);}return s;}
+ assert(merit(R)===BigInt(rank)*D*R.N,'exact mean Mahalanobis');let X=[];
+ for(let i=0;i<M.c.length;i++){let[a,b]=M.I[i];while(a<b){let k=Math.floor((a+b)/2),L=checked(M,X,[a,k]),H=checked(M,X,[k+1,b]);if(!H.N||L.N&&merit(L)*H.N<=merit(H)*L.N)b=k;else a=k+1;splits++;}X.push(a);}
+ assert(mod(X.reduce((s,x,i)=>s+x*M.c[i],0),M.q)===M.target,'feasible');let y=M.costs.map((ts,i)=>R.N*sum(ts.map(t=>t.f(X)))-R.S[i]),z=I.map(i=>y[i]),v=sum(z.map((u,i)=>u*sum(z.map((w,j)=>A[i][j]*w))));assert(v<=BigInt(rank)*D,'ellipsoid bound');
+ for(let i=0;i<B.length;i++){let lhs=D*y[i],rhs=sum(I.map((g,a)=>B[i][g]*sum(I.map((h,b)=>A[a][b]*y[h]))));assert(lhs===rhs,'exact nullspace recovery');}
+ for(let k=0;k<20;k++){let l=B.map(()=>BigInt(rand(7)-3)),d=sum(l.map((a,i)=>a*y[i])),var0=sum(l.map((a,i)=>a*sum(l.map((b,j)=>b*B[i][j]))));assert(d*d<=BigInt(rank)*var0,'all directional bound');directionChecks++;}return{X,rank,v,D};}
+let seed=1262027,rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n;},fixtures=0,witnesses=0,sharp=0;
+for(let z=0;z<100;z++){let q=2+rand(4),m=3+rand(3),c=Array.from({length:m},()=>rand(q)),I=c.map(x=>{let a=rand(5)-2;return[a,a+q/gcd(x,q)-1];}),costs=[];for(let t=0;t<3;t++){let i=rand(m),j=(i+1+rand(m-1))%m,a=BigInt(rand(7)-3),b=BigInt(rand(7)-3),cut=rand(5)-2;costs.push([{ids:[i,j],f:X=>X[i]+X[j]<=cut?a*BigInt(X[i]*X[j])+b*BigInt(X[i]):b*BigInt(X[j]**2)+a}]);}if(z%2)costs.push([...costs[0],...costs[1]]);if(z%5===0)costs=costs.map(()=>[{ids:[],f:()=>4n}]);let W=witness({q,c,I,costs,target:rand(q)});if(W)witnesses++;fixtures++;}
+for(let r=1;r<=6;r++){let costs=Array.from({length:r},(_,i)=>[{ids:[0],f:X=>X[0]===i+1?1n:0n}]),M={q:2,c:[0],I:[[0,r]],costs,target:0},W=witness(M);assert(W.rank===r&&W.v===BigInt(r)*W.D,'simplex sharpness');sharp++;}
+let out={fixtures,witnesses,sharp,matched,splits,rankzero,singular,directionChecks};if(typeof module!=='undefined')module.exports={basis,stats,witness,controls:out};console.log(JSON.stringify(out));

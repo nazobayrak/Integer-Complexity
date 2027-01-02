@@ -693,3 +693,36 @@ This is deterministic, exact and polynomial bit time for bounded locality/degree
 ### Exact finite controls
 
 [Local quadratic conditional replay](../../code/two-sparse-local-variance-witness-replay.cjs) uses arbitrary small modular systems with full cycles, overlapping signed two-port piecewise-quadratic costs and a clipped pivot. It independently enumerates the omitted-coordinate group-image multiplicities and verifies each projected weighted sum against complete physical tuple enumeration. Across130 fixtures and520 local terms,27,300 projected queries,55,658 uniform-fiber count checks and1,300 exact conditional first/second moment comparisons agree;128 nonempty fibers produce actual variance-radius witnesses within the bound (585 bisections). This validates the projection/cost composition and witness inequality, not a practical implementation of Barvinok in higher fixed dimension. Declared weighted phase resource semantics only; no intrinsic unrestricted integer-complexity or fixed-exponent claim.
+
+
+## 126. Exact multiobjective covariance ellipsoid and simultaneous directional witnesses (2 January 2027 UTC)
+
+**Exact-state synthesis / same-idea audit at `6486c3cf4a0226c31900eec4758489f2abbceb81`.** Read THEORY.md, both topical indexes, consolidation README, original state packet and continuation §§112–120,125; checked conditional mean, piecewise price moment and local-variance replay sources. §125 proves a scalar variance-radius witness on a high-dimensional phase fiber. **Strict extension:** for any input-listed vector of bounded-locality prices, calculate the exact joint covariance and construct a single feasible tuple satisfying an entire directional ellipsoid, with intrinsic covariance-rank factor rather than the number of prices. This retains the same one-clipped-coordinate state and extends to singular covariance without numerical regularization.
+
+### Joint covariance with exact rank and nullspace
+
+Use §125's nonempty full-cycle phase fiber and bounded-local piecewise-polynomial objectives C₁,…,C_m. Each objective is a sum of terms with fixed locality and degree; m may grow with input size. Scale all rational prices to integers with a common denominator (or use exact rationals). Define N=number of feasible physical tuples, s_i=Σ C_i, T_ij=Σ C_i C_j and B=N T−ssᵀ. Each entry is obtainable by §125's local-term product rule; at most quadratic many pairs in the total number of input terms are required. B is an exact positive-semidefinite integer matrix, and the covariance Σ=B/N².
+
+For a tuple x, define y(x)=N C(x)−s. Then B=E[y yᵀ] exactly, uniform over the finite physical fiber. Thus uᵀ B u=0 iff uᵀ y(x)=0 for **every** feasible x. The vector deviations lie in the span of B's columns; nullspace dependencies are exact physical equalities, not assertions about marginal independence.
+
+Let r=rank B and choose an index set I of r coordinates for which the principal matrix B_I is positive definite. Such an I exists because B is a Gram matrix; exact rational elimination selects linearly independent rows, which correspond to independent Gram vectors. Then for every feasible x, y=B[:,I] B_I^(-1)y_I, since both are in the same column space and have the same I-projection. If r=0 all prices are constant on the fiber, and any feasible tuple is a simultaneous exact-mean witness.
+
+### One ellipsoid witness for every linear objective
+
+For r>0 put D=det B_I>0, A=adj(B_I). These integer matrices can be computed in polynomial bit time by exact Gaussian or fraction-free elimination. The auxiliary nonnegative price W(x)=y_Iᵀ A y_I consists of linear combinations of pair products of the original local terms and constants, so bounded locality and degree are preserved up to factor two. Even if m grows, the number of terms is polynomial and all coefficients have polynomial binary length (determinants of polynomial-bit matrices have polynomial-bit length). Its exact original mean is
+```
+E W = trace(A E[y_I y_Iᵀ]) = trace(A B_I) = r D.
+```
+Each of the conditional means during one-coordinate bisection is available from the same local product projection (the global s,N,A stay fixed). As in §125, retain a nonempty child with no larger W-mean and fix its coordinate when singleton. This produces an actual feasible x* with W(x*)≤r D, i.e. y_I(x*)ᵀ B_I^(-1)y_I(x*)≤r. Equivalently, in unscaled prices the displacement Δ=C(x*)−E C lies in the covariance image and ΔᵀΣ^+Δ≤r, where Σ^+ is the Moore–Penrose inverse; no numerical generalized inverse needs to be computed.
+
+For **every** real direction v∈R^m simultaneously, set λ=B_I^(-1)B[I,:]v. Then vᵀy=λᵀy_I and vᵀ B v=λᵀB_I λ. Cauchy–Schwarz in the B_I inner product gives
+```
+|vᵀ(C(x*)−E C)|² ≤ r · vᵀΣv.
+```
+In particular each individual cost is within sqrt(r) times its own standard deviation of its conditional mean, and every direction of zero variance is satisfied exactly; the same point works for any subsequent linear weighting of the objectives. This beats separate union-bound factors when covariance rank is small. It is not a claim of simultaneous individual one-sigma witnesses or multiobjective optimization. For r=1 it exactly recovers the scalar variance-radius guarantee, including all linearly dependent objectives. The bisection and projection rows need only first and second conditional cross-moments on at most twice the original locality plus the pivot; this is polynomial binary-input by §125 independently of the total number of phase ports or objectives.
+
+### Sharpness and exact controls
+
+The constant r cannot be reduced uniformly even in the trivial free-column setting. Let one port x range over 0,…,r (zero modular column, full period1), and let C_i=1_{x=i}, i=1,…,r. These are piecewise constant unary prices. The deviations of the r+1 equiprobable vertices of the standard simplex have covariance Σ=(1/(r+1))I−(1/(r+1)²)11ᵀ, positive definite; direct inversion gives Σ^(-1)=(r+1)(I+11ᵀ). For x=0 and each x=i the squared covariance radius is exactly r. Thus no tuple can satisfy a smaller ellipsoid radius and the all-directions bound is sharp. This example also explains why the rank rather than dimensionality of an arbitrary redundant objective vector is meaningful.
+
+[Exact vector covariance replay](../../code/two-sparse-joint-covariance-witness-replay.cjs) uses §125's local marginal kernel with overlapping quadratic pieces, duplicate/linearly dependent and constant costs. 100 generic fixtures,98 nonempty feasible witnesses,6 sharp simplex controls,1,062 complete conditional cross-moment matches and478 splits;31 rank-zero and92 singular instances among all witnesses. All exact nullspace reconstructors pass plus2,080 sampled directional inequalities. Small-fixture determinants use direct cofactors; polynomial-bit theoretical elimination and weighted lattice sums, not cofactor enumeration on growing m, establish the general bound. Declared arithmetic-tree phase resource pricing only, not intrinsic integer complexity or fixed target solving.
