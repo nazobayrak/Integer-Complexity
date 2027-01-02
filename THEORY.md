@@ -176,6 +176,8 @@ Binary geometry: [local predecessor relation generators (§124)](integer-complex
 
 [Half-line support transfer (§234)](integer-complexity/rank-seven-frontier-continuation.md#234-strict-half-line-prefix-support-transfer-2-january-2027-utc): half-line replaced by (1,3) in recorded first witness; checkpoint234, unchanged global count.
 
+[One-small three-middle prefix corridor (§235)](integer-complexity/rank-seven-frontier-continuation.md#235-strict-smallest-winner-one-small-three-middle-depth-corridor-and-two-prefix-targets-2-january-2027-utc): h=2q−1, q divisible by3, actual ε prefix, two mixed targets except exact wall.
+
 | Question | Start with |
 |---|---|
 | Pointwise growth and general arithmetic | [Framework](integer-complexity/integer-complexity-framework.md) · [Full proof index](integer-complexity/index.md) |
