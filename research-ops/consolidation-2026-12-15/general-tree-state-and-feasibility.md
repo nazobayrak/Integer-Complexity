@@ -4608,3 +4608,51 @@ Induct over the entire rooted tree. The regular-run count of any message is boun
 ### Independent controls
 
 [Rooted ratio-tree carry replay](../../code/rooted-divisible-ratio-tree-pricing-replay.cjs) compares bottom-up convex messages and full exact price/witness recovery against independent edge-coordinate enumeration on1,700 small rooted factor trees (1,442 feasible, all500 constructed feasible). It checks9,340 local grouping invariants. An additional1,400 affine sampling fixtures verify6,315 exact sampled price values. One hundred large binary-count priced stars match their analytic optimum, and50 larger trees with2,657 total nodes, huge binary parameters and nontrivial convex kink prices recover their known zero optimum and physical assignments; maximum recorded compressed run count112. Source step pairs include explicitly supplied subprogressions as well as primitive possibilities, consistent with the stated scope. The tests are finite checks of the recurrence and persistent-tag proof, not a claim that arbitrary weighted factor trees or intrinsic integer complexity admit this reduction. No fixed exponent or Drive changes.
+
+
+## 105. Minimal uniform scale and leaf-to-root residue phase elimination on arbitrary ratio trees (2 January 2027 UTC)
+
+**Swarm synthesis / overlap audit at `fe8237819552ab1f87b71dff27128b424c5982c3`.** Checked THEORY.md, both topical indexes, structural-divisibility-and-reconstruction.md, state §§98–104, and the rooted divisible ratio-tree, primitive ratio and multiplier-splitter replay dependencies. §101 gives the arbitrary binary scale star hardness, and §104 gives polynomial tree messages under a directionally divisible chain of actual contribution steps. **Strict structural extension:** arbitrary positive ratio trees admit a unique minimal common-scale refinement of their edge-parameter lattices. Once independent local activity residues are fixed, all internal edge residues are determined uniquely by leaf-to-root congruence propagation, and the remaining priced problem is a unit-step tree instance. This yields an exact algorithm parameterized by local phase choices, not the potentially far larger product of internal-edge scale periods. It does not remove the known hardness of unrestricted binary-scale stars.
+
+### Minimal uniform scale refinement
+
+Use §104's rooted tree of exact single-batch factors, with a shared integer parameter u_e for every positive ratio pair and port counts a_{v,e}+w_{v,e}u_e at its two endpoints. Each w_{v,e} is a positive integer, with optional explicit subprogressions as in §104. Shift parameter bounds if necessary so the normalized lower parameter and physical offsets are nonnegative; each endpoint price is an exact compressed convex curve in that integer parameter. At a factor v, allow independent local unpaired menus of any positive step w_{v,j} (unit-step is the main case), with exact convex count prices and integral parameter domains. We seek integer node scales S_v>0 and periods L_e,L_{v,j}>0 such that
+
+```
+w_{v,e} L_e = S_v,   w_{c,e} L_e = S_c,
+w_{v,j} L_{v,j}=S_v.
+``
+
+Choose rational reference scale q_root=1 and propagate q_c=q_v w_{c,e}/w_{v,e} along each tree edge. A tree has a unique path to every node, so no cycle consistency issue exists. Every real uniform-scale solution must have S_v=λ q_v by the edge equations. Since S_root=λ is an integer, the least possible λ=M is the least common multiple of the reduced denominators of all q_v, all q_v/w_{v,e} (one endpoint per edge suffices), and all q_v/w_{v,j}. Then S_v=M q_v and L_e=S_v/w_{v,e}, L_{v,j}=S_v/w_{v,j} are positive integers. Conversely every permissible λ must be a multiple of M: this follows from reduced denominators and integer λ. Thus this is the unique componentwise minimal uniform scale vector and period refinement (changing the root only changes the reference rational normalization, not the smallest integral solution). Products of the binary input ratios along tree paths and their denominator LCMs have polynomial bit length, even when the scale magnitudes are enormous. This construction is rational reweighting followed by an exact lattice refinement, not rounding the arithmetic coefficients.
+
+### Residue elimination on internal edges
+
+Split each original integer coordinate u_e into a residue and quotient u_e=r_e+L_e z_e, 0≤r_e<L_e. Likewise a local unpaired menu coordinate u_{v,j}=r_{v,j}+L_{v,j} z_{v,j}. At each factor subtract fixed port offsets and write its exact total R_v. Its congruence condition is
+
+```
+Σ_incident w_{v,e} r_e + Σ_local w_{v,j} r_{v,j} ≡ R_v (mod S_v).
+``
+
+Choose the residues of **only the independent local menus**. Process the factors bottom-up. If all child-edge residues at v are known, let H_v be R_v minus their port-offset residue contributions and the chosen local residue contributions. If v has parent edge e, its single unknown residue must solve w_{v,e} r_e≡H_v (mod S_v). Since S_v=w_{v,e} L_e, there is exactly one possible residue in [0,L_e−1] if w_{v,e} divides the least nonnegative residue of H_v modulo S_v, namely that residue divided by w_{v,e}; otherwise no phase works. At the root require H_root≡0 modulo S_root. At each edge, after computing its residue, intersect the original parameter price/bound intervals with this arithmetic progression using ceiling/floor division; reject empty intersections. This proves that **a local residue selection extends to at most one global internal-edge residue vector**. No enumeration of the internal periods is needed. Equivalently, dividing the local congruences by S_v turns every internal-edge residue into the same fraction r_e/L_e at either endpoint, permitting standard leaf elimination. This property relies on the tree and on the positive endpoint affine steps, not on any empirical tractability assumption.
+
+### Exact phase price and enumeration bound
+
+For a retained residue vector, subtract all fixed residue contributions at each factor v, divide its remaining equation by S_v, and obtain
+
+```
+Σ_incident z_e + Σ_local z_{v,j} = T'_v
+``
+
+with integer T'_v. All contribution steps are now1 in this scaled tree. Every price becomes its exact convex arithmetic-progression sample, computable with the boundary-aware marginal grouping of §104; all new parameter interval bounds follow by direct ceiling and floor. The resulting tree is in §104's unit-step class and has an exact polynomial binary-input optimum and witness; alternatively orient rows by the two colors of the tree to obtain ordinary integral network incidence, with each shared z_e appearing at its two endpoint factors with opposite signs after switching. Transform the recovered z back to u=r+L z. This correspondence is exact in both directions, and preserves all convex endpoint and local prices. If the residue propagation succeeds but some quotient equation has no bounded solution, the phase is simply infeasible.
+
+For a local coordinate supported on [l,h], the number of distinct residues modulo L is exactly min(L,h−l+1), obtainable without looping through a larger period by taking the residues of that many consecutive integers from l. Therefore the full algorithm tries at most
+
+```
+P_local = ∏_(local unpaired menus j) min(L_j,h_j−l_j+1)
+``
+
+local residue selections, and does only polynomial bit-size tree work per selection. It is polynomial whenever P_local is polynomially bounded, and parameterized by this product, independently of every **internal-edge** period's numerical magnitude. In particular when all local menu coordinates are fixed or have unit effective period, there is just one phase even for huge binary scales on internal edges. This does not contradict §101: in the subset-sum star, the independent binary slack choices at the leaf factors can cause exponentially many local phase selections. The theorem does not imply a general polynomial-time arbitrary weighted tree algorithm; §104's directional divisibility provides a different tractable class which does not require phase enumeration. Nor does it require a local menu's period to be small if its actual support is short. Multiple local menus at a node can be aggregated after phase selection by convex count convolution; the integrated replay uses one unit-step local menu per node, as in the §104 controls.
+
+### Exact controls
+
+[Uniform-scale tree replay](../../code/ratio-tree-uniform-scale-phase-replay.cjs) compares arbitrary positive endpoint scale trees (not assumed directionally divisible), residue propagation and the unit-step convex solve to independent complete edge-count enumeration. All700 small price optima match, including543 feasible and all200 constructed cases. Across16,562 local residue selections only582 reach the unit-step solve; there is never an internal-edge residue search. Sixty huge binary-count trees with1,209 total nodes and fixed local menus require just one phase each, reconstructing the known zero optimum, and60 additional trees with huge binary endpoint scales also require exactly one phase and recover their known optimal assignments. The largest generated period has hundreds of decimal digits; its value is handled as a binary integer, not a loop bound. The §104 sampling/curve helpers are exported without changing historical solve behavior to reuse the verified compact implementation. The finite controls establish the phase decomposition and recovery, while the proof identifies the exact local phase-parameter bound. No fixed numerical exponent or Drive work.

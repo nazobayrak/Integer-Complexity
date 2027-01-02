@@ -26,4 +26,4 @@ let deepHuge=0,deepNodes=0;for(let z=0;z<50;z++){let H=10n**BigInt(20+rand(60))+
 
 let sampled=0,samplePoints=0;for(let z=0;z<1400;z++){let C=curve(5+rand(25)),d=BigInt(1+rand(5)),a=BigInt(rand(Number(hi(C))+1)),l=BigInt(rand(7)-3),u=l+(hi(C)-a)/d,x0=a-d*l,R=sample(C,x0,d,l,u);for(let t=l;t<=u;t++){assert(val(R,t)===val(C,x0+d*t),'exact stride margin sampling');samplePoints++;}sampled++;}
 
-let out={sampled,samplePoints,deepHuge,deepNodes,fixtures,feasible,forced,groups,maxRuns,huge,tagChecks};if(typeof module!=='undefined'){module.exports={solve,controls:out};if(typeof require!=='function'||require.main===module)console.log(JSON.stringify(out));}
+let out={sampled,samplePoints,deepHuge,deepNodes,fixtures,feasible,forced,groups,maxRuns,huge,tagChecks};if(typeof module!=='undefined'){module.exports={solve,sample,hi,val,controls:out};if(typeof require!=='function'||require.main===module)console.log(JSON.stringify(out));}
