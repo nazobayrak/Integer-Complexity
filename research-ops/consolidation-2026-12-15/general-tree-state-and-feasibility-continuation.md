@@ -47,3 +47,51 @@ A precise application to arithmetic count equations is worth separating from §1
 ### Exact replay
 
 [Unit-gain holonomy replay](../../code/unit-gain-prime-holonomy-replay.cjs) uses independent direct modular-image enumeration on 550 random graphs over prime powers, matching 389,327 membership decisions (54,120 admitted), 826 independently propagated precision-threshold gain-component ranks and 1,376 direct power-image sizes. It includes 36 positive nontrivial delays with positive induced anchors in small examples. 120 analytic large-order unit-holonomy cycles validate the complete exponent-delay law and 2,400 target decisions; their delays are not bounded by one. This checks the unrestricted unit-gain modular specialization and its compressed component sum oracle, not integer count feasibility under additional bounds. No fixed exponent or Drive work.
+
+
+## 111. Arbitrary unequal-order two-port phase images by sparse primary contraction (2 January 2027 UTC)
+
+**Weighted-tree synthesis / overlap audit at `643a736f9c3a263240217d73dcac3a0866cbd866`.** Checked THEORY.md, both topical indexes, structural-divisibility-and-reconstruction.md, general-weighted-formula-normal-form-2026-12-15/README.md, vector-cycle-lattice-quotient/README.md, state §71 (dense p-primary diagonalization), §§98–99,107–109 and continuation §110 and its unit-gain replay. The algebraic rule of minimum-valuation elimination over a finite chain ring is already present in §71 and classical Smith-type diagonalization; §§108–110 give stronger geometric image profiles when the endpoint orders agree. **Strict extension of the arithmetic graph interface:** no endpoint-order agreement or uniformization is necessary for exact modular images if each independently variable column has at most two nonzero coefficients. Minimum-valuation pivoting preserves two-sparsity throughout, interpretable as graph contraction with gain-scaled incident columns. This provides a sparse certificate, image order, complete local invariant-factor list and explicit original-coordinate witness, even for unequal p-primary orders.
+
+### General two-sparse modular relation and pivot contraction
+
+Let R=Z/p^A for a prime p, A≥1, and let M have n rows, m columns, at most two nonzero entries per column (distinct rows if there are two). Entries have arbitrary signs, valuations and unit parts, including zero. Columns are independent modular parameters, either full R coordinates or full cyclic phase coordinates whose period kills the respective column. No inequalities or price constraints are included in the image theorem. This represents a general modular relaxation of an arithmetic resource graph after scaling rows by p^(A−A_v) for possibly different row precisions p^(A_v); no magnitude/valuation holonomy consistency is imposed. Columns with more than two incidences are outside this structural claim.
+
+Choose any nonzero entry a=M_(u,e) of **globally minimum nonzero p-valuation** d in the current matrix. Put a=p^d α with α a unit modulo p^(A−d), write Q=p^A, and choose division by a for a multiple b of p^d via
+
+```
+b/a := (b/p^d) α^(-1) mod p^(A−d).
+```
+
+Then a·(b/a)=b in R, even though a is not necessarily a unit in R. All residual coefficients are multiples of p^d by choice of pivot. There are two cases:
+
+- **Singleton pivot at u:** its column e has no other nonzero. Clear row u by subtracting c/a times column e from each other column with entry c at u. Those column operations are invertible and leave all other rows unchanged. Remove row u and column e, with isolated diagonal coefficient a.
+- **Two-port pivot at u,v:** let b=M_(v,e), q=b/a. First perform the invertible elementary row operation row v←row v−q·row u and on the target h_v←h_v−q h_u. The pivot column is now supported only at u. Clear row u using the column operations above. Removing the pivot row and column leaves the following precise residual update: for every former column j incident at u with entry c_j, remove its u entry, and replace its v entry by M_(v,j)−q c_j, including the case where the old v entry was zero. Other entries do not change.
+
+This is the **contraction rule**. A two-port column incident at u formerly had at most one other row w. If w≠v it becomes supported on {v,w}; if w=v its two entries combine into a singleton; a singleton at u becomes a singleton at v. Exact cancellation can delete an entry. Columns disjoint from u are unchanged. Thus the residual matrix again has at most two nonzero entries per column, with no dense fill. The same proof explains why a pivot on a column with three nonzero entries would not preserve this class: eliminating its row can add two new endpoints to other columns.
+
+After the pivot all remaining entries are still multiples of p^d, because the only changes are linear combinations of such entries. Repeating until the residual matrix is zero gives a diagonal presentation with pivot valuations d_1≤…≤d_r<A, plus zero rows and columns, by invertible operations over R. Multiplying each isolated pivot by its unit inverse makes it p^(d_i). This is precisely the p-primary invariant-factor list, with no assumption that row scalings make the coefficients equally divisible. Original graph paths and valuation orders need not be uniformizable. Different admissible pivot ties give the same elementary divisors, although their sparse contraction certificates need not coincide.
+
+### Exact image, certificates, fiber counts and original witness
+
+Record each pivot row, d, unit inverse and row update (or absence of update), plus the list of effective column clearing quotients. Apply the row updates in order to any target. Every isolated pivot row requires p^d | h_u; each remaining zero row requires h_v=0 in R. These tests are necessary and sufficient because the diagonal representation is obtained by invertible transformations. A failed row and its accumulated operations give an exact modular nonmembership certificate.
+
+For a consistent target choose the pivot coordinate z_e=(h_u/p^d)α^(-1) modulo p^(A−d), choosing zero for every remaining free coordinate. Reverse the recorded column clearing steps: when C_j was replaced by C_j−q_j C_e, recover the earlier pivot variable x_e=z_e−Σ_j q_j x_j, leaving the other coordinates unchanged. This produces an original modular witness, which can be checked by multiplying the supplied sparse matrix. All image elements arise exactly. The image is isomorphic to ⊕_i Z/p^(A−d_i); in particular
+
+```
+|im M| = p^(Σ_i (A−d_i)).
+|ker M| = p^(A m−Σ_i(A−d_i))           (full R^m domain).
+|im M mod p^t| = p^(Σ_i max(0,t−d_i)), 0≤t≤A.
+```
+
+The last equality follows because the invertible row and column transformations remain invertible after reduction. Thus these invariant factors recover all precision increments without the equal-label gain hypotheses. When an original parameter domain is instead Z/p^(a_e) with p^(a_e) annihilating the column, multiplication by all R coordinates has exactly the same image. Reduce the reconstructed coordinate modulo p^(a_e); the number of preimages of every admitted target in the original full product is p^(Σ_e a_e−Σ_i(A−d_i)). Fixed integers, partial residue intervals, binary digits, nonnegative count restrictions and price constraints do not automatically survive column operations. With those restrictions the image is only a necessary relaxation, not a price-preserving elimination or exact bounded solver. In a CRT application use the prime-wise certificate with full periods for an exact modular image; with clipped domains report only the necessary screen.
+
+### Complexity and relationship to previous theories
+
+At most min(n,m) pivots occur. Maintain sparse columns and per-row incident-column lists. The total active nonzero count never exceeds 2m; the pivot scans and incidence updates use O(nm) modular/valuation operations in the simple implementation (bounded by number of pivots times m). Each modular operation and unit inverse is polynomial in A log p; valuation can use repeated division or a binary divisibility search. A row operation plan uses O(n) row updates and reusable checks; original witness reconstruction can retain O(nm) clearing data in the worst case. This contrasts with dense §71 elimination's O(min(n,m)nm) modular work. The saving here is the exact no-fill structure and local contraction, not a claim of a new general Smith algorithm.
+
+For the equal-endpoint-order subcase §110 gives the additional forest-independent gain-holonomy filtration and often avoids pivot rescans entirely. That stronger geometric description remains useful, especially for explicit cycle delays and canonical component cuts. The sparse contraction is the general modular fallback when row precisions or arbitrary positive multipliers yield unequal endpoint valuations; it need not preserve the original graph's gain labels or give a cycle formula. It also does not circumvent the §100/§101 hardness of general bounded ratio pricing, because those cardinality/price requirements are deliberately absent from the module image. This is a precise general arithmetic-tree phase/prime interface, not a new intrinsic integer-complexity lower bound.
+
+### Exact controls
+
+[Two-sparse primary contraction replay](../../code/two-sparse-primary-contraction-replay.cjs) independently compares complete dense p-primary diagonalization and direct enumeration with sparse contraction, including original-coordinate reconstruction. 520 random small graphs yield 389,573 target membership decisions (119,133 admitted), exact uniform fiber multiplicities and 1,322 independently recovered p-power image sizes. There are 830 unequal candidate endpoint valuations in the small corpus. All 650 invariant-factor comparisons match, including 130 large random binary-encoded prime-order instances and 2,600 large target queries with reconstructed witnesses whenever admitted. All 7,321 sparse contraction updates retain at most two active terms per column. This validates the no-fill modular theorem; no benchmark of bounded convex price optimization, fixed-exponent solver, Drive change or deletion of unique evidence is claimed.
