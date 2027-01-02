@@ -2214,3 +2214,41 @@ Any binomial return degree is a positive multiple kN by multiplicative order mod
 [Exact unit-terminal equal-slope replay](../code/rank-seven-equal-slope-unit-terminal-replay.cjs) checks600 arbitrary-prime local cases with varying primitive degrees, grids and depths;1,034 forced earlier residue rows and916 terminal digit congruences,891 nonzero. It checks the four base binomial quotients,80 return multiples and672 nonreflected off-grid ternary canonical samples (including both residue choices and arbitrary lifts). The formal block proof, not the finite bound of 20 multiples, establishes the universal (3,2) statement.
 
 The next support pass can remove E=3,D=2 in the canonical U=6 shared-edge branch and retest all five recorded first witnesses with all other choices preserved. No geometry transfer in this section. **Checkpoint209 remains 41 shapes,226 modes,4,246 obligations; D≥23,d₊≥7 unchanged.**
+
+
+## 211. Terminal obstruction for a fraction essential off the sole-generator edge (2 January 2027 UTC)
+
+**Literal-one synthesis / same-idea audit at `07752e39c03fde45992140afaac756922c9e8b1e`.** Checked THEORY.md, both topical indexes, consolidation README, canonical §§146,157,162,165,167,195,197–201,209–210; prior larger-factor catalogue, equal-slope unit-terminal replay, common screen, checkpoint209. §210 concerns an integral off-grid unit; §195–201 concerns a dominated off-grid fraction in the sole-smaller branch. **Strict extension:** a strictly fractional *essential* off-edge letter forces a different leading terminal digit, independent of whether it lies before or after the sole grid generator. Combine this with §210 to close the recorded one-line and shared-edge first witnesses.
+
+### Essential off-edge leading terminal digit
+
+Let the common full edge have sole essential primitive generator g, positive depth a, and endpoint m g (m≥2); opposing degree f=ng>mg. Thus
+```
+P=1+(w/p^a)Z^g+(u/p^(ma))Z^(mg)+(v/p^b)Z^η,
+R(X)=1/(1+wX+uX^m),
+```
+with p-unit numerators. The additional positive coefficient is strictly off the common edge but essential relative to the single generator: a floor(η/g)<b<aη/g; necessarily η is nonintegral in g units. Suppose 0<η<mg and H=PQ is p-integral through the product prefix. At terminal T=ng+η>f and <(m+n)g, group Q's inverse expansion by number l of off-edge letters and grid exponent j. The nominal depth is aj+lb. If l=0, j≤n+floor(η/g) and the depth is <an+b by strict essentiality. If l≥2, j≤n−ceil((l−1)η/g), so the depth is at most an+b+(l−1)b−a ceil((l−1)η/g)<an+b by strict local slope. If l=1, j≤n; to attain an+b exactly requires j=n and zero leftover exponent. Its signed grid convolution coefficient is −v [X^n]R². Hence the absent terminal yields
+```
+p^(an+b) Q_(ng+η) ≡ −v [X^n]R² mod p =0.
+```
+**Necessary condition: [X^n]R²=0 mod p.** This includes η<g as well as η>g, unlike the earlier dominated-middle grid-precision analysis. It must not be imposed when the off-edge letter is dominated (b≤a floor(η/g)), because then the zero-off-letter count can tie or dominate. Nor is the inequality automatically valid for a primitive edge with no actual step-g letter.
+
+In the §167 one-line dominated-endpoint two-fraction middle-essential branch, this is precisely the situation: the sole common edge generator is g=δ or η and the other lower fraction is essential. For base η, the other lower deficit δ<g is automatically essential relative to this grid and positive-depth; for base δ, the other deficit η is essential by the middle-essential branch assumption. Thus the same square-digit rule applies to both orientations with endpoint e=mg. The prior full residual binomial catalogue supplies every allowed mod-p grid coefficient pattern.
+
+### Finite ternary catalogue transfer
+
+[Exact off-edge terminal replay](../code/rank-seven-essential-off-edge-terminal-replay.cjs) independently reconstructs all54 scalar residual profiles from the original cap24 primitive catalogue by direct recurrence; 27 distinct support keys (m,n,edge). Fourteen of these support patterns have nonzero square digit for every residue pair realizing the same edge support; their full keys are generated in the replay. In particular for m=2,n=4 and m=2,n=6 the compatible w,u mod3 pairs are respectively (w=1 or2,u=1) and (w=1 or2,u=2), and the digit [X^n]R² is2 for all four. So all eight recorded middle one-line dominated first witnesses are impossible. The 13 patterns with zero or possibly zero digits are not excluded here. Exact local integer-scaled controls check1,224 terminal digits,961 nonzero, with407 extra letters below g and817 above g;224 canonical m2,n4 or6 rows all nonzero.
+
+### Combined exact geometry transfer
+
+[New wrapper](../code/rank-seven-mixed-edge-terminal-support-replay.cjs) starts from checkpoint209. Reconsider all13 affected fine alternatives (the five E3,D2 shared equal-slope and eight m2,n4 or6 middle one-line dominated first witnesses). The §210 equal-slope exclusion is applied only when U=6, E3,D2 in the shared-edge branch. In the two-fraction middle branch, calculate every scalar residual square digit from the original undeduplicated profiles; exclude a support pattern **only if every residue variant is nonzero**, exactly14 keys. The same rule is applied for both base choices but only to the dominated endpoint of the one-line middle-essential case; other strict, equal-local, essential-endpoint, sole-edge and two-fraction profiles remain available. Thus all old structural restrictions and all earlier-pair choices are retained.
+
+20,453 completion calls,1,579 splits and17,041 edges. There are234 excluded shared E3,D2 profile visits and107 excluded one-line dominated square-digit visits. Two of13 fine and distinct first-fractional obligations close; the remaining11 first witnesses switch to:
+- three shared strict J=8,L=1;
+- three middle-essential **strict** profiles base η, J=2,L=1;
+- two middle one-line **essential** endpoints base δ, E3,D2,F5;
+- three middle one-line dominated endpoints base δ,m2,n7 (where the square digit is zero).
+
+Each is only a first compatible relaxation, not a unique actual solution. The affected sector is one shape/four modes/11 fine and first-fractional obligations; 40 shapes,222 modes,4,233 obligations remain unchanged. **Current global frontier:41 shapes,226 modes,4,244 first-fractional obligations; D≥23,d₊≥7 unchanged.** [Checkpoint211](../tables/rank-seven-three-chain-checkpoint-211.json) active. The new first witnesses identify distinct scalar dependencies for future analysis.
+
+Replay: `node code/rank-seven-checkpoint-replay.cjs tables/rank-seven-three-chain-checkpoint-209.json code/rank-seven-mixed-edge-terminal-support-replay.cjs`.
