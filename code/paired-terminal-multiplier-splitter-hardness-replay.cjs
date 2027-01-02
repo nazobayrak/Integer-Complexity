@@ -1,0 +1,15 @@
+'use strict';
+const assert=(x,m)=>{if(!x)throw Error(m)};
+function direct(n,E){function rec(i,Y,Z){if(i===n)return true;for(let [x,y,z]of E)if(x===i&&!(Y>>y&1)&&!(Z>>z&1)&&rec(i+1,Y|1<<y,Z|1<<z))return true;return false;}return rec(0,0,0);}
+function model(n,E,p=2,complement=true){let ports=[],factors=[],pairs=[],newPort=cap=>{let j=ports.length;ports.push({cap});return j;};const by=Array.from({length:3},()=>Array.from({length:n},()=>[]));for(let e of E){let x=newPort(1),y=newPort(1),z=newPort(1),w=newPort(p),outputs=Array.from({length:p},()=>newPort(1));[x,y,z].forEach((v,i)=>by[i][e[i]].push(v));factors.push({P:[w,...outputs],total:p});pairs.push({a:x,b:w,k:p,c:0},{a:outputs[0],b:y,k:complement?-1:1,c:complement?1:0},{a:outputs[1],b:z,k:complement?-1:1,c:complement?1:0});}
+ for(let i=0;i<3;i++)for(let j=0;j<n;j++){let P=by[i][j];if(!P.length)return null;factors.push({P,total:complement||i===0?1:P.length-1});}
+ let occ=Array(ports.length).fill(0);for(let z of pairs){occ[z.a]++;occ[z.b]++;}assert(occ.every(x=>x<=1),'disjoint paired ports');return{ports,factors,pairs};}
+function physical(M){if(!M)return false;let {ports,factors,pairs}=M,x=Array(ports.length).fill(-1),link=new Map;for(let v of pairs){link.set(v.a,{j:v.b,k:v.k,c:v.c,forward:true});link.set(v.b,{j:v.a,k:v.k,c:v.c,forward:false});}
+ function put(i,v,added){if(v<0||v>ports[i].cap||!Number.isInteger(v))return false;if(x[i]>=0)return x[i]===v;x[i]=v;added.push(i);let e=link.get(i);return !e||put(e.j,e.forward?e.k*v+e.c:(v-e.c)/e.k,added);}
+ let D=factors.map(f=>{let out=[],a=[];function rec(i,n){if(i===f.P.length){if(!n)out.push(a.slice());return;}for(let v=0;v<=Math.min(n,ports[f.P[i]].cap);v++){a.push(v);rec(i+1,n-v);a.pop();}}rec(0,f.total);return{...f,out};}).sort((a,b)=>a.out.length-b.out.length);
+ function run(i){if(i===D.length)return true;let f=D[i];for(let a of f.out){let added=[],ok=f.P.every((j,k)=>put(j,a[k],added));if(ok&&run(i+1))return true;for(let j of added)x[j]=-1;}return false;}return run(0);}
+let seed=1002027,rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed>>>8)%n;},fixtures=0,yes=0,physicalTests=0,localChecks=0,forced=0;
+for(let z=0;z<1500;z++){let n=2+rand(3),E=[];for(let x=0;x<n;x++)for(let y=0;y<n;y++)for(let w=0;w<n;w++)if(rand(5)===0&&E.length<14)E.push([x,y,w]);if(z>=1200){for(let i=0;i<n;i++)if(!E.some(e=>e.every(x=>x===i)))E.push([i,i,i]);forced++;}
+ let b=direct(n,E);for(let c of [true,false]){let M=model(n,E,2,c);assert(physical(M)===b,'paired splitter 3DM equivalence');physicalTests++;}fixtures++;yes+=+b;}
+for(let p=2;p<=9;p++)for(let x=0;x<=1;x++){let count=0;for(let mask=0;mask<1<<p;mask++){let y=Array.from({length:p},(_,j)=>mask>>j&1);if(p*x+y.reduce((s,v)=>s+v,0)!==p)continue;assert(y.every(v=>v===1-x),'multiplier splitter unique complement copies');count++;}assert(count===1,'unique splitter state');localChecks++;}
+let out={fixtures,yes,physicalTests,localChecks,forced};if(typeof module!=='undefined'){module.exports={direct,model,physical,controls:out};if(typeof require!=='function'||require.main===module)console.log(JSON.stringify(out));}
