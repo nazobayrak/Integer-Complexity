@@ -1844,3 +1844,47 @@ For every possible positive opposing prefix omission O at 4δ−3η, first verif
 The targeted replay uses2,836 completion calls,186 splits and1,798 completion edges, no field dual calls. All65 unaffected fine alternatives are byte-identical to the prior saved records, and the single remaining one changes first witness only. [Checkpoint200](../tables/rank-seven-three-chain-checkpoint-200.json) is now active with66 fine alternatives,37 affected first-fractional obligations. Global **42 shapes,227 modes,4,270 obligations; D≥23,d_+≥7 unchanged.** The next task is the distinct larger terminal degree: higher precision on the missing 2,5,8 grid rows for n=10, including all fractional-word competitors. No fixed exponent work.
 
 Replay: `node code/rank-seven-checkpoint-replay.cjs tables/rank-seven-three-chain-checkpoint-198.json code/rank-seven-shifted-prefix-run-support-replay.cjs`.
+
+
+## 201. Repeated-root (2,10) terminal digit reserve and last recorded sole-smaller closure (2 January 2027 UTC)
+
+**Bounds synthesis / same-idea and proof-overlap audit at `0384acfc79ef13c08ca03fe62ecd1ae7268760bc`.** Checked THEORY.md, both topical indexes, fixed-defect rank shells, canonical digit/growth and weighted normal-form maps, §§166,193–200, full trinomial residual catalogue, §195,197,199 recurrences and checkpoint200. **Strict extension:** repeated-root degree (2,10) must have an additional strict collected coefficient outside its original edge support, with two such coefficients in its exceptional cancellation profiles. This is separate from the (2,4) result and from the distinct irreducible-residual degree (2,10) profile. No fixed exponent or unrestricted intrinsic complexity claim.
+
+### Three missing grid digits at arbitrary denominator depth
+
+Take P=1+(w/z)Z^δ+(v/3^l)Z^η+(u/z²)Z^(2δ), z=3^q, δ<η<2δ, 1≤l≤q, w,v,u ternary units, H binary through11δ, H_0=H_δ=1 and Q=H/P. Assume Q_(11δ)=0 (degree Q=10δ in the sole-smaller profile). Restrict to the **repeated-root residual** u≡w² mod3: the opposing edge indices are 1,3,4,6,7,9,10. The other (2,10) residual with u≡2w² mod3 has edge 1,2,4,5,6,8,9,10 and is not covered.
+
+Write R(X)=(1+wX+uX²)^(-1). As in §195 its scaled grid inverse is valid mod z even with the dominated fractional letter. At u=w² the exact series R^0=(1−wX)/(1−w³X³) has R^0_11=0 identically. The derivative of R_11 wrt u at w² is −[X^9](R^0)^2=−4w^9, a ternary unit. Therefore R_11 is divisible as a polynomial by u−w² and its quotient is a ternary unit at every u≡w² mod3; the terminal mod-z equation forces u=w²+z a with integral a.
+
+For j=3k+2, k=0,1,2,3, use the §197 second-precision inverse expansion. The exact grid term R_j≡−z a(k+1)w^(3k) mod z² by the derivative, and the Hδ term is −z w^(3k+1). Put g=η−δ, b_s=H_(δ−s g), taking b_s=0 at negative index and b_s=1 if that index is zero. Off-grid terms with s letters and consumption h grid units lose qh−ls≥q. To affect the residue after dividing by z modulo3 they must have l=q and h=s+1; all other contributions have at least one more factor of3. For the relevant coefficient, set A=a/w mod3 and θ=v/w mod3 in {1,−1}. The normalized digit D_k=z^(3k+1)Q_((3k+2)δ)/w^(3k+1) modulo3 is
+```
+D_k = −(k+1)A−1 + Σ_(s=1..3k+1) c_(k,s)(−θ)^s b_s
+```
+when l=q, with the sum zero when l<q. The c_(k,s) are the coefficients [X^(3k+1−s)]((1−X)/(1−X³))^(s+1) modulo3, explicitly
+```
+k=0: 1
+k=1: 2,0,2,1
+k=2: 0,0,0,1,0,2,1
+k=3: 1,0,0,1,0,1,0,0,2,1.
+```
+These finite rows follow by multiplication or the binomial series; their depth proof is uniform in q. Since D_3=0 at the terminal row, eliminate A. For l<q we obtain (D_0,D_1,D_2)=(0,1,2). For l=q:
+```
+D_0 = −b4−b6−θ b9−b10
+D_1 = 1−b4+b6+θ b9+b10+θ b3
+D_2 = −1+b4−b6−θ b7.
+```
+Every nonzero D_k forces an exact fractional coefficient at j=3k+2 with depth (j−1)q, hence strictly below its full edge depth but necessarily occupied. For the shallower extra letter case both 5δ and 8δ are forced.
+
+### Complete all-zero exception and two off-grid fractions
+
+If l=q and all three digits vanish, D_0=0 reduces D_1=0 to 1+b4+θ b3=0 mod3. With θ=1 this forces b3=b4=1; D_2=0 forces b6=b7=0, then D_0=0 forces b9=b10=1. With θ=−1 it forces b3=1,b4=0; D_2=0 forces b6=0,b7=1, then D_0=0 forces b9=b10 (both zero or both one). These are the only three binary profiles of (b3,b4,b6,b7,b9,b10), with b1,b2,b5,b8 irrelevant to the test.
+
+Since b7 or b10 is one, g≤δ/7 and hence the following positions all lie strictly between δ and2δ. At t_s=2δ−s g=(s+2)δ−sη, §199 gives the exact depth-q digit proportional to −(b_s+θ b_(s+1)). In the θ=1 case s=3 and4 necessarily give nonzero residues; in the θ=−1 case s=3 and6 give nonzero residues. Thus if all grid positions 2δ,5δ,8δ lose the asserted depth, two distinct off-grid strict positions are mandatory: (5δ−3η,6δ−4η) in the plus case or (5δ−3η,8δ−6η) in the minus case. All are distinct from the seven original residual positions. In addition the plus case requires positive collected unit prefixes δ−3g,δ−4g,δ−9g and a nonnegative δ−10g prefix; the minus case requires positive δ−3g and nonnegative δ−7g. No raw-unit assertion follows. The disjunction of the three grid fractions and these two off-grid pairs is necessary without any bounded denominator assumption.
+
+[Exact terminal reserve replay](../code/rank-seven-long-grid-terminal-reserve-replay.cjs) checks all128 signed binary patterns (three all-zero cases;29 with one nonzero digit,57 with two and39 with three), 990 generic exact ternary local fixtures, 21,780 higher-precision grid rows and1,980 terminal lift comparisons. All990 terminal-congruence-compatible cases have the predicted three digits;450 shallower-letter cases force both grid fractions. Ninety deliberately constructed exceptional cases across all three binary patterns verify both off-grid strict positions. These are congruence tests, not full positive product realizations.
+
+### Integrated support-state result
+
+[Long-grid support wrapper](../code/rank-seven-long-grid-support-replay.cjs) reconsiders the single remaining sole-smaller first witness of checkpoint200 (65 other fine witnesses unchanged). Only the repeated-root (2,10) profile is strengthened; the separate order-four residual is tested under its original conditions. For the repeated-root profile all three single additional strict-grid target possibilities and both two-extra-off-grid possibilities fail the existing exact equality, Hall and loss screen. No additional prefix completion was needed. The full replay then reconsiders every other allowed scalar profile, including the independently rechecked (2,4) alternatives, all endpoint/middle and one-fraction possibilities. None survives. The single affected fine alternative is therefore eliminated (66→65), and its entire first-fractional obligation closes (37→36). Across3,880 completion calls,285 splits and2,618 edges there is no field dual invocation. The other65 records remain unchanged, with first witnesses55 shared strict,2 shared equal and8 one-line dominated middle. These still are only relaxation witnesses, not uniquely realized scalar types.
+
+[Checkpoint201](../tables/rank-seven-three-chain-checkpoint-201.json) is now active. **42 shapes,227 modes,4,269 first-fractional obligations; D≥23,d_+≥7 unchanged.** All recorded sole-smaller first witnesses in the affected atlas have been eliminated, not a claim that no other branch could use that type. Future replay can first investigate the distinct middle-essential and shared-strict profiles. Replay: `node code/rank-seven-checkpoint-replay.cjs tables/rank-seven-three-chain-checkpoint-200.json code/rank-seven-long-grid-support-replay.cjs`.
